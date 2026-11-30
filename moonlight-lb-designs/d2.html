@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1133px;height:744px;overflow:hidden}
+body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#fff}
+.stage{position:relative;width:1133px;height:744px;background:
+  radial-gradient(circle at 28% 18%,#2c3a56 0%,#182134 42%,#0a0d13 100%);overflow:hidden}
+.menubar{position:absolute;top:0;left:0;width:100%;height:22px;background:rgba(255,255,255,.07);
+  display:flex;align-items:center;padding:0 14px;gap:8px;font-size:10px;color:rgba(255,255,255,.55)}
+.menubar .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}
+.winblur{position:absolute;left:11%;top:60px;width:55%;height:430px;border-radius:14px;
+  background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08);filter:blur(1px);opacity:.6}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.wheel-wrap{position:absolute;bottom:16px;width:280px;height:280px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5))}
+.wheel-wrap.left{left:16px}
+.wheel-wrap.right{right:16px}
+.glass{background:rgba(13,13,13,.78);border:1px solid rgba(255,255,255,.28);border-radius:14px}
+.sym{font-weight:700;color:#3fc2a7}
+.act{color:rgba(255,255,255,.85)}
+.badge{position:absolute;top:14px;left:16px;font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.4);text-transform:uppercase}
+
+.strip{position:absolute;left:16px;right:16px;bottom:312px;height:46px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 16px;gap:2px;overflow:hidden}
+.it{display:flex;align-items:center;gap:5px;font-size:11px;white-space:nowrap}
+</style></head><body>
+<div class="stage">
+  <div class="menubar"><span class="dot"></span><span>Macの画面を配信中</span></div>
+  <div class="winblur"></div>
+  <div class="scrim"></div>
+  <div class="badge">2　下部帯一覧</div>
+  <div class="wheel-wrap left" style="width:280px;height:280px"><svg viewBox="0 0 200 200" width="280" height="280">
+      <path d="M 65.2 9.4 A 97 97 0 0 1 134.8 9.4 L 115.8 58.9 A 44 44 0 0 0 84.2 58.9 Z" fill="rgba(38,190,160,.9)" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/><path d="M 139.5 11.4 A 97 97 0 0 1 188.6 60.5 L 140.2 82.1 A 44 44 0 0 0 117.9 59.8 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/><path d="M 190.6 65.2 A 97 97 0 0 1 190.6 134.8 L 141.1 115.8 A 44 44 0 0 0 141.1 84.2 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/><path d="M 188.6 139.5 A 97 97 0 0 1 139.5 188.6 L 117.9 140.2 A 44 44 0 0 0 140.2 117.9 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/><path d="M 134.8 190.6 A 97 97 0 0 1 65.2 190.6 L 84.2 141.1 A 44 44 0 0 0 115.8 141.1 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/><path d="M 60.5 188.6 A 97 97 0 0 1 11.4 139.5 L 59.8 117.9 A 44 44 0 0 0 82.1 140.2 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/><path d="M 9.4 134.8 A 97 97 0 0 1 9.4 65.2 L 58.9 84.2 A 44 44 0 0 0 58.9 115.8 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/><path d="M 11.4 60.5 A 97 97 0 0 1 60.5 11.4 L 82.1 59.8 A 44 44 0 0 0 59.8 82.1 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/>
+      <text x="100" y="32" text-anchor="middle" font-size="9.5" font-weight="800" fill="#06231d">だんどりー</text><text x="150" y="53" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">Gmail</text><text x="171" y="99" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">つあろぐ</text><text x="150" y="149" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">Googleカレンダー</text><text x="100" y="174" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">俺すたぐらム</text><text x="50" y="149" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">Googleドライブ</text><text x="29" y="103" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">LINE</text><text x="50" y="53" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">Claude</text>
+      <circle cx="100" cy="100" r="41" fill="rgba(10,12,17,.8)" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+      <text x="100" y="98" text-anchor="middle" font-size="16.5" font-weight="800" fill="#fff">だんどりー</text>
+      <text x="100" y="114" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.6)">離すと開く</text>
+    </svg></div>
+  <div class="wheel-wrap right" style="width:280px;height:280px"><svg viewBox="0 0 200 200" width="280" height="280">
+      <path d="M 65.2 9.4 A 97 97 0 0 1 134.8 9.4 L 115.8 58.9 A 44 44 0 0 0 84.2 58.9 Z" fill="rgba(255,150,50,.92)" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/><path d="M 139.5 11.4 A 97 97 0 0 1 188.6 60.5 L 140.2 82.1 A 44 44 0 0 0 117.9 59.8 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/><path d="M 190.6 65.2 A 97 97 0 0 1 190.6 134.8 L 141.1 115.8 A 44 44 0 0 0 141.1 84.2 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/><path d="M 188.6 139.5 A 97 97 0 0 1 139.5 188.6 L 117.9 140.2 A 44 44 0 0 0 140.2 117.9 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/><path d="M 134.8 190.6 A 97 97 0 0 1 65.2 190.6 L 84.2 141.1 A 44 44 0 0 0 115.8 141.1 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/><path d="M 60.5 188.6 A 97 97 0 0 1 11.4 139.5 L 59.8 117.9 A 44 44 0 0 0 82.1 140.2 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/><path d="M 9.4 134.8 A 97 97 0 0 1 9.4 65.2 L 58.9 84.2 A 44 44 0 0 0 58.9 115.8 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/><path d="M 11.4 60.5 A 97 97 0 0 1 60.5 11.4 L 82.1 59.8 A 44 44 0 0 0 59.8 82.1 Z" fill="rgba(16,20,28,.58)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/>
+      <text x="100" y="32" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1a0f04">俺の珺！</text><text x="150" y="53" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">ばっちこい！</text><text x="171" y="99" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">immichいつもの</text><text x="150" y="149" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">ありがとうございます</text><text x="100" y="174" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">再開！</text><text x="50" y="149" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">お願いします</text><text x="29" y="103" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">次</text><text x="50" y="53" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.82)">OK</text>
+      <circle cx="100" cy="100" r="41" fill="rgba(10,12,17,.8)" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+      <text x="100" y="98" text-anchor="middle" font-size="16.5" font-weight="800" fill="#fff">俺の珺！</text>
+      <text x="100" y="114" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.6)">離すと入力＋送信</text>
+    </svg></div>
+  <div class="strip glass"><span class="it"><span class="sym">A</span><span class="act">全選択</span></span><span class="it"><span class="sym">B</span><span class="act">ピースト</span></span><span class="it"><span class="sym">X</span><span class="act">コピー</span></span><span class="it"><span class="sym">↑</span><span class="act">更新</span></span><span class="it"><span class="sym">←</span><span class="act">前のタブ</span></span><span class="it"><span class="sym">→</span><span class="act">次のタブ</span></span><span class="it"><span class="sym">LT</span><span class="act">取り消し</span></span><span class="it"><span class="sym">RT</span><span class="act">やり直し</span></span><span class="it"><span class="sym">+</span><span class="act">操作表を表示</span></span><span class="it"><span class="sym">L3/R3</span><span class="act">ホイール設定</span></span><span class="it"><span class="sym">LB+RB</span><span class="act">ゲームモード切替</span></span></div>
+</div>
+</body></html>

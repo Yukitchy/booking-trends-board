@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LB押しっぱなし中のボタン一覧 5案</title>
+<meta property="og:title" content="LB押しっぱなし中のボタン一覧 5案">
+<meta property="og:description" content="LBを押している間、A/B/X/十字キー/LT/RT/+/L3・R3/LB+RBの効果一覧をどう見せるか。配置と情報の出し方が違う5案。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/moonlight-lb-designs/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/moonlight-lb-designs/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f2ed; color: #191919;
+         font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; }
+  header { padding: 30px 18px 4px; max-width: 1060px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 10px; letter-spacing: .02em; }
+  header p { font-size: 13.5px; line-height: 1.8; color: #55534e; margin: 0 0 8px; }
+  header p b { color: #191919; }
+  main { max-width: 1060px; margin: 0 auto; padding: 8px 14px 56px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  section { margin: 26px 0 34px; }
+  .tag { display: flex; align-items: center; gap: 9px; margin: 0 2px 10px; flex-wrap: wrap; }
+  .num { background: #151515; color: #fff; font-weight: 700; font-size: 14px;
+         padding: 3px 11px; border-radius: 999px; letter-spacing: .04em; white-space: nowrap; }
+  .name { font-size: 17.5px; font-weight: 700; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; border-radius: 10px;
+               box-shadow: 0 4px 18px rgba(20,20,20,.16); border: 1px solid #e2ded4; }
+  figcaption { margin: 10px 2px 0; font-size: 13px; line-height: 1.8; color: #55534e; }
+  figcaption b { color: #191919; }
+  .open { display: inline-block; margin-top: 6px; font-weight: 700; color: #191919; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LB押しっぱなし中のボタン一覧 5案</h1>
+  <p>LBを押している間に出る<b>左右のホイール</b>（スティックを倒して選ぶ起動／定型文メニュー）はそのままに、<b>その他のボタン</b>（A/B/X/十字キー/LT/RT/+/L3・R3/LB+RB）が今どう効くかを見せる一覧の出し方だけを5案に分けた。配置と情報の出し方の系統がそれぞれ違う。中身（ボタン→効果の対応）は全案共通で実際のプロフィール設定どおり。</p>
+  <p>土台の画は実機の配信画面（ダークグラス型ホイール）に寄せ、iPad miniの画面比率で作成。番号で選んでもらえれば、選んだ案だけ実装する。</p>
+</header>
+<main>
+<div class="grid">
+
+  <section>
+    <div class="tag"><span class="num">1</span><span class="name">環状配置</span></div>
+    <figure>
+      <img src="shot-d1.png" alt="環状配置">
+      <figcaption>2つのホイールの<b>間の空間に半円のアーチ</b>で並べる型。両ホイールを見ながら同じ視線の高さでざっと読める。項目数が増えると横に伸びて窮屈になりやすい。<br><a class="open" href="d1.html">→ 実物を開く</a></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="tag"><span class="num">2</span><span class="name">下部帯一覧</span></div>
+    <figure>
+      <img src="shot-d2.png" alt="下部帯一覧">
+      <figcaption>画面下、<b>ホイールのすぐ上を横断する帯</b>に一列で並べる型。今の実装（画面上部中央）から場所を変えただけで、ホイールと同じ視界に収まるぶん目線移動が少ない。横幅いっぱいを使うので項目が多くても1行に収まりやすい。<br><a class="open" href="d2.html">→ 実物を開く</a></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="tag"><span class="num">3</span><span class="name">二重リング</span></div>
+    <figure>
+      <img src="shot-d3.png" alt="二重リング">
+      <figcaption>本体のホイールを少し縮め、<b>外周にもう一段リング</b>を足してそこに短いティックで配置する型。ホイールとボタン一覧が1つの円盤として完結し画面の占有面積が増えない。ただし文字は小さくなるので老眼には厳しいかも。<br><a class="open" href="d3.html">→ 実物を開く</a></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="tag"><span class="num">4</span><span class="name">左右対表示</span></div>
+    <figure>
+      <img src="shot-d4.png" alt="左右対表示">
+      <figcaption>画面上の<b>左右2枚のパネル</b>に分け、左に「ボタン」、右に「効果」を同じ番号で対応させて並べる型。ボタンだけ／効果だけをまとめて見比べたい時に向く。目は左右に往復するぶん2のような一直線読みより遅い。<br><a class="open" href="d4.html">→ 実物を開く</a></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="tag"><span class="num">5</span><span class="name">ミニマル</span></div>
+    <figure>
+      <img src="shot-d5.png" alt="ミニマル">
+      <figcaption>ホイールを大きくして主役にし、ボタン一覧は<b>画面上部に1行の小さな添え書き</b>まで引っ込める型。配信画面を隠す面積が最小で済む。覚えてきたら見ない前提、最初のうちは読みにくい。<br><a class="open" href="d5.html">→ 実物を開く</a></figcaption>
+    </figure>
+  </section>
+
+</div>
+</main>
+</body>
+</html>
