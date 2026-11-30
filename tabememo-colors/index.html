@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食べメモ 配色5案</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; background:#2b2b2b; color:#fff; padding:24px 12px 48px; }
+  h1 { text-align:center; font-size:20px; margin-bottom:6px; }
+  .sub { text-align:center; font-size:12px; color:#bbb; margin-bottom:22px; }
+  .grid { display:flex; flex-wrap:wrap; gap:22px; justify-content:center; }
+  .plan { width:196px; }
+  .plan h2 { font-size:15px; text-align:center; margin-bottom:4px; }
+  .plan .desc { font-size:11px; color:#ccc; text-align:center; margin-bottom:8px; line-height:1.5; min-height:34px; }
+  .chips { display:flex; gap:4px; justify-content:center; margin-bottom:8px; }
+  .chip { width:18px; height:18px; border-radius:5px; border:1px solid rgba(255,255,255,.35); }
+  .phone { border-radius:26px; padding:10px 10px 12px; height:380px; display:flex; flex-direction:column; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+  .appname { font-size:13px; font-weight:800; letter-spacing:.04em; }
+  .date { font-size:9px; opacity:.75; margin-bottom:8px; }
+  .hero { display:flex; align-items:center; gap:8px; border-radius:14px; padding:9px; margin-bottom:8px; }
+  .ring { width:56px; height:56px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; }
+  .ring-in { width:44px; height:44px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .ring-in b { font-size:12px; line-height:1; }
+  .ring-in span { font-size:7px; }
+  .hero-list { font-size:9px; line-height:1.9; flex:1; }
+  .hero-list b { font-size:10px; }
+  .meal { border-radius:12px; padding:7px 9px; margin-bottom:6px; }
+  .meal .row { display:flex; justify-content:space-between; align-items:baseline; }
+  .meal .slot { font-size:10px; font-weight:700; }
+  .meal .kcal { font-size:11px; font-weight:800; }
+  .meal .food { font-size:8.5px; opacity:.8; margin-top:1px; }
+  .tabbar { margin-top:auto; display:flex; justify-content:space-around; align-items:center; border-radius:14px; padding:6px 0; font-size:8px; }
+  .tabbar .plus { width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; }
+  /* 案1 クリーム×オレンジ */
+  .p1 { background:#FDF5E5; color:#064E21; }
+  .p1 .hero { background:#fff; }
+  .p1 .ring { background:conic-gradient(#FD5D01 0 72%, #F3E3C2 72% 100%); }
+  .p1 .ring-in { background:#FDF5E5; }
+  .p1 .meal { background:#fff; }
+  .p1 .kcal { color:#FD5D01; }
+  .p1 .tabbar { background:#064E21; color:#FDF5E5; }
+  .p1 .plus { background:#FD5D01; color:#fff; }
+  /* 案2 オレンジ全面 */
+  .p2 { background:linear-gradient(170deg,#FD9122,#FD5D01); color:#fff; }
+  .p2 .hero { background:rgba(255,255,255,.16); }
+  .p2 .ring { background:conic-gradient(#fff 0 72%, rgba(255,255,255,.35) 72% 100%); }
+  .p2 .ring-in { background:#FD5D01; }
+  .p2 .meal { background:#FFF7EA; color:#064E21; }
+  .p2 .kcal { color:#FD5D01; }
+  .p2 .tabbar { background:#064E21; color:#FDF5E5; }
+  .p2 .plus { background:#fff; color:#FD5D01; }
+  /* 案3 深緑 */
+  .p3 { background:#064E21; color:#FDF5E5; }
+  .p3 .hero { background:#0F3D14; }
+  .p3 .ring { background:conic-gradient(#FD9122 0 72%, #1d5c31 72% 100%); }
+  .p3 .ring-in { background:#064E21; }
+  .p3 .meal { background:#FDF5E5; color:#064E21; }
+  .p3 .kcal { color:#FD5D01; }
+  .p3 .tabbar { background:#FDF5E5; color:#064E21; }
+  .p3 .plus { background:#FD5D01; color:#fff; }
+  /* 案4 白×緑、差し色だけオレンジ */
+  .p4 { background:#fff; color:#222; }
+  .p4 .appname { color:#064E21; }
+  .p4 .hero { background:#F2F7F0; }
+  .p4 .ring { background:conic-gradient(#064E21 0 72%, #DCE8DA 72% 100%); }
+  .p4 .ring-in { background:#fff; }
+  .p4 .meal { background:#F7F7F4; }
+  .p4 .kcal { color:#FD5D01; }
+  .p4 .tabbar { background:#fff; border:1.5px solid #064E21; color:#064E21; }
+  .p4 .plus { background:#FD5D01; color:#fff; }
+  /* 案5 ロックアップ再現（クリーム地・緑見出し・オレンジボタン） */
+  .p5 { background:#FEF7E2; color:#333; }
+  .p5 .appname { color:#064E21; }
+  .p5 .hero { background:#064E21; color:#FEF7E2; }
+  .p5 .ring { background:conic-gradient(#FD9122 0 72%, #2a6b3f 72% 100%); }
+  .p5 .ring-in { background:#064E21; }
+  .p5 .meal { background:#fff; border-left:5px solid #FD9122; }
+  .p5 .kcal { color:#064E21; }
+  .p5 .tabbar { background:#fff; color:#064E21; box-shadow:0 1px 5px rgba(0,0,0,.12); }
+  .p5 .plus { background:#FD9122; color:#fff; }
+</style>
+</head>
+<body>
+<h1>食べメモ 配色5案</h1>
+<p class="sub">ロゴの色（オレンジ #FD5D01／#FD9122・深緑 #064E21・クリーム #FDF5E5）だけで組み立てた5案</p>
+<div class="grid">
+
+  <div class="plan">
+    <h2>案1 クリーム×オレンジ</h2>
+    <p class="desc">ロゴの地色クリームをそのまま画面に。差し色はオレンジ、文字は深緑</p>
+    <div class="chips"><span class="chip" style="background:#FDF5E5"></span><span class="chip" style="background:#FD5D01"></span><span class="chip" style="background:#064E21"></span></div>
+    <div class="phone p1">
+      <div class="appname">食べメモ</div><div class="date">11月30日（月）</div>
+      <div class="hero"><div class="ring"><div class="ring-in"><b>1,620</b><span>kcal</span></div></div>
+      <div class="hero-list">目標 2,100 kcal<br>あと <b>480</b> kcal<br>消費 708 kcal</div></div>
+      <div class="meal"><div class="row"><span class="slot">朝</span><span class="kcal">450</span></div><div class="food">モーニングセット</div></div>
+      <div class="meal"><div class="row"><span class="slot">昼</span><span class="kcal">870</span></div><div class="food">スシロー</div></div>
+      <div class="meal"><div class="row"><span class="slot">夜</span><span class="kcal">300</span></div><div class="food">納豆豆腐・めかぶ・出汁スープ</div></div>
+      <div class="tabbar"><span>日記</span><span>カレンダー</span><span class="plus">＋</span><span>グラフ</span><span>設定</span></div>
+    </div>
+  </div>
+
+  <div class="plan">
+    <h2>案2 オレンジ全面</h2>
+    <p class="desc">アイコンのオレンジを画面いっぱいに。カードはクリーム白で抜く</p>
+    <div class="chips"><span class="chip" style="background:#FD5D01"></span><span class="chip" style="background:#FFF7EA"></span><span class="chip" style="background:#064E21"></span></div>
+    <div class="phone p2">
+      <div class="appname">食べメモ</div><div class="date">11月30日（月）</div>
+      <div class="hero"><div class="ring"><div class="ring-in"><b>1,620</b><span>kcal</span></div></div>
+      <div class="hero-list">目標 2,100 kcal<br>あと <b>480</b> kcal<br>消費 708 kcal</div></div>
+      <div class="meal"><div class="row"><span class="slot">朝</span><span class="kcal">450</span></div><div class="food">モーニングセット</div></div>
+      <div class="meal"><div class="row"><span class="slot">昼</span><span class="kcal">870</span></div><div class="food">スシロー</div></div>
+      <div class="meal"><div class="row"><span class="slot">夜</span><span class="kcal">300</span></div><div class="food">納豆豆腐・めかぶ・出汁スープ</div></div>
+      <div class="tabbar"><span>日記</span><span>カレンダー</span><span class="plus">＋</span><span>グラフ</span><span>設定</span></div>
+    </div>
+  </div>
+
+  <div class="plan">
+    <h2>案3 深緑</h2>
+    <p class="desc">ロゴタイプの深緑を地に。海苔色の画面にオレンジが差し色</p>
+    <div class="chips"><span class="chip" style="background:#064E21"></span><span class="chip" style="background:#FDF5E5"></span><span class="chip" style="background:#FD9122"></span></div>
+    <div class="phone p3">
+      <div class="appname">食べメモ</div><div class="date">11月30日（月）</div>
+      <div class="hero"><div class="ring"><div class="ring-in"><b>1,620</b><span>kcal</span></div></div>
+      <div class="hero-list">目標 2,100 kcal<br>あと <b>480</b> kcal<br>消費 708 kcal</div></div>
+      <div class="meal"><div class="row"><span class="slot">朝</span><span class="kcal">450</span></div><div class="food">モーニングセット</div></div>
+      <div class="meal"><div class="row"><span class="slot">昼</span><span class="kcal">870</span></div><div class="food">スシロー</div></div>
+      <div class="meal"><div class="row"><span class="slot">夜</span><span class="kcal">300</span></div><div class="food">納豆豆腐・めかぶ・出汁スープ</div></div>
+      <div class="tabbar"><span>日記</span><span>カレンダー</span><span class="plus">＋</span><span>グラフ</span><span>設定</span></div>
+    </div>
+  </div>
+
+  <div class="plan">
+    <h2>案4 白×緑</h2>
+    <p class="desc">白基調で清潔に。主役は緑、オレンジはカロリー数字だけに使う</p>
+    <div class="chips"><span class="chip" style="background:#ffffff"></span><span class="chip" style="background:#064E21"></span><span class="chip" style="background:#FD5D01"></span></div>
+    <div class="phone p4">
+      <div class="appname">食べメモ</div><div class="date">11月30日（月）</div>
+      <div class="hero"><div class="ring"><div class="ring-in"><b>1,620</b><span>kcal</span></div></div>
+      <div class="hero-list">目標 2,100 kcal<br>あと <b>480</b> kcal<br>消費 708 kcal</div></div>
+      <div class="meal"><div class="row"><span class="slot">朝</span><span class="kcal">450</span></div><div class="food">モーニングセット</div></div>
+      <div class="meal"><div class="row"><span class="slot">昼</span><span class="kcal">870</span></div><div class="food">スシロー</div></div>
+      <div class="meal"><div class="row"><span class="slot">夜</span><span class="kcal">300</span></div><div class="food">納豆豆腐・めかぶ・出汁スープ</div></div>
+      <div class="tabbar"><span>日記</span><span>カレンダー</span><span class="plus">＋</span><span>グラフ</span><span>設定</span></div>
+    </div>
+  </div>
+
+  <div class="plan">
+    <h2>案5 ロックアップ再現</h2>
+    <p class="desc">横組みロゴの配分そのまま。クリーム地・緑の見出し帯・オレンジの帯とボタン</p>
+    <div class="chips"><span class="chip" style="background:#FEF7E2"></span><span class="chip" style="background:#064E21"></span><span class="chip" style="background:#FD9122"></span></div>
+    <div class="phone p5">
+      <div class="appname">食べメモ</div><div class="date">11月30日（月）</div>
+      <div class="hero"><div class="ring"><div class="ring-in"><b>1,620</b><span>kcal</span></div></div>
+      <div class="hero-list">目標 2,100 kcal<br>あと <b>480</b> kcal<br>消費 708 kcal</div></div>
+      <div class="meal"><div class="row"><span class="slot">朝</span><span class="kcal">450</span></div><div class="food">モーニングセット</div></div>
+      <div class="meal"><div class="row"><span class="slot">昼</span><span class="kcal">870</span></div><div class="food">スシロー</div></div>
+      <div class="meal"><div class="row"><span class="slot">夜</span><span class="kcal">300</span></div><div class="food">納豆豆腐・めかぶ・出汁スープ</div></div>
+      <div class="tabbar"><span>日記</span><span>カレンダー</span><span class="plus">＋</span><span>グラフ</span><span>設定</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
