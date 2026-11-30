@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食べメモ 配置案4 グリッド</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;background:#EDEAE2;color:#1d1d1f}
+.phone{max-width:390px;margin:0 auto;background:#FAF7F1;min-height:100vh;padding:14px 12px}
+.top{display:flex;align-items:center;gap:8px}
+.top b{font-size:16px}
+.tag{background:#FDECEA;color:#E5484D;font-size:10px;font-weight:800;border-radius:999px;padding:3px 9px}
+.top .dt{margin-left:auto;font-size:12.5px;color:#8a8578}
+.sum{display:flex;align-items:center;gap:10px;margin-top:12px}
+.sum .n{font-size:26px;font-weight:800}
+.sum .n small{font-size:11px;color:#8a8578;font-weight:400}
+.track{flex:1;height:9px;background:#F7DEE4;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;width:77%;background:#F2B8C6}
+.sum .rest{font-size:12px;font-weight:800;color:#DE5A28;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{position:relative;border-radius:14px;overflow:hidden;height:150px;background:linear-gradient(130deg,#f3e9d2,#e2d3ac)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 40%,rgba(0,0,0,.55))}
+.tile .s{position:absolute;top:8px;left:9px;color:#fff;font-weight:800;font-size:12px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.tile .nm{position:absolute;left:9px;bottom:22px;right:9px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .k{position:absolute;left:9px;bottom:6px;color:#fff;font-weight:800;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.tile.empty{display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:inset 0 0 0 1px #e9e2d4;color:#8a8578;font-size:12px;font-weight:700}
+.row2{display:flex;gap:10px;margin-top:10px}
+.row2 div{flex:1;background:#fff;border-radius:14px;padding:10px 12px;font-size:11px;color:#8a8578;box-shadow:0 1px 4px rgba(60,50,20,.06)}
+.row2 b{font-size:16px;color:#1d1d1f}
+.row2 .g b{color:#1E7A34}
+.btn{margin-top:10px;background:#111;color:#fff;text-align:center;border-radius:999px;padding:11px;font-weight:800;font-size:13px}
+.note{font-size:10.5px;color:#8a8578;text-align:center;margin-top:10px}
+</style></head><body><div class="phone">
+<div class="top"><b>食べメモ</b><span class="tag">今日</span><span class="dt">11月30日（月）</span></div>
+<div class="sum"><span class="n">1,620<small> / 2,100 kcal</small></span><div class="track"><i></i></div><span class="rest">あと480</span></div>
+<div class="grid">
+  <div class="tile"><div class="sh"></div><span class="s">朝</span><span class="nm">モーニングセット（Vie de France）</span><span class="k">450 kcal</span></div>
+  <div class="tile"><div class="sh"></div><span class="s">昼</span><span class="nm">スシロー</span><span class="k">870 kcal</span></div>
+  <div class="tile"><img src="../tabememo/img/20261130-dinner.jpg"><div class="sh"></div><span class="s">夜</span><span class="nm">納豆豆腐・めかぶ・出汁スープ</span><span class="k">300 kcal</span></div>
+  <div class="tile empty">間食 ＋</div>
+</div>
+<div class="row2"><div class="g">消費 <b>0</b> kcal</div><div>睡眠 <b>未記録</b></div><div>体重 <b>—</b> kg</div></div>
+<div class="btn">＋ 食事を記録</div>
+<p class="note">食事を写真タイルの2列グリッドにし、写真そのものを見出しにした配置です</p>
+</div></body></html>
