@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食べメモ 圧縮案2 数値集約</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;background:#EDEAE2;color:#1d1d1f}
+.phone{max-width:390px;height:668px;margin:0 auto;background:#FAF7F1;display:flex;flex-direction:column;position:relative}
+.main{flex:1;overflow:hidden;padding:10px 12px}
+.tabbar{background:#fff;display:flex;justify-content:space-around;align-items:flex-end;padding:6px 4px 10px;box-shadow:0 -2px 10px rgba(60,50,20,.1)}
+.tabbar span{font-size:9.5px;color:#9a958a;font-weight:700;text-align:center;width:52px}
+.tabbar span.on{color:#DE5A28}
+.tabbar .plus{width:46px;height:46px;border-radius:50%;background:#DE5A28;color:#fff;font-size:23px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:-18px;box-shadow:0 4px 9px rgba(222,90,40,.4)}
+.tag{background:#FDECEA;color:#E5484D;font-size:9.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap}
+
+.hd{display:flex;align-items:center;gap:7px}
+.hd img{height:24px}
+.hd .dt{font-weight:800;font-size:14.5px}
+.hd .goal{margin-left:auto}
+.nums{display:flex;background:#fff;border-radius:16px;margin-top:9px;padding:11px 6px;box-shadow:0 2px 8px rgba(60,50,20,.07)}
+.nums div{flex:1;text-align:center;border-left:1px dashed #e9e2d4}
+.nums div:first-child{border-left:none}
+.nums b{font-size:17px;display:block}
+.nums span{font-size:9.5px;color:#8a8578}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(60,50,20,.07);margin-top:9px;padding:6px 13px}
+.mrow{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px dashed #e9e2d4}
+.mrow:last-child{border-bottom:none}
+.mrow img,.mrow .ph{width:44px;height:34px;border-radius:7px;object-fit:cover;flex:none}
+.mrow .ph{background:linear-gradient(120deg,#f3e9d2,#e8dcc0)}
+.mrow .tx{flex:1;min-width:0}
+.mrow .tx b{font-size:12.5px;display:block}
+.mrow .tx span{font-size:10.5px;color:#8a8578;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .k{font-weight:800;font-size:14px}
+.mrow .slot{font-size:10px;font-weight:800;color:#DE5A28;width:22px}
+.foot{display:flex;gap:8px;font-size:11px;color:#8a8578;margin-top:9px}
+.foot div{flex:1;background:#fff;border-radius:11px;padding:8px 10px;box-shadow:0 1px 3px rgba(60,50,20,.06)}
+.foot b{font-size:14.5px;color:#1d1d1f}
+.foot .g b{color:#1E7A34}
+.btn{margin-top:9px;background:#111;color:#fff;text-align:center;border-radius:999px;padding:10px;font-weight:800;font-size:13px}
+</style></head>
+<body><div class="phone"><div class="main">
+<div class="hd"><img src="https://yukitchy.github.io/booking-trends-board/tabememo-logo-final/tabememo-lockup-2400.png"><span class="dt">‹ 11月30日（月） ›</span><span class="tag goal">70→65kg</span></div>
+<div class="nums"><div><b>1,620</b><span>摂取 kcal</span></div><div><b style="color:#DE5A28">480</b><span>あと kcal</span></div><div><b>0</b><span>消費 kcal</span></div><div><b style="font-size:13px;padding-top:3px">未記録</b><span>睡眠</span></div></div>
+<div class="card">
+ <div class="mrow"><span class="slot">朝</span><div class="ph"></div><div class="tx"><b>モーニングセット</b><span>Vie de France</span></div><span class="k">450</span></div>
+ <div class="mrow"><span class="slot">昼</span><div class="ph"></div><div class="tx"><b>スシロー</b><span>握り・ポテト・ミルクレープ</span></div><span class="k">870</span></div>
+ <div class="mrow"><span class="slot">夜</span><img src="../tabememo/img/20261130-dinner.jpg"><div class="tx"><b>納豆豆腐・めかぶ・出汁スープ</b><span>自宅</span></div><span class="k">300</span></div>
+ <div class="mrow"><span class="slot">間食</span><div class="tx"><b style="color:#8a8578">記録なし</b></div><span class="k" style="color:#8a8578">0</span></div>
+</div>
+<div class="foot"><div class="g">消費 <b>0</b> kcal</div><div>体重 <b>—</b> kg</div><div>目標 <b>2,100</b></div></div>
+<div class="btn">＋ 食事を記録</div>
+</div><nav class="tabbar"><span class="on">▤<br>日記</span><span>▦<br>カレンダー</span><span class="plus">＋</span><span>↗<br>グラフ</span><span>⚙<br>設定</span></nav></div></body></html>

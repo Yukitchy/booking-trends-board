@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食べメモ 圧縮案3 写真帯ヘッダー</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;background:#EDEAE2;color:#1d1d1f}
+.phone{max-width:390px;height:668px;margin:0 auto;background:#FAF7F1;display:flex;flex-direction:column;position:relative}
+.main{flex:1;overflow:hidden;padding:10px 12px}
+.tabbar{background:#fff;display:flex;justify-content:space-around;align-items:flex-end;padding:6px 4px 10px;box-shadow:0 -2px 10px rgba(60,50,20,.1)}
+.tabbar span{font-size:9.5px;color:#9a958a;font-weight:700;text-align:center;width:52px}
+.tabbar span.on{color:#DE5A28}
+.tabbar .plus{width:46px;height:46px;border-radius:50%;background:#DE5A28;color:#fff;font-size:23px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:-18px;box-shadow:0 4px 9px rgba(222,90,40,.4)}
+.tag{background:#FDECEA;color:#E5484D;font-size:9.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap}
+
+.hd{display:flex;align-items:center;gap:7px}
+.hd img{height:24px}
+.hd .dt{font-weight:800;font-size:14.5px}
+.hd .goal{margin-left:auto}
+.hero{display:flex;align-items:center;gap:11px;background:#fff;border-radius:16px;padding:11px 13px;margin-top:9px;box-shadow:0 2px 8px rgba(60,50,20,.07)}
+.ring{position:relative;width:64px;height:64px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ring .c b{font-size:13.5px}
+.hero .tx{flex:1;font-size:11px;color:#8a8578;line-height:1.75}
+.hero .tx b{color:#1d1d1f;font-size:13.5px}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(60,50,20,.07);margin-top:9px;overflow:hidden}
+.band{position:relative;height:88px;background-size:cover;background-position:center}
+.band .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.5))}
+.band .s{position:absolute;left:11px;bottom:8px;color:#fff;font-weight:800;font-size:14px}
+.band .s small{font-weight:400;font-size:11px}
+.band .k{position:absolute;right:11px;bottom:8px;color:#fff;font-weight:800;font-size:14px}
+.band .pm{position:absolute;right:10px;top:8px;background:rgba(255,255,255,.92);border-radius:999px;font-size:10.5px;font-weight:800;padding:3px 9px;color:#DE5A28}
+.hrow{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:2.5px solid #111}
+.hrow b{font-size:14px}
+.hrow .pl{font-size:11px;color:#8a8578}
+.hrow .k{margin-left:auto;font-weight:800;font-size:14px}
+.hrow .pm{font-size:10.5px;color:#DE5A28;font-weight:800}
+.es{padding:2px 12px 8px}
+.e{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px dashed #e9e2d4}
+.e:last-child{border-bottom:none}
+.foot{display:flex;gap:8px;font-size:11px;color:#8a8578;margin-top:9px}
+.foot div{flex:1;background:#fff;border-radius:11px;padding:8px 10px;box-shadow:0 1px 3px rgba(60,50,20,.06)}
+.foot b{font-size:14.5px;color:#1d1d1f}
+.foot .g b{color:#1E7A34}
+.btn{margin-top:9px;background:#DE5A28;color:#fff;text-align:center;border-radius:999px;padding:10px;font-weight:800;font-size:13px}
+</style></head>
+<body><div class="phone"><div class="main">
+<div class="hd"><img src="https://yukitchy.github.io/booking-trends-board/tabememo-logo-final/tabememo-lockup-2400.png"><span class="dt">‹ 11月30日（月） ›</span><span class="tag goal">あと480kcal</span></div>
+<div class="hero"><div class="ring"><svg width="64" height="64"><circle cx="32" cy="32" r="27" fill="none" stroke="#F7DEE4" stroke-width="6"/><circle cx="32" cy="32" r="27" fill="none" stroke="#F2B8C6" stroke-width="6" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="39"/></svg><div class="c"><b>77%</b></div></div><div class="tx">摂取 <b>1,620</b> / 2,100 kcal　消費 <b>0</b><br>睡眠 <b>未記録</b>　体重 <b>—</b></div></div>
+<div class="card">
+ <div class="hrow" style="border-top:none"><b>朝</b><span class="pl">Vie de France</span><span class="pm">−100 ＋100</span><span class="k">450 kcal</span></div>
+ <div class="es"><div class="e"><span>モーニングセット</span><span>450</span></div></div>
+ <div class="hrow"><b>昼</b><span class="pl">スシロー</span><span class="pm">−100 ＋100</span><span class="k">870 kcal</span></div>
+ <div class="es"><div class="e"><span>握り・ポテト・ミルクレープ</span><span>870</span></div></div>
+ <div class="band" style="background-image:url('../tabememo/img/20261130-dinner.jpg')"><div class="sh"></div><span class="s">夜 <small>自宅</small></span><span class="pm">−100 ＋100</span><span class="k">300 kcal</span></div>
+ <div class="es"><div class="e"><span>納豆豆腐</span><span>200</span></div><div class="e"><span>めかぶ・出汁スープ</span><span>100</span></div></div>
+</div>
+<div class="foot"><div class="g">消費 <b>0</b> kcal</div><div>睡眠 <b>未記録</b></div><div>体重 <b>—</b> kg</div></div>
+<div class="btn">＋ 食事を記録</div>
+</div><nav class="tabbar"><span class="on">▤<br>日記</span><span>▦<br>カレンダー</span><span class="plus">＋</span><span>↗<br>グラフ</span><span>⚙<br>設定</span></nav></div></body></html>
