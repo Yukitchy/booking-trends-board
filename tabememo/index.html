@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>食べメモ</title>
+<link rel="icon" href="https://yukitchy.github.io/booking-trends-board/tabememo-logo-final/tabememo-icon-192.png">
+<style>
+  :root{ --cream:#FEF7E2; --cream2:#FDF5E5; --green:#064E21; --green2:#0F3D14; --orange:#FD5D01; --orange2:#FD9122; --ink:#2b2b26; }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--cream);color:var(--ink);padding-bottom:86px}
+  header{background:var(--cream);padding:14px 16px 6px;display:flex;align-items:center;gap:10px}
+  header img{height:34px}
+  header .goalchip{margin-left:auto;background:var(--green);color:var(--cream);font-size:11px;font-weight:700;border-radius:999px;padding:5px 10px}
+  .datenav{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px}
+  .datenav button{background:#fff;border:1.5px solid var(--green);color:var(--green);width:34px;height:34px;border-radius:50%;font-size:16px;font-weight:800}
+  .datenav .d{text-align:center}
+  .datenav .d b{font-size:17px;color:var(--green)}
+  .datenav .d span{display:block;font-size:11px;opacity:.7}
+  .hero{margin:0 12px;background:var(--green);border-radius:18px;color:var(--cream);display:flex;gap:12px;padding:14px;align-items:center}
+  .ringwrap{position:relative;width:104px;height:104px;flex:none}
+  .ringwrap svg{transform:rotate(-90deg)}
+  .ringwrap .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ringwrap .c b{font-size:21px;line-height:1}
+  .ringwrap .c span{font-size:9px;opacity:.85}
+  .herolist{flex:1;font-size:12px;line-height:2}
+  .herolist b{font-size:14px}
+  .herolist .bar{height:7px;border-radius:4px;background:#2a6b3f;overflow:hidden;margin:2px 0 6px}
+  .herolist .bar i{display:block;height:100%;background:var(--orange2);border-radius:4px}
+  section{padding:12px 12px 0}
+  h3{font-size:13px;color:var(--green);margin:4px 2px 8px;display:flex;align-items:baseline;gap:8px}
+  h3 .sub{margin-left:auto;font-size:12px;color:var(--orange);font-weight:800}
+  .meal{background:#fff;border-left:6px solid var(--orange2);border-radius:12px;padding:10px 12px;margin-bottom:8px;box-shadow:0 1px 3px rgba(6,78,33,.08)}
+  .meal .slot{display:flex;justify-content:space-between;font-weight:800;font-size:13px;color:var(--green)}
+  .meal .slot .k{color:var(--orange)}
+  .entry{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:5px 0;border-top:1px dashed #eee3c8}
+  .entry:first-of-type{border-top:none}
+  .entry .x{color:#c33;border:none;background:none;font-size:14px;padding:0 2px}
+  .addrow{display:flex;gap:6px;margin-top:7px}
+  .addrow input{border:1.5px solid #e5d9b8;border-radius:8px;padding:7px 8px;font-size:12.5px;background:var(--cream2)}
+  .addrow input.nm{flex:1;min-width:0}
+  .addrow input.kc{width:74px}
+  .addrow button{background:var(--orange);color:#fff;border:none;border-radius:8px;padding:0 13px;font-weight:800;font-size:13px}
+  .mini{display:flex;gap:8px}
+  .mini .card{flex:1;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 1px 3px rgba(6,78,33,.08)}
+  .mini label{font-size:11px;color:var(--green);font-weight:700;display:block;margin-bottom:5px}
+  .mini input{width:100%;border:1.5px solid #e5d9b8;border-radius:8px;padding:7px 8px;font-size:14px;background:var(--cream2)}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;align-items:center;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(6,78,33,.12);z-index:10}
+  .tabbar button{background:none;border:none;font-size:10.5px;color:#8a8a7a;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .tabbar button.on{color:var(--green)}
+  .tabbar .plus{width:46px;height:46px;border-radius:50%;background:var(--orange);color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:-18px;box-shadow:0 3px 8px rgba(253,93,1,.4)}
+  .view{display:none}.view.on{display:block}
+  .calhead{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px}
+  .calhead b{color:var(--green);font-size:15px}
+  .calhead button{background:#fff;border:1.5px solid var(--green);color:var(--green);border-radius:50%;width:30px;height:30px;font-weight:800}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cal .dw{font-size:10px;text-align:center;color:#999;padding:3px 0}
+  .cal .day{background:#fff;border-radius:9px;min-height:52px;padding:4px 5px;font-size:11px;box-shadow:0 1px 2px rgba(6,78,33,.06)}
+  .cal .day .k{font-size:9.5px;color:var(--orange);font-weight:800;display:block;margin-top:2px}
+  .cal .day .w{font-size:9px;color:var(--green);display:block}
+  .cal .day.today{outline:2px solid var(--orange)}
+  .cal .day.sel{outline:2px solid var(--green)}
+  .cal .day.dim{opacity:.35}
+  .grow{display:flex;align-items:flex-end;gap:5px;height:130px;padding:10px 4px 0}
+  .gcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .gcol .bar2{width:100%;max-width:26px;background:var(--orange2);border-radius:5px 5px 0 0;min-height:2px}
+  .gcol.over .bar2{background:#d33}
+  .gcol span{font-size:8.5px;color:#888}
+  .setrow{background:#fff;border-radius:12px;padding:12px;margin-bottom:8px;box-shadow:0 1px 3px rgba(6,78,33,.08)}
+  .setrow label{font-size:12px;font-weight:700;color:var(--green);display:block;margin-bottom:6px}
+  .setrow input[type=number]{width:110px;border:1.5px solid #e5d9b8;border-radius:8px;padding:8px;font-size:15px;background:var(--cream2)}
+  .setrow input[type=range]{width:100%;accent-color:var(--orange)}
+  .savebtn{background:var(--orange);color:#fff;border:none;border-radius:999px;padding:11px 0;width:100%;font-size:14px;font-weight:800;margin-top:4px}
+  .note{font-size:11px;opacity:.65;padding:8px 4px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <img src="https://yukitchy.github.io/booking-trends-board/tabememo-logo-final/tabememo-lockup-2400.png" alt="食べメモ">
+  <span class="goalchip" id="goalchip">70.0 → 65kg</span>
+</header>
+
+<div class="view on" id="v-diary">
+  <div class="datenav">
+    <button id="prevd">‹</button>
+    <div class="d"><b id="dlabel"></b><span id="dsub"></span></div>
+    <button id="nextd">›</button>
+  </div>
+  <div class="hero">
+    <div class="ringwrap">
+      <svg width="104" height="104"><circle cx="52" cy="52" r="45" fill="none" stroke="#2a6b3f" stroke-width="10"/><circle id="ring" cx="52" cy="52" r="45" fill="none" stroke="#FD5D01" stroke-width="10" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/></svg>
+      <div class="c"><b id="intake">0</b><span>kcal 摂取</span></div>
+    </div>
+    <div class="herolist">
+      目標 <b id="goalk">2,100</b> kcal<br>
+      あと <b id="remain">0</b> kcal
+      <div class="bar"><i id="barfill" style="width:0%"></i></div>
+      消費 <b id="burn">0</b> kcal
+    </div>
+  </div>
+  <section>
+    <h3>食事 <span class="sub" id="mealtotal"></span></h3>
+    <div id="meals"></div>
+  </section>
+  <section>
+    <h3>今日の記録</h3>
+    <div class="mini">
+      <div class="card"><label>消費カロリー（活動）</label><input type="number" id="in-burn" inputmode="numeric" placeholder="kcal"></div>
+      <div class="card"><label>体重（kg）</label><input type="number" id="in-weight" inputmode="decimal" step="0.1" placeholder="kg"></div>
+      <div class="card"><label>睡眠（時間）</label><input type="number" id="in-sleep" inputmode="decimal" step="0.5" placeholder="h"></div>
+    </div>
+    <p class="note">入力すると自動で保存されます。この端末の中にだけ記録されます。</p>
+  </section>
+</div>
+
+<div class="view" id="v-cal">
+  <section>
+    <div class="calhead"><button id="prevm">‹</button><b id="mlabel"></b><button id="nextm">›</button></div>
+    <div class="cal" id="calgrid"></div>
+    <p class="note">日をタップすると日記がその日に切り替わります。数字は摂取kcalと体重です。</p>
+  </section>
+</div>
+
+<div class="view" id="v-graph">
+  <section>
+    <h3>直近14日の摂取kcal</h3>
+    <div class="grow" id="bars"></div>
+    <p class="note">赤い棒は目標を超えた日です。</p>
+    <h3 style="margin-top:16px">体重の推移</h3>
+    <div id="wlist"></div>
+  </section>
+</div>
+
+<div class="view" id="v-set">
+  <section>
+    <div class="setrow"><label>1日の摂取目標（kcal）</label><input type="number" id="set-goal" inputmode="numeric"><input type="range" id="set-goal-r" min="1200" max="3500" step="50"></div>
+    <div class="setrow"><label>目標体重（kg）</label><input type="number" id="set-tw" inputmode="decimal" step="0.1"></div>
+    <div class="setrow"><label>開始体重（kg）</label><input type="number" id="set-sw" inputmode="decimal" step="0.1"></div>
+    <button class="savebtn" id="save-set">保存する</button>
+    <p class="note">食べメモ — 食事の写真をMuseに送るとカロリーを推定して、ここの記録と合わせて1日の合計を返します。</p>
+  </section>
+</div>
+
+<nav class="tabbar">
+  <button data-v="v-diary" class="on">日記</button>
+  <button data-v="v-cal">カレンダー</button>
+  <button class="plus" id="quickplus">＋</button>
+  <button data-v="v-graph">グラフ</button>
+  <button data-v="v-set">設定</button>
+</nav>
+
+<script>
+const SLOTS=["朝","昼","夜","間食","飲酒"];
+const KEY="tabememo-v1";
+const seed={
+ settings:{goal:2100,targetW:65,startW:70},
+ days:{
+  "2026-11-29":{meals:{"朝":[{n:"モーニングプレート＋パン盛り合わせ＋ラテ（THE STANDARD BAKERS）",k:1100}],"昼":[{n:"牡蠣広島焼き（そば入り・チーズがけ）",k:900}],"夜":[{n:"サラダチキン ケイジャン",k:145},{n:"味付き半熟ゆでたまご",k:65},{n:"オイコス ブルーベリー",k:90}],"間食":[],"飲酒":[]},burn:708,weight:70.0,sleep:null},
+  "2026-11-30":{meals:{"朝":[{n:"モーニングセット（Vie de France）",k:450}],"昼":[{n:"スシロー（握り・ポテト・ミルクレープ）",k:870}],"夜":[{n:"納豆豆腐",k:200},{n:"めかぶパック",k:10},{n:"出汁スープ（卵＋わかめ）",k:90}],"間食":[],"飲酒":[]},burn:null,weight:null,sleep:null}
+ }};
+let db;
+try{ db=JSON.parse(localStorage.getItem(KEY))||seed; }catch(e){ db=seed; }
+if(!db.settings) db=seed;
+function save(){ localStorage.setItem(KEY,JSON.stringify(db)); }
+const fmt=n=>Math.round(n).toLocaleString("ja-JP");
+function dstr(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+let cur=new Date(); cur.setHours(0,0,0,0);
+let calCur=new Date(); calCur.setDate(1);
+function day(){ const k=dstr(cur); if(!db.days[k]) db.days[k]={meals:{"朝":[],"昼":[],"夜":[],"間食":[],"飲酒":[]},burn:null,weight:null,sleep:null}; for(const s of SLOTS) if(!db.days[k].meals[s]) db.days[k].meals[s]=[]; return db.days[k]; }
+function total(d){ let t=0; for(const s of SLOTS) for(const e of (d.meals[s]||[])) t+=+e.k||0; return t; }
+const WD=["日","月","火","水","木","金","土"];
+function render(){
+  const d=day(), t=total(d), g=db.settings.goal;
+  document.getElementById("dlabel").textContent=(cur.getMonth()+1)+"月"+cur.getDate()+"日（"+WD[cur.getDay()]+"）";
+  document.getElementById("dsub").textContent=cur.getFullYear()+"年";
+  document.getElementById("intake").textContent=fmt(t);
+  document.getElementById("goalk").textContent=fmt(g);
+  document.getElementById("remain").textContent=fmt(g-t);
+  document.getElementById("burn").textContent=d.burn?fmt(d.burn):"—";
+  document.getElementById("ring").style.strokeDashoffset=282.7*(1-Math.min(t/g,1));
+  document.getElementById("barfill").style.width=Math.min(t/g*100,100)+"%";
+  document.getElementById("mealtotal").textContent="合計 "+fmt(t)+" kcal";
+  const lastW=latestWeight();
+  document.getElementById("goalchip").textContent=(lastW?lastW:db.settings.startW)+" → "+db.settings.targetW+"kg";
+  const wrap=document.getElementById("meals"); wrap.innerHTML="";
+  for(const s of SLOTS){
+    const items=d.meals[s], sub=items.reduce((a,e)=>a+(+e.k||0),0);
+    const div=document.createElement("div"); div.className="meal";
+    div.innerHTML='<div class="slot"><span>'+s+'</span><span class="k">'+fmt(sub)+' kcal</span></div>';
+    items.forEach((e,i)=>{
+      const row=document.createElement("div"); row.className="entry";
+      row.innerHTML="<span></span><span>"+fmt(e.k)+" kcal <button class='x'>✕</button></span>";
+      row.querySelector("span").textContent=e.n;
+      row.querySelector(".x").onclick=()=>{ items.splice(i,1); save(); render(); };
+      div.appendChild(row);
+    });
+    const ar=document.createElement("div"); ar.className="addrow";
+    ar.innerHTML='<input class="nm" placeholder="食べたもの"><input class="kc" type="number" inputmode="numeric" placeholder="kcal"><button>追加</button>';
+    ar.querySelector("button").onclick=()=>{
+      const n=ar.querySelector(".nm").value.trim(), k=+ar.querySelector(".kc").value;
+      if(n&&k>0){ items.push({n,k}); save(); render(); }
+    };
+    div.appendChild(ar); wrap.appendChild(div);
+  }
+  const ib=document.getElementById("in-burn"), iw=document.getElementById("in-weight"), is=document.getElementById("in-sleep");
+  ib.value=d.burn??""; iw.value=d.weight??""; is.value=d.sleep??"";
+  ib.onchange=()=>{ d.burn=ib.value?+ib.value:null; save(); render(); };
+  iw.onchange=()=>{ d.weight=iw.value?+iw.value:null; save(); render(); };
+  is.onchange=()=>{ d.sleep=is.value?+is.value:null; save(); };
+  renderCal(); renderGraph();
+}
+function latestWeight(){ const ks=Object.keys(db.days).sort(); for(let i=ks.length-1;i>=0;i--){ if(db.days[ks[i]].weight) return db.days[ks[i]].weight; } return null; }
+function renderCal(){
+  const y=calCur.getFullYear(), m=calCur.getMonth();
+  document.getElementById("mlabel").textContent=y+"年"+(m+1)+"月";
+  const g=document.getElementById("calgrid"); g.innerHTML="";
+  for(const w of WD){ const e=document.createElement("div"); e.className="dw"; e.textContent=w; g.appendChild(e); }
+  const first=new Date(y,m,1).getDay(), last=new Date(y,m+1,0).getDate();
+  for(let i=0;i<first;i++){ const e=document.createElement("div"); e.className="day dim"; g.appendChild(e); }
+  const todayK=dstr(new Date()), curK=dstr(cur);
+  for(let dd=1;dd<=last;dd++){
+    const k=dstr(new Date(y,m,dd)), rec=db.days[k];
+    const e=document.createElement("div"); e.className="day"+(k===todayK?" today":"")+(k===curK?" sel":"");
+    e.innerHTML=dd+(rec&&total(rec)?'<span class="k">'+fmt(total(rec))+'</span>':"")+(rec&&rec.weight?'<span class="w">'+rec.weight+'kg</span>':"");
+    e.onclick=()=>{ cur=new Date(y,m,dd); switchView("v-diary"); render(); };
+    g.appendChild(e);
+  }
+}
+function renderGraph(){
+  const bars=document.getElementById("bars"); bars.innerHTML="";
+  for(let i=13;i>=0;i--){
+    const dt=new Date(); dt.setHours(0,0,0,0); dt.setDate(dt.getDate()-i);
+    const rec=db.days[dstr(dt)], t=rec?total(rec):0;
+    const c=document.createElement("div"); c.className="gcol"+(t>db.settings.goal?" over":"");
+    c.innerHTML='<div class="bar2" style="height:'+Math.max(t/2600*110,2)+'px"></div><span>'+(dt.getMonth()+1)+"/"+dt.getDate()+"</span>";
+    bars.appendChild(c);
+  }
+  const wl=document.getElementById("wlist");
+  const rows=Object.keys(db.days).sort().filter(k=>db.days[k].weight).map(k=>'<div class="entry"><span>'+k+'</span><span>'+db.days[k].weight+' kg</span></div>').join("");
+  wl.innerHTML=rows||'<p class="note">まだ体重の記録がありません。</p>';
+}
+function switchView(id){
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));
+  document.querySelectorAll(".tabbar button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===id));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".tabbar button[data-v]").forEach(b=>b.onclick=()=>switchView(b.dataset.v));
+document.getElementById("quickplus").onclick=()=>{ switchView("v-diary"); const inp=document.querySelector("#meals .meal .addrow .nm"); if(inp) inp.focus(); };
+document.getElementById("prevd").onclick=()=>{ cur.setDate(cur.getDate()-1); render(); };
+document.getElementById("nextd").onclick=()=>{ cur.setDate(cur.getDate()+1); render(); };
+document.getElementById("prevm").onclick=()=>{ calCur.setMonth(calCur.getMonth()-1); renderCal(); };
+document.getElementById("nextm").onclick=()=>{ calCur.setMonth(calCur.getMonth()+1); renderCal(); };
+const sg=document.getElementById("set-goal"), sgr=document.getElementById("set-goal-r");
+sg.value=db.settings.goal; sgr.value=db.settings.goal;
+sg.oninput=()=>sgr.value=sg.value; sgr.oninput=()=>sg.value=sgr.value;
+document.getElementById("set-tw").value=db.settings.targetW;
+document.getElementById("set-sw").value=db.settings.startW;
+document.getElementById("save-set").onclick=()=>{
+  db.settings.goal=+sg.value||2100; db.settings.targetW=+document.getElementById("set-tw").value||65; db.settings.startW=+document.getElementById("set-sw").value||70;
+  save(); render(); switchView("v-diary");
+};
+let tx=null;
+document.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+document.addEventListener("touchend",e=>{
+  if(tx===null||!document.getElementById("v-diary").classList.contains("on")) return;
+  const dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>70){ cur.setDate(cur.getDate()+(dx<0?1:-1)); render(); }
+  tx=null;
+},{passive:true});
+render();
+</script>
+</body>
+</html>
