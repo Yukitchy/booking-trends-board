@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ゲストページ MAPタブ 店舗タイル 見た目5案</title>
+<meta property="og:title" content="ゲストページ MAPタブ 店舗タイル 見た目5案">
+<meta property="og:description" content="Quest Memories のMAPタブを店舗タイルリストにする見た目5案の見比べ">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/map-tab-designs/">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #E9E6DF; font-family: "Noto Sans JP", sans-serif; color: #1a1a1a; padding: 20px 12px 48px; }
+  h1 { font-size: 19px; font-weight: 900; max-width: 430px; margin: 0 auto 4px; }
+  .sub { font-size: 13px; color: #555; max-width: 430px; margin: 0 auto 18px; }
+  .wrap { display: flex; flex-direction: column; gap: 22px; align-items: center; }
+  .plan { width: 100%; max-width: 430px; }
+  .plan > h2 { font-size: 15px; font-weight: 900; margin-bottom: 2px; }
+  .plan > .note { font-size: 12px; color: #666; margin-bottom: 8px; }
+  .phone { background: #fff; border: 2px solid #1a1a1a; border-radius: 18px; padding: 16px 14px 18px; overflow: hidden; }
+  .phone h3 { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 21px; margin-bottom: 12px; }
+  .ph { display: flex; align-items: center; justify-content: center; color: #fff; font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px; letter-spacing: .04em; text-align: center; }
+  .g1 { background: linear-gradient(135deg,#C96F2E,#8A4B1B); } .g2 { background: linear-gradient(135deg,#3E6FB0,#274A7C); }
+  .g3 { background: linear-gradient(135deg,#B03A5B,#7C2740); } .g4 { background: linear-gradient(135deg,#3F7D4E,#2A5736); }
+  .g5 { background: linear-gradient(135deg,#6B5CA5,#463C73); } .g6 { background: linear-gradient(135deg,#C2A13A,#8F7524); }
+  .maps { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #1a1a1a; background: #fff; border: 1.5px solid #1a1a1a; border-radius: 999px; padding: 3px 9px; }
+  .maps::before { content: "◉"; color: #E03C31; font-size: 10px; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #E03C31; color: #fff; font-family: "Archivo", sans-serif; font-weight: 800; font-size: 12px; flex: 0 0 auto; }
+  .time { font-size: 11px; color: #888; font-weight: 700; }
+  .sname { font-weight: 900; font-size: 15px; line-height: 1.25; }
+  .genre { font-size: 11px; color: #666; }
+
+  /* 案1 縦リスト行型 */
+  .a1 .row { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E2DA; align-items: center; }
+  .a1 .row:last-child { border-bottom: none; }
+  .a1 .ph { width: 74px; height: 74px; border-radius: 10px; flex: 0 0 auto; }
+  .a1 .mid { flex: 1; min-width: 0; }
+  .a1 .top { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+
+  /* 案2 2カラムグリッド */
+  .a2 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .a2 .tile { position: relative; }
+  .a2 .ph { height: 104px; border-radius: 12px; }
+  .a2 .band { position: relative; margin: -16px 6px 0; background: #fff; border: 1.5px solid #1a1a1a; border-radius: 8px; padding: 5px 8px; }
+  .a2 .band .sname { font-size: 13px; }
+  .a2 .band .row2 { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; }
+
+  /* 案3 タイムライン型 */
+  .a3 .tl { position: relative; margin-left: 12px; padding-left: 22px; border-left: 3px solid #E03C31; display: flex; flex-direction: column; gap: 12px; }
+  .a3 .stop { position: relative; }
+  .a3 .stop .num { position: absolute; left: -35px; top: 2px; width: 24px; height: 24px; }
+  .a3 .card { display: flex; gap: 10px; background: #FAF8F3; border: 1.5px solid #E0DCD0; border-radius: 12px; padding: 8px; align-items: center; }
+  .a3 .ph { width: 62px; height: 62px; border-radius: 8px; flex: 0 0 auto; }
+  .a3 .mid { flex: 1; min-width: 0; }
+
+  /* 案4 大カード1カラム */
+  .a4 .card { border: 2px solid #1a1a1a; border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
+  .a4 .ph { height: 130px; }
+  .a4 .bar { display: flex; align-items: center; gap: 8px; padding: 9px 12px; }
+  .a4 .bar .sname { flex: 1; }
+  .a4 .maps { background: #E03C31; color: #fff; border-color: #E03C31; }
+  .a4 .maps::before { color: #fff; }
+
+  /* 案5 地図つきスティッキー型 */
+  .a5 .map { height: 150px; border-radius: 12px; background: #DCD8CC; border: 1.5px solid #1a1a1a; position: relative; overflow: hidden; margin-bottom: 12px;
+    background-image: linear-gradient(#CFC9B8 1.5px, transparent 1.5px), linear-gradient(90deg, #CFC9B8 1.5px, transparent 1.5px); background-size: 34px 34px; }
+  .a5 .pin { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #E03C31; color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; font-family: "Archivo", sans-serif; border: 2px solid #fff; }
+  .a5 .row { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #E5E2DA; }
+  .a5 .ph { width: 56px; height: 56px; border-radius: 10px; flex: 0 0 auto; }
+  .a5 .mid { flex: 1; min-width: 0; }
+  .a5 .sname { font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>MAPタブ 店舗タイル 見た目5案</h1>
+<p class="sub">サンプルは Mary のツアーの実店舗。写真は色面で代用。タイルには店名・時刻・Googleマップリンクが入る想定。</p>
+<div class="wrap">
+
+<div class="plan"><h2>案1 縦リスト行型</h2><p class="note">写真小＋店名＋時刻＋マップボタンの行リスト。速く把握できる実用型</p>
+<div class="phone a1"><h3>Where we went</h3>
+  <div class="row"><div class="ph g1">VIE DE<br>FRANCE</div><div class="mid"><div class="top"><span class="num">1</span><span class="time">11:02</span></div><div class="sname">Vie de France</div><div class="genre">Bakery café · meeting point</div></div><span class="maps">Maps</span></div>
+  <div class="row"><div class="ph g2">atre</div><div class="mid"><div class="top"><span class="num">2</span><span class="time">11:20</span></div><div class="sname">Atré Akihabara</div><div class="genre">Shopping mall</div></div><span class="maps">Maps</span></div>
+  <div class="row"><div class="ph g3">COSPA</div><div class="mid"><div class="top"><span class="num">3</span><span class="time">11:47</span></div><div class="sname">Cospa</div><div class="genre">Cosplay &amp; character goods</div></div><span class="maps">Maps</span></div>
+  <div class="row"><div class="ph g4">SUSHIRO</div><div class="mid"><div class="top"><span class="num">4</span><span class="time">13:05</span></div><div class="sname">Sushiro</div><div class="genre">Conveyor-belt sushi · lunch</div></div><span class="maps">Maps</span></div>
+</div></div>
+
+<div class="plan"><h2>案2 2カラムグリッド型</h2><p class="note">写真カードに名前帯が重なる、コース提案ページと同じ顔。見栄え重視</p>
+<div class="phone a2"><h3>Where we went</h3>
+<div class="grid">
+  <div class="tile"><div class="ph g1">VIE DE FRANCE</div><div class="band"><div class="sname">1. Vie de France</div><div class="row2"><span class="time">11:02</span><span class="maps">Maps</span></div></div></div>
+  <div class="tile"><div class="ph g2">atre</div><div class="band"><div class="sname">2. Atré Akihabara</div><div class="row2"><span class="time">11:20</span><span class="maps">Maps</span></div></div></div>
+  <div class="tile"><div class="ph g3">COSPA</div><div class="band"><div class="sname">3. Cospa</div><div class="row2"><span class="time">11:47</span><span class="maps">Maps</span></div></div></div>
+  <div class="tile"><div class="ph g4">SUSHIRO</div><div class="band"><div class="sname">4. Sushiro</div><div class="row2"><span class="time">13:05</span><span class="maps">Maps</span></div></div></div>
+</div></div></div>
+
+<div class="plan"><h2>案3 タイムライン型</h2><p class="note">赤い縦線と番号で回った順番が一目で分かる。思い出の流れを残す型</p>
+<div class="phone a3"><h3>Where we went</h3>
+<div class="tl">
+  <div class="stop"><span class="num">1</span><div class="card"><div class="ph g1">VIE DE<br>FRANCE</div><div class="mid"><div class="sname">Vie de France</div><div class="genre">Bakery café · meeting point</div><div class="time">11:02</div></div><span class="maps">Maps</span></div></div>
+  <div class="stop"><span class="num">2</span><div class="card"><div class="ph g2">atre</div><div class="mid"><div class="sname">Atré Akihabara</div><div class="genre">Shopping mall</div><div class="time">11:20</div></div><span class="maps">Maps</span></div></div>
+  <div class="stop"><span class="num">3</span><div class="card"><div class="ph g3">COSPA</div><div class="mid"><div class="sname">Cospa</div><div class="genre">Cosplay &amp; character goods</div><div class="time">11:47</div></div><span class="maps">Maps</span></div></div>
+  <div class="stop"><span class="num">4</span><div class="card"><div class="ph g4">SUSHIRO</div><div class="mid"><div class="sname">Sushiro</div><div class="genre">Conveyor-belt sushi · lunch</div><div class="time">13:05</div></div><span class="maps">Maps</span></div></div>
+</div></div></div>
+
+<div class="plan"><h2>案4 大カード1カラム型</h2><p class="note">写真を大きく見せる。タップ先のマップボタンも大きくて押しやすい</p>
+<div class="phone a4"><h3>Where we went</h3>
+  <div class="card"><div class="ph g1">VIE DE FRANCE</div><div class="bar"><span class="num">1</span><div class="sname">Vie de France</div><span class="time">11:02</span><span class="maps">Maps</span></div></div>
+  <div class="card"><div class="ph g3">COSPA</div><div class="bar"><span class="num">2</span><div class="sname">Cospa</div><span class="time">11:47</span><span class="maps">Maps</span></div></div>
+  <div class="card"><div class="ph g4">SUSHIRO</div><div class="bar"><span class="num">3</span><div class="sname">Sushiro</div><span class="time">13:05</span><span class="maps">Maps</span></div></div>
+</div></div>
+
+<div class="plan"><h2>案5 地図スティッキー＋リスト型</h2><p class="note">上に小さな地図が残り、スクロールでピンが連動。今のマップの良さを残す型</p>
+<div class="phone a5"><h3>Where we went</h3>
+  <div class="map"><span class="pin" style="left:38%;top:58%">1</span><span class="pin" style="left:52%;top:44%">2</span><span class="pin" style="left:44%;top:26%">3</span><span class="pin" style="left:64%;top:20%">4</span></div>
+  <div class="row"><div class="ph g1">VIE DE<br>FRANCE</div><div class="mid"><div class="sname">1. Vie de France</div><div class="genre">Bakery café · 11:02</div></div><span class="maps">Maps</span></div>
+  <div class="row"><div class="ph g2">atre</div><div class="mid"><div class="sname">2. Atré Akihabara</div><div class="genre">Shopping mall · 11:20</div></div><span class="maps">Maps</span></div>
+  <div class="row"><div class="ph g3">COSPA</div><div class="mid"><div class="sname">3. Cospa</div><div class="genre">Character goods · 11:47</div></div><span class="maps">Maps</span></div>
+  <div class="row"><div class="ph g4">SUSHIRO</div><div class="mid"><div class="sname">4. Sushiro</div><div class="genre">Sushi · 13:05</div></div><span class="maps">Maps</span></div>
+</div></div>
+
+</div>
+</body>
+</html>
