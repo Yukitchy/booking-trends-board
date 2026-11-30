@@ -6,78 +6,98 @@
 <title>食べメモ</title>
 <link rel="icon" href="https://yukitchy.github.io/booking-trends-board/tabememo-logo-final/tabememo-icon-192.png">
 <style>
-  :root{ --cream:#FEF7E2; --cream2:#FDF5E5; --green:#064E21; --green2:#0F3D14; --orange:#FD5D01; --orange2:#FD9122; --ink:#2b2b26; }
+  :root{ --bg:#FAF7F1; --card:#fff; --ink:#1d1d1f; --mut:#8a8578; --line:#e9e2d4;
+    --pink:#F2B8C6; --pinkd:#E5484D; --grn:#A9D6AC; --grnd:#1E7A34; --blu:#AED6E4; --blud:#2E86AB;
+    --acc:#DE5A28; --acc2:#F0834C; }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--cream);color:var(--ink);padding-bottom:86px}
-  header{background:var(--cream);padding:14px 16px 6px;display:flex;align-items:center;gap:10px}
-  header img{height:34px}
-  header .goalchip{margin-left:auto;background:var(--green);color:var(--cream);font-size:11px;font-weight:700;border-radius:999px;padding:5px 10px}
-  .datenav{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px}
-  .datenav button{background:#fff;border:1.5px solid var(--green);color:var(--green);width:34px;height:34px;border-radius:50%;font-size:16px;font-weight:800}
+  body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:92px}
+  header{padding:16px 16px 4px;display:flex;align-items:center;gap:10px}
+  header img{height:32px}
+  header .chip{margin-left:auto;background:#FDECEA;color:var(--pinkd);font-size:11px;font-weight:800;border-radius:999px;padding:5px 11px}
+  .datenav{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 12px}
+  .datenav button{background:var(--card);border:1px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:17px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
   .datenav .d{text-align:center}
-  .datenav .d b{font-size:17px;color:var(--green)}
-  .datenav .d span{display:block;font-size:11px;opacity:.7}
-  .hero{margin:0 12px;background:var(--green);border-radius:18px;color:var(--cream);display:flex;gap:12px;padding:14px;align-items:center}
-  .ringwrap{position:relative;width:104px;height:104px;flex:none}
-  .ringwrap svg{transform:rotate(-90deg)}
-  .ringwrap .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .ringwrap .c b{font-size:21px;line-height:1}
-  .ringwrap .c span{font-size:9px;opacity:.85}
-  .herolist{flex:1;font-size:12px;line-height:2}
-  .herolist b{font-size:14px}
-  .herolist .bar{height:7px;border-radius:4px;background:#2a6b3f;overflow:hidden;margin:2px 0 6px}
-  .herolist .bar i{display:block;height:100%;background:var(--orange2);border-radius:4px}
-  section{padding:12px 12px 0}
-  h3{font-size:13px;color:var(--green);margin:4px 2px 8px;display:flex;align-items:baseline;gap:8px}
-  h3 .sub{margin-left:auto;font-size:12px;color:var(--orange);font-weight:800}
-  .meal{background:#fff;border-left:6px solid var(--orange2);border-radius:12px;padding:10px 12px;margin-bottom:8px;box-shadow:0 1px 3px rgba(6,78,33,.08)}
-  .meal .slot{display:flex;justify-content:space-between;font-weight:800;font-size:13px;color:var(--green)}
-  .meal .slot .k{color:var(--orange)}
-  .entry{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:5px 0;border-top:1px dashed #eee3c8}
-  .entry:first-of-type{border-top:none}
-  .entry .x{color:#c33;border:none;background:none;font-size:14px;padding:0 2px}
-  .addrow{display:flex;gap:6px;margin-top:7px}
-  .addrow input{border:1.5px solid #e5d9b8;border-radius:8px;padding:7px 8px;font-size:12.5px;background:var(--cream2)}
+  .datenav .d b{font-size:16.5px}
+  .datenav .d span{display:block;font-size:11px;color:var(--mut)}
+  .card{background:var(--card);border-radius:20px;box-shadow:0 2px 10px rgba(60,50,20,.06);margin:0 12px 12px;padding:16px}
+  .hero{display:flex;gap:14px;align-items:center}
+  .rings{position:relative;width:118px;height:118px;flex:none}
+  .rings svg{transform:rotate(-90deg)}
+  .rings .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .rings .c b{font-size:23px;line-height:1.05}
+  .rings .c span{font-size:9.5px;color:var(--mut)}
+  .hlist{flex:1;min-width:0}
+  .hrow{display:flex;align-items:baseline;gap:7px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .hrow:last-child{border-bottom:none}
+  .hrow .dot{width:9px;height:9px;border-radius:50%;flex:none;position:relative;top:0}
+  .hrow .lb{font-size:12.5px}
+  .hrow .vl{margin-left:auto;font-size:19px;font-weight:800}
+  .hrow .vl small{font-size:10.5px;font-weight:400;color:var(--mut)}
+  .sleeprow{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+  .sleeprow label{font-size:12px;color:var(--mut)}
+  .sleeprow input{width:74px;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:14px;background:#fff}
+  .sleeprow button{background:#111;color:#fff;border:none;border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:800}
+  h3{font-size:14.5px;margin:14px 16px 8px;display:flex;align-items:baseline}
+  h3 .sub{margin-left:auto;font-size:12px;color:var(--mut);font-weight:400}
+  h3 .sub b{color:var(--ink);font-size:15px}
+  .meal{background:var(--card);border-radius:16px;box-shadow:0 2px 8px rgba(60,50,20,.06);margin:0 12px 10px;overflow:hidden}
+  .band{position:relative;height:92px;background:linear-gradient(120deg,#f3e9d2,#e8dcc0);background-size:cover;background-position:center}
+  .band .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.45))}
+  .band .slot{position:absolute;left:12px;bottom:9px;color:#fff;font-weight:800;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .band .sk{position:absolute;right:12px;bottom:9px;color:#fff;font-weight:800;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .band .pm{position:absolute;right:10px;top:8px;display:flex;gap:6px}
+  .band .pm button{background:rgba(255,255,255,.92);border:none;border-radius:999px;font-size:11px;font-weight:800;padding:4px 9px;color:var(--ink)}
+  .band .ph{position:absolute;left:10px;top:8px;background:rgba(255,255,255,.92);border-radius:999px;font-size:11px;font-weight:800;padding:4px 9px;color:var(--ink);cursor:pointer}
+  .meal .body{padding:9px 12px 11px}
+  .entry{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:5px 0;border-top:1px dashed var(--line)}
+  .entry:first-child{border-top:none}
+  .entry .x{color:#c33;border:none;background:none;font-size:14px}
+  .addrow{display:flex;gap:6px;margin-top:8px}
+  .addrow input{border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:12.5px;background:#FFFDF8}
   .addrow input.nm{flex:1;min-width:0}
-  .addrow input.kc{width:74px}
-  .addrow button{background:var(--orange);color:#fff;border:none;border-radius:8px;padding:0 13px;font-weight:800;font-size:13px}
-  .mini{display:flex;gap:8px}
-  .mini .card{flex:1;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 1px 3px rgba(6,78,33,.08)}
-  .mini label{font-size:11px;color:var(--green);font-weight:700;display:block;margin-bottom:5px}
-  .mini input{width:100%;border:1.5px solid #e5d9b8;border-radius:8px;padding:7px 8px;font-size:14px;background:var(--cream2)}
-  .tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;align-items:center;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(6,78,33,.12);z-index:10}
-  .tabbar button{background:none;border:none;font-size:10.5px;color:#8a8a7a;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
-  .tabbar button.on{color:var(--green)}
-  .tabbar .plus{width:46px;height:46px;border-radius:50%;background:var(--orange);color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:-18px;box-shadow:0 3px 8px rgba(253,93,1,.4)}
+  .addrow input.kc{width:72px}
+  .addrow button{background:var(--acc);color:#fff;border:none;border-radius:8px;padding:0 13px;font-weight:800;font-size:13px}
+  .burntotal{text-align:right;font-size:12px;color:var(--mut)}
+  .burntotal b{font-size:34px;color:var(--grnd);font-weight:800;letter-spacing:-.02em}
+  .rule{border:none;border-top:2.5px solid #111;margin:8px 0 4px}
+  .wbig{display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 2px}
+  .wbig b{font-size:38px;letter-spacing:-.02em}
+  .wbig span{color:var(--mut);font-size:12px}
+  .wbig input{margin-left:auto;width:84px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;align-items:flex-end;padding:7px 4px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(60,50,20,.1);z-index:10}
+  .tabbar button{background:none;border:none;font-size:10px;color:#9a958a;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;width:56px}
+  .tabbar button .ic{font-size:19px;line-height:1}
+  .tabbar button.on{color:var(--acc)}
+  .tabbar .plus{width:52px;height:52px;border-radius:50%;background:var(--acc);color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:-22px;box-shadow:0 4px 10px rgba(222,90,40,.45);border:none}
   .view{display:none}.view.on{display:block}
   .calhead{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px}
-  .calhead b{color:var(--green);font-size:15px}
-  .calhead button{background:#fff;border:1.5px solid var(--green);color:var(--green);border-radius:50%;width:30px;height:30px;font-weight:800}
+  .calhead b{font-size:15px}
+  .calhead button{background:#fff;border:1px solid var(--line);border-radius:50%;width:30px;height:30px}
   .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-  .cal .dw{font-size:10px;text-align:center;color:#999;padding:3px 0}
-  .cal .day{background:#fff;border-radius:9px;min-height:52px;padding:4px 5px;font-size:11px;box-shadow:0 1px 2px rgba(6,78,33,.06)}
-  .cal .day .k{font-size:9.5px;color:var(--orange);font-weight:800;display:block;margin-top:2px}
-  .cal .day .w{font-size:9px;color:var(--green);display:block}
-  .cal .day.today{outline:2px solid var(--orange)}
-  .cal .day.sel{outline:2px solid var(--green)}
-  .cal .day.dim{opacity:.35}
+  .cal .dw{font-size:10px;text-align:center;color:var(--mut);padding:3px 0}
+  .cal .day{background:#fff;border-radius:9px;min-height:52px;padding:4px 5px;font-size:11px;box-shadow:0 1px 2px rgba(60,50,20,.05)}
+  .cal .day .k{font-size:9.5px;color:var(--pinkd);font-weight:800;display:block;margin-top:2px}
+  .cal .day .w{font-size:9px;color:var(--grnd);display:block}
+  .cal .day.today{outline:2px solid var(--acc)}
+  .cal .day.sel{outline:2px solid #111}
+  .cal .day.dim{opacity:.3}
   .grow{display:flex;align-items:flex-end;gap:5px;height:130px;padding:10px 4px 0}
   .gcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
-  .gcol .bar2{width:100%;max-width:26px;background:var(--orange2);border-radius:5px 5px 0 0;min-height:2px}
-  .gcol.over .bar2{background:#d33}
-  .gcol span{font-size:8.5px;color:#888}
-  .setrow{background:#fff;border-radius:12px;padding:12px;margin-bottom:8px;box-shadow:0 1px 3px rgba(6,78,33,.08)}
-  .setrow label{font-size:12px;font-weight:700;color:var(--green);display:block;margin-bottom:6px}
-  .setrow input[type=number]{width:110px;border:1.5px solid #e5d9b8;border-radius:8px;padding:8px;font-size:15px;background:var(--cream2)}
-  .setrow input[type=range]{width:100%;accent-color:var(--orange)}
-  .savebtn{background:var(--orange);color:#fff;border:none;border-radius:999px;padding:11px 0;width:100%;font-size:14px;font-weight:800;margin-top:4px}
-  .note{font-size:11px;opacity:.65;padding:8px 4px;line-height:1.6}
+  .gcol .bar2{width:100%;max-width:26px;background:var(--acc2);border-radius:5px 5px 0 0;min-height:2px}
+  .gcol.over .bar2{background:var(--pinkd)}
+  .gcol span{font-size:8.5px;color:var(--mut)}
+  .setrow{background:#fff;border-radius:14px;padding:14px;margin:0 12px 10px;box-shadow:0 1px 3px rgba(60,50,20,.06)}
+  .setrow label{font-size:12.5px;font-weight:700;display:block;margin-bottom:7px}
+  .setrow input[type=number]{width:110px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:15px}
+  .setrow input[type=range]{width:100%;accent-color:var(--acc)}
+  .savebtn{background:#111;color:#fff;border:none;border-radius:999px;padding:12px 0;width:calc(100% - 24px);margin:4px 12px;font-size:14px;font-weight:800}
+  .note{font-size:11px;color:var(--mut);padding:6px 16px;line-height:1.7}
 </style>
 </head>
 <body>
 <header>
   <img src="https://yukitchy.github.io/booking-trends-board/tabememo-logo-final/tabememo-lockup-2400.png" alt="食べメモ">
-  <span class="goalchip" id="goalchip">70.0 → 65kg</span>
+  <span class="chip" id="goalchip">70.0 → 65kg</span>
 </header>
 
 <div class="view on" id="v-diary">
@@ -86,113 +106,147 @@
     <div class="d"><b id="dlabel"></b><span id="dsub"></span></div>
     <button id="nextd">›</button>
   </div>
-  <div class="hero">
-    <div class="ringwrap">
-      <svg width="104" height="104"><circle cx="52" cy="52" r="45" fill="none" stroke="#2a6b3f" stroke-width="10"/><circle id="ring" cx="52" cy="52" r="45" fill="none" stroke="#FD5D01" stroke-width="10" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/></svg>
-      <div class="c"><b id="intake">0</b><span>kcal 摂取</span></div>
+  <div class="card">
+    <div class="hero">
+      <div class="rings">
+        <svg width="118" height="118">
+          <circle cx="59" cy="59" r="52" fill="none" stroke="#F7DEE4" stroke-width="9"/>
+          <circle id="r-in" cx="59" cy="59" r="52" fill="none" stroke="#F2B8C6" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+          <circle cx="59" cy="59" r="41" fill="none" stroke="#E2F0E2" stroke-width="9"/>
+          <circle id="r-bn" cx="59" cy="59" r="41" fill="none" stroke="#A9D6AC" stroke-width="9" stroke-linecap="round" stroke-dasharray="257.6" stroke-dashoffset="257.6"/>
+          <circle cx="59" cy="59" r="30" fill="none" stroke="#E1F0F5" stroke-width="9"/>
+          <circle id="r-sl" cx="59" cy="59" r="30" fill="none" stroke="#AED6E4" stroke-width="9" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5"/>
+        </svg>
+        <div class="c"><b id="ring-total">0</b><span id="ring-goal">/ 2,100 kcal</span></div>
+      </div>
+      <div class="hlist">
+        <div class="hrow"><span class="dot" style="background:var(--pinkd)"></span><span class="lb">摂取</span><span class="vl" id="h-in">0<small> kcal</small></span></div>
+        <div class="hrow"><span class="dot" style="background:#7BC47F"></span><span class="lb">消費（活動）</span><span class="vl" id="h-bn">0<small> kcal</small></span></div>
+        <div class="hrow"><span class="dot" style="background:var(--blud)"></span><span class="lb">睡眠</span><span class="vl" id="h-sl">未記録</span></div>
+      </div>
     </div>
-    <div class="herolist">
-      目標 <b id="goalk">2,100</b> kcal<br>
-      あと <b id="remain">0</b> kcal
-      <div class="bar"><i id="barfill" style="width:0%"></i></div>
-      消費 <b id="burn">0</b> kcal
+    <div class="sleeprow">
+      <label>睡眠時間（時間）</label><input type="number" id="in-sleep" inputmode="decimal" step="0.5" placeholder="6.5">
+      <button id="btn-sleep">睡眠を記録</button>
     </div>
   </div>
-  <section>
-    <h3>食事 <span class="sub" id="mealtotal"></span></h3>
-    <div id="meals"></div>
-  </section>
-  <section>
-    <h3>今日の記録</h3>
-    <div class="mini">
-      <div class="card"><label>消費カロリー（活動）</label><input type="number" id="in-burn" inputmode="numeric" placeholder="kcal"></div>
-      <div class="card"><label>体重（kg）</label><input type="number" id="in-weight" inputmode="decimal" step="0.1" placeholder="kg"></div>
-      <div class="card"><label>睡眠（時間）</label><input type="number" id="in-sleep" inputmode="decimal" step="0.5" placeholder="h"></div>
+
+  <h3>食事 <span class="sub">合計 <b id="mealtotal">0</b> kcal</span></h3>
+  <div id="meals"></div>
+
+  <h3>消費</h3>
+  <div class="card">
+    <div class="burntotal">合計 <b id="burn-total">0</b> kcal</div>
+    <hr class="rule">
+    <div id="burns"></div>
+    <div class="addrow">
+      <input class="nm" id="burn-name" placeholder="例：自転車ツアーガイド">
+      <input class="kc" id="burn-kcal" type="number" inputmode="numeric" placeholder="kcal">
+      <button id="burn-add">追加</button>
     </div>
-    <p class="note">入力すると自動で保存されます。この端末の中にだけ記録されます。</p>
-  </section>
+  </div>
+
+  <h3>体重</h3>
+  <div class="card">
+    <div class="wbig"><b id="w-val">—</b><span>kg</span><span id="w-diff"></span><input type="number" id="in-weight" inputmode="decimal" step="0.1" placeholder="記録"></div>
+    <p class="note" style="padding:8px 0 0">週1回くらいで大丈夫です。入力すると自動で保存されます。</p>
+  </div>
 </div>
 
 <div class="view" id="v-cal">
-  <section>
+  <div style="padding:12px 12px 0">
     <div class="calhead"><button id="prevm">‹</button><b id="mlabel"></b><button id="nextm">›</button></div>
     <div class="cal" id="calgrid"></div>
-    <p class="note">日をタップすると日記がその日に切り替わります。数字は摂取kcalと体重です。</p>
-  </section>
+    <p class="note" style="padding:10px 0">日をタップすると日記がその日に切り替わります。</p>
+  </div>
 </div>
 
 <div class="view" id="v-graph">
-  <section>
-    <h3>直近14日の摂取kcal</h3>
-    <div class="grow" id="bars"></div>
-    <p class="note">赤い棒は目標を超えた日です。</p>
-    <h3 style="margin-top:16px">体重の推移</h3>
-    <div id="wlist"></div>
-  </section>
+  <h3>直近14日の摂取kcal</h3>
+  <div class="card"><div class="grow" id="bars"></div><p class="note" style="padding:8px 0 0">赤い棒は目標を超えた日です。</p></div>
+  <h3>体重の推移</h3>
+  <div class="card" id="wlist"></div>
 </div>
 
 <div class="view" id="v-set">
-  <section>
-    <div class="setrow"><label>1日の摂取目標（kcal）</label><input type="number" id="set-goal" inputmode="numeric"><input type="range" id="set-goal-r" min="1200" max="3500" step="50"></div>
-    <div class="setrow"><label>目標体重（kg）</label><input type="number" id="set-tw" inputmode="decimal" step="0.1"></div>
-    <div class="setrow"><label>開始体重（kg）</label><input type="number" id="set-sw" inputmode="decimal" step="0.1"></div>
-    <button class="savebtn" id="save-set">保存する</button>
-    <p class="note">食べメモ — 食事の写真をMuseに送るとカロリーを推定して、ここの記録と合わせて1日の合計を返します。</p>
-  </section>
+  <h3>設定</h3>
+  <div class="setrow"><label>1日の摂取目標（kcal）</label><input type="number" id="set-goal" inputmode="numeric"><input type="range" id="set-goal-r" min="1200" max="3500" step="50"></div>
+  <div class="setrow"><label>目標体重（kg）</label><input type="number" id="set-tw" inputmode="decimal" step="0.1"></div>
+  <div class="setrow"><label>開始体重（kg）</label><input type="number" id="set-sw" inputmode="decimal" step="0.1"></div>
+  <button class="savebtn" id="save-set">保存する</button>
+  <p class="note">記録はこの端末の中にだけ保存されます。食事の写真をClaudeに送ると、カロリーを推定して1日の合計とアドバイスを返します。</p>
 </div>
 
 <nav class="tabbar">
-  <button data-v="v-diary" class="on">日記</button>
-  <button data-v="v-cal">カレンダー</button>
+  <button data-v="v-diary" class="on"><span class="ic">▤</span>日記</button>
+  <button data-v="v-cal"><span class="ic">▦</span>カレンダー</button>
   <button class="plus" id="quickplus">＋</button>
-  <button data-v="v-graph">グラフ</button>
-  <button data-v="v-set">設定</button>
+  <button data-v="v-graph"><span class="ic">↗</span>グラフ</button>
+  <button data-v="v-set"><span class="ic">⚙</span>設定</button>
 </nav>
-
 <script>
 const SLOTS=["朝","昼","夜","間食","飲酒"];
-const KEY="tabememo-v1";
+const KEY="tabememo-v2";
+const DINNER_1130="img/20261130-dinner.jpg";
 const seed={
  settings:{goal:2100,targetW:65,startW:70},
  days:{
-  "2026-11-29":{meals:{"朝":[{n:"モーニングプレート＋パン盛り合わせ＋ラテ（THE STANDARD BAKERS）",k:1100}],"昼":[{n:"牡蠣広島焼き（そば入り・チーズがけ）",k:900}],"夜":[{n:"サラダチキン ケイジャン",k:145},{n:"味付き半熟ゆでたまご",k:65},{n:"オイコス ブルーベリー",k:90}],"間食":[],"飲酒":[]},burn:708,weight:70.0,sleep:null},
-  "2026-11-30":{meals:{"朝":[{n:"モーニングセット（Vie de France）",k:450}],"昼":[{n:"スシロー（握り・ポテト・ミルクレープ）",k:870}],"夜":[{n:"納豆豆腐",k:200},{n:"めかぶパック",k:10},{n:"出汁スープ（卵＋わかめ）",k:90}],"間食":[],"飲酒":[]},burn:null,weight:null,sleep:null}
+  "2026-11-29":{meals:{"朝":[{n:"モーニングプレート＋パン盛り合わせ＋ラテ（THE STANDARD BAKERS）",k:1100}],"昼":[{n:"牡蠣広島焼き（そば入り・チーズがけ）",k:900}],"夜":[{n:"サラダチキン ケイジャン",k:145},{n:"味付き半熟ゆでたまご",k:65},{n:"オイコス ブルーベリー",k:90}],"間食":[],"飲酒":[]},photos:{},burns:[{n:"自転車ツアーガイド",k:708}],weight:70.0,sleep:null},
+  "2026-11-30":{meals:{"朝":[{n:"モーニングセット（Vie de France）",k:450}],"昼":[{n:"スシロー（握り・ポテト・ミルクレープ）",k:870}],"夜":[{n:"納豆豆腐",k:200},{n:"めかぶパック",k:10},{n:"出汁スープ（卵＋わかめ）",k:90}],"間食":[],"飲酒":[]},photos:{"夜":DINNER_1130},burns:[],weight:null,sleep:null}
  }};
 let db;
 try{ db=JSON.parse(localStorage.getItem(KEY))||seed; }catch(e){ db=seed; }
 if(!db.settings) db=seed;
-function save(){ localStorage.setItem(KEY,JSON.stringify(db)); }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(db)); }catch(e){} }
 const fmt=n=>Math.round(n).toLocaleString("ja-JP");
 function dstr(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 let cur=new Date(); cur.setHours(0,0,0,0);
 let calCur=new Date(); calCur.setDate(1);
-function day(){ const k=dstr(cur); if(!db.days[k]) db.days[k]={meals:{"朝":[],"昼":[],"夜":[],"間食":[],"飲酒":[]},burn:null,weight:null,sleep:null}; for(const s of SLOTS) if(!db.days[k].meals[s]) db.days[k].meals[s]=[]; return db.days[k]; }
+function day(){ const k=dstr(cur); if(!db.days[k]) db.days[k]={meals:{"朝":[],"昼":[],"夜":[],"間食":[],"飲酒":[]},photos:{},burns:[],weight:null,sleep:null}; const d=db.days[k]; for(const s of SLOTS) if(!d.meals[s]) d.meals[s]=[]; if(!d.photos) d.photos={}; if(!d.burns) d.burns=[]; return d; }
 function total(d){ let t=0; for(const s of SLOTS) for(const e of (d.meals[s]||[])) t+=+e.k||0; return t; }
+function burnTotal(d){ return (d.burns||[]).reduce((a,e)=>a+(+e.k||0),0); }
 const WD=["日","月","火","水","木","金","土"];
 function render(){
-  const d=day(), t=total(d), g=db.settings.goal;
+  const d=day(), t=total(d), bn=burnTotal(d), g=db.settings.goal;
   document.getElementById("dlabel").textContent=(cur.getMonth()+1)+"月"+cur.getDate()+"日（"+WD[cur.getDay()]+"）";
   document.getElementById("dsub").textContent=cur.getFullYear()+"年";
-  document.getElementById("intake").textContent=fmt(t);
-  document.getElementById("goalk").textContent=fmt(g);
-  document.getElementById("remain").textContent=fmt(g-t);
-  document.getElementById("burn").textContent=d.burn?fmt(d.burn):"—";
-  document.getElementById("ring").style.strokeDashoffset=282.7*(1-Math.min(t/g,1));
-  document.getElementById("barfill").style.width=Math.min(t/g*100,100)+"%";
-  document.getElementById("mealtotal").textContent="合計 "+fmt(t)+" kcal";
+  document.getElementById("ring-total").textContent=fmt(t);
+  document.getElementById("ring-goal").textContent="/ "+fmt(g)+" kcal";
+  document.getElementById("r-in").style.strokeDashoffset=326.7*(1-Math.min(t/g,1));
+  document.getElementById("r-bn").style.strokeDashoffset=257.6*(1-Math.min(bn/1000,1));
+  document.getElementById("r-sl").style.strokeDashoffset=188.5*(1-Math.min((d.sleep||0)/8,1));
+  document.getElementById("h-in").innerHTML=fmt(t)+"<small> kcal</small>";
+  document.getElementById("h-bn").innerHTML=fmt(bn)+"<small> kcal</small>";
+  document.getElementById("h-sl").textContent=d.sleep?d.sleep+" 時間":"未記録";
+  document.getElementById("mealtotal").textContent=fmt(t);
   const lastW=latestWeight();
   document.getElementById("goalchip").textContent=(lastW?lastW:db.settings.startW)+" → "+db.settings.targetW+"kg";
   const wrap=document.getElementById("meals"); wrap.innerHTML="";
   for(const s of SLOTS){
-    const items=d.meals[s], sub=items.reduce((a,e)=>a+(+e.k||0),0);
+    const items=d.meals[s], sub=items.reduce((a,e)=>a+(+e.k||0),0), photo=d.photos[s];
     const div=document.createElement("div"); div.className="meal";
-    div.innerHTML='<div class="slot"><span>'+s+'</span><span class="k">'+fmt(sub)+' kcal</span></div>';
+    const band=document.createElement("div"); band.className="band";
+    if(photo) band.style.backgroundImage="url('"+photo+"')";
+    band.innerHTML='<div class="shade"></div><label class="ph">写真<input type="file" accept="image/*" style="display:none"></label><span class="slot">'+s+'</span><span class="sk">'+fmt(sub)+' kcal</span><span class="pm"><button data-pm="-100">−100</button><button data-pm="100">＋100</button></span>';
+    band.querySelector("input[type=file]").onchange=ev=>{
+      const f=ev.target.files[0]; if(!f) return;
+      const r=new FileReader(); r.onload=()=>{ d.photos[s]=r.result; save(); render(); }; r.readAsDataURL(f);
+    };
+    band.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{
+      const v=+b.dataset.pm;
+      if(items.length){ items[items.length-1].k=Math.max(0,(+items[items.length-1].k||0)+v); }
+      else if(v>0){ items.push({n:"（手入力）",k:v}); }
+      save(); render();
+    });
+    div.appendChild(band);
+    const body=document.createElement("div"); body.className="body";
     items.forEach((e,i)=>{
       const row=document.createElement("div"); row.className="entry";
-      row.innerHTML="<span></span><span>"+fmt(e.k)+" kcal <button class='x'>✕</button></span>";
-      row.querySelector("span").textContent=e.n;
-      row.querySelector(".x").onclick=()=>{ items.splice(i,1); save(); render(); };
-      div.appendChild(row);
+      const nm=document.createElement("span"); nm.textContent=e.n;
+      const rt=document.createElement("span"); rt.innerHTML=fmt(e.k)+" kcal ";
+      const x=document.createElement("button"); x.className="x"; x.textContent="✕";
+      x.onclick=()=>{ items.splice(i,1); save(); render(); };
+      rt.appendChild(x); row.appendChild(nm); row.appendChild(rt); body.appendChild(row);
     });
     const ar=document.createElement("div"); ar.className="addrow";
     ar.innerHTML='<input class="nm" placeholder="食べたもの"><input class="kc" type="number" inputmode="numeric" placeholder="kcal"><button>追加</button>';
@@ -200,13 +254,24 @@ function render(){
       const n=ar.querySelector(".nm").value.trim(), k=+ar.querySelector(".kc").value;
       if(n&&k>0){ items.push({n,k}); save(); render(); }
     };
-    div.appendChild(ar); wrap.appendChild(div);
+    body.appendChild(ar); div.appendChild(body); wrap.appendChild(div);
   }
-  const ib=document.getElementById("in-burn"), iw=document.getElementById("in-weight"), is=document.getElementById("in-sleep");
-  ib.value=d.burn??""; iw.value=d.weight??""; is.value=d.sleep??"";
-  ib.onchange=()=>{ d.burn=ib.value?+ib.value:null; save(); render(); };
+  document.getElementById("burn-total").textContent=fmt(bn);
+  const bw=document.getElementById("burns"); bw.innerHTML="";
+  d.burns.forEach((e,i)=>{
+    const row=document.createElement("div"); row.className="entry";
+    const nm=document.createElement("span"); nm.textContent=e.n;
+    const rt=document.createElement("span"); rt.innerHTML=fmt(e.k)+" kcal ";
+    const x=document.createElement("button"); x.className="x"; x.textContent="✕";
+    x.onclick=()=>{ d.burns.splice(i,1); save(); render(); };
+    rt.appendChild(x); row.appendChild(nm); row.appendChild(rt); bw.appendChild(row);
+  });
+  const wv=document.getElementById("w-val"); wv.textContent=d.weight?d.weight:"—";
+  document.getElementById("w-diff").textContent=d.weight?("開始から "+(d.weight-db.settings.startW).toFixed(1)+" kg"):"";
+  const iw=document.getElementById("in-weight"); iw.value=d.weight??"";
   iw.onchange=()=>{ d.weight=iw.value?+iw.value:null; save(); render(); };
-  is.onchange=()=>{ d.sleep=is.value?+is.value:null; save(); };
+  const is=document.getElementById("in-sleep"); is.value=d.sleep??"";
+  document.getElementById("btn-sleep").onclick=()=>{ d.sleep=is.value?+is.value:null; save(); render(); };
   renderCal(); renderGraph();
 }
 function latestWeight(){ const ks=Object.keys(db.days).sort(); for(let i=ks.length-1;i>=0;i--){ if(db.days[ks[i]].weight) return db.days[ks[i]].weight; } return null; }
@@ -237,7 +302,7 @@ function renderGraph(){
   }
   const wl=document.getElementById("wlist");
   const rows=Object.keys(db.days).sort().filter(k=>db.days[k].weight).map(k=>'<div class="entry"><span>'+k+'</span><span>'+db.days[k].weight+' kg</span></div>').join("");
-  wl.innerHTML=rows||'<p class="note">まだ体重の記録がありません。</p>';
+  wl.innerHTML=rows||'<p class="note" style="padding:4px 0">まだ体重の記録がありません。</p>';
 }
 function switchView(id){
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));
@@ -250,6 +315,10 @@ document.getElementById("prevd").onclick=()=>{ cur.setDate(cur.getDate()-1); ren
 document.getElementById("nextd").onclick=()=>{ cur.setDate(cur.getDate()+1); render(); };
 document.getElementById("prevm").onclick=()=>{ calCur.setMonth(calCur.getMonth()-1); renderCal(); };
 document.getElementById("nextm").onclick=()=>{ calCur.setMonth(calCur.getMonth()+1); renderCal(); };
+document.getElementById("burn-add").onclick=()=>{
+  const n=document.getElementById("burn-name").value.trim(), k=+document.getElementById("burn-kcal").value;
+  if(n&&k>0){ day().burns.push({n,k}); save(); render(); }
+};
 const sg=document.getElementById("set-goal"), sgr=document.getElementById("set-goal-r");
 sg.value=db.settings.goal; sgr.value=db.settings.goal;
 sg.oninput=()=>sgr.value=sg.value; sgr.oninput=()=>sg.value=sgr.value;
