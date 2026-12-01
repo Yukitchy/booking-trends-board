@@ -156,6 +156,7 @@ const fmt=n=>Math.round(n).toLocaleString("ja-JP");
 function dstr(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 let cur=new Date(); cur.setHours(0,0,0,0);
 let calCur=new Date(); calCur.setDate(1);
+let openSlots=new Set();
 function day(){ const k=dstr(cur); if(!db.days[k]) db.days[k]={meals:{"朝":[],"昼":[],"夜":[],"間食":[],"飲酒":[]},photos:{},places:{},burns:[],weight:null,sleep:null}; const d=db.days[k]; for(const s of SLOTS) if(!d.meals[s]) d.meals[s]=[]; if(!d.photos) d.photos={}; if(!d.places) d.places={}; if(!d.burns) d.burns=[]; return d; }
 function total(d){ let t=0; for(const s of SLOTS) for(const e of (d.meals[s]||[])) t+=+e.k||0; return t; }
 function burnTotal(d){ return (d.burns||[]).reduce((a,e)=>a+(+e.k||0),0); }
@@ -198,6 +199,18 @@ function render(){
   let first=true;
   for(const s of SLOTS){
     const items=d.meals[s], sub=items.reduce((a,e)=>a+(+e.k||0),0), photo=d.photos[s], place=d.places[s]||"";
+    if(!items.length && !photo && !openSlots.has(s)){
+      const chip=document.createElement("button"); chip.className="hrow"+(first?" first":"");
+      chip.innerHTML="<b style='color:var(--mut)'>＋ "+s+"を記録</b>";
+      chip.onclick=()=>{
+        openSlots.add(s); render();
+        const inp=document.querySelector('#meals .es[data-slot="'+s+'"] .addrow .nm');
+        if(inp){ inp.scrollIntoView({block:"center"}); inp.focus(); }
+      };
+      card.appendChild(chip);
+      first=false;
+      continue;
+    }
     if(photo){
       const band=document.createElement("div"); band.className="band";
       band.style.backgroundImage="url('"+photo+"')";
@@ -216,7 +229,7 @@ function render(){
       if(items.length) card.appendChild(up);
     }
     first=false;
-    const es=document.createElement("div"); es.className="es";
+    const es=document.createElement("div"); es.className="es"; es.dataset.slot=s;
     items.forEach((e,i)=>es.appendChild(entryRow(e,i,items)));
     es.appendChild(addRow(items));
     card.appendChild(es);
@@ -251,7 +264,7 @@ function renderCal(){
     const k=dstr(new Date(y,m,dd)), rec=db.days[k];
     const e=document.createElement("div"); e.className="day"+(k===todayK?" today":"")+(k===curK?" sel":"");
     e.innerHTML=dd+(rec&&total(rec)?'<span class="k">'+fmt(total(rec))+'</span>':"")+(rec&&rec.weight?'<span class="w">'+rec.weight+'kg</span>':"");
-    e.onclick=()=>{ cur=new Date(y,m,dd); switchView("v-diary"); render(); };
+    e.onclick=()=>{ cur=new Date(y,m,dd); openSlots=new Set(); switchView("v-diary"); render(); };
     g.appendChild(e);
   }
 }
@@ -274,11 +287,17 @@ function switchView(id){
   window.scrollTo(0,0);
 }
 document.querySelectorAll(".tabbar button[data-v]").forEach(b=>b.onclick=()=>switchView(b.dataset.v));
-function focusAdd(){ switchView("v-diary"); const inp=document.querySelector("#meals .addrow .nm"); if(inp){ inp.scrollIntoView({block:"center"}); inp.focus(); } }
+function focusAdd(){
+  switchView("v-diary");
+  const inp=document.querySelector("#meals .es[data-slot] .addrow .nm");
+  if(inp){ inp.scrollIntoView({block:"center"}); inp.focus(); return; }
+  const chip=document.querySelector("#meals .hrow");
+  if(chip) chip.click();
+}
 document.getElementById("quickplus").onclick=focusAdd;
 document.getElementById("addmeal").onclick=focusAdd;
-document.getElementById("prevd").onclick=()=>{ cur.setDate(cur.getDate()-1); render(); };
-document.getElementById("nextd").onclick=()=>{ cur.setDate(cur.getDate()+1); render(); };
+document.getElementById("prevd").onclick=()=>{ cur.setDate(cur.getDate()-1); openSlots=new Set(); render(); };
+document.getElementById("nextd").onclick=()=>{ cur.setDate(cur.getDate()+1); openSlots=new Set(); render(); };
 document.getElementById("prevm").onclick=()=>{ calCur.setMonth(calCur.getMonth()-1); renderCal(); };
 document.getElementById("nextm").onclick=()=>{ calCur.setMonth(calCur.getMonth()+1); renderCal(); };
 const sg=document.getElementById("set-goal"), sgr=document.getElementById("set-goal-r");
@@ -295,7 +314,7 @@ document.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true}
 document.addEventListener("touchend",e=>{
   if(tx===null||!document.getElementById("v-diary").classList.contains("on")) return;
   const dx=e.changedTouches[0].clientX-tx;
-  if(Math.abs(dx)>70){ cur.setDate(cur.getDate()+(dx<0?1:-1)); render(); }
+  if(Math.abs(dx)>70){ cur.setDate(cur.getDate()+(dx<0?1:-1)); openSlots=new Set(); render(); }
   tx=null;
 },{passive:true});
 render();
