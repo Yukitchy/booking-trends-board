@@ -944,18 +944,23 @@ function fillLatLng(pos){
 if (!pos) return;
 document.getElementById('f-lat').value = Math.round(pos.lat*1e6)/1e6;
 document.getElementById('f-lng').value = Math.round(pos.lng*1e6)/1e6;
-guessPlaces(pos.lat, pos.lng);
+return guessPlaces(pos.lat, pos.lng);
 }
 function overpassFetch(q){
-var eps = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
-function attempt(i){
-return fetch(eps[i] + '?data=' + encodeURIComponent(q)).then(function(r){
-if (!r.ok && i + 1 < eps.length) return attempt(i + 1);
+var eps = ['https://overpass.osm.jp/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+async function attempt(i){
+var controller = new AbortController();
+var timer = setTimeout(function(){ controller.abort(); }, 12000);
+try {
+var r = await fetch(eps[i], {method: 'POST', body: q, signal: controller.signal});
+if (!r.ok) throw new Error('HTTP ' + r.status);
 return r;
-}).catch(function(e){
-if (i + 1 < eps.length) return attempt(i + 1);
-throw e;
-});
+} catch(e){
+if (i + 1 >= eps.length) throw e;
+} finally {
+clearTimeout(timer);
+}
+return attempt(i + 1);
 }
 return attempt(0);
 }
@@ -967,8 +972,8 @@ if (!row) return;
 row.hidden = false;
 chips.innerHTML = '';
 st.textContent = '近くの場所を推測中…';
-var q = '[out:json][timeout:25];(node["amenity"~"^(cafe|restaurant|fast_food|bar|pub|food_court)$"]["name"](around:150,' + lat + ',' + lng + ');node["shop"]["name"](around:150,' + lat + ',' + lng + ');node["tourism"~"^(hotel|hostel)$"]["name"](around:150,' + lat + ',' + lng + ');way["amenity"~"^(cafe|restaurant|fast_food|bar|pub|food_court)$"]["name"](around:150,' + lat + ',' + lng + '););out center 40;';
-overpassFetch(q)
+var q = '[out:json][timeout:15];(node["amenity"~"^(cafe|restaurant|fast_food|bar|pub|food_court)$"]["name"](around:150,' + lat + ',' + lng + ');node["shop"]["name"](around:150,' + lat + ',' + lng + ');node["tourism"~"^(hotel|hostel)$"]["name"](around:150,' + lat + ',' + lng + ');way["amenity"~"^(cafe|restaurant|fast_food|bar|pub|food_court)$"]["name"](around:150,' + lat + ',' + lng + '););out center 40;';
+var guessing = overpassFetch(q)
 .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
 .then(function(j){
 var seen = {}, list = [];
@@ -1007,6 +1012,7 @@ var areaEl = document.getElementById('f-area');
 if (area && areaEl && !areaEl.value) areaEl.value = area;
 })
 .catch(function(){});
+return guessing;
 }
 function openForm(){
 panel.hidden = false;
@@ -1032,11 +1038,22 @@ document.getElementById('f-fold-toggle').addEventListener('click', function(){
   this.querySelector('.ft-label').textContent = opening ? '任意項目をとじる' : '任意項目をひらく';
   this.querySelector('.ft-arrow').textContent = opening ? '△' : '▽';
 });
-document.getElementById('f-guess').addEventListener('click', function(){
+document.getElementById('f-guess').addEventListener('click', async function(){
+var button = this;
+if (button.disabled) return;
+button.disabled = true;
+try {
 var lat = parseFloat(document.getElementById('f-lat').value);
 var lng = parseFloat(document.getElementById('f-lng').value);
-if (isNaN(lat) || isNaN(lng)){ locate(function(pos){ fillLatLng(pos);}); return; }
-guessPlaces(lat, lng);
+if (isNaN(lat) || isNaN(lng)){
+if (!navigator.geolocation){ locate(); return; }
+await new Promise(function(resolve){ locate(function(pos){ resolve(fillLatLng(pos)); }); });
+return;
+}
+await guessPlaces(lat, lng);
+} finally {
+button.disabled = false;
+}
 });
 
 // URLパラメータで事前入力（iOSショートカットのワンタップ登録用）: ?add=1&ssid=..&lat=..&lng=..&name=..
