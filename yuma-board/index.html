@@ -382,11 +382,11 @@ dialog .ok,dialog .cancel{border-radius:8px}
 .tabs button{border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:#f3eee8;color:var(--sub);margin-bottom:-1px}
 .tabs button:hover{background:#ece6df;color:var(--ink)}
 .tabs button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--bg)}
-/* 2026-10-02 リンク集: 高さ32pxの札（スマホは押す所44px） */
-.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;line-height:1}
-.links a{display:inline-flex;align-items:center;height:32px;padding:0 12px;margin:0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:var(--f1);line-height:1;white-space:nowrap}
+/* 2026-12-01 リンク集: 案3配置（2列グリッドで幅統一） */
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0;max-width:560px}
+.links a{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:var(--f1);line-height:1.45;white-space:normal}
 .links a:hover{border-color:var(--ink);color:var(--ink)}
-@media(max-width:900px){.links a{height:44px}}
+@media(max-width:900px){.links{max-width:none}.links a{min-height:44px;display:flex;align-items:center}}
 .bk{white-space:nowrap}
 /* ===== 周回1: 面の扱いと階層（枠線＋影をやめて温かい面に／数字を主役に／頭を大きく／最小13px） ===== */
 :root{--f1:13px}
@@ -452,11 +452,12 @@ body{background:var(--bg)}
 .hero+.head img{border:4px solid var(--bg);box-shadow:0 10px 28px rgba(10,27,51,.22)}
 .hero+.head .who{padding-top:60px}
 .hero .h0 figcaption{top:0;bottom:auto;padding:10px 14px 28px;background:linear-gradient(rgba(10,27,51,.62),transparent)}
-/* サムネつきリンク */
-.lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:16px;margin:24px 0 0}
-.lcard{display:block;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.5}
-.lcard img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;transition:transform .25s var(--ease),box-shadow .25s}
-.lcard:hover img{transform:translateY(-3px);box-shadow:0 10px 22px rgba(10,27,51,.18)}
+/* サムネつきリンク（2026-12-01 案3配置: 単独の帯カード） */
+.lcards{display:flex;flex-direction:column;gap:12px;margin:20px 0 0;max-width:560px}
+.lcard{display:block;text-decoration:none;color:var(--ink);font-size:13px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.lcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .25s var(--ease)}
+.lcard span{display:block;padding:8px 12px;font-weight:700;line-height:1.5}
+.lcard:hover img{transform:scale(1.02)}
 .lcard:hover span{color:var(--copper)}
 /* 最近の動画 */
 .vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -469,7 +470,7 @@ body{background:var(--bg)}
   .hero{grid-template-columns:2fr 1fr;grid-template-rows:96px 96px}.hero .h3,.hero .h4{display:none}
   .hero+.head{margin-top:-40px;padding-left:12px}.hero .h0 figcaption{padding-left:12px;top:0;bottom:auto;background:linear-gradient(rgba(10,27,51,.6),transparent);padding:8px 12px 24px}
   .vids{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero+.head .who{padding-top:40px}.lcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}}
+  .hero+.head .who{padding-top:40px}.lcards{max-width:none}}
 @media(prefers-reduced-motion:reduce){.hero img,.lcard img,.vid img{transition:none}}
 .feature{grid-column:1/-1;border:2px solid var(--red)!important;background:var(--card)!important}
 .feature h2{color:var(--red)!important;font-size:var(--f2)}
