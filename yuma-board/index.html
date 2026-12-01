@@ -472,20 +472,13 @@ body{background:var(--bg)}
   .vids{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero+.head .who{padding-top:40px}.lcards{max-width:none}}
 @media(prefers-reduced-motion:reduce){.hero img,.lcard img,.vid img{transition:none}}
-.feature{grid-column:1/-1;border:2px solid var(--red)!important;background:var(--card)!important}
-.feature h2{color:var(--red)!important;font-size:var(--f2)}
-.feature .fdesc{margin:0 0 10px;line-height:1.8}
-.feature .fsteps{margin:0 0 14px;padding-left:1.4em;line-height:1.8}
-.feature .fbtns{display:flex;flex-wrap:wrap;gap:12px}
-.feature .fbtns a{flex:1 1 240px;display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none}
-.feature .fbtns a b{font-size:17px}
-.feature .fbtns a small{opacity:.9;line-height:1.5}
 .neta .nlead{margin:0 0 18px;color:var(--sub)}
 .neta .ngrid{display:flex;flex-direction:column;gap:26px}
 .neta .ncol b{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:19px;font-weight:700;color:var(--ink)}
 .neta .ncol b::before{content:"";width:6px;height:1.1em;border-radius:3px;background:var(--red)}
 .neta .ncol ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .neta .ncol li{margin:0;padding:16px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);box-shadow:0 2px 6px rgba(37,34,30,.06);font-size:16px;line-height:1.7;font-weight:600;color:var(--ink)}
+.neta .ncol li .follow{display:block;margin-top:8px;padding-left:10px;border-left:2px solid var(--line);font-size:14px;font-weight:400;color:var(--sub)}
 @media (max-width:600px){.neta .ncol ul{grid-template-columns:1fr}}
 </style>
 </head>
@@ -585,9 +578,10 @@ function headView(g){
 // ---- タブ2: 収録 ----
 function recTab(g){
   return `<div class="grid">
-    ${(g.neta||[]).length?box('c12 neta','聞けそうなこと（ネタ出し）',`<p class="nlead">順番も時間も決めていません。話の流れで拾えそうなものから。</p><div class="ngrid">${g.neta.map(n=>`<div class="ncol"><b>${esc(n.theme)}</b><ul>${n.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>`).join('')}</div>`,g.neta.reduce((a,n)=>a+n.qs.length,0)+'問'):''}
+    ${(g.neta||[]).length?box('c12 neta','質問内容（インタビュー項目）',`<p class="nlead">順番も時間も決めていません。話の流れで拾えそうなものから。</p><div class="ngrid">${g.neta.map(n=>`<div class="ncol"><b>${esc(n.theme)}</b><ul>${n.items.map(it=>`<li>${esc(it.q)}${it.follow?`<span class="follow">深掘り: ${esc(it.follow)}</span>`:''}</li>`).join('')}</ul></div>`).join('')}</div>`,g.neta.reduce((a,n)=>a+n.items.length,0)+'問'):''}
     ${!(g.neta||[]).length&&g.script&&g.script.length?box('c7 script','進行（40分の型）',g.script.map(s=>`<div class="row"><div class="t">${esc(s.time)}</div><div><b>${esc(s.title)}</b><span>${esc(s.desc)}</span></div></div>`).join('')):''}
     ${!(g.neta||[]).length&&g.questions&&g.questions.length?box('c5','聞き手カンペ（ユウキ）',`<ul class="kanpe">${g.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`):''}
+    ${box('c12','下調べ（質問づくりの材料）',edList('research',g.research,'1行に1つ'))}
     ${box('c6','こちらで分かっていること',edList('known',g.known,'1行に1つ'))}
     ${((g.memo||[]).length||editing)?box('c6','狙いどころ（ユウキ・ヨシさん用）',edList('memo',g.memo,'1行に1つ')):''}
     ${box('c12','参考資料（スクショ・写真）',refsView(g.refs))}
@@ -753,7 +747,7 @@ function render(){
   <div class="editbar">手入力モードです。点線の枠をクリックして直接書けます。リストの枠は「1行＝1項目」。書いたそばからこのブラウザに保存されます。</div>
   ${headView(g)}
   <nav class="tabs">${TABS.filter(([k])=>k!=='voice'||(g.feedback||[]).length||tab==='voice').map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="setTab('${k}')">${t}${badge[k]?`<small>${badge[k]}</small>`:''}</button>`).join('')}</nav>
-  ${tab==='rec'?recTab(g):tab==='voice'?`<div class="grid">${box('c12','ツアー後ヒアリング（ゲストに聞いたこと）',(g.feedback||[]).length?feedbackView(g):`<p class="empty">まだなし。フォームの回答がここに入る</p>`,(g.feedback||[]).length?`${g.feedback.length}回`:'')}</div>`:afterTab(g)}`;
+  ${tab==='rec'?recTab(g):tab==='voice'?`<div class="grid">${box('c12','収録後にもらった声',(g.feedback||[]).length?feedbackView(g):`<p class="empty">まだなし。収録後にもらった反応がここに入る</p>`,(g.feedback||[]).length?`${g.feedback.length}回`:'')}</div>`:afterTab(g)}`;
 
   if(editing) document.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('blur',commit));
   document.querySelectorAll('[data-ref]').forEach(el=>el.addEventListener('blur',()=>{
@@ -790,15 +784,8 @@ function commit(){
       while(g[k].length<=i) g[k].push({});
       g[k][i]={...(k==='after'?(AFTER[i]||{}):{}),...g[k][i],[a[3]]:v}; return;
     }
-    const m=path.match(/^issues\.(\d+)\.(t|detail)$/);
-    if(m){
-      g.issues=g.issues?g.issues.map(x=>({...x})):[];
-      while(g.issues.length<=+m[1]) g.issues.push({t:'',detail:''});
-      g.issues[+m[1]][m[2]]=v; return;
-    }
     g[path]=v;
   });
-  if(g.issues) g.issues=g.issues.filter(x=>x.t||x.detail);
   ['homework','timeline','metrics'].forEach(k=>{ if(g[k]) g[k]=g[k].filter(x=>Object.values(x).some(v=>v===true||(typeof v==='string'&&v.trim()))); });
   persist(g);
 }
@@ -855,7 +842,7 @@ document.addEventListener('click',e=>document.querySelectorAll('details.fold[ope
 document.getElementById('edit').onclick=()=>{ if(editing) commit(); editing=!editing; render(); };
 document.getElementById('addg').onclick=()=>{
   const nick=prompt('ゲストの呼び名は？'); if(!nick) return;
-  const g={id:nick+'-'+Date.now(),nick,name:'',issues:[],known:[],memo:[],links:[],refs:[],status:'収録前'};
+  const g={id:nick+'-'+Date.now(),nick,name:'',known:[],memo:[],links:[],refs:[],status:'収録前'};
   const s=load(); s.push(g); save(s);
   all=merged(); cur=all.length-1; tab='rec'; editing=true; render();
 };
