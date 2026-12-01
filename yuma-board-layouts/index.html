@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yumaボード・予習タブ上部 レイアウト5案</title>
+<style>
+:root{--red:#C9521A;--ink:#2b2420;--sub:#75685d;--line:#e8ddcf;--bg:#f3ece1;--accent:#fdeee3;
+  --f1:12px;--f2:13.5px;--f3:15px;--f4:20px}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e2d4;color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.7;font-feature-settings:"palt";padding:32px 16px 80px}
+h1{font-size:18px;margin:0 0 4px}
+.lede{color:var(--sub);font-size:var(--f2);margin:0 0 28px;max-width:640px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(390px,1fr));gap:28px;max-width:1300px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card h2{font-size:var(--f3);margin:0;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.card h2 b{display:block;font-size:16px;margin-bottom:2px}
+.card h2 span{color:var(--sub);font-weight:500;font-size:var(--f1)}
+.phone{width:390px;max-width:100%;margin:0 auto;background:var(--bg);padding:20px 16px 28px}
+
+/* ---- 共通パーツ（badge） ---- */
+.badge{display:inline-flex;align-items:center;font-size:var(--f1);font-weight:700;padding:4px 10px;border-radius:999px;background:var(--red);color:#fff}
+
+/* ================= V1: statカード 2列グリッド ================= */
+.v1-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.v1-stats .full{grid-column:1/-1}
+.v1-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.v1-stat .k{font-size:var(--f1);color:var(--sub);margin-bottom:4px}
+.v1-stat .v{font-size:var(--f2);font-weight:700;line-height:1.5}
+.v1-media{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;text-decoration:none;color:var(--ink)}
+.v1-media img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+.v1-media b{font-size:var(--f2);display:block}
+.v1-media small{color:var(--sub);font-size:var(--f1)}
+.v1-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.v1-links a{font-size:var(--f1);padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;white-space:normal;max-width:100%}
+
+/* ================= V2: メディア＋リンクを一体化したタイル行 ================= */
+.v2-info{margin:14px 0 0;font-size:var(--f2);color:var(--sub);display:flex;flex-direction:column;gap:4px}
+.v2-info b{color:var(--ink);font-weight:700}
+.v2-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:14px}
+.v2-tile{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;text-decoration:none;color:var(--ink)}
+.v2-tile .ic{width:100%;aspect-ratio:1/1;border-radius:14px;background:#fff;border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:20px}
+.v2-tile .ic img{width:100%;height:100%;object-fit:cover}
+.v2-tile span{font-size:10.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ================= V3: リンクは2列グリッドで幅統一 ================= */
+.v3-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.v3-chips .chip{font-size:var(--f1);padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;white-space:normal;line-height:1.5}
+.v3-media{display:block;margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink)}
+.v3-media img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.v3-media .cap{padding:8px 12px;font-size:var(--f2);font-weight:700}
+.v3-linkgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.v3-linkgrid a{display:block;font-size:var(--f1);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);text-decoration:none;line-height:1.45}
+
+/* ================= V4: 情報はラベル＋値の表形式 ================= */
+.v4-table{margin:14px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.v4-row{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
+.v4-row:first-child{border-top:0}
+.v4-row .k{font-size:var(--f1);color:var(--sub);font-weight:700;padding-top:2px}
+.v4-row .v{font-size:var(--f1);line-height:1.6}
+.v4-media{display:flex;gap:10px;align-items:center;margin-top:10px}
+.v4-media img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+.v4-media b{font-size:var(--f2);display:block}
+.v4-linklist{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.v4-linklist a{display:block;font-size:var(--f1);padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);text-decoration:none}
+
+/* ================= V5: 箱で分割（見出しつきセクション） ================= */
+.v5-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.v5-box:first-of-type{margin-top:14px}
+.v5-box h3{margin:0 0 8px;font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:.08em}
+.v5-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:var(--f1)}
+.v5-list b{font-weight:700}
+.v5-media{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink)}
+.v5-media img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:0 0 auto}
+.v5-media span{font-size:var(--f1);font-weight:700}
+.v5-chips{display:flex;flex-wrap:wrap;gap:6px}
+.v5-chips a{font-size:var(--f1);padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);text-decoration:none;white-space:normal}
+</style>
+</head>
+<body>
+<h1>Yumaボード「予習」タブ上部 — 配置5案</h1>
+<p class="lede">内容は全案同じ（収録前12/3バッジ／エリア・年数・集客の3情報／JWGインタビュー投稿サムネ／リンク6個）。配置の考え方だけを変えています。幅はスマホ実機と同じ390px。本番 yuma-board には触っていません。</p>
+
+<div class="board">
+
+<div class="card">
+<h2><b>案1: statカード化（2列グリッド）</b><span>3情報を2列のカードに。長文は折り返し、3つめは全幅</span></h2>
+<div class="phone">
+  <span class="badge">収録前 12/3</span>
+  <div class="v1-stats">
+    <div class="v1-stat"><div class="k">エリア</div><div class="v">京都だけ（本人方針「Do you only do Kyoto? Yes」）</div></div>
+    <div class="v1-stat"><div class="k">年数</div><div class="v">2026年3月デビュー（約9か月）・案内60回以上</div></div>
+    <div class="v1-stat full"><div class="k">集客</div><div class="v">IGリール → プロフィールのリンク → 自社サイト japan-with-me.com（3ステップの予約フォーム）→ 24時間以内にWhatsAppで連絡 → 支払いで確定。OTA（Airbnb・Viator等）は見当たらない</div></div>
+  </div>
+  <a class="v1-media" href="#"><img src="photos/cover.jpg" alt=""><span><b>JWGのインタビュー投稿</b><small>2026-04-15 ↗</small></span></a>
+  <div class="v1-links">
+    <a href="#">Instagram @japanwithmekyoto（36.1K）</a>
+    <a href="#">公式サイト Japan with Me</a>
+    <a href="#">最多再生リール 300万回</a>
+    <a href="#">Googleクチコミ ★5.0・44件</a>
+    <a href="#">個人IG @yuma.ashiki</a>
+    <a href="#">収録グループDM</a>
+  </div>
+</div>
+</div>
+
+<div class="card">
+<h2><b>案2: サムネとリンクを一体化したタイル行</b><span>JWGサムネを単独で浮かせず、6リンクと同じ大きさのタイルに混ぜる</span></h2>
+<div class="phone">
+  <span class="badge">収録前 12/3</span>
+  <div class="v2-info">
+    <div><b>エリア</b>　京都だけ（本人方針「Do you only do Kyoto? Yes」）</div>
+    <div><b>年数</b>　2026年3月デビュー（約9か月）・案内60回以上</div>
+    <div><b>集客</b>　IGリール→プロフィールのリンク→自社サイト（WhatsAppで確定・OTA無し）</div>
+  </div>
+  <div class="v2-tiles">
+    <a class="v2-tile" href="#"><span class="ic"><img src="photos/cover.jpg" alt=""></span><span>JWGインタビュー 4/15</span></a>
+    <a class="v2-tile" href="#"><span class="ic">📷</span><span>Instagram 36.1K</span></a>
+    <a class="v2-tile" href="#"><span class="ic">🌐</span><span>公式サイト</span></a>
+    <a class="v2-tile" href="#"><span class="ic">▶️</span><span>最多再生 300万回</span></a>
+    <a class="v2-tile" href="#"><span class="ic">★</span><span>クチコミ 5.0・44件</span></a>
+    <a class="v2-tile" href="#"><span class="ic">👤</span><span>個人IG</span></a>
+    <a class="v2-tile" href="#"><span class="ic">💬</span><span>収録グループDM</span></a>
+  </div>
+</div>
+</div>
+
+<div class="card">
+<h2><b>案3: リンクは2列グリッドで幅統一</b><span>6リンクを2列グリッドに揃える。情報チップは折り返し可に</span></h2>
+<div class="phone">
+  <span class="badge">収録前 12/3</span>
+  <div class="v3-chips">
+    <span class="chip">エリア：京都だけ（本人方針「Do you only do Kyoto? Yes」）</span>
+    <span class="chip">年数：2026年3月デビュー（約9か月）・案内60回以上</span>
+    <span class="chip">集客：IGリール→プロフィール→自社サイト→WhatsAppで確定</span>
+  </div>
+  <a class="v3-media" href="#"><img src="photos/cover.jpg" alt=""><div class="cap">JWGのインタビュー投稿（2026-04-15） ↗</div></a>
+  <div class="v3-linkgrid">
+    <a href="#">Instagram @japanwithmekyoto（36.1K）</a>
+    <a href="#">公式サイト Japan with Me</a>
+    <a href="#">最多再生リール 300万回</a>
+    <a href="#">Googleクチコミ ★5.0・44件</a>
+    <a href="#">個人IG @yuma.ashiki</a>
+    <a href="#">収録グループDM</a>
+  </div>
+</div>
+</div>
+
+<div class="card">
+<h2><b>案4: 情報行はラベル＋値の表形式</b><span>エリア・年数・集客を表の行として並べる。リンクは縦1列リスト</span></h2>
+<div class="phone">
+  <span class="badge">収録前 12/3</span>
+  <div class="v4-table">
+    <div class="v4-row"><div class="k">エリア</div><div class="v">京都だけ（本人方針「Do you only do Kyoto? Yes」）</div></div>
+    <div class="v4-row"><div class="k">年数</div><div class="v">2026年3月デビュー（約9か月）・案内60回以上</div></div>
+    <div class="v4-row"><div class="k">集客</div><div class="v">IGリール→プロフィールのリンク→自社サイト japan-with-me.com→WhatsAppで確定。OTAは見当たらない</div></div>
+  </div>
+  <a class="v4-media" href="#"><img src="photos/cover.jpg" alt=""><span><b>JWGのインタビュー投稿</b><small style="color:var(--sub);font-size:11px">2026-04-15 ↗</small></span></a>
+  <ul class="v4-linklist">
+    <li><a href="#">Instagram @japanwithmekyoto（36.1K）</a></li>
+    <li><a href="#">公式サイト Japan with Me</a></li>
+    <li><a href="#">最多再生リール『新幹線を使わない』300万回</a></li>
+    <li><a href="#">Googleクチコミ ★5.0・44件</a></li>
+    <li><a href="#">個人IG @yuma.ashiki</a></li>
+    <li><a href="#">収録グループDM</a></li>
+  </ul>
+</div>
+</div>
+
+<div class="card">
+<h2><b>案5: 見出しつきの箱で分割</b><span>ステータス／プロフィール／注目の投稿／リンクを別々の箱に収めて浮遊感をなくす</span></h2>
+<div class="phone">
+  <span class="badge">収録前 12/3</span>
+  <div class="v5-box">
+    <h3>プロフィール</h3>
+    <ul class="v5-list">
+      <li><b>エリア</b>　京都だけ（本人方針「Do you only do Kyoto? Yes」）</li>
+      <li><b>年数</b>　2026年3月デビュー（約9か月）・案内60回以上</li>
+      <li><b>集客</b>　IGリール→プロフィールのリンク→自社サイト→WhatsAppで確定</li>
+    </ul>
+  </div>
+  <div class="v5-box">
+    <h3>注目の投稿</h3>
+    <a class="v5-media" href="#"><img src="photos/cover.jpg" alt=""><span>JWGのインタビュー投稿（2026-04-15） ↗</span></a>
+  </div>
+  <div class="v5-box">
+    <h3>リンク</h3>
+    <div class="v5-chips">
+      <a href="#">Instagram @japanwithmekyoto（36.1K）</a>
+      <a href="#">公式サイト Japan with Me</a>
+      <a href="#">最多再生リール 300万回</a>
+      <a href="#">Googleクチコミ ★5.0・44件</a>
+      <a href="#">個人IG @yuma.ashiki</a>
+      <a href="#">収録グループDM</a>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+</body>
+</html>
