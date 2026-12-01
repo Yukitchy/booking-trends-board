@@ -7,85 +7,84 @@
 <link rel="icon" href="https://yukitchy.github.io/booking-trends-board/tabememo-logo-final/tabememo-icon-192.png">
 <style>
   :root{ --bg:#FAF7F1; --card:#fff; --ink:#1d1d1f; --mut:#8a8578; --line:#e9e2d4;
-    --pink:#F2B8C6; --pinkd:#E5484D; --grnd:#1E7A34; --acc:#DE5A28; --acc2:#F0834C; }
+    --grnd:#1E7A34; --acc:#DE5A28; --over:#B23B3B; }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:96px}
-  header{padding:14px 14px 2px;display:flex;align-items:center;gap:8px}
+  body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:96px}
+  header{padding:16px 16px 8px;display:flex;align-items:center;gap:8px}
   header img{height:27px}
   header .nav{background:none;border:none;font-size:19px;color:var(--mut);padding:2px 3px}
-  header .dt{font-weight:800;font-size:15.5px;white-space:nowrap}
-  header .chip{margin-left:auto;background:#FFF3E8;color:var(--acc);font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 11px;white-space:nowrap}
-  .hero{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px 14px;margin:10px 12px 0;box-shadow:0 2px 8px rgba(60,50,20,.07)}
-  .ring{position:relative;width:66px;height:66px;flex:none}
-  .ring svg{transform:rotate(-90deg)}
-  .ring .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-  .ring .c b{font-size:14.5px}
-  .hero .tx{flex:1;min-width:0;font-size:11.5px;color:var(--mut);line-height:1.8}
-  .hero .tx b{color:var(--ink);font-size:13.5px}
-  .hero .tx .acc{color:var(--acc);font-weight:800}
-  .hero .sl{display:flex;align-items:center;gap:6px;margin-top:2px}
+  header .dt{font-weight:700;font-size:15.5px;white-space:nowrap}
+  header .chip{margin-left:auto;background:#FFF3E8;color:var(--acc);font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 16px 0}
+  .hero .row{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--mut)}
+  .hero .row b{color:var(--ink);font-size:13.5px;font-weight:700}
+  .hero .row.sub{margin-top:10px}
+  .hero .acc{color:var(--acc);font-weight:700}
+  .bar-track{height:10px;border-radius:6px;background:var(--line);margin-top:8px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px;background:var(--acc);width:0}
+  .bar-fill.over{background:var(--over)}
+  .hero .sl{display:flex;align-items:center;gap:6px;margin-top:10px}
   .hero .sl input{width:56px;border:1px solid var(--line);border-radius:7px;padding:4px 6px;font-size:12.5px}
-  .hero .sl button{background:#111;color:#fff;border:none;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:800}
-  .card{background:var(--card);border-radius:16px;box-shadow:0 2px 8px rgba(60,50,20,.07);margin:10px 12px 0;overflow:hidden}
-  .hrow{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:2.5px solid #111}
+  .hero .sl button{background:#111;color:#fff;border:none;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:14px 16px 0;overflow:hidden}
+  .hrow{display:flex;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
   .hrow.first{border-top:none}
   .hrow b{font-size:14.5px}
   .hrow .pl{font-size:11px;color:var(--mut)}
-  .hrow .k{margin-left:auto;font-weight:800;font-size:14.5px;white-space:nowrap}
+  .hrow .k{margin-left:auto;font-weight:700;font-size:14.5px;white-space:nowrap}
   .hrow .pm{display:flex;gap:5px}
-  .hrow .pm button{background:#FFF3E8;border:1px solid #F3D3B8;border-radius:999px;font-size:10.5px;font-weight:800;padding:3px 8px;color:var(--acc)}
-  .band{position:relative;height:92px;background:linear-gradient(120deg,#f3e9d2,#e8dcc0);background-size:cover;background-position:center}
-  .band .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.14),rgba(0,0,0,.48))}
-  .band .s{position:absolute;left:11px;bottom:8px;color:#fff;font-weight:800;font-size:14.5px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .hrow .pm button{background:none;border:1px solid var(--line);border-radius:8px;font-size:10.5px;font-weight:700;padding:3px 8px;color:var(--ink)}
+  .band{position:relative;height:92px;background:var(--line);background-size:cover;background-position:center}
+  .band .shade{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+  .band .s{position:absolute;left:11px;bottom:8px;color:#fff;font-weight:700;font-size:14.5px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
   .band .s small{font-weight:400;font-size:11px}
-  .band .k{position:absolute;right:11px;bottom:8px;color:#fff;font-weight:800;font-size:14.5px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .band .k{position:absolute;right:11px;bottom:8px;color:#fff;font-weight:700;font-size:14.5px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
   .band .top{position:absolute;right:10px;top:8px;display:flex;gap:5px}
-  .band .top button,.band .top label{background:rgba(255,255,255,.93);border:none;border-radius:999px;font-size:10.5px;font-weight:800;padding:4px 9px;color:var(--acc);cursor:pointer}
-  .band .top label{color:var(--ink)}
-  .es{padding:3px 12px 9px}
-  .entry{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .band .top button,.band .top label{background:rgba(255,255,255,.93);border:none;border-radius:8px;font-size:10.5px;font-weight:700;padding:4px 9px;color:var(--ink);cursor:pointer}
+  .es{padding:4px 16px 10px}
+  .entry{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
   .entry:last-of-type{border-bottom:none}
-  .entry .x{color:#c33;border:none;background:none;font-size:14px}
-  .addrow{display:flex;gap:6px;margin-top:7px}
+  .entry .x{color:var(--over);border:none;background:none;font-size:14px}
+  .addrow{display:flex;gap:6px;margin-top:10px}
   .addrow input{border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:12.5px;background:#FFFDF8}
   .addrow input.nm{flex:1;min-width:0}
   .addrow input.kc{width:70px}
-  .addrow button{background:var(--acc);color:#fff;border:none;border-radius:8px;padding:0 13px;font-weight:800;font-size:13px}
-  .wbig{display:flex;align-items:baseline;gap:8px;padding:0 12px 10px}
-  .wbig b{font-size:28px}
+  .addrow button{background:var(--acc);color:#fff;border:none;border-radius:8px;padding:0 13px;font-weight:700;font-size:13px}
+  .wbig{display:flex;align-items:baseline;gap:8px;padding:0 16px 12px}
+  .wbig b{font-size:26px;font-weight:700}
   .wbig span{color:var(--mut);font-size:11.5px}
   .wbig input{margin-left:auto;width:80px;border:1px solid var(--line);border-radius:8px;padding:7px;font-size:13.5px}
-  .addmeal{margin:10px 12px 0;background:var(--acc);color:#fff;border:none;border-radius:999px;padding:12px 0;width:calc(100% - 24px);font-size:14px;font-weight:800}
-  .tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;align-items:flex-end;padding:7px 4px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(60,50,20,.12);z-index:10}
+  .addmeal{margin:14px 16px 0;background:var(--acc);color:#fff;border:none;border-radius:999px;padding:12px 0;width:calc(100% - 32px);font-size:14px;font-weight:700}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-end;padding:7px 4px calc(9px + env(safe-area-inset-bottom));z-index:10}
   .tabbar button{background:none;border:none;font-size:10px;color:#9a958a;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;width:56px}
   .tabbar button .ic{font-size:19px;line-height:1}
   .tabbar button.on{color:var(--acc)}
-  .tabbar .plus{width:52px;height:52px;border-radius:50%;background:var(--acc);color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:-22px;box-shadow:0 4px 10px rgba(222,90,40,.45);border:none}
+  .tabbar .plus{width:52px;height:52px;border-radius:50%;background:var(--acc);color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:-22px;border:none}
   .view{display:none}.view.on{display:block}
-  h3{font-size:14.5px;margin:14px 16px 8px}
+  h3{font-size:14.5px;margin:16px 16px 8px}
   .calhead{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px}
   .calhead b{font-size:15px}
   .calhead button{background:#fff;border:1px solid var(--line);border-radius:50%;width:30px;height:30px}
   .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
   .cal .dw{font-size:10px;text-align:center;color:var(--mut);padding:3px 0}
-  .cal .day{background:#fff;border-radius:9px;min-height:52px;padding:4px 5px;font-size:11px;box-shadow:0 1px 2px rgba(60,50,20,.05)}
-  .cal .day .k{font-size:9.5px;color:var(--pinkd);font-weight:800;display:block;margin-top:2px}
+  .cal .day{background:#fff;border:1px solid var(--line);border-radius:9px;min-height:52px;padding:4px 5px;font-size:11px}
+  .cal .day .k{font-size:9.5px;color:var(--ink);font-weight:700;display:block;margin-top:2px}
   .cal .day .w{font-size:9px;color:var(--grnd);display:block}
   .cal .day.today{outline:2px solid var(--acc)}
   .cal .day.sel{outline:2px solid #111}
   .cal .day.dim{opacity:.3}
-  .card2{background:var(--card);border-radius:16px;box-shadow:0 2px 8px rgba(60,50,20,.06);margin:0 12px 12px;padding:14px}
+  .card2{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 16px 14px;padding:16px}
   .grow{display:flex;align-items:flex-end;gap:5px;height:130px;padding:10px 4px 0}
   .gcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
-  .gcol .bar2{width:100%;max-width:26px;background:var(--acc2);border-radius:5px 5px 0 0;min-height:2px}
-  .gcol.over .bar2{background:var(--pinkd)}
+  .gcol .bar2{width:100%;max-width:26px;background:var(--acc);border-radius:5px 5px 0 0;min-height:2px}
+  .gcol.over .bar2{background:var(--over)}
   .gcol span{font-size:8.5px;color:var(--mut)}
-  .setrow{background:#fff;border-radius:14px;padding:14px;margin:0 12px 10px;box-shadow:0 1px 3px rgba(60,50,20,.06)}
+  .setrow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 16px 12px}
   .setrow label{font-size:12.5px;font-weight:700;display:block;margin-bottom:7px}
   .setrow input[type=number]{width:110px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:15px}
   .setrow input[type=range]{width:100%;accent-color:var(--acc)}
-  .savebtn{background:#111;color:#fff;border:none;border-radius:999px;padding:12px 0;width:calc(100% - 24px);margin:4px 12px;font-size:14px;font-weight:800}
-  .note{font-size:11px;color:var(--mut);padding:6px 16px;line-height:1.7}
+  .savebtn{background:#111;color:#fff;border:none;border-radius:999px;padding:12px 0;width:calc(100% - 32px);margin:6px 16px;font-size:14px;font-weight:700}
+  .note{font-size:11px;color:var(--mut);padding:8px 16px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -99,18 +98,10 @@
 
 <div class="view on" id="v-diary">
   <div class="hero">
-    <div class="ring">
-      <svg width="66" height="66">
-        <circle cx="33" cy="33" r="28" fill="none" stroke="#F7DEE4" stroke-width="6"/>
-        <circle id="r-in" cx="33" cy="33" r="28" fill="none" stroke="#F2B8C6" stroke-width="6" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="175.9"/>
-      </svg>
-      <div class="c"><b id="ring-pct">0%</b></div>
-    </div>
-    <div class="tx">
-      <div>摂取 <b id="h-in">0</b> / <span id="h-goal">2,100</span> kcal　消費 <b id="h-bn">0</b> kcal</div>
-      <div>体重 <b id="h-w">—</b>　<span class="acc" id="h-rest2"></span></div>
-      <div class="sl">睡眠 <input type="number" id="in-sleep" inputmode="decimal" step="0.5" placeholder="時間"> <button id="btn-sleep">記録</button><span id="sl-val"></span></div>
-    </div>
+    <div class="row"><span>摂取 <b id="h-in">0</b> / <span id="h-goal">2,100</span> kcal</span><span>消費 <b id="h-bn">0</b> kcal</span></div>
+    <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+    <div class="row sub"><span>体重 <b id="h-w">—</b></span><span class="acc" id="h-rest2"></span></div>
+    <div class="sl">睡眠 <input type="number" id="in-sleep" inputmode="decimal" step="0.5" placeholder="時間"> <button id="btn-sleep">記録</button><span id="sl-val"></span></div>
   </div>
   <div class="card" id="meals"></div>
   <button class="addmeal" id="addmeal">＋ 食事を記録</button>
@@ -192,8 +183,9 @@ function render(){
   const d=day(), t=total(d), bn=burnTotal(d), g=db.settings.goal, rest=Math.max(g-t,0);
   document.getElementById("dlabel").textContent=(cur.getMonth()+1)+"月"+cur.getDate()+"日（"+WD[cur.getDay()]+"）";
   document.getElementById("restchip").textContent="あと "+fmt(rest)+" kcal";
-  document.getElementById("ring-pct").textContent=Math.round(t/g*100)+"%";
-  document.getElementById("r-in").style.strokeDashoffset=175.9*(1-Math.min(t/g,1));
+  const bf=document.getElementById("bar-fill");
+  bf.style.width=(Math.min(t/g,1)*100)+"%";
+  bf.classList.toggle("over",t>g);
   document.getElementById("h-in").textContent=fmt(t);
   document.getElementById("h-goal").textContent=fmt(g);
   document.getElementById("h-bn").textContent=fmt(bn);
@@ -219,7 +211,7 @@ function render(){
       hr.querySelectorAll("[data-pm]").forEach(b=>b.onclick=pmHandler(items));
       card.appendChild(hr);
       const up=document.createElement("div"); up.className="es"; up.style.paddingBottom="0";
-      up.innerHTML='<label style="font-size:11px;font-weight:800;color:var(--mut);cursor:pointer">＋写真<input type="file" accept="image/*" style="display:none"></label>';
+      up.innerHTML='<label style="font-size:11px;font-weight:700;color:var(--mut);cursor:pointer">＋写真<input type="file" accept="image/*" style="display:none"></label>';
       up.querySelector("input[type=file]").onchange=photoHandler(d,s);
       if(items.length) card.appendChild(up);
     }
