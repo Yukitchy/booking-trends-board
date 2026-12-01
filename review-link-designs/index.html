@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>口コミとの紐づけ 導線5案｜だんどりー レビューストーリー作成</title>
+<meta name="description" content="だんどりー「レビューストーリーを作る」画面の「口コミとの紐づけ」を、自動マッチ前提の表示から手動ピッカーに変える。導線の見た目だけ違う5案の見比べボード">
+<meta property="og:title" content="口コミとの紐づけ 導線5案｜だんどりー">
+<meta property="og:description" content="「選ぶボタン→レビュー一覧→選択→文に取り込み」の流れを、5つの違う導線で見比べる">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/review-link-designs/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/review-link-designs/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <h1>口コミとの紐づけ 導線5案</h1>
+  <p>「レビューストーリーを作る」モーダルの「口コミとの紐づけ」セクションが対象。現行は自動マッチ前提で <code>このゲストの投稿済みレビューは、まだ一覧にありません</code> と出すだけ。これを「選ぶボタンを押す→レビュー一覧→選ぶ→文に取り込み」という手動の流れに変える。5案とも中身（テイスト選択・写真・文・「これで作る」）は同じで、<b>導線の見た目だけ</b>が違う。番号で選んでください。</p>
+</header>
+
+<!-- 案1 -->
+<section class="design">
+  <div class="dh"><span class="num">案1</span><span class="name">大きめボタン＋全画面一覧</span></div>
+  <p class="desc">「口コミとの紐づけ」に大きな赤ボタンを置き、押すと専用の全画面ページ（戻る矢印つき）に遷移してレビュー一覧を見せる。迷う余地がなく一番わかりやすいが、作成モーダルから一度完全に離れる。</p>
+  <div class="frames">
+    <div class="frame">
+      <p class="cap"><span class="n">1</span>作成モーダル（紐づけ前）</p>
+      <div class="screen">
+        <div class="app-peek"><div class="guestcard"><b>Casey さん</b><p>11/28（金）Airbnb・2名・Google ★5 レビュー到着</p></div></div>
+        <div class="sheetwrap"><div class="sheetbox">
+          <div class="handle"></div>
+          <p class="sheet-title">レビューストーリーを作る</p>
+          <div class="form-row"><p class="row-label">テイスト</p><div class="tastes"><div class="taste sel"></div><div class="taste"></div><div class="taste"></div></div></div>
+          <div class="form-row"><p class="row-label">写真</p><div class="photo-row"><div class="photo-thumb"></div><div><p class="row-sub" style="margin:0">ラーメン屋の2人</p><button class="linkbtn">替える</button></div></div></div>
+          <div class="form-row"><p class="row-label">口コミとの紐づけ</p>
+            <div class="link-box"><p>紐づけ済みのレビューはまだありません。</p><div class="pickbtn-big">レビューを選んで紐づける →</div></div>
+          </div>
+          <div class="form-row"><p class="row-label">文</p><div class="taarea empty">まだ入力されていません</div></div>
+          <div class="gobtn" style="opacity:.45">これで作る</div>
+        </div></div>
+      </div>
+    </div>
+    <div class="frame">
+      <p class="cap"><span class="n">2</span>専用の全画面一覧へ遷移</p>
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span>●●●</span></div>
+        <div class="navbar"><span class="back">←</span>レビューを選ぶ</div>
+        <div class="rlist">
+          <div class="ritem sel"><div class="chipmeta"><span class="badge google">G</span>Jordan L.<span class="stars">★★★★★</span></div><div class="txt">Amazing experience! Our guide was so knowledgeable about anime culture and took us to hidden gems we never would have found on our own.</div></div>
+          <div class="ritem"><div class="chipmeta"><span class="badge airbnb">A</span>Priya S.<span class="stars">★★★★★</span></div><div class="txt">Hands down the best part of our Tokyo trip. Akihabara came alive with stories we'd never have known about otherwise.</div></div>
+          <div class="ritem"><div class="chipmeta"><span class="badge trip">T</span>Marco T.<span class="stars">★★★★</span></div><div class="txt">Great tour overall, a little rushed near the end, but our guide patiently answered every question about anime history.</div></div>
+          <div class="ritem"><div class="chipmeta"><span class="badge google">G</span>Emma W.<span class="stars">★★★★★</span></div><div class="txt">If you love anime even a little, do this tour. We laughed so much and learned so much about otaku culture.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="frame">
+      <p class="cap"><span class="n">3</span>紐づけ後、文に取り込み済み</p>
+      <div class="screen">
+        <div class="app-peek"><div class="guestcard"><b>Casey さん</b><p>11/28（金）Airbnb・2名・Google ★5 レビュー到着</p></div></div>
+        <div class="sheetwrap"><div class="sheetbox">
+          <div class="handle"></div>
+          <p class="sheet-title">レビューストーリーを作る</p>
+          <div class="form-row"><p class="row-label">テイスト</p><div class="tastes"><div class="taste sel"></div><div class="taste"></div><div class="taste"></div></div></div>
+          <div class="form-row"><p class="row-label">写真</p><div class="photo-row"><div class="photo-thumb"></div><div><p class="row-sub" style="margin:0">ラーメン屋の2人</p><button class="linkbtn">替える</button></div></div></div>
+          <div class="form-row"><p class="row-label">口コミとの紐づけ</p>
+            <div class="link-box linked"><span class="badge google">G</span><div><div class="chipmeta">Jordan L.<span class="stars">★★★★★</span></div><div class="excerpt">Amazing experience! Our guide was so knowledgeable about anime culture...</div></div></div>
+            <button class="linkbtn" style="margin-top:6px">変える</button>
+          </div>
+          <div class="form-row"><p class="row-label">文</p><div class="taarea">Amazing experience! Our guide was so knowledgeable about anime culture and took us to hidden gems we never would have found on our own.</div></div>
+          <div class="gobtn">これで作る</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 案2 -->
+<section class="design">
+  <div class="dh"><span class="num">案2</span><span class="name">同じモーダル内でリストに切替</span></div>
+  <p class="desc">画面遷移せず、同じ下シートの中身だけをレビュー一覧に切り替える。「← フォームに戻る」で元の入力に戻れる。モーダルを保ったまま選べるので、テイストや写真の設定を覚えていなくていい。</p>
+  <div class="frames">
+    <div class="frame">
+      <p class="cap"><span class="n">1</span>作成モーダル（紐づけ前）</p>
+      <div class="screen">
+        <div class="app-peek"><div class="guestcard"><b>Casey さん</b><p>11/28（金）Airbnb・2名・Google ★5 レビュー到着</p></div></div>
+        <div class="sheetwrap"><div class="sheetbox">
+          <div class="handle"></div>
+          <p class="sheet-title">レビューストーリーを作る</p>
+          <div class="form-row"><p class="row-label">テイスト</p><div class="tastes"><div class="taste sel"></div><div class="taste"></div><div class="taste"></div></div></div>
+          <div class="form-row"><p class="row-label">写真</p><div class="photo-row"><div class="photo-thumb"></div><div><p class="row-sub" style="margin:0">ラーメン屋の2人</p><button class="linkbtn">替える</button></div></div></div>
+          <div class="form-row"><p class="row-label">口コミとの紐づけ</p>
+            <div class="link-box"><p>紐づけ済みのレビューはまだありません。</p><span class="pickbtn-sm">一覧から選ぶ</span></div>
+          </div>
+          <div class="form-row"><p class="row-label">文</p><div class="taarea empty">まだ入力されていません</div></div>
+          <div class="gobtn" style="opacity:.45">これで作る</div>
+        </div></div>
+      </div>
+    </div>
+    <div class="frame">
+      <p class="cap"><span class="n">2</span>同じシートの中身がリストに切替</p>
+      <div class="screen">
+        <div class="app-peek"><div class="guestcard"><b>Casey さん</b><p>11/28（金）Airbnb・2名・Google ★5 レビュー到着</p></div></div>
+        <div class="sheetwrap"><div class="sheetbox" style="padding-bottom:18px">
+          <div class="handle"></div>
+          <button class="linkbtn" style="margin-bottom:10px">← フォームに戻る</button>
+          <p class="sheet-title">レビューを選ぶ</p>
+          <div class="rlist" style="padding:0;max-height:430px">
+            <div class="ritem sel"><div class="chipmeta"><span class="badge google">G</span>Jordan L.<span class="stars">★★★★★</span></div><div class="txt">Amazing experience! Our guide was so knowledgeable about anime culture and took us to hidden gems we never would have found on our own.</div></div>
+            <div class="ritem"><div class="chipmeta"><span class="badge airbnb">A</span>Priya S.<span class="stars">★★★★★</span></div><div class="txt">Hands down the best part of our Tokyo trip. Akihabara came alive with stories we'd never have known about otherwise.</div></div>
+            <div class="ritem"><div class="chipmeta"><span class="badge trip">T</span>Marco T.<span class="stars">★★★★</span></div><div class="txt">Great tour overall, a little rushed near the end, but our guide patiently answered every question about anime history.</div></div>
+            <div class="ritem"><div class="chipmeta"><span class="badge google">G</span>Emma W.<span class="stars">★★★★★</span></div><div class="txt">If you love anime even a little, do this tour. We laughed so much and learned so much about otaku culture.</div></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+    <div class="frame">
+      <p class="cap"><span class="n">3</span>紐づけ後、文に取り込み済み</p>
+      <div class="screen">
+        <div class="app-peek"><div class="guestcard"><b>Casey さん</b><p>11/28（金）Airbnb・2名・Google ★5 レビュー到着</p></div></div>
+        <div class="sheetwrap"><div class="sheetbox">
+          <div class="handle"></div>
+          <p class="sheet-title">レビューストーリーを作る</p>
+          <div class="form-row"><p class="row-label">テイスト</p><div class="tastes"><div class="taste sel"></div><div class="taste"></div><div class="taste"></div></div></div>
+          <div class="form-row"><p class="row-label">写真</p><div class="photo-row"><div class="photo-thumb"></div><div><p class="row-sub" style="margin:0">ラーメン屋の2人</p><button class="linkbtn">替える</button></div></div></div>
+          <div class="form-row"><p class="row-label">口コミとの紐づけ</p>
+            <div class="link-box linked"><span class="badge google">G</span><div><div class="chipmeta">Jordan L.<span class="stars">★★★★★</span></div><div class="excerpt">Amazing experience! Our guide was so knowledgeable about anime culture...</div></div></div>
+            <button class="linkbtn" style="margin-top:6px">変える</button>
+          </div>
+          <div class="form-row"><p class="row-label">文</p><div class="taarea">Amazing experience! Our guide was so knowledgeable about anime culture and took us to hidden gems we never would have found on our own.</div></div>
+          <div class="gobtn">これで作る</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 案3 -->
+<section class="design">
+  <div class="dh"><span class="num">案3</span><span class="name">新しいボトムシートで一覧</span></div>
+  <p class="desc">ボタンを押すと、今のモーダルの上にもう一枚シートが重なって出てくる。選ぶと上のシートだけ閉じて元のモーダルに戻る。元の入力（テイスト・写真）が奥にそのまま残っているので安心感がある。</p>
+  <div class="frames">
+    <div class="frame">
+      <p class="cap"><span class="n">1</span>作成モーダル（紐づけ前）</p>
+      <div class="screen">
+        <div class="app-peek"><div class="guestcard"><b>Casey さん</b><p>11/28（金）Airbnb・2名・Google ★5 レビュー到着</p></div></div>
+        <div class="sheetwrap"><div class="sheetbox">
+          <div class="handle"></div>
+          <p class="sheet-title">レビューストーリーを作る</p>
+          <div class="form-row"><p class="row-label">テイスト</p><div class="tastes"><div class="taste sel"></div><div class="taste"></div><div class="taste"></div></div></div>
+          <div class="form-row"><p class="row-label">写真</p><div class="photo-row"><div class="photo-thumb"></div><div><p class="row-sub" style="margin:0">ラーメン屋の2人</p><button class="linkbtn">替える</button></div></div></div>
+          <div class="form-row"><p class="row-label">口コミとの紐づけ</p>
+            <div class="link-box"><p>紐づけ済みのレビューはまだありません。</p><span class="pickbtn-sm">レビュー一覧を開く</span></div>
+          </div>
+          <div class="form-row"><p class="row-label">文</p><div class="taarea empty">まだ入力されていません</div></div>
+          <div class="gobtn" style="opacity:.45">これで作る</div>
+        </div></div>
+      </div>
+    </div>
+    <div class="frame">
+      <p class="cap"><span class="n">2</span>上に新しいシートが重なる</p>
+      <div class="screen">
+        <div class="app-peek" style="background:#ddd"></div>
+        <div class="sheetwrap">
+          <div class="sheet-stack-hint"></div>
+          <div class="sheetbox" style="padding-top:14px">
+            <div class="handle"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <p class="sheet-title" style="margin:0">レビューを選ぶ</p><span class="linkbtn">×</span>
+            </div>
+            <div class="rlist" style="padding:0;max-height:420px">
+              <div class="ritem sel"><div class="chipmeta"><span class="badge google">G</span>Jordan L.<span class="stars">★★★★★</span></div><div class="txt">Amazing experience! Our guide was so knowledgeable about anime culture and took us to hidden gems we never would have found on our own.</div></div>
+              <div class="ritem"><div class="chipmeta"><span class="badge airbnb">A</span>Priya S.<span class="stars">★★★★★</span></div><div class="txt">Hands down the best part of our Tokyo trip. Akihabara came alive with stories we'd never have known about otherwise.</div></div>
+              <div class="ritem"><div class="chipmeta"><span class="badge trip">T</span>Marco T.<span class="stars">★★★★</span></div><div class="txt">Great tour overall, a little rushed near the end, but our guide patiently answered every question about anime history.</div></div>
+              <div class="ritem"><div class="chipmeta"><span class="badge google">G</span>Emma W.<span class="stars">★★★★★</span></div><div class="txt">If you love anime even a little, do this tour. We laughed so much and learned so much about otaku culture.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="frame">
+      <p class="cap"><span class="n">3</span>紐づけ後、文に取り込み済み</p>
+      <div class="screen">
+        <div class="app-peek"><div class="guestcard"><b>Casey さん</b><p>11/28（金）Airbnb・2名・Google ★5 レビュー到着</p></div></div>
+        <div class="sheetwrap"><div class="sheetbox">
+          <div class="handle"></div>
+          <p class="sheet-title">レビューストーリーを作る</p>
+          <div class="form-row"><p class="row-label">テイスト</p><div class="tastes"><div class="taste sel"></div><div class="taste"></div><div class="taste"></div></div></div>
+          <div class="form-row"><p class="row-label">写真</p><div class="photo-row"><div class="photo-thumb"></div><div><p class="row-sub" style="margin:0">ラーメン屋の2人</p><button class="linkbtn">替える</button></div></div></div>
+          <div class="form-row"><p class="row-label">口コミとの紐づけ</p>
+            <div class="link-box linked"><span class="badge google">G</span><div><div class="chipmeta">Jordan L.<span class="stars">★★★★★</span></div><div class="excerpt">Amazing experience! Our guide was so knowledgeable about anime culture...</div></div></div>
+            <button class="linkbtn" style="margin-top:6px">変える</button>
+          </div>
+          <div class="form-row"><p class="row-label">文</p><div class="taarea">Amazing experience! Our guide was so knowledgeable about anime culture and took us to hidden gems we never would have found on our own.</div></div>
+          <div class="gobtn">これで作る</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 案4 -->
+<section class="design">
+  <div class="dh"><span class="num">案4</span><span class="name">その場でアコーディオン展開</span></div>
+  <p class="desc">ボタンではなく「レビュー一覧を見る ▾」という行をタップすると、その場で一覧が展開される。画面遷移も新しいシートも開かない一番省エネな案だが、レビューが増えると縦に長くなりやすい。</p>
+  <div class="frames">
+    <div class="frame">
+      <p class="cap"><span class="n">1</span>作成モーダル（紐づけ前）</p>
+      <div class="screen">
+        <div class="app-peek"><div class="guestcard"><b>Casey さん</b><p>11/28（金）Airbnb・2名・Google ★5 レビュー到着</p></div></div>
+        <div class="sheetwrap"><div class="sheetbox">
+          <div class="handle"></div>
+          <p class="sheet-title">レビューストーリーを作る</p>
+          <div class="form-row"><p class="row-label">テイスト</p><div class="tastes"><div class="taste sel"></div><div class="taste"></div><div class="taste"></div></div></div>
+          <div class="form-row"><p class="row-label">写真</p><div class="photo-row"><div class="photo-thumb"></div><div><p class="row-sub" style="margin:0">ラーメン屋の2人</p><button class="linkbtn">替える</button></div></div></div>
+          <div class="form-row">
+            <p class="row-label">口コミとの紐づけ</p>
+            <p class="row-sub">紐づけ済みのレビューはまだありません。</p>
+            <div class="pickbtn-accordion"><span>レビュー一覧を見る</span><span>▾</span></div>
+          </div>
+          <div class="form-row"><p class="row-label">文</p><div class="taarea empty">まだ入力されていません</div></div>
+          <div class="gobtn" style="opacity:.45">これで作る</div>
+        </div></div>
+      </div>
+    </div>
+    <div class="frame">
+      <p class="cap"><span class="n">2</span>同じ場所で一覧が展開</p>
+      <div class="screen">
+        <div class="app-peek" style="flex:0 0 40px"><div class="guestcard" style="opacity:.3"></div></div>
+        <div class="sheetwrap"><div class="sheetbox">
+          <div class="handle"></div>
+          <p class="sheet-title">レビューストーリーを作る</p>
+          <div class="form-row"><p class="row-label">テイスト</p><div class="tastes"><div class="taste sel"></div><div class="taste"></div><div class="taste"></div></div></div>
+          <div class="form-row"><p class="row-label">写真</p><div class="photo-row"><div class="photo-thumb"></div><div><p class="row-sub" style="margin:0">ラーメン屋の2人</p><button class="linkbtn">替える</button></div></div></div>
+          <div class="form-row">
+            <p class="row-label">口コミとの紐づけ</p>
+            <div class="pickbtn-accordion"><span>レビュー一覧を閉じる</span><span>▴</span></div>
+            <div class="rlist" style="padding:10px 0 0;max-height:300px">
+              <div class="ritem sel"><div class="chipmeta"><span class="badge google">G</span>Jordan L.<span class="stars">★★★★★</span></div><div class="txt">Amazing experience! Our guide was so knowledgeable about anime culture...</div></div>
+              <div class="ritem"><div class="chipmeta"><span class="badge airbnb">A</span>Priya S.<span class="stars">★★★★★</span></div><div class="txt">Hands down the best part of our Tokyo trip...</div></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+    <div class="frame">
+      <p class="cap"><span class="n">3</span>紐づけ後、文に取り込み済み</p>
+      <div class="screen">
+        <div class="app-peek"><div class="guestcard"><b>Casey さん</b><p>11/28（金）Airbnb・2名・Google ★5 レビュー到着</p></div></div>
+        <div class="sheetwrap"><div class="sheetbox">
+          <div class="handle"></div>
+          <p class="sheet-title">レビューストーリーを作る</p>
+          <div class="form-row"><p class="row-label">テイスト</p><div class="tastes"><div class="taste sel"></div><div class="taste"></div><div class="taste"></div></div></div>
+          <div class="form-row"><p class="row-label">写真</p><div class="photo-row"><div class="photo-thumb"></div><div><p class="row-sub" style="margin:0">ラーメン屋の2人</p><button class="linkbtn">替える</button></div></div></div>
+          <div class="form-row"><p class="row-label">口コミとの紐づけ</p>
+            <div class="link-box linked"><span class="badge google">G</span><div><div class="chipmeta">Jordan L.<span class="stars">★★★★★</span></div><div class="excerpt">Amazing experience! Our guide was so knowledgeable about anime culture...</div></div></div>
+            <div class="pickbtn-accordion" style="margin-top:6px"><span>レビュー一覧を見る</span><span>▾</span></div>
+          </div>
+          <div class="form-row"><p class="row-label">文</p><div class="taarea">Amazing experience! Our guide was so knowledgeable about anime culture and took us to hidden gems we never would have found on our own.</div></div>
+          <div class="gobtn">これで作る</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 案5 -->
+<section class="design">
+  <div class="dh"><span class="num">案5</span><span class="name">検索欄つきピッカー</span></div>
+  <p class="desc">レビューが多いゲストだと一覧から探すのが大変なので、一覧の先頭に検索欄を付ける。名前やキーワードで絞り込める。件数が少ないうちは過剰装備だが、件数が増えてきたときに効く案。</p>
+  <div class="frames">
+    <div class="frame">
+      <p class="cap"><span class="n">1</span>作成モーダル（紐づけ前）</p>
+      <div class="screen">
+        <div class="app-peek"><div class="guestcard"><b>Casey さん</b><p>11/28（金）Airbnb・2名・Google ★5 レビュー到着</p></div></div>
+        <div class="sheetwrap"><div class="sheetbox">
+          <div class="handle"></div>
+          <p class="sheet-title">レビューストーリーを作る</p>
+          <div class="form-row"><p class="row-label">テイスト</p><div class="tastes"><div class="taste sel"></div><div class="taste"></div><div class="taste"></div></div></div>
+          <div class="form-row"><p class="row-label">写真</p><div class="photo-row"><div class="photo-thumb"></div><div><p class="row-sub" style="margin:0">ラーメン屋の2人</p><button class="linkbtn">替える</button></div></div></div>
+          <div class="form-row"><p class="row-label">口コミとの紐づけ</p>
+            <div class="link-box"><p>紐づけ済みのレビューはまだありません。</p><span class="pickbtn-sm">レビューを検索して選ぶ 🔍</span></div>
+          </div>
+          <div class="form-row"><p class="row-label">文</p><div class="taarea empty">まだ入力されていません</div></div>
+          <div class="gobtn" style="opacity:.45">これで作る</div>
+        </div></div>
+      </div>
+    </div>
+    <div class="frame">
+      <p class="cap"><span class="n">2</span>検索欄つき一覧で絞り込み</p>
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span>●●●</span></div>
+        <div class="navbar"><span class="back">←</span>レビューを選ぶ</div>
+        <div class="searchbar">🔍 Jordan</div>
+        <p class="searchnote">4件中 1件が一致</p>
+        <div class="rlist">
+          <div class="ritem sel"><div class="chipmeta"><span class="badge google">G</span>Jordan L.<span class="stars">★★★★★</span></div><div class="txt">Amazing experience! Our guide was so knowledgeable about anime culture and took us to hidden gems we never would have found on our own.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="frame">
+      <p class="cap"><span class="n">3</span>紐づけ後、文に取り込み済み</p>
+      <div class="screen">
+        <div class="app-peek"><div class="guestcard"><b>Casey さん</b><p>11/28（金）Airbnb・2名・Google ★5 レビュー到着</p></div></div>
+        <div class="sheetwrap"><div class="sheetbox">
+          <div class="handle"></div>
+          <p class="sheet-title">レビューストーリーを作る</p>
+          <div class="form-row"><p class="row-label">テイスト</p><div class="tastes"><div class="taste sel"></div><div class="taste"></div><div class="taste"></div></div></div>
+          <div class="form-row"><p class="row-label">写真</p><div class="photo-row"><div class="photo-thumb"></div><div><p class="row-sub" style="margin:0">ラーメン屋の2人</p><button class="linkbtn">替える</button></div></div></div>
+          <div class="form-row"><p class="row-label">口コミとの紐づけ</p>
+            <div class="link-box linked"><span class="badge google">G</span><div><div class="chipmeta">Jordan L.<span class="stars">★★★★★</span></div><div class="excerpt">Amazing experience! Our guide was so knowledgeable about anime culture...</div></div></div>
+            <button class="linkbtn" style="margin-top:6px">変える</button>
+          </div>
+          <div class="form-row"><p class="row-label">文</p><div class="taarea">Amazing experience! Our guide was so knowledgeable about anime culture and took us to hidden gems we never would have found on our own.</div></div>
+          <div class="gobtn">これで作る</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bottom">ダミーのレビュー4件（Google/Airbnb/TripAdvisor想定）と、選択後に文へ取り込まれた状態まで含めた実寸モック。番号で選べば、その案だけ実装します。</footer>
+</div>
+</body>
+</html>
