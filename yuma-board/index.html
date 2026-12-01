@@ -582,56 +582,6 @@ function headView(g){
     <div class="chips">${st}${fact}${!editing&&(g.feedback||[]).length?fbLink(g):''}${g.share?`<a class="chip" href="https://check.animesenseijp.com/${esc(g.share)}/?g=${esc(g.id)}&tab=voice" target="_blank" rel="noopener">本人が見ているページ ↗</a><button class="chip" style="cursor:pointer;font:inherit" onclick="navigator.clipboard.writeText('https://check.animesenseijp.com/${esc(g.share)}/').then(()=>this.textContent='コピーしました ✓')">本人用リンクをコピー</button>`:''}</div>${cards?`<div class="lcards">${cards}</div>`:''}${links?`<div class="links">${links}</div>`:''}`;
 }
 
-// ---- タブ1: 予習 ----
-function prepTab(g){
-  const p=g.prep||{};
-  const lead=box('c8','3分予習',`<p class="lead">${p.who?esc(p.who):ed('biz',g.biz,'どんな仕事か','span')}</p>
-    ${p.point?`<p class="point">${esc(p.point)}</p>`:''}
-    <p class="goal"><b>ゴール</b>　${ed('goal',g.goal,'ヒアリング未回収','span')}</p>`);
-  const stats=(p.stats||[]).length?p.stats.map(s=>`<div class="stat"><div class="k">${esc(s.k)}</div><div class="v">${esc(s.v)}</div></div>`).join('')
-    :`<div class="stat"><div class="k">単価</div><div class="v">${ed('price',g.price,'未入力','span')}</div></div>`;
-  const src=(g.issues||[]).slice(); while(editing&&src.length<3) src.push({t:'',detail:''});
-  const issues=src.length?src.map((it,i)=>box('c4 issue','',`<div class="n">0${i+1}</div>${ed('issues.'+i+'.t',it.t,'困りごと'+(i+1),'b')}${ed('issues.'+i+'.detail',it.detail,'いつから／どのくらい','span')}`)).join('')
-    :box('c12','いま困っていること','<p class="empty">ヒアリング未回収</p>');
-  const unkList=[['price','単価'],['volume','取扱ボリューム'],['years','年数'],['ng','NG事項'],['want','Want'],['customer','お客さん'],['capacity','体制']]
-    .filter(([k])=>!editing&&unk(g[k])).map(([k,t])=>`<span class="chip">${t}＝${esc(unparen(g[k]))}</span>`).join('');
-  const extra=[['customer','お客さんは誰か'],['capacity','使える体制・やりたくないこと'],['ng','触れないこと（NG）'],['want','言ってほしいこと']]
-    .filter(([k])=>editing||(g[k]&&!unk(g[k]))).map(([k,t])=>box('c6',t,ed(k,g[k],'未入力'))).join('');
-  return `<div class="grid">
-    ${g.feature?box('c12 feature',g.feature.title,`<p class="fdesc">${esc(g.feature.body)}</p>${(g.feature.steps||[]).length?`<ol class="fsteps">${g.feature.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}<div class="fbtns">${(g.feature.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.label)} ↗</b><small>${esc(l.note||'')}</small></a>`).join('')}</div>`):''}
-    ${lead}${box('c4 tone','',stats)}
-    ${(g.videos||[]).length?box('c12',g.videosTitle||'最近の動画',`<div class="vids">${g.videos.map(v=>`<a class="vid" href="${esc(v.url)}" target="_blank" rel="noopener"><img src="${esc(v.src)}" alt="" loading="lazy"><b>${esc(v.title)}</b><small>${esc(v.meta||'')}</small></a>`).join('')}</div>`):''}
-    ${issues}
-    ${box('c4','すでに試したこと',ed('tried',g.tried,'ヒアリング未回収'))}
-    ${box('c4','比較される相手',ed('rivals',g.rivals,'ヒアリング未回収'))}
-    ${box('c4','これは負けない',ed('strength',g.strength,'ヒアリング未回収'))}
-    ${extra}
-    ${unkList?`<div class="c12 unk"><span class="note" style="margin:0">収録冒頭で確認</span>${unkList}</div>`:''}
-    ${(g.prices||[]).length?box('c7','価格表＋競合',pricesView(g)):''}
-    ${(g.funnel||[]).length?box('c5','予約導線の実走',funnelView(g)):''}
-    ${box('c12',g.voicesTitle||'お客さんの声',voicesView(g))}
-  </div>`;
-}
-function pricesView(g){
-  const r=g.prices||[]; if(!r.length) return '<p class="empty">未調査</p>';
-  const max=Math.max(...r.map(x=>x.yen||0))||1;
-  return r.map(x=>{const w=x.yen?Math.max(4,Math.round(x.yen/max*45)):0;
-    const in_=`<div class="l">${esc(x.label)}</div><div class="w">${x.yen?`<div class="b ${x.own?'':'riv'}" style="width:${w}%"></div>`:''}<span class="o">${esc(x.disp||'未確認')}</span></div>`;
-    return x.url?`<a class="bar" href="${esc(x.url)}" target="_blank" rel="noopener">${in_}</a>`:`<div class="bar">${in_}</div>`;}).join('')
-    +note('黒＝本人／灰＝競合。行を押すと元ページ。'+(g.priceNote||''));
-}
-function funnelView(g){
-  const f=g.funnel||[]; if(!f.length) return '<p class="empty">未調査</p>';
-  return `<ol class="funnel">${f.map((s,i)=>{const b=`<b>${esc(s.t)}</b><span>${esc(s.d)}</span>`;
-    return `<li class="${i===f.length-1?'last':''}">${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${b}</a>`:`<div>${b}</div>`}</li>`}).join('')}</ol>`+note(g.funnelNote);
-}
-function voicesView(g){
-  const v=g.voices||[];
-  const c=(x,bad)=>`<div class="voice ${bad?'bad':''}"><q>${esc(x.q)}</q>${x.jp?`<p class="jp">${esc(x.jp)}</p>`:''}${x.url?`<p class="src"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(host(x.url))} ↗</a></p>`:''}</div>`;
-  const bad=(g.complaints||[]).length?`<p class="hw-sub">不満・要望</p><div class="voices">${g.complaints.map(x=>c(x,1)).join('')}</div>`:'';
-  return (v.length?`<div class="voices">${v.map(x=>c(x)).join('')}</div>`:'<p class="empty">未調査</p>')+bad+note(g.voicesNote);
-}
-
 // ---- タブ2: 収録 ----
 function recTab(g){
   return `<div class="grid">
@@ -788,22 +738,22 @@ function wireLineDrop(){
 }
 
 // ---- 描画 ----
-const TABS=[['prep','予習'],['rec','質問内容'],['after','その後'],['voice','ゲストの声']];
+const TABS=[['rec','質問内容'],['after','その後'],['voice','ゲストの声']];
 function render(){
   const g=all[cur];
-  if(!tab) tab=recorded(g)?'after':'prep';
+  if(!tab) tab='rec';
   document.body.classList.toggle('editing',editing);
   document.getElementById('edit').textContent=editing?'入力をやめる':'手入力する';
   document.getElementById('guests').innerHTML=all.map((x,i)=>
     `<li><a href="#" class="${i===cur?'cur':''}" onclick="sel(${i});return false">${x.photo?`<img class="av" src="${esc(x.photo)}" alt="">`:'<span class="av"></span>'}<span>${esc(x.nick||x.name||'ゲスト')}<span class="gs">${esc(x.status||'収録前')}</span></span></a></li>`).join('');
   document.title=`${g.nick||g.name||'ゲスト'} | 体験ツアーガイドラジオ ゲストボード`;
   const hw=g.homework||[];
-  const badge={voice:(g.feedback||[]).length?`${g.feedback.length}回`:'',prep:(g.issues||[]).length?`困りごと${g.issues.length}`:'',rec:'',after:hw.length?`${hw.filter(x=>x.done).length}/${hw.length}`:''};
+  const badge={voice:(g.feedback||[]).length?`${g.feedback.length}回`:'',rec:'',after:hw.length?`${hw.filter(x=>x.done).length}/${hw.length}`:''};
   document.getElementById('main').innerHTML=`
   <div class="editbar">手入力モードです。点線の枠をクリックして直接書けます。リストの枠は「1行＝1項目」。書いたそばからこのブラウザに保存されます。</div>
   ${headView(g)}
   <nav class="tabs">${TABS.filter(([k])=>k!=='voice'||(g.feedback||[]).length||tab==='voice').map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="setTab('${k}')">${t}${badge[k]?`<small>${badge[k]}</small>`:''}</button>`).join('')}</nav>
-  ${tab==='prep'?prepTab(g):tab==='rec'?recTab(g):tab==='voice'?`<div class="grid">${box('c12','ツアー後ヒアリング（ゲストに聞いたこと）',(g.feedback||[]).length?feedbackView(g):`<p class="empty">まだなし。フォームの回答がここに入る</p>`,(g.feedback||[]).length?`${g.feedback.length}回`:'')}</div>`:afterTab(g)}`;
+  ${tab==='rec'?recTab(g):tab==='voice'?`<div class="grid">${box('c12','ツアー後ヒアリング（ゲストに聞いたこと）',(g.feedback||[]).length?feedbackView(g):`<p class="empty">まだなし。フォームの回答がここに入る</p>`,(g.feedback||[]).length?`${g.feedback.length}回`:'')}</div>`:afterTab(g)}`;
 
   if(editing) document.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('blur',commit));
   document.querySelectorAll('[data-ref]').forEach(el=>el.addEventListener('blur',()=>{
@@ -907,7 +857,7 @@ document.getElementById('addg').onclick=()=>{
   const nick=prompt('ゲストの呼び名は？'); if(!nick) return;
   const g={id:nick+'-'+Date.now(),nick,name:'',issues:[],known:[],memo:[],links:[],refs:[],status:'収録前'};
   const s=load(); s.push(g); save(s);
-  all=merged(); cur=all.length-1; tab='prep'; editing=true; render();
+  all=merged(); cur=all.length-1; tab='rec'; editing=true; render();
 };
 const dlg=document.getElementById('dlg');
 document.getElementById('paste').onclick=()=>dlg.showModal();
@@ -921,7 +871,7 @@ document.getElementById('save').onclick=()=>{
   save(s); ta.value=''; dlg.close();
   all=merged(); cur=all.findIndex(x=>x.id===g.id); tab=null; render();
 };
-// ?g=<id>&tab=prep|rec|after でそのゲスト・タブを開く
+// ?g=<id>&tab=rec|after|voice でそのゲスト・タブを開く
 {const q=new URLSearchParams(location.search); const i=all.findIndex(x=>x.id===q.get('g')); if(i>=0) cur=i;
  if(TABS.some(([k])=>k===q.get('tab'))) tab=q.get('tab');}
 render();
