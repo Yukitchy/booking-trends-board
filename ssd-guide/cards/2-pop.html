@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{line-break:strict}
+body{width:750px;background:#ff6fa0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
+.wrap{padding:34px 30px 46px}
+.head{text-align:center;color:#fff}
+.mascot{width:130px;height:130px;display:block;margin:0 auto}
+h1{font-size:30px;font-weight:900;margin-top:4px;text-shadow:3px 3px 0 #c42766}
+.bubble{display:inline-block;margin-top:10px;background:#fff;color:#ff3d85;font-weight:900;font-size:15px;border-radius:20px;padding:8px 20px;box-shadow:3px 4px 0 #c42766}
+.banner{background:#ffe600;color:#c42766;text-align:center;font-size:19px;font-weight:900;padding:10px 0;margin:26px 0 18px;transform:rotate(-1.2deg);box-shadow:3px 4px 0 #c42766;letter-spacing:.03em}
+.tags{display:flex;flex-direction:column;gap:14px}
+.tag{position:relative;background:#fff;border-radius:14px;padding:12px 18px 12px 60px;box-shadow:3px 4px 0 #c42766}
+.tag:before{content:"★";position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:26px;color:#ffb400}
+.tag .l{font-size:13px;font-weight:900;color:#ff3d85}
+.tag .v{font-size:18px;font-weight:900;color:#2b2b2b;margin-top:2px}
+.tag .n{font-size:12px;color:#777;margin-top:3px;font-weight:700}
+.sp{background:#fff;border-radius:16px;margin:24px 0;padding:18px 20px;box-shadow:3px 4px 0 #c42766}
+.sp h3{color:#ff3d85;font-size:17px;font-weight:900;margin-bottom:8px}
+.sp p{font-size:13.5px;line-height:1.85;color:#2b2b2b}
+.sp b{color:#ff3d85}
+.burst{position:relative;width:360px;height:360px;margin:30px auto 10px;background:#ffe600;clip-path:polygon(50% 0%,61% 18%,80% 8%,82% 28%,100% 32%,88% 48%,100% 64%,82% 70%,80% 90%,61% 80%,50% 100%,39% 80%,20% 90%,18% 70%,0% 64%,12% 48%,0% 32%,18% 28%,20% 8%,39% 18%);display:flex;align-items:center;justify-content:center}
+.burst .in{text-align:center;color:#c42766;width:260px}
+.burst .ttl{font-size:17px;font-weight:900}
+.burst p{font-size:13px;font-weight:700;line-height:1.75;margin-top:8px}
+.burst b{font-size:15px}
+.foot{text-align:center;color:#fff;font-weight:900;font-size:14px;margin-top:20px}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <svg class="mascot" viewBox="0 0 140 140">
+      <ellipse cx="70" cy="80" rx="58" ry="52" fill="#fff"/>
+      <ellipse cx="70" cy="98" rx="34" ry="26" fill="#ffd3e6"/>
+      <ellipse cx="44" cy="62" rx="10" ry="7" fill="#ffb0d2"/>
+      <ellipse cx="96" cy="62" rx="10" ry="7" fill="#ffb0d2"/>
+      <path d="M34 52 q10 -8 20 0" stroke="#c42766" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M86 52 q10 -8 20 0" stroke="#c42766" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M58 76 q12 10 24 0" stroke="#c42766" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="70" cy="24" rx="8" ry="14" fill="#fff"/>
+    </svg>
+    <h1>SSDのえらびかた</h1>
+    <div class="bubble">いっしょに選ぶやぁん！</div>
+  </div>
+
+  <div class="banner">① ここだけチェック！ 規格セール</div>
+  <div class="tags">
+    <div class="tag"><div class="l">大きさ</div><div class="v">M.2 2280（幅22×長さ80mm）</div><div class="n">2230/2242は別物やぁん！</div></div>
+    <div class="tag"><div class="l">接続</div><div class="v">NVMe</div><div class="n">SATA式のM.2もあるから要注意やぁん</div></div>
+    <div class="tag"><div class="l">PCIe世代</div><div class="v">Gen3／Gen4／Gen5</div><div class="n">大きいほど速いけど熱いやぁん</div></div>
+    <div class="tag"><div class="l">容量</div><div class="v">2TB</div><div class="n">&nbsp;</div></div>
+    <div class="tag"><div class="l">耐久性</div><div class="v">TBW</div><div class="n">大きいほど長持ちやぁん</div></div>
+    <div class="tag"><div class="l">保証年数</div><div class="v">長いほど安心</div><div class="n">&nbsp;</div></div>
+    <div class="tag"><div class="l">NAND</div><div class="v">TLCが無難</div><div class="n">QLCは安いけど遅い・短命やぁん</div></div>
+  </div>
+
+  <div class="sp">
+    <h3>② 爆速ってどれくらい？</h3>
+    <p>MB/sは「1秒で運べる量」やぁん。<b>1,000MB/s≒1秒で約1GB</b>＝映画1本分が<b>1〜2秒</b>、写真100枚（約500MB）が<b>約0.5秒</b>やぁん。今の外付けHDDは約100MB/s、その<b>10倍</b>かかるやぁん。</p>
+  </div>
+
+  <div class="burst">
+    <div class="in">
+      <div class="ttl">③ ユウキの結論</div>
+      <p>10Gbpsドック経由だから実効は<b>約1,000MB/s</b>で頭打ち！<br>Gen4/Gen5の最速モデルは不要、<b>中堅Gen4で十分</b>やぁん。<br>優先順位：<b>価格＞TBW・保証＞速度</b>やぁん！</p>
+    </div>
+  </div>
+  <div class="foot">また来てやぁん〜</div>
+</div>
+</body></html>
