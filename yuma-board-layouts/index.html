@@ -13,9 +13,8 @@ h1{font-size:18px;margin:0 0 4px}
 .lede{color:var(--sub);font-size:var(--f2);margin:0 0 28px;max-width:640px}
 .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(390px,1fr));gap:28px;max-width:1300px;margin:0 auto}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.card h2{font-size:var(--f3);margin:0;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
-.card h2 b{display:block;font-size:16px;margin-bottom:2px}
-.card h2 span{color:var(--sub);font-weight:500;font-size:var(--f1)}
+.card h2{font-size:16px;margin:0;padding:14px 18px 2px}
+.card .desc{margin:0;padding:0 18px 10px;border-bottom:1px solid var(--line);color:var(--sub);font-size:var(--f1)}
 .phone{width:390px;max-width:100%;margin:0 auto;background:var(--bg);padding:20px 16px 28px}
 
 /* ---- 共通パーツ（badge） ---- */
@@ -84,7 +83,8 @@ h1{font-size:18px;margin:0 0 4px}
 <div class="board">
 
 <div class="card">
-<h2><b>案1: statカード化（2列グリッド）</b><span>3情報を2列のカードに。長文は折り返し、3つめは全幅</span></h2>
+<h2>案1: statカード化（2列グリッド）</h2>
+<p class="desc">3情報を2列のカードに収める　長文は折り返し　3つめは全幅</p>
 <div class="phone">
   <span class="badge">収録前 12/3</span>
   <div class="v1-stats">
@@ -105,7 +105,8 @@ h1{font-size:18px;margin:0 0 4px}
 </div>
 
 <div class="card">
-<h2><b>案2: サムネとリンクを一体化したタイル行</b><span>JWGサムネを単独で浮かせず、6リンクと同じ大きさのタイルに混ぜる</span></h2>
+<h2>案2: サムネとリンクを一体化したタイル行</h2>
+<p class="desc">JWGサムネを単独で浮かせず　6リンクと同じ大きさのタイルに混ぜる</p>
 <div class="phone">
   <span class="badge">収録前 12/3</span>
   <div class="v2-info">
@@ -126,7 +127,8 @@ h1{font-size:18px;margin:0 0 4px}
 </div>
 
 <div class="card">
-<h2><b>案3: リンクは2列グリッドで幅統一</b><span>6リンクを2列グリッドに揃える。情報チップは折り返し可に</span></h2>
+<h2>案3: リンクは2列グリッドで幅統一</h2>
+<p class="desc">6リンクを2列グリッドに揃える　情報チップは折り返し可にする</p>
 <div class="phone">
   <span class="badge">収録前 12/3</span>
   <div class="v3-chips">
@@ -147,7 +149,8 @@ h1{font-size:18px;margin:0 0 4px}
 </div>
 
 <div class="card">
-<h2><b>案4: 情報行はラベル＋値の表形式</b><span>エリア・年数・集客を表の行として並べる。リンクは縦1列リスト</span></h2>
+<h2>案4: 情報行はラベル＋値の表形式</h2>
+<p class="desc">エリア・年数・集客を表の行として並べる　リンクは縦1列リスト</p>
 <div class="phone">
   <span class="badge">収録前 12/3</span>
   <div class="v4-table">
@@ -168,7 +171,8 @@ h1{font-size:18px;margin:0 0 4px}
 </div>
 
 <div class="card">
-<h2><b>案5: 見出しつきの箱で分割</b><span>ステータス／プロフィール／注目の投稿／リンクを別々の箱に収めて浮遊感をなくす</span></h2>
+<h2>案5: 見出しつきの箱で分割</h2>
+<p class="desc">ステータス／プロフィール／注目の投稿／リンクを別々の箱に収めて浮遊感をなくす</p>
 <div class="phone">
   <span class="badge">収録前 12/3</span>
   <div class="v5-box">
