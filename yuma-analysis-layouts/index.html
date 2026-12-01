@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yumaボード「プロ目線の分析」配置5案</title>
+<style>
+:root{--navy:#0f2440;--copper:#c16d27;--sand:#cdaa6d;--ink:#1d2430;--sub:#5e6573;--line:#e7dccb;--bg:#f6f0e5;--cream:#fffdf8;
+  --f1:13px;--f2:14px;--f3:16px}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e2d1;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.7;font-feature-settings:"palt";padding:32px 16px 80px}
+h1{font-size:18px;margin:0 0 4px}
+.lede{color:var(--sub);font-size:var(--f2);margin:0 0 28px;max-width:680px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(390px,1fr));gap:28px;max-width:1300px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card h2{font-size:16px;margin:0;padding:14px 18px 2px}
+.card .desc{margin:0;padding:0 18px 10px;border-bottom:1px solid var(--line);color:var(--sub);font-size:var(--f1)}
+.phone{width:390px;max-width:100%;margin:0 auto;background:var(--bg);padding:20px 16px 28px}
+
+/* ==== 実ページの .box.feature と同じ見え方（yuma-board/index.html のカスケード最終値を再現） ==== */
+.box.feature{border:2px solid var(--copper);background:#fff;border-radius:8px;box-shadow:0 1px 0 rgba(37,34,30,.04);padding:20px 24px}
+.box.feature h2{margin:0 0 12px;font-size:var(--f2);font-weight:600;color:var(--copper);letter-spacing:-.01em}
+.fdesc{margin:0 0 10px;line-height:1.8;font-size:var(--f2)}
+.fbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.fbtns a{flex:1 1 150px;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;background:var(--copper);color:#fff;text-decoration:none}
+.fbtns a b{font-size:13.5px;font-weight:600}
+.fbtns a small{opacity:.9;line-height:1.5;font-size:11.5px}
+
+/* ================= 案1: 太字リード（文頭の要点だけ太字・銅色） ================= */
+.v1{margin:0 0 14px;padding-left:1.3em;line-height:1.8;font-size:var(--f1)}
+.v1 li{margin-bottom:10px}
+.v1 li:last-child{margin-bottom:0}
+.v1 b{color:var(--copper);font-weight:600}
+
+/* ================= 案2: ポイントごとにカード化（番号バッジ＋枠） ================= */
+.v2steps{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.v2card{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.v2n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--copper);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.v2card p{margin:0;line-height:1.75;font-size:var(--f1)}
+
+/* ================= 案3: 数字だけハイライト（本文はそのまま） ================= */
+.v3{margin:0 0 14px;padding-left:1.3em;line-height:1.85;font-size:var(--f1)}
+.v3 li{margin-bottom:10px}
+.v3 li:last-child{margin-bottom:0}
+.v3 b.num{color:var(--copper);font-weight:700;font-family:"SF Mono",ui-monospace,Menlo,monospace;letter-spacing:-.02em}
+
+/* ================= 案4: 折りたたみ（要点だけ見えて、タップで詳細） ================= */
+.v4list{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.v4d{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.v4d summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:var(--f1);list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.v4d summary::-webkit-details-marker{display:none}
+.v4d summary::after{content:"▾";color:var(--sub);flex:0 0 auto}
+.v4d[open] summary::after{content:"▴"}
+.v4d p{margin:8px 0 0;line-height:1.75;font-size:var(--f1);color:var(--sub)}
+
+/* ================= 案5: 要約チップ＋本文（本文は手を入れず全文表示） ================= */
+.v5list{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.v5item{display:flex;gap:10px;align-items:flex-start}
+.v5tag{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#fff;background:var(--copper);border-radius:999px;padding:3px 9px;white-space:nowrap;margin-top:2px}
+.v5item p{margin:0;line-height:1.75;font-size:var(--f1)}
+</style>
+</head>
+<body>
+<h1>Yumaボード「予習」タブ「プロ目線の分析」 — 配置5案</h1>
+<p class="lede">見出し・リード文・9項目の本文は全案で一字一句同じ。番号付きの長文が壁のように続く読みにくさだけを、配置の工夫で解いています。幅はスマホ実機と同じ390px、枠線・色は本番 yuma-board/index.html の最終カスケード値（紺×銅×生成り）をそのまま再現。本番 yuma-board には触っていません。</p>
+
+<div class="board">
+
+<div class="card">
+<h2>案1: 太字リード</h2>
+<p class="desc">各項目の最初の一区切りだけ銅色の太字にして見出し化　本文はそのまま</p>
+<div class="phone">
+  <section class="box feature">
+    <h2><span>プロ目線の分析（IG・公式サイト・Googleクチコミから）</span></h2>
+    <p class="fdesc">Yumaさんは「新人ガイド」ではなく、リールで集客して直販する個人ツアー事業をもう回している。体験ツアーガイドラジオの聞き手にとっては、OTAに頼らずに予約を取る実例として一番おいしい回になる。</p>
+    <ol class="v1">
+      <li><b>勝ちパターンは約30秒の型:</b> 顔出しで『Don't 〜』『Stop 〜』『Kyoto locals don't wanna tell you this』と言い切る→代わりの方法を現地で実演→料金や時間を数字で比較→保存かDMで締める。再生上位6本は全部この型</li>
+      <li><b>伸びるテーマは『お金と時間の節約』と『混雑の回避』。</b>新幹線を使わない（300万）、$3の観光列車（91万）、竹林ではなく化野念仏寺（52万）、切符を買わない（22万）。料金や所要時間を数字でキャプションに書いている</li>
+      <li><b>伸びなかった回は冒頭が違う。</b>最古の回（3/18・5,076回）は顔出しなしで料理を撮っただけ、錦市場の回（7,018回）は観光案内の口調で43秒。否定も数字もない。</li>
+      <li><b>グルメやお店紹介は伸びにくい（1〜3万回）。</b>ただしPR案件はグルメ系に来ている。再生は交通と穴場で稼ぎ、収益はPRで得る分業になっている【推定】</li>
+      <li><b>ターゲットは英語圏の、これから京都に行く個人旅行者（旅行前の計画段階）。</b>リールは保存されやすい『旅の小技』。ゲストはインド・ニュージーランド・米国・ドイツ・オーストリアなど。家族連れや2回目の訪日客も多い</li>
+      <li><b>導線の弱点:</b> 伸びた6本のキャプションに予約サイトのURLはなく、誘導は『DM "KYOTO"』とフォローのお願いが中心。サイトへの誘導は切符の回の『link in bio』だけ。300万回の新幹線の回も、予約への橋は細い</li>
+      <li><b>信頼の積み上げ:</b> ハイライトにReviews・Guests・Toursの3本。ゲストとの自撮りに国旗と名前を入れて載せている。Googleクチコミには本人が全件返信。★5.0・44件</li>
+      <li><b>PRの見せ方:</b> [PR]はキャプションの冒頭だけで、音声と画面では言っていない。ステマ規制（2023年10月〜）の面で確かめておく余地がある</li>
+      <li><b>伸びしろ:</b> 1人では受けきれず、ほかのガイドへ回し始めた【推定】。単価（2時間¥10,000〜、1日¥25,000〜¥30,000）はOTAの個人ガイドと同じかやや高め。値上げ、複数ガイド化、PRの3つが次の論点</li>
+    </ol>
+    <div class="fbtns">
+      <a href="https://www.instagram.com/japanwithmekyoto/"><b>Instagram @japanwithmekyoto ↗</b><small>36.1K・リール31本</small></a>
+      <a href="https://japan-with-me.com/"><b>公式サイト japan-with-me.com ↗</b><small>ツアー3本・予約フォーム</small></a>
+      <a href="https://www.google.com/maps/place/Japan+with+Me/@34.5900624,135.8013528,9z"><b>Googleクチコミ ↗</b><small>★5.0・44件</small></a>
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="card">
+<h2>案2: ポイントごとにカード化</h2>
+<p class="desc">9項目を番号バッジつきの個別カードに分割　区切りを目で追える</p>
+<div class="phone">
+  <section class="box feature">
+    <h2><span>プロ目線の分析（IG・公式サイト・Googleクチコミから）</span></h2>
+    <p class="fdesc">Yumaさんは「新人ガイド」ではなく、リールで集客して直販する個人ツアー事業をもう回している。体験ツアーガイドラジオの聞き手にとっては、OTAに頼らずに予約を取る実例として一番おいしい回になる。</p>
+    <div class="v2steps">
+      <div class="v2card"><span class="v2n">1</span><p>勝ちパターンは約30秒の型: 顔出しで『Don't 〜』『Stop 〜』『Kyoto locals don't wanna tell you this』と言い切る→代わりの方法を現地で実演→料金や時間を数字で比較→保存かDMで締める。再生上位6本は全部この型</p></div>
+      <div class="v2card"><span class="v2n">2</span><p>伸びるテーマは『お金と時間の節約』と『混雑の回避』。新幹線を使わない（300万）、$3の観光列車（91万）、竹林ではなく化野念仏寺（52万）、切符を買わない（22万）。料金や所要時間を数字でキャプションに書いている</p></div>
+      <div class="v2card"><span class="v2n">3</span><p>伸びなかった回は冒頭が違う。最古の回（3/18・5,076回）は顔出しなしで料理を撮っただけ、錦市場の回（7,018回）は観光案内の口調で43秒。否定も数字もない。</p></div>
+      <div class="v2card"><span class="v2n">4</span><p>グルメやお店紹介は伸びにくい（1〜3万回）。ただしPR案件はグルメ系に来ている。再生は交通と穴場で稼ぎ、収益はPRで得る分業になっている【推定】</p></div>
+      <div class="v2card"><span class="v2n">5</span><p>ターゲットは英語圏の、これから京都に行く個人旅行者（旅行前の計画段階）。リールは保存されやすい『旅の小技』。ゲストはインド・ニュージーランド・米国・ドイツ・オーストリアなど。家族連れや2回目の訪日客も多い</p></div>
+      <div class="v2card"><span class="v2n">6</span><p>導線の弱点: 伸びた6本のキャプションに予約サイトのURLはなく、誘導は『DM "KYOTO"』とフォローのお願いが中心。サイトへの誘導は切符の回の『link in bio』だけ。300万回の新幹線の回も、予約への橋は細い</p></div>
+      <div class="v2card"><span class="v2n">7</span><p>信頼の積み上げ: ハイライトにReviews・Guests・Toursの3本。ゲストとの自撮りに国旗と名前を入れて載せている。Googleクチコミには本人が全件返信。★5.0・44件</p></div>
+      <div class="v2card"><span class="v2n">8</span><p>PRの見せ方: [PR]はキャプションの冒頭だけで、音声と画面では言っていない。ステマ規制（2023年10月〜）の面で確かめておく余地がある</p></div>
+      <div class="v2card"><span class="v2n">9</span><p>伸びしろ: 1人では受けきれず、ほかのガイドへ回し始めた【推定】。単価（2時間¥10,000〜、1日¥25,000〜¥30,000）はOTAの個人ガイドと同じかやや高め。値上げ、複数ガイド化、PRの3つが次の論点</p></div>
+    </div>
+    <div class="fbtns">
+      <a href="https://www.instagram.com/japanwithmekyoto/"><b>Instagram @japanwithmekyoto ↗</b><small>36.1K・リール31本</small></a>
+      <a href="https://japan-with-me.com/"><b>公式サイト japan-with-me.com ↗</b><small>ツアー3本・予約フォーム</small></a>
+      <a href="https://www.google.com/maps/place/Japan+with+Me/@34.5900624,135.8013528,9z"><b>Googleクチコミ ↗</b><small>★5.0・44件</small></a>
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="card">
+<h2>案3: 数字だけハイライト</h2>
+<p class="desc">文章の並びはそのまま　再生数・件数・金額だけ銅色の等幅太字で拾える</p>
+<div class="phone">
+  <section class="box feature">
+    <h2><span>プロ目線の分析（IG・公式サイト・Googleクチコミから）</span></h2>
+    <p class="fdesc">Yumaさんは「新人ガイド」ではなく、リールで集客して直販する個人ツアー事業をもう回している。体験ツアーガイドラジオの聞き手にとっては、OTAに頼らずに予約を取る実例として一番おいしい回になる。</p>
+    <ol class="v3">
+      <li>勝ちパターンは約<b class="num">30秒</b>の型: 顔出しで『Don't 〜』『Stop 〜』『Kyoto locals don't wanna tell you this』と言い切る→代わりの方法を現地で実演→料金や時間を数字で比較→保存かDMで締める。再生上位<b class="num">6本</b>は全部この型</li>
+      <li>伸びるテーマは『お金と時間の節約』と『混雑の回避』。新幹線を使わない（<b class="num">300万</b>）、$3の観光列車（<b class="num">91万</b>）、竹林ではなく化野念仏寺（<b class="num">52万</b>）、切符を買わない（<b class="num">22万</b>）。料金や所要時間を数字でキャプションに書いている</li>
+      <li>伸びなかった回は冒頭が違う。最古の回（3/18・<b class="num">5,076回</b>）は顔出しなしで料理を撮っただけ、錦市場の回（<b class="num">7,018回</b>）は観光案内の口調で<b class="num">43秒</b>。否定も数字もない。</li>
+      <li>グルメやお店紹介は伸びにくい（<b class="num">1〜3万回</b>）。ただしPR案件はグルメ系に来ている。再生は交通と穴場で稼ぎ、収益はPRで得る分業になっている【推定】</li>
+      <li>ターゲットは英語圏の、これから京都に行く個人旅行者（旅行前の計画段階）。リールは保存されやすい『旅の小技』。ゲストはインド・ニュージーランド・米国・ドイツ・オーストリアなど。家族連れや<b class="num">2回目</b>の訪日客も多い</li>
+      <li>導線の弱点: 伸びた<b class="num">6本</b>のキャプションに予約サイトのURLはなく、誘導は『DM "KYOTO"』とフォローのお願いが中心。サイトへの誘導は切符の回の『link in bio』だけ。<b class="num">300万</b>回の新幹線の回も、予約への橋は細い</li>
+      <li>信頼の積み上げ: ハイライトにReviews・Guests・Toursの<b class="num">3本</b>。ゲストとの自撮りに国旗と名前を入れて載せている。Googleクチコミには本人が全件返信。<b class="num">★5.0・44件</b></li>
+      <li>PRの見せ方: [PR]はキャプションの冒頭だけで、音声と画面では言っていない。ステマ規制（<b class="num">2023年10月〜</b>）の面で確かめておく余地がある</li>
+      <li>伸びしろ: 1人では受けきれず、ほかのガイドへ回し始めた【推定】。単価（2時間<b class="num">¥10,000〜</b>、1日<b class="num">¥25,000〜¥30,000</b>）はOTAの個人ガイドと同じかやや高め。値上げ、複数ガイド化、PRの3つが次の論点</li>
+    </ol>
+    <div class="fbtns">
+      <a href="https://www.instagram.com/japanwithmekyoto/"><b>Instagram @japanwithmekyoto ↗</b><small>36.1K・リール31本</small></a>
+      <a href="https://japan-with-me.com/"><b>公式サイト japan-with-me.com ↗</b><small>ツアー3本・予約フォーム</small></a>
+      <a href="https://www.google.com/maps/place/Japan+with+Me/@34.5900624,135.8013528,9z"><b>Googleクチコミ ↗</b><small>★5.0・44件</small></a>
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="card">
+<h2>案4: 折りたたみ（要点だけ見せる）</h2>
+<p class="desc">見出しだけ並べて閉じ、タップした項目だけ詳細が開く（1番目は開いた状態の見本）</p>
+<div class="phone">
+  <section class="box feature">
+    <h2><span>プロ目線の分析（IG・公式サイト・Googleクチコミから）</span></h2>
+    <p class="fdesc">Yumaさんは「新人ガイド」ではなく、リールで集客して直販する個人ツアー事業をもう回している。体験ツアーガイドラジオの聞き手にとっては、OTAに頼らずに予約を取る実例として一番おいしい回になる。</p>
+    <div class="v4list">
+      <details class="v4d" open>
+        <summary>勝ちパターンは約30秒の型:</summary>
+        <p>顔出しで『Don't 〜』『Stop 〜』『Kyoto locals don't wanna tell you this』と言い切る→代わりの方法を現地で実演→料金や時間を数字で比較→保存かDMで締める。再生上位6本は全部この型</p>
+      </details>
+      <details class="v4d">
+        <summary>伸びるテーマは『お金と時間の節約』と『混雑の回避』。</summary>
+        <p>新幹線を使わない（300万）、$3の観光列車（91万）、竹林ではなく化野念仏寺（52万）、切符を買わない（22万）。料金や所要時間を数字でキャプションに書いている</p>
+      </details>
+      <details class="v4d">
+        <summary>伸びなかった回は冒頭が違う。</summary>
+        <p>最古の回（3/18・5,076回）は顔出しなしで料理を撮っただけ、錦市場の回（7,018回）は観光案内の口調で43秒。否定も数字もない。</p>
+      </details>
+      <details class="v4d">
+        <summary>グルメやお店紹介は伸びにくい（1〜3万回）。</summary>
+        <p>ただしPR案件はグルメ系に来ている。再生は交通と穴場で稼ぎ、収益はPRで得る分業になっている【推定】</p>
+      </details>
+      <details class="v4d">
+        <summary>ターゲットは英語圏の、これから京都に行く個人旅行者（旅行前の計画段階）。</summary>
+        <p>リールは保存されやすい『旅の小技』。ゲストはインド・ニュージーランド・米国・ドイツ・オーストリアなど。家族連れや2回目の訪日客も多い</p>
+      </details>
+      <details class="v4d">
+        <summary>導線の弱点:</summary>
+        <p>伸びた6本のキャプションに予約サイトのURLはなく、誘導は『DM "KYOTO"』とフォローのお願いが中心。サイトへの誘導は切符の回の『link in bio』だけ。300万回の新幹線の回も、予約への橋は細い</p>
+      </details>
+      <details class="v4d">
+        <summary>信頼の積み上げ:</summary>
+        <p>ハイライトにReviews・Guests・Toursの3本。ゲストとの自撮りに国旗と名前を入れて載せている。Googleクチコミには本人が全件返信。★5.0・44件</p>
+      </details>
+      <details class="v4d">
+        <summary>PRの見せ方:</summary>
+        <p>[PR]はキャプションの冒頭だけで、音声と画面では言っていない。ステマ規制（2023年10月〜）の面で確かめておく余地がある</p>
+      </details>
+      <details class="v4d">
+        <summary>伸びしろ:</summary>
+        <p>1人では受けきれず、ほかのガイドへ回し始めた【推定】。単価（2時間¥10,000〜、1日¥25,000〜¥30,000）はOTAの個人ガイドと同じかやや高め。値上げ、複数ガイド化、PRの3つが次の論点</p>
+      </details>
+    </div>
+    <div class="fbtns">
+      <a href="https://www.instagram.com/japanwithmekyoto/"><b>Instagram @japanwithmekyoto ↗</b><small>36.1K・リール31本</small></a>
+      <a href="https://japan-with-me.com/"><b>公式サイト japan-with-me.com ↗</b><small>ツアー3本・予約フォーム</small></a>
+      <a href="https://www.google.com/maps/place/Japan+with+Me/@34.5900624,135.8013528,9z"><b>Googleクチコミ ↗</b><small>★5.0・44件</small></a>
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="card">
+<h2>案5: 要約チップ＋本文</h2>
+<p class="desc">各項目の頭に短いチップ（型／伸びる軸／弱点など）を置き　本文は手を入れず全文表示</p>
+<div class="phone">
+  <section class="box feature">
+    <h2><span>プロ目線の分析（IG・公式サイト・Googleクチコミから）</span></h2>
+    <p class="fdesc">Yumaさんは「新人ガイド」ではなく、リールで集客して直販する個人ツアー事業をもう回している。体験ツアーガイドラジオの聞き手にとっては、OTAに頼らずに予約を取る実例として一番おいしい回になる。</p>
+    <div class="v5list">
+      <div class="v5item"><span class="v5tag">型</span><p>勝ちパターンは約30秒の型: 顔出しで『Don't 〜』『Stop 〜』『Kyoto locals don't wanna tell you this』と言い切る→代わりの方法を現地で実演→料金や時間を数字で比較→保存かDMで締める。再生上位6本は全部この型</p></div>
+      <div class="v5item"><span class="v5tag">伸びる軸</span><p>伸びるテーマは『お金と時間の節約』と『混雑の回避』。新幹線を使わない（300万）、$3の観光列車（91万）、竹林ではなく化野念仏寺（52万）、切符を買わない（22万）。料金や所要時間を数字でキャプションに書いている</p></div>
+      <div class="v5item"><span class="v5tag">伸びない例</span><p>伸びなかった回は冒頭が違う。最古の回（3/18・5,076回）は顔出しなしで料理を撮っただけ、錦市場の回（7,018回）は観光案内の口調で43秒。否定も数字もない。</p></div>
+      <div class="v5item"><span class="v5tag">ジャンル差</span><p>グルメやお店紹介は伸びにくい（1〜3万回）。ただしPR案件はグルメ系に来ている。再生は交通と穴場で稼ぎ、収益はPRで得る分業になっている【推定】</p></div>
+      <div class="v5item"><span class="v5tag">ターゲット</span><p>ターゲットは英語圏の、これから京都に行く個人旅行者（旅行前の計画段階）。リールは保存されやすい『旅の小技』。ゲストはインド・ニュージーランド・米国・ドイツ・オーストリアなど。家族連れや2回目の訪日客も多い</p></div>
+      <div class="v5item"><span class="v5tag">弱点</span><p>導線の弱点: 伸びた6本のキャプションに予約サイトのURLはなく、誘導は『DM "KYOTO"』とフォローのお願いが中心。サイトへの誘導は切符の回の『link in bio』だけ。300万回の新幹線の回も、予約への橋は細い</p></div>
+      <div class="v5item"><span class="v5tag">信頼</span><p>信頼の積み上げ: ハイライトにReviews・Guests・Toursの3本。ゲストとの自撮りに国旗と名前を入れて載せている。Googleクチコミには本人が全件返信。★5.0・44件</p></div>
+      <div class="v5item"><span class="v5tag">PR表記</span><p>PRの見せ方: [PR]はキャプションの冒頭だけで、音声と画面では言っていない。ステマ規制（2023年10月〜）の面で確かめておく余地がある</p></div>
+      <div class="v5item"><span class="v5tag">次の論点</span><p>伸びしろ: 1人では受けきれず、ほかのガイドへ回し始めた【推定】。単価（2時間¥10,000〜、1日¥25,000〜¥30,000）はOTAの個人ガイドと同じかやや高め。値上げ、複数ガイド化、PRの3つが次の論点</p></div>
+    </div>
+    <div class="fbtns">
+      <a href="https://www.instagram.com/japanwithmekyoto/"><b>Instagram @japanwithmekyoto ↗</b><small>36.1K・リール31本</small></a>
+      <a href="https://japan-with-me.com/"><b>公式サイト japan-with-me.com ↗</b><small>ツアー3本・予約フォーム</small></a>
+      <a href="https://www.google.com/maps/place/Japan+with+Me/@34.5900624,135.8013528,9z"><b>Googleクチコミ ↗</b><small>★5.0・44件</small></a>
+    </div>
+  </section>
+</div>
+</div>
+
+</div>
+</body>
+</html>
