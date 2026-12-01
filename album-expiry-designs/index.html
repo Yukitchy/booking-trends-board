@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>保存期限バナー 5案見比べ | Quest Memories</title>
+<meta property="og:title" content="保存期限バナー 5案見比べ | Quest Memories">
+<meta property="og:description" content="写真ページ(photos.animesenseijp.com)のアルバムに入れる保存期限注意バナーの配置・見た目5案。実装前のモック比較。">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f2ed;color:#1a1a1a;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;padding-bottom:60px}
+header{max-width:900px;margin:0 auto;padding:32px 18px 8px}
+header h1{font-size:22px;margin-bottom:10px;letter-spacing:.01em}
+header p{font-size:13.5px;line-height:1.85;color:#55534e;margin-bottom:8px}
+header p b{color:#1a1a1a}
+header code{background:#e9e6de;padding:2px 6px;border-radius:5px;font-size:12.5px}
+main{max-width:900px;margin:0 auto;padding:8px 18px 0}
+section.opt{margin:30px 0 40px}
+.tag{display:flex;align-items:center;gap:10px;margin:0 2px 12px;flex-wrap:wrap}
+.num{background:#1a1a1a;color:#fff;font-weight:700;font-size:13.5px;padding:3px 12px;border-radius:999px}
+.name{font-size:17px;font-weight:700}
+.desc{font-size:13px;line-height:1.85;color:#55534e;margin-bottom:14px}
+.desc b{color:#1a1a1a}
+
+/* --- phone mockup shell, matches gallery_template.html Poster theme --- */
+.phone{width:375px;max-width:100%;margin:0 auto;border-radius:26px;overflow:hidden;background:#fff;
+  box-shadow:0 14px 34px rgba(0,0,0,.18);border:1px solid #e2ded4;font-family:Inter,-apple-system,"Hiragino Sans",system-ui,sans-serif}
+.m-hero{background:#e5382b;color:#fff;padding:16px 16px 18px}
+.m-ht{display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-bottom:10px}
+.m-headline{font-size:33px;line-height:.92;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:14px}
+.m-headline i{font-style:normal;display:block;color:#ffd8d4}
+.m-dlbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:#1a1a1a;border:2px solid #fff;color:#fff;
+  font-weight:900;font-size:13px;padding:11px 14px;border-radius:999px;margin-bottom:12px}
+.m-dlbtn svg{width:16px;height:16px;flex:none}
+.m-mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:84px 64px;gap:3px}
+.m-mosaic div:nth-child(1){grid-column:1/3;background:linear-gradient(135deg,#f6a79c,#c8321f)}
+.m-mosaic div:nth-child(2){background:linear-gradient(135deg,#f2c9a0,#d9731c)}
+.m-mosaic div:nth-child(3){background:linear-gradient(135deg,#f0b8c8,#b3315a)}
+.m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px}
+.m-grid div{aspect-ratio:1}
+.m-grid div:nth-child(1){background:linear-gradient(135deg,#cbd8ec,#5a7fb0)}
+.m-grid div:nth-child(2){background:linear-gradient(135deg,#d7e8cf,#6f9e5a)}
+.m-grid div:nth-child(3){background:linear-gradient(135deg,#f4e3b0,#cfa23a)}
+.m-grid div:nth-child(4){background:linear-gradient(135deg,#e6cfe8,#8a5aa8)}
+.m-grid div:nth-child(5){background:linear-gradient(135deg,#f6c9b8,#c9693a)}
+.m-grid div:nth-child(6){background:linear-gradient(135deg,#c8e4e0,#3f9a8f)}
+
+/* option 1: hero直下の帯 */
+.opt1-band{background:#1a1a1a;color:#fff;padding:12px 16px;display:flex;gap:10px;align-items:center;font-size:12px;line-height:1.55}
+.opt1-band svg{width:18px;height:18px;flex:none;stroke:#fff}
+
+/* option 2: ダウンロードボタン脇の注記 */
+.opt2-note{font-size:10.5px;color:rgba(255,255,255,.82);text-align:center;line-height:1.6;margin-top:-2px;margin-bottom:12px}
+
+/* option 3: ページ下部のカード */
+.opt3-wrap{padding:14px}
+.opt3-card{background:#fde3df;border-radius:16px;padding:14px;display:flex;gap:11px;align-items:flex-start}
+.opt3-ic{width:36px;height:36px;border-radius:10px;background:#e5382b;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.opt3-ic svg{width:19px;height:19px}
+.opt3-h{font-size:13.5px;font-weight:900;margin-bottom:3px}
+.opt3-p{font-size:11.5px;line-height:1.6;color:#5c5c5c}
+
+/* option 4: 控えめな1行 */
+.opt4-line{padding:7px 16px;font-size:10.5px;color:#8a8a8a;text-align:center;border-top:1px solid #e6e6e6;border-bottom:1px solid #e6e6e6;background:#fafafa}
+
+/* option 5: 目立つ警告色（ページ最上部） */
+.opt5-bar{background:#ffb300;color:#1a1a1a;padding:12px 16px;display:flex;gap:9px;align-items:center;font-weight:800;font-size:12px;line-height:1.5;border-bottom:3px solid #1a1a1a}
+.opt5-bar svg{width:19px;height:19px;flex:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>保存期限バナー 5案見比べ（Quest Memories アルバムページ）</h1>
+  <p>保存ポリシー：<b>最終閲覧から12ヶ月</b>で段階的に削除。バナー文言は「<code>Please download your photos by &lt;期限日&gt; — this album will be deleted after that date.</code>」相当で全案共通。配置と見た目（目立たせ方）だけを5案に分けた、実装前のモック。土台は実際のPosterテーマ（赤ヒーロー＋白紙＋Inter）に合わせてある。番号で選んでもらえれば、選んだ案だけ実装する。</p>
+</header>
+<main>
+
+  <section class="opt">
+    <div class="tag"><span class="num">1</span><span class="name">ヒーロー直下の帯</span></div>
+    <p class="desc">赤ヒーローと写真グリッドの<b>間を横断する黒帯</b>。アルバムを開いた瞬間、ダウンロードボタンを押す前に必ず目に入る位置。常時表示なので見落としにくいが、ページの最初の情報量が増える。</p>
+    <div class="phone">
+      <div class="m-hero">
+        <div class="m-ht"><span>DEC 1, 2026</span><span>AKIHABARA, 42 PHOTOS</span></div>
+        <h1 class="m-headline">YUUKI'S<i>ANIME TOUR</i></h1>
+        <div class="m-dlbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Download all photos &amp; clips</div>
+        <div class="m-mosaic"><div></div><div></div><div></div></div>
+      </div>
+      <div class="opt1-band">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Please download your photos by <b>Dec 1, 2027</b> — this album will be deleted after that date.</span>
+      </div>
+      <div class="m-grid"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="tag"><span class="num">2</span><span class="name">ダウンロードボタン脇の注記</span></div>
+    <p class="desc">ヒーロー内、<b>ダウンロードボタンの真下に小さな注記</b>として添える。ボタンを押すかどうかの判断材料として最も近い位置に出るので、文脈として自然。ただし白文字の注記は赤背景の中で埋もれやすく、ボタンを押さない人には見落とされうる。</p>
+    <div class="phone">
+      <div class="m-hero">
+        <div class="m-ht"><span>DEC 1, 2026</span><span>AKIHABARA, 42 PHOTOS</span></div>
+        <h1 class="m-headline">YUUKI'S<i>ANIME TOUR</i></h1>
+        <div class="m-dlbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Download all photos &amp; clips</div>
+        <p class="opt2-note">Download by Dec 1, 2027 — album deletes after.</p>
+        <div class="m-mosaic"><div></div><div></div><div></div></div>
+      </div>
+      <div class="m-grid"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="tag"><span class="num">3</span><span class="name">ページ下部のカード</span></div>
+    <p class="desc">写真グリッドの<b>直後にウォッシュ色のカード</b>として置く。アイコン＋見出し＋本文で情報量が最も多く取れる。写真を見終えた人の目に入る位置なので「見る→保存を思い出す」流れに合うが、グリッドが長いアルバムではスクロールが必要。</p>
+    <div class="phone">
+      <div class="m-hero">
+        <div class="m-ht"><span>DEC 1, 2026</span><span>AKIHABARA, 42 PHOTOS</span></div>
+        <h1 class="m-headline">YUUKI'S<i>ANIME TOUR</i></h1>
+        <div class="m-dlbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Download all photos &amp; clips</div>
+        <div class="m-mosaic"><div></div><div></div><div></div></div>
+      </div>
+      <div class="m-grid"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div class="opt3-wrap">
+        <div class="opt3-card">
+          <div class="opt3-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg></div>
+          <div>
+            <div class="opt3-h">Save these before they're gone</div>
+            <div class="opt3-p">Please download your photos by <b>Dec 1, 2027</b> — this album will be deleted after that date.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="tag"><span class="num">4</span><span class="name">控えめな1行</span></div>
+    <p class="desc">ヒーローと写真グリッドの間に<b>薄いグレーの1行</b>だけを挟む。常時出るが視覚的な主張はほぼゼロなので、デザインを壊さずに「一応伝えてある」状態を作れる。警告として機能してほしい場合には弱すぎる可能性がある。</p>
+    <div class="phone">
+      <div class="m-hero">
+        <div class="m-ht"><span>DEC 1, 2026</span><span>AKIHABARA, 42 PHOTOS</span></div>
+        <h1 class="m-headline">YUUKI'S<i>ANIME TOUR</i></h1>
+        <div class="m-dlbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Download all photos &amp; clips</div>
+        <div class="m-mosaic"><div></div><div></div><div></div></div>
+      </div>
+      <div class="opt4-line">Photos available until Dec 1, 2027, then this album is deleted.</div>
+      <div class="m-grid"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="tag"><span class="num">5</span><span class="name">目立つ警告色（ページ最上部）</span></div>
+    <p class="desc">ページの<b>一番上、ヒーローより前</b>に、黒縁の黄色バーを置く。5案の中で最も目立ち、絶対に見落とさせたくない時に向く。ただしアルバムの第一印象（赤ヒーロー）の前に警告色が来るので、ゲスト体験としては「お知らせ感」が強くなる。</p>
+    <div class="phone">
+      <div class="opt5-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 2.7 17.5a1.5 1.5 0 0 0 1.3 2.3h16a1.5 1.5 0 0 0 1.3-2.3L13.7 3.9a1.5 1.5 0 0 0-2.6 0Z"/></svg>
+        <span>Download by <b>Dec 1, 2027</b> — this album will be permanently deleted after that date.</span>
+      </div>
+      <div class="m-hero">
+        <div class="m-ht"><span>DEC 1, 2026</span><span>AKIHABARA, 42 PHOTOS</span></div>
+        <h1 class="m-headline">YUUKI'S<i>ANIME TOUR</i></h1>
+        <div class="m-dlbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Download all photos &amp; clips</div>
+        <div class="m-mosaic"><div></div><div></div><div></div></div>
+      </div>
+      <div class="m-grid"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
