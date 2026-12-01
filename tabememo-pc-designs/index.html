@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食べメモ PC表示 レイアウト5案</title>
+<style>
+:root{
+  --page-bg:#ded8c8; --page-ink:#2a2620; --page-sub:#6b6657; --page-line:#c9c2ae;
+  --bg:#FAF7F1; --card:#fff; --ink:#1d1d1f; --mut:#8a8578; --line:#e9e2d4;
+  --grnd:#1E7A34; --acc:#DE5A28; --over:#B23B3B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--page-bg);color:var(--page-ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.7;padding:36px 20px 90px}
+h1{font-size:19px;margin:0 0 6px}
+.lede{color:var(--page-sub);font-size:13.5px;margin:0 0 32px;max-width:760px}
+.board{display:flex;flex-direction:column;gap:40px;max-width:1360px;margin:0 auto}
+.slot h2{font-size:16px;margin:0 0 3px}
+.slot .desc{color:var(--page-sub);font-size:13px;margin:0 0 14px}
+.frame-wrap{overflow-x:auto;padding-bottom:4px}
+.tm{width:1280px;background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;border-radius:14px;overflow:hidden;border:1px solid var(--page-line);box-shadow:0 14px 34px -14px rgba(0,0,0,.25)}
+
+/* ---- shared food-card pieces reused by all 5 designs ---- */
+.fc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fc .hrow{display:flex;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.fc .hrow.first{border-top:none}
+.fc .hrow b{font-size:14.5px}
+.fc .hrow .pl{font-size:11px;color:var(--mut)}
+.fc .hrow .pm{display:flex;gap:5px;margin-left:auto}
+.fc .hrow .pm button{background:none;border:1px solid var(--line);border-radius:8px;font-size:10.5px;font-weight:700;padding:3px 8px;color:var(--ink)}
+.fc .hrow .k{font-weight:700;font-size:14.5px;white-space:nowrap;margin-left:10px}
+.fc .band{position:relative;height:120px;background:var(--line) center/cover}
+.fc .band .shade{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.fc .band .s{position:absolute;left:12px;bottom:9px;color:#fff;font-weight:700;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.fc .band .s small{font-weight:400;font-size:11.5px;opacity:.9}
+.fc .band .k{position:absolute;right:12px;bottom:9px;color:#fff;font-weight:700;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.fc .band .top{position:absolute;right:10px;top:8px;display:flex;gap:5px}
+.fc .band .top button{background:rgba(255,255,255,.93);border:none;border-radius:8px;font-size:10.5px;font-weight:700;padding:4px 9px;color:var(--ink)}
+.fc .es{padding:4px 16px 10px}
+.fc .entry{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.fc .entry:last-of-type{border-bottom:none}
+.fc .entry .x{color:var(--over);border:none;background:none;font-size:14px}
+.fc .addrow{display:flex;gap:6px;margin-top:10px}
+.fc .addrow input{border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:12.5px;background:#FFFDF8}
+.fc .addrow input.nm{flex:1;min-width:0}
+.fc .addrow input.kc{width:70px}
+.fc .addrow button{background:var(--acc);color:#fff;border:none;border-radius:8px;padding:0 13px;font-weight:700;font-size:13px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.hero .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--mut)}
+.hero .row b{color:var(--ink);font-size:14.5px;font-weight:700}
+.hero .row.sub{margin-top:10px}
+.hero .acc{color:var(--acc);font-weight:700}
+.bar-track{height:10px;border-radius:6px;background:var(--line);margin-top:9px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;background:var(--acc)}
+.statchip{background:#FFF3E8;color:var(--acc);font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.navicon{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:#9a958a}
+.navicon .ic{font-size:19px}
+.navicon.on{color:var(--acc)}
+</style>
+</head>
+<body>
+
+<h1>食べメモ — PC幅（1280px以上）レイアウト案 5案比較</h1>
+<p class="lede">今はスマホ幅専用の見た目（<code>tabememo/index.html</code>）。PCブラウザで開いたときの配置だけを5案並べて比較する検討ボード。本番のtabememoアプリ本体には一切手を入れていない。色・フォント・写真帯つきカードの見た目は本番の値をそのまま再現。写真は本番にある1枚（11/30の夕食）を使い回し。</p>
+
+<div class="board">
+
+<div class="slot">
+<h2>案1: 中央カラム720px</h2>
+<p class="desc">今のスマホ版をそのまま720px幅の中央カラムに置くだけの案。両端は背景色の余白。実装が最も軽く、現行コードへの影響が最小。</p>
+<div class="frame-wrap"><div class="tm d1">
+  <div class="d1-inner">
+    <header class="d1-head">
+      <b style="font-size:15.5px">食べメモ</b>
+      <button style="background:none;border:none;font-size:19px;color:var(--mut)">‹</button>
+      <span style="font-weight:700;font-size:15.5px;white-space:nowrap">11月30日（月）</span>
+      <button style="background:none;border:none;font-size:19px;color:var(--mut)">›</button>
+      <span class="statchip" style="margin-left:auto">あと 780 kcal</span>
+    </header>
+    <div class="hero" style="margin-top:14px">
+      <div class="row"><span>摂取 <b>1,320</b> / <span>2,100</span> kcal</span><span>消費 <b>120</b> kcal</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:63%"></div></div>
+      <div class="row sub"><span>体重 <b>69.8 kg</b></span><span class="acc">あと 780 kcal</span></div>
+    </div>
+    <div class="fc" style="margin-top:14px">
+      <div class="hrow first"><b>朝</b><span class="pl">自宅</span><span class="pm"><button>−100</button><button>＋100</button></span><span class="k">420 kcal</span></div>
+      <div class="es"><div class="entry"><span>トースト＋目玉焼き＋コーヒー</span><span>420 kcal <button class="x">✕</button></span></div></div>
+      <div class="band" style="background-image:url('https://yukitchy.github.io/booking-trends-board/tabememo/img/20261130-dinner.jpg')">
+        <div class="shade"></div><span class="s">昼 <small>大戸屋</small></span><span class="k">680 kcal</span>
+        <span class="top"><button>写真</button><button>−100</button><button>＋100</button></span>
+      </div>
+      <div class="es"><div class="entry"><span>チキンかあさん煮定食</span><span>680 kcal <button class="x">✕</button></span></div></div>
+      <div class="band" style="background-image:url('https://yukitchy.github.io/booking-trends-board/tabememo/img/20261130-dinner.jpg')">
+        <div class="shade"></div><span class="s">夜 <small>自宅</small></span><span class="k">220 kcal</span>
+        <span class="top"><button>写真</button><button>−100</button><button>＋100</button></span>
+      </div>
+      <div class="es"><div class="entry"><span>鍋（鶏団子・野菜）</span><span>220 kcal <button class="x">✕</button></span></div></div>
+      <div class="hrow"><b style="color:var(--mut)">＋ 間食を記録</b></div>
+      <div class="hrow"><b style="color:var(--mut)">＋ 飲酒を記録</b></div>
+    </div>
+    <button style="margin-top:14px;background:var(--acc);color:#fff;border:none;border-radius:999px;padding:12px 0;width:100%;font-size:14px;font-weight:700">＋ 食事を記録</button>
+  </div>
+</div></div>
+<style>
+.d1-inner{max-width:720px;margin:0 auto;padding:22px 20px 40px}
+.d1-head{display:flex;align-items:center;gap:10px}
+</style>
+</div>
+
+<div class="slot">
+<h2>案2: 2カラム左サマリー固定</h2>
+<p class="desc">左に日次サマリー・日付移動・記録ボタンを固定、右で食事カードをスクロール。1画面でその日の状況と記録を同時に見渡せる。</p>
+<div class="frame-wrap"><div class="tm d2">
+  <aside class="d2-side">
+    <b style="font-size:16px">食べメモ</b>
+    <div class="d2-datenav">
+      <button>‹</button><span>11月30日（月）</span><button>›</button>
+    </div>
+    <div class="hero">
+      <div class="row"><span>摂取</span><b>1,320</b></div>
+      <div class="row" style="margin-top:2px"><span>目標</span><b>2,100 kcal</b></div>
+      <div class="bar-track"><div class="bar-fill" style="width:63%"></div></div>
+      <div class="row sub"><span>消費</span><b>120 kcal</b></div>
+      <div class="row" style="margin-top:6px"><span>体重</span><b>69.8 kg</b></div>
+      <div class="row" style="margin-top:6px"><span>睡眠</span><b>6.5 時間</b></div>
+    </div>
+    <span class="statchip" style="display:block;text-align:center">あと 780 kcal</span>
+    <button style="background:var(--acc);color:#fff;border:none;border-radius:999px;padding:12px 0;font-size:14px;font-weight:700">＋ 食事を記録</button>
+  </aside>
+  <main class="d2-main">
+    <div class="fc">
+      <div class="hrow first"><b>朝</b><span class="pl">自宅</span><span class="pm"><button>−100</button><button>＋100</button></span><span class="k">420 kcal</span></div>
+      <div class="es"><div class="entry"><span>トースト＋目玉焼き＋コーヒー</span><span>420 kcal <button class="x">✕</button></span></div></div>
+      <div class="band" style="background-image:url('https://yukitchy.github.io/booking-trends-board/tabememo/img/20261130-dinner.jpg')">
+        <div class="shade"></div><span class="s">昼 <small>大戸屋</small></span><span class="k">680 kcal</span>
+        <span class="top"><button>写真</button><button>−100</button><button>＋100</button></span>
+      </div>
+      <div class="es"><div class="entry"><span>チキンかあさん煮定食</span><span>680 kcal <button class="x">✕</button></span></div></div>
+      <div class="band" style="background-image:url('https://yukitchy.github.io/booking-trends-board/tabememo/img/20261130-dinner.jpg')">
+        <div class="shade"></div><span class="s">夜 <small>自宅</small></span><span class="k">220 kcal</span>
+        <span class="top"><button>写真</button><button>−100</button><button>＋100</button></span>
+      </div>
+      <div class="es"><div class="entry"><span>鍋（鶏団子・野菜）</span><span>220 kcal <button class="x">✕</button></span></div></div>
+      <div class="hrow"><b style="color:var(--mut)">＋ 間食を記録</b></div>
+      <div class="hrow"><b style="color:var(--mut)">＋ 飲酒を記録</b></div>
+    </div>
+  </main>
+</div></div>
+<style>
+.d2{display:flex;align-items:stretch}
+.d2-side{width:300px;flex:0 0 auto;background:#FFFDF8;border-right:1px solid var(--line);padding:22px 20px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;align-self:flex-start}
+.d2-datenav{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:14px}
+.d2-datenav button{background:none;border:1px solid var(--line);border-radius:50%;width:26px;height:26px;color:var(--mut)}
+.d2-main{flex:1;min-width:0;padding:22px 24px 40px}
+</style>
+</div>
+
+<div class="slot">
+<h2>案3: サマリー横帯＋食事2列グリッド</h2>
+<p class="desc">上部に摂取・消費・体重・睡眠を横並びの帯で表示し、食事カードは2列グリッドで並べる。横幅を生かして一覧性を上げる案。</p>
+<div class="frame-wrap"><div class="tm d3">
+  <header class="d3-head">
+    <b style="font-size:15.5px">食べメモ</b>
+    <span style="margin-left:14px;font-weight:700">11月30日（月）</span>
+    <div class="d3-band">
+      <div class="d3-stat"><span>摂取</span><b>1,320</b><small>/ 2,100 kcal</small></div>
+      <div class="d3-stat"><span>消費</span><b>120</b><small>kcal</small></div>
+      <div class="d3-stat"><span>体重</span><b>69.8</b><small>kg</small></div>
+      <div class="d3-stat"><span>睡眠</span><b>6.5</b><small>時間</small></div>
+      <div class="d3-stat acc"><span>残り</span><b>780</b><small>kcal</small></div>
+    </div>
+    <div class="bar-track" style="margin-top:0"><div class="bar-fill" style="width:63%"></div></div>
+  </header>
+  <div class="d3-grid">
+    <div class="fc">
+      <div class="hrow first"><b>朝</b><span class="pl">自宅</span><span class="k">420 kcal</span></div>
+      <div class="es"><div class="entry"><span>トースト＋目玉焼き＋コーヒー</span><span>420 kcal <button class="x">✕</button></span></div></div>
+    </div>
+    <div class="fc">
+      <div class="band" style="background-image:url('https://yukitchy.github.io/booking-trends-board/tabememo/img/20261130-dinner.jpg')">
+        <div class="shade"></div><span class="s">昼 <small>大戸屋</small></span><span class="k">680 kcal</span>
+      </div>
+      <div class="es"><div class="entry"><span>チキンかあさん煮定食</span><span>680 kcal <button class="x">✕</button></span></div></div>
+    </div>
+    <div class="fc">
+      <div class="band" style="background-image:url('https://yukitchy.github.io/booking-trends-board/tabememo/img/20261130-dinner.jpg')">
+        <div class="shade"></div><span class="s">夜 <small>自宅</small></span><span class="k">220 kcal</span>
+      </div>
+      <div class="es"><div class="entry"><span>鍋（鶏団子・野菜）</span><span>220 kcal <button class="x">✕</button></span></div></div>
+    </div>
+    <div class="fc">
+      <div class="hrow first"><b style="color:var(--mut)">＋ 間食を記録</b></div>
+      <div class="hrow"><b style="color:var(--mut)">＋ 飲酒を記録</b></div>
+    </div>
+  </div>
+</div></div>
+<style>
+.d3-head{padding:20px 24px 14px}
+.d3-head>b, .d3-head>span{display:inline-block}
+.d3-band{display:flex;gap:28px;margin-top:14px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.d3-stat{display:flex;flex-direction:column;font-size:11px;color:var(--mut)}
+.d3-stat b{font-size:19px;color:var(--ink);font-weight:700}
+.d3-stat.acc b{color:var(--acc)}
+.d3-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 24px 32px}
+</style>
+</div>
+
+<div class="slot">
+<h2>案4: ダッシュボード4タイル</h2>
+<p class="desc">サマリー・食事・週間グラフ・カレンダーを4枚のタイルに分けて1画面に収める案。日記だけでなく全体の進み方を一望できる。</p>
+<div class="frame-wrap"><div class="tm d4">
+  <header style="padding:20px 24px 0"><b style="font-size:15.5px">食べメモ</b><span style="margin-left:14px;font-weight:700">11月30日（月）</span></header>
+  <div class="d4-grid">
+    <div class="fc d4-tile">
+      <div style="padding:16px 18px"><b style="font-size:13px;color:var(--mut)">今日のサマリー</b>
+        <div class="hero" style="border:none;padding:10px 0 0">
+          <div class="row"><span>摂取 <b>1,320</b> / 2,100 kcal</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:63%"></div></div>
+          <div class="row sub"><span>消費 <b>120</b> kcal</span><span class="acc">あと 780 kcal</span></div>
+          <div class="row" style="margin-top:8px"><span>体重 <b>69.8 kg</b></span><span>睡眠 <b>6.5h</b></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc d4-tile d4-meals">
+      <div style="padding:14px 18px 0"><b style="font-size:13px;color:var(--mut)">食事</b></div>
+      <div class="hrow first"><b>朝</b><span class="pl">自宅</span><span class="k">420 kcal</span></div>
+      <div class="es"><div class="entry"><span>トースト＋目玉焼き＋コーヒー</span><span>420 kcal</span></div></div>
+      <div class="band" style="height:100px;background-image:url('https://yukitchy.github.io/booking-trends-board/tabememo/img/20261130-dinner.jpg')">
+        <div class="shade"></div><span class="s">昼 <small>大戸屋</small></span><span class="k">680 kcal</span>
+      </div>
+      <div class="band" style="height:100px;background-image:url('https://yukitchy.github.io/booking-trends-board/tabememo/img/20261130-dinner.jpg')">
+        <div class="shade"></div><span class="s">夜 <small>自宅</small></span><span class="k">220 kcal</span>
+      </div>
+    </div>
+    <div class="fc d4-tile">
+      <div style="padding:16px 18px"><b style="font-size:13px;color:var(--mut)">直近7日の摂取kcal</b>
+        <div style="display:flex;align-items:flex-end;gap:8px;height:90px;padding:14px 4px 0">
+          <div style="flex:1;background:var(--acc);height:60%;border-radius:4px 4px 0 0"></div>
+          <div style="flex:1;background:var(--acc);height:75%;border-radius:4px 4px 0 0"></div>
+          <div style="flex:1;background:var(--over);height:95%;border-radius:4px 4px 0 0"></div>
+          <div style="flex:1;background:var(--acc);height:50%;border-radius:4px 4px 0 0"></div>
+          <div style="flex:1;background:var(--acc);height:68%;border-radius:4px 4px 0 0"></div>
+          <div style="flex:1;background:var(--acc);height:40%;border-radius:4px 4px 0 0"></div>
+          <div style="flex:1;background:var(--acc);height:63%;border-radius:4px 4px 0 0"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc d4-tile">
+      <div style="padding:16px 18px"><b style="font-size:13px;color:var(--mut)">11月</b>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:10px">
+          <div style="font-size:9px;color:var(--mut);text-align:center">日</div><div style="font-size:9px;color:var(--mut);text-align:center">月</div><div style="font-size:9px;color:var(--mut);text-align:center">火</div><div style="font-size:9px;color:var(--mut);text-align:center">水</div><div style="font-size:9px;color:var(--mut);text-align:center">木</div><div style="font-size:9px;color:var(--mut);text-align:center">金</div><div style="font-size:9px;color:var(--mut);text-align:center">土</div>
+          <div></div><div></div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:5px;height:28px"></div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:5px;height:28px"></div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:5px;height:28px"></div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:5px;height:28px"></div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:5px;height:28px"></div>
+          <div style="background:#fff;outline:2px solid var(--acc);border-radius:5px;height:28px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+<style>
+.d4-grid{display:grid;grid-template-columns:1fr 1.5fr;grid-template-rows:auto auto;gap:16px;padding:14px 24px 32px}
+.d4-meals{grid-row:1/3;max-height:420px;overflow:auto}
+</style>
+</div>
+
+<div class="slot">
+<h2>案5: 左サイドバー型</h2>
+<p class="desc">下タブバーの代わりに左に常設の縦ナビ（日記・カレンダー・グラフ・設定）を置くアプリシェル型。本文は中央に絞って読みやすさを保つ。</p>
+<div class="frame-wrap"><div class="tm d5">
+  <aside class="d5-rail">
+    <b style="font-size:14px;display:block;margin-bottom:18px">食べメモ</b>
+    <div class="navicon on"><span class="ic">▤</span>日記</div>
+    <div class="navicon"><span class="ic">▦</span>カレンダー</div>
+    <div class="navicon"><span class="ic">↗</span>グラフ</div>
+    <div class="navicon"><span class="ic">⚙</span>設定</div>
+    <button style="margin-top:auto;background:var(--acc);color:#fff;border:none;border-radius:999px;width:46px;height:46px;font-size:22px;font-weight:700">＋</button>
+  </aside>
+  <main class="d5-main">
+    <header style="display:flex;align-items:center;gap:10px">
+      <button style="background:none;border:none;font-size:19px;color:var(--mut)">‹</button>
+      <span style="font-weight:700;font-size:15.5px">11月30日（月）</span>
+      <button style="background:none;border:none;font-size:19px;color:var(--mut)">›</button>
+      <span class="statchip" style="margin-left:auto">あと 780 kcal</span>
+    </header>
+    <div class="hero" style="margin-top:14px">
+      <div class="row"><span>摂取 <b>1,320</b> / <span>2,100</span> kcal</span><span>消費 <b>120</b> kcal</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:63%"></div></div>
+      <div class="row sub"><span>体重 <b>69.8 kg</b></span><span class="acc">あと 780 kcal</span></div>
+    </div>
+    <div class="fc" style="margin-top:14px">
+      <div class="hrow first"><b>朝</b><span class="pl">自宅</span><span class="pm"><button>−100</button><button>＋100</button></span><span class="k">420 kcal</span></div>
+      <div class="es"><div class="entry"><span>トースト＋目玉焼き＋コーヒー</span><span>420 kcal <button class="x">✕</button></span></div></div>
+      <div class="band" style="background-image:url('https://yukitchy.github.io/booking-trends-board/tabememo/img/20261130-dinner.jpg')">
+        <div class="shade"></div><span class="s">昼 <small>大戸屋</small></span><span class="k">680 kcal</span>
+        <span class="top"><button>写真</button><button>−100</button><button>＋100</button></span>
+      </div>
+      <div class="es"><div class="entry"><span>チキンかあさん煮定食</span><span>680 kcal <button class="x">✕</button></span></div></div>
+      <div class="band" style="background-image:url('https://yukitchy.github.io/booking-trends-board/tabememo/img/20261130-dinner.jpg')">
+        <div class="shade"></div><span class="s">夜 <small>自宅</small></span><span class="k">220 kcal</span>
+        <span class="top"><button>写真</button><button>−100</button><button>＋100</button></span>
+      </div>
+      <div class="es"><div class="entry"><span>鍋（鶏団子・野菜）</span><span>220 kcal <button class="x">✕</button></span></div></div>
+    </div>
+  </main>
+</div></div>
+<style>
+.d5{display:flex;align-items:stretch}
+.d5-rail{width:120px;flex:0 0 auto;background:#FFFDF8;border-right:1px solid var(--line);padding:20px 10px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.d5-main{flex:1;min-width:0;max-width:720px;margin:0 auto;padding:22px 24px 40px}
+</style>
+</div>
+
+</div>
+</body>
+</html>
