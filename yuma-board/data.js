@@ -14,7 +14,8 @@ const GUESTS=[{
   {"label":"Googleクチコミ ★5.0・44件","url":"https://www.google.com/maps/place/Japan+with+Me/@34.5900624,135.8013528,9z/data=!4m8!3m7!1s0x5306eaf999a21fb:0x357dbfa138d74fe!8m2!3d34.5900624!4d135.8013528!9m1!1b1!16s%2Fg%2F11z5nkxd34"},
   {"label":"JWGのインタビュー投稿（2026-04-15）","url":"https://www.instagram.com/p/DXJwG-OCadV/","thumb":"photos/cover.jpg"},
   {"label":"個人IG @yuma.ashiki","url":"https://www.instagram.com/yuma.ashiki/"},
-  {"label":"収録グループDM","url":"https://www.instagram.com/direct/t/3689348451241370/"}
+  {"label":"収録グループDM","url":"https://www.instagram.com/direct/t/3689348451241370/"},
+  {"label":"収録Zoom（12/3 08:00・ID 988 2356 6211）","url":"https://zoom.us/j/98823566211?pwd=BHrlBajsvVZCRw1UOwU8b6r27BK8fM.1"}
  ],
  "known":[
   "ガイド用アカウントは @japanwithmekyoto（ユウキ確認 11/10）。個人IG @yuma.ashiki は投稿1件だけ",
@@ -78,7 +79,7 @@ const GUESTS=[{
  ],
  "homework":[
   {"t":"ユウキ: 12/3（木）8時が午前か午後か確認","due":"2026-11-20","done":true,"note":"午前8時（11/10 ユウキ確認）"},
-  {"t":"ユウキ: Zoomか対面かをグループで確認","due":"2026-11-20","done":false,"note":""},
+  {"t":"ユウキ: Zoomか対面かをグループで確認","due":"2026-11-20","done":true,"note":"Zoom（カレンダー確認・ID 988 2356 6211）"},
   {"t":"ユウキ: ヨシさんにYumaさんとのつながりを聞く","due":"","done":false,"note":"オープニングの紹介に使う"},
   {"t":"ユウキ: 予約数・単価・PRの金額を番組で出してよいか本人に確認","due":"","done":false,"note":"大学生なので匿名度も本人に選んでもらう"}
  ],
