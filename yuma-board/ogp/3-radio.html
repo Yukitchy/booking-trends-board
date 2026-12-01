@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden;background:#0a1b33;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif}
+.wrap{position:relative;width:1200px;height:630px;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{color:#fbf1dc;font-size:26px;font-weight:800;letter-spacing:.02em}
+.brand span{color:#c16d27}
+.onair{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 20px;background:#c16d27;border-radius:6px;color:#fff;font-size:22px;font-weight:800}
+.dot{width:10px;height:10px;border-radius:50%;background:#fff}
+.mid{display:flex;align-items:center;gap:48px}
+.avatar{position:relative;flex:0 0 auto;width:240px;height:240px;border-radius:50%;overflow:hidden;border:6px solid #c16d27;box-shadow:0 0 0 10px rgba(193,109,39,.18)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.who .program{color:#97a2b5;font-size:24px;font-weight:600}
+.who .name{margin-top:10px;color:#fff;font-size:64px;font-weight:800;line-height:1.15}
+.who .name small{display:block;color:#cdaa6d;font-size:24px;font-weight:600;margin-top:6px}
+.who .role{margin-top:14px;color:#efe3cb;font-size:25px;font-weight:600;line-height:1.5}
+.wave{display:flex;align-items:flex-end;gap:6px;height:60px}
+.wave i{display:block;width:10px;border-radius:3px;background:#c16d27}
+.foot{display:flex;align-items:center;justify-content:space-between}
+.handle{color:#8f9bb0;font-size:22px;font-weight:600}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">体験ツアー<span>ガイド</span>ラジオ</div>
+    <div class="onair"><span class="dot"></span>ON AIR・ゲスト回</div>
+  </div>
+  <div class="mid">
+    <div class="avatar"><img src="../photos/yuma.jpg"></div>
+    <div class="who">
+      <div class="program">ゼロからの体験ツアーガイドラジオ</div>
+      <div class="name">足木悠真<small>Yuma Ashiki</small></div>
+      <div class="role">京都「Japan with Me」代表ガイド</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="wave" id="wave"></div>
+    <div class="handle">@japanwithmekyoto</div>
+  </div>
+</div>
+<script>
+const h=[18,34,52,30,46,60,24,40,56,28,44,20,36,50,26];
+document.getElementById('wave').innerHTML=h.map(x=>`<i style="height:${x}px"></i>`).join('');
+</script>
+</body></html>
