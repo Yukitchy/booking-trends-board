@@ -340,6 +340,29 @@ document.addEventListener("touchend",e=>{
   tx=null;
 },{passive:true});
 render();
+// Muse同期: sync.json を起動時に取り込む。idが未取込のものだけ追加、手入力は触らない
+fetch("sync.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(r=>{
+  if(!r||!r.days) return;
+  const seen=new Set(db.synced||[]); let ch=false;
+  for(const [dt,rd] of Object.entries(r.days)){
+    if(!db.days[dt]) db.days[dt]={meals:{},photos:{},places:{},burns:[],weight:null,sleep:null};
+    const d=db.days[dt]; d.meals=d.meals||{}; d.photos=d.photos||{}; d.places=d.places||{}; d.burns=d.burns||[];
+    for(const [s,list] of Object.entries(rd.meals||{})){
+      const L=d.meals[s]=d.meals[s]||[];
+      for(const e of list){
+        if(seen.has(e.id)) continue;
+        seen.add(e.id); ch=true;
+        if(!L.some(x=>x.n===e.n&&+x.k===+e.k)) L.push({n:e.n,k:e.k,id:e.id}); // 旧seed由来の同一記録は重複させない
+      }
+    }
+    for(const s of Object.keys(rd.photos||{})) if(!d.photos[s]){ d.photos[s]=rd.photos[s]; ch=true; }
+    for(const s of Object.keys(rd.places||{})) if(!d.places[s]){ d.places[s]=rd.places[s]; ch=true; }
+    if(!d.burns.length && (rd.burns||[]).length){ d.burns=rd.burns.map(b=>({n:b.n,k:b.k})); ch=true; }
+    if(d.weight==null && rd.weight!=null){ d.weight=rd.weight; ch=true; }
+  }
+  db.synced=[...seen];
+  if(ch){ save(); render(); }
+}).catch(()=>{});
 </script>
 </body>
 </html>
