@@ -157,6 +157,8 @@ function dstr(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"
 let cur=new Date(); cur.setHours(0,0,0,0);
 let calCur=new Date(); calCur.setDate(1);
 let openSlots=new Set();
+let showPicker=false;
+function unfilledSlots(d){ return SLOTS.filter(s=>!d.meals[s].length && !d.photos[s] && !openSlots.has(s)); }
 function day(){ const k=dstr(cur); if(!db.days[k]) db.days[k]={meals:{"朝":[],"昼":[],"夜":[],"間食":[],"飲酒":[]},photos:{},places:{},burns:[],weight:null,sleep:null}; const d=db.days[k]; for(const s of SLOTS) if(!d.meals[s]) d.meals[s]=[]; if(!d.photos) d.photos={}; if(!d.places) d.places={}; if(!d.burns) d.burns=[]; return d; }
 function total(d){ let t=0; for(const s of SLOTS) for(const e of (d.meals[s]||[])) t+=+e.k||0; return t; }
 function burnTotal(d){ return (d.burns||[]).reduce((a,e)=>a+(+e.k||0),0); }
@@ -197,18 +199,27 @@ function render(){
   document.getElementById("btn-sleep").onclick=()=>{ d.sleep=is.value?+is.value:null; save(); render(); };
   const card=document.getElementById("meals"); card.innerHTML="";
   let first=true;
-  for(const s of SLOTS){
-    const items=d.meals[s], sub=items.reduce((a,e)=>a+(+e.k||0),0), photo=d.photos[s], place=d.places[s]||"";
-    if(!items.length && !photo && !openSlots.has(s)){
-      const chip=document.createElement("button"); chip.className="hrow"+(first?" first":"");
-      chip.innerHTML="<b style='color:var(--mut)'>＋ "+s+"を記録</b>";
-      chip.onclick=()=>{
-        openSlots.add(s); render();
+  const empties=unfilledSlots(d);
+  if(showPicker && empties.length){
+    const pk=document.createElement("div"); pk.className="hrow picker"+(first?" first":"");
+    pk.style.flexWrap="wrap"; pk.style.gap="7px";
+    pk.innerHTML="<b style='width:100%;color:var(--mut);font-size:12px;font-weight:700'>どの食事を記録しますか？</b>";
+    empties.forEach(s=>{
+      const b=document.createElement("button"); b.textContent=s;
+      b.style.cssText="border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;background:#fff;color:var(--ink)";
+      b.onclick=()=>{
+        openSlots.add(s); showPicker=false; render();
         const inp=document.querySelector('#meals .es[data-slot="'+s+'"] .addrow .nm');
         if(inp){ inp.scrollIntoView({block:"center"}); inp.focus(); }
       };
-      card.appendChild(chip);
-      first=false;
+      pk.appendChild(b);
+    });
+    card.appendChild(pk);
+    first=false;
+  } else { showPicker=false; }
+  for(const s of SLOTS){
+    const items=d.meals[s], sub=items.reduce((a,e)=>a+(+e.k||0),0), photo=d.photos[s], place=d.places[s]||"";
+    if(!items.length && !photo && !openSlots.has(s)){
       continue;
     }
     if(photo){
@@ -264,7 +275,7 @@ function renderCal(){
     const k=dstr(new Date(y,m,dd)), rec=db.days[k];
     const e=document.createElement("div"); e.className="day"+(k===todayK?" today":"")+(k===curK?" sel":"");
     e.innerHTML=dd+(rec&&total(rec)?'<span class="k">'+fmt(total(rec))+'</span>':"")+(rec&&rec.weight?'<span class="w">'+rec.weight+'kg</span>':"");
-    e.onclick=()=>{ cur=new Date(y,m,dd); openSlots=new Set(); switchView("v-diary"); render(); };
+    e.onclick=()=>{ cur=new Date(y,m,dd); openSlots=new Set(); showPicker=false; switchView("v-diary"); render(); };
     g.appendChild(e);
   }
 }
@@ -289,15 +300,20 @@ function switchView(id){
 document.querySelectorAll(".tabbar button[data-v]").forEach(b=>b.onclick=()=>switchView(b.dataset.v));
 function focusAdd(){
   switchView("v-diary");
+  const d=day();
+  if(unfilledSlots(d).length){
+    showPicker=true; render();
+    const p=document.querySelector("#meals .picker, #meals .hrow");
+    if(p) p.scrollIntoView({block:"center"});
+    return;
+  }
   const inp=document.querySelector("#meals .es[data-slot] .addrow .nm");
-  if(inp){ inp.scrollIntoView({block:"center"}); inp.focus(); return; }
-  const chip=document.querySelector("#meals .hrow");
-  if(chip) chip.click();
+  if(inp){ inp.scrollIntoView({block:"center"}); inp.focus(); }
 }
 document.getElementById("quickplus").onclick=focusAdd;
 document.getElementById("addmeal").onclick=focusAdd;
-document.getElementById("prevd").onclick=()=>{ cur.setDate(cur.getDate()-1); openSlots=new Set(); render(); };
-document.getElementById("nextd").onclick=()=>{ cur.setDate(cur.getDate()+1); openSlots=new Set(); render(); };
+document.getElementById("prevd").onclick=()=>{ cur.setDate(cur.getDate()-1); openSlots=new Set(); showPicker=false; render(); };
+document.getElementById("nextd").onclick=()=>{ cur.setDate(cur.getDate()+1); openSlots=new Set(); showPicker=false; render(); };
 document.getElementById("prevm").onclick=()=>{ calCur.setMonth(calCur.getMonth()-1); renderCal(); };
 document.getElementById("nextm").onclick=()=>{ calCur.setMonth(calCur.getMonth()+1); renderCal(); };
 const sg=document.getElementById("set-goal"), sgr=document.getElementById("set-goal-r");
@@ -314,7 +330,7 @@ document.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true}
 document.addEventListener("touchend",e=>{
   if(tx===null||!document.getElementById("v-diary").classList.contains("on")) return;
   const dx=e.changedTouches[0].clientX-tx;
-  if(Math.abs(dx)>70){ cur.setDate(cur.getDate()+(dx<0?1:-1)); openSlots=new Set(); render(); }
+  if(Math.abs(dx)>70){ cur.setDate(cur.getDate()+(dx<0?1:-1)); openSlots=new Set(); showPicker=false; render(); }
   tx=null;
 },{passive:true});
 render();
