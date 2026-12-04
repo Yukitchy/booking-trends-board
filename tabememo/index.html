@@ -166,7 +166,10 @@ const seed={
 let db;
 try{ db=JSON.parse(localStorage.getItem(KEY))||seed; }catch(e){ db=seed; }
 if(!db.settings) db=seed;
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(db)); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(db)); return true; }catch(e){ alert("⚠️ 保存できませんでした（端末の保存容量がいっぱいです）。写真が消える可能性があります。古い写真を外してください。"); return false; } }
+function shrink(url,cb){ const im=new Image(); im.onload=()=>{ const m=1280,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext("2d").drawImage(im,0,0,c.width,c.height); cb(c.toDataURL("image/jpeg",0.75)); }; im.onerror=()=>cb(url); im.src=url; }
+// 既存の巨大写真を縮小して保存し直す（容量回復）
+(function(){ let n=0; for(const dd of Object.values(db.days||{})) for(const s of Object.keys(dd.photos||{})){ const u=dd.photos[s]; if(typeof u==="string" && u.startsWith("data:") && u.length>500000){ n++; shrink(u,v=>{ dd.photos[s]=v; if(--n===0){ save(); render(); } }); } } })();
 const fmt=n=>Math.round(n).toLocaleString("ja-JP");
 function dstr(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 let cur=new Date(); cur.setHours(0,0,0,0);
@@ -179,7 +182,7 @@ function total(d){ let t=0; for(const s of SLOTS) for(const e of (d.meals[s]||[]
 function burnTotal(d){ return (d.burns||[]).reduce((a,e)=>a+(+e.k||0),0); }
 const WD=["日","月","火","水","木","金","土"];
 function pmHandler(items){ return ev=>{ const v=+ev.target.dataset.pm; if(items.length){ items[items.length-1].k=Math.max(0,(+items[items.length-1].k||0)+v); } else if(v>0){ items.push({n:"（手入力）",k:v}); } save(); render(); }; }
-function photoHandler(d,s){ return ev=>{ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ d.photos[s]=r.result; save(); render(); }; r.readAsDataURL(f); }; }
+function photoHandler(d,s){ return ev=>{ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ shrink(r.result,v=>{ d.photos[s]=v; save(); render(); }); }; r.readAsDataURL(f); }; }
 function entryRow(e,i,items){
   const row=document.createElement("div"); row.className="entry";
   const nm=document.createElement("span"); nm.textContent=e.n;
