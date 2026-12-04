@@ -55,6 +55,8 @@
   .entry{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
   .entry:last-of-type{border-bottom:none}
   .entry .x{color:var(--over);border:none;background:none;font-size:14px}
+  #addsheet{margin:auto auto 0;width:100%;max-width:480px;border:none;border-radius:16px 16px 0 0;padding:16px;font-size:13px}
+  #addsheet::backdrop{background:rgba(0,0,0,.35)}
   .addrow{display:flex;gap:6px;margin-top:10px}
   .addrow input{border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:12.5px;background:#FFFDF8}
   .addrow input.nm{flex:1;min-width:0}
@@ -114,6 +116,7 @@
     <div class="sl">睡眠 <input type="number" id="in-sleep" inputmode="decimal" step="0.5" placeholder="時間"> <button id="btn-sleep">記録</button><span id="sl-val"></span></div>
   </div>
   <div class="card" id="meals"></div>
+  <dialog id="addsheet"></dialog>
   <button class="addmeal" id="addmeal">＋ 食事を記録</button>
 </div>
 
@@ -194,6 +197,11 @@ function addRow(items,ph){
   };
   return ar;
 }
+function openSheet(slot,items){
+  const dlg=document.getElementById("addsheet"); dlg.innerHTML="<b>"+slot+"を記録</b>";
+  const n0=items.length, ar=addRow(items); ar.querySelector("button").addEventListener("click",()=>{ if(items.length!==n0) dlg.close(); });
+  dlg.appendChild(ar); dlg.onclick=e=>{ if(e.target===dlg) dlg.close(); }; dlg.showModal(); ar.querySelector(".nm").focus();
+}
 function render(){
   const d=day(), t=total(d), bn=burnTotal(d), g=db.settings.goal, rest=Math.max(g-t,0);
   document.getElementById("dlabel").textContent=(cur.getMonth()+1)+"月"+cur.getDate()+"日（"+WD[cur.getDay()]+"）";
@@ -211,8 +219,8 @@ function render(){
   document.getElementById("btn-sleep").onclick=()=>{ d.sleep=is.value?+is.value:null; save(); render(); };
   const card=document.getElementById("meals"); card.innerHTML="";
   let first=true;
-  const empties=unfilledSlots(d);
-  if(showPicker && empties.length){
+  const empties=SLOTS;
+  if(showPicker){
     const pk=document.createElement("div"); pk.className="hrow picker"+(first?" first":"");
     pk.style.flexWrap="wrap"; pk.style.gap="7px";
     pk.innerHTML="<b style='width:100%;color:var(--mut);font-size:12px;font-weight:700'>どの食事を記録しますか？</b>";
@@ -220,9 +228,7 @@ function render(){
       const b=document.createElement("button"); b.textContent=s;
       b.style.cssText="border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;background:#fff;color:var(--ink)";
       b.onclick=()=>{
-        openSlots.add(s); showPicker=false; render();
-        const inp=document.querySelector('#meals .es[data-slot="'+s+'"] .addrow .nm');
-        if(inp){ inp.scrollIntoView({block:"center"}); inp.focus(); }
+        showPicker=false; render(); openSheet(s,d.meals[s]);
       };
       pk.appendChild(b);
     });
@@ -254,7 +260,6 @@ function render(){
     first=false;
     const es=document.createElement("div"); es.className="es"; es.dataset.slot=s;
     items.forEach((e,i)=>es.appendChild(entryRow(e,i,items)));
-    es.appendChild(addRow(items));
     card.appendChild(es);
   }
   const bhr=document.createElement("div"); bhr.className="hrow";
@@ -312,15 +317,9 @@ function switchView(id){
 document.querySelectorAll(".tabbar button[data-v]").forEach(b=>b.onclick=()=>switchView(b.dataset.v));
 function focusAdd(){
   switchView("v-diary");
-  const d=day();
-  if(unfilledSlots(d).length){
-    showPicker=true; render();
-    const p=document.querySelector("#meals .picker, #meals .hrow");
-    if(p) p.scrollIntoView({block:"center"});
-    return;
-  }
-  const inp=document.querySelector("#meals .es[data-slot] .addrow .nm");
-  if(inp){ inp.scrollIntoView({block:"center"}); inp.focus(); }
+  showPicker=true; render();
+  const p=document.querySelector("#meals .picker");
+  if(p) p.scrollIntoView({block:"center"});
 }
 document.getElementById("quickplus").onclick=focusAdd;
 document.getElementById("addmeal").onclick=focusAdd;
