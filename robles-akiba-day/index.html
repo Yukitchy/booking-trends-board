@@ -38,7 +38,8 @@
   .mapbox svg { display:block; width:100%; height:auto; }
   .pin { position:absolute; transform:translate(-50%,-100%); width:46px; background:#fff; border:1px solid #cfcfd4; border-radius:8px; padding:0; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.18); }
   .pin .no { display:block; background:var(--ink); color:#fff; font-size:10px; font-weight:800; line-height:16px; border-radius:7px 7px 0 0; }
-  .pin img { width:100%; height:30px; object-fit:cover; display:block; border-radius:0 0 7px 7px; }
+  .pin img { width:100%; height:38px; object-fit:cover; display:block; border-radius:7px; }
+  .pin.meet img { border-radius:0 0 7px 7px; }
   .pin::after { content:""; position:absolute; left:50%; bottom:-6px; transform:translateX(-50%); border:6px solid transparent; border-top-color:#cfcfd4; border-bottom:none; }
   .pin.meet .no { background:var(--accent); }
   /* route */
@@ -85,20 +86,20 @@
     <div class="shade">
       <div class="kicker">GUEST GUIDE · AKIHABARA · 8 PLACES</div>
       <h1>Daniela's Birthday in Akihabara</h1>
-      <div class="sub">Sun 6 Dec · 11:00 to 15:00 · A private tour for Victor, Ines &amp; Daniela</div>
+      <div class="sub">A private tour for Victor, Ines &amp; Daniela</div>
     </div>
   </header>
 
   <section class="keys">
     <div class="key"><div class="lab">FOR</div><div>Victor, Ines &amp; Daniela — a birthday trip built around Daniela's favourites: <strong>Evangelion</strong>, <strong>Ergo Proxy</strong> and <strong>Serial Experiments Lain</strong>.</div></div>
     <div class="key"><div class="lab">WHEN</div><div>Sunday 6 December, 11:00 to 15:00. Four hours, at your pace — we can linger where Daniela loves it most.</div></div>
-    <div class="key"><div class="lab">MEET</div><div>Inside <strong>Vie de France, BiTO AKIBA</strong> (1F), right by Akihabara Station. <a href="https://www.google.com/maps/search/?api=1&amp;query=Vie+de+France+BiTO+AKIBA+Akihabara">Open in Google Maps</a> — please use this link, there is another Vie de France on the other side of the station.</div></div>
+    <div class="key" id="meet"><div class="lab">MEET</div><div>Inside <strong>Vie de France, BiTO AKIBA</strong> (1F), right by Akihabara Station. <a href="https://www.google.com/maps/search/?api=1&amp;query=Vie+de+France+BiTO+AKIBA+Akihabara">Open in Google Maps</a> — please use this link, there is another Vie de France on the other side of the station.</div></div>
     <div class="key"><div class="lab">FIRST</div><div>Radio Kaikan, for Evangelion figures and goods while the day is fresh.</div></div>
     <div class="key"><div class="lab">THEN</div><div>The vintage hunt: Mandarake and Book Off, where Lain and Ergo Proxy treasures from the 90s and 2000s still turn up.</div></div>
   </section>
 
   <h2>The map</h2>
-  <p class="hint">Tap a pin to jump to the place. All eight are a few minutes on foot from the station. The map is a simple sketch, not to scale.</p>
+  <p class="hint">Tap a picture to jump to the place. All eight are a few minutes on foot from the station. The map is a simple sketch, not to scale.</p>
   <div class="mapbox" id="mapbox">
     <svg viewBox="0 0 360 300" role="img" aria-label="Sketch map of Akihabara">
       <rect x="0" y="0" width="360" height="300" fill="#f4f4f2"/>
@@ -134,78 +135,64 @@
       <text x="330" y="240" font-size="9" fill="#8a8a8e" text-anchor="end">to Kanda</text>
     </svg>
     <button class="pin meet" style="left:70%;top:74%" data-go="meet" aria-label="Meeting point"><span class="no">MEET</span><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/hero.jpg" alt=""></button>
-    <button class="pin" style="left:60%;top:52%" data-go="p1" aria-label="Radio Kaikan"><span class="no">01</span><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/radio-kaikan.jpg" alt=""></button>
-    <button class="pin" style="left:31%;top:26%" data-go="p2" aria-label="Mandarake Complex"><span class="no">02</span><img src="img/mandarake.jpg" alt=""></button>
-    <button class="pin" style="left:44%;top:44%" data-go="p3" aria-label="Trader"><span class="no">03</span><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/trader.jpg" alt=""></button>
-    <button class="pin" style="left:84%;top:44%" data-go="p4" aria-label="Book Off Akihabara Ekimae"><span class="no">04</span><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/book-off.jpg" alt=""></button>
-    <button class="pin" style="left:44%;top:20%" data-go="p5" aria-label="Animate Akihabara"><span class="no">05</span><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/animate.jpg" alt=""></button>
-    <button class="pin" style="left:44%;top:66%" data-go="p6" aria-label="Cospa G-Store Akiba"><span class="no">06</span><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/cospa.jpg" alt=""></button>
-    <button class="pin" style="left:17%;top:52%" data-go="p7" aria-label="Akihabara Gachapon Kaikan"><span class="no">07</span><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/gachapon.jpg" alt=""></button>
-    <button class="pin" style="left:58%;top:33%" data-go="p8" aria-label="GiGO Akihabara"><span class="no">08</span><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/gigo.jpg" alt=""></button>
+    <button class="pin" style="left:60%;top:52%" data-go="p1" aria-label="Radio Kaikan"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/radio-kaikan.jpg" alt=""></button>
+    <button class="pin" style="left:31%;top:26%" data-go="p2" aria-label="Mandarake Complex"><img src="img/mandarake.jpg" alt=""></button>
+    <button class="pin" style="left:44%;top:44%" data-go="p3" aria-label="Trader"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/trader.jpg" alt=""></button>
+    <button class="pin" style="left:84%;top:44%" data-go="p4" aria-label="Book Off Akihabara Ekimae"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/book-off.jpg" alt=""></button>
+    <button class="pin" style="left:44%;top:20%" data-go="p5" aria-label="Animate Akihabara"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/animate.jpg" alt=""></button>
+    <button class="pin" style="left:44%;top:66%" data-go="p6" aria-label="Cospa G-Store Akiba"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/cospa.jpg" alt=""></button>
+    <button class="pin" style="left:17%;top:52%" data-go="p7" aria-label="Akihabara Gachapon Kaikan"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/gachapon.jpg" alt=""></button>
+    <button class="pin" style="left:58%;top:33%" data-go="p8" aria-label="GiGO Akihabara"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/gigo.jpg" alt=""></button>
   </div>
-
-  <h2>The birthday route</h2>
-  <p class="hint">A model plan — we can change it as we go. Times are approximate.</p>
-  <ul class="route">
-    <li><div class="time">11:00</div><div class="what" id="meet">Meet inside Vie de France, BiTO AKIBA<span>Look for Yuuki near the entrance. Coffee first, if you like.</span></div></li>
-    <li><div class="time">11:10</div><div class="what">01 Radio Kaikan<span>Evangelion figures and goods first, about 40 min</span></div></li>
-    <li><div class="time">11:55</div><div class="what">02 Mandarake Complex<span>The vintage hunt: Lain and Ergo Proxy, about 35 min</span></div></li>
-    <li><div class="time">12:35</div><div class="what">Lunch, only if you want<span>Three ideas below. If you skip it, we stay longer at the shops.</span></div></li>
-    <li><div class="time">13:15</div><div class="what">03 Trader<span>Prize figures at kind prices, about 20 min</span></div></li>
-    <li><div class="time">13:40</div><div class="what">04 Book Off Akihabara Ekimae<span>Second-hand DVDs and manga — more Lain hunting, about 25 min</span></div></li>
-    <li><div class="time">14:10</div><div class="what">05 Animate Akihabara<span>New goods from many series, about 25 min</span></div></li>
-    <li><div class="time">14:40</div><div class="what">07 Gachapon Kaikan<span>Capsule toys to finish, about 15 min</span></div></li>
-    <li><div class="time">15:00</div><div class="what">Finish near Akihabara Station<span>Happy birthday, Daniela!</span></div></li>
-  </ul>
 
   <h2>Places to visit</h2>
   <div class="cards">
     <article class="card" id="p1">
       <div class="photo"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/radio-kaikan.jpg" alt="Akihabara Radio Kaikan"><a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Akihabara+Radio+Kaikan" aria-label="Open Radio Kaikan in Google Maps">📍</a></div>
       <div class="body"><span class="tag">FIGURES &amp; GOODS</span>
-        <div class="nameline"><h3>01 · Radio Kaikan</h3><span class="hours">10:00–20:00</span></div>
+        <div class="nameline"><h3>Radio Kaikan</h3><span class="hours">10:00–20:00</span></div>
         <p>Ten floors of small shops: figures, cards and character goods. The Evangelion shelves here are some of the best in Akihabara — we pick the floors that match Daniela's favourites.</p></div>
     </article>
     <article class="card" id="p2">
       <div class="photo"><img src="img/mandarake.jpg" alt="Mandarake Complex"><a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Mandarake+Complex+Akihabara" aria-label="Open Mandarake Complex in Google Maps">📍</a></div>
       <div class="body"><span class="tag">VINTAGE &amp; RARE</span>
-        <div class="nameline"><h3>02 · Mandarake Complex</h3><span class="hours">12:00–20:00</span></div>
+        <div class="nameline"><h3>Mandarake Complex</h3><span class="hours">12:00–20:00</span></div>
         <p>Eight floors of second-hand treasure. This is where out-of-print Lain and Ergo Proxy DVDs, art books and goods still surface — the deep-cut stop of the day.</p></div>
     </article>
     <article class="card" id="p3">
       <div class="photo"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/trader.jpg" alt="Trader"><a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Trader+Akihabara+hobby+shop" aria-label="Open Trader in Google Maps">📍</a></div>
       <div class="body"><span class="tag">PRIZE FIGURES</span>
-        <div class="nameline"><h3>03 · Trader</h3><span class="hours"></span></div>
+        <div class="nameline"><h3>Trader</h3><span class="hours"></span></div>
         <p>Big and bright, with many prize figures at good prices — a kind place to find an Evangelion figure without the collector markup.</p></div>
     </article>
     <article class="card" id="p4">
       <div class="photo"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/book-off.jpg" alt="Book Off Akihabara Ekimae"><a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=BOOKOFF+Akihabara+Ekimae" aria-label="Open Book Off in Google Maps">📍</a></div>
       <div class="body"><span class="tag">SECOND-HAND MEDIA</span>
-        <div class="nameline"><h3>04 · Book Off Akihabara Ekimae</h3><span class="hours">10:00–22:00</span></div>
+        <div class="nameline"><h3>Book Off Akihabara Ekimae</h3><span class="hours">10:00–22:00</span></div>
         <p>Second-hand manga, CDs, DVDs and games right by the station. Old anime DVDs — Lain included — often hide here at pocket-money prices.</p></div>
     </article>
     <article class="card" id="p5">
       <div class="photo"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/animate.jpg" alt="Animate Akihabara"><a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Animate+Akihabara" aria-label="Open Animate in Google Maps">📍</a></div>
       <div class="body"><span class="tag">NEW GOODS</span>
-        <div class="nameline"><h3>05 · Animate Akihabara</h3><span class="hours">10:00–21:00</span></div>
+        <div class="nameline"><h3>Animate Akihabara</h3><span class="hours">10:00–21:00</span></div>
         <p>Several floors of new anime and manga goods from many series, plus a floor of capsule toys in the Annex building.</p></div>
     </article>
     <article class="card" id="p6">
       <div class="photo"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/cospa.jpg" alt="Cospa G-Store Akiba"><a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Cospa+G-Store+Akiba+Akihabara" aria-label="Open Cospa in Google Maps">📍</a></div>
       <div class="body"><span class="tag">APPAREL</span>
-        <div class="nameline"><h3>06 · Cospa G-Store Akiba</h3><span class="hours">10:00–20:00</span></div>
+        <div class="nameline"><h3>Cospa G-Store Akiba</h3><span class="hours">10:00–20:00</span></div>
         <p>Character T-shirts, apparel and goods — NERV-style designs included — on the 4th floor of the Onoden main building.</p></div>
     </article>
     <article class="card" id="p7">
       <div class="photo"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/gachapon.jpg" alt="Akihabara Gachapon Kaikan"><a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Akihabara+Gachapon+Kaikan" aria-label="Open Gachapon Kaikan in Google Maps">📍</a></div>
       <div class="body"><span class="tag">CAPSULE TOYS</span>
-        <div class="nameline"><h3>07 · Akihabara Gachapon Kaikan</h3><span class="hours">Opens 11:00</span></div>
+        <div class="nameline"><h3>Akihabara Gachapon Kaikan</h3><span class="hours">Opens 11:00</span></div>
         <p>Hundreds of capsule toy machines in one shop. A few birthday tries — keep whatever comes out.</p></div>
     </article>
     <article class="card" id="p8">
       <div class="photo"><img src="https://yukitchy.github.io/akiba-anime-day-kids/img/gigo.jpg" alt="GiGO Akihabara"><a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=GiGO+Akihabara" aria-label="Open GiGO in Google Maps">📍</a></div>
       <div class="body"><span class="tag">ARCADE</span>
-        <div class="nameline"><h3>08 · GiGO Akihabara</h3><span class="hours">from 10:00</span></div>
+        <div class="nameline"><h3>GiGO Akihabara</h3><span class="hours">from 10:00</span></div>
         <p>Crane games and prizes — a good place to play for a while if the group wants a break from shopping.</p></div>
     </article>
   </div>
@@ -228,7 +215,7 @@
   </div>
 
   <footer>
-    Photo credits and sources: shop photos from Wikimedia Commons via the Anime Sensei guest-guide library (Animate by Dick Thomas Johnson, CC BY 2.0; Radio Kaikan by Aimaimyi, CC BY-SA 3.0; Trader by Starchild1884, CC BY-SA 3.0; Onoden building for Cospa and Book Off by Tokumeigakarinoaoshima, CC BY-SA 4.0; capsule toys by Steve Nagata, CC BY 2.0; GiGO by BWard 1997, CC BY 4.0; night view by ElHeineken, CC BY 4.0). Mandarake photo via Akihabara Guide Information Map. Food photos show the kind of dish, not the shop itself. Opening hours for Animate, Cospa and Book Off are from their official sites (checked Nov 2026); other hours checked Nov 2026 and can change on the day. Times on the route are approximate and can move on the day. You do not need to buy anything — browsing is half the fun.
+    Photo credits and sources: shop photos from Wikimedia Commons via the Anime Sensei guest-guide library (Animate by Dick Thomas Johnson, CC BY 2.0; Radio Kaikan by Aimaimyi, CC BY-SA 3.0; Trader by Starchild1884, CC BY-SA 3.0; Onoden building for Cospa and Book Off by Tokumeigakarinoaoshima, CC BY-SA 4.0; capsule toys by Steve Nagata, CC BY 2.0; GiGO by BWard 1997, CC BY 4.0; night view by ElHeineken, CC BY 4.0). Mandarake photo via Akihabara Guide Information Map. Food photos show the kind of dish, not the shop itself. Opening hours for Animate, Cospa and Book Off are from their official sites (checked Nov 2026); other hours checked Nov 2026 and can change on the day. You do not need to buy anything — browsing is half the fun.
   </footer>
 </div>
 <script>
