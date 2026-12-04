@@ -31,6 +31,13 @@
   .key:last-child { border-bottom:none; }
   .key .lab { flex:0 0 52px; font-weight:800; font-size:11px; letter-spacing:.08em; color:var(--accent); padding-top:2px; }
   .key a { color:#0a66c2; text-decoration:none; font-weight:600; }
+  /* top block: board D (icon + one line) */
+  .kD { margin:20px 0 6px; }
+  .kD .r { display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-bottom:1px solid var(--line); font-size:13.5px; line-height:1.35; }
+  .kD .r:last-child { border:0; }
+  .kD svg { flex:0 0 22px; width:22px; height:22px; stroke:var(--accent); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .kD small { display:block; color:var(--sub); font-size:12px; }
+  .kD a { color:#0a66c2; text-decoration:none; font-weight:600; }
   h2 { font-size:19px; font-weight:800; margin:30px 0 6px; }
   .hint { font-size:12.5px; color:var(--sub); margin-bottom:10px; }
   /* map */
@@ -105,12 +112,12 @@
     </div>
   </header>
 
-  <section class="keys">
-    <div class="key"><div class="lab">FOR</div><div>Victor, Ines &amp; Daniela — a birthday trip built around Daniela's favourites: <strong>Evangelion</strong>, <strong>Ergo Proxy</strong> and <strong>Serial Experiments Lain</strong>.</div></div>
-    <div class="key"><div class="lab">WHEN</div><div>Sunday 6 December, 11:00 to 15:00. Four hours, at your pace — we can linger where Daniela loves it most.</div></div>
-    <div class="key" id="meet"><div class="lab">MEET</div><div>Inside <strong>Vie de France, BiTO AKIBA</strong> (1F), right by Akihabara Station. <a href="https://www.google.com/maps/search/?api=1&amp;query=Vie+de+France+BiTO+AKIBA+Akihabara">Open in Google Maps</a> — please use this link, there is another Vie de France on the other side of the station.</div></div>
-    <div class="key"><div class="lab">FIRST</div><div>Radio Kaikan, for Evangelion figures and goods while the day is fresh.</div></div>
-    <div class="key"><div class="lab">THEN</div><div>The vintage hunt: Mandarake and Book Off, where Lain and Ergo Proxy treasures from the 90s and 2000s still turn up.</div></div>
+  <section class="kD">
+    <div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg><div><b>Victor, Ines &amp; Daniela</b><small>Daniela's birthday: Evangelion, Ergo Proxy, Serial Experiments Lain</small></div></div>
+    <div class="r"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><div><b>Sunday 6 December</b><small>11:00 to 15:00</small></div></div>
+    <div class="r" id="meet"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Vie de France, BiTO AKIBA PLAZA</b> (1F)<small><span style="white-space:nowrap">1-18-18</span> Sotokanda, right by Akihabara Station · <a href="https://www.google.com/maps/search/?api=1&amp;query=Vie+de+France+BiTO+AKIBA+Akihabara">Google Maps</a></small></div></div>
+    <div class="r"><svg viewBox="0 0 24 24"><path d="M5 12h12M13 7l5 5-5 5"/></svg><div><b>Radio Kaikan</b><small>Evangelion goods</small></div></div>
+    <div class="r"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><div><b>Mandarake and Book Off</b><small>vintage hunt</small></div></div>
   </section>
 
   <h2>The map</h2>
