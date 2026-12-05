@@ -101,6 +101,13 @@ button:disabled{opacity:.55; cursor:wait;}
 #f-fold-toggle .ft-note{display:block; margin-top:3px; font-size:12.5px; font-weight:700; color:var(--deep);}
 #add-panel{position:fixed; left:8px; right:8px; bottom:8px; max-height:82dvh; overflow-y:auto; z-index:1500;}
 #edit-panel{position:fixed; left:8px; right:8px; bottom:8px; max-height:82dvh; overflow-y:auto; z-index:1500;}
+#f-crop-wrap{position:relative; display:inline-block; max-width:100%; margin-top:6px; touch-action:none; user-select:none; -webkit-user-select:none;}
+#f-crop-wrap .photo-prev{width:auto; max-width:100%; max-height:260px; margin-top:0; object-fit:contain; pointer-events:none;}
+#f-crop{position:absolute; border:2px solid #fff; box-shadow:0 0 0 9999px rgba(0,0,0,.5); box-sizing:border-box; cursor:move; touch-action:none;}
+#f-crop i{position:absolute; width:28px; height:28px; background:#fff; border:2px solid #1a73e8; border-radius:50%; box-sizing:border-box; touch-action:none;}
+#f-crop i[data-h=nw]{left:-14px; top:-14px;} #f-crop i[data-h=ne]{right:-14px; top:-14px;}
+#f-crop i[data-h=sw]{left:-14px; bottom:-14px;} #f-crop i[data-h=se]{right:-14px; bottom:-14px;}
+.crop-hint{font-size:12px; opacity:.7; margin:4px 0 0;}
 .photo-prev{width:100%; max-height:180px; object-fit:cover; border-radius:10px; display:block; margin-top:6px;}
 #e-speed-status{font-size:12.5px; color:var(--deep); min-height:1.2em; margin-top:2px;}
 #e-form-status{font-size:13px; color:#5c6b5e; min-height:1.4em; margin-top:8px;}
@@ -441,7 +448,8 @@ img.pc-ph{display:block;}
 <div class="f-row">
 <label for="f-photo">写真（任意）</label>
 <input type="file" id="f-photo" accept="image/*">
-<img id="f-photo-prev" class="photo-prev" alt="" hidden>
+<div id="f-crop-wrap" hidden><img id="f-photo-prev" class="photo-prev" alt=""><div id="f-crop"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
+<p class="crop-hint" id="f-crop-hint" hidden>枠をドラッグで移動・角でサイズ変更・2本指でも拡大縮小。この範囲が保存される。</p>
 <div class="f-btns">
 <button type="button" id="f-photo-del">写真を外す</button>
 </div>
@@ -1213,6 +1221,84 @@ img.onerror = function(){ URL.revokeObjectURL(url); cb(null); };
 img.src = url;
 }
 
+/* ---------- 写真の範囲選択（切り抜き）: 割合 {x,y,w,h} で持つ ---------- */
+var crop = {x:0, y:0, w:1, h:1};
+var cropWrap = document.getElementById('f-crop-wrap'), cropBox = document.getElementById('f-crop');
+function showCrop(on){
+cropWrap.hidden = !on; document.getElementById('f-crop-hint').hidden = !on;
+crop = {x:0, y:0, w:1, h:1}; drawCrop();
+}
+function drawCrop(){
+cropBox.style.left = crop.x * 100 + '%'; cropBox.style.top = crop.y * 100 + '%';
+cropBox.style.width = crop.w * 100 + '%'; cropBox.style.height = crop.h * 100 + '%';
+}
+function clampCrop(){
+var MIN = 0.1;
+crop.w = Math.min(1, Math.max(MIN, crop.w)); crop.h = Math.min(1, Math.max(MIN, crop.h));
+crop.x = Math.min(1 - crop.w, Math.max(0, crop.x)); crop.y = Math.min(1 - crop.h, Math.max(0, crop.y));
+}
+(function(){
+var ptrs = {}, mode = null, start = null;
+function rel(e){ var r = cropWrap.getBoundingClientRect(); return {x:(e.clientX - r.left) / r.width, y:(e.clientY - r.top) / r.height}; }
+function snap(){ start = {c:Object.assign({}, crop), pts:Object.keys(ptrs).map(function(k){ return ptrs[k]; })}; }
+cropWrap.addEventListener('pointerdown', function(e){
+var h = e.target.getAttribute && e.target.getAttribute('data-h');
+if (!h && e.target !== cropBox && Object.keys(ptrs).length === 0) return;
+e.preventDefault(); cropWrap.setPointerCapture(e.pointerId);
+ptrs[e.pointerId] = rel(e);
+mode = Object.keys(ptrs).length >= 2? 'pinch': (h || 'move');
+snap();
+});
+cropWrap.addEventListener('pointermove', function(e){
+if (!ptrs[e.pointerId]) return;
+ptrs[e.pointerId] = rel(e);
+var p = ptrs[e.pointerId], s = start.c;
+if (mode === 'pinch'){
+var ks = Object.keys(ptrs); if (ks.length < 2) return;
+var a = ptrs[ks[0]], b = ptrs[ks[1]], a0 = start.pts[0], b0 = start.pts[1];
+var k = Math.hypot(a.x - b.x, a.y - b.y) / Math.max(1e-3, Math.hypot(a0.x - b0.x, a0.y - b0.y));
+var cx = s.x + s.w / 2, cy = s.y + s.h / 2;
+crop.w = s.w * k; crop.h = s.h * k; crop.x = cx - crop.w / 2; crop.y = cy - crop.h / 2;
+} else if (mode === 'move'){
+var p0 = start.pts[0];
+crop.x = s.x + p.x - p0.x; crop.y = s.y + p.y - p0.y;
+} else {
+var x1 = s.x, y1 = s.y, x2 = s.x + s.w, y2 = s.y + s.h;
+if (mode.indexOf('w') >= 0) x1 = Math.min(p.x, x2 - 0.1); else x2 = Math.max(p.x, x1 + 0.1);
+if (mode.indexOf('n') >= 0) y1 = Math.min(p.y, y2 - 0.1); else y2 = Math.max(p.y, y1 + 0.1);
+crop = {x:Math.max(0, x1), y:Math.max(0, y1), w:0, h:0};
+crop.w = Math.min(1, x2) - crop.x; crop.h = Math.min(1, y2) - crop.y;
+}
+clampCrop(); drawCrop();
+});
+function up(e){
+delete ptrs[e.pointerId];
+var n = Object.keys(ptrs).length;
+if (n === 0) mode = null; else if (n === 1){ mode = 'move'; snap(); }
+}
+cropWrap.addEventListener('pointerup', up); cropWrap.addEventListener('pointercancel', up);
+})();
+/* 切り抜き範囲が全体でなければ切り抜いた data URL、全体ならそのまま */
+function finalPhoto(cb){
+if (!formPhoto) return cb(null);
+if (crop.w > 0.995 && crop.h > 0.995) return cb(formPhoto);
+var img = new Image();
+img.onload = function(){
+var sw = Math.round(crop.w * img.naturalWidth), sh = Math.round(crop.h * img.naturalHeight);
+var sx = Math.round(crop.x * img.naturalWidth), sy = Math.round(crop.y * img.naturalHeight);
+function r(sc, q){
+var cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(sw * sc)); cv.height = Math.max(1, Math.round(sh * sc));
+cv.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+return cv.toDataURL('image/jpeg', q);
+}
+var out = r(1, 0.85);
+if (out.length > 400000) out = r(0.8, 0.72);
+cb(out);
+};
+img.onerror = function(){ cb(formPhoto); };
+img.src = formPhoto;
+}
+
 /* 追加フォームの写真添付 */
 var formPhoto = null;
 document.getElementById('f-photo').addEventListener('change', function(){
@@ -1222,7 +1308,7 @@ processPhotoFile(file, function(dataUrl){
 var prev = document.getElementById('f-photo-prev');
 if (dataUrl){
 formPhoto = dataUrl;
-prev.src = dataUrl; prev.hidden = false;
+prev.src = dataUrl; showCrop(true);
 } else {
 document.getElementById('f-form-status').textContent = '写真を読み込めなかった。別の写真で試してほしい。';
 }
@@ -1232,10 +1318,13 @@ document.getElementById('f-photo-del').addEventListener('click', function(){
 formPhoto = null;
 document.getElementById('f-photo').value = '';
 var prev = document.getElementById('f-photo-prev');
-prev.hidden = true; prev.removeAttribute('src');
+showCrop(false); prev.removeAttribute('src');
 });
 
 document.getElementById('f-save').addEventListener('click', function(){
+finalPhoto(function(finalP){ saveSpot(finalP); });
+});
+function saveSpot(finalP){
 var st = document.getElementById('f-form-status');
 var name = document.getElementById('f-name').value.trim();
 var lat = parseFloat(document.getElementById('f-lat').value);
@@ -1259,7 +1348,7 @@ measured_on: (down !== null)? todayStr(): null,
 approx: (down !== null && measuredApprox)? true: false,
 power: document.getElementById('f-power').checked,
 note: document.getElementById('f-note').value.trim(),
-photo: formPhoto || null,
+photo: finalP || null,
 mine: true
 };
 mySpots.push(rec);
@@ -1270,13 +1359,12 @@ return;
 }
 formPhoto = null;
 document.getElementById('f-photo').value = '';
-var fpPrev = document.getElementById('f-photo-prev');
-fpPrev.hidden = true; fpPrev.removeAttribute('src');
+showCrop(false); document.getElementById('f-photo-prev').removeAttribute('src');
 render();
 closeForm();
 statusSink.textContent =
 '「' + name + '」を追加した（この端末に保存）。恒久化はカードの「Muse に送る用にコピー」をチャットへ貼ってほしい。';
-});
+}
 
 /* ---------- 自分の追加の編集（速度・写真） ---------- */
 var editPanel = document.getElementById('edit-panel');
