@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>しんごさんと話したいネタ — 2026/12/5 忘年会</title>
+<meta property="og:title" content="しんごさんと話したいネタ — 2026/12/5 忘年会">
+<meta property="og:description" content="つあろぐ実演と、直近のAI作業環境の紹介のためのネタまとめ。">
+<meta property="og:image" content="https://yukitchy.github.io/hiroshima-tsuarogu-preview/img/ogp-cycling-20261202-notsuarogu.png">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shingo-neta-20261205/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#F4F5F9; --paper:#FFFFFF; --ink:#15161C; --sub:#5A5E6B; --line:#DFE1E8;
+  --red:#E0282F; --red-ink:#B81B22; --red-soft:#FDE8E9;
+  --lantern:#F2A20C; --lantern-soft:#FFF3D6; --lantern-ink:#8A5A00;
+  --blue:#1D6FE0; --blue-soft:#E6EFFD;
+  --shadow:0 1px 2px rgba(20,22,30,.06),0 8px 24px rgba(20,22,30,.06);
+  --f-display:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E0F14; --paper:#181A21; --ink:#EDEEF3; --sub:#A2A6B3; --line:#2B2E38;
+  --red:#FF4D55; --red-ink:#FF8A90; --red-soft:#3A181B;
+  --lantern:#FFB938; --lantern-soft:#352812; --lantern-ink:#FFCB6B;
+  --blue:#78A6FF; --blue-soft:#1A2440; --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.8 var(--f-body);word-break:keep-all;overflow-wrap:anywhere;margin:0}
+img{display:block;max-width:100%}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:20px 64px;display:flex;flex-direction:column;gap:44px}
+.hero{display:flex;flex-direction:column;gap:14px}
+.lamp{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;border-radius:10px;padding:12px 18px;align-self:flex-start;box-shadow:0 0 0 4px var(--red-soft)}
+.lamp b{font:700 12px/1 var(--f-mono);letter-spacing:.2em}
+.lamp span{font:700 32px/1 var(--f-mono);font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;background:#fff}
+@media (prefers-reduced-motion:no-preference){.dot{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.25}}}
+.hero h1{margin:0;font:400 clamp(24px,3.3vw,38px)/1.25 var(--f-display);letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--red)}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+.meta{font:500 12px/1.7 var(--f-mono);color:var(--sub)}
+.lead{margin:0;font-size:13.5px;color:var(--sub);border-left:3px solid var(--red);padding-left:10px}
+.sec{display:flex;flex-direction:column;gap:16px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.sec-h h2{margin:0;font:400 clamp(22px,3.4vw,32px)/1.2 var(--f-display)}
+.sec-h .kicker{font:700 12px/1 var(--f-mono);letter-spacing:.16em;color:var(--red)}
+.sec-h p{margin:0;color:var(--sub);font-size:13px;flex-basis:100%}
+.seeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.seed{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.seed h3,.seed .catch{margin:0;font:700 17px/1.5 var(--f-body)}
+.seed p{margin:0;font-size:14px}
+.seed ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.seed q{quotes:"「" "」"}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font:700 11px/1 var(--f-body);padding:5px 8px;border-radius:4px;letter-spacing:.04em}
+.fresh{background:var(--red-soft);color:var(--red-ink)}
+.cont{background:var(--blue-soft);color:var(--blue)}
+.aired{background:var(--lantern-soft);color:var(--lantern-ink)}
+.when{font:500 11px/1 var(--f-mono);color:var(--sub)}
+.rows{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px;padding:11px 16px;border-top:1px solid var(--line);font-size:14px}
+.row:first-child{border-top:0}
+.row .k{font-weight:700}
+.row .v{color:var(--sub)}
+@media (max-width:560px){.row{grid-template-columns:1fr;gap:2px}}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:13px;font-weight:700;text-decoration:none;padding:8px 12px;border-radius:8px;background:var(--blue-soft);color:var(--blue)}
+.foot{font-size:12px;color:var(--sub)}
+.karte .seed{background:#fff;border:2px solid #14273c;border-radius:10px;padding:0 0 14px;overflow:hidden}
+.karte .seed .tags{background:#14273c;padding:9px 14px}
+.karte .seed .tags .tag{color:#fff;font-weight:700}
+.karte .seed .catch{font-size:18px;font-weight:800;padding:12px 16px 0;color:#14273c}
+.karte .seed p{padding:0 16px;color:#14273c}
+.karte .seed ul{margin:10px 16px 0;padding-left:0;border-top:1.5px solid #14273c}
+.karte .seed li{padding:9px 2px;border-bottom:1px dashed #c9d2dc;list-style:none;color:#14273c;font-size:14px}
+.album-btn{display:block;margin:12px 16px 0;background:#d84a35;color:#fff;text-align:center;font-weight:800;font-size:14px;padding:11px;border-radius:8px;text-decoration:none}
+.aigrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.aicard{border:1px solid #d5dae1;border-radius:10px;overflow:hidden;background:#fff;text-decoration:none;color:#1c2430}
+.aicard img{width:100%;aspect-ratio:1200/630;object-fit:cover}
+.aicard .b{padding:9px 11px;display:block}
+.aicard .t{font-weight:800;font-size:13.5px;line-height:1.4;display:block}
+.aicard .d{font-size:11px;color:#8a7f96;margin-top:3px;display:block}
+@media(max-width:700px){.aigrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="lamp"><i class="dot"></i><b>TONIGHT</b><span>19:00</span></div>
+  <h1>しんごさんと話したい<em>ネタ</em></h1>
+  <div class="who">
+    <span class="chip">Shingo Travel 忘年会</span>
+    <span class="chip">燻煙 Smoke Dining 新宿三丁目</span>
+    <span class="chip">12名</span>
+  </div>
+  <div class="meta">2026-12-05（土）19:00〜 ／ 相手：中村慎吾さん（Shingo Travel）＝ AI活用コンサルの第1号<br>狙い：実物を見せて「うちでもできる？」を引き出す</div>
+  <p class="lead">本命は<strong>つあろぐ</strong>の実演。ツアー中の録音が、ゲストごとの「ゲスト帳」に自動でなる仕組みが形になった。もう1本は、ここ1ヶ月で大きく変わった<strong>AI作業環境</strong>（AI社員＋コントローラー操作）。どちらも画面を見せながら話すのが一番早い。</p>
+</header>
+
+<section class="sec karte">
+  <div class="sec-h"><span class="kicker">DEMO — 本命</span><h2>つあろぐ（TOUR LOG）</h2>
+    <p>胸ポケットのレコーダーでツアーを録るだけ。あとはAIが全部やる。</p></div>
+  <div class="seed">
+    <div class="tags"><span class="tag">実演OK</span><span class="tag">本番稼働中</span></div>
+    <p class="catch">ツアーの録音が、ゲストごとの「ゲスト帳」に自動でなる</p>
+    <ul>
+      <li><strong>録る</strong> — ツアー中、胸レコで会話を録音するだけ（特別な操作なし）</li>
+      <li><strong>AIが整理</strong> — 文字起こし→目次・見どころ・朱書き・ガイドの本音メモまで自動生成</li>
+      <li><strong>合体</strong> — だんどりーのゲスト情報（名前・人数・予約経路・ツアー日）と、当日の写真ギャラリーが自動でくっつく</li>
+      <li><strong>実績</strong> — 実録10本をゲスト単位で束ねる「ゲスト帳」が本番稼働中</li>
+    </ul>
+    <p style="margin-top:10px">しんごさんへの刺さりどころ：<strong>ガイドが複数いる会社ほど効く</strong>。誰が回したツアーでも同じ品質で記録が残るから、振り返り・引き継ぎ・レビュー返信の材料が勝手に貯まる。「ガイドの経験を資産にする」話。</p>
+    <a class="album-btn" href="https://yukitchy.github.io/hiroshima-tsuarogu-preview/" target="_blank" rel="noopener">見た目のサンプル（広島ピースツアーのプレビュー）</a>
+    <p style="margin-top:8px;font-size:12.5px">※ 実演は自分のスマホでゲスト帳を直接開いて見せる（録音→ゲスト帳の流れを1ゲスト分スクロール）。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><span class="kicker">AI WORK ENV</span><h2>直近のAI作業環境</h2>
+    <p>「秘書AI＋AI社員＋外出先から全部操作」の3点セットが現在の形。</p></div>
+  <div class="seeds">
+    <article class="seed">
+      <div class="tags"><span class="tag fresh">仕組み</span><span class="when">常時稼働</span></div>
+      <h3>Muse（秘書）＋AI社員</h3>
+      <ul>
+        <li>窓口は受付の「セイ」。依頼を判別して専門の部屋へ振り分ける</li>
+        <li>社員は役割別：現場（だんどりー開発）／デザイン／SEO／音声編集／配線／書記</li>
+        <li>実作業は自宅MacのClaudeが担当。モデルは仕事で使い分け（機械チェック=Haiku／制作=Sonnet／判断=Opus）</li>
+        <li>急がない量産物は夜間バッチへ。昼の枠は対話と当日物に残す</li>
+      </ul>
+    </article>
+    <article class="seed">
+      <div class="tags"><span class="tag fresh">実演向き</span><span class="when">実機あり</span></div>
+      <h3>iPad＋コントローラーでMacを操作</h3>
+      <ul>
+        <li>Moonlight＋Tailscaleで、外出先から自宅Macをそのまま操作（テザリングでも可）</li>
+        <li>LBを押しながらスティックを倒すとラジアルホイールが出る自作フォーク</li>
+        <li>右スティック＝定型文ホイール（「俺の玉！」「再開！」など、送信まで自動）</li>
+        <li>左スティック＝起動ホイール（だんどりー／つあろぐ／俺すたぐらむ等を一発起動）</li>
+      </ul>
+    </article>
+    <article class="seed">
+      <div class="tags"><span class="tag cont">合言葉</span><span class="when">運用ルール</span></div>
+      <h3>一言で仕事が起動する</h3>
+      <ul>
+        <li><q>進捗！</q> — 並行中の全タスクの状態を実物確認して一覧で出す</li>
+        <li><q>俺の玉！</q> — 自分の判断待ちだけを抜き出して一覧化</li>
+        <li><q>immichいつもの</q> — その日のツアー写真の後処理ワンセットを起動</li>
+        <li>ポイントは「合言葉＝定型フロー」。思いつきの指示を型にしていく運用</li>
+      </ul>
+    </article>
+    <article class="seed">
+      <div class="tags"><span class="tag aired">近日</span><span class="when">12/9〜16 到着</span></div>
+      <h3>サーバーまわりの近況</h3>
+      <ul>
+        <li>自宅サーバー（MacBook）がImmichとだんどりーを配信。先日フリーズ→原因はWi-Fiスタックのハングと特定</li>
+        <li>Mac mini（M6）が12/9〜16に到着予定。来たらサーバー役を移して無人復旧まで仕上げる</li>
+        <li>「止まっても勝手に起き上がる」まで含めて自動化、が最近のテーマ</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><span class="kicker">TOUR OPS</span><h2>ツアー運営の自動化ネタ</h2>
+    <p>同業者トークで一番盛り上がる層。今日の実話つき。</p></div>
+  <div class="seeds">
+    <article class="seed">
+      <div class="tags"><span class="tag fresh">今日の実話</span><span class="when">2026/12/5</span></div>
+      <h3>レビュー返信はAI下書き＋承認→自動投稿</h3>
+      <ul>
+        <li>Tripadvisor／Viator／Google／Airbnb のレビュー<strong>381件</strong>をだんどりーで一元管理</li>
+        <li>新着は自動取り込み、返信案はAIが作成。自分は承認ボタンを押すだけ→夜間に自動投稿</li>
+        <li>今日も未返信13件を処理したばかり（Google分はその場で投稿まで完了）</li>
+        <li>取り込みが止まったら朝晩のチェックが検知して知らせる仕組みも今日入れた</li>
+      </ul>
+    </article>
+    <article class="seed">
+      <div class="tags"><span class="tag cont">全自動</span><span class="when">30分ごと監視</span></div>
+      <h3>予約が入ったら、押さえまで自動</h3>
+      <ul>
+        <li>Viator／Airbnb／GYG／Cal.com の新規予約を30分ごとに検知</li>
+        <li>本編の予定＋前後1時間の移動バッファ＋OTA販売ブロックを自動で入れて読み直し確認まで</li>
+        <li>キャンセルは消さずに通知だけ（事故防止）</li>
+      </ul>
+    </article>
+    <article class="seed">
+      <div class="tags"><span class="tag fresh">今日送信</span><span class="when">2026/12/5</span></div>
+      <h3>ゲスト専用ページを1人ずつ作る</h3>
+      <ul>
+        <li>事前アンケートの回答から、そのゲスト専用の案内ページを生成（行き先・集合場所・おすすめの店）</li>
+        <li>今日も明日のツアーのゲスト（Victorさん一家）にViator経由で送信したばかり</li>
+        <li>娘さんの誕生日旅行と聞いて、好きな作品に寄せたルートに組み替えてある</li>
+      </ul>
+      <div class="links"><a href="https://yukitchy.github.io/booking-trends-board/robles-akiba-day/" target="_blank" rel="noopener">今日送った実物ページ</a></div>
+    </article>
+    <article class="seed">
+      <div class="tags"><span class="tag cont">合言葉連動</span><span class="when">ツアー後ルーチン</span></div>
+      <h3>写真の後処理「いつもの形」</h3>
+      <ul>
+        <li>Immichの当日写真→ギャラリー作成・選抜（上限100枚）→写真ページ公開→Instagram下書きまで一気通貫</li>
+        <li>ギャラリーのブランドは「Quest Memories」。ダウンロード期限の注意バナーつき</li>
+        <li>Instagramの実投稿だけは自分の下見確認を挟む（事故防止の線引き）</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><span class="kicker">WORKS</span><h2>作ったものカード</h2>
+    <p>タップで実物が開く。会話の流れで拾えたら見せる用。</p></div>
+  <div class="aigrid">
+    <a class="aicard" href="https://yukitchy.github.io/ai-portfolio/" target="_blank" rel="noopener"><img src="https://yukitchy.github.io/ai-portfolio/thumbs/app-5.jpg" alt="だんどりー"><span class="b"><span class="t">だんどりー</span><span class="d">ツアー運営の司令塔</span></span></a>
+    <a class="aicard" href="https://yukitchy.github.io/hiroshima-tsuarogu-preview/" target="_blank" rel="noopener"><img src="https://yukitchy.github.io/hiroshima-tsuarogu-preview/img/ogp-cycling-20261202-notsuarogu.png" alt="つあろぐ"><span class="b"><span class="t">つあろぐ</span><span class="d">録音→ゲスト帳</span></span></a>
+    <a class="aicard" href="https://yukitchy.github.io/where-to-eat/" target="_blank" rel="noopener"><img src="https://yukitchy.github.io/where-to-eat/brand/og.png" alt="イートマップ"><span class="b"><span class="t">イートマップ</span><span class="d">手描き地図の店案内</span></span></a>
+    <a class="aicard" href="https://yukitchy.github.io/booking-trends-board/tabememo/" target="_blank" rel="noopener"><img src="https://yukitchy.github.io/ai-portfolio/thumbs/tabememo.jpg" alt="食べメモ"><span class="b"><span class="t">食べメモ</span><span class="d">写真を送るとカロリー記録</span></span></a>
+    <a class="aicard" href="https://yukitchy.github.io/ai-portfolio/" target="_blank" rel="noopener"><img src="https://yukitchy.github.io/ai-portfolio/thumbs/orestagram.jpg" alt="俺すたぐらむ"><span class="b"><span class="t">俺すたぐらむ</span><span class="d">写真日記（6,614枚）</span></span></a>
+    <a class="aicard" href="https://yukitchy.github.io/money-setup-lp/" target="_blank" rel="noopener"><img src="https://yukitchy.github.io/ai-portfolio/thumbs/keiri.jpg" alt="経理くん"><span class="b"><span class="t">経理くん</span><span class="d">請求・経理まわり</span></span></a>
+    <a class="aicard" href="https://yukitchy.github.io/booking-trends-board/thrift-map/" target="_blank" rel="noopener"><img src="https://yukitchy.github.io/booking-trends-board/thrift-map/img/og-shimokitazawa-v3.jpg" alt="Thrift Map"><span class="b"><span class="t">Thrift Map</span><span class="d">古着マップ</span></span></a>
+    <a class="aicard" href="https://yukitchy.github.io/booking-trends-board/wifi-map/" target="_blank" rel="noopener"><img src="https://yukitchy.github.io/booking-trends-board/wifi-map/ogp-20261122b.png" alt="ワイスピ"><span class="b"><span class="t">ワイスピ</span><span class="d">Wi-Fiマップ</span></span></a>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><span class="kicker">SHINGO</span><h2>しんごさん絡みの答え合わせ</h2>
+    <p>前回からの続きになっている話。近況報告として自然に触れられる。</p></div>
+  <div class="rows">
+    <div class="row"><span class="k">金沢ツアー連携</span><span class="v">11/26に、しんごさん・ちほりさん（金沢で酒蔵ツアー）との3者LINEグループを作成して紹介済み。地方ツアーとの連携先探し×金沢のツアーを広げたい、のマッチング。その後の動きを聞く。</span></div>
+    <div class="row"><span class="k">あいこさん紹介</span><span class="v">金沢のガイドチーム「あいこさん」へ、しんごさんの知り合いのガイド志望者の件で紹介の段取りを進めた話。</span></div>
+    <div class="row"><span class="k">AIコンサル第1号</span><span class="v">雑談から始まったのがしんごさん。その後ケンイチさん（民泊＋体験ツアー）などにも広がっている。「最初の事例」として近況を報告すると喜ばれる。</span></div>
+    <div class="row"><span class="k">ラジオのゲスト打診（案）</span><span class="v">体験ツアーガイドラジオの「法律と資格」回（手配業・広告審査の話）でゲストに来てもらう案がある。場が温まったら軽く振ってみる。</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><span class="kicker">ORDER</span><h2>話す順番メモ</h2></div>
+  <div class="rows">
+    <div class="row"><span class="k">序盤</span><span class="v">つあろぐ実演。画面を見せる系は、席が落ち着いた早い時間に。1ゲスト分をスクロールして「録るだけ」を体感してもらう。</span></div>
+    <div class="row"><span class="k">中盤</span><span class="v">AI作業環境。AI社員の振り分けと夜間バッチ、「合言葉で起動」の運用論はコンサルの入口になる。</span></div>
+    <div class="row"><span class="k">同業者トーク</span><span class="v">レビュー381件・予約の自動押さえ・ゲストページ。数字と「今日の実話」で具体性を出す。</span></div>
+    <div class="row"><span class="k">締め</span><span class="v">金沢連携のその後と、ラジオゲスト打診。次の約束が1つできれば十分。</span></div>
+  </div>
+  <p class="foot">このページはユウキ専用のネタ帳（noindex）。構成はアキバなう #36 ネタ帳と同型。</p>
+</section>
+
+</div>
+</body>
+</html>
