@@ -18,12 +18,12 @@
   .wrap { max-width:760px; margin:0 auto; padding:0 16px 48px; }
   /* hero */
   .hero { position:relative; margin:0 -16px; }
-  .collage { display:grid; grid-template-columns:2fr 1fr; grid-template-rows:1fr 1fr; height:300px; }
+  .collage { display:grid; grid-template-columns:2fr 1fr; grid-template-rows:minmax(0,1fr) minmax(0,1fr); grid-template-columns:minmax(0,2fr) minmax(0,1fr); height:300px; overflow:hidden; }
   .collage img { width:100%; height:100%; object-fit:cover; display:block; }
   .collage .big { grid-row:1 / span 2; }
   .hero .shade { position:absolute; inset:auto 0 0 0; padding:44px 16px 14px; background:linear-gradient(transparent, rgba(0,0,0,.72)); color:#fff; }
   .hero .kicker { font-size:11px; letter-spacing:.14em; font-weight:700; opacity:.92; }
-  .hero h1 { font-size:clamp(19px,5.9vw,38px); white-space:nowrap; font-weight:800; margin-top:4px; }
+  .hero h1 { font-size:clamp(19px,5.9vw,38px); line-height:1.15; font-weight:800; margin-top:4px; }
   .hero .sub { font-size:13px; margin-top:5px; opacity:.95; }
   /* key points */
   .keys { margin:20px 0 6px; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
