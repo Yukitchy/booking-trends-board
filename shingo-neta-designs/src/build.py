@@ -85,13 +85,13 @@ SECTIONS = [
         "Instagramの実投稿だけは自分の下見確認を挟む（事故防止の線引き）"])]),
 ]
 
-GEAR = [  # (名前, 何に使っているか, 補足, リンク or None)  ※価格・日付・スペックはユウキ確認済みの範囲だけ
-  ("iPad mini（A17 Pro・第7世代）", "Moonlightの手元端末", "コントローラーを付けて自宅Macを操作する", None),
-  ("GameSir G8 Plus（ワイヤレス版）", "iPad miniに挟んで使うコントローラー", "2026/11/20にメルカリで中古¥7,500で購入", ("Amazon商品ページ", "https://www.amazon.co.jp/dp/B0D8JJRCJN")),
-  ("Mac mini（M6・メモリ32GB・1TB）", "最近買ったもの。次のサーバー兼作業ホスト", "2026/12/1注文（¥265,030・AppleCare+同時注文）、お届け予定<span style=\"white-space:nowrap\">12/9〜16</span>。到着後にサーバーと作業ホストの役目が移る", ("Apple公式", "https://www.apple.com/jp/shop/go/product/MHQV4J/A")),
-  ("Anker Soundcore Work（胸レコ）", "つあろぐの録音デバイス", "ツアー中に胸ポケットで録音する。Anker Japan公式ストアで購入（¥17,499）", ("Anker公式", "https://www.ankerjapan.com/products/d3200")),
-  ("自宅Mac（m2）", "AI社員が働く作業ホスト", "", None),
-  ("自宅サーバー（MacBook）", "だんどりーとImmichの配信役", "", None),
+GEAR = [  # (名前, 何に使っているか, 補足, リンク or None, 画像 or None)  画像は公式製品画像を img/ に保存したもの  ※価格・日付・スペックはユウキ確認済みの範囲だけ
+  ("iPad mini（A17 Pro・第7世代）", "Moonlightの手元端末", "コントローラーを付けて自宅Macを操作する", ("Apple公式", "https://www.apple.com/jp/ipad-mini/"), "gear-ipadmini.jpg"),
+  ("GameSir G8 Plus（ワイヤレス版）", "iPad miniに挟んで使うコントローラー", "2026/11/20にメルカリで中古¥7,500で購入", ("Amazon商品ページ", "https://www.amazon.co.jp/dp/B0D8JJRCJN"), "gear-g8plus.jpg"),
+  ("Mac mini（M6・メモリ32GB・1TB）", "最近買ったもの。次のサーバー兼作業ホスト", "2026/12/1注文（¥265,030・AppleCare+同時注文）、お届け予定<span style=\"white-space:nowrap\">12/9〜16</span>。到着後にサーバーと作業ホストの役目が移る", ("Apple公式", "https://www.apple.com/jp/shop/go/product/MHQV4J/A"), "gear-macmini.jpg"),
+  ("Anker Soundcore Work（胸レコ）", "つあろぐの録音デバイス", "ツアー中に胸ポケットで録音する。Anker Japan公式ストアで購入（¥17,499）", ("Anker公式", "https://www.ankerjapan.com/products/d3200"), "gear-soundcore-work.jpg"),
+  ("自宅Mac（m2）", "AI社員が働く作業ホスト", "", None, None),
+  ("自宅サーバー（MacBook）", "だんどりーとImmichの配信役", "", None, None),
 ]
 WORKS = [  # 現行の画像カードそのまま
   (PF, PF+"thumbs/app-5.jpg", "だんどりー", "ツアー運営の司令塔"),
@@ -132,7 +132,8 @@ def card(c, with_img=True):
 def links(s):
     return f'<div class="links">{"".join(f"<a {A(u)}>{t}</a>" for t, u in s["links"])}</div>' if s["links"] else ""
 def gear():
-    r = "".join(f'<div class="row"><span class="k">{n}<small>{u}</small></span><span class="v">{x}{f" <a {A(l[1])}>{l[0]} ↗</a>" if l else ""}</span></div>' for n, u, x, l in GEAR)
+    th = lambda i, n, l: (f'<a class="th" {A(l[1])}><img src="{IMG}{i}" alt="{n}" loading="lazy"></a>' if l else f'<span class="th"><img src="{IMG}{i}" alt="{n}" loading="lazy"></span>') if i else '<span class="th none"></span>'
+    r = "".join(f'<div class="row">{th(i, n, l)}<span class="k">{n}<small>{u}</small></span><span class="v">{x}{f" <a {A(l[1])}>{l[0]} ↗</a>" if l else ""}</span></div>' for n, u, x, l, i in GEAR)
     return f'<div class="gear"><h3>使っているガジェット／最近買ったもの</h3><div class="rows">{r}</div></div>'
 def secwrap(s, body):
     if s["id"] == "aienv": body += gear()
@@ -179,6 +180,8 @@ img{display:block;max-width:100%}h1,h2,h3,p,ul{margin:0}
 .chip{display:inline-flex;align-items:center;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
 img[src*="hiro-og"]{object-position:left center!important}img[src*="wheel."]{object-fit:contain!important;background:#10131A}
 .gear{display:flex;flex-direction:column;gap:10px}.gear h3{font-size:16px}.gear .k small{display:block;font-weight:400;font-size:12.5px;opacity:.7}.gear .v a{font-weight:700;white-space:nowrap}
+.gear .row{grid-template-columns:76px minmax(0,1fr) minmax(0,1.5fr);align-items:center}.gear .th{width:76px;height:76px;border-radius:10px;background:#fff;overflow:hidden;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.gear .th img{width:100%;height:100%;object-fit:contain}.gear .th.none{background:none;box-shadow:none;height:0}
+@media(max-width:560px){.gear .row{grid-template-columns:64px minmax(0,1fr);column-gap:12px;row-gap:4px}.gear .th{width:64px;height:64px;grid-row:span 2}.gear .th.none{grid-row:auto;height:0}.gear .row .v{grid-column:2}}
 .meta{font:500 12px/1.7 "JetBrains Mono",ui-monospace,monospace;opacity:.75}
 """
 
@@ -349,7 +352,7 @@ VARIANTS = [
 
 def board():
     cards = "".join(f'''<article class="c"><a href="../shingo-neta-{v}/" target="_blank" rel="noopener"><img src="og-{v}.jpg" alt="{n} のOGP"></a>
-<div class="b"><div class="n"><b>{i}</b>{n}<span style="margin-left:auto;font-size:11px;background:#FDE8E9;color:#B81B22;padding:4px 8px;border-radius:4px">ガジェット一覧入り</span></div><p>{d}</p><div class="sh"><a href="../shingo-neta-{v}/" target="_blank" rel="noopener"><img src="shot-{v}.jpg" alt="{n} PC"></a><a href="../shingo-neta-{v}/" target="_blank" rel="noopener"><img src="shot-{v}-sp.jpg" alt="{n} スマホ"></a></div>
+<div class="b"><div class="n"><b>{i}</b>{n}<span style="margin-left:auto;font-size:11px;background:#FDE8E9;color:#B81B22;padding:4px 8px;border-radius:4px">ガジェット一覧（画像つき）</span></div><p>{d}</p><div class="sh"><a href="../shingo-neta-{v}/" target="_blank" rel="noopener"><img src="shot-{v}.jpg" alt="{n} PC"></a><a href="../shingo-neta-{v}/" target="_blank" rel="noopener"><img src="shot-{v}-sp.jpg" alt="{n} スマホ"></a></div>
 <a class="go" href="../shingo-neta-{v}/" target="_blank" rel="noopener">案{i}を開く ↗</a></div></article>''' for i, (v, n, d, _) in enumerate(VARIANTS, 1))
     return f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>しんごさんネタ帳 デザイン5案</title><meta property="og:title" content="しんごさんネタ帳 デザイン5案"><meta property="og:image" content="{B}shingo-neta-designs/og-v1.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -361,7 +364,7 @@ def board():
 .b{{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}}.n{{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}}.n b{{background:#E0282F;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:15px}}
 .b p{{margin:0;font-size:13.5px;color:#5A5E6B}}.sh{{display:grid;grid-template-columns:3fr 1fr;gap:8px;align-items:start}}.sh img{{width:100%;display:block;border:1px solid #DFE1E8;border-radius:6px;aspect-ratio:3/4;object-fit:cover;object-position:top}}.sh a:first-child img{{aspect-ratio:auto;height:100%;max-height:300px}}
 .go{{margin-top:auto;text-align:center;background:#15161C;color:#fff;text-decoration:none;font-weight:700;padding:10px;border-radius:8px}}</style></head>
-<body><div class="w"><h1>しんごさんネタ帳 デザイン5案</h1><p class="lead"><b>12/5更新：5案とも「AI作業環境」節にガジェット一覧（商品リンクつき）を追加済み。</b>上の画像がその案のOGP（LINE等で貼った時のカード）、下がPCとスマホの実画面。気に入った番号を返してください。中身（事実・文面）は5案とも同じで、本番ページは選んでから差し替えます。</p><div class="g">{cards}</div></div></body></html>"""
+<body><div class="w"><h1>しんごさんネタ帳 デザイン5案</h1><p class="lead"><b>12/5更新：5案とも「AI作業環境」節にガジェット一覧（商品画像＋公式リンクつき）を追加済み。</b>上の画像がその案のOGP（LINE等で貼った時のカード）、下がPCとスマホの実画面。気に入った番号を返してください。中身（事実・文面）は5案とも同じで、本番ページは選んでから差し替えます。</p><div class="g">{cards}</div></div></body></html>"""
 
 if __name__ == "__main__":
     for v, n, d, f in VARIANTS:
