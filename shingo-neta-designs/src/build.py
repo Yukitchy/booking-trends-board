@@ -148,7 +148,7 @@ def rows(lst):
 def shingo():
     return f'<section class="sec" id="shingo"><div class="sec-h"><span class="kicker">SHINGO</span><h2>しんごさん絡みの答え合わせ</h2><p>前回からの続きになっている話。近況報告として自然に触れられる。</p></div>{rows(SHINGO)}</section>'
 def order():
-    return f'<section class="sec" id="order"><div class="sec-h"><span class="kicker">ORDER</span><h2>話す順番メモ</h2></div>{rows(ORDER)}<p class="small">{FOOT}</p></section>'
+    return f'<p class="small" id="foot">{FOOT}</p>'
 def chips():
     return "".join(f'<span class="chip">{c}</span>' for c in HERO["chips"])
 S = {s["id"]: s for s in SECTIONS}
@@ -247,7 +247,7 @@ main{padding:32px 40px 80px;display:flex;flex-direction:column;gap:56px;min-widt
 .links a{background:#D84A35;color:#fff}.rows{border:2px solid #14273C;border-radius:10px}.row+.row{border-top:1px dashed #C9D2DC}
 .aicard{border:1.5px solid #14273C}
 @media(max-width:900px){.lay{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1.5px solid #14273C}nav ol{display:none}main{padding:24px 16px 64px}.cards,.media{grid-template-columns:1fr}}"""
-    toc = [(s["id"], s["title"]) for s in SECTIONS] + [("works", "作ったものカード"), ("shingo", "しんごさん絡み"), ("order", "話す順番メモ")]
+    toc = [(s["id"], s["title"]) for s in SECTIONS] + [("works", "作ったものカード"), ("shingo", "しんごさん絡み")]
     nav = f'<nav><div class="time">19:00</div><div class="t">しんごさんと<br>話したいネタ</div><ol>' + "".join(
         f'<li><a href="#{i}"><span>{n:02d}</span>{t}</a></li>' for n, (i, t) in enumerate(toc, 1)) + "</ol></nav>"
     hero = f'<header class="hero"><span class="kicker">TONIGHT 19:00 — 2026/12/5</span><h1 class="disp">しんごさんと話したいネタ</h1><div class="chips">{chips()}</div><div class="meta">{HERO["meta"]}</div><p class="lead">{HERO["lead"]}</p></header>'
@@ -326,7 +326,7 @@ def v5():
 .card .cimg{flex-direction:row;gap:12px;align-items:flex-start}.card .cimg img{width:180px;aspect-ratio:16/10;flex:none}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pics .fig img{aspect-ratio:4/3;border:1px solid #EAE3D2}
 .links a{background:#1A1A1A;color:#fff}.rows{border:1px solid #EAE3D2;background:#fff}.row+.row{border-top:1px solid #EAE3D2}
-.aicard{border:1px solid #EAE3D2;background:#fff}#works,#order{margin-top:64px}
+.aicard{border:1px solid #EAE3D2;background:#fff}#works,#foot{margin-top:64px}
 @media(max-width:640px){.tl{padding-left:28px}.tl::before{left:6px}.step::before{left:-27px}.step>.at{position:static;text-align:left;width:auto;margin-bottom:6px}.pics{grid-template-columns:1fr 1fr}.card .cimg{flex-direction:column}.card .cimg img{width:100%}}"""
     strip = "".join(f'<img src="{i[0]}" alt="{i[1]}">' for i in [S["tourlog"]["imgs"][1], S["ipad"]["imgs"][0], (B+"robles-akiba-day/ogp1.jpg", "ゲスト専用ページ", "")])
     hero = f'<header class="hero"><span class="kicker">TONIGHT 19:00 — 話す順に並べたカンペ</span><h1 class="disp">しんごさんと<br>話したいネタ</h1><div class="chips">{chips()}</div><div class="meta">{HERO["meta"]}</div><p class="lead">{HERO["lead"]}</p><div class="strip">{strip}</div></header>'
