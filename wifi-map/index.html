@@ -354,7 +354,12 @@ img.pc-ph{display:block;}
 </div>
 <div class="panel" id="edit-panel" hidden>
 <h2 id="e-title">スポットを編集</h2>
-<p class="hint">速度の測り直しと写真の追加ができる。保存先はこの端末の中。</p>
+<p class="hint">電源・メモ・速度の測り直し・写真を直せる。保存先はこの端末の中。</p>
+<label class="chk"><input type="checkbox" id="e-power"> 🔌 電源あり</label>
+<div class="f-row">
+<label for="e-note">メモ</label>
+<textarea id="e-note" rows="2" placeholder="席・電源の場所・利用条件など"></textarea>
+</div>
 <div class="f-btns">
 <button type="button" id="e-measure">⚡ 速度を測る（下り・上り）</button>
 </div>
@@ -820,7 +825,7 @@ m.bindPopup(
 '<br>' + (sl? esc(sl): '速度：未計測') +
 (pw? '<br>' + pw: '') +
 (s.note? '<br>' + esc(s.note): '') +
-(s.mine? '<br><button type="button" class="popedit" onclick="window.__openEdit(' + s.id + ')">✏️ 編集（速度・写真）</button>': ''));
+(s.mine? '<br><button type="button" class="popedit" onclick="window.__openEdit(' + s.id + ')">✏️ 編集（電源・メモ・速度・写真）</button>': ''));
 }
 if (window.PINCLICK){
 m.on('click', function(){ window.PINCLICK(s); });
@@ -1385,6 +1390,8 @@ editId = rec.id;
 editPhoto = undefined;
 editMeasuredApprox = false;
 document.getElementById('e-title').textContent = '編集：' + rec.name;
+document.getElementById('e-power').checked = !!rec.power;
+document.getElementById('e-note').value = rec.note || '';
 document.getElementById('e-down').value = (rec.down === null || rec.down === undefined)? '': rec.down;
 document.getElementById('e-up').value = (rec.up === null || rec.up === undefined)? '': rec.up;
 document.getElementById('e-measured').textContent = rec.measured_on
@@ -1453,6 +1460,8 @@ var upV = document.getElementById('e-up').value;
 var down = downV === ''? null: parseFloat(downV);
 var up = upV === ''? null: parseFloat(upV);
 var changed = (down !== rec.down) || (up !== rec.up);
+rec.power = document.getElementById('e-power').checked;
+rec.note = document.getElementById('e-note').value.trim();
 rec.down = down;
 rec.up = up;
 if (down === null){ rec.measured_on = null; rec.approx = false; }
