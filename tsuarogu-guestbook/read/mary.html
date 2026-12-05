@@ -219,7 +219,13 @@ h1.title{font-size:23px;font-weight:900;line-height:1.5;margin-top:16px}
      タップすると展開する。details/summary への包み込みは末尾の NT_JS が
      スマホ幅のときだけ行う（PC幅の DOM・配置には影響しない）。
      中身は全件保持し、見た目は案2の inner ブロック（色分けカード）に寄せる */
-  .ntbox{order:2;margin-top:12px}
+  .ntrow{order:2;margin-top:12px;display:grid;grid-template-columns:1fr;gap:8px;align-items:start}
+  .ntrow.two{grid-template-columns:1fr 1fr}
+  .ntrow.two .nthint{display:none}
+  .ntrow:has(details[open]){grid-template-columns:1fr}
+  .ntrow.two .chev{margin-left:auto}
+  .ntred .ntsum{border-color:#c23a22;background:#fff3f0;color:#c23a22}
+  .ntred .ntsum .ntcnt{color:#c23a22}
   .ntsum{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1.5px solid #151515;border-radius:10px;background:#fbfaf7;font-size:13px;font-weight:800;color:#151515;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
   .ntsum::-webkit-details-marker{display:none}
   .ntsum .ntcnt{color:#ff6a13}
@@ -275,16 +281,28 @@ if(window.matchMedia('(min-width:1024px)').matches){
 </script>
 <script>
 if(window.matchMedia('(max-width:640px)').matches){
+  /* ノート／赤ペン 2カラム折りたたみ（2026-12-05 ユウキ指示）: 朱書き(.f1)=赤ペン、
+     それ以外(客の声・要確認)=ノート。どちらか片方だけの場面は幅いっぱい */
+  var CH='<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>';
   document.querySelectorAll('.scene').forEach(function(sc){
     var ef=sc.querySelector('.ef'); if(!ef) return;
-    var n=ef.children.length; if(!n) return;
-    var d=document.createElement('details'); d.className='ntbox';
-    var s=document.createElement('summary'); s.className='ntsum';
-    s.innerHTML='<span>ノート</span><span class="ntcnt">'+n+'件</span>'
-      +'<span class="nthint">タップで開く</span>'
-      +'<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>';
-    ef.parentNode.insertBefore(d, ef);
-    d.appendChild(s); d.appendChild(ef);
+    var kids=[].slice.call(ef.children); if(!kids.length) return;
+    var red=kids.filter(function(k){return k.classList.contains('f1');});
+    var row=document.createElement('div'); row.className='ntrow';
+    function mk(label,cls,box){
+      var d=document.createElement('details'); d.className='ntbox '+cls;
+      var s=document.createElement('summary'); s.className='ntsum';
+      s.innerHTML='<span>'+label+'</span><span class="ntcnt">'+box.children.length+'件</span><span class="nthint">タップで開く</span>'+CH;
+      d.appendChild(s); d.appendChild(box); row.appendChild(d);
+    }
+    if(red.length<kids.length){ red.forEach(function(k){ef.removeChild(k);}); mk('ノート','ntnote',ef); }
+    if(red.length){
+      var rb=red.length===kids.length?ef:document.createElement('div'); rb.className='ef';
+      red.forEach(function(k){rb.appendChild(k);});
+      mk('赤ペン','ntred',rb);
+    }
+    if(row.children.length===2) row.classList.add('two');
+    var pg=sc.querySelector('.pg'); (pg||sc).appendChild(row);
   });
 }
 </script>
