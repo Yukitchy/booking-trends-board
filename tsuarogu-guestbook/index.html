@@ -168,7 +168,7 @@ button.use{font-family:var(--jp);font-size:11.5px;font-weight:900;border-radius:
 }
 @media (min-width:1000px){
   .wrap{display:grid;grid-template-columns:352px 1fr;column-gap:30px;align-items:start;
-    grid-template-areas:"head head" "mr mr" "up search" "cal filters" "cal main" "pend main" "foot foot"}
+    grid-template-areas:"head head" "cal filters" "cal main" "pend main" "foot foot"}
   header{grid-area:head}
   .up{grid-area:up}
   .upstack{grid-area:up}
@@ -186,6 +186,70 @@ button.use{font-family:var(--jp);font-size:11.5px;font-weight:900;border-radius:
   .ebody h4{font-size:17px}
   .honne{font-size:13px}
 }
+
+/* ===== ヘッダーのアイコン化（2026-12-05 ユウキ決定: 胸レコ=M5 / 録音をアップ=U1 / 広がり方=案2）。下は mina-tsuarogu-icon-expand-01/a2.html の写し ===== */
+header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.acts{display:flex;gap:4px;position:relative;transition:opacity .25s,transform .35s var(--e)}
+.hb{width:44px;height:44px;border-radius:50%;border:0;padding:0;background:transparent;display:grid;place-items:center;cursor:pointer;position:relative;color:var(--ink);transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.hb:hover{background:#efe9df}
+.hb[aria-expanded=true]{background:var(--ink);color:#fff}
+.hb:focus-visible,.pnl button:focus-visible,.upz:focus-within{outline:3px solid var(--orange);outline-offset:2px}
+.dot{position:absolute;top:1px;right:-3px;min-width:9px;height:15px;padding:0 3px;border-radius:99px;background:var(--orange);color:var(--ink);font:900 10px/15px var(--en);text-align:center;font-style:normal;border:2px solid var(--paper);box-sizing:content-box}
+/* パネルの中身（全案共通）*/
+.pnl section{display:none}
+[data-k=q] .pnl section[data-k=q],[data-k=up] .pnl section[data-k=up],[data-k=mr] .pnl section[data-k=mr]{display:flex}
+.pnl section{align-items:center;gap:10px;min-width:0;flex:1}
+.pnl .lead{flex:none;display:grid;place-items:center}
+.pnl input[type=search]{flex:1;min-width:0;height:44px;border:0;background:transparent;font:700 16px var(--jp);color:inherit;outline:none;-webkit-appearance:none}
+.pnl input::placeholder{color:#9b9486}
+.hint,.pnl small{font-size:12px;font-weight:700;color:var(--sub);line-height:1.5}
+.upz{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;min-width:0}
+.upz input{display:none}
+.upz b{font-size:15px;font-weight:900;white-space:nowrap}
+.pnl .cnt2{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:0 10px;font-size:12px;font-weight:700;line-height:1.9;white-space:nowrap}
+.mrgo{display:flex;align-items:center;gap:10px;border:0;background:var(--orange);color:var(--ink);font:900 15px var(--jp);border-radius:99px;padding:0 16px;height:40px;cursor:pointer;white-space:nowrap;position:relative;overflow:hidden}
+.mrgo .fill{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--ink);transition:width .7s}
+.mrgo.run{background:var(--card);box-shadow:inset 0 0 0 2.5px var(--ink);cursor:default}
+.mrgo.done{background:var(--ink);color:#fff}
+.x{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:inherit;font:400 24px/1 var(--en);cursor:pointer}
+.x:hover{background:rgba(0,0,0,.07)}
+.nt,.nt *{transition:none!important}
+@media (min-width:1000px){
+ .wrap{max-width:1240px;padding:0 28px 40px}
+ .list{grid-template-columns:352px 1fr 1fr;column-gap:30px}
+ .chips{grid-column:1/-1}
+}
+.pnl{position:absolute;left:-14px;right:-14px;top:8px;bottom:-8px;z-index:5;background:var(--ink);color:#fff;
+ clip-path:circle(0 at calc(var(--cx) + 14px) calc(var(--cy) - 8px));visibility:hidden;transition:clip-path .45s var(--e),visibility 0s .45s}
+.open .pnl{clip-path:circle(150% at calc(var(--cx) + 14px) calc(var(--cy) - 8px));visibility:visible;transition:clip-path .55s var(--e),visibility 0s}
+.pin,.in{height:100%}
+.in{display:flex;align-items:center;gap:8px;padding:0 8px 0 22px;opacity:0;transition:opacity .1s}
+.open .in{opacity:1;transition:opacity .2s .22s}
+.hint,.pnl small{display:none}
+.pnl input::placeholder{color:#8d877c}
+.pnl .cnt2{background:var(--orange);color:var(--ink)}
+.mrgo{margin-left:auto}
+.mrgo.run{background:#2a2a2a;color:#fff;box-shadow:inset 0 0 0 2.5px #fff}
+.mrgo.run .fill{background:var(--orange)}
+.mrgo.done{background:#fff;color:var(--ink)}
+.x:hover{background:rgba(255,255,255,.12)}
+@media (min-width:1000px){
+ .pnl{left:0;right:0;border-radius:18px;clip-path:circle(0 at var(--cx) calc(var(--cy) - 8px))}
+ .open .pnl{clip-path:circle(150% at var(--cx) calc(var(--cy) - 8px))}
+ .in{max-width:720px;margin:0 auto;padding:0 8px}
+}
+/* 本番の状態をアイコンに出す（オレンジ点=件数・点滅=取り込み中・赤=エラー・緑=完了） */
+.hb .dot[hidden]{display:none}
+.hb[data-s=run] .dot{animation:mrblink 1s infinite}
+@keyframes mrblink{50%{opacity:.25}}
+.hb[data-s=err]{box-shadow:inset 0 0 0 2px var(--aka)}
+.hb[data-s=err] .dot{background:var(--aka);color:#fff}
+.hb[data-s=err] .led{fill:var(--aka)}
+.hb[data-s=done] .led{fill:#2f9e5b}
+header.qon [data-open=q]::after{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--orange);border:2px solid var(--paper)}
+#mr{margin:0;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.pnl .mrmsg{flex:1;min-width:0;font-size:13.5px;font-weight:900;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+a.mrgo{text-decoration:none}
 </style>
 </head>
 <body class="gb">
@@ -193,13 +257,17 @@ button.use{font-family:var(--jp);font-size:11.5px;font-weight:900;border-radius:
 <header>
 <div class="brandrow"><span class="mk"><img src="mark-bubble.png" alt=""></span>
 <div><p class="en">TOUR LOG</p><h1>つあろぐ</h1></div></div>
+<nav class="acts"><button class="hb" type="button" data-open="q" aria-label="検索" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g></svg></button><button class="hb" type="button" data-open="up" aria-label="録音をアップ" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v4.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V14"/></g></svg></button><button class="hb" type="button" data-open="mr" aria-label="胸レコ" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="7.4" y="3.4" width="9.2" height="4.6" rx="1" fill="#d9d4cb" stroke="#151515" stroke-width="1.2"/>
+<rect x="19.2" y="12.1" width="1.8" height="3.8" rx=".9" fill="#f6f4ef" stroke="#151515" stroke-width="1.1"/>
+<circle cx="12" cy="14.2" r="7.6" fill="#f6f4ef" stroke="#151515" stroke-width="1.4"/>
+<circle cx="12" cy="14.2" r="5.6" fill="none" stroke="#151515" stroke-opacity=".14" stroke-width=".7"/>
+<circle class="led" cx="8.8" cy="11" r="1.1" fill="#ff6a13"/></svg><i class="dot" hidden></i></button></nav><div class="pnl" role="region" aria-label="操作パネル"><div class="pin"><div class="in">
+<section data-k="q"><span class="lead"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g></svg></span><input type="search" id="q" placeholder="ゲスト名・題・本音で検索" aria-label="検索"></section>
+<section data-k="up"><label class="upz"><input type="file" id="upfile" accept="audio/*" multiple><span class="lead"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v4.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V14"/></g></svg></span><span class="t"><b>音声ファイルを選ぶ</b></span></label></section>
+<section data-k="mr"><div id="mr"></div></section>
+<button class="x" type="button" aria-label="閉じる">×</button></div></div></div>
 </header>
-<div id="mr"></div>
-<div class="upstack">
-<label class="up"><span class="n">1</span><span class="uptx"><b>＋ 録音をアップ</b><span>ステップ1「録る」から新しい1本が付きます</span></span><input type="file" id="upfile" accept="audio/*" multiple></label>
-</div>
 <div class="cv1" id="cal"></div>
-<div class="search"><input type="search" id="q" placeholder="ゲスト名・題・本音で検索 — 再訪の人の前回ログがすぐ開けます"></div>
 <div class="filters" id="filters">
 <button data-f="all" class="on">すべて</button>
 <button data-f="tour">ツアー</button>
@@ -4412,16 +4480,20 @@ const mr = { s: "load", n: 0, k: 0, msg: "", at: "", t: null };
 const hhmm = ts => { const d = ts ? new Date(ts*1000) : new Date(); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); };
 function mrDraw(){
   const m = document.getElementById("mr"), n = Number(mr.n), k = Number(mr.k);
-  const ic = '<span class="ic">胸</span>';
+  const msg = t => '<span class="mrmsg">' + t + '</span>';
   const v = {
-    load: '<div class="mrA zero" role="status">' + ic + '<span class="t"><b>胸レコを確認中…</b><small>Ankerクラウドの未取り込みを数えています</small></span></div>',
-    idle: '<button class="mrbtn mrA" data-a="go">' + ic + '<span class="t"><b>胸レコを取り込む</b><small><span class="cnt2">未取り込み ' + n + '件</span>押すと取り込み開始</small></span><span class="go">→</span></button>',
-    run: '<div class="mrA run" role="status"><span class="fill" style="width:' + (mr.n ? Math.max(6, Math.round(k/n*100)) : 30) + '%"></span><span class="ic"><span></span></span><span class="t"><b>取り込み中' + (mr.n ? ' ' + k + ' / ' + n : '') + '</b><small>音声を受け取り、文字にして、判別しています（数分〜）</small></span></div>',
-    done: '<div class="mrA done" role="status"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><b>' + (k ? k + '件を取り込みました' : '新しい録音はありませんでした') + '</b><small>' + esc(mr.at) + ' 完了 ・ クラウドの未取り込みは ' + n + '件</small></span><a class="go" href="https://kyonokoe.animesenseijp.com/mune" target="_blank" rel="noopener">見る</a></div>',
-    zero: '<button class="mrbtn mrA zero" data-a="go">' + ic + '<span class="t"><b>未取り込みの音声はありません</b><small>最終確認 ' + esc(mr.at) + '（クラウド照合済み）</small></span><span class="go">再確認</span></button>',
-    err: '<button class="mrbtn mrA err" data-a="' + (mr.key ? "go" : "key") + '">' + ic + '<span class="t"><b>' + esc(mr.msg) + '</b><small>' + (mr.key ? '押すと再確認します' : '最初の1回だけ、いつもの合言葉を入れます') + '</small></span><span class="go">' + (mr.key ? "再確認" : "入力") + '</span></button>'
+    load: msg("胸レコを確認中…"),
+    idle: '<span class="cnt2">未取り込み ' + n + '件</span><button class="mrgo" type="button" data-a="go"><b>取り込む →</b></button>',
+    run: '<button class="mrgo run" type="button" disabled><b>取り込み中' + (n ? ' ' + k + ' / ' + n : '…') + '</b><i class="fill" style="width:' + (n ? Math.max(6, Math.round(k/n*100)) : 30) + '%"></i></button>',
+    done: msg((k ? k + '件を取り込みました' : '新しい録音はありませんでした') + ' ・ ' + esc(mr.at)) + '<a class="mrgo done" href="https://kyonokoe.animesenseijp.com/mune" target="_blank" rel="noopener"><b>見る</b></a>',
+    zero: msg('未取り込みはありません ・ ' + esc(mr.at)) + '<button class="mrgo" type="button" data-a="go"><b>再確認</b></button>',
+    err: msg(esc(mr.msg)) + '<button class="mrgo" type="button" data-a="' + (mr.key ? "go" : "key") + '"><b>' + (mr.key ? "再確認" : "合言葉") + '</b></button>'
   };
   m.innerHTML = v[mr.s];
+  const hb = document.querySelector('.hb[data-open="mr"]'), dot = hb.querySelector(".dot");
+  hb.dataset.s = mr.s;
+  dot.textContent = mr.s === "err" ? "!" : n;
+  dot.hidden = !(mr.s === "err" || mr.s === "run" || (mr.s === "idle" && n));
 }
 async function mrCall(post){
   const key = localStorage.getItem("mr_pass");
@@ -4466,6 +4538,31 @@ document.getElementById("mr").addEventListener("click", ev => {
 });
 document.addEventListener("visibilitychange", () => { if(!document.hidden && ["idle","zero","done","err"].includes(mr.s) && localStorage.getItem("mr_pass")) mrPoll(); });
 state.requests = state.requests.filter(r => r.kind !== "chestrec");  // 旧「控えを積むだけ」の残り
+(()=>{
+const hd=document.querySelector("header"),B=hd,acts=document.querySelector(".acts"),pnl=document.querySelector(".pnl");
+const btns=[...document.querySelectorAll("[data-open]")];
+function place(k){
+  const b=acts.querySelector('[data-open="'+k+'"]'),a=acts.getBoundingClientRect(),r=b.getBoundingClientRect(),h=hd.getBoundingClientRect();
+  B.style.setProperty("--ox",(a.right-r.right)+"px");
+  B.style.setProperty("--cx",(r.left+r.width/2-h.left)+"px");
+  B.style.setProperty("--cy",(r.top+r.height/2-h.top)+"px");
+  B.style.setProperty("--ar",(h.right-(r.left+r.width/2))+"px");
+}
+function sync(){const on=B.classList.contains("open");btns.forEach(b=>b.setAttribute("aria-expanded",on&&b.dataset.open===B.dataset.k))}
+function open(k){
+  if(B.classList.contains("open")){ if(B.dataset.k===k) return close(); B.dataset.k=k; place(k); sync(); focus(k); return; }
+  B.classList.add("nt"); place(k); B.dataset.k=k; B.offsetWidth; B.classList.remove("nt");
+  requestAnimationFrame(()=>{B.classList.add("open");sync();focus(k)});
+}
+function close(){B.classList.remove("open");sync()}
+function focus(k){if(k==="q")setTimeout(()=>pnl.querySelector("input[type=search]").focus({preventScroll:true}),260)}
+btns.forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();open(b.dataset.open)}));
+pnl.querySelectorAll(".x").forEach(x=>x.addEventListener("click",close));
+document.addEventListener("click",e=>{if(B.classList.contains("open")&&!pnl.contains(e.target))close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+addEventListener("resize",()=>B.dataset.k&&place(B.dataset.k));
+const qi=document.getElementById("q");qi.addEventListener("input",()=>hd.classList.toggle("qon",!!qi.value.trim()));
+})();
 mrDraw(); mrPoll();
 render();
 </script>
