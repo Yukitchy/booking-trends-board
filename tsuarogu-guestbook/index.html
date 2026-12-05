@@ -4274,7 +4274,8 @@ function entryHTML(g, e){
 }
 function render(){
   const main = document.getElementById("list");
-  main.innerHTML = GUESTS.map(g => {
+  const latest = g => g.episodes.reduce((m, e) => e.date > m ? e.date : m, "");
+  main.innerHTML = [...GUESTS].sort((a, b) => latest(b).localeCompare(latest(a))).map(g => {
     return '<section class="guest-sec" data-guest="' + g.id + '"><div class="ghead">' +
       (g.icon ? '<div class="gava gava-img"><img src="' + g.icon + '" alt=""></div>' : '<div class="gava" style="background:' + g.color + '">' + esc(g.initial) + '</div>') +
       '<h3>' + esc(g.name) + '<span class="gsub">' + esc(g.sub) + '</span></h3>' +
