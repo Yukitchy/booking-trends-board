@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="つあろぐ">
+<meta property="og:title" content="つあろぐ｜広島の自転車ピースツアーを体験し、ガイド仲間と語り合った一日">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/hiroshima-1130.html">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/og-tourlog-s3.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<title>つあろぐ｜広島の自転車ピースツアーを体験し、ガイド仲間と語り合った一日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="../favicon-bubble.png" type="image/png">
+<style>
+.rd,.rd *{box-sizing:border-box}
+.rd{--bg:#f4f1ea;--fg:#23201b;--mute:#756f64;--line:#ddd7c9;--card:#fffdf8;--acc:#d8452b;--acc2:#1f6f78;--chip:#ece6d6;--jp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--mincho:"Shippori Mincho B1","Hiragino Mincho ProN",serif;--body:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Zen Kaku Gothic New",sans-serif;--mono:ui-monospace,Menlo,monospace;margin:0;background:var(--bg);color:var(--fg);font-family:var(--jp);font-weight:500;-webkit-text-size-adjust:100%}
+.rd h1,.rd h2,.rd p{margin:0}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px 56px}
+.brandrow{display:flex;align-items:center;gap:11px}
+a.brandrow{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.brandrow .mk img{width:46px;height:46px;display:block}
+.brandrow .en{font:900 10.5px var(--mono);letter-spacing:.22em;color:var(--acc)}
+.brandrow .bn{font-size:19px;font-weight:900;line-height:1.3}
+/* ヘッダー1行化（2026-11-24 ユウキ指示）: ブランド行を1行に。
+   左にブランド、縦位置は中央揃え。縦幅の節約が目的。
+   2026-11-25 追加（ユウキ指示）: このヘッダーを上部固定バー化し、中央の空欄に
+   今見ている記事のタイトル（.htitle）を出す。sticky で自席を確保したまま追随するので
+   本文がバーの下に潜り込む問題は出ない。背景は紙色で不透明＋太罫＋軽い影。
+   同日追加（ユウキ指示）: 右端の「‹ ゲスト帳にもどる」ピルは廃止。
+   トップへはロゴ（ブランド行）のリンクで戻る形に一本化 */
+.headrow{display:flex;align-items:center;gap:12px;margin-top:0;padding:11px 0 10px;position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:3px solid var(--fg);box-shadow:0 8px 18px rgba(35,32,27,.07)}
+.headrow .brandrow{flex:none}
+.htitle{flex:1 1 auto;min-width:0;text-align:center;font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1.title{font-size:23px;font-weight:900;line-height:1.5;margin-top:16px}
+.smeta{font-size:12.5px;color:var(--mute);font-weight:700;margin-top:5px;line-height:1.7}
+.smeta .ch{background:var(--fg);color:#fff;border-radius:5px;padding:0 7px;font-size:10.5px;display:inline-block}
+/* ヒーロー（2026-11-25 改修、ユウキ指示）: 写真は切り取らない。枠の幅は
+   min(コンテナ幅, 実寸幅) で、縦は写真の縦横比どおり（img の height:auto）。
+   実寸は生成側が --hnw（px数値）で渡す。低解像度の ep サムネ（258px）は使わず、
+   その回の写真群で最大ピクセルの1枚を生成側が自動選定する（pick_hero） */
+.hero{margin:13px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;width:min(100%,calc(var(--hnw,9999)*1px))}
+.hero img{width:100%;height:auto;display:block}
+/* 目次カード */
+.tocbox{margin-top:20px;border:3px solid var(--fg);border-radius:22px;background:#fbfbfd;color:#1b2130;overflow:hidden;scroll-margin-top:96px}
+.tochd{display:flex;align-items:center;gap:10px;width:100%;padding:16px 16px 14px;background:none;border:0;cursor:pointer;font-family:inherit;text-align:left;color:inherit;-webkit-tap-highlight-color:transparent}
+.tochd .tocttl{font-family:var(--mincho);font-size:24px;font-weight:800;letter-spacing:.3em;color:#1c2b4a}
+.tochd .toccnt{font-size:11.5px;font-weight:700;color:var(--mute)}
+.tochd .chev{margin-left:auto;flex:none;transition:transform .2s}
+.tocbox.open .tochd .chev{transform:rotate(180deg)}
+.toclist{padding:0 16px 10px}
+.toclist[hidden]{display:none}
+.tocbox .r{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid #d3d8e2;text-decoration:none;color:inherit}
+.tocbox .r:last-child{border-bottom:0}
+.tocbox .t{display:flex;flex-direction:column;align-items:center;min-width:3.8em;color:var(--acc);font-family:var(--mono);flex:none}
+.tocbox .t i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.12em}
+.tocbox .t b{font-size:16px;font-weight:800}
+.tocbox .t small{font-size:10px;opacity:.7}
+.tocbox .x{flex:1;min-width:0;font-size:14.5px;line-height:1.5;font-weight:700}
+.tocbox .bd{font-size:10px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:1px 6px;white-space:nowrap}
+.partsep{display:inline-block;background:var(--fg);color:#fff;font-size:11.5px;font-weight:900;border-radius:6px;padding:1px 10px;line-height:1.8;margin:22px 0 2px}
+/* 場面カード */
+.scene{margin-top:18px;border:3px solid var(--fg);border-radius:22px;background:#fbfbfd;color:#1b2130;overflow:hidden;scroll-margin-top:96px}
+.scene .hd{display:flex;align-items:baseline;gap:8px;padding:12px 16px 8px;border-bottom:1px solid #d3d8e2;font-size:14px;font-weight:700}
+.scene .hd i{font-style:normal;font-weight:500;color:#6a7283;font-size:12px;white-space:nowrap}
+.scene .hd em{margin-left:auto;font:700 12px/1 var(--mono);color:var(--acc);font-style:normal;white-space:nowrap}
+/* スマホ 案2 の SCENE チップ（場面番号）。スマホ幅（max-width:640px）でのみ表示する */
+.scene .hd .scn{display:none}
+/* 場面写真は justified コラージュ（2026-11-25 改修、ユウキ実機FB「写真が切れる」）。
+   cover の切り取りをやめ、各写真の縦横比（生成側が --ar / --ars として渡す）から
+   行の高さが揃う幅を割り出す。枠の縦横比＝写真の縦横比なので全体が必ず映る。
+   行幅は --rowcap（生成側が「行高600px相当」と「実寸を超えない」の小さい方で算出）で
+   抑え、引き伸ばしもしない。cqw は .phs 自身の幅（container-type）基準 */
+.scene .phs{display:flex;flex-wrap:nowrap;justify-content:center;gap:2px;width:min(100%,var(--rowcap,100%));margin:0 auto;container-type:inline-size;--phgap:2px}
+.scene .phs .ph{margin:0;flex:0 0 auto;width:calc((100cqw - var(--phgap) * var(--gapn,0)) * var(--ar) / var(--ars));aspect-ratio:var(--ar)}
+.scene .phs .ph img{width:100%;height:100%;display:block}
+@supports not (width:1cqw){.scene .phs .ph{width:auto;flex:var(--ar) 1 0}.scene .phs .ph img{height:auto}}
+.scene .pg{display:flex;flex-direction:row;align-items:flex-start;gap:12px;padding:16px 12px}
+.scene .col{writing-mode:vertical-rl;height:360px;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;font-family:var(--body);font-size:15.5px;line-height:1.85;letter-spacing:.06em;font-weight:500;padding-bottom:6px}
+.scene .col b{font-weight:700;background:#ffef6b;padding:0 .1em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.scene .tm{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.scene .chip{display:flex;flex-direction:column;align-items:center;gap:3px;background:#1c2b4a;color:#fff;border-radius:10px;padding:9px 6px 8px;min-width:56px}
+.scene .chip svg{width:30px;height:30px}
+.scene .chip i{font:700 11px/1 var(--mono);font-style:normal;letter-spacing:.14em;opacity:.85}
+.scene .chip b{font:800 15px/1.1 var(--mono)}
+.scene .dbt{color:var(--acc);font-weight:700;font-size:11px}
+.scene .ef{width:236px;flex:none;display:flex;flex-direction:column;gap:8px;font-size:12px;line-height:1.6}
+.scene .ef>div{border-radius:12px;padding:10px 12px}
+.scene .e1{background:#fff;border:1px solid #d3d8e2;box-shadow:0 1px 2px rgba(20,30,60,.12),0 6px 18px rgba(20,30,60,.10)}
+.scene .e1 q{quotes:none;font:italic 13px/1.6 Georgia,"Times New Roman",serif}
+.scene .e1 small{display:block;color:#6a7283;font-size:11px;margin-top:3px}
+.scene .cap{display:flex;gap:6px;align-items:center;font-size:11px;color:#6a7283;margin-bottom:4px;font-weight:700}
+.scene .dot{width:8px;height:8px;border-radius:50%;background:var(--acc2);flex:none}
+.scene .f1{background:#fff3f0;border:1px solid #efb8ac;color:#3a1b16}
+.scene .f1 .lb{font-size:10.5px;letter-spacing:.14em;color:#b03a2a;font-weight:700}
+.scene .f1 s{color:#b03a2a;text-decoration-thickness:2px}
+.scene .f1 .g{color:#176b3a;font-weight:700}
+.scene .f1 small{display:block;opacity:.8;font-size:11px}
+.scene .d1{background:var(--card);border:1px solid var(--acc);color:var(--fg)}
+.scene .d1 .lb{font-size:10.5px;letter-spacing:.14em;color:var(--acc);font-weight:700}
+.scene .d1 small{display:block;font-size:11.5px;line-height:1.55;margin-top:2px}
+/* 下部固定タブ（目次／一覧／写真／原文／設定）は 2026-11-25 のユウキ指示で丸ごと廃止。
+   PC側タブ列 .pcnav と同じ扱い。生成側でも出さない */
+/* PC専用タブ列 .pcnav（案4）は 2026-11-25 のユウキ指示で丸ごと廃止。
+   右3項目（写真・原文・設定）が押せない空ボタンだったため。生成側でも出さない */
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:10.5px;color:var(--mute);font-weight:700;line-height:1.7}
+.foot a{color:var(--fg);font-weight:900}
+@media (max-width:640px){
+  /* スマホ配置 案2 シーンカード型（見比べボード tsuarogu-phone で採用、2026-11-26）。
+     縦書き＋横スワイプカルーセル（旧 案1）を廃止し、場面ごとに白カード
+     （細罫＋オフセット影）で区切る横書きレイアウトにする。カード内は
+     SCENEチップ＋見出し＋日付メタ → 写真（1枚目を大きく・残りは2列グリッド、
+     切り取らず実アスペクト比）→ 時刻行 → 本文（横書き）→ ノート（折り畳み）。
+     ノートの折り畳みは末尾の NT_JS が details/summary で包む（初期は閉）。
+     PC表示（min-width:1024px）には一切触れない */
+  .rd{background:#f1ede1}
+  .headrow{background:#f1ede1}
+  .wrap{padding:0 12px 56px}
+  .scene{margin-top:14px;border:1.5px solid #151515;border-radius:16px;background:#fff;color:#151515;box-shadow:0 3px 0 rgba(21,21,21,.9);padding:16px 15px 15px}
+  .scene .hd{flex-wrap:wrap;align-items:center;padding:0;border-bottom:0;margin-bottom:11px}
+  .scene .hd .scn{display:inline-block;background:#ff6a13;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px;letter-spacing:.06em;line-height:1.5;margin-bottom:7px}
+  .scene .hd>span:not(.scn){flex:0 0 100%;font-size:16.5px;font-weight:800;line-height:1.5}
+  .scene .hd i{font-size:11px;color:var(--mute)}
+  .scene .hd em{margin-left:0;font-size:11px;color:var(--mute)}
+  .scene .hd em::before{content:" ・ "}
+  .scene .phs{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:0 0 8px;container-type:normal}
+  .scene .phs .ph{width:auto}
+  .scene .phs .ph:first-child{grid-column:1/-1}
+  .scene .phs .ph img{border-radius:10px}
+  .scene .pg{flex-direction:column;gap:0;padding:0}
+  .scene .tm{order:0;flex-direction:row;align-items:center;gap:7px;margin:2px 0 10px}
+  .scene .chip{flex-direction:row;align-items:center;gap:5px;background:none;color:#ff6a13;border-radius:0;padding:0;min-width:0}
+  .scene .chip svg{width:17px;height:17px}
+  .scene .chip i{font-size:10.5px;opacity:1}
+  .scene .chip b{font-size:13.5px}
+  .scene .col{order:1;writing-mode:horizontal-tb;height:auto;flex:none;overflow:visible;font-size:15px;line-height:1.9;letter-spacing:0;padding-bottom:0}
+  .scene .ef{order:2;width:auto}
+  h1.title{font-size:20px}
+  /* ヘッダー1行を狭幅でも1行に収めるための縮小。固定バーもスマホでは薄く保つ */
+  .headrow{gap:10px;padding:9px 0 8px}
+  .htitle{font-size:12.5px}
+  .brandrow{gap:9px}
+  .brandrow .mk img{width:40px;height:40px}
+  .brandrow .bn{font-size:17px}
+}
+@media (min-width:1024px){
+  /* PC配置 案5 マガジン型（見比べボード tsuarogu-read-pc-redesign で採用、2026-11-25）。
+     大きな写真ヒーローにタイトルカードを重ね、本文は横書きカラム、
+     注記カード（客の声・朱書き・要確認）は場面ごとの右カラム。
+     ブランド色（オレンジ／インク／紙）と3px罫・オフセット影で誌面らしく組む。
+     DOM の組み替えは末尾の PC_JS が PC幅のときだけ行う。スマホ表示は現行のまま。
+     2026-11-25 追加改修（ユウキ決定2件）:
+     (1) ナビは案4 タイトルカード統合型（ボード tsuarogu-read-pc-nav）で
+         タイトルカード直下にタブ列 .pcnav を組み込んだが、同日中にユウキ指示で
+         タブ列ごと廃止（右3項目が空ボタンで不要と判断）。下部固定タブも出さない。
+     (2) 本文幅の拡大: 右の目次レール（330px）を廃止して目次はフロー内（折りたたみ）に戻し、
+         注記カラムも 300px → 230px に細くして、本文カラムを約498px → 約942px（1440px時）へ広げる */
+  .rd{--bg:#fbfaf7;--fg:#151515;--mute:#55503f;--line:#e7e1d0;--card:#fff;--acc:#ff6a13;--acc2:#2e6f6a;--lat:"Archivo","Zen Kaku Gothic New",sans-serif}
+  .wrap{max-width:1280px;padding:0 40px 72px}
+  .headrow{margin-top:0;padding:13px 0 11px}
+  .brandrow .en{font-family:var(--lat);letter-spacing:.26em;color:var(--acc);font-size:11.5px}
+  .brandrow .bn{font-size:20px}
+  /* ヒーローは切り取らない（2026-11-25 改修）: 高さ固定400pxをやめ、幅は
+     min(コンテナ幅, 高さ600px相当, 実寸幅)。縦は写真の縦横比どおり */
+  .hero{position:relative;height:auto;border:3px solid var(--fg);border-radius:0;margin:26px auto 0;width:min(100%,calc(600px * var(--har,1.333)),calc(var(--hnw,9999)*1px))}
+  .hero img{height:auto;max-height:none}
+  .hcard{position:absolute;left:40px;bottom:28px;background:var(--bg);border:3px solid var(--fg);box-shadow:8px 8px 0 var(--acc);padding:20px 26px;max-width:min(660px,calc(100% - 48px))}
+  .titlecard{background:#fff;border:3px solid var(--fg);box-shadow:8px 8px 0 var(--acc);padding:20px 26px;margin-top:26px;max-width:660px}
+  .hcard .kick,.titlecard .kick{font-family:var(--lat);font-weight:900;letter-spacing:.28em;font-size:11px;color:var(--acc)}
+  .hcard h1.title,.titlecard h1.title{font-size:30px;line-height:1.35;margin:6px 0 4px}
+  .hcard .smeta,.titlecard .smeta{font-size:13.5px;color:var(--mute);margin-top:0}
+  /* 目次はレール固定をやめフロー内へ（初期は折りたたみ。目次カード自体の見出しボタンで開く） */
+  .tocbox{margin-top:26px;border:3px solid var(--fg);border-radius:0;background:#fff}
+  .tocbox .r{padding:7px 4px}
+  .tocbox .x{font-size:13px}
+  .tocbox .t{font-family:var(--lat)}
+  /* 場面＝誌面のセクション: カード枠を外し、3px罫の見出し＋横書き本文で組む。
+     注記カラムの扱い（2026-11-25 追加改修、ユウキ実機FB「朱書きが長すぎて下にスクロール
+     するのがめんどい」）: 注記（客の声・朱書き・要確認）が本文より多い場面では、
+     grid の行高が注記側で決まり、ページ全長の約半分が注記タワーになっていた
+     （alan 実測: 全長33,620px 中 15,179px が注記の超過分）。対策として注記カラムを
+     絶対配置でフローから外し、高さを本文カラムと同高に固定して内部スクロールさせる。
+     これでページの縦は本文の長さだけで決まり、注記は場面の隣で全件読める。
+     sticky 方式では本文の短い場面で最大1画面分ずつ行が伸びるため不採用。
+     本文側は margin-right で注記カラム幅（230px＋間隔28px）を空ける */
+  .rd .scene{border:0;border-radius:0;background:transparent;overflow:visible;margin-top:44px}
+  .rd .scene .hd{border-bottom:3px solid var(--fg);padding:0 0 10px;align-items:center;font-size:21px;font-weight:900}
+  .rd .scene .hd i{font-size:12.5px}
+  .rd .scene .hd em{margin-left:0;font-family:var(--lat)}
+  .rd .scene .hd .tm{margin-left:auto;flex-direction:row;align-items:center;gap:10px}
+  .rd .scene .hd .chip{flex-direction:row;align-items:baseline;gap:6px;background:none;color:var(--acc);padding:0;min-width:0;border-radius:0}
+  .rd .scene .hd .chip svg{display:none}
+  .rd .scene .hd .chip i{font-family:var(--lat);font-size:12px;letter-spacing:.1em;opacity:1}
+  .rd .scene .hd .chip b{font-family:var(--lat);font-size:19px;font-weight:900}
+  .rd .scene .phs{gap:14px;--phgap:14px;background:none;margin-top:16px}
+  .rd .scene .phs .ph img{border:3px solid var(--fg)}
+  .rd .scene .pg{display:block;padding:16px 0 0;position:relative}
+  .rd .scene .pg:has(> .ef) .col{margin-right:258px}
+  .rd .scene .col{writing-mode:horizontal-tb;height:auto;overflow:visible;font-size:16.5px;line-height:2.15;letter-spacing:.02em;padding:0}
+  /* 本文の強調（<b>）は黄色マーカー＋太字700（2026-11-25 ユウキ指示で太字も併用に変更）。
+     横書きでは文字の下半分に黄色が乗るグラデーションで蛍光マーカーらしくする。
+     縦書き（スマホ）は基本ルール側の全面マーカーがそのまま効く */
+  .rd .scene .col b{background:linear-gradient(transparent 54%,#ffef6b 54%,#ffef6b 94%,transparent 94%);padding:0 .05em;border-radius:0}
+  .rd .scene .col::first-letter{font-family:var(--mincho);font-size:2.5em;font-weight:800;color:var(--acc);line-height:1}
+  .rd .scene .ef{width:230px;gap:14px}
+  .rd .scene .pg:has(> .ef) .ef{position:absolute;top:16px;right:0;bottom:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 2px 2px 0}
+  .rd .scene .pg:has(> .ef) .ef::-webkit-scrollbar{width:6px}
+  .rd .scene .pg:has(> .ef) .ef::-webkit-scrollbar-thumb{background:#c9c2ae;border-radius:3px}
+  .rd .scene .pg:has(> .ef) .ef::-webkit-scrollbar-track{background:transparent}
+  .rd .scene .ef>div{border:2px solid var(--fg);border-radius:0;padding:14px 16px;box-shadow:none}
+  .rd .scene .e1 q{font-family:var(--mincho);font-style:normal;font-weight:700;font-size:14.5px}
+  .rd .scene .f1 .lb,.rd .scene .d1 .lb{color:#c22f1d}
+  .partsep{margin-top:34px}
+}
+@media (max-width:640px){
+  /* ノート折り畳み（2026-11-26 ユウキ指示）: 場面カード内のノート群
+     （客の声・朱書き・要確認）は初期状態では畳み、「ノート N件」の見出し行を
+     タップすると展開する。details/summary への包み込みは末尾の NT_JS が
+     スマホ幅のときだけ行う（PC幅の DOM・配置には影響しない）。
+     中身は全件保持し、見た目は案2の inner ブロック（色分けカード）に寄せる */
+  .ntrow{order:2;margin-top:12px;display:grid;grid-template-columns:1fr;gap:8px;align-items:start}
+  .ntrow.two{grid-template-columns:1fr 1fr}
+  .ntrow.two .nthint{display:none}
+  .ntrow:has(details[open]){grid-template-columns:1fr}
+  .ntrow.two .chev{margin-left:auto}
+  .ntred .ntsum{border-color:#c23a22;background:#fff3f0;color:#c23a22}
+  .ntred .ntsum .ntcnt{color:#c23a22}
+  .ntsum{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1.5px solid #151515;border-radius:10px;background:#fbfaf7;font-size:13px;font-weight:800;color:#151515;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+  .ntsum::-webkit-details-marker{display:none}
+  .ntsum .ntcnt{color:#ff6a13}
+  .ntsum .nthint{margin-left:auto;font-size:11px;font-weight:700;color:var(--mute)}
+  .ntsum .chev{flex:none;transition:transform .2s}
+  .ntbox[open ] .ntsum .chev{transform:rotate(180deg)}
+  .ntbox .ef{margin-top:8px}
+  .scene .ef>.e1{background:#fdf6ec;border:1px solid #f0dfc2;border-radius:10px;padding:9px 11px;box-shadow:none}
+  .scene .ef>.e1 .cap{color:#151515;letter-spacing:.08em}
+  .scene .ef>.e1 .dot{background:#ff6a13}
+  .scene .ef>.e1 q{font-family:var(--body);font-style:normal;font-weight:700;font-size:13.5px;line-height:1.6;display:block}
+  .scene .ef>.e1 small{font-size:11.5px;line-height:1.6;margin-top:3px}
+  .scene .ef>.f1{background:#fdf0ec;border:1px solid #f2cfc4;border-radius:10px;padding:9px 11px}
+  .scene .ef>.f1 .lb{font-size:11px;letter-spacing:.08em;color:#c23a22;font-weight:800}
+  .scene .ef>.f1 s{color:#b0492f;text-decoration-color:#c23a22;font-size:12.5px;line-height:1.55}
+  .scene .ef>.f1 .g{display:block;font-size:13px;line-height:1.55;margin:2px 0 3px}
+  .scene .ef>.f1 small{font-size:11.5px;line-height:1.6}
+  .scene .ef>.d1{background:#f4f2ec;border:1px solid #e0dccd;border-radius:10px;padding:9px 11px}
+  .scene .ef>.d1 .lb{font-size:11px;letter-spacing:.08em;color:#7a7466;font-weight:800}
+  .scene .ef>.d1 small{font-size:11.5px;line-height:1.6}
+}
+</style>
+</head>
+<body class="rd">
+<div class="wrap">
+<div class="headrow"><a class="brandrow" href="https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/"><div class="mk"><img src="../mark-bubble.png" alt=""></div><div><div class="en">TOUR LOG</div><div class="bn">つあろぐ</div></div></a><div class="htitle">広島の自転車ピースツアーを体験し、ガイド仲間と語り合った一日</div></div>
+<h1 class="title">広島の自転車ピースツアーを体験し、ガイド仲間と語り合った一日</h1>
+<p class="smeta">広島ガイドの自転車ピースツアー ・ 2026.11.30 月 ・ —〜 ・ 171分 ・ 録音4本を1つの読み物にまとめています</p>
+<div class="tocbox" id="toc"><button type="button" class="tochd" id="tochd" aria-expanded="false" aria-controls="toclist"><span class="tocttl">目次</span><span class="toccnt">全18場面</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button><div class="toclist" id="toclist" hidden>
+<p class="partsep">録音1 ・ 開始時刻不明 ・ 36分</p><a class="r" href="#s1"><span class="t"><i>経過</i><b>0:00</b><small>〜7:55</small></span><span class="x">平和公園へ向かう道中の雑談と橋の話</span></a><a class="r" href="#s2"><span class="t"><i>経過</i><b>7:55</b><small>〜18:09</small></span><span class="x">ガイドの個性と、信号待ちの技</span></a><a class="r" href="#s3"><span class="t"><i>経過</i><b>18:09</b><small>〜20:39</small></span><span class="x">原爆病院と窓の記念碑、爆風の威力</span></a><a class="r" href="#s4"><span class="t"><i>経過</i><b>20:39</b><small>〜28:11</small></span><span class="x">原爆が広島にもたらした4つのこと</span></a><a class="r" href="#s5"><span class="t"><i>経過</i><b>28:11</b><small>〜36:23</small></span><span class="x">アメリカの客の問いと祖父の言葉、路面電車へ</span></a><p class="partsep">録音2 ・ 開始時刻不明 ・ 41分</p><a class="r" href="#s6"><span class="t"><i>経過</i><b>0:00</b><small>〜7:30</small></span><span class="x">護国神社と旧軍の通信施設跡</span></a><a class="r" href="#s7"><span class="t"><i>経過</i><b>7:30</b><small>〜15:03</small></span><span class="x">被爆樹木のユーカリと158本の話</span></a><a class="r" href="#s8"><span class="t"><i>経過</i><b>15:03</b><small>〜25:11</small></span><span class="x">スタジアムとツアー運営の雑談、原爆ドームへ</span></a><a class="r" href="#s9"><span class="t"><i>経過</i><b>25:11</b><small>〜30:16</small></span><span class="x">原爆ドームの前身と戦前の中島町</span></a><a class="r" href="#s10"><span class="t"><i>経過</i><b>30:16</b><small>〜41:16</small></span><span class="x">1945年8月6日朝の話</span></a><p class="partsep">録音3 ・ 開始時刻不明 ・ 60分</p><a class="r" href="#s11"><span class="t"><i>経過</i><b>0:00</b><small>〜10:10</small></span><span class="x">広島城の話から打ち上げ、写真の共有</span></a><a class="r" href="#s12"><span class="t"><i>経過</i><b>10:10</b><small>〜25:14</small></span><span class="x">お好み焼き店で客層と食の話</span></a><a class="r" href="#s13"><span class="t"><i>経過</i><b>25:14</b><small>〜37:50</small></span><span class="x">ビーガン対応から広島のトレンドまで</span></a><a class="r" href="#s14"><span class="t"><i>経過</i><b>37:50</b><small>〜50:28</small></span><span class="x">ガイドを続ける工夫と、音楽の話</span></a><a class="r" href="#s15"><span class="t"><i>経過</i><b>50:28</b><small>〜60:15</small></span><span class="x">会話に巻き込むガイドの進め方</span></a><p class="partsep">録音4 ・ 開始時刻不明 ・ 34分</p><a class="r" href="#s16"><span class="t"><i>経過</i><b>0:00</b><small>〜15:16</small></span><span class="x">ツアー出発前の挨拶と、楽しみ方の説明</span></a><a class="r" href="#s17"><span class="t"><i>経過</i><b>15:16</b><small>〜25:24</small></span><span class="x">広島城前で、鳥居と広島のなりたち</span></a><a class="r" href="#s18"><span class="t"><i>経過</i><b>25:24</b><small>〜33:33</small></span><span class="x">埋め立てのまち、ものづくり、軍都の歴史</span></a>
+</div></div>
+<article class="scene" id="s1"><div class="hd"><span class="scn">SCENE 1</span><span>平和公園へ向かう道中の雑談と橋の話</span><i>2026.11.30</i><em>1/18</em></div><div class="pg"><div class="ef"><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">ユウキは広島のガイドが率いる自転車ツアーに参加し、平和公園へ向かった。道中は<b>スマートゴミ箱</b>の話題が出て、秋葉原にも最近置かれ始めること、ゴミがたまると圧縮する仕組みが語られた。広島はゴミ箱が少ないという感想も出た。続いて広島で観た<b>反戦映画</b>の話になり、おすすめし合った(作品名は聞き取り不確か)。信号待ちの間に、平和公園にかかる橋のガイドが入った。設計したのは<b>イサム・ノグチ</b>で、アメリカと日本の両方の血を引くからこそ作れた表現だという。丸い欄干は太陽、対岸の橋は船を表し、生と死、平和への思いを縦と横のデザインに込めたと説明された。冒頭の録音は聞き取りにくい部分が多い。</div><div class="tm"><div class="chip"><i>経過</i><b>0:00</b></div></div></div></article>
+<article class="scene" id="s2"><div class="hd"><span class="scn">SCENE 2</span><span>ガイドの個性と、信号待ちの技</span><i>2026.11.30</i><em>2/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>話をするより聞いてあげる方がいいなって</q><small>自分のガイドスタイルを一言で言い切った場面</small></div></div><div class="col">前の晩に羽衣町で泊まり、古いホテルが<b>民泊</b>に変わっていたという話から、ガイドのスタイルの話に移った。ユウキは秋葉原は家族連れや子どもが多いので<b>歴史の話はしない</b>と話し、聞く側に回る方が合うと語った。広島のチームには<b>被爆2世</b>のガイドが複数おり、それぞれ母親の平和活動など自分の切り口を持っている。外国出身のガイドも2人いて、「この人ならではの強み」を出すことが大事だという。後半は自転車ガイドならではの話で、先の信号が青か赤かを見て走るペースを調整すること、人通りが多い時の難しさ、下見の必要性が話題になった。次の目的地は原爆病院の方向と案内された。</div><div class="tm"><div class="chip"><i>経過</i><b>7:55</b></div></div></div></article>
+<article class="scene" id="s3"><div class="hd"><span class="scn">SCENE 3</span><span>原爆病院と窓の記念碑、爆風の威力</span><i>2026.11.30</i><em>3/18</em></div><div class="pg"><div class="col">一行は爆心地から<b>半径1.5km</b>付近にある原爆病院の前で止まった。地図を広げ、これまで通ったルートと現在地を確認した。被爆直後は多くの人が外へ逃げ、病院を求めて押し寄せたことから、この名がついたという。建て替えの際、当時の<b>3階の窓</b>を切り取って記念碑として残している。窓枠は爆心地側がへこみ、反対側がふくらんでいて、爆風が中に入ってから引き戻された形になっているとの説明だった。爆風は4km先まで10秒ほどで届き、ここまでなら約2秒。普通の窓ガラスが壁に刺さった跡も、自転車で来た距離感で見るとその威力が伝わった。</div><div class="tm"><div class="chip"><i>経過</i><b>18:09</b></div></div></div></article>
+<article class="scene" id="s4"><div class="hd"><span class="scn">SCENE 4</span><span>原爆が広島にもたらした4つのこと</span><i>2026.11.30</i><em>4/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>原爆っていうのは自然現象じゃないんですよ</q><small>重い話の中で、核心をはっきり言い切った一言</small></div><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">寒いので屋内に移り、ガイドが原爆が広島に何をしたかを<b>4つ</b>に分けて話した。1つ目は全てを焼く<b>熱線</b>、2つ目は火を散らして街を火の海にした<b>爆風</b>。3つ目が<b>ガラス</b>で、無数の破片が体に刺さり、歩くたびに鳴る音を忘れられない人もいるという。4つ目が<b>放射能</b>。途中、爆風で家が倒れ、下敷きになった父と弟を助けられなかった家族の実話が語られ、被害は数ではなく一人ひとりの物語だと伝えられた。最後に、原爆は自然現象ではなく<b>人間が起こしたこと</b>だと忘れたくない、と話した。(エピソード中の細部は聞き取り不確か)</div><div class="tm"><div class="chip"><i>経過</i><b>20:39</b></div></div></div></article>
+<article class="scene" id="s5"><div class="hd"><span class="scn">SCENE 5</span><span>アメリカの客の問いと祖父の言葉、路面電車へ</span><i>2026.11.30</i><em>5/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>お前 友達の家に爆弾を落とせるか</q><small>祖父の短い一言が、平和の考え方を端的に伝えた</small></div></div><div class="col">ガイドは、ツアーに年間約2500〜3000人が来て、最も多いのが<b>アメリカ人</b>だと話した。よく聞かれるのは「広島の人は私たちをどう思っているのか」という質問で、チームで話し合って一つの答えを決めたという。答えの軸は、被爆2世のガイドの<b>祖父の言葉</b>だった。恨めばまた繰り返すから、世界中に<b>友達を作りなさい</b>、友達の家に爆弾は落とせないだろう、というものだ。戦争は人の心を壊すとも語った。ガイドは参加者に「友達だと思っている」と伝え、世界平和は難しいが毎日これをやっていると難しくないと感じるとまとめた。続いて復興の象徴として<b>路面電車</b>の話に移り、広島電鉄へ向かった。</div><div class="tm"><div class="chip"><i>経過</i><b>28:11</b></div></div></div></article>
+<article class="scene" id="s6"><div class="hd"><span class="scn">SCENE 6</span><span>護国神社と旧軍の通信施設跡</span><i>2026.11.30</i><em>6/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>新型爆弾にやられましたっていう 第一報を伝えたのがこの場所</q><small>街中の小さな遺跡が持つ意味を伝えた場面</small></div><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">録音149は基町の方へ向かう場面から始まる。護国神社に寄り、鳥居と狛犬が被爆したことが紹介された。続いて、<b>爆心地から約800m</b>にある旧中国軍管区司令部の<b>防空作戦室</b>へ。半分地下に埋まった軍の通信施設で、動員された女学生が働いていた。原爆の日、中にいた人が気を失ったのち外へ這い出し、通信設備がまだ生きていたため<b>新型爆弾にやられた</b>という第一報を伝えた場所だという。参加者は狭い入口から中を見学し、小さな窓の前が当時の生存者の席だったと聞いた。壁を叩くと軽い音がして、中は空洞になっていた。(冒頭の雑談は聞き取り不確か)</div><div class="tm"><div class="chip"><i>経過</i><b>0:00</b></div></div></div></article>
+<article class="scene" id="s7"><div class="hd"><span class="scn">SCENE 7</span><span>被爆樹木のユーカリと158本の話</span><i>2026.11.30</i><em>7/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>かわいそうな木じゃなくて勇気をくれる木で</q><small>被爆樹木の見方を一言で変えた説明</small></div><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">街中の遺跡を見たあと、自転車で被爆した<b>ユーカリの木</b>へ向かった。ユーカリは本来オーストラリアで建材にされる、まっすぐ伸びる木だが、この木は曲がりくねっている。枝が下向きに伸びるのは、重力の向きを感じる性質が放射能の影響で乱れたため。添え木の部分は被害を受けて脆く、風で折れても芽吹いて生きる、を繰り返してきた形だという。広島の人にとって被爆樹木は<b>かわいそうな木ではなく勇気をくれる木</b>だと説明された。広島には被爆樹木が<b>158本</b>あり、その3分の1ほどが爆心地方向に傾いているという話も出た(理由は諸説で聞き取り不確か)。続いて平和公園へ戻る道に入った。</div><div class="tm"><div class="chip"><i>経過</i><b>7:30</b></div></div></div></article>
+<article class="scene" id="s8"><div class="hd"><span class="scn">SCENE 8</span><span>スタジアムとツアー運営の雑談、原爆ドームへ</span><i>2026.11.30</i><em>8/18</em></div><div class="pg"><div class="ef"><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">市街を走りながら、新しいサッカースタジアムの前で止まった。ガイドは、旧野球場が移転して周辺の人出が減ったため、街に人が集まる施設が望まれ、サッカースタジアムに決まったと説明した。海側の埋立地か現在地かで揉め、地盤の不安から現在地に決まったという(時期は聞き取り不確か)。評判のピザ屋の前も通った。参加者からは1回のツアーの人数を聞かれ、6人以上だとサポートガイドが付く運用だと答えがあった。ガイドは「正面の建物の上に変なものが出ている」と、後で話す謎を予告した。その後、原爆ドームが一番よく見える場所へ移動した。</div><div class="tm"><div class="chip"><i>経過</i><b>15:03</b></div></div></div></article>
+<article class="scene" id="s9"><div class="hd"><span class="scn">SCENE 9</span><span>原爆ドームの前身と戦前の中島町</span><i>2026.11.30</i><em>9/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>東京駅できたのが1914年なんですよ</q><small>年号の比較で広島の大都市ぶりを伝えた一言</small></div><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">原爆ドームの元の姿が説明された。もとは<b>広島県産業奨励館</b>で、物産展や展示会を行う建物だった。中央は吹き抜けで、らせん階段があったという。チェコ人建築家が設計し、完成は<b>1915年</b>。東京駅の完成が1914年なので、その翌年にこれだけの建物を建てた広島の位置づけが分かる。広島は軍都として重視され、戦争末期でも人口は<b>35万人</b>ほどの大都市だった。周辺は<b>中島町</b>と呼ばれ、川に挟まれて物流に便利な繁華街で、映画館やカフェが並び、狭い地域に約4000人が住んでいた。(数字の一部は聞き取り不確か)</div><div class="tm"><div class="chip"><i>経過</i><b>25:11</b></div></div></div></article>
+<article class="scene" id="s10"><div class="hd"><span class="scn">SCENE 10</span><span>1945年8月6日朝の話</span><i>2026.11.30</i><em>10/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>根こそぎ奪ってしまったのが原爆なんだ</q><small>数字より日常の喪失を軸に語った場面</small></div><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">昔の中島町はイルミネーションの灯る川沿いに、旅館や商店が並ぶにぎやかな場所だったと語られた。そのうえでガイドは参加者に「朝8時15分は何をしているか」と尋ね、通勤、朝食、仕事など、普通の朝の風景を聞き出した。そこから<b>1945年8月6日</b>の朝の様子を語った。炸裂した高さは地上約<b>600m</b>で、火球の中心温度は太陽の中心に近く、地表は瞬間的に数千度に達したと説明。原爆が奪ったのは、当たり前に来るはずだった<b>日常</b>だとまとめた。このあと、復興の話をするために平和公園の慰霊碑へ移動すると案内して録音は終わった。(数字は聞き取り不確か)</div><div class="tm"><div class="chip"><i>経過</i><b>30:16</b></div></div></div></article>
+<article class="scene" id="s11"><div class="hd"><span class="scn">SCENE 11</span><span>広島城の話から打ち上げ、写真の共有</span><i>2026.11.30</i><em>11/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>ガイドもやっぱ好みが多分あると思うね</q><small>ガイドの話し方に好みがあるという実感の一言</small></div></div><div class="col">録音150はツアー後の打ち上げの場面。北海道や金沢の話が出て、金沢城は天守が雷で燃えて<b>2033年ごろ</b>の再建を目指していると語られた。広島城は戦後に爆風で石垣から上が消え、<b>1960年代の博覧会</b>で復元されたと、ツアー中の話の続きを補足した。ガイド同士の雑談では「ナチュラルにガイドする人が好き」といった好みの話も出た。その後、126枚の写真を<b>AirDrop</b>で共有し、広島のガイドが新しい<b>LINEグループ</b>を作ることに。全国のローカルガイドがつながり、お客さんを送り合う場にしたいという狙いがあった。12月には山形のガイドが広島に来る予定とのこと。</div><div class="tm"><div class="chip"><i>経過</i><b>0:00</b></div></div></div></article>
+<article class="scene" id="s12"><div class="hd"><span class="scn">SCENE 12</span><span>お好み焼き店で客層と食の話</span><i>2026.11.30</i><em>12/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>なぜなら 再現性があるから</q><small>ゲストと食事する店の選び方の理由を言い切った</small></div><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">お好み焼き店でユウキは、秋葉原のお客はライトな家族連れからコアなオタクまで幅があり、アメリカ人が一番多いと話した。注文が届き、広島のガイドが<b>ピザ切りをしない</b>食べ方を教えた。ヘラで一口大に切って食べるのが広島流だという。ユウキは、ゲストと食事をする時は高級店ではなく、<b>再現性</b>のあるチェーン店や地元の店を選ぶと話した。その後、広島のガイドのチームの運営の話題に。社員4人で、各地のガイドは独立採算、ストーリーの考え方を共通にしている。ハラル対応で鉄板を<b>お清めの儀式</b>で浄化した話も紹介された。(細部は聞き取り不確か)</div><div class="tm"><div class="chip"><i>経過</i><b>10:10</b></div></div></div></article>
+<article class="scene" id="s13"><div class="hd"><span class="scn">SCENE 13</span><span>ビーガン対応から広島のトレンドまで</span><i>2026.11.30</i><em>13/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>新しいものができたらシュッと飛びつくんですよ</q><small>広島の気質を笑いを交えて説明した一言</small></div></div><div class="col">ビーガンの客が広島のお好み焼き店を探して来ること、お好み焼きは<b>層の足し引き</b>がしやすく、対応しやすいことが話題になった。続いて、お好み焼きは蒸し料理なので完成まで時間がかかり、先に別の鉄板料理で飲みながら待つのが普通だと説明された。ご飯と合わせるかは地域で分かれるという話もあった。広島の今のトレンドとして、新しい<b>サッカースタジアム</b>、ディスカウント店の出店、新しいものにすぐ飛びつく県民性が挙がった。休日の行き先は本通りの商店街で、「<b>街に行く</b>」と呼ぶ習慣があるという。話の一部は聞き取りにくい。</div><div class="tm"><div class="chip"><i>経過</i><b>25:14</b></div></div></div></article>
+<article class="scene" id="s14"><div class="hd"><span class="scn">SCENE 14</span><span>ガイドを続ける工夫と、音楽の話</span><i>2026.11.30</i><em>14/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>お仕事だと思って僕はこれやってないんで</q><small>ガイドを仕事以上のものとして捉える姿勢が出た</small></div></div><div class="col">同じ場所を毎日案内して飽きないのか、という質問が出た。広島のガイドは、客によって<b>出す話を変える</b>こと、知識の15%ほどしか出さないことを挙げた。日頃から「この場所を自分ならどう案内するか」を想像し、気になったら調べる習慣があり、ラッパーが常に言葉をストックする話に重ねていた。ツアーの構成を<b>曲の構成</b>に重ねて考える話もあった。もともとミュージシャンを志し、今もバンドで活動しているという。ガイドの立ち位置を変えて原爆ドームが見えるようにするなど、場面を最大化する演出も語られた。仕事というより楽しみでやっているが、客の貴重な3時間に応えたいとも話した。</div><div class="tm"><div class="chip"><i>経過</i><b>37:50</b></div></div></div></article>
+<article class="scene" id="s15"><div class="hd"><span class="scn">SCENE 15</span><span>会話に巻き込むガイドの進め方</span><i>2026.11.30</i><em>15/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>会話の中にちょっとワンクッション入れて 誘導していくじゃない</q><small>ツアーで話題を自然に運ぶ方法を示した</small></div></div><div class="col">ガイドのやりにくい場面として、客の反応が薄い時や、レビューが高くても現場で手応えがない時の話が出た。広島のガイドは、<b>会話の中に話題を自然に混ぜる</b>方法を最近見つけたと語った。バーホッピングのツアーでも、飲みながら雑談する流れで歴史の話を入れると広がるという。5、6人のグループでは話しすぎる人もいるため、<b>隣の人に話を振る</b>と意外な意見が出る。ユウキは、事前アンケートで好きなアニメを把握し、メルカリで買ったものを<b>サプライズ</b>で渡すと話した。コロナ期のオンラインツアーの話もあった。最後は、聞き方を「教えてください」の形にすると相手が話しやすい、という話でまとまった。</div><div class="tm"><div class="chip"><i>経過</i><b>50:28</b></div></div></div></article>
+<article class="scene" id="s16"><div class="hd"><span class="scn">SCENE 16</span><span>ツアー出発前の挨拶と、楽しみ方の説明</span><i>2026.11.30</i><em>16/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>ストーリーツアーなので、結構皆さんのイマジネーションが大事で</q><small>ツアーの楽しみ方を参加者に先に伝えた場面</small></div></div><div class="col">録音151は夜のツアーの出発場面。チーム名を呼びかけて集合写真を撮り、そのまま<b>爆心地</b>の真上まで走って止まった。地図で赤く示した焼失範囲を見せ、これから「爆心地から1.5km」のように場所を表現すると説明した。ガイドは<b>旧市民球場</b>の跡地でカープの話をし、近くのアパレルブランドや、前日と当日のアニメイベントの話にも触れた。そのうえで、ツアーを楽しむコツとして、<b>イマジネーション</b>を使うことを挙げた。地下道を<b>タイムトンネル</b>に見立て、戦前の広島に入る気持ちで参加してほしいと伝えた。</div><div class="tm"><div class="chip"><i>経過</i><b>0:00</b></div></div></div></article>
+<article class="scene" id="s17"><div class="hd"><span class="scn">SCENE 17</span><span>広島城前で、鳥居と広島のなりたち</span><i>2026.11.30</i><em>17/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>ここにしよう、広い島、広島。</q><small>地名の由来を短く言い切った一句</small></div></div><div class="col">広島城の前に着き、ガイドは爆心地の写真に写っていた<b>鳥居</b>を取り上げた。もとは広島市民球場の場所にあった護国神社の鳥居で、現在は城内に移設されている。城の入口に鳥居があるのは珍しい、と説明した。<b>被爆遺産</b>の呼び方を、英語でどう言うかの話にもなった。その後、地図で広島のなりたちを説明した。約400年前、広島は<b>ほぼ海</b>で、戦国時代の毛利氏は山の中にいた。平和になると経済が大切になり、物流のため瀬戸内海に出た。小さな島が多い<b>瀬戸内海</b>は船の停泊地として安全だったため、人と物が集まったという。<b>広い島、広島</b>という地名にもつながった。</div><div class="tm"><div class="chip"><i>経過</i><b>15:16</b></div></div></div></article>
+<article class="scene" id="s18"><div class="hd"><span class="scn">SCENE 18</span><span>埋め立てのまち、ものづくり、軍都の歴史</span><i>2026.11.30</i><em>18/18</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>俺たちものづくりでやってこーせって決めるのが広島</q><small>広島の産業の方向を、ガイドらしい口調で言い切った</small></div></div><div class="col">広島は山間部の<b>たたら製鉄</b>で出た土砂が川に流れ込み、浅くなったところを<b>干拓</b>して広げた土地だという。川の流れはほとんどなく、潮の満ち引きがある。米が作れないので、<b>ものづくり</b>に力を入れたとの説明が続いた。<b>熊野筆</b>は書道筆で全国の約8割を作っており、針、仏壇、宮島細工も有名。金箔や漆の技術が発達したという。19〜20世紀に入ると、ものづくりの技術は<b>軍事</b>に向かい、呉は海軍、広島は<b>陸軍</b>の拠点になった。広島城の周りは<b>練兵場</b>で、軍隊が訓練する場所だったと説明して録音は終わる。</div><div class="tm"><div class="chip"><i>経過</i><b>25:24</b></div></div></div></article>
+<div class="foot">自分だけ ・ つあろぐ（TOUR LOG）<br><a href="../">‹ ゲスト帳にもどる</a></div>
+</div>
+<script>document.getElementById("tochd").addEventListener("click",function(){var b=document.getElementById("toc"),l=document.getElementById("toclist"),open=l.hidden;l.hidden=!open;b.classList.toggle("open",open);this.setAttribute("aria-expanded",String(open));});</script>
+<script>
+if(window.matchMedia('(min-width:1024px)').matches){
+  var toc=document.querySelector('.tocbox');
+  var h1=document.querySelector('h1.title'), sm=document.querySelector('.smeta'), hero=document.querySelector('.hero');
+  if(h1&&sm){
+    var card=document.createElement('div');
+    var kick=document.createElement('div'); kick.className='kick'; kick.textContent='READING';
+    card.appendChild(kick); card.appendChild(h1); card.appendChild(sm);
+    if(hero){ card.className='hcard'; hero.appendChild(card); }
+    else{ card.className='titlecard'; toc.parentNode.insertBefore(card, toc); }
+  }
+  document.querySelectorAll('.scene').forEach(function(sc){
+    var tm=sc.querySelector('.tm'), hd=sc.querySelector('.hd');
+    if(tm&&hd){ hd.appendChild(tm); }
+  });
+}
+</script>
+<script>
+if(window.matchMedia('(max-width:640px)').matches){
+  /* ノート／赤ペン 2カラム折りたたみ（2026-12-05 ユウキ指示）: 朱書き(.f1)=赤ペン、
+     それ以外(客の声・要確認)=ノート。どちらか片方だけの場面は幅いっぱい */
+  var CH='<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>';
+  document.querySelectorAll('.scene').forEach(function(sc){
+    var ef=sc.querySelector('.ef'); if(!ef) return;
+    var kids=[].slice.call(ef.children); if(!kids.length) return;
+    var red=kids.filter(function(k){return k.classList.contains('f1');});
+    var row=document.createElement('div'); row.className='ntrow';
+    function mk(label,cls,box){
+      var d=document.createElement('details'); d.className='ntbox '+cls;
+      var s=document.createElement('summary'); s.className='ntsum';
+      s.innerHTML='<span>'+label+'</span><span class="ntcnt">'+box.children.length+'件</span><span class="nthint">タップで開く</span>'+CH;
+      d.appendChild(s); d.appendChild(box); row.appendChild(d);
+    }
+    if(red.length<kids.length){ red.forEach(function(k){ef.removeChild(k);}); mk('ノート','ntnote',ef); }
+    if(red.length){
+      var rb=red.length===kids.length?ef:document.createElement('div'); rb.className='ef';
+      red.forEach(function(k){rb.appendChild(k);});
+      mk('赤ペン','ntred',rb);
+    }
+    if(row.children.length===2) row.classList.add('two');
+    var pg=sc.querySelector('.pg'); (pg||sc).appendChild(row);
+  });
+}
+</script>
+<script>
+window.addEventListener('load',function(){
+  if(location.hash){
+    var el=document.querySelector(location.hash);
+    if(el){setTimeout(function(){el.scrollIntoView();},60);}
+  }
+});
+</script>
+</body>
+</html>

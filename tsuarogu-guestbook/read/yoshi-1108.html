@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="つあろぐ">
+<meta property="og:title" content="つあろぐ｜盆栽・鎌倉・韓国の話とAI活用、住吉のランチ">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/yoshi-1108.html">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/og-tourlog-s3.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<title>つあろぐ｜盆栽・鎌倉・韓国の話とAI活用、住吉のランチ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="../favicon-bubble.png" type="image/png">
+<style>
+.rd,.rd *{box-sizing:border-box}
+.rd{--bg:#f4f1ea;--fg:#23201b;--mute:#756f64;--line:#ddd7c9;--card:#fffdf8;--acc:#d8452b;--acc2:#1f6f78;--chip:#ece6d6;--jp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--mincho:"Shippori Mincho B1","Hiragino Mincho ProN",serif;--body:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Zen Kaku Gothic New",sans-serif;--mono:ui-monospace,Menlo,monospace;margin:0;background:var(--bg);color:var(--fg);font-family:var(--jp);font-weight:500;-webkit-text-size-adjust:100%}
+.rd h1,.rd h2,.rd p{margin:0}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px 56px}
+.brandrow{display:flex;align-items:center;gap:11px}
+a.brandrow{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.brandrow .mk img{width:46px;height:46px;display:block}
+.brandrow .en{font:900 10.5px var(--mono);letter-spacing:.22em;color:var(--acc)}
+.brandrow .bn{font-size:19px;font-weight:900;line-height:1.3}
+/* ヘッダー1行化（2026-11-24 ユウキ指示）: ブランド行を1行に。
+   左にブランド、縦位置は中央揃え。縦幅の節約が目的。
+   2026-11-25 追加（ユウキ指示）: このヘッダーを上部固定バー化し、中央の空欄に
+   今見ている記事のタイトル（.htitle）を出す。sticky で自席を確保したまま追随するので
+   本文がバーの下に潜り込む問題は出ない。背景は紙色で不透明＋太罫＋軽い影。
+   同日追加（ユウキ指示）: 右端の「‹ ゲスト帳にもどる」ピルは廃止。
+   トップへはロゴ（ブランド行）のリンクで戻る形に一本化 */
+.headrow{display:flex;align-items:center;gap:12px;margin-top:0;padding:11px 0 10px;position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:3px solid var(--fg);box-shadow:0 8px 18px rgba(35,32,27,.07)}
+.headrow .brandrow{flex:none}
+.htitle{flex:1 1 auto;min-width:0;text-align:center;font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1.title{font-size:23px;font-weight:900;line-height:1.5;margin-top:16px}
+.smeta{font-size:12.5px;color:var(--mute);font-weight:700;margin-top:5px;line-height:1.7}
+.smeta .ch{background:var(--fg);color:#fff;border-radius:5px;padding:0 7px;font-size:10.5px;display:inline-block}
+/* ヒーロー（2026-11-25 改修、ユウキ指示）: 写真は切り取らない。枠の幅は
+   min(コンテナ幅, 実寸幅) で、縦は写真の縦横比どおり（img の height:auto）。
+   実寸は生成側が --hnw（px数値）で渡す。低解像度の ep サムネ（258px）は使わず、
+   その回の写真群で最大ピクセルの1枚を生成側が自動選定する（pick_hero） */
+.hero{margin:13px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;width:min(100%,calc(var(--hnw,9999)*1px))}
+.hero img{width:100%;height:auto;display:block}
+/* 目次カード */
+.tocbox{margin-top:20px;border:3px solid var(--fg);border-radius:22px;background:#fbfbfd;color:#1b2130;overflow:hidden;scroll-margin-top:96px}
+.tochd{display:flex;align-items:center;gap:10px;width:100%;padding:16px 16px 14px;background:none;border:0;cursor:pointer;font-family:inherit;text-align:left;color:inherit;-webkit-tap-highlight-color:transparent}
+.tochd .tocttl{font-family:var(--mincho);font-size:24px;font-weight:800;letter-spacing:.3em;color:#1c2b4a}
+.tochd .toccnt{font-size:11.5px;font-weight:700;color:var(--mute)}
+.tochd .chev{margin-left:auto;flex:none;transition:transform .2s}
+.tocbox.open .tochd .chev{transform:rotate(180deg)}
+.toclist{padding:0 16px 10px}
+.toclist[hidden]{display:none}
+.tocbox .r{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid #d3d8e2;text-decoration:none;color:inherit}
+.tocbox .r:last-child{border-bottom:0}
+.tocbox .t{display:flex;flex-direction:column;align-items:center;min-width:3.8em;color:var(--acc);font-family:var(--mono);flex:none}
+.tocbox .t i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.12em}
+.tocbox .t b{font-size:16px;font-weight:800}
+.tocbox .t small{font-size:10px;opacity:.7}
+.tocbox .x{flex:1;min-width:0;font-size:14.5px;line-height:1.5;font-weight:700}
+.tocbox .bd{font-size:10px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:1px 6px;white-space:nowrap}
+.partsep{display:inline-block;background:var(--fg);color:#fff;font-size:11.5px;font-weight:900;border-radius:6px;padding:1px 10px;line-height:1.8;margin:22px 0 2px}
+/* 場面カード */
+.scene{margin-top:18px;border:3px solid var(--fg);border-radius:22px;background:#fbfbfd;color:#1b2130;overflow:hidden;scroll-margin-top:96px}
+.scene .hd{display:flex;align-items:baseline;gap:8px;padding:12px 16px 8px;border-bottom:1px solid #d3d8e2;font-size:14px;font-weight:700}
+.scene .hd i{font-style:normal;font-weight:500;color:#6a7283;font-size:12px;white-space:nowrap}
+.scene .hd em{margin-left:auto;font:700 12px/1 var(--mono);color:var(--acc);font-style:normal;white-space:nowrap}
+/* スマホ 案2 の SCENE チップ（場面番号）。スマホ幅（max-width:640px）でのみ表示する */
+.scene .hd .scn{display:none}
+/* 場面写真は justified コラージュ（2026-11-25 改修、ユウキ実機FB「写真が切れる」）。
+   cover の切り取りをやめ、各写真の縦横比（生成側が --ar / --ars として渡す）から
+   行の高さが揃う幅を割り出す。枠の縦横比＝写真の縦横比なので全体が必ず映る。
+   行幅は --rowcap（生成側が「行高600px相当」と「実寸を超えない」の小さい方で算出）で
+   抑え、引き伸ばしもしない。cqw は .phs 自身の幅（container-type）基準 */
+.scene .phs{display:flex;flex-wrap:nowrap;justify-content:center;gap:2px;width:min(100%,var(--rowcap,100%));margin:0 auto;container-type:inline-size;--phgap:2px}
+.scene .phs .ph{margin:0;flex:0 0 auto;width:calc((100cqw - var(--phgap) * var(--gapn,0)) * var(--ar) / var(--ars));aspect-ratio:var(--ar)}
+.scene .phs .ph img{width:100%;height:100%;display:block}
+@supports not (width:1cqw){.scene .phs .ph{width:auto;flex:var(--ar) 1 0}.scene .phs .ph img{height:auto}}
+.scene .pg{display:flex;flex-direction:row;align-items:flex-start;gap:12px;padding:16px 12px}
+.scene .col{writing-mode:vertical-rl;height:360px;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;font-family:var(--body);font-size:15.5px;line-height:1.85;letter-spacing:.06em;font-weight:500;padding-bottom:6px}
+.scene .col b{font-weight:700;background:#ffef6b;padding:0 .1em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.scene .tm{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.scene .chip{display:flex;flex-direction:column;align-items:center;gap:3px;background:#1c2b4a;color:#fff;border-radius:10px;padding:9px 6px 8px;min-width:56px}
+.scene .chip svg{width:30px;height:30px}
+.scene .chip i{font:700 11px/1 var(--mono);font-style:normal;letter-spacing:.14em;opacity:.85}
+.scene .chip b{font:800 15px/1.1 var(--mono)}
+.scene .dbt{color:var(--acc);font-weight:700;font-size:11px}
+.scene .ef{width:236px;flex:none;display:flex;flex-direction:column;gap:8px;font-size:12px;line-height:1.6}
+.scene .ef>div{border-radius:12px;padding:10px 12px}
+.scene .e1{background:#fff;border:1px solid #d3d8e2;box-shadow:0 1px 2px rgba(20,30,60,.12),0 6px 18px rgba(20,30,60,.10)}
+.scene .e1 q{quotes:none;font:italic 13px/1.6 Georgia,"Times New Roman",serif}
+.scene .e1 small{display:block;color:#6a7283;font-size:11px;margin-top:3px}
+.scene .cap{display:flex;gap:6px;align-items:center;font-size:11px;color:#6a7283;margin-bottom:4px;font-weight:700}
+.scene .dot{width:8px;height:8px;border-radius:50%;background:var(--acc2);flex:none}
+.scene .f1{background:#fff3f0;border:1px solid #efb8ac;color:#3a1b16}
+.scene .f1 .lb{font-size:10.5px;letter-spacing:.14em;color:#b03a2a;font-weight:700}
+.scene .f1 s{color:#b03a2a;text-decoration-thickness:2px}
+.scene .f1 .g{color:#176b3a;font-weight:700}
+.scene .f1 small{display:block;opacity:.8;font-size:11px}
+.scene .d1{background:var(--card);border:1px solid var(--acc);color:var(--fg)}
+.scene .d1 .lb{font-size:10.5px;letter-spacing:.14em;color:var(--acc);font-weight:700}
+.scene .d1 small{display:block;font-size:11.5px;line-height:1.55;margin-top:2px}
+/* 下部固定タブ（目次／一覧／写真／原文／設定）は 2026-11-25 のユウキ指示で丸ごと廃止。
+   PC側タブ列 .pcnav と同じ扱い。生成側でも出さない */
+/* PC専用タブ列 .pcnav（案4）は 2026-11-25 のユウキ指示で丸ごと廃止。
+   右3項目（写真・原文・設定）が押せない空ボタンだったため。生成側でも出さない */
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:10.5px;color:var(--mute);font-weight:700;line-height:1.7}
+.foot a{color:var(--fg);font-weight:900}
+@media (max-width:640px){
+  /* スマホ配置 案2 シーンカード型（見比べボード tsuarogu-phone で採用、2026-11-26）。
+     縦書き＋横スワイプカルーセル（旧 案1）を廃止し、場面ごとに白カード
+     （細罫＋オフセット影）で区切る横書きレイアウトにする。カード内は
+     SCENEチップ＋見出し＋日付メタ → 写真（1枚目を大きく・残りは2列グリッド、
+     切り取らず実アスペクト比）→ 時刻行 → 本文（横書き）→ ノート（折り畳み）。
+     ノートの折り畳みは末尾の NT_JS が details/summary で包む（初期は閉）。
+     PC表示（min-width:1024px）には一切触れない */
+  .rd{background:#f1ede1}
+  .headrow{background:#f1ede1}
+  .wrap{padding:0 12px 56px}
+  .scene{margin-top:14px;border:1.5px solid #151515;border-radius:16px;background:#fff;color:#151515;box-shadow:0 3px 0 rgba(21,21,21,.9);padding:16px 15px 15px}
+  .scene .hd{flex-wrap:wrap;align-items:center;padding:0;border-bottom:0;margin-bottom:11px}
+  .scene .hd .scn{display:inline-block;background:#ff6a13;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px;letter-spacing:.06em;line-height:1.5;margin-bottom:7px}
+  .scene .hd>span:not(.scn){flex:0 0 100%;font-size:16.5px;font-weight:800;line-height:1.5}
+  .scene .hd i{font-size:11px;color:var(--mute)}
+  .scene .hd em{margin-left:0;font-size:11px;color:var(--mute)}
+  .scene .hd em::before{content:" ・ "}
+  .scene .phs{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:0 0 8px;container-type:normal}
+  .scene .phs .ph{width:auto}
+  .scene .phs .ph:first-child{grid-column:1/-1}
+  .scene .phs .ph img{border-radius:10px}
+  .scene .pg{flex-direction:column;gap:0;padding:0}
+  .scene .tm{order:0;flex-direction:row;align-items:center;gap:7px;margin:2px 0 10px}
+  .scene .chip{flex-direction:row;align-items:center;gap:5px;background:none;color:#ff6a13;border-radius:0;padding:0;min-width:0}
+  .scene .chip svg{width:17px;height:17px}
+  .scene .chip i{font-size:10.5px;opacity:1}
+  .scene .chip b{font-size:13.5px}
+  .scene .col{order:1;writing-mode:horizontal-tb;height:auto;flex:none;overflow:visible;font-size:15px;line-height:1.9;letter-spacing:0;padding-bottom:0}
+  .scene .ef{order:2;width:auto}
+  h1.title{font-size:20px}
+  /* ヘッダー1行を狭幅でも1行に収めるための縮小。固定バーもスマホでは薄く保つ */
+  .headrow{gap:10px;padding:9px 0 8px}
+  .htitle{font-size:12.5px}
+  .brandrow{gap:9px}
+  .brandrow .mk img{width:40px;height:40px}
+  .brandrow .bn{font-size:17px}
+}
+@media (min-width:1024px){
+  /* PC配置 案5 マガジン型（見比べボード tsuarogu-read-pc-redesign で採用、2026-11-25）。
+     大きな写真ヒーローにタイトルカードを重ね、本文は横書きカラム、
+     注記カード（客の声・朱書き・要確認）は場面ごとの右カラム。
+     ブランド色（オレンジ／インク／紙）と3px罫・オフセット影で誌面らしく組む。
+     DOM の組み替えは末尾の PC_JS が PC幅のときだけ行う。スマホ表示は現行のまま。
+     2026-11-25 追加改修（ユウキ決定2件）:
+     (1) ナビは案4 タイトルカード統合型（ボード tsuarogu-read-pc-nav）で
+         タイトルカード直下にタブ列 .pcnav を組み込んだが、同日中にユウキ指示で
+         タブ列ごと廃止（右3項目が空ボタンで不要と判断）。下部固定タブも出さない。
+     (2) 本文幅の拡大: 右の目次レール（330px）を廃止して目次はフロー内（折りたたみ）に戻し、
+         注記カラムも 300px → 230px に細くして、本文カラムを約498px → 約942px（1440px時）へ広げる */
+  .rd{--bg:#fbfaf7;--fg:#151515;--mute:#55503f;--line:#e7e1d0;--card:#fff;--acc:#ff6a13;--acc2:#2e6f6a;--lat:"Archivo","Zen Kaku Gothic New",sans-serif}
+  .wrap{max-width:1280px;padding:0 40px 72px}
+  .headrow{margin-top:0;padding:13px 0 11px}
+  .brandrow .en{font-family:var(--lat);letter-spacing:.26em;color:var(--acc);font-size:11.5px}
+  .brandrow .bn{font-size:20px}
+  /* ヒーローは切り取らない（2026-11-25 改修）: 高さ固定400pxをやめ、幅は
+     min(コンテナ幅, 高さ600px相当, 実寸幅)。縦は写真の縦横比どおり */
+  .hero{position:relative;height:auto;border:3px solid var(--fg);border-radius:0;margin:26px auto 0;width:min(100%,calc(600px * var(--har,1.333)),calc(var(--hnw,9999)*1px))}
+  .hero img{height:auto;max-height:none}
+  .hcard{position:absolute;left:40px;bottom:28px;background:var(--bg);border:3px solid var(--fg);box-shadow:8px 8px 0 var(--acc);padding:20px 26px;max-width:min(660px,calc(100% - 48px))}
+  .titlecard{background:#fff;border:3px solid var(--fg);box-shadow:8px 8px 0 var(--acc);padding:20px 26px;margin-top:26px;max-width:660px}
+  .hcard .kick,.titlecard .kick{font-family:var(--lat);font-weight:900;letter-spacing:.28em;font-size:11px;color:var(--acc)}
+  .hcard h1.title,.titlecard h1.title{font-size:30px;line-height:1.35;margin:6px 0 4px}
+  .hcard .smeta,.titlecard .smeta{font-size:13.5px;color:var(--mute);margin-top:0}
+  /* 目次はレール固定をやめフロー内へ（初期は折りたたみ。目次カード自体の見出しボタンで開く） */
+  .tocbox{margin-top:26px;border:3px solid var(--fg);border-radius:0;background:#fff}
+  .tocbox .r{padding:7px 4px}
+  .tocbox .x{font-size:13px}
+  .tocbox .t{font-family:var(--lat)}
+  /* 場面＝誌面のセクション: カード枠を外し、3px罫の見出し＋横書き本文で組む。
+     注記カラムの扱い（2026-11-25 追加改修、ユウキ実機FB「朱書きが長すぎて下にスクロール
+     するのがめんどい」）: 注記（客の声・朱書き・要確認）が本文より多い場面では、
+     grid の行高が注記側で決まり、ページ全長の約半分が注記タワーになっていた
+     （alan 実測: 全長33,620px 中 15,179px が注記の超過分）。対策として注記カラムを
+     絶対配置でフローから外し、高さを本文カラムと同高に固定して内部スクロールさせる。
+     これでページの縦は本文の長さだけで決まり、注記は場面の隣で全件読める。
+     sticky 方式では本文の短い場面で最大1画面分ずつ行が伸びるため不採用。
+     本文側は margin-right で注記カラム幅（230px＋間隔28px）を空ける */
+  .rd .scene{border:0;border-radius:0;background:transparent;overflow:visible;margin-top:44px}
+  .rd .scene .hd{border-bottom:3px solid var(--fg);padding:0 0 10px;align-items:center;font-size:21px;font-weight:900}
+  .rd .scene .hd i{font-size:12.5px}
+  .rd .scene .hd em{margin-left:0;font-family:var(--lat)}
+  .rd .scene .hd .tm{margin-left:auto;flex-direction:row;align-items:center;gap:10px}
+  .rd .scene .hd .chip{flex-direction:row;align-items:baseline;gap:6px;background:none;color:var(--acc);padding:0;min-width:0;border-radius:0}
+  .rd .scene .hd .chip svg{display:none}
+  .rd .scene .hd .chip i{font-family:var(--lat);font-size:12px;letter-spacing:.1em;opacity:1}
+  .rd .scene .hd .chip b{font-family:var(--lat);font-size:19px;font-weight:900}
+  .rd .scene .phs{gap:14px;--phgap:14px;background:none;margin-top:16px}
+  .rd .scene .phs .ph img{border:3px solid var(--fg)}
+  .rd .scene .pg{display:block;padding:16px 0 0;position:relative}
+  .rd .scene .pg:has(> .ef) .col{margin-right:258px}
+  .rd .scene .col{writing-mode:horizontal-tb;height:auto;overflow:visible;font-size:16.5px;line-height:2.15;letter-spacing:.02em;padding:0}
+  /* 本文の強調（<b>）は黄色マーカー＋太字700（2026-11-25 ユウキ指示で太字も併用に変更）。
+     横書きでは文字の下半分に黄色が乗るグラデーションで蛍光マーカーらしくする。
+     縦書き（スマホ）は基本ルール側の全面マーカーがそのまま効く */
+  .rd .scene .col b{background:linear-gradient(transparent 54%,#ffef6b 54%,#ffef6b 94%,transparent 94%);padding:0 .05em;border-radius:0}
+  .rd .scene .col::first-letter{font-family:var(--mincho);font-size:2.5em;font-weight:800;color:var(--acc);line-height:1}
+  .rd .scene .ef{width:230px;gap:14px}
+  .rd .scene .pg:has(> .ef) .ef{position:absolute;top:16px;right:0;bottom:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 2px 2px 0}
+  .rd .scene .pg:has(> .ef) .ef::-webkit-scrollbar{width:6px}
+  .rd .scene .pg:has(> .ef) .ef::-webkit-scrollbar-thumb{background:#c9c2ae;border-radius:3px}
+  .rd .scene .pg:has(> .ef) .ef::-webkit-scrollbar-track{background:transparent}
+  .rd .scene .ef>div{border:2px solid var(--fg);border-radius:0;padding:14px 16px;box-shadow:none}
+  .rd .scene .e1 q{font-family:var(--mincho);font-style:normal;font-weight:700;font-size:14.5px}
+  .rd .scene .f1 .lb,.rd .scene .d1 .lb{color:#c22f1d}
+  .partsep{margin-top:34px}
+}
+@media (max-width:640px){
+  /* ノート折り畳み（2026-11-26 ユウキ指示）: 場面カード内のノート群
+     （客の声・朱書き・要確認）は初期状態では畳み、「ノート N件」の見出し行を
+     タップすると展開する。details/summary への包み込みは末尾の NT_JS が
+     スマホ幅のときだけ行う（PC幅の DOM・配置には影響しない）。
+     中身は全件保持し、見た目は案2の inner ブロック（色分けカード）に寄せる */
+  .ntrow{order:2;margin-top:12px;display:grid;grid-template-columns:1fr;gap:8px;align-items:start}
+  .ntrow.two{grid-template-columns:1fr 1fr}
+  .ntrow.two .nthint{display:none}
+  .ntrow:has(details[open]){grid-template-columns:1fr}
+  .ntrow.two .chev{margin-left:auto}
+  .ntred .ntsum{border-color:#c23a22;background:#fff3f0;color:#c23a22}
+  .ntred .ntsum .ntcnt{color:#c23a22}
+  .ntsum{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1.5px solid #151515;border-radius:10px;background:#fbfaf7;font-size:13px;font-weight:800;color:#151515;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+  .ntsum::-webkit-details-marker{display:none}
+  .ntsum .ntcnt{color:#ff6a13}
+  .ntsum .nthint{margin-left:auto;font-size:11px;font-weight:700;color:var(--mute)}
+  .ntsum .chev{flex:none;transition:transform .2s}
+  .ntbox[open ] .ntsum .chev{transform:rotate(180deg)}
+  .ntbox .ef{margin-top:8px}
+  .scene .ef>.e1{background:#fdf6ec;border:1px solid #f0dfc2;border-radius:10px;padding:9px 11px;box-shadow:none}
+  .scene .ef>.e1 .cap{color:#151515;letter-spacing:.08em}
+  .scene .ef>.e1 .dot{background:#ff6a13}
+  .scene .ef>.e1 q{font-family:var(--body);font-style:normal;font-weight:700;font-size:13.5px;line-height:1.6;display:block}
+  .scene .ef>.e1 small{font-size:11.5px;line-height:1.6;margin-top:3px}
+  .scene .ef>.f1{background:#fdf0ec;border:1px solid #f2cfc4;border-radius:10px;padding:9px 11px}
+  .scene .ef>.f1 .lb{font-size:11px;letter-spacing:.08em;color:#c23a22;font-weight:800}
+  .scene .ef>.f1 s{color:#b0492f;text-decoration-color:#c23a22;font-size:12.5px;line-height:1.55}
+  .scene .ef>.f1 .g{display:block;font-size:13px;line-height:1.55;margin:2px 0 3px}
+  .scene .ef>.f1 small{font-size:11.5px;line-height:1.6}
+  .scene .ef>.d1{background:#f4f2ec;border:1px solid #e0dccd;border-radius:10px;padding:9px 11px}
+  .scene .ef>.d1 .lb{font-size:11px;letter-spacing:.08em;color:#7a7466;font-weight:800}
+  .scene .ef>.d1 small{font-size:11.5px;line-height:1.6}
+}
+</style>
+</head>
+<body class="rd">
+<div class="wrap">
+<div class="headrow"><a class="brandrow" href="https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/"><div class="mk"><img src="../mark-bubble.png" alt=""></div><div><div class="en">TOUR LOG</div><div class="bn">つあろぐ</div></div></a><div class="htitle">盆栽・鎌倉・韓国の話とAI活用、住吉のランチ</div></div>
+<h1 class="title">盆栽・鎌倉・韓国の話とAI活用、住吉のランチ</h1>
+<p class="smeta">ヨシさんたちとの昼食会 ・ 2026.11.08 日 ・ 11:21〜 ・ 113分</p>
+<div class="tocbox" id="toc"><button type="button" class="tochd" id="tochd" aria-expanded="false" aria-controls="toclist"><span class="tocttl">目次</span><span class="toccnt">全15場面</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button><div class="toclist" id="toclist" hidden>
+<a class="r" href="#s1"><span class="t"><i>AM</i><b>11:21</b><small>〜11:26</small></span><span class="x">盆栽ガイドと海外の修行者の話</span></a><a class="r" href="#s2"><span class="t"><i>AM</i><b>11:26</b><small>〜11:31</small></span><span class="x">婚活と相手に求めることの雑談</span></a><a class="r" href="#s3"><span class="t"><i>AM</i><b>11:31</b><small>〜11:37</small></span><span class="x">1月の鎌倉をガイドする時の案内先</span></a><a class="r" href="#s4"><span class="t"><i>AM</i><b>11:37</b><small>〜11:42</small></span><span class="x">まさやさんの自転車と富士山の話</span></a><a class="r" href="#s5"><span class="t"><i>AM</i><b>11:42</b><small>〜11:49</small></span><span class="x">韓国旅行とコーヒー・居酒屋ツアー</span></a><a class="r" href="#s6"><span class="t"><i>AM</i><b>11:49</b><small>〜11:57</small></span><span class="x">韓国人の気質とコンテンツ輸出</span></a><a class="r" href="#s7"><span class="t"><i>AM</i><b>11:57</b><small>〜12:04</small></span><span class="x">フーディーの話と会話ログをAIで活かす案</span></a><a class="r" href="#s8"><span class="t"><i>PM</i><b>12:04</b><small>〜12:12</small></span><span class="x">今日の作業の宣言と広告・案件の話</span></a><a class="r" href="#s9"><span class="t"><i>PM</i><b>12:12</b><small>〜12:22</small></span><span class="x">レストランまとめと店選び、住吉へ移動</span></a><a class="r" href="#s10"><span class="t"><i>PM</i><b>12:22</b><small>〜12:30</small></span><span class="x">作ったツールの使い道と注文</span></a><a class="r" href="#s11"><span class="t"><i>PM</i><b>12:30</b><small>〜12:40</small></span><span class="x">仕事の忙しさと息抜きの雑談</span></a><a class="r" href="#s12"><span class="t"><i>PM</i><b>12:40</b><small>〜12:50</small></span><span class="x">ダブルハンバーグ、集中力、睡眠と運動</span></a><a class="r" href="#s13"><span class="t"><i>PM</i><b>12:50</b><small>〜1:00</small></span><span class="x">階段トレ、韓国の夜市、食べる量と旅館の食事</span></a><a class="r" href="#s14"><span class="t"><i>PM</i><b>1:00</b><small>〜1:08</small></span><span class="x">ラジオ体操を朝のツアーにする案</span></a><a class="r" href="#s15"><span class="t"><i>PM</i><b>1:08</b><small>〜1:15</small></span><span class="x">ラジオ体操の人口、釣りの話、解散</span></a>
+</div></div>
+<article class="scene" id="s1"><div class="hd"><span class="scn">SCENE 1</span><span>盆栽ガイドと海外の修行者の話</span><i>2026.11.08</i><em>1/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>盆栽が最近やっぱり来てますよ</q><small>海外で盆栽が流行っているという実感が出た一言</small></div><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">録音はよしさんに昨日の話を振るところから始まる。ユウキが前日に<b>鶴郎さんと防災館</b>へ行ったと話し、よしさんは<b>まさやさんと行った</b>ことがあるという流れだった(聞き取り不確か)。話題は<b>盆栽ガイド</b>に移り、海外の大企業の人たちの間でも盆栽が流行っていて、有名なコーヒー店の人も盆栽を始めたと紹介した。盆栽のツアーを作る案が出て、すでに<b>5回ほどツアーをした</b>という話もある。東京の東側に入場料の高い盆栽の名所があり、<b>海外の若者が2〜3年修行している</b>とNHKの特集で見たという。10年近く働く人もいるらしい(聞き取り不確か)。ランチのページをグループに送ったことも伝えた。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="13.7" y2="9.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="24.9" y2="22.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>AM</i><b>11:21</b></div></div></div></article>
+<article class="scene" id="s2"><div class="hd"><span class="scn">SCENE 2</span><span>婚活と相手に求めることの雑談</span><i>2026.11.08</i><em>2/15</em></div><div class="pg"><div class="ef"><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">同席の女性が<b>婚活を始めている</b>と話し、周りに誰かいないかという流れになった。AIでマッチングアプリを自作する案も冗談まじりに出た。相手には<b>リードしてくれる人</b>、話をちゃんと聞いてくれる<b>包容力のある人</b>を望むと話した。最近は経営者や医師、エンジニアなど<b>話が合う人</b>でないと噛み合わないと感じるが、普段そういう人に出会う機会は少ないという。以前の交際相手の話や、相手のタトゥーを褒めた時の話も出た(聞き取り不確か)。後半はハワイの友人からの<b>お土産のお菓子</b>が配られ、みなでお礼を言って受け取った。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="14.0" y2="9.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="20.5" y2="26.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>AM</i><b>11:26</b></div></div></div></article>
+<article class="scene" id="s3"><div class="hd"><span class="scn">SCENE 3</span><span>1月の鎌倉をガイドする時の案内先</span><i>2026.11.08</i><em>3/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>コクリコのクレープはみんなあのねもう絶対食べたほうがいい</q><small>クレープを強く薦める勢いが出ている</small></div><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">ユウキが<b>1月の鎌倉</b>をガイドする際の案内先を相談し、同席者が経験を話した。小町通りは1月でも人がいて、<b>朝市</b>は雰囲気がよく、市場の中のパン屋カフェ「パラダイスアリー」(聞き取り不確か)が良いという。<b>海沿いでパンを食べるとトンビが急降下で狙ってくる</b>ので避けるよう注意した。<b>北鎌倉</b>は寒いが寺社が落ち着いている。コーヒーはロースタリーのバーブコーヒー(聞き取り不確か)が火事で再開未定かもしれないと添えた。小町通りの<b>コクリコのクレープ</b>は2店舗あり絶対に食べるべきとした。大仏はバスが必要。古民家改装のカフェ<b>ザパス</b>(聞き取り不確か)も挙がった。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="14.2" y2="9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="14.9" y2="26.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>AM</i><b>11:31</b></div></div></div></article>
+<article class="scene" id="s4"><div class="hd"><span class="scn">SCENE 4</span><span>まさやさんの自転車と富士山の話</span><i>2026.11.08</i><em>4/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>なんでそんな元気なの</q><small>超人的な体力への素直な驚きが出た</small></div><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">話題はまさやさんに移った。地元の出身で、以前その案内で街を回ったという話が出た。春と秋の繁忙期は自転車ツアーで<b>1日100キロ前後</b>走るという(聞き取り不確か)。送られてきた<b>ドローン撮影のレース動画</b>を見て盛り上がった(聞き取り不確か)。<b>沖縄を10日ほどで一周した動画</b>もあるという。ラジオ収録の前日は、土曜の夜中に<b>富士山を登って下り、70〜80キロ</b>を走って、日曜に東京へ戻ってそのまま収録に来て飲みにも行ったと振り返った。毎日<b>ハーフマラソンに近い距離</b>を走る人だと驚き、ハーフが1時間ちょっとでプロ並みという話も出た。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="14.6" y2="9.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="8.6" y2="24.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>AM</i><b>11:37</b></div></div></div></article>
+<article class="scene" id="s5"><div class="hd"><span class="scn">SCENE 5</span><span>韓国旅行とコーヒー・居酒屋ツアー</span><i>2026.11.08</i><em>5/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>今フラッグ作ろうかなと思って</q><small>ツアーの目印を作ろうとする具体的な動き</small></div><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">遅れて参加する人の到着を待ちつつ、同席の女性が<b>来週韓国へ行く</b>と話し、皆を誘った。韓国人男性の印象についてひとしきり雑談になった。コーヒーツアーの話も出て、<b>前日の居酒屋ツアーには世界各地から約20人</b>が参加し、3軒をはしごして貸切にしたという。Airbnbに載せているのは築地市場や新宿ウォーキングなどで、築地は<b>先週2回開催</b>し、ホームページ経由の問い合わせが増えている。コーヒーツアー用の<b>フラッグ</b>を作る案も出た。ソウルで予約した現地ツアーが良かったと話し、紹介すると約束した(聞き取り不確か)。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="14.9" y2="9.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="5.5" y2="19.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>AM</i><b>11:42</b></div></div></div></article>
+<article class="scene" id="s6"><div class="hd"><span class="scn">SCENE 6</span><span>韓国人の気質とコンテンツ輸出</span><i>2026.11.08</i><em>6/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>韓国人はアグレッシブな印象がありますよね</q><small>韓国に対する率直な印象を述べた一言</small></div></div><div class="col">韓国が初めての人に、ユウキが約20年前の滞在経験を話した。<b>会社員でも自分の店を持ちたい人が多く</b>、国内で行き詰まると海外移住もする独立志向の強さを挙げた。<b>海外で鍛えられて戻る人</b>が多く、マーケティングもうまいという。韓国ドラマは最初に<b>無料で提供して広めた</b>と指摘した。日本のアニメも昔は<b>格安で海外に売った</b>ことで広まり、1975年にはハイジが海外で放映されたと話した。日本の戦隊ものが<b>パワーレンジャー</b>になった例も出た。後半はJ-POPの海外展開や、<b>ドラマのロケ地を巡る20代</b>、推し活の話に広がり、小説『イン・ザ・メガチャーチ』が話題に上った。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="15.3" y2="9.0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="6.0" y2="11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>AM</i><b>11:49</b></div></div></div></article>
+<article class="scene" id="s7"><div class="hd"><span class="scn">SCENE 7</span><span>フーディーの話と会話ログをAIで活かす案</span><i>2026.11.08</i><em>7/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>自分の分身を勝手に作ってくれるAI</q><small>作りたいAIのイメージが一言で出ている</small></div></div><div class="col">同席者が、インフルエンサーは媒体にすぎないと話したうえで、自分の足と感覚で発信する<b>フーディー</b>という立場に触れた。<b>コーヒーの分野にはまだその立場の人がいない</b>ので、そこを取りに行き、将来は書籍の出版も考えている。ユウキは、民泊ラジオで作ったAIやレストランのまとめページなどに加え、<b>自分の分身を作るAI</b>を作りたいと話した。ツアー中の会話を<b>ボイスレコーダー</b>で録って、英語の添削や会話内容の記録に使い、ガイドの教育にも使える。コンテンツを売るなら<b>書籍やノート</b>のほうが向くという話にもなった。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="15.8" y2="9.0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="12.6" y2="5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>AM</i><b>11:57</b></div></div></div></article>
+<article class="scene" id="s8"><div class="hd"><span class="scn">SCENE 8</span><span>今日の作業の宣言と広告・案件の話</span><i>2026.11.08</i><em>8/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>ゼロから取っていくと気持ちいいよね</q><small>案件を獲得した達成感が出た</small></div></div><div class="col">ノートや書籍は余計な操作なく<b>知りたい情報に直接届く</b>ので買われやすい、という話の続きから、今日それぞれ何をするかを宣言した。一人は<b>広告</b>を作ると言い、GoogleとFacebookなどに出す予定を話した(費用の詳細は省略)。先週の相談でYouTubeの予定が<b>広告の方向に変わった</b>と話し、居酒屋ツアーとプライベートツアーの2本を広告にする案が出た。プライベートツアーは繁忙期と閑散期の差が大きいという。Claude Codeに頼んで<b>AIの検索結果に表示されるようにしたら</b>問い合わせが増えたという話も出た。別の一人は新商品の日本ローンチの案件を<b>ゼロから取った</b>と報告し、ユウキは<b>ホームページ作業</b>をやると宣言した。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="16.2" y2="9.0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="20.5" y2="6.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>PM</i><b>12:04</b></div></div></div></article>
+<article class="scene" id="s9"><div class="hd"><span class="scn">SCENE 9</span><span>レストランまとめと店選び、住吉へ移動</span><i>2026.11.08</i><em>9/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>もうちょっとおしゃれがいい</q><small>デザインへの率直な注文が出ている</small></div><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">ユウキがグループに送った<b>エリア別のレストランまとめページ</b>を見て、住吉のページだけ先に送ったと話した。同席者から<b>コーヒー版も作って一緒に売ろう</b>と頼まれ、「もうちょっとおしゃれがいい」と注文が付いた。店は韓国料理屋と、野菜と喫茶の<b>畑</b>のどちらにするかで話し、ピザが目当てで<b>畑</b>に決めた。一部の人は翌日から大阪で、金曜に奈良と和歌山を下見してきたという。自転車は店の横に止め、シェアバイクの話も出た。ロック管理は<b>オーナーがClaudeで作ったアプリ</b>で行っているとのこと(聞き取り不確か)。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="16.7" y2="9.0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="26.5" y2="12.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>PM</i><b>12:12</b></div></div></div></article>
+<article class="scene" id="s10"><div class="hd"><span class="scn">SCENE 10</span><span>作ったツールの使い道と注文</span><i>2026.11.08</i><em>10/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>LINEが一番見ますからね</q><small>通知先にLINEを選んだ理由を端的に述べた</small></div><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">先日のAI関連の会合や皆の話を聞いて、ユウキは<b>作っているだけで外に出せていない</b>ことをどうするか考えていると話した。昨日、鉄楼さんと話して、まず<b>テスト運用</b>にしようという結論になった(聞き取り不確か)。実際に家族が使っている<b>LINEのボット</b>があり、予定やカレンダーを一つに集約して<b>朝8時と夜7時</b>に向こう1週間の予定を送る仕組みだと説明した。店に入ってからは、QRコードから<b>日替わりランチ</b>を各自注文した。会社員を先月辞めたという話や、<b>ハンバーグのダブル</b>にするかを迷う話があった。支払いはユウキが代表でまとめて決済した。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="17.3" y2="9.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="24.2" y2="23.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>PM</i><b>12:22</b></div></div></div></article>
+<article class="scene" id="s11"><div class="hd"><span class="scn">SCENE 11</span><span>仕事の忙しさと息抜きの雑談</span><i>2026.11.08</i><em>11/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>無意味な時間、生産性のない時間</q><small>あえて何もしない時間が必要だという発想</small></div></div><div class="col">話題は、<b>みんなどうやって私生活を回しているか</b>に移った。同席の女性は10月後半がとても忙しかったと話した(詳細は省略)。週1回の<b>ライティング教室</b>に通い始めたことや、<b>映画館、漫画喫茶、サウナ</b>で息抜きすることを挙げ、エンタメに触れておくとお客さんとの会話が盛り上がるとも話した。夜の過ごし方や<b>睡眠時間</b>の取り方も話題になった。休日の仕事の線引きは難しく、リアルタイム対応が要るものとそうでないものを分けているという。休暇は<b>遊びがリサーチを兼ねる</b>という話も出た。昨日は山の整備を手伝い、<b>電動ノコギリ</b>で木を切って、自然の中にいると満たされると話した。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="17.8" y2="9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="16.0" y2="27.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>PM</i><b>12:30</b></div></div></div></article>
+<article class="scene" id="s12"><div class="hd"><span class="scn">SCENE 12</span><span>ダブルハンバーグ、集中力、睡眠と運動</span><i>2026.11.08</i><em>12/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>なんか作ってるっていう実感があるから</q><small>AIに集中できる理由を説明した一言</small></div></div><div class="col">料理が届き、<b>ダブルのハンバーグ</b>に歓声が上がった。玄米のごはんについて、「いくら食べても罪悪感がない」と冗談も出た。写真を撮る時は<b>縦で、広角でないほう</b>がよいと指示が出て、何度か撮り直した。後半は<b>集中力</b>の話になり、昔のようにゲームに2晩没頭することはできなくなったが、<b>AIは作っている実感があるので続く</b>と話した。睡眠環境としてマットレスの話も出て、コアラやエマの名前が挙がった。8月は雨続きで日照が少なく、9月も影響があったという話や、<b>階段の上り下り</b>を運動に取り入れる話もあった。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="18.4" y2="9.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="6.5" y2="21.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>PM</i><b>12:40</b></div></div></div></article>
+<article class="scene" id="s13"><div class="hd"><span class="scn">SCENE 13</span><span>階段トレ、韓国の夜市、食べる量と旅館の食事</span><i>2026.11.08</i><em>13/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>こういうリアルなところに行くの大好き</q><small>人の暮らしを見に行く旅の好みが出た</small></div></div><div class="col">階段トレーニングで<b>有酸素と筋力</b>を分けて鍛えるという話から、旅行の話へ移った。<b>旅行が日常になっているので行きたくなくなる</b>くらい行っているが、韓国は仕事を兼ねても楽しみにしていると話した。韓国では<b>東大門の夜市</b>が24時間やっていて、夜中の2時でも若い人がいると話した。ユウキは<b>漁港や市場</b>など、人の暮らしが見える場所に行くのが好きだと話した。外国人は意外と炭水化物を食べず、つけ麺の普通盛りも食べきれないことがあるという。旅館の<b>懐石の順番</b>は野菜から始まり血糖値の面で理にかなっているという話もあった。サイクリングツアーのゲストと<b>ラジオ体操</b>を毎日やった話から次の話題へ続いた。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="19.0" y2="9.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="6.5" y2="10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>PM</i><b>12:50</b></div></div></div></article>
+<article class="scene" id="s14"><div class="hd"><span class="scn">SCENE 14</span><span>ラジオ体操を朝のツアーにする案</span><i>2026.11.08</i><em>14/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>せっかく海外に来たんだからね時間を無駄にしたくないって人たちがね</q><small>朝のツアーに需要がある理由を言い当てた</small></div><div class="d1"><div class="lb">要確認</div><small>・この場面は聞き取りが不確かな箇所を含みます。</small></div></div><div class="col">ツアーのゲストを<b>根津神社</b>に連れて行ったところ、<b>朝のラジオ体操に約150人</b>が集まっていたと話した(聞き取り不確か)。外国人のゲストも上手で驚かれたという。<b>朝は時差ぼけで早く起きてもカフェが7時からしか開かない</b>ので、旅行者にとって朝の時間はブルーオーシャンだと話した。明治神宮のツアーは<b>朝8時から9時半</b>で、レビューに「朝の時間を有効に使えた」とあった。中国で朝に踊る人たちを見た話もあり、ズンバの先生の知り合いの話にもなった。外国人向けには<b>日本式ヨガ</b>やカリステニクスと言い換える案が出た。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="19.5" y2="9.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="16.0" y2="5.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>PM</i><b>1:00</b></div></div></div></article>
+<article class="scene" id="s15"><div class="hd"><span class="scn">SCENE 15</span><span>ラジオ体操の人口、釣りの話、解散</span><i>2026.11.08</i><em>15/15</em></div><div class="pg"><div class="ef"><div class="e1"><div class="cap"><span class="dot"></span>客の声</div><q>頭の中は忙しいからね</q><small>釣りの間も考え続けているという実感が出ている</small></div></div><div class="col">ラジオ体操は<b>毎朝1200万人</b>、週1回以上の愛好者が2000万人以上いるという推計が話題になった。早朝に高齢の方々が歩いているのは、そうした活動のためかもしれないという話も出た。次に<b>釣り</b>の話になり、船釣りは船酔いが心配だが、防波堤の釣りは楽しめるという。釣りは<b>時間を忘れて海の中を想像し、仮説を立て続ける</b>ので、8時間があっという間に過ぎると話した。後半は会計をして、お礼を言って<b>店を出て解散</b>した。</div><div class="tm"><div class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="19.9" y2="10.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="16" x2="24.2" y2="8.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><i>PM</i><b>1:08</b></div></div></div></article>
+<div class="foot">自分だけ ・ つあろぐ（TOUR LOG）<br><a href="../">‹ ゲスト帳にもどる</a></div>
+</div>
+<script>document.getElementById("tochd").addEventListener("click",function(){var b=document.getElementById("toc"),l=document.getElementById("toclist"),open=l.hidden;l.hidden=!open;b.classList.toggle("open",open);this.setAttribute("aria-expanded",String(open));});</script>
+<script>
+if(window.matchMedia('(min-width:1024px)').matches){
+  var toc=document.querySelector('.tocbox');
+  var h1=document.querySelector('h1.title'), sm=document.querySelector('.smeta'), hero=document.querySelector('.hero');
+  if(h1&&sm){
+    var card=document.createElement('div');
+    var kick=document.createElement('div'); kick.className='kick'; kick.textContent='READING';
+    card.appendChild(kick); card.appendChild(h1); card.appendChild(sm);
+    if(hero){ card.className='hcard'; hero.appendChild(card); }
+    else{ card.className='titlecard'; toc.parentNode.insertBefore(card, toc); }
+  }
+  document.querySelectorAll('.scene').forEach(function(sc){
+    var tm=sc.querySelector('.tm'), hd=sc.querySelector('.hd');
+    if(tm&&hd){ hd.appendChild(tm); }
+  });
+}
+</script>
+<script>
+if(window.matchMedia('(max-width:640px)').matches){
+  /* ノート／赤ペン 2カラム折りたたみ（2026-12-05 ユウキ指示）: 朱書き(.f1)=赤ペン、
+     それ以外(客の声・要確認)=ノート。どちらか片方だけの場面は幅いっぱい */
+  var CH='<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>';
+  document.querySelectorAll('.scene').forEach(function(sc){
+    var ef=sc.querySelector('.ef'); if(!ef) return;
+    var kids=[].slice.call(ef.children); if(!kids.length) return;
+    var red=kids.filter(function(k){return k.classList.contains('f1');});
+    var row=document.createElement('div'); row.className='ntrow';
+    function mk(label,cls,box){
+      var d=document.createElement('details'); d.className='ntbox '+cls;
+      var s=document.createElement('summary'); s.className='ntsum';
+      s.innerHTML='<span>'+label+'</span><span class="ntcnt">'+box.children.length+'件</span><span class="nthint">タップで開く</span>'+CH;
+      d.appendChild(s); d.appendChild(box); row.appendChild(d);
+    }
+    if(red.length<kids.length){ red.forEach(function(k){ef.removeChild(k);}); mk('ノート','ntnote',ef); }
+    if(red.length){
+      var rb=red.length===kids.length?ef:document.createElement('div'); rb.className='ef';
+      red.forEach(function(k){rb.appendChild(k);});
+      mk('赤ペン','ntred',rb);
+    }
+    if(row.children.length===2) row.classList.add('two');
+    var pg=sc.querySelector('.pg'); (pg||sc).appendChild(row);
+  });
+}
+</script>
+<script>
+window.addEventListener('load',function(){
+  if(location.hash){
+    var el=document.querySelector(location.hash);
+    if(el){setTimeout(function(){el.scrollIntoView();},60);}
+  }
+});
+</script>
+</body>
+</html>
