@@ -1,0 +1,10 @@
+/* つあろぐ読み物 写真の入れ方＝案E「横と縦の組み合わせ」（2026-12-06 ユウキ決定・元: mina-tsuarogu-photo-place-01 lay.css）
+   横1枚＋縦1枚を1段に組む。余りは縦3枚・横2枚で段にし、1枚だけの段は作らない。切り取り・回転なし（枠の縦横比=写真の縦横比）
+   組み立ては tools/tsuarogu_read_rowmix.py が静的HTMLに焼く（JS不要） */
+.rd .scene{--G:10px;--hE:215px;--bd:0;--rad:10px}
+@media(min-width:1024px){.rd .scene{--G:14px;--hE:330px;--bd:3px;--rad:0}}
+.rd .scene .xe{display:grid;gap:var(--G);margin:12px 0 10px}
+@media(min-width:1024px){.rd .scene .xe{margin-top:18px}}
+.rd .scene .xr{display:flex;gap:var(--G);align-items:flex-start;width:min(100%,calc(var(--hE) * var(--sum) + var(--G) * (var(--n) - 1)));margin:0}
+.rd .scene .xp{margin:0;min-width:0}
+.rd .scene .xp img{display:block;width:100%;height:auto;box-sizing:border-box;border:var(--bd) solid var(--fg,#151515);border-radius:var(--rad)}
