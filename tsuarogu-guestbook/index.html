@@ -83,6 +83,14 @@ button.up{font-family:var(--jp);text-align:left;width:100%;color:var(--ink)}
 .cv1 .d.sel .cnt2{color:var(--ink)}
 .cv1 .d .wdot{position:absolute;top:2px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--aka);border:1.5px solid #fff}
 .cv1 .legend{margin-top:9px;border-top:2px dashed var(--ink);padding-top:8px;font-size:10.5px;font-weight:700;color:var(--sub);display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.sum1{display:none;margin-top:16px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:13px 13px 12px}
+.sum1 h3{font-size:13px;font-weight:900;letter-spacing:.04em;margin-bottom:9px}
+.sum1 .row{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:8px}
+.sum1 .c{background:var(--card);border:2.5px solid var(--ink);border-radius:12px;padding:8px 6px 7px;text-align:center}
+.sum1 .c b{display:block;white-space:nowrap;font-family:var(--en);font-size:22px;font-weight:900;line-height:1.15}
+.sum1 .c b small{font-size:11px;font-family:var(--jp);margin-left:1px}
+.sum1 .c span{display:block;font-size:10.5px;font-weight:700;color:var(--sub);margin-top:2px}
+.sum1 .c.w b{color:var(--aka)}
 .cv1 .lg-o{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--orange);border:1.5px solid var(--ink)}
 .cv1 .lg-w{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--aka);margin-left:9px}
 .gava-img{overflow:hidden;padding:0;background:#fff}
@@ -174,7 +182,9 @@ button.use{font-family:var(--jp);font-size:11.5px;font-weight:900;border-radius:
   .upstack{grid-area:up}
   #mr{grid-area:mr}
   .upstack .up{grid-area:auto}
-  .cv1{grid-area:cal;position:sticky;top:18px}
+  .calcol{grid-area:cal;position:sticky;top:18px}
+  .calcol .cv1{margin-top:16px}
+  .sum1{display:block}
   .search{grid-area:search}
   .filters{grid-area:filters;align-self:start}
   #pending{grid-area:pend}
@@ -267,7 +277,7 @@ a.mrgo{text-decoration:none}
 <section data-k="mr"><div id="mr"></div></section>
 <button class="x" type="button" aria-label="閉じる">×</button></div></div></div>
 </header>
-<div class="cv1" id="cal"></div>
+<div class="calcol"><div class="cv1" id="cal"></div><div class="sum1" id="sum"></div></div>
 <div class="filters" id="filters">
 <button data-f="all" class="on">すべて</button>
 <button data-f="tour">ツアー</button>
@@ -7109,6 +7119,18 @@ GUESTS.forEach(g => g.episodes.forEach(e => EP[e.rec] = {g, e}));
     }
     return rows;
   }
+  function renderSum(ym){ // 表示中の月の本数・総録音時間・要確認数（実データから集計）
+    let n = 0, min = 0, warn = 0;
+    GUESTS.forEach(g => g.episodes.forEach(e => {
+      if(e.date.slice(0, 7) !== ym) return;
+      n++; min += Number(e.min) || 0; if(e.doubts > 0) warn++;
+    }));
+    const h = Math.floor(min / 60), mm = min % 60;
+    document.getElementById("sum").innerHTML = '<h3>' + Number(ym.slice(5)) + '月のまとめ</h3><div class="row">' +
+      '<div class="c"><b>' + n + '<small>本</small></b><span>エントリ</span></div>' +
+      '<div class="c"><b>' + (h ? h + '<small>時間</small>' : '') + mm + '<small>分</small></b><span>総録音時間</span></div>' +
+      '<div class="c w"><b>' + warn + '<small>件</small></b><span>要確認</span></div></div>';
+  }
   function render(){
     const ym = months[mi];
     const [y, m] = ym.split("-").map(Number);
@@ -7119,6 +7141,7 @@ GUESTS.forEach(g => g.episodes.forEach(e => EP[e.rec] = {g, e}));
       '<div class="wk"><span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>' +
       '<div class="mgrid">' + grid(ym) + '</div>' +
       '<p class="legend"><span class="lg-o"></span>ログあり（下の数字は本数）<span class="lg-w"></span>要確認あり</p>';
+    renderSum(ym);
     box.querySelectorAll(".nav").forEach(b => b.addEventListener("click", () => {
       const ni = mi + Number(b.dataset.mv);
       if(ni < 0 || ni >= months.length) return;
