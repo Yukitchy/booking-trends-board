@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Locker Beta（仮）— 駅コインロッカー空き状況 β</title>
+<meta name="description" content="東京の駅コインロッカーの空き状況を複数の運営元から集めて表示するベータ版（仮称・非公式）。">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-name">Locker Beta</span><span class="brand-tag">仮称</span>
+    </div>
+    <p class="brand-sub">駅コインロッカーの空き状況まとめ（ベータ版・正式名称未定・非公式）</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="notice" aria-live="polite">
+    <div class="notice-time">
+      <span class="label">データ取得時刻</span>
+      <strong id="fetched-at">読み込み中…</strong>
+      <span id="fetched-ago" class="ago"></span>
+    </div>
+    <p class="notice-text">
+      表示している空き数は<strong>取得時点</strong>の情報です。現地の状況は刻々と変わるため、
+      着いたときには埋まっていることも、逆に空いていることもあります。利用前に各社の公式ページでご確認ください。
+    </p>
+  </section>
+
+  <section class="controls" aria-label="絞り込み">
+    <label class="search">
+      <span class="visually-hidden">駅名で検索</span>
+      <input id="q" type="search" placeholder="駅名で検索（例：新宿、東京）" autocomplete="off">
+    </label>
+    <div class="filters">
+      <label class="select">
+        <span>エリア</span>
+        <select id="area"><option value="">すべて</option></select>
+      </label>
+      <label class="select">
+        <span>運営</span>
+        <select id="source"><option value="">すべて</option></select>
+      </label>
+      <label class="check">
+        <input id="only-free" type="checkbox"> 空きがある所だけ
+      </label>
+    </div>
+    <div class="legend" aria-label="凡例">
+      <span class="pill st-ok">空きあり</span>
+      <span class="pill st-few">残りわずか</span>
+      <span class="pill st-full">満杯</span>
+      <span class="legend-note">S/M/L はロッカーの大きさ（運営元により寸法が異なります）</span>
+    </div>
+  </section>
+
+  <p id="count" class="count"></p>
+  <section id="list" class="list" aria-label="駅一覧"></section>
+  <p id="empty" class="empty" hidden>条件に合う駅がありません。</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>データについて</h2>
+    <ul id="sources" class="sources"></ul>
+    <ul class="fineprint">
+      <li>「現物扉の空き」は駅に設置されたロッカーの扉ごとの空き、「予約可能な空き」はマルチエキューブで当日予約・利用できる数です。数え方が違うため、同じ「空き」でも単純には比べられません。</li>
+      <li>残りわずか＝空きが2個以下、または設置数の2割以下。満杯＝空き0。</li>
+      <li>料金は目安です（マルチエキューブは予約料込み、繁忙期の変動料金あり）。正確な料金・場所は公式ページでご確認ください。</li>
+      <li>このページは各社公式のサービスではありません。表示内容は各社の公開ページから取得したもので、権利は各社に帰属します。</li>
+    </ul>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

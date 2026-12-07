@@ -1,0 +1,7032 @@
+{
+ "service": "Locker Beta（仮）",
+ "fetched_at": "2026-12-07T14:10:12+09:00",
+ "started_at": "2026-12-07T14:02:18+09:00",
+ "note": "空き数は取得時点の情報。現地の状況とは異なることがある。",
+ "sources": [
+  {
+   "id": "akilocker-tokyometro",
+   "name": "ロッカーコンシェルジュ（東京メトロ）",
+   "url": "https://metro.akilocker.biz/index.html?lang=1&lgId=tokyometro",
+   "availability_kind": "現物扉の空き数",
+   "listed": 43,
+   "ok": 43,
+   "failed": 0,
+   "errors": [],
+   "fetched_at": "2026-12-07T14:03:24+09:00"
+  },
+  {
+   "id": "multiecube",
+   "name": "マルチエキューブ",
+   "url": "https://multiecube.com/",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "listed": 50,
+   "ok": 50,
+   "failed": 0,
+   "errors": [],
+   "scope": "東京駅から半径20km、上限50件（駅ごとに分散して選択）",
+   "discovered_in_radius": 323,
+   "discovered_stations": 109,
+   "fetched_at": "2026-12-07T14:10:12+09:00"
+  }
+ ],
+ "areas": [
+  "東京・大手町・日本橋",
+  "銀座・有楽町・新橋",
+  "新宿",
+  "渋谷・原宿・恵比寿",
+  "池袋・高田馬場",
+  "上野・秋葉原・押上",
+  "赤坂・六本木・霞ケ関",
+  "飯田橋・九段下・後楽園",
+  "品川・大崎",
+  "湾岸・江東・浦安",
+  "その他（東京圏）"
+ ],
+ "stations": [
+  {
+   "id": "metro:METRO_AKASAKA",
+   "station": "赤坂",
+   "name": "赤坂",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "赤坂・六本木・霞ケ関",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_AKASAKA&mapId=M40002&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】一ツ木通り方面改札外通路",
+     "sizes": {
+      "S": {
+       "total": 5,
+       "free": 5,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 10,
+       "free": 9,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 4,
+       "free": 4,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】一ツ木通り方面改札外通路",
+     "sizes": {
+      "S": {
+       "total": 29,
+       "free": 25,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 7,
+       "free": 7,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 34,
+     "free": 30
+    },
+    "M": {
+     "total": 17,
+     "free": 16
+    },
+    "L": {
+     "total": 7,
+     "free": 4
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_AKASAKAMITSUKE",
+   "station": "赤坂見附",
+   "name": "赤坂見附",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "赤坂・六本木・霞ケ関",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_AKASAKAMITSUKE&mapId=M40003&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】３番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 7,
+       "free": 4,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】丸ノ内線改札外通路",
+     "sizes": {
+      "S": {
+       "total": 35,
+       "free": 24,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 12,
+       "free": 8,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 7,
+       "free": 3,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】半蔵門線改札内連絡通路",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 12,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 54,
+     "free": 40
+    },
+    "M": {
+     "total": 20,
+     "free": 13
+    },
+    "L": {
+     "total": 9,
+     "free": 3
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_AKIHABARA",
+   "station": "秋葉原",
+   "name": "秋葉原",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "上野・秋葉原・押上",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_AKIHABARA&mapId=M40005&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:53",
+   "spots": [
+    {
+     "name": "【A】３番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 6,
+       "free": 4,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 5,
+       "free": 4,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 9,
+       "free": 5,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】３番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 17,
+       "free": 11,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 10,
+       "free": 8,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】５番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 5,
+       "free": 4,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 9,
+       "free": 9,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 28,
+     "free": 19
+    },
+    "M": {
+     "total": 18,
+     "free": 15
+    },
+    "L": {
+     "total": 19,
+     "free": 14
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_AZABUJYUBAN",
+   "station": "麻布十番",
+   "name": "麻布十番",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "赤坂・六本木・霞ケ関",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_AZABUJYUBAN&mapId=M40007&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:50",
+   "spots": [
+    {
+     "name": "【A】３番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 8,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 5,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 5,
+       "free": 4,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 12,
+     "free": 8
+    },
+    "M": {
+     "total": 5,
+     "free": 3
+    },
+    "L": {
+     "total": 5,
+     "free": 4
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_IIDABASHI",
+   "station": "飯田橋",
+   "name": "飯田橋",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "飯田橋・九段下・後楽園",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_IIDABASHI&mapId=M40010&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:56",
+   "spots": [
+    {
+     "name": "【A】Ａ１出入口付近",
+     "sizes": {
+      "S": {
+       "total": 15,
+       "free": 10,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 7,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】B1出入口付近",
+     "sizes": {
+      "S": {
+       "total": 17,
+       "free": 16,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】飯田橋方面改札付近",
+     "sizes": {
+      "S": {
+       "total": 9,
+       "free": 8,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 5,
+       "free": 4,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】お忘れ物総合取扱所付近",
+     "sizes": {
+      "S": {
+       "total": 18,
+       "free": 18,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 59,
+     "free": 52
+    },
+    "M": {
+     "total": 13,
+     "free": 7
+    },
+    "L": {
+     "total": 11,
+     "free": 8
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_IKEBUKURO",
+   "station": "池袋",
+   "name": "池袋",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "池袋・高田馬場",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_IKEBUKURO&mapId=M40011&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】Ｃ６出入口付近",
+     "sizes": {
+      "S": {
+       "total": 18,
+       "free": 8,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 5,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】西通路東改札内",
+     "sizes": {
+      "S": {
+       "total": 7,
+       "free": 6,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】２ｂ出入口付近",
+     "sizes": {
+      "S": {
+       "total": 9,
+       "free": 6,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 9,
+       "free": 9,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】南通路東改札付近",
+     "sizes": {
+      "S": {
+       "total": 37,
+       "free": 2,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 25,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 6,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【E】３６番出入口付近(特小あり￥300)",
+     "sizes": {
+      "S": {
+       "total": 42,
+       "free": 4,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 20,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 8,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【F】４２番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 6,
+       "free": 0,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 5,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 5,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【G】２７番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 76,
+       "free": 6,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 24,
+       "free": 5,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 14,
+       "free": 1,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 3,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【H】３５番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 9,
+       "free": 0,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 8,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 8,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【I】改札内連絡通路",
+     "sizes": {
+      "S": {
+       "total": 6,
+       "free": 4,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 8,
+       "free": 8,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 5,
+       "free": 4,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 210,
+     "free": 36
+    },
+    "M": {
+     "total": 105,
+     "free": 28
+    },
+    "L": {
+     "total": 52,
+     "free": 10
+    },
+    "XL": {
+     "total": 4,
+     "free": 0
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_UENO",
+   "station": "上野",
+   "name": "上野",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "上野・秋葉原・押上",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_UENO&mapId=M40015&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:59",
+   "spots": [
+    {
+     "name": "【A】５ｂ出入口付近",
+     "sizes": {
+      "S": {
+       "total": 6,
+       "free": 2,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】３番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 10,
+       "free": 8,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 10,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 27,
+       "free": 2,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】1番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 4,
+       "free": 1,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】JR上野駅方面改札内WC横(特小あり￥300)",
+     "sizes": {
+      "S": {
+       "total": 27,
+       "free": 22,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 12,
+       "free": 6,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 6,
+       "free": 4,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【E】上野公園方面改札外",
+     "sizes": {
+      "S": {
+       "total": 3,
+       "free": 0,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 2,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 6,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 50,
+     "free": 33
+    },
+    "M": {
+     "total": 30,
+     "free": 11
+    },
+    "L": {
+     "total": 44,
+     "free": 7
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_URAYASU",
+   "station": "浦安",
+   "name": "浦安",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "湾岸・江東・浦安",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_URAYASU&mapId=M40017&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:50",
+   "spots": [
+    {
+     "name": "【A】東口付近",
+     "sizes": {
+      "S": {
+       "total": 28,
+       "free": 26,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 8,
+       "free": 6,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 28,
+     "free": 26
+    },
+    "M": {
+     "total": 8,
+     "free": 6
+    },
+    "L": {
+     "total": 2,
+     "free": 2
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_EBISU",
+   "station": "恵比寿",
+   "name": "恵比寿",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "渋谷・原宿・恵比寿",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_EBISU&mapId=M40019&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:50",
+   "spots": [
+    {
+     "name": "【A】３番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 33,
+       "free": 33,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 4,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 33,
+     "free": 33
+    },
+    "M": {
+     "total": 4,
+     "free": 4
+    },
+    "L": {
+     "total": 1,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_OTEMACHI",
+   "station": "大手町",
+   "name": "大手町",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "東京・大手町・日本橋",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_OTEMACHI&mapId=M40022&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】Ｂ６出入口付近",
+     "sizes": {
+      "S": {
+       "total": 6,
+       "free": 4,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 5,
+       "free": 4,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【B】Ｂ２ｂ出入口付近",
+     "sizes": {
+      "S": {
+       "total": 11,
+       "free": 10,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 6,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】Ｂ１出入口付近",
+     "sizes": {
+      "S": {
+       "total": 17,
+       "free": 10,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 7,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】Ｃ９出入口付近",
+     "sizes": {
+      "S": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 9,
+       "free": 5,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 1,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【E】Ｃ３出入口付近",
+     "sizes": {
+      "S": {
+       "total": 8,
+       "free": 0,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 8,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【F】皇居方面改札付近",
+     "sizes": {
+      "S": {
+       "total": 14,
+       "free": 12,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【G】Ｅ１出入口付近",
+     "sizes": {
+      "S": {
+       "total": 13,
+       "free": 6,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 8,
+       "free": 7,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 70,
+     "free": 42
+    },
+    "M": {
+     "total": 46,
+     "free": 22
+    },
+    "L": {
+     "total": 16,
+     "free": 5
+    },
+    "XL": {
+     "total": 2,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_OSHIAGE",
+   "station": "押上〈スカイツリー前〉",
+   "name": "押上〈スカイツリー前〉",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "上野・秋葉原・押上",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_OSHIAGE&mapId=M40024&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】改札内中央エスカレーター付近",
+     "sizes": {
+      "S": {
+       "total": 9,
+       "free": 8,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 9,
+       "free": 9,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】改札内ＷＣ付近",
+     "sizes": {
+      "S": {
+       "total": 8,
+       "free": 5,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 8,
+       "free": 6,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 6,
+       "free": 3,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】改札外通路",
+     "sizes": {
+      "S": {
+       "total": 6,
+       "free": 0,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 12,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 4,
+       "free": 2,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 2,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【D】改札外通路",
+     "sizes": {
+      "M": {
+       "total": 9,
+       "free": 1,
+       "price_yen": 800
+      },
+      "XL": {
+       "total": 2,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 23,
+     "free": 13
+    },
+    "M": {
+     "total": 38,
+     "free": 17
+    },
+    "L": {
+     "total": 13,
+     "free": 6
+    },
+    "XL": {
+     "total": 4,
+     "free": 0
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_OMOTESANDO",
+   "station": "表参道",
+   "name": "表参道",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "渋谷・原宿・恵比寿",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_OMOTESANDO&mapId=M40027&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:53",
+   "spots": [
+    {
+     "name": "【A】青山通り方面改札付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 1,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 800
+      }
+     }
+    },
+    {
+     "name": "【B】B3出入口付近",
+     "sizes": {
+      "S": {
+       "total": 9,
+       "free": 1,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 12,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】神宮前・原宿方面改札内",
+     "sizes": {
+      "S": {
+       "total": 23,
+       "free": 20,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 18,
+       "free": 16,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 6,
+       "free": 2,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 44,
+     "free": 22
+    },
+    "M": {
+     "total": 31,
+     "free": 17
+    },
+    "L": {
+     "total": 9,
+     "free": 2
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_GAIENMAE",
+   "station": "外苑前",
+   "name": "外苑前",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "渋谷・原宿・恵比寿",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_GAIENMAE&mapId=M40035&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:50",
+   "spots": [
+    {
+     "name": "【A】２番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 46,
+       "free": 42,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 9,
+       "free": 9,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 9,
+       "free": 9,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 46,
+     "free": 42
+    },
+    "M": {
+     "total": 9,
+     "free": 9
+    },
+    "L": {
+     "total": 9,
+     "free": 9
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_KASAI",
+   "station": "葛西",
+   "name": "葛西",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "湾岸・江東・浦安",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_KASAI&mapId=M40029&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】西口付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 12,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 6,
+       "free": 5,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】西口付近",
+     "sizes": {
+      "S": {
+       "total": 13,
+       "free": 5,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 8,
+       "free": 5,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 25,
+     "free": 17
+    },
+    "M": {
+     "total": 14,
+     "free": 10
+    },
+    "L": {
+     "total": 4,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_KASUMIGASEKI",
+   "station": "霞ケ関",
+   "name": "霞ケ関",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "赤坂・六本木・霞ケ関",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_KASUMIGASEKI&mapId=M40030&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:50",
+   "spots": [
+    {
+     "name": "【A】Ａ１２出入口付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 10,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】Ａ１０出入口付近",
+     "sizes": {
+      "S": {
+       "total": 16,
+       "free": 16,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 2,
+       "price_yen": 800
+      }
+     }
+    },
+    {
+     "name": "【C】Ａ７出入口付近",
+     "sizes": {
+      "S": {
+       "total": 11,
+       "free": 11,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 9,
+       "free": 9,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 3,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】Ｃ２出入口付近",
+     "sizes": {
+      "S": {
+       "total": 10,
+       "free": 8,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 4,
+       "free": 4,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【E】Ｂ２出入口付近",
+     "sizes": {
+      "S": {
+       "total": 13,
+       "free": 13,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 8,
+       "free": 7,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 62,
+     "free": 58
+    },
+    "M": {
+     "total": 25,
+     "free": 20
+    },
+    "L": {
+     "total": 10,
+     "free": 9
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_KITASANDO",
+   "station": "北参道",
+   "name": "北参道",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "渋谷・原宿・恵比寿",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_KITASANDO&mapId=M40037&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:50",
+   "spots": [
+    {
+     "name": "【A】１番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 7,
+       "free": 5,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 4,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 7,
+     "free": 5
+    },
+    "M": {
+     "total": 4,
+     "free": 4
+    },
+    "L": {
+     "total": 1,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_GINZA",
+   "station": "銀座",
+   "name": "銀座",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "銀座・有楽町・新橋",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_GINZA&mapId=M40044&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】銀座三越地下出入口付近",
+     "sizes": {
+      "S": {
+       "total": 27,
+       "free": 3,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 12,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 33,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 6,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【B】Ｂ２出入口付近",
+     "sizes": {
+      "S": {
+       "total": 6,
+       "free": 1,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 23,
+       "free": 8,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 6,
+       "free": 1,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【C】Ａ１出入口付近",
+     "sizes": {
+      "S": {
+       "total": 8,
+       "free": 4,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 16,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】Ｃ１出入口付近",
+     "sizes": {
+      "S": {
+       "total": 13,
+       "free": 10,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 18,
+       "free": 14,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 6,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【E】有楽町方面改札付近",
+     "sizes": {
+      "S": {
+       "total": 25,
+       "free": 19,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【G】B10出入口付近",
+     "sizes": {
+      "S": {
+       "total": 8,
+       "free": 5,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 7,
+       "free": 6,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 7,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 87,
+     "free": 42
+    },
+    "M": {
+     "total": 80,
+     "free": 31
+    },
+    "L": {
+     "total": 54,
+     "free": 2
+    },
+    "XL": {
+     "total": 7,
+     "free": 0
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_KUDANSHITA",
+   "station": "九段下",
+   "name": "九段下",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "飯田橋・九段下・後楽園",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_KUDANSHITA&mapId=M40046&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】半蔵門線九段下方面改札付近",
+     "sizes": {
+      "S": {
+       "total": 11,
+       "free": 9,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 1,
+       "price_yen": 800
+      }
+     }
+    },
+    {
+     "name": "【B】６番出入口付近(特小あり￥300)",
+     "sizes": {
+      "S": {
+       "total": 17,
+       "free": 15,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【C】靖国神社・武道館方面改札外1・２番出入口付近①",
+     "sizes": {
+      "S": {
+       "total": 18,
+       "free": 15,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 14,
+       "free": 13,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 6,
+       "free": 6,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 1600
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 46,
+     "free": 39
+    },
+    "M": {
+     "total": 19,
+     "free": 16
+    },
+    "L": {
+     "total": 7,
+     "free": 7
+    },
+    "XL": {
+     "total": 3,
+     "free": 2
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_KOURAKUEN",
+   "station": "後楽園",
+   "name": "後楽園",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "飯田橋・九段下・後楽園",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_KOURAKUEN&mapId=M40048&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】４a出入口付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 6,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】３番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 9,
+       "free": 9,
+       "price_yen": 600
+      }
+     }
+    },
+    {
+     "name": "【D】５番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 7,
+       "free": 5,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 3,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1600
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 28,
+     "free": 20
+    },
+    "M": {
+     "total": 6,
+     "free": 2
+    },
+    "L": {
+     "total": 4,
+     "free": 3
+    },
+    "XL": {
+     "total": 1,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_SHIBUYA",
+   "station": "渋谷",
+   "name": "渋谷",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "渋谷・原宿・恵比寿",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_SHIBUYA&mapId=M40055&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】渋谷駅観光案所付近",
+     "sizes": {
+      "S": {
+       "total": 38,
+       "free": 20,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 22,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 13,
+       "free": 3,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【B】渋谷駅観光案所隣り(特小あり￥300)",
+     "sizes": {
+      "S": {
+       "total": 33,
+       "free": 24,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 13,
+       "free": 6,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 7,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】出口通路行き20bEV横",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 8,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 83,
+     "free": 52
+    },
+    "M": {
+     "total": 39,
+     "free": 8
+    },
+    "L": {
+     "total": 21,
+     "free": 3
+    },
+    "XL": {
+     "total": 1,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_SHINKIBA",
+   "station": "新木場",
+   "name": "新木場",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "湾岸・江東・浦安",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_SHINKIBA&mapId=M40061&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:50",
+   "spots": [
+    {
+     "name": "【A】改札内ホーム行ＥＶ付近",
+     "sizes": {
+      "S": {
+       "total": 10,
+       "free": 4,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 10,
+       "free": 5,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 4,
+       "free": 3,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】りんかい線改札付近(特小あり￥300)",
+     "sizes": {
+      "S": {
+       "total": 60,
+       "free": 49,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 6,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 70,
+     "free": 53
+    },
+    "M": {
+     "total": 16,
+     "free": 8
+    },
+    "L": {
+     "total": 7,
+     "free": 4
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_SINJYUKU",
+   "station": "新宿",
+   "name": "新宿",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "新宿",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_SINJYUKU&mapId=M40063&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:58",
+   "spots": [
+    {
+     "name": "【D】Ｂ１２a出入口付近(特小あり￥300)",
+     "sizes": {
+      "S": {
+       "total": 37,
+       "free": 21,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【F】東改札付近",
+     "sizes": {
+      "S": {
+       "total": 4,
+       "free": 2,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 41,
+     "free": 23
+    },
+    "M": {
+     "total": 6,
+     "free": 3
+    },
+    "L": {
+     "total": 5,
+     "free": 2
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_SINJYUKU_3",
+   "station": "新宿三丁目",
+   "name": "新宿三丁目",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "新宿",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_SINJYUKU_3&mapId=M40065&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】Ａ５出入口付近",
+     "sizes": {
+      "S": {
+       "total": 10,
+       "free": 1,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 800
+      }
+     }
+    },
+    {
+     "name": "【B】Ｅ９出入口付近",
+     "sizes": {
+      "S": {
+       "total": 30,
+       "free": 25,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 9,
+       "free": 6,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 3,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】高島屋方面改札付近",
+     "sizes": {
+      "S": {
+       "total": 18,
+       "free": 18,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 5,
+       "free": 5,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 58,
+     "free": 44
+    },
+    "M": {
+     "total": 15,
+     "free": 11
+    },
+    "L": {
+     "total": 5,
+     "free": 4
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_SHINBASHI",
+   "station": "新橋",
+   "name": "新橋",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "銀座・有楽町・新橋",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_SHINBASHI&mapId=M40068&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:50",
+   "spots": [
+    {
+     "name": "【A】３番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 19,
+       "free": 14,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 23,
+       "free": 14,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 13,
+       "free": 6,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 19,
+     "free": 14
+    },
+    "M": {
+     "total": 23,
+     "free": 14
+    },
+    "L": {
+     "total": 13,
+     "free": 6
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_TAKADANOBABA",
+   "station": "高田馬場",
+   "name": "高田馬場",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "池袋・高田馬場",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_TAKADANOBABA&mapId=M40076&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:50",
+   "spots": [
+    {
+     "name": "【B】駅前広場側ＥＶ付近",
+     "sizes": {
+      "S": {
+       "total": 6,
+       "free": 5,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 6,
+       "free": 5,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】５番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 9,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】３番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 7,
+       "free": 2,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 25,
+     "free": 16
+    },
+    "M": {
+     "total": 11,
+     "free": 9
+    },
+    "L": {
+     "total": 4,
+     "free": 3
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_TATSUMI",
+   "station": "辰巳",
+   "name": "辰巳",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "湾岸・江東・浦安",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_TATSUMI&mapId=M40078&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:50",
+   "spots": [
+    {
+     "name": "【A】２番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 14,
+       "free": 14,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 6,
+       "free": 6,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 3,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 14,
+     "free": 14
+    },
+    "M": {
+     "total": 6,
+     "free": 6
+    },
+    "L": {
+     "total": 3,
+     "free": 3
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_TAMEIKESANNO",
+   "station": "溜池山王",
+   "name": "溜池山王",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "赤坂・六本木・霞ケ関",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_TAMEIKESANNO&mapId=M40079&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】溜池交差点方面改札付近",
+     "sizes": {
+      "S": {
+       "total": 31,
+       "free": 21,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 10,
+       "free": 7,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 4,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】11番出入口EV付近",
+     "sizes": {
+      "S": {
+       "total": 21,
+       "free": 16,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 7,
+       "free": 6,
+       "price_yen": 800
+      },
+      "XL": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【C】11番出入口EV付近",
+     "sizes": {
+      "S": {
+       "total": 18,
+       "free": 12,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 6,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【D】5番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 6,
+       "free": 5,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 76,
+     "free": 54
+    },
+    "M": {
+     "total": 25,
+     "free": 18
+    },
+    "L": {
+     "total": 7,
+     "free": 4
+    },
+    "XL": {
+     "total": 2,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_TSUKISHIMA",
+   "station": "月島",
+   "name": "月島",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "湾岸・江東・浦安",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_TSUKISHIMA&mapId=M40083&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:52",
+   "spots": [
+    {
+     "name": "【A】６番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 15,
+       "free": 14,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【B】３番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 11,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 7,
+       "free": 6,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 27,
+     "free": 25
+    },
+    "M": {
+     "total": 10,
+     "free": 8
+    },
+    "L": {
+     "total": 3,
+     "free": 3
+    },
+    "XL": {
+     "total": 1,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_TOKYO",
+   "station": "東京",
+   "name": "東京",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "東京・大手町・日本橋",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_TOKYO&mapId=M40085&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 13:53",
+   "spots": [
+    {
+     "name": "【A】北改札付近",
+     "sizes": {
+      "S": {
+       "total": 7,
+       "free": 0,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 6,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 6,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】駅事務室前",
+     "sizes": {
+      "S": {
+       "total": 23,
+       "free": 1,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 11,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】中央改札外",
+     "sizes": {
+      "S": {
+       "total": 6,
+       "free": 0,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 5,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 5,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】改札外丸の内南口方面通路",
+     "sizes": {
+      "S": {
+       "total": 6,
+       "free": 1,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 5,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 5,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【E】北改札外きっぷうりば付近",
+     "sizes": {
+      "S": {
+       "total": 5,
+       "free": 0,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 4,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 47,
+     "free": 2
+    },
+    "M": {
+     "total": 31,
+     "free": 0
+    },
+    "L": {
+     "total": 22,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_TOYOSU",
+   "station": "豊洲",
+   "name": "豊洲",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "湾岸・江東・浦安",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_TOYOSU&mapId=M40088&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】ららぽーと方面改札付近",
+     "sizes": {
+      "S": {
+       "total": 16,
+       "free": 11,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 1,
+       "price_yen": 800
+      },
+      "XL": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【B】４番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 21,
+       "free": 3,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 13,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 8,
+       "free": 3,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 4,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【C】７番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 16,
+       "free": 13,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 6,
+       "free": 5,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】中央改札内",
+     "sizes": {
+      "S": {
+       "total": 23,
+       "free": 22,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 9,
+       "free": 5,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 76,
+     "free": 49
+    },
+    "M": {
+     "total": 32,
+     "free": 12
+    },
+    "L": {
+     "total": 12,
+     "free": 3
+    },
+    "XL": {
+     "total": 6,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_NAGATATYO",
+   "station": "永田町",
+   "name": "永田町",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "赤坂・六本木・霞ケ関",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_NAGATATYO&mapId=M40096&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】３番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 7,
+       "free": 4,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】丸ノ内線改札外通路",
+     "sizes": {
+      "S": {
+       "total": 35,
+       "free": 24,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 12,
+       "free": 8,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 7,
+       "free": 3,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】半蔵門線改札外連絡通路",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 12,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 54,
+     "free": 40
+    },
+    "M": {
+     "total": 20,
+     "free": 13
+    },
+    "L": {
+     "total": 9,
+     "free": 3
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_NISHIKASAI",
+   "station": "西葛西",
+   "name": "西葛西",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "湾岸・江東・浦安",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_NISHIKASAI&mapId=M40097&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】南口付近",
+     "sizes": {
+      "S": {
+       "total": 23,
+       "free": 19,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 6,
+       "free": 5,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】北口付近",
+     "sizes": {
+      "S": {
+       "total": 9,
+       "free": 4,
+       "price_yen": 600
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 32,
+     "free": 23
+    },
+    "M": {
+     "total": 6,
+     "free": 5
+    },
+    "L": {
+     "total": 2,
+     "free": 0
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_NISHISHINJYUKU",
+   "station": "西新宿",
+   "name": "西新宿",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "新宿",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_NISHISHINJYUKU&mapId=M40099&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】１番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 0,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 12,
+     "free": 0
+    },
+    "M": {
+     "total": 4,
+     "free": 0
+    },
+    "L": {
+     "total": 1,
+     "free": 0
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_NIHONBASHI",
+   "station": "日本橋",
+   "name": "日本橋",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "東京・大手町・日本橋",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_NIHONBASHI&mapId=M40104&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】A6出入口付近",
+     "sizes": {
+      "S": {
+       "total": 21,
+       "free": 15,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 10,
+       "free": 6,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】C4出入口付近",
+     "sizes": {
+      "S": {
+       "total": 21,
+       "free": 15,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【C】江戸橋一丁目交差点方面改札付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 6,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 7,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 54,
+     "free": 36
+    },
+    "M": {
+     "total": 21,
+     "free": 7
+    },
+    "L": {
+     "total": 6,
+     "free": 1
+    },
+    "XL": {
+     "total": 1,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_HATYOBORI",
+   "station": "八丁堀",
+   "name": "八丁堀",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "東京・大手町・日本橋",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_HATYOBORI&mapId=M40108&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】八丁堀交差点方面改札付近",
+     "sizes": {
+      "S": {
+       "total": 9,
+       "free": 8,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 2,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【B】Ａ１出入口付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 10,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 21,
+     "free": 18
+    },
+    "M": {
+     "total": 7,
+     "free": 3
+    },
+    "L": {
+     "total": 4,
+     "free": 2
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_HIGASHIIKEBUKURO",
+   "station": "東池袋",
+   "name": "東池袋",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "池袋・高田馬場",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_HIGASHIIKEBUKURO&mapId=M40112&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:01",
+   "spots": [
+    {
+     "name": "【B】６番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 14,
+       "free": 8,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 14,
+       "free": 12,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 6,
+       "free": 4,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 14,
+     "free": 8
+    },
+    "M": {
+     "total": 14,
+     "free": 12
+    },
+    "L": {
+     "total": 6,
+     "free": 4
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_HIGASHIGINZA",
+   "station": "東銀座",
+   "name": "東銀座",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "銀座・有楽町・新橋",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_HIGASHIGINZA&mapId=M40113&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:02",
+   "spots": [
+    {
+     "name": "【A】４番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 47,
+       "free": 25,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 14,
+       "free": 6,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 12,
+       "free": 6,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【C】５番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 18,
+       "free": 12,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 0,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 65,
+     "free": 37
+    },
+    "M": {
+     "total": 17,
+     "free": 6
+    },
+    "L": {
+     "total": 14,
+     "free": 6
+    },
+    "XL": {
+     "total": 2,
+     "free": 0
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_HIBIYA",
+   "station": "日比谷",
+   "name": "日比谷",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "銀座・有楽町・新橋",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_HIBIYA&mapId=M40116&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:02",
+   "spots": [
+    {
+     "name": "【A】Ｄ８出入口付近",
+     "sizes": {
+      "S": {
+       "total": 21,
+       "free": 11,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【B】Ｄ４出入口付近",
+     "sizes": {
+      "S": {
+       "total": 19,
+       "free": 11,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 3,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】Ｄ３出入口付近",
+     "sizes": {
+      "S": {
+       "total": 18,
+       "free": 15,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 2,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】Ｄ１出入口付近",
+     "sizes": {
+      "S": {
+       "total": 28,
+       "free": 26,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 8,
+       "free": 5,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【F】Ａ１１番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 7,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【G】Ａ１０番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 27,
+       "free": 21,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 5,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【H】Ａ４出入口付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 9,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 137,
+     "free": 100
+    },
+    "M": {
+     "total": 27,
+     "free": 17
+    },
+    "L": {
+     "total": 11,
+     "free": 7
+    },
+    "XL": {
+     "total": 2,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_MITSUKOSHIMAE",
+   "station": "三越前",
+   "name": "三越前",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "東京・大手町・日本橋",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_MITSUKOSHIMAE&mapId=M40123&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:02",
+   "spots": [
+    {
+     "name": "【A】中央改札付近",
+     "sizes": {
+      "S": {
+       "total": 9,
+       "free": 8,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 6,
+       "free": 4,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】B6出入口付近（特小あり￥300）",
+     "sizes": {
+      "S": {
+       "total": 17,
+       "free": 14,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】三越方面改札外",
+     "sizes": {
+      "S": {
+       "total": 14,
+       "free": 4,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 1,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1600
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 40,
+     "free": 26
+    },
+    "M": {
+     "total": 14,
+     "free": 9
+    },
+    "L": {
+     "total": 7,
+     "free": 2
+    },
+    "XL": {
+     "total": 1,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_MYOUGADANI",
+   "station": "茗荷谷",
+   "name": "茗荷谷",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "飯田橋・九段下・後楽園",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_MYOUGADANI&mapId=M40129&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【A】中央改札付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 8,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 12,
+     "free": 8
+    },
+    "M": {
+     "total": 4,
+     "free": 3
+    },
+    "L": {
+     "total": 1,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_MEIJIJINGU",
+   "station": "明治神宮前〈原宿〉",
+   "name": "明治神宮前〈原宿〉",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "渋谷・原宿・恵比寿",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_MEIJIJINGU&mapId=M40131&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:02",
+   "spots": [
+    {
+     "name": "【A】３番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 47,
+       "free": 36,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 42,
+       "free": 26,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 10,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 3,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【B】６番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 13,
+       "free": 4,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 8,
+       "free": 8,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】神宮前交差点方面改札EV付近",
+     "sizes": {
+      "S": {
+       "total": 39,
+       "free": 32,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 8,
+       "free": 5,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】神宮前交差点方面改札前",
+     "sizes": {
+      "S": {
+       "total": 27,
+       "free": 14,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 11,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 126,
+     "free": 86
+    },
+    "M": {
+     "total": 69,
+     "free": 42
+    },
+    "L": {
+     "total": 17,
+     "free": 3
+    },
+    "XL": {
+     "total": 3,
+     "free": 0
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_YURAKUCHO",
+   "station": "有楽町",
+   "name": "有楽町",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "銀座・有楽町・新橋",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_YURAKUCHO&mapId=M40134&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:02",
+   "spots": [
+    {
+     "name": "【A】Ｄ８出入口付近(特小あり￥300)",
+     "sizes": {
+      "S": {
+       "total": 21,
+       "free": 11,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【B】Ｄ４出入口付近",
+     "sizes": {
+      "S": {
+       "total": 19,
+       "free": 11,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 3,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 3,
+       "free": 3,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【C】Ｄ３出入口付近",
+     "sizes": {
+      "S": {
+       "total": 18,
+       "free": 15,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 2,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 2,
+       "free": 2,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】Ｄ１出入口付近",
+     "sizes": {
+      "S": {
+       "total": 28,
+       "free": 26,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 8,
+       "free": 5,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "XL": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1600
+      }
+     }
+    },
+    {
+     "name": "【F】Ａ１１番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 7,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 0,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【G】Ａ１０番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 27,
+       "free": 21,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 5,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【H】Ａ４出入口付近",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 9,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 4,
+       "free": 2,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 1,
+       "free": 1,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 137,
+     "free": 100
+    },
+    "M": {
+     "total": 27,
+     "free": 17
+    },
+    "L": {
+     "total": 11,
+     "free": 7
+    },
+    "XL": {
+     "total": 2,
+     "free": 1
+    }
+   }
+  },
+  {
+   "id": "metro:METRO_ROPPONGI",
+   "station": "六本木",
+   "name": "六本木",
+   "operator": "東京メトロ（ロッカーコンシェルジュ）",
+   "source": "akilocker-tokyometro",
+   "area": "赤坂・六本木・霞ケ関",
+   "availability_kind": "現物扉の空き数",
+   "source_url": "https://metro.akilocker.biz/mobile/map.html?locationId=METRO_ROPPONGI&mapId=M40140&lang=1&lgId=tokyometro&skipFlg=1",
+   "status": "ok",
+   "site_time": "2026/12/07 14:00",
+   "spots": [
+    {
+     "name": "【B】１番出入口付近",
+     "sizes": {
+      "S": {
+       "total": 11,
+       "free": 5,
+       "price_yen": 600
+      }
+     }
+    },
+    {
+     "name": "【C】西麻布方面改札内",
+     "sizes": {
+      "S": {
+       "total": 13,
+       "free": 12,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 7,
+       "free": 3,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 7,
+       "free": 3,
+       "price_yen": 1000
+      }
+     }
+    },
+    {
+     "name": "【D】六本木交差点方面改札外",
+     "sizes": {
+      "S": {
+       "total": 12,
+       "free": 3,
+       "price_yen": 600
+      },
+      "M": {
+       "total": 10,
+       "free": 6,
+       "price_yen": 800
+      },
+      "L": {
+       "total": 10,
+       "free": 3,
+       "price_yen": 1000
+      }
+     }
+    }
+   ],
+   "sizes": {
+    "S": {
+     "total": 36,
+     "free": 20
+    },
+    "M": {
+     "total": 17,
+     "free": 9
+    },
+    "L": {
+     "total": 17,
+     "free": 6
+    }
+   }
+  },
+  {
+   "id": "mec:761",
+   "station": "東京駅",
+   "name": "東京駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "東京・大手町・日本橋",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/761/",
+   "status": "ok",
+   "place": "改札内 B1F 中央地下通路 南のりかえ地下広場",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 0,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1200
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1400
+    },
+    "LW": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1900
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 B1F 中央地下通路 南のりかえ地下広場",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 0,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1200
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1400
+      },
+      "LW": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1900
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:993",
+   "station": "有楽町駅",
+   "name": "有楽町駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "銀座・有楽町・新橋",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/993/",
+   "status": "ok",
+   "place": "改札内 中央改札 中央改札付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1200
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1400
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 中央改札 中央改札付近",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1200
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1400
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:765",
+   "station": "新日本橋駅",
+   "name": "新日本橋駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "東京・大手町・日本橋",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/765/",
+   "status": "ok",
+   "place": "改札外 NewDays付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 8,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 15,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 5,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 NewDays付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 8,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 15,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 5,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:984",
+   "station": "神田駅",
+   "name": "神田駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "東京・大手町・日本橋",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/984/",
+   "status": "ok",
+   "place": "改札外 南口 日本橋方面口",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 0,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 南口 日本橋方面口",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 0,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1013",
+   "station": "八丁堀駅",
+   "name": "八丁堀駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "東京・大手町・日本橋",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1013/",
+   "status": "ok",
+   "place": "改札内 エレベーター付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 4,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 5,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 エレベーター付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 4,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 5,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:810",
+   "station": "新橋駅",
+   "name": "新橋駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "銀座・有楽町・新橋",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/810/",
+   "status": "ok",
+   "place": "改札外 汐留地下改札 銀座線のりかえ通路",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 3,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 4,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 汐留地下改札 銀座線のりかえ通路",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 3,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 4,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1067",
+   "station": "馬喰町駅",
+   "name": "馬喰町駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "上野・秋葉原・押上",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1067/",
+   "status": "ok",
+   "place": "改札外 西口 きっぷうりば付近",
+   "inside_gate": false,
+   "hours": "初電～終電\nFirst train to last train\n首班车到末班车\n首班車到末班車\n초전~종전",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 2,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 7,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 西口 きっぷうりば付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 2,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 7,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1192",
+   "station": "秋葉原駅",
+   "name": "秋葉原駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "上野・秋葉原・押上",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1192/",
+   "status": "ok",
+   "place": "改札外 電気街改札 東西通路ロッカールーム内",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 2,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 5,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 電気街改札 東西通路ロッカールーム内",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 2,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 5,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1101",
+   "station": "御茶ノ水駅",
+   "name": "御茶ノ水駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "上野・秋葉原・押上",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1101/",
+   "status": "ok",
+   "place": "改札内 聖橋口 改札付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 2,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 聖橋口 改札付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 2,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:846",
+   "station": "浅草橋駅",
+   "name": "浅草橋駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "上野・秋葉原・押上",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/846/",
+   "status": "ok",
+   "place": "改札外 東口改札 改札付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 3,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 東口改札 改札付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 3,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1284",
+   "station": "水道橋駅",
+   "name": "水道橋駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "飯田橋・九段下・後楽園",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1284/",
+   "status": "ok",
+   "place": "改札内 東口 改札正面",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 7,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 4,
+     "price_yen": 1200
+    },
+    "L": {
+     "total": null,
+     "free": 9,
+     "price_yen": 1400
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 東口 改札正面",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 7,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 4,
+       "price_yen": 1200
+      },
+      "L": {
+       "total": null,
+       "free": 9,
+       "price_yen": 1400
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1112",
+   "station": "越中島駅",
+   "name": "越中島駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "湾岸・江東・浦安",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1112/",
+   "status": "ok",
+   "place": "改札内 コンコース 改札付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 4,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 5,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 5,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 コンコース 改札付近",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 4,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 5,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 5,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:738",
+   "station": "両国駅",
+   "name": "両国駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "上野・秋葉原・押上",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/738/",
+   "status": "ok",
+   "place": "改札内 西口 トイレ付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 8,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 20,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 13,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 15,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 西口 トイレ付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 8,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 20,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 13,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 15,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:854",
+   "station": "御徒町駅",
+   "name": "御徒町駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "上野・秋葉原・押上",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/854/",
+   "status": "ok",
+   "place": "改札外 南口 改札付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 0,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 南口 改札付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 0,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:828",
+   "station": "浜松町駅",
+   "name": "浜松町駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "銀座・有楽町・新橋",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/828/",
+   "status": "ok",
+   "place": "改札内 北口改札 改札付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 3,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 4,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 北口改札 改札付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 3,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 4,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1121",
+   "station": "飯田橋駅",
+   "name": "飯田橋駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "飯田橋・九段下・後楽園",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1121/",
+   "status": "ok",
+   "place": "改札外 西口 エレベーター付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 4,
+     "price_yen": 1000
+    },
+    "L": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 西口 エレベーター付近",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 4,
+       "price_yen": 1000
+      },
+      "L": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:989",
+   "station": "市ヶ谷駅",
+   "name": "市ヶ谷駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "飯田橋・九段下・後楽園",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/989/",
+   "status": "ok",
+   "place": "改札外 改札付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 4,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 改札付近",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 4,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1009",
+   "station": "四ツ谷駅",
+   "name": "四ツ谷駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "赤坂・六本木・霞ケ関",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1009/",
+   "status": "ok",
+   "place": "改札外 麹町口 階段付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 4,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 麹町口 階段付近",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 4,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1216",
+   "station": "上野駅",
+   "name": "上野駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "上野・秋葉原・押上",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1216/",
+   "status": "ok",
+   "place": "改札外 正面玄関口 地下1階通路",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1200
+    },
+    "L": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1400
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 正面玄関口 地下1階通路",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1200
+      },
+      "L": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1400
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1001",
+   "station": "信濃町駅",
+   "name": "信濃町駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "赤坂・六本木・霞ケ関",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1001/",
+   "status": "ok",
+   "place": "改札外 改札正面",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 12,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 14,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 14,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 改札正面",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 12,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 14,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 14,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1412",
+   "station": "田町駅",
+   "name": "田町駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "その他（東京圏）",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1412/",
+   "status": "ok",
+   "place": "改札内 北口 北改札内",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 北口 北改札内",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1036",
+   "station": "鶯谷駅",
+   "name": "鶯谷駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "上野・秋葉原・押上",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1036/",
+   "status": "ok",
+   "place": "南口改札外 改札付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 7,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "南口改札外 改札付近",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 7,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1273",
+   "station": "千駄ヶ谷駅",
+   "name": "千駄ヶ谷駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "新宿",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1273/",
+   "status": "ok",
+   "place": "改札内 改札正面ロッカールーム",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 4,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 9,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 11,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 9,
+     "price_yen": 1300
+    },
+    "LW": {
+     "total": null,
+     "free": 4,
+     "price_yen": 1700
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 改札正面ロッカールーム",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 4,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 9,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 11,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 9,
+       "price_yen": 1300
+      },
+      "LW": {
+       "total": null,
+       "free": 4,
+       "price_yen": 1700
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1310",
+   "station": "高輪ゲートウェイ駅",
+   "name": "高輪ゲートウェイ駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "品川・大崎",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1310/",
+   "status": "ok",
+   "place": "改札外 MoN Takanawa 3階トイレ付近",
+   "inside_gate": false,
+   "hours": "10:00～21:00",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 42,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 MoN Takanawa 3階トイレ付近",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 42,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:786",
+   "station": "日暮里駅",
+   "name": "日暮里駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "上野・秋葉原・押上",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/786/",
+   "status": "ok",
+   "place": "改札内 京成線のりかえ口 3･4番線行きエレベーター付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 7,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 21,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 12,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 9,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 京成線のりかえ口 3･4番線行きエレベーター付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 7,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 21,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 12,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 9,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1017",
+   "station": "亀戸駅",
+   "name": "亀戸駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "その他（東京圏）",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1017/",
+   "status": "ok",
+   "place": "改札外 北口 改札付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 2,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 11,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 5,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 4,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 北口 改札付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 2,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 11,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 5,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 4,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1354",
+   "station": "西日暮里駅",
+   "name": "西日暮里駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "その他（東京圏）",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1354/",
+   "status": "ok",
+   "place": "改札内 精算所付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 9,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 4,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 4,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 精算所付近",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 9,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 4,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 4,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1133",
+   "station": "代々木駅",
+   "name": "代々木駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "新宿",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1133/",
+   "status": "ok",
+   "place": "改札外 西口 改札付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 西口 改札付近",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:769",
+   "station": "三河島駅",
+   "name": "三河島駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "その他（東京圏）",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/769/",
+   "status": "ok",
+   "place": "改札外 NewDays付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 2,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 NewDays付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 2,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:879",
+   "station": "原宿駅",
+   "name": "原宿駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "渋谷・原宿・恵比寿",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/879/",
+   "status": "ok",
+   "place": "改札内 2F 1番線エレベーター付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 9,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 20,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 4,
+     "price_yen": 1200
+    },
+    "L": {
+     "total": null,
+     "free": 4,
+     "price_yen": 1400
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 2F 1番線エレベーター付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 9,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 20,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 4,
+       "price_yen": 1200
+      },
+      "L": {
+       "total": null,
+       "free": 4,
+       "price_yen": 1400
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:694",
+   "station": "新宿駅",
+   "name": "新宿駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "新宿",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/694/",
+   "status": "ok",
+   "place": "改札外 新南改札 Suicaのペンギン広場付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 0,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1200
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1400
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 新南改札 Suicaのペンギン広場付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 0,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1200
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1400
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:945",
+   "station": "京王新宿駅",
+   "name": "京王新宿駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "新宿",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/945/",
+   "status": "ok",
+   "place": "改札内 西口 京王西口JR連絡口付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 4,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1400
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 西口 京王西口JR連絡口付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 4,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1400
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1118",
+   "station": "品川駅",
+   "name": "品川駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "品川・大崎",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1118/",
+   "status": "ok",
+   "place": "改札内 北口 15番線エスカレーター付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 7,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1200
+    },
+    "L": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1400
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 北口 15番線エスカレーター付近",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 7,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1200
+      },
+      "L": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1400
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1000",
+   "station": "巣鴨駅",
+   "name": "巣鴨駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "その他（東京圏）",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1000/",
+   "status": "ok",
+   "place": "改札内 コンコース階段付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 1,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 8,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 10,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 5,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 コンコース階段付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 1,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 8,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 10,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 5,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:980",
+   "station": "田端駅",
+   "name": "田端駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "その他（東京圏）",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/980/",
+   "status": "ok",
+   "place": "改札内 北口 1･2番線行き階段付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 2,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 北口 1･2番線行き階段付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 2,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1078",
+   "station": "恵比寿駅",
+   "name": "恵比寿駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "渋谷・原宿・恵比寿",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1078/",
+   "status": "ok",
+   "place": "改札外 東口 改札正面階段上",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 東口 改札正面階段上",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1269",
+   "station": "渋谷駅",
+   "name": "渋谷駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "渋谷・原宿・恵比寿",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1269/",
+   "status": "ok",
+   "place": "改札外 東口 地下1階広場通路",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 3,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 13,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1200
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1400
+    },
+    "LW": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1900
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 東口 地下1階広場通路",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 3,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 13,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1200
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1400
+      },
+      "LW": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1900
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:847",
+   "station": "駒込駅",
+   "name": "駒込駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "その他（東京圏）",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/847/",
+   "status": "ok",
+   "place": "改札内 トイレ付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 3,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 トイレ付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 3,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1233",
+   "station": "新大久保",
+   "name": "新大久保",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "新宿",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1233/",
+   "status": "ok",
+   "place": "改札外 改札付近【予約専用モデル】",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 6,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 改札付近【予約専用モデル】",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 6,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:959",
+   "station": "南千住駅",
+   "name": "南千住駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "その他（東京圏）",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/959/",
+   "status": "ok",
+   "place": "改札内 改札付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 4,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 改札付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 4,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1188",
+   "station": "東急 渋谷駅",
+   "name": "東急 渋谷駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "渋谷・原宿・恵比寿",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1188/",
+   "status": "ok",
+   "place": "改札外 【渋谷C】地下2階A4出口階段付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 1,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1400
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 【渋谷C】地下2階A4出口階段付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 1,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1400
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1355",
+   "station": "大塚駅",
+   "name": "大塚駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "池袋・高田馬場",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1355/",
+   "status": "ok",
+   "place": "改札外 改札正面",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 0,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 改札正面",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 0,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:974",
+   "station": "大久保駅",
+   "name": "大久保駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "新宿",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/974/",
+   "status": "ok",
+   "place": "改札外 南口付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 2,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 南口付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 2,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:933",
+   "station": "高田馬場駅",
+   "name": "高田馬場駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "池袋・高田馬場",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/933/",
+   "status": "ok",
+   "place": "改札内 早稲田口 エスカレーター側通路付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 早稲田口 エスカレーター側通路付近",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:944",
+   "station": "目黒駅",
+   "name": "目黒駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "品川・大崎",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/944/",
+   "status": "ok",
+   "place": "改札外 東口 東口階段付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 4,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 9,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 東口 東口階段付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 4,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 9,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:969",
+   "station": "目白駅",
+   "name": "目白駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "池袋・高田馬場",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/969/",
+   "status": "ok",
+   "place": "改札内 エスカレーター付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 2,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 11,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 6,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 5,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 エスカレーター付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 2,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 11,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 6,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 5,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:958",
+   "station": "五反田駅",
+   "name": "五反田駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "品川・大崎",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/958/",
+   "status": "ok",
+   "place": "改札外 東口 駅事務室付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 1,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 東口 駅事務室付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 1,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:752",
+   "station": "池袋駅",
+   "name": "池袋駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "池袋・高田馬場",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/752/",
+   "status": "ok",
+   "place": "改札内 メトロポリタン口 1･2番線行き階段付近",
+   "inside_gate": true,
+   "hours": "初電～終電",
+   "sizes": {
+    "SS": {
+     "total": null,
+     "free": 4,
+     "price_yen": 800
+    },
+    "S": {
+     "total": null,
+     "free": 2,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1200
+    },
+    "L": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1400
+    }
+   },
+   "spots": [
+    {
+     "name": "改札内 メトロポリタン口 1･2番線行き階段付近",
+     "sizes": {
+      "SS": {
+       "total": null,
+       "free": 4,
+       "price_yen": 800
+      },
+      "S": {
+       "total": null,
+       "free": 2,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1200
+      },
+      "L": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1400
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:714",
+   "station": "平井駅",
+   "name": "平井駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "その他（東京圏）",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/714/",
+   "status": "ok",
+   "place": "改札外 北口付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 1,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 北口付近",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 1,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mec:1136",
+   "station": "上中里駅",
+   "name": "上中里駅",
+   "operator": "マルチエキューブ（JR東日本スマートロジスティクス）",
+   "source": "multiecube",
+   "area": "その他（東京圏）",
+   "availability_kind": "当日予約・利用可能な空き数（設置総数は非公開）",
+   "source_url": "https://multiecube.com/location/1136/",
+   "status": "ok",
+   "place": "改札外 改札付近",
+   "inside_gate": false,
+   "hours": "初電～終電",
+   "sizes": {
+    "S": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1000
+    },
+    "M": {
+     "total": null,
+     "free": 0,
+     "price_yen": 1100
+    },
+    "L": {
+     "total": null,
+     "free": 3,
+     "price_yen": 1300
+    }
+   },
+   "spots": [
+    {
+     "name": "改札外 改札付近",
+     "sizes": {
+      "S": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1000
+      },
+      "M": {
+       "total": null,
+       "free": 0,
+       "price_yen": 1100
+      },
+      "L": {
+       "total": null,
+       "free": 3,
+       "price_yen": 1300
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "request_count": 111
+}
