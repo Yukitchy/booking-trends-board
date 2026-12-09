@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>いつなら 回答者の見分け方 5案</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; background:#e8edf3; color:#16324f; padding:20px 12px 48px; }
+  h1 { font-size:20px; text-align:center; margin-bottom:6px; }
+  .sub { text-align:center; font-size:13px; color:#5a6b7d; margin-bottom:24px; line-height:1.6; }
+  .case { max-width:400px; margin:0 auto 34px; }
+  .case h2 { font-size:16px; margin-bottom:4px; }
+  .case .desc { font-size:12.5px; color:#5a6b7d; line-height:1.6; margin-bottom:10px; }
+  .phone { background:#f4f6f9; border-radius:18px; padding:14px 12px 16px; box-shadow:0 2px 10px rgba(22,50,79,.13); }
+  .date { font-size:15px; font-weight:700; margin:2px 2px 8px; }
+  .card { background:#fff; border-radius:12px; padding:12px; margin-bottom:10px; }
+  .slot { font-size:17px; font-weight:700; margin-bottom:10px; }
+  .row { display:flex; gap:10px; }
+  .people { flex:1; display:flex; flex-wrap:wrap; gap:6px; align-content:flex-start; }
+  .answers { display:flex; gap:6px; }
+  .abtn { width:44px; height:44px; border:1.6px solid #c3cedb; border-radius:9px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:19px; color:#8fa1b5; }
+  /* marks */
+  .mk-o { color:#2f6fb2; font-weight:700; }
+  .mk-t { color:#7aa5cc; font-weight:700; }
+  .mk-x { color:#9aa7b4; font-weight:700; }
+  .mk-n { color:#b9c4d0; }
+  /* pill base (current) */
+  .pill { display:inline-flex; align-items:center; gap:5px; border:1.4px solid #d4dde8; border-radius:999px; padding:3px 9px 3px 3px; background:#fff; }
+  .av { width:26px; height:26px; border-radius:50%; background:#173a5e; color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex:none; }
+  .av2 { width:30px; height:30px; font-size:11px; letter-spacing:-.5px; }
+  .pm { font-size:14px; }
+  .pname { font-size:12.5px; font-weight:600; color:#16324f; white-space:nowrap; }
+  /* 案3 legend */
+  .legend { background:#173a5e; color:#fff; border-radius:10px; padding:9px 11px; margin-bottom:10px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px 10px; }
+  .legend div { font-size:11px; display:flex; align-items:center; gap:5px; white-space:nowrap; }
+  .dot { width:9px; height:9px; border-radius:50%; flex:none; }
+  .callout { margin-top:9px; background:#fdf3e3; border:1.4px solid #e8c98a; border-radius:9px; padding:7px 10px; font-size:12.5px; font-weight:600; }
+  .pill.sel { border-color:#e8a33d; background:#fffaf0; box-shadow:0 0 0 2px rgba(232,163,61,.35); }
+  /* 案4 rows */
+  .ptable { width:100%; border-collapse:collapse; }
+  .ptable th { font-size:12px; color:#5a6b7d; font-weight:600; padding:4px 6px; text-align:center; border-bottom:1.6px solid #dfe6ee; }
+  .ptable th.nm { text-align:left; }
+  .ptable td { padding:6px; border-bottom:1px solid #eef2f6; text-align:center; font-size:15px; }
+  .ptable td.nm { text-align:left; font-size:13px; font-weight:600; white-space:nowrap; }
+  .ptable td.nm .av { display:inline-flex; width:22px; height:22px; font-size:10px; margin-right:6px; vertical-align:-6px; }
+  /* 案5 tiles */
+  .tiles { flex:1; display:flex; flex-wrap:wrap; gap:8px 6px; }
+  .tile { width:52px; text-align:center; position:relative; }
+  .tile .av { width:34px; height:34px; font-size:12px; margin:0 auto; }
+  .tile .badge { position:absolute; top:20px; right:6px; width:17px; height:17px; border-radius:50%; background:#fff; border:1.4px solid #d4dde8; display:flex; align-items:center; justify-content:center; font-size:11px; }
+  .tile .tn { font-size:9.5px; font-weight:600; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .foot { text-align:center; font-size:12px; color:#5a6b7d; margin-top:6px; }
+</style>
+</head>
+<body>
+<h1>いつなら：回答者をパッと見分ける 5案</h1>
+<p class="sub">今は頭文字1文字だけなので、誰が誰だか分からない。<br>12/8（火）11:00〜15:00 の回答を例に、5つの出し方を比べます。</p>
+
+<!-- 案1 -->
+<div class="case">
+  <h2>案1：フルネームピル</h2>
+  <p class="desc">ピルの中に名前を全部出す。一番確実で迷わない。ピルが長くなるので、人数が多いと折り返しが増える。</p>
+  <div class="phone">
+    <div class="date">12/8（火）</div>
+    <div class="card">
+      <div class="slot">11:00〜15:00</div>
+      <div class="row">
+        <div class="people">
+          <span class="pill"><i class="av">ユ</i><span class="pname">ユウキ</span><span class="pm mk-o">○</span></span>
+          <span class="pill"><i class="av">ヤ</i><span class="pname">ヤギさん</span><span class="pm mk-x">×</span></span>
+          <span class="pill"><i class="av">て</i><span class="pname">てつろー</span><span class="pm mk-o">○</span></span>
+          <span class="pill"><i class="av">ケ</i><span class="pname">ケンイチさん</span><span class="pm mk-x">×</span></span>
+          <span class="pill"><i class="av">ミ</i><span class="pname">ミナ</span><span class="pm mk-o">○</span></span>
+          <span class="pill"><i class="av">ヒ</i><span class="pname">ヒデさん</span><span class="pm mk-o">○</span></span>
+          <span class="pill"><i class="av">ヨ</i><span class="pname">ヨシさん</span><span class="pm mk-x">×</span></span>
+          <span class="pill"><i class="av">ア</i><span class="pname">アッキー</span><span class="pm mk-x">×</span></span>
+          <span class="pill"><i class="av">め</i><span class="pname">めしあぴ</span><span class="pm mk-n">…</span></span>
+        </div>
+        <div class="answers"><div class="abtn">○</div><div class="abtn">△</div><div class="abtn">×</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 案2 -->
+<div class="case">
+  <h2>案2：2文字＋色分けアバター</h2>
+  <p class="desc">アバターに2文字入れて、人ごとに色も変える。今のコンパクトさのまま、だいたい見分けがつく。</p>
+  <div class="phone">
+    <div class="date">12/8（火）</div>
+    <div class="card">
+      <div class="slot">11:00〜15:00</div>
+      <div class="row">
+        <div class="people">
+          <span class="pill"><i class="av av2" style="background:#173a5e">ユウ</i><span class="pm mk-o">○</span></span>
+          <span class="pill"><i class="av av2" style="background:#7a4a21">ヤギ</i><span class="pm mk-x">×</span></span>
+          <span class="pill"><i class="av av2" style="background:#2e6e4e">てつ</i><span class="pm mk-o">○</span></span>
+          <span class="pill"><i class="av av2" style="background:#5b4a8a">ケン</i><span class="pm mk-x">×</span></span>
+          <span class="pill"><i class="av av2" style="background:#a03d63">ミナ</i><span class="pm mk-o">○</span></span>
+          <span class="pill"><i class="av av2" style="background:#20606e">ヒデ</i><span class="pm mk-o">○</span></span>
+          <span class="pill"><i class="av av2" style="background:#8a6d1f">ヨシ</i><span class="pm mk-x">×</span></span>
+          <span class="pill"><i class="av av2" style="background:#94402a">アキ</i><span class="pm mk-x">×</span></span>
+          <span class="pill"><i class="av av2" style="background:#3f6212">めし</i><span class="pm mk-n">…</span></span>
+        </div>
+        <div class="answers"><div class="abtn">○</div><div class="abtn">△</div><div class="abtn">×</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 案3 -->
+<div class="case">
+  <h2>案3：色つきチップ＋凡例＋タップで名前</h2>
+  <p class="desc">チップは色で区別して、上に凡例（色＝名前）を固定。チップをタップすると下に名前と回答が大きく出る。</p>
+  <div class="phone">
+    <div class="legend">
+      <div><span class="dot" style="background:#4f83c2"></span>ユウキ</div>
+      <div><span class="dot" style="background:#c98a4b"></span>ヤギさん</div>
+      <div><span class="dot" style="background:#5da87e"></span>てつろー</div>
+      <div><span class="dot" style="background:#8d7cc2"></span>ケンイチさん</div>
+      <div><span class="dot" style="background:#d06a93"></span>ミナ</div>
+      <div><span class="dot" style="background:#4b96a5"></span>ヒデさん</div>
+      <div><span class="dot" style="background:#c2ab5d"></span>ヨシさん</div>
+      <div><span class="dot" style="background:#c2704f"></span>アッキー</div>
+      <div><span class="dot" style="background:#7ba05b"></span>めしあぴ</div>
+    </div>
+    <div class="date">12/8（火）</div>
+    <div class="card">
+      <div class="slot">11:00〜15:00</div>
+      <div class="row">
+        <div class="people">
+          <span class="pill"><i class="av" style="background:#4f83c2">ユ</i><span class="pm mk-o">○</span></span>
+          <span class="pill sel"><i class="av" style="background:#c98a4b">ヤ</i><span class="pm mk-x">×</span></span>
+          <span class="pill"><i class="av" style="background:#5da87e">て</i><span class="pm mk-o">○</span></span>
+          <span class="pill"><i class="av" style="background:#8d7cc2">ケ</i><span class="pm mk-x">×</span></span>
+          <span class="pill"><i class="av" style="background:#d06a93">ミ</i><span class="pm mk-o">○</span></span>
+          <span class="pill"><i class="av" style="background:#4b96a5">ヒ</i><span class="pm mk-o">○</span></span>
+          <span class="pill"><i class="av" style="background:#c2ab5d">ヨ</i><span class="pm mk-x">×</span></span>
+          <span class="pill"><i class="av" style="background:#c2704f">ア</i><span class="pm mk-x">×</span></span>
+          <span class="pill"><i class="av" style="background:#7ba05b">め</i><span class="pm mk-n">…</span></span>
+        </div>
+        <div class="answers"><div class="abtn">○</div><div class="abtn">△</div><div class="abtn">×</div></div>
+      </div>
+      <div class="callout">タップ中：ヤギさん → ×（行けません）</div>
+    </div>
+  </div>
+</div>
+
+<!-- 案4 -->
+<div class="case">
+  <h2>案4：人ごとの行レイアウト</h2>
+  <p class="desc">画面の組み方ごと変える。左に名前を固定して、日付ごとに○△×を並べる表にする。人数・日数が多くても名前が常に見える。</p>
+  <div class="phone">
+    <div class="card">
+      <table class="ptable">
+        <tr><th class="nm">参加者</th><th>12/8（火）<br>11:00〜15:00</th><th>12/9（水）<br>11:00〜15:00</th></tr>
+        <tr><td class="nm"><i class="av">ユ</i>ユウキ</td><td class="mk-o">○</td><td class="mk-o">○</td></tr>
+        <tr><td class="nm"><i class="av">ヤ</i>ヤギさん</td><td class="mk-x">×</td><td class="mk-o">○</td></tr>
+        <tr><td class="nm"><i class="av">て</i>てつろー</td><td class="mk-o">○</td><td class="mk-o">○</td></tr>
+        <tr><td class="nm"><i class="av">ケ</i>ケンイチさん</td><td class="mk-x">×</td><td class="mk-t">△</td></tr>
+        <tr><td class="nm"><i class="av">ミ</i>ミナ</td><td class="mk-o">○</td><td class="mk-o">○</td></tr>
+        <tr><td class="nm"><i class="av">ヒ</i>ヒデさん</td><td class="mk-o">○</td><td class="mk-o">○</td></tr>
+        <tr><td class="nm"><i class="av">ヨ</i>ヨシさん</td><td class="mk-x">×</td><td class="mk-o">○</td></tr>
+        <tr><td class="nm"><i class="av">ア</i>アッキー</td><td class="mk-x">×</td><td class="mk-o">○</td></tr>
+        <tr><td class="nm"><i class="av">め</i>めしあぴ</td><td class="mk-n">…</td><td class="mk-n">…</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 案5 -->
+<div class="case">
+  <h2>案5：名前キャプション付きタイル</h2>
+  <p class="desc">1人1タイルにして、アバターの下に名前を小さく常時表示。回答はアバター右下のバッジに。写真アイコン風で一覧性が高い。</p>
+  <div class="phone">
+    <div class="date">12/8（火）</div>
+    <div class="card">
+      <div class="slot">11:00〜15:00</div>
+      <div class="row">
+        <div class="tiles">
+          <div class="tile"><i class="av" style="background:#173a5e">ユ</i><span class="badge mk-o">○</span><div class="tn">ユウキ</div></div>
+          <div class="tile"><i class="av" style="background:#7a4a21">ヤ</i><span class="badge mk-x">×</span><div class="tn">ヤギさん</div></div>
+          <div class="tile"><i class="av" style="background:#2e6e4e">て</i><span class="badge mk-o">○</span><div class="tn">てつろー</div></div>
+          <div class="tile"><i class="av" style="background:#5b4a8a">ケ</i><span class="badge mk-x">×</span><div class="tn">ケンイチさん</div></div>
+          <div class="tile"><i class="av" style="background:#a03d63">ミ</i><span class="badge mk-o">○</span><div class="tn">ミナ</div></div>
+          <div class="tile"><i class="av" style="background:#20606e">ヒ</i><span class="badge mk-o">○</span><div class="tn">ヒデさん</div></div>
+          <div class="tile"><i class="av" style="background:#8a6d1f">ヨ</i><span class="badge mk-x">×</span><div class="tn">ヨシさん</div></div>
+          <div class="tile"><i class="av" style="background:#94402a">ア</i><span class="badge mk-x">×</span><div class="tn">アッキー</div></div>
+          <div class="tile"><i class="av" style="background:#3f6212">め</i><span class="badge mk-n">…</span><div class="tn">めしあぴ</div></div>
+        </div>
+        <div class="answers"><div class="abtn">○</div><div class="abtn">△</div><div class="abtn">×</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="foot">名前は例です（ユウキの周りの人で再現）。番号で選んでください。</p>
+</body>
+</html>
