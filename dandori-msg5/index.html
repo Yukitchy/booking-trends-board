@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>だんどりー メッセージ履歴の見せ方 5案</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#efe7d6; color:#2b2118; font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
+  header { padding:22px 18px 4px; max-width:520px; margin:0 auto; }
+  h1 { font-size:19px; margin:0 0 6px; }
+  header p { font-size:13px; color:#6b5d4a; margin:0; line-height:1.6; }
+  .wrap { max-width:520px; margin:0 auto; padding:14px 14px 40px; display:flex; flex-direction:column; gap:26px; }
+  .plan { background:#fbf7ee; border-radius:16px; padding:14px 12px 16px; box-shadow:0 1px 4px rgba(90,70,40,.12); }
+  .plan h2 { font-size:15.5px; margin:2px 4px 4px; }
+  .plan h2 .no { display:inline-block; background:#e8912d; color:#fff; border-radius:7px; padding:1px 8px; margin-right:7px; font-size:13.5px; }
+  .plan .desc { font-size:12.5px; color:#6b5d4a; margin:0 4px 12px; line-height:1.6; }
+  /* メッセージ履歴カード（実物の形） */
+  .card { background:#fff; border:1.5px solid #f0c98a; border-radius:14px; padding:12px; }
+  .card .chead { display:flex; align-items:center; gap:8px; margin-bottom:2px; }
+  .card .chead .ic { width:26px; height:26px; border-radius:8px; background:#f7ead2; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  .card .chead b { font-size:15px; }
+  .card .csub { font-size:11.5px; color:#8a7a63; margin:0 0 10px 34px; }
+  .day { text-align:center; margin:12px 0 8px; }
+  .day span { background:#e9e2d2; color:#6b5d4a; font-size:11px; font-weight:700; border-radius:999px; padding:2px 12px; }
+  .msg { max-width:88%; border-radius:12px; padding:9px 11px; font-size:13px; line-height:1.65; }
+  .msg.in { background:#fff; border:1px solid #ddd3bf; border-bottom-left-radius:4px; }
+  .msg.out { background:#2e2a26; color:#fff; margin-left:auto; border-bottom-right-radius:4px; }
+  .meta { font-size:10.5px; color:#9a8a70; margin:3px 2px 10px; }
+  .meta.r { text-align:right; }
+  .orig { margin-top:8px; border-top:1px dashed #d8cbae; padding-top:7px; font-size:12px; color:#5d5142; line-height:1.6; }
+  .msg.out .orig { border-top-color:#5a534b; color:#cfc8bd; }
+  .orig .tag { font-size:10px; font-weight:700; color:#b07a24; letter-spacing:.06em; }
+  .tbtn { display:inline-block; margin-top:7px; font-size:11.5px; font-weight:700; color:#c87f1d; background:#fdf3e0; border:1px solid #eec27f; border-radius:999px; padding:3px 11px; }
+  /* 案2 全体切替タブ */
+  .tabs { display:flex; background:#f0e7d3; border-radius:999px; padding:3px; margin:0 0 12px; }
+  .tabs span { flex:1; text-align:center; font-size:12.5px; font-weight:700; padding:6px 0; border-radius:999px; color:#8a7a63; }
+  .tabs span.on { background:#fff; color:#2b2118; box-shadow:0 1px 3px rgba(90,70,40,.18); }
+  /* 案3 フリップ */
+  .badge { display:inline-block; font-size:9.5px; font-weight:800; letter-spacing:.05em; border-radius:5px; padding:1px 6px; margin-bottom:5px; }
+  .badge.jp { background:#fdeeda; color:#b07a24; }
+  .badge.en { background:#e3e9f2; color:#476788; }
+  .flip-hint { font-size:10.5px; color:#b3a284; margin-top:6px; }
+  /* 案4 2段常時表示 */
+  .msg .en-small { margin-top:7px; border-top:1px dashed #d8cbae; padding-top:6px; font-size:11px; color:#9a8a70; line-height:1.55; }
+  .msg.out .en-small { border-top-color:#5a534b; color:#a89f92; }
+  /* 案5 リスト式 */
+  .row { border-top:1px solid #eee3cd; padding:10px 2px; }
+  .row:first-of-type { border-top:none; }
+  .row .rhead { display:flex; align-items:baseline; gap:7px; font-size:11px; color:#9a8a70; margin-bottom:4px; flex-wrap:wrap; }
+  .row .rhead .who { font-weight:800; color:#6b5d4a; }
+  .row .rbody { font-size:13px; line-height:1.65; }
+  .row .obtn { margin-left:auto; font-size:11px; font-weight:700; color:#c87f1d; background:#fdf3e0; border:1px solid #eec27f; border-radius:999px; padding:2px 10px; flex:none; }
+  .row .orig { border-top:none; background:#faf5ea; border-radius:8px; padding:8px 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>だんどりー メッセージ履歴の見せ方 5案</h1>
+  <p>基本は日本語訳で表示して、原文（英語）はボタンで見られるようにする5案。題材は Curtis Pelletier さんの実際のやりとり4件（訳文は表示例）。</p>
+</header>
+<div class="wrap">
+
+  <!-- 案1 -->
+  <section class="plan">
+    <h2><span class="no">案1</span>吹き出し＋「原文を見る」ボタン</h2>
+    <p class="desc">今の吹き出しの形のまま、中身を日本語訳に。各吹き出しの下のボタンで、その文だけ原文が開く。1件目の原文を開いた状態。</p>
+    <div class="card">
+      <div class="chead"><span class="ic">💬</span><b>メッセージ履歴</b></div>
+      <p class="csub">やりとり 4件 ／ 基本は日本語訳</p>
+      <div class="day"><span>2026-10-12</span></div>
+      <div class="msg in">サイトからの問い合わせです。Perry F Pelletier さん（メール：drpfp1960@me.com）。秋葉原ツアー 1/11〜15 で検討中。
+        <div class="orig"><span class="tag">原文</span><br>[Site inquiry] Perry F Pelletier / Name: Perry F Pelletier Email: drpfp1960@me.com Page: https://www…</div>
+      </div>
+      <div class="meta">サイト ・ 受信 02:28</div>
+      <div class="msg out">Perryさん、こんにちは。お問い合わせありがとうございます！ユウキです。</div>
+      <div class="meta r">メール ・ 送信 08:04</div>
+      <span class="tbtn">原文を見る</span>
+      <div class="day"><span>2026-10-13</span></div>
+      <div class="msg in">ユウキさん、早速の返信ありがとうございます。1月13日10時でお願いしたいです。</div>
+      <div class="meta">メール ・ 受信 00:03</div>
+      <span class="tbtn">原文を見る</span>
+      <div class="msg in">それと、Japan Local Experience のあなたの友人ヨシさんともやりとりをしています。</div>
+      <div class="meta">メール ・ 受信 00:19</div>
+      <span class="tbtn">原文を見る</span>
+    </div>
+  </section>
+
+  <!-- 案2 -->
+  <section class="plan">
+    <h2><span class="no">案2</span>カード全体の切替タブ</h2>
+    <p class="desc">カードの上に「日本語訳／原文」のタブ。全メッセージが一括で切り替わる。原文をまとめて読みたいときに速い。</p>
+    <div class="card">
+      <div class="chead"><span class="ic">💬</span><b>メッセージ履歴</b></div>
+      <p class="csub">やりとり 4件</p>
+      <div class="tabs"><span class="on">日本語訳</span><span>原文（英語）</span></div>
+      <div class="day"><span>2026-10-12</span></div>
+      <div class="msg in">サイトからの問い合わせです。Perry F Pelletier さん（メール：drpfp1960@me.com）。秋葉原ツアー 1/11〜15 で検討中。</div>
+      <div class="meta">サイト ・ 受信 02:28</div>
+      <div class="msg out">Perryさん、こんにちは。お問い合わせありがとうございます！ユウキです。</div>
+      <div class="meta r">メール ・ 送信 08:04</div>
+      <div class="day"><span>2026-10-13</span></div>
+      <div class="msg in">ユウキさん、早速の返信ありがとうございます。1月13日10時でお願いしたいです。</div>
+      <div class="meta">メール ・ 受信 00:03</div>
+      <div class="msg in">それと、Japan Local Experience のあなたの友人ヨシさんともやりとりをしています。</div>
+      <div class="meta">メール ・ 受信 00:19</div>
+    </div>
+  </section>
+
+  <!-- 案3 -->
+  <section class="plan">
+    <h2><span class="no">案3</span>吹き出しタップで訳↔原文フリップ</h2>
+    <p class="desc">ボタンは置かず、吹き出し自体をタップすると原文に切り替わる。左上の小さなバッジ（訳／EN）で今どっちか分かる。2件目が原文表示の状態。</p>
+    <div class="card">
+      <div class="chead"><span class="ic">💬</span><b>メッセージ履歴</b></div>
+      <p class="csub">やりとり 4件 ／ タップで原文</p>
+      <div class="day"><span>2026-10-12</span></div>
+      <div class="msg in"><span class="badge jp">訳</span><br>サイトからの問い合わせです。Perry F Pelletier さん（メール：drpfp1960@me.com）。秋葉原ツアー 1/11〜15 で検討中。<div class="flip-hint">タップで原文</div></div>
+      <div class="meta">サイト ・ 受信 02:28</div>
+      <div class="msg out"><span class="badge en">EN</span><br>Re: Your Akihabara tour inquiry (Jan 11-15) / Hi Perry-san, Thanks for your inquiry! It's Yuuki,<div class="flip-hint">タップで日本語訳</div></div>
+      <div class="meta r">メール ・ 送信 08:04</div>
+      <div class="day"><span>2026-10-13</span></div>
+      <div class="msg in"><span class="badge jp">訳</span><br>ユウキさん、早速の返信ありがとうございます。1月13日10時でお願いしたいです。<div class="flip-hint">タップで原文</div></div>
+      <div class="meta">メール ・ 受信 00:03</div>
+      <div class="msg in"><span class="badge jp">訳</span><br>それと、Japan Local Experience のあなたの友人ヨシさんともやりとりをしています。<div class="flip-hint">タップで原文</div></div>
+      <div class="meta">メール ・ 受信 00:19</div>
+    </div>
+  </section>
+
+  <!-- 案4 -->
+  <section class="plan">
+    <h2><span class="no">案4</span>訳文メイン＋原文を小さく常時表示</h2>
+    <p class="desc">操作なしで両方見える。訳文を大きく、原文は下に小さく薄く。照らし合わせが一番速い代わりに、カードは縦に伸びる。</p>
+    <div class="card">
+      <div class="chead"><span class="ic">💬</span><b>メッセージ履歴</b></div>
+      <p class="csub">やりとり 4件</p>
+      <div class="day"><span>2026-10-12</span></div>
+      <div class="msg in">サイトからの問い合わせです。Perry F Pelletier さん（メール：drpfp1960@me.com）。秋葉原ツアー 1/11〜15 で検討中。
+        <div class="en-small">[Site inquiry] Perry F Pelletier / Name: Perry F Pelletier Email: drpfp1960@me.com Page: https://www…</div>
+      </div>
+      <div class="meta">サイト ・ 受信 02:28</div>
+      <div class="msg out">Perryさん、こんにちは。お問い合わせありがとうございます！ユウキです。
+        <div class="en-small">Re: Your Akihabara tour inquiry (Jan 11-15) / Hi Perry-san, Thanks for your inquiry! It's Yuuki,</div>
+      </div>
+      <div class="meta r">メール ・ 送信 08:04</div>
+      <div class="day"><span>2026-10-13</span></div>
+      <div class="msg in">ユウキさん、早速の返信ありがとうございます。1月13日10時でお願いしたいです。
+        <div class="en-small">Re: Your Akihabara tour inquiry (Jan 11-15) / Hi Yuuki. Thanks for your prompt reply. The Jan13@10am</div>
+      </div>
+      <div class="meta">メール ・ 受信 00:03</div>
+      <div class="msg in">それと、Japan Local Experience のあなたの友人ヨシさんともやりとりをしています。
+        <div class="en-small">Re: Your Akihabara tour inquiry (Jan 11-15) / I am also working with your friend Yoshi from Japan Lo</div>
+      </div>
+      <div class="meta">メール ・ 受信 00:19</div>
+    </div>
+  </section>
+
+  <!-- 案5 -->
+  <section class="plan">
+    <h2><span class="no">案5</span>リスト式＋行ごとの「原文」ボタン</h2>
+    <p class="desc">吹き出しをやめて1件1行のリストに。日時と経路が左に揃って読みやすく、原文は行の右端ボタンでその行だけ開く。3件目の原文を開いた状態。</p>
+    <div class="card">
+      <div class="chead"><span class="ic">💬</span><b>メッセージ履歴</b></div>
+      <p class="csub">やりとり 4件 ／ 基本は日本語訳</p>
+      <div class="row">
+        <div class="rhead"><span>2026-10-12 02:28</span><span class="who">サイト ・ 受信</span><span class="obtn">原文</span></div>
+        <div class="rbody">サイトからの問い合わせです。Perry F Pelletier さん（メール：drpfp1960@me.com）。秋葉原ツアー 1/11〜15 で検討中。</div>
+      </div>
+      <div class="row">
+        <div class="rhead"><span>2026-10-12 08:04</span><span class="who">メール ・ 送信（ユウキ）</span><span class="obtn">原文</span></div>
+        <div class="rbody">Perryさん、こんにちは。お問い合わせありがとうございます！ユウキです。</div>
+      </div>
+      <div class="row">
+        <div class="rhead"><span>2026-10-13 00:03</span><span class="who">メール ・ 受信</span><span class="obtn">閉じる</span></div>
+        <div class="rbody">ユウキさん、早速の返信ありがとうございます。1月13日10時でお願いしたいです。</div>
+        <div class="orig"><span class="tag">原文</span><br>Re: Your Akihabara tour inquiry (Jan 11-15) / Hi Yuuki. Thanks for your prompt reply. The Jan13@10am</div>
+      </div>
+      <div class="row">
+        <div class="rhead"><span>2026-10-13 00:19</span><span class="who">メール ・ 受信</span><span class="obtn">原文</span></div>
+        <div class="rbody">それと、Japan Local Experience のあなたの友人ヨシさんともやりとりをしています。</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
