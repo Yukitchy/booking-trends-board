@@ -1,290 +1,196 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ヤドン ホーム</title>
+<meta name="description" content="Echo横向き用のヤドンのホーム画面。予定・判断待ち・食べメモ・天気・ツアー・メモをタップで切り替えるやぁん。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ヤドン ホーム（Echo横向き）">
+<meta property="og:description" content="予定・判断待ち・食べメモ・天気・ツアー・メモをタップで切り替える、ヤドンのホーム画面やぁん。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/echo-yadon/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/echo-yadon/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b2530">
 <style>
 :root{
-  --ink:#2b2540;            /* 文字：夜空寄りの紫紺 */
-  --sub:#5f5878;
-  --pink:#e2799b;           /* 主役：ヤドンの桃 */
-  --cream:#f6e2a8;          /* 補助：ヤドンの口元 */
-  --glass:rgba(255,253,250,.46);
-  --glass-strong:rgba(255,253,250,.74);
-  --hl:rgba(255,255,255,.7);
-  --ease:cubic-bezier(.22,1,.36,1);
-  --spring:cubic-bezier(.34,1.56,.64,1);
+  /* ステージ */
+  --stage-w:960px; --stage-h:480px; --half:480px;
+  /* 左カラム：内容四角とアイコン群で共有（ピクセル単位で完全一致） */
+  --col-x:32px; --col-w:416px;
+  /* 縦の割り付け：上下余白32 / 四角208 / 間16 / グリッド192(88+16+88) */
+  --pad:32px; --gap:16px;
+  --box-h:208px;
+  --tile-h:88px;
+  --grid-h:calc(var(--tile-h) * 2 + var(--gap));
+  --radius:16px;
+  /* 色 */
+  --ink:#3a3340; --ink-soft:#7a6f80; --line:#e7dccb;
+  --panel-a:#fbf6ee; --panel-b:#f2e8d8;
+  --card:#ffffff; --accent:#d9687f; --accent-soft:#fbe7ec;
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#dfe2ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#2b2530}
 body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Roboto,sans-serif;
-  color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
-/* レターボックス部分：同じ絵をぼかして敷く */
-body::before{content:"";position:fixed;inset:-40px;background:url(bg.jpg) center/cover;filter:blur(28px) saturate(1.1);opacity:.85}
-button,a{font:inherit;color:inherit;text-decoration:none;border:0;background:none;cursor:pointer}
-.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.num{font-variant-numeric:tabular-nums}
+  color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 
-/* ===== 960×480 固定ステージ（JSで等比スケール） ===== */
-#stage{position:fixed;left:0;top:0;width:960px;height:480px;transform-origin:0 0;overflow:hidden;
-  background:url(bg.jpg) 0 0/960px 480px no-repeat}
-.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
-  box-shadow:inset 0 0 0 1px var(--hl)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .glass{background:rgba(255,253,250,.82)}
-}
+/* 960x480固定ステージ → JSで等比スケール・中央配置 */
+#stage{position:absolute;left:50%;top:50%;width:var(--stage-w);height:var(--stage-h);
+  transform-origin:0 0;transform:translate(-50%,-50%);overflow:hidden;border-radius:0;
+  background:var(--panel-a)}
 
-/* 左カラム：x32〜436（幅404）。ドックと幅を揃える */
-#home{position:absolute;left:32px;top:28px;width:404px;height:310px;display:flex;flex-direction:column;
-  transition:opacity .3s var(--ease),transform .3s var(--ease)}
-body.open #home{opacity:0;transform:translateY(-8px);pointer-events:none}
-#clockBtn{display:block;text-align:left;align-self:flex-start}
-#clock{display:block;font-size:132px;font-weight:300;line-height:1;letter-spacing:-.045em;margin-left:-.055em;color:var(--ink)}
-#date{display:block;font-size:21px;font-weight:600;color:var(--sub);margin-top:6px;letter-spacing:.04em}
+/* 左半分：1枚のパネル（単一グラデーション、途中で切り替えない） */
+.panel{position:absolute;left:0;top:0;width:var(--half);height:var(--stage-h);
+  background:linear-gradient(180deg,var(--panel-a) 0%,var(--panel-b) 100%)}
 
-#wcard{margin-top:auto;height:96px;border-radius:24px;padding:0 20px 0 18px;display:flex;align-items:center;gap:16px;text-align:left;
-  transition:transform .12s var(--ease)}
-#wcard:active{transform:scale(.98)}
-#wcard .wic{width:48px;height:48px;stroke-width:1.6}
-#wtemp{font-size:44px;font-weight:300;letter-spacing:-.03em;line-height:1}
-#wtext{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-#wtext b{font-size:17px;font-weight:700}
-#wtext span{font-size:14px;color:var(--sub);font-weight:600}
-#wcard .chev{width:20px;height:20px;color:var(--sub)}
+/* 左上：内容四角 */
+.box{position:absolute;left:var(--col-x);top:var(--pad);width:var(--col-w);height:var(--box-h);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 24px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(58,51,64,.06)}
+.box-head{display:flex;align-items:center;gap:10px;height:28px;flex:none}
+.box-head .ico{width:24px;height:24px;color:var(--accent);flex:none}
+.box-title{font-size:20px;font-weight:700;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.sample{flex:none;display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 8px;
+  border-radius:10px;background:#f3efe9;color:var(--ink-soft);font-size:11px;line-height:1;letter-spacing:.02em}
+.box-body{margin-top:14px;list-style:none;display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+.box-body li{font-size:17px;line-height:1.5;display:flex;gap:10px;align-items:baseline}
+.box-body li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);transform:translateY(-3px)}
+.box-foot{flex:none;font-size:11px;color:var(--ink-soft);line-height:16px;text-align:right}
+.box-body,.box-head{transition:opacity .18s ease}
+.box.swap .box-body,.box.swap .box-head{opacity:0}
 
-/* 下部ドック：x32〜436 / y354〜448 */
-#dock{position:absolute;left:32px;bottom:32px;width:404px;height:94px;border-radius:30px;padding:10px 12px;
-  display:flex;gap:4px;box-shadow:inset 0 0 0 1px var(--hl),0 10px 30px rgba(90,70,120,.14)}
-.dk{width:60px;display:flex;flex-direction:column;align-items:center;gap:6px}
-.dk i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.62);
-  transition:transform .12s var(--spring),background .2s,color .2s}
-.dk:active i{transform:scale(.9)}
-.dk span{font-size:13px;font-weight:700;line-height:16px;letter-spacing:.02em;white-space:nowrap}
-.dk.on i{background:var(--pink);color:#fff}
+/* 左下：アイコン群 3列x2行・等間隔 */
+.grid{position:absolute;left:var(--col-x);top:calc(var(--stage-h) - var(--pad) - var(--grid-h));
+  width:var(--col-w);height:var(--grid-h);display:grid;
+  grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,var(--tile-h));gap:var(--gap)}
+.tile{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);
+  color:var(--ink);font:inherit;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  transition:background .15s ease,color .15s ease,border-color .15s ease,transform .1s ease}
+.tile svg{width:30px;height:30px;display:block}
+.tile span{display:block;font-size:14px;font-weight:600;line-height:1;text-align:center}
+.tile:active{transform:scale(.97)}
+.tile[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tile:focus-visible{outline:3px solid rgba(217,104,127,.45);outline-offset:2px}
 
-/* ヤドンの吹き出し（右側は背景を主役に） */
-#bubble{position:absolute;left:596px;top:192px;height:40px;padding:0 16px;border-radius:20px;display:flex;align-items:center;
-  font-size:15px;font-weight:700;white-space:nowrap;animation:pop .6s var(--ease) .3s both}
-#bubble::after{content:"";position:absolute;left:28px;bottom:-6px;width:12px;height:12px;transform:rotate(45deg);
-  background:rgba(255,253,250,.6);border-radius:0 0 3px 0}
-@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+/* 右半分：ヤドン背景 */
+.scene{position:absolute;left:var(--half);top:0;width:var(--half);height:var(--stage-h);overflow:hidden}
+.scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 88%}
 
-/* タイマー稼働中ピル（右上） */
-#tpill{position:absolute;right:32px;top:32px;height:48px;padding:0 20px 0 16px;border-radius:24px;display:none;align-items:center;gap:10px;
-  font-size:22px;font-weight:600}
-#tpill.show{display:flex;animation:pop .4s var(--ease) both}
-#tpill.done{background:var(--pink);color:#fff;box-shadow:none}
+/* 右上：日時ピル */
+.clock{position:absolute;top:var(--pad);right:var(--pad);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:184px;height:72px;padding:0 20px;border-radius:36px;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.8);box-shadow:0 2px 10px rgba(40,60,80,.12)}
+.clock-date{font-size:14px;font-weight:600;line-height:18px;color:var(--ink-soft);letter-spacing:.02em}
+.clock-time{font-size:30px;font-weight:700;line-height:36px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div id="stage" role="application" aria-label="ヤドン ホーム">
+  <div class="panel"></div>
 
-/* パネル：左カラムの位置に開く（ドックはタブとして残す） */
-#panel{position:absolute;left:32px;top:32px;width:404px;height:306px;border-radius:28px;padding:18px 20px 20px;display:none;flex-direction:column;
-  background:var(--glass-strong)}
-body.open #panel{display:flex;animation:pin .35s var(--ease) both}
-@keyframes pin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.ph{display:flex;align-items:center;justify-content:space-between;height:40px;margin-bottom:14px}
-.ph h2{font-size:22px;font-weight:800;letter-spacing:.02em}
-.ph small{display:block;font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.12em;margin-bottom:1px}
-#close{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(43,37,64,.07)}
-#close:active{transform:scale(.92)}
-#pb{flex:1;min-height:0;display:flex;flex-direction:column}
-#pb p{font-size:15px;color:var(--sub);font-weight:600;line-height:1.6}
+  <section class="box" id="box" aria-live="polite">
+    <div class="box-head">
+      <svg class="ico" id="boxIcon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <h1 class="box-title" id="boxTitle"></h1>
+      <span class="sample">サンプル</span>
+    </div>
+    <ul class="box-body" id="boxBody"></ul>
+    <p class="box-foot">※表示はサンプルです（実データ未連携）</p>
+  </section>
 
-.row{display:flex;align-items:center;gap:14px;height:64px;padding:0 16px;border-radius:18px;background:rgba(255,255,255,.66);
-  font-size:18px;font-weight:700;transition:transform .12s var(--ease)}
-.row:active{transform:scale(.98)}
-.row+.row{margin-top:10px}
-.row .badge{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--cream)}
-.row .t{flex:1;display:flex;flex-direction:column;gap:2px}
-.row .t span{font-size:13px;color:var(--sub);font-weight:600}
-.row .go{width:20px;height:20px;color:var(--sub)}
-.note{margin-top:auto;display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;color:var(--sub)}
+  <nav class="grid" id="grid" role="tablist" aria-label="メニュー"></nav>
 
-/* 天気パネル */
-.wnow{display:flex;align-items:center;gap:16px;height:72px}
-.wnow .ic{width:60px;height:60px;stroke-width:1.5}
-.wnow .tp{font-size:60px;font-weight:300;letter-spacing:-.04em;line-height:1}
-.wnow .tx{display:flex;flex-direction:column;gap:3px;font-size:14px;font-weight:600;color:var(--sub)}
-.wnow .tx b{font-size:18px;color:var(--ink)}
-.wdays{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.wd{height:104px;border-radius:18px;background:rgba(255,255,255,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.wd small{font-size:13px;font-weight:700;color:var(--sub)}
-.wd .ic{width:28px;height:28px}
-.wd b{font-size:15px}
-.wd span{font-size:13px;font-weight:600;color:var(--sub)}
+  <div class="scene"><img src="yadon-neon.png" alt="池でのんびりするヤドン"></div>
 
-/* カレンダーパネル */
-.cal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;text-align:center}
-.cal div{height:22px;line-height:22px;font-size:14px;font-weight:600}
-.cal .wk{font-size:13px;font-weight:700;color:var(--sub)}
-.cal .su{color:#c9506f}.cal .sa{color:#4f73b8}
-.cal .td span{display:inline-block;width:26px;height:22px;border-radius:11px;background:var(--pink);color:#fff}
-.pillbtn{margin-top:auto;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:8px;
-  background:var(--ink);color:#fff;font-size:15px;font-weight:700}
-.pillbtn .ic{width:18px;height:18px}
-.pillbtn:active{transform:scale(.98)}
-
-/* タイマーパネル */
-#td{font-size:84px;font-weight:300;letter-spacing:-.04em;line-height:1;margin-top:4px}
-#ts{font-size:15px;font-weight:600;color:var(--sub);margin-top:10px;height:22px}
-.tbtns{margin-top:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.tbtn{height:52px;border-radius:26px;background:rgba(255,255,255,.7);font-size:17px;font-weight:800;transition:transform .12s var(--spring)}
-.tbtn:active{transform:scale(.95)}
-.tbtn.pri{background:var(--pink);color:#fff}
-
-/* 縦向き：横にしてね */
-#rotate{position:fixed;inset:0;display:none;place-items:center;text-align:center;z-index:9}
-#rotate div{display:flex;flex-direction:column;align-items:center;gap:18px;padding:32px 36px;border-radius:28px}
-#rotate .ic{width:64px;height:64px;stroke-width:1.5;animation:turn 1.2s var(--ease) .4s both}
-#rotate b{font-size:20px}
-#rotate span{font-size:14px;color:var(--sub);font-weight:600}
-@keyframes turn{from{transform:rotate(0)}to{transform:rotate(-90deg)}}
-@media (orientation:portrait){#stage{display:none}#rotate{display:grid}}
-
-:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
- <symbol id="i-cloudsun" viewBox="0 0 24 24"><path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.95 12.65a4 4 0 0 0-5.93-4.13"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></symbol>
- <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
- <symbol id="i-fog" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24M16 17H7M17 21H9"/></symbol>
- <symbol id="i-rain" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24M16 14v6M8 14v6M12 16v6"/></symbol>
- <symbol id="i-snow" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01"/></symbol>
- <symbol id="i-storm" viewBox="0 0 24 24"><path d="M6 16.33A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.97M13 12l-3 5h4l-3 5"/></symbol>
- <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
- <symbol id="i-food" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
- <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
- <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
- <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
- <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
- <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
- <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
- <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
- <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
- <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
- <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
-</svg>
-
-<div id="stage">
-  <div id="home">
-    <button id="clockBtn" onclick="openPanel('cal')" aria-label="カレンダーを開く">
-      <span id="clock" class="num">--:--</span>
-      <span id="date"></span>
-    </button>
-    <button id="wcard" class="glass" onclick="openPanel('weather')" aria-label="天気をくわしく">
-      <svg class="ic wic" id="wicon"><use href="#i-cloudsun"/></svg>
-      <span id="wtemp" class="num">--°</span>
-      <span id="wtext"><b>住吉</b><span>読み込み中…</span></span>
-      <svg class="ic chev"><use href="#i-chev"/></svg>
-    </button>
+  <div class="clock" aria-label="現在日時">
+    <div class="clock-date" id="clockDate">--月--日(-)</div>
+    <div class="clock-time" id="clockTime">--:--:--</div>
   </div>
-
-  <div id="panel" class="glass" role="dialog" aria-modal="false">
-    <div class="ph"><div><small id="pe"></small><h2 id="pt"></h2></div>
-      <button id="close" onclick="closePanel()" aria-label="閉じる"><svg class="ic"><use href="#i-x"/></svg></button></div>
-    <div id="pb"></div>
-  </div>
-
-  <nav id="dock" class="glass">
-    <button class="dk" data-k="weather" onclick="openPanel('weather')"><i><svg class="ic"><use href="#i-cloudsun"/></svg></i><span>天気</span></button>
-    <button class="dk" data-k="cal" onclick="openPanel('cal')"><i><svg class="ic"><use href="#i-cal"/></svg></i><span>予定</span></button>
-    <a class="dk" href="https://yukitchy.github.io/booking-trends-board/tabememo/"><i><svg class="ic"><use href="#i-food"/></svg></i><span>食べメモ</span></a>
-    <button class="dk" data-k="tour" onclick="openPanel('tour')"><i><svg class="ic"><use href="#i-pin"/></svg></i><span>ツアー</span></button>
-    <button class="dk" data-k="timer" onclick="openPanel('timer')"><i><svg class="ic"><use href="#i-timer"/></svg></i><span>タイマー</span></button>
-    <button class="dk" data-k="music" onclick="openPanel('music')"><i><svg class="ic"><use href="#i-music"/></svg></i><span>音楽</span></button>
-  </nav>
-
-  <div id="bubble" class="glass">やぁん</div>
-  <button id="tpill" class="glass" onclick="openPanel('timer')"><svg class="ic"><use href="#i-timer"/></svg><span id="tpt" class="num">25:00</span></button>
 </div>
 
-<div id="rotate"><div class="glass"><svg class="ic"><use href="#i-phone"/></svg><b>横にしてね</b><span>ヤドンは横向きでくつろぎます</span></div></div>
-
 <script>
-const $=s=>document.querySelector(s);
-const stage=$('#stage'),panel=$('#panel'),pt=$('#pt'),pe=$('#pe'),pb=$('#pb');
-const ic=(n,c)=>`<svg class="ic ${c||''}"><use href="#i-${n}"/></svg>`;
-const pad=n=>String(n).padStart(2,'0');
-const WD='日月火水木金土';
+(function(){
+  // 線画アイコン（stroke=currentColor）
+  var S='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  var ICONS={
+    plan:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5" '+S+'/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h3M13.5 13h3M7.5 16.5h3" '+S+'/>',
+    wait:'<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4.5 8 5 8 8.5s-8 4-8 8.5M16 3.5c0 4.5-8 5-8 8.5s8 4 8 8.5" '+S+'/>',
+    food:'<path d="M3.5 12h17a8.5 8.5 0 0 1-17 0zM9 20.5h6M14 3.5 9.5 10M18.5 4.5 12.5 10" '+S+'/>',
+    weather:'<circle cx="9" cy="8.5" r="3" '+S+'/><path d="M9 2.5v1.2M3 8.5h1.2M4.8 4.3l.9.9M13.2 4.3l-.9.9M8 20h9a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 8 20z" '+S+'/>',
+    tour:'<path d="M5.5 21V3.5M5.5 4.5h12l-2.5 4 2.5 4h-12" '+S+'/>',
+    memo:'<path d="M14.5 4.5l5 5L9 20H4v-5L14.5 4.5zM12.5 6.5l5 5" '+S+'/>'
+  };
+  var ITEMS=[
+    {id:'plan',label:'予定',title:'今日の予定やぁん',lines:['10:00 オンラインレッスンやぁん','14:00 秋葉原ツアーやぁん','夜はゆっくりするやぁん']},
+    {id:'wait',label:'判断待ち',title:'判断待ちが2件やぁん',lines:['ゲストへの返信文、見てほしいやぁん','OGP候補、どれにするか決めてやぁん']},
+    {id:'food',label:'食べメモ',title:'食べメモやぁん',lines:['お昼はしあわせセットやったやぁん','次はカレー屋さん行きたいやぁん']},
+    {id:'weather',label:'天気',title:'今日の天気やぁん',lines:['晴れのち くもり やぁん','最高 12℃ ／ 最低 4℃ やぁん','上着もっていくやぁん']},
+    {id:'tour',label:'ツアー',title:'次のツアーやぁん',lines:['14:00 秋葉原 2名やぁん','集合はUDX前やぁん','前後1時間は空けとくやぁん']},
+    {id:'memo',label:'メモ',title:'メモやぁん',lines:['電池を買うやぁん','しっぽで釣りするのは週末やぁん']}
+  ];
 
-/* 960×480 を画面に等比フィット（整数pxで配置） */
-function fit(){const W=innerWidth,H=innerHeight,s=Math.min(W/960,H/480);
-  stage.style.transform=`translate(${Math.round((W-960*s)/2)}px,${Math.round((H-480*s)/2)}px) scale(${s})`;}
-addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));fit();
+  var grid=document.getElementById('grid');
+  var box=document.getElementById('box');
+  var boxIcon=document.getElementById('boxIcon');
+  var boxTitle=document.getElementById('boxTitle');
+  var boxBody=document.getElementById('boxBody');
+  var tiles=[];
 
-/* 時計 */
-function tick(){const d=new Date(),h=d.getHours();
-  $('#clock').textContent=pad(h)+':'+pad(d.getMinutes());
-  $('#date').textContent=`${d.getMonth()+1}月${d.getDate()}日 ${WD[d.getDay()]}曜日`;
-  $('#bubble').textContent=h>=5&&h<10?'おはようやぁん':h>=10&&h<17?'こんにちはやぁん':'こんばんはやぁん';}
-tick();setInterval(tick,1000);
+  ITEMS.forEach(function(it,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='tile';b.setAttribute('role','tab');
+    b.setAttribute('aria-selected','false');b.dataset.i=i;
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[it.id]+'</svg><span>'+it.label+'</span>';
+    b.addEventListener('click',function(){select(i)});
+    grid.appendChild(b);tiles.push(b);
+  });
 
-/* 天気（open-meteo 住吉） */
-let wx=null,wxAt=0;
-function wcode(c){
-  if(c<=1)return['晴れ','sun'];if(c===2)return['晴れ時々くもり','cloudsun'];if(c===3)return['くもり','cloud'];
-  if(c===45||c===48)return['霧','fog'];if(c>=51&&c<=57)return['霧雨','rain'];if(c>=61&&c<=67)return['雨','rain'];
-  if(c>=71&&c<=77)return['雪','snow'];if(c>=80&&c<=82)return['にわか雨','rain'];if(c===85||c===86)return['にわか雪','snow'];
-  if(c>=95)return['雷雨','storm'];return['—','cloud'];}
-const r=v=>Math.round(v);
-function loadWx(){
-  return fetch('https://api.open-meteo.com/v1/forecast?latitude=35.71&longitude=139.81&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=4')
-  .then(x=>x.json()).then(j=>{wx=j;wxAt=Date.now();renderCard();if(cur==='weather')openPanel('weather',true);})
-  .catch(()=>{$('#wtext span').textContent='天気取れなかったやぁん';if(cur==='weather'&&!wx)pb.innerHTML='<p>天気取れなかったやぁん</p>';});}
-function renderCard(){const c=wx.current,d=wx.daily,[lb,icn]=wcode(c.weather_code);
-  $('#wicon').innerHTML=`<use href="#i-${icn}"/>`;$('#wtemp').textContent=r(c.temperature_2m)+'°';
-  $('#wtext').innerHTML=`<b>住吉 ${lb}</b><span class="num">最高${r(d.temperature_2m_max[0])}° 最低${r(d.temperature_2m_min[0])}° ・ 降水${d.precipitation_probability_max[0]}%</span>`;}
-loadWx();setInterval(loadWx,30*60000);
+  var cur=-1;
+  function render(i){
+    var it=ITEMS[i];
+    boxIcon.innerHTML=ICONS[it.id];
+    boxTitle.textContent=it.title;
+    boxBody.innerHTML='';
+    it.lines.forEach(function(t){var li=document.createElement('li');li.textContent=t;boxBody.appendChild(li)});
+  }
+  function select(i){
+    if(i===cur)return;
+    tiles.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false')});
+    if(cur<0){render(i);cur=i;return}
+    cur=i;box.classList.add('swap');
+    setTimeout(function(){render(i);box.classList.remove('swap')},180);
+  }
+  select(0);
 
-/* タイマー（終了時刻基準でずれない） */
-let tEnd=0,tInt=null,tSel=25,tDone=false,actx=null;
-const fmt=s=>pad(Math.floor(s/60))+':'+pad(s%60);
-function renderT(s){const td=$('#td'),ts=$('#ts');
-  if(td)td.textContent=tDone?'おわり':fmt(s);
-  if(ts)ts.textContent=tDone?'おわりやぁん！おつかれさま':tInt?`${tSel}分タイマー進行中`:'時間を選んでスタート';
-  const p=$('#tpill');p.classList.toggle('show',!!tInt||tDone);p.classList.toggle('done',tDone);
-  $('#tpt').textContent=tDone?'おわりやぁん！':fmt(s);}
-function startT(m){tSel=m;tDone=false;tEnd=Date.now()+m*60000;clearInterval(tInt);tInt=setInterval(tStep,250);tStep();
-  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();}catch(e){}}
-function stopT(){clearInterval(tInt);tInt=null;tDone=false;renderT(tSel*60);}
-function tStep(){const left=Math.max(0,Math.ceil((tEnd-Date.now())/1000));
-  if(left<=0){clearInterval(tInt);tInt=null;tDone=true;chime();}renderT(left);}
-function chime(){if(!actx)return;const t=actx.currentTime;
-  [0,.35,.7].forEach((o,i)=>{const g=actx.createGain(),v=actx.createOscillator();v.type='sine';v.frequency.value=[880,988,1175][i];
-    g.gain.setValueAtTime(.0001,t+o);g.gain.exponentialRampToValueAtTime(.4,t+o+.02);g.gain.exponentialRampToValueAtTime(.0001,t+o+.6);
-    v.connect(g).connect(actx.destination);v.start(t+o);v.stop(t+o+.65);});}
+  // 時計（実時刻・1秒更新）
+  var W=['日','月','火','水','木','金','土'];
+  var dEl=document.getElementById('clockDate'),tEl=document.getElementById('clockTime');
+  function p(n){return(n<10?'0':'')+n}
+  var TZF=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
+  var WI={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  function tick(){
+    var t={};TZF.formatToParts(new Date()).forEach(function(x){t[x.type]=x.value});
+    dEl.textContent=t.year+'年'+(+t.month)+'月'+(+t.day)+'日('+W[WI[t.weekday]]+')';
+    tEl.textContent=p(+t.hour)+':'+p(+t.minute)+':'+p(+t.second);
+  }
+  tick();
+  setTimeout(function(){tick();setInterval(tick,1000)},1000-(Date.now()%1000));
 
-/* パネル */
-let cur=null;
-function closePanel(){cur=null;document.body.classList.remove('open');setDock();
-  if(tDone){tDone=false;renderT(tSel*60);}}
-function setDock(){document.querySelectorAll('.dk[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===cur));}
-function openPanel(k,refresh){
-  if(cur===k&&!refresh){closePanel();return;}
-  cur=k;document.body.classList.add('open');setDock();
-  if(k==='weather'){pe.textContent='WEATHER';pt.textContent='住吉の天気';
-    if(!wx){pb.innerHTML='<p>読み込み中…</p>';loadWx();return;}
-    if(Date.now()-wxAt>10*60000)loadWx();
-    const c=wx.current,d=wx.daily,[lb,icn]=wcode(c.weather_code);
-    const day=i=>i===1?'明日':i===2?'明後日':WD[new Date(d.time[i]+'T00:00').getDay()]+'曜';
-    pb.innerHTML=`<div class="wnow">${ic(icn)}<span class="tp num">${r(c.temperature_2m)}°</span>
-      <span class="tx"><b>${lb}</b><span class="num">最高${r(d.temperature_2m_max[0])}° / 最低${r(d.temperature_2m_min[0])}°</span><span class="num">降水確率 ${d.precipitation_probability_max[0]}%</span></span></div>
-      <div class="wdays">${[1,2,3].map(i=>`<div class="wd"><small>${day(i)}</small>${ic(wcode(d.weather_code[i])[1])}
-        <b class="num">${r(d.temperature_2m_max[i])}° / ${r(d.temperature_2m_min[i])}°</b><span class="num">降水${d.precipitation_probability_max[i]}%</span></div>`).join('')}</div>`;}
-  if(k==='cal'){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
-    pe.textContent='CALENDAR';pt.textContent=`${y}年${m+1}月`;
-    let h=[...WD].map((w,i)=>`<div class="wk ${i===0?'su':i===6?'sa':''}">${w}</div>`).join('');
-    for(let i=0;i<first;i++)h+='<div></div>';
-    for(let dd=1;dd<=days;dd++){const w=(first+dd-1)%7;
-      h+=`<div class="num ${w===0?'su':w===6?'sa':''} ${dd===n.getDate()?'td':''}"><span>${dd}</span></div>`;}
-    pb.innerHTML=`<div class="cal">${h}</div><a class="pillbtn" href="https://calendar.google.com/calendar/u/0/r/day">今日の予定を開く${ic('out')}</a>`;}
-  if(k==='tour'){pe.textContent='TOUR';pt.textContent='ツアー';
-    pb.innerHTML=`<a class="row" href="https://yukitchy.github.io/mina-gettersauna-01/app/"><span class="badge">${ic('flame')}</span><span class="t">ゲッターザウナ<span>ツアーアプリを開く</span></span>${ic('chev','go')}</a>
-      <a class="row" href="https://yukitchy.github.io/booking-trends-board/wifi-map/"><span class="badge">${ic('wifi')}</span><span class="t">Wi-Fiマップ<span>近くのWi-Fiスポット</span></span>${ic('chev','go')}</a>`;}
-  if(k==='music'){pe.textContent='MUSIC';pt.textContent='音楽';
-    pb.innerHTML=`<a class="row" href="https://open.spotify.com/"><span class="badge">${ic('music')}</span><span class="t">Spotify<span>プレイヤーを開く</span></span>${ic('chev','go')}</a>
-      <div class="note">${ic('mic')}声でも「アレクサ、音楽かけて」やぁん</div>`;}
-  if(k==='timer'){pe.textContent='FOCUS TIMER';pt.textContent='タイマー';
-    pb.innerHTML=`<div id="td" class="num">25:00</div><div id="ts"></div>
-      <div class="tbtns"><button class="tbtn pri" onclick="startT(25)">25分</button><button class="tbtn" onclick="startT(5)">5分</button><button class="tbtn" onclick="stopT()">止める</button></div>`;
-    renderT(tInt?Math.max(0,Math.ceil((tEnd-Date.now())/1000)):tSel*60);}
-}
-</script></body></html>
+  // 等比スケール・中央配置（縦向きでも崩れない）
+  var stage=document.getElementById('stage');
+  function fit(){
+    var vw=window.innerWidth,vh=window.innerHeight;
+    var s=Math.min(vw/960,vh/480);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+    stage.style.transformOrigin='50% 50%';
+  }
+  fit();
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',function(){setTimeout(fit,200)});
+})();
+</script>
+</body>
+</html>
