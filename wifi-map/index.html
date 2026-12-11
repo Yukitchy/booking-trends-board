@@ -1209,25 +1209,60 @@ st.textContent = '下り ' + down + ' Mbps／上り ' + up + ' Mbps（簡易計�
 });
 });
 
-/* 写真ファイル → 長辺1200px・JPEG化した data URL（約300KB以下を目標に段階圧縮） */
+/* 写真 → localStorage に収まる小ささへ段階圧縮（目標 約135KB=dataURL 18万文字以下） */
+var PHOTO_MAX_LEN = 180000;
+function compressImage(img, sx, sy, sw, sh, maxLen){
+var steps = [[1000,0.78],[800,0.72],[640,0.66],[512,0.60],[400,0.54],[320,0.48],[240,0.42],[160,0.36]];
+var out = null;
+for (var i=0;i<steps.length;i++){
+var sc = Math.min(1, steps[i][0] / Math.max(sw, sh));
+var cv = document.createElement('canvas');
+cv.width = Math.max(1, Math.round(sw * sc)); cv.height = Math.max(1, Math.round(sh * sc));
+var ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+var cand = cv.toDataURL('image/jpeg', steps[i][1]);
+if (!out || cand.length < out.length) out = cand;
+if (out.length <= maxLen) break;
+}
+return out;
+}
+function shrinkDataUrl(dataUrl, maxLen, cb){
+if (!dataUrl || dataUrl.length <= maxLen) return cb(dataUrl);
+var img = new Image();
+img.onload = function(){ cb(compressImage(img, 0, 0, img.naturalWidth, img.naturalHeight, maxLen)); };
+img.onerror = function(){ cb(dataUrl); };
+img.src = dataUrl;
+}
+/* 保存できなければ、新しい写真→既存の大きい写真の順に自動で小さくして再試行する。
+   既存スポット自体は消さない。最終的に失敗したら呼び出し側で元に戻す。 */
+function saveMineWithShrink(priorityRec, cb, priorityDone){
+if (saveMine()) return cb(true);
+var target = priorityRec && priorityRec.photo ? Math.floor(priorityRec.photo.length * 0.55) : 0;
+if (!priorityDone && priorityRec && priorityRec.photo && priorityRec.photo.length > 50000){
+var beforeP = priorityRec.photo.length;
+return shrinkDataUrl(priorityRec.photo, Math.max(40000, target), function(smaller){
+if (smaller && smaller.length < beforeP){ priorityRec.photo = smaller; saveMineWithShrink(priorityRec, cb); }
+else saveMineWithShrink(priorityRec, cb, true);
+});
+}
+var biggest = null;
+mySpots.forEach(function(r){ if (r !== priorityRec && r.photo && r.photo.length > 70000 && (!biggest || r.photo.length > biggest.photo.length)) biggest = r; });
+if (biggest){
+var beforeB = biggest.photo.length;
+return shrinkDataUrl(biggest.photo, Math.max(50000, Math.floor(biggest.photo.length * 0.5)), function(smaller){
+if (smaller && smaller.length < beforeB){ biggest.photo = smaller; saveMineWithShrink(priorityRec, cb, priorityDone); }
+else cb(false);
+});
+}
+cb(false);
+}
 function processPhotoFile(file, cb){
 if (!file){ cb(null); return; }
 var url = URL.createObjectURL(file);
 var img = new Image();
 img.onload = function(){
-function render(scale, q){
-var cv = document.createElement('canvas');
-cv.width = Math.max(1, Math.round(img.naturalWidth * scale));
-cv.height = Math.max(1, Math.round(img.naturalHeight * scale));
-cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-return cv.toDataURL('image/jpeg', q);
-}
-var scale = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
-var out = render(scale, 0.82);
-if (out.length > 400000) out = render(scale * 0.8, 0.72);
-if (out.length > 400000) out = render(scale * 0.6, 0.65);
-URL.revokeObjectURL(url);
-cb(out);
+var out = compressImage(img, 0, 0, img.naturalWidth, img.naturalHeight, PHOTO_MAX_LEN);
+URL.revokeObjectURL(url); cb(out);
 };
 img.onerror = function(){ URL.revokeObjectURL(url); cb(null); };
 img.src = url;
@@ -1304,19 +1339,12 @@ cropWrap.addEventListener('pointerup', up); cropWrap.addEventListener('pointerca
 /* 切り抜き範囲が全体でなければ切り抜いた data URL、全体ならそのまま */
 function finalPhoto(cb){
 if (!formPhoto) return cb(null);
-if (crop.w > 0.995 && crop.h > 0.995) return cb(formPhoto);
+if (crop.w > 0.995 && crop.h > 0.995) return shrinkDataUrl(formPhoto, PHOTO_MAX_LEN, cb);
 var img = new Image();
 img.onload = function(){
 var sw = Math.round(crop.w * img.naturalWidth), sh = Math.round(crop.h * img.naturalHeight);
 var sx = Math.round(crop.x * img.naturalWidth), sy = Math.round(crop.y * img.naturalHeight);
-function r(sc, q){
-var cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(sw * sc)); cv.height = Math.max(1, Math.round(sh * sc));
-cv.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
-return cv.toDataURL('image/jpeg', q);
-}
-var out = r(1, 0.85);
-if (out.length > 400000) out = r(0.8, 0.72);
-cb(out);
+cb(compressImage(img, sx, sy, sw, sh, PHOTO_MAX_LEN));
 };
 img.onerror = function(){ cb(formPhoto); };
 img.src = formPhoto;
@@ -1374,9 +1402,12 @@ note: document.getElementById('f-note').value.trim(),
 photo: finalP || null,
 mine: true
 };
+var snapshot = JSON.stringify(mySpots);
 mySpots.push(rec);
-if (!saveMine()){
-mySpots.pop();
+st.textContent = '保存中…（写真は自動で小さく圧縮する）';
+saveMineWithShrink(rec, function(ok){
+if (!ok){
+mySpots = JSON.parse(snapshot); mySpots.forEach(function(x){ x.mine = true; });
 st.textContent = '保存容量がいっぱいで保存できなかった。写真を外すか、古い自分の追加を削除してから試してほしい。';
 return;
 }
@@ -1387,6 +1418,7 @@ render();
 closeForm();
 statusSink.textContent =
 '「' + name + '」を追加した（この端末に保存）。恒久化はカードの「Muse に送る用にコピー」をチャットへ貼ってほしい。';
+});
 }
 
 /* ---------- 自分の追加の編集（速度・写真） ---------- */
@@ -1472,6 +1504,7 @@ document.getElementById('e-save').addEventListener('click', function(){
 var st = document.getElementById('e-form-status');
 var rec = findMine(editId);
 if (!rec){ closeEdit(); return; }
+var snapshot = JSON.stringify(mySpots);
 var downV = document.getElementById('e-down').value;
 var upV = document.getElementById('e-up').value;
 var down = downV === ''? null: parseFloat(downV);
@@ -1487,13 +1520,17 @@ if (changed || !rec.measured_on) rec.measured_on = todayStr();
 rec.approx = editMeasuredApprox? true: (changed? false: !!rec.approx);
 }
 if (editPhoto !== undefined) rec.photo = editPhoto;
-if (!saveMine()){
+st.textContent = '保存中…（写真は自動で小さく圧縮する）';
+saveMineWithShrink(rec, function(ok){
+if (!ok){
+mySpots = JSON.parse(snapshot); mySpots.forEach(function(x){ x.mine = true; });
 st.textContent = '保存容量がいっぱいで保存できなかった。写真を外すか、古い自分の追加を削除してから試してほしい。';
 return;
 }
 render();
 closeEdit();
 statusSink.textContent = '「' + rec.name + '」を更新した。恒久化はカードの「Muse に送る用にコピー」を貼ってほしい。';
+});
 });
 
 var exBtn = document.getElementById('btn-export-json');
