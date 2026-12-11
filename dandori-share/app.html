@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>だんどりー お試し版（誰でも再現できる形）</title>
+<meta name="description" content="ツアーガイド向け予約管理「だんどりー」のお試し版。単一HTMLファイルで、iCal・メール貼り付け・CSV・手入力からゲスト一覧まで。データは自分の端末の中だけ。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="だんどりー お試し版">
+<meta property="og:description" content="ファイル1つを開くだけ。予約を取り込んで確認し、ゲスト一覧へ。無料・登録不要・データは端末内だけ。">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/dandori-share/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/dandori-share/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --bg:#faf8f3; --card:#ffffff; --ink:#1b2a4a; --sub:#5b6478; --line:#e4e0d6; --soft:#f2efe7;
+    --accent:#c8553d; --accent-soft:#fbeee9;
+    --r:12px; --gap:16px; --pad:16px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+    font-size:15px;line-height:1.6;overflow-x:hidden}
+  .wrap{max-width:960px;margin:0 auto;padding:0 var(--pad)}
+  h1,h2,h3,p{margin:0}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .muted{color:var(--sub)}
+  .small{font-size:12.5px;line-height:1.6}
+
+  /* header */
+  header{padding:24px 0 8px}
+  .eyebrow{font-size:12px;letter-spacing:.08em;color:var(--sub);font-weight:700}
+  h1{font-size:clamp(20px,6vw,28px);line-height:1.3;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lead{margin-top:8px;color:var(--sub);font-size:13.5px}
+
+  /* workspace */
+  .ws{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad)}
+  .ws-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .ws-label{font-size:13px;font-weight:700}
+  .seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;gap:4px}
+  .seg button{height:36px;min-width:112px;padding:0 16px;border:0;border-radius:999px;background:transparent;
+    display:inline-flex;align-items:center;justify-content:center;line-height:1;font-weight:700;font-size:14px;cursor:pointer;color:var(--sub)}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .ws-note{margin-top:12px;font-size:12.5px;color:var(--sub);line-height:1.7}
+  .ws-note code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:11.5px;overflow-wrap:anywhere}
+
+  /* sections */
+  section{margin-top:32px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .sec-h h2{font-size:18px}
+  .sec-h .count{font-size:13px;color:var(--sub)}
+
+  /* method cards */
+  .methods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);text-align:left;cursor:pointer;
+    display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color .15s, box-shadow .15s}
+  .mcard:hover{border-color:#cfc8b8}
+  .mcard[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+  .mtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .mname{font-weight:700;font-size:15px}
+  .mkey{font-size:11px;color:var(--sub);font-weight:700;letter-spacing:.06em}
+  .mdesc{font-size:13px;color:var(--sub);line-height:1.6}
+  .verdict{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1;white-space:nowrap;flex:none}
+  .v-ok{background:var(--ink);color:#fff}
+  .v-cond{background:var(--accent-soft);color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .v-no{background:var(--soft);color:var(--sub)}
+  .why{font-size:11.5px;color:var(--sub);line-height:1.55;border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+
+  /* panel */
+  .panel{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad)}
+  .panel h3{font-size:16px;margin-bottom:4px}
+  .panel .sub{font-size:13px;color:var(--sub);margin-bottom:12px}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .field > span{font-size:12px;font-weight:700;color:var(--sub)}
+  input[type=text],input[type=url],input[type=date],input[type=time],input[type=number],select,textarea{
+    width:100%;max-width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px}
+  textarea{height:auto;min-height:140px;padding:10px 12px;line-height:1.55;resize:vertical;font-size:13.5px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .stack{display:flex;flex-direction:column;gap:12px}
+  .divider{height:1px;background:var(--line);margin:16px 0}
+  .btn{height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:#fff;color:var(--ink);
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.ghost{border-color:var(--line);color:var(--sub)}
+  .btn.sm{height:32px;padding:0 12px;font-size:12.5px;border-radius:8px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .file{position:relative;overflow:hidden}
+  .file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .msg{font-size:13px;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--soft);line-height:1.6;overflow-wrap:anywhere}
+  .msg.err{background:var(--accent-soft);color:#8a3524}
+  .msg:empty{display:none}
+  .note{font-size:12px;color:var(--sub);line-height:1.65}
+  .note b{color:var(--ink)}
+
+  /* review */
+  .review{border:2px solid var(--ink)}
+  .cand{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:12px;align-items:flex-start;background:#fff}
+  .cand.dup{background:#fdf7f4;border-color:#ecc9bd}
+  .cand.off{opacity:.62}
+  .cand + .cand{margin-top:8px}
+  .cand .chk{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--ink)}
+  .cbody{flex:1;min-width:0}
+  .ctags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:8px}
+  .cgrid input,.cgrid select{height:38px;font-size:14px;padding:0 10px}
+  .cgrid .wide{grid-column:1/-1}
+  .tag{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1;white-space:nowrap}
+  .tag.dup{background:var(--accent);color:#fff}
+  .tag.src{background:var(--soft);color:var(--sub)}
+  .tag.need{background:var(--accent-soft);color:var(--accent)}
+  .review-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:16px}
+
+  /* guests */
+  .guests{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .g{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px var(--pad);border-top:1px solid var(--line)}
+  .g:first-child{border-top:0}
+  .gdate{text-align:center;line-height:1.2}
+  .gdate .d{font-size:17px;font-weight:700}
+  .gdate .w{font-size:11.5px;color:var(--sub)}
+  .gdate .t{font-size:12px;color:var(--sub);margin-top:2px}
+  .gmain{min-width:0}
+  .gname{font-weight:700;overflow-wrap:anywhere}
+  .gmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center}
+  .gmemo{font-size:12px;color:var(--sub);margin-top:4px;overflow-wrap:anywhere}
+  .badge{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 9px;border-radius:6px;font-size:11.5px;font-weight:700;line-height:1;white-space:nowrap;border:1px solid var(--ink);color:var(--ink);background:#fff}
+  .badge.own{background:var(--ink);color:#fff}
+  .badge.manual{border-style:dashed;color:var(--sub);border-color:var(--sub)}
+  .badge.other{border-color:var(--line);color:var(--sub)}
+  .chip{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1;white-space:nowrap;background:var(--soft);color:var(--ink)}
+  .chip.coupon{background:var(--accent-soft);color:var(--accent)}
+  .chip.sample{background:#fff;color:var(--sub);box-shadow:0 0 0 1px var(--line) inset}
+  .del{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;line-height:1;font-size:18px;padding:0}
+  .del:hover{color:var(--accent);border-color:var(--accent)}
+  .empty{padding:32px var(--pad);text-align:center;color:var(--sub);font-size:13.5px;line-height:1.8}
+  .empty b{color:var(--ink)}
+  .month{padding:8px var(--pad);background:var(--soft);font-size:12px;font-weight:700;color:var(--sub);border-top:1px solid var(--line)}
+  .month:first-child{border-top:0}
+
+  /* cannot */
+  .cannot{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad)}
+  .cannot ul{margin:0;padding:0;list-style:none}
+  .cannot li{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+  .cannot li:first-child{border-top:0;padding-top:0}
+  .cannot li:last-child{padding-bottom:0}
+  .cannot h4{margin:0;font-size:14px}
+  .cannot p{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.7}
+
+  footer{margin:40px 0 48px;font-size:12px;color:var(--sub);line-height:1.8}
+
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
+    padding:12px 18px;border-radius:10px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:420px){
+    :root{--pad:14px}
+    .seg{width:100%}
+    .seg button{flex:1;min-width:0;padding:0 8px}
+    .g{grid-template-columns:56px 1fr auto;gap:10px}
+    .review-foot .btn{flex:1}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">DANDORI · お試し版（無料・登録不要）</div>
+  <h1>だんどりー お試し版</h1>
+  <p class="lead">Airbnb・ByFood・GetYourGuide・自社サイトの予約を、だんどりーに入れる方法を実際に触れるページです。取り込み→確認→ゲスト一覧まで、このブラウザの中だけで動きます（どこにも送信しません）。</p>
+
+  <div class="ws">
+    <div class="ws-row">
+      <span class="ws-label">ワークスペース</span>
+      <div class="seg" role="group" aria-label="ワークスペース切替">
+        <button type="button" data-ws="mine">自分用</button>
+        <button type="button" data-ws="test">お試し用</button>
+      </div>
+    </div>
+    <p class="ws-note" id="wsNote"></p>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="sec-h"><h2>入れ方を選ぶ</h2><span class="count">5つの方法</span></div>
+  <div class="methods" id="methods"></div>
+  <div class="panel" id="panel"></div>
+</section>
+
+<section id="reviewSec" hidden>
+  <div class="panel review" id="review"></div>
+</section>
+
+<section>
+  <div class="sec-h"><h2>ゲスト一覧</h2><span class="count" id="gcount"></span></div>
+  <div class="guests" id="guests"></div>
+  <div class="row" style="margin-top:12px;justify-content:flex-end">
+    <button type="button" class="btn ghost sm" id="exportJson">バックアップを保存</button>
+    <label class="btn ghost sm file">バックアップから戻す<input type="file" id="importJson" accept=".json,application/json"></label>
+    <button type="button" class="btn ghost sm" id="clearAll">このワークスペースを空にする</button>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><h2>今はできないこと</h2></div>
+  <div class="cannot">
+    <ul>
+      <li><span class="verdict v-no">できない</span><div>
+        <h4>Airbnb・ByFood・GetYourGuide との API 直接連携</h4>
+        <p>各社の API は、事業者としての申請・認証・審査を通った相手にしか開かれていません。今のだんどりーは審査を通っていないので、予約を直接読みに行くことはできません。</p>
+      </div></li>
+      <li><span class="verdict v-cond">代わりに</span><div>
+        <h4>iCal ＋ 予約メールの貼り付け</h4>
+        <p>各社が出しているカレンダー（iCal）で「いつ埋まったか」を取り込み、名前や人数は予約確認メールを貼り付けて補う形にします。Airbnb の iCal には名前が入らないことが多く、メール側で補う前提です。</p>
+      </div></li>
+      <li><span class="verdict v-cond">本番の設計</span><div>
+        <h4>自社ホームページの予約</h4>
+        <p>本番では Stripe の決済完了をきっかけに、予約がだんどりーへ自動で入る形にします。紹介クーポンが使われたかも決済情報から拾い、紹介料のスプレッドシート手作業を減らす想定です。このお試し版では CSV 取り込みで同じ形を再現しています。</p>
+      </div></li>
+      <li><span class="verdict v-cond">本番の設計</span><div>
+        <h4>iCal の URL を定期的に自動取得</h4>
+        <p>ブラウザから他社サイトの URL を直接読むと、相手側の設定（CORS）で弾かれることがほとんどです。本番ではサーバー側で決まった間隔で取りに行く設計にします。</p>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  この試用ページのデータは、開いている端末のブラウザ（localStorage）にだけ保存されます。別の端末・別のブラウザとは共有されません。端末を変えるときは「バックアップを保存」でファイルに書き出し、新しい端末で「バックアップから戻す」で読み込んでください。「サンプル」と付いたデータは動作確認用の架空の予約です。
+</footer>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- constants ---------- */
+var NS = 'dandori.share.v1';
+var WS = {
+  mine: {label:'自分用'},
+  test: {label:'お試し用'}
+};
+var ROUTES = [
+  ['airbnb','Airbnb'],['byfood','ByFood'],['gyg','GYG'],['own','自社'],['manual','手入力'],['other','その他']
+];
+var ROUTE_LABEL = {}; ROUTES.forEach(function(r){ROUTE_LABEL[r[0]] = r[1];});
+var SRC_LABEL = {ical:'iCal', mail:'メール', csv:'CSV', manual:'手入力', sample:'サンプル'};
+var WEEK = ['日','月','火','水','木','金','土'];
+
+var METHODS = [
+  {id:'ical', key:'A', name:'iCal 取り込み', v:'cond',
+   desc:'各社カレンダーの .ics をファイル・貼り付けで読み込みます。',
+   why:'ファイル・貼り付けは今できる。URL 直接は相手の設定（CORS）で弾かれることが多く、本番はサーバー側で定期取得。Airbnb の iCal は名前が入らないことが多い。'},
+  {id:'mail', key:'B', name:'予約メール貼り付け', v:'ok',
+   desc:'予約確認メールの本文を貼ると、日付・時刻・人数・名前・経路を拾います。',
+   why:'今できる。文面の形によっては拾えない項目が出るので、その欄は空のまま確認画面で手直しします。'},
+  {id:'csv', key:'C', name:'CSV 取り込み', v:'ok',
+   desc:'予約一覧や紹介クーポンのスプレッドシートを CSV で読み込みます。',
+   why:'今できる。1行目の見出しから列を推定（日本語・英語どちらも）。クーポン列があれば紹介料メモとして残します。'},
+  {id:'manual', key:'D', name:'手入力クイック追加', v:'ok',
+   desc:'日付・時刻・名前・人数・経路・メモだけの最少フォーム。',
+   why:'今できる。電話や対面で受けた予約、ほかで拾えなかった分の受け皿。'},
+  {id:'sample', key:'E', name:'サンプルで試す', v:'ok',
+   desc:'架空の Airbnb 風 iCal と CSV をワンタップで入れて流れを見られます。',
+   why:'今できる。入るのは「サンプル」と付いた架空データだけ。あとで削除できます。'}
+];
+
+/* ---------- utils ---------- */
+function $(s, el){ return (el||document).querySelector(s); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function uid(){ return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2,10); }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function jstNow(){ return new Date(Date.now() + 9*3600*1000); } // read with getUTC*
+function todayStr(){ var d = jstNow(); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()); }
+function addDays(dateStr, n){
+  var p = dateStr.split('-').map(Number);
+  var d = new Date(Date.UTC(p[0], p[1]-1, p[2] + n));
+  return d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate());
+}
+function validYMD(y, m, d){
+  if (!(y >= 2000 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
+  var t = new Date(Date.UTC(y, m-1, d));
+  if (t.getUTCMonth() !== m-1) return null;
+  return y + '-' + pad(m) + '-' + pad(d);
+}
+function weekday(dateStr){ var p = dateStr.split('-').map(Number); return WEEK[new Date(Date.UTC(p[0], p[1]-1, p[2])).getUTCDay()]; }
+function inferYear(m, d){
+  // 年が書かれていない日付：今年として、30日以上過去なら来年とみなす
+  var now = jstNow(), y = now.getUTCFullYear();
+  var cand = validYMD(y, m, d);
+  if (cand && cand < addDays(todayStr(), -30)) y += 1;
+  return y;
+}
+function normName(s){ return String(s||'').toLowerCase().replace(/[\s　・.,'"()（）様さん]/g, ''); }
+function toast(t){ var el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function(){ el.classList.remove('show'); }, 2400); }
+
+var MONTHS = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+
+/* 日付文字列をゆるく読む → 'YYYY-MM-DD' or '' */
+function parseDate(s){
+  if (!s) return '';
+  s = String(s);
+  var m;
+  if ((m = s.match(/(\d{4})\s*[-\/.年]\s*(\d{1,2})\s*[-\/.月]\s*(\d{1,2})/))) return validYMD(+m[1], +m[2], +m[3]) || '';
+  if ((m = s.match(/\b(20\d{2})(\d{2})(\d{2})\b/))) return validYMD(+m[1], +m[2], +m[3]) || '';
+  if ((m = s.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日/))) return validYMD(inferYear(+m[1], +m[2]), +m[1], +m[2]) || '';
+  var mon = '\\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\b\\.?';
+  if ((m = s.match(new RegExp(mon + ',?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?:,?\\s*(\\d{4}))?', 'i')))) {
+    var mo = MONTHS[m[1].toLowerCase().slice(0, 3)], d = +m[2];
+    return validYMD(m[3] ? +m[3] : inferYear(mo, d), mo, d) || '';
+  }
+  if ((m = s.match(new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+' + mon + '(?:,?\\s*(\\d{4}))?', 'i')))) {
+    var mo2 = MONTHS[m[2].toLowerCase().slice(0, 3)], d2 = +m[1];
+    return validYMD(m[3] ? +m[3] : inferYear(mo2, d2), mo2, d2) || '';
+  }
+  if ((m = s.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/))) {
+    var a = +m[1], b = +m[2];
+    // 先頭が12より大きければ 日/月/年、そうでなければ 月/日/年 とみなす
+    return (a > 12 ? validYMD(+m[3], b, a) : validYMD(+m[3], a, b)) || '';
+  }
+  if ((m = s.match(/(?:^|[^\d:])(\d{1,2})\/(\d{1,2})(?![\d\/])/))) return validYMD(inferYear(+m[1], +m[2]), +m[1], +m[2]) || '';
+  return '';
+}
+/* 時刻 → 'HH:MM' or '' */
+function parseTime(s){
+  if (!s) return '';
+  s = String(s);
+  var m, h, mi;
+  if ((m = s.match(/(\d{1,2}):(\d{2})\s*([ap])\.?\s*m\.?/i))) { h = +m[1] % 12; if (/p/i.test(m[3])) h += 12; mi = +m[2]; }
+  else if ((m = s.match(/(午前|午後)\s*(\d{1,2})(?:[:時](\d{1,2})?)?/))) { h = +m[2] % 12; if (m[1] === '午後') h += 12; mi = m[3] ? +m[3] : 0; }
+  else if ((m = s.match(/\b(\d{1,2})\s*([ap])\.?m\.?\b/i))) { h = +m[1] % 12; if (/p/i.test(m[2])) h += 12; mi = 0; }
+  else if ((m = s.match(/(?:^|[^\d])(\d{1,2}):(\d{2})(?!\d)/))) { h = +m[1]; mi = +m[2]; }
+  else if ((m = s.match(/(\d{1,2})\s*時\s*(?:(\d{1,2})\s*分|(半))?/))) { h = +m[1]; mi = m[2] ? +m[2] : (m[3] ? 30 : 0); }
+  else return '';
+  if (h > 23 || mi > 59) return '';
+  return pad(h) + ':' + pad(mi);
+}
+function detectRoute(s){
+  s = String(s || '');
+  if (/airbnb/i.test(s)) return 'airbnb';
+  if (/by\s?food/i.test(s)) return 'byfood';
+  if (/get\s?your\s?guide|\bgyg\b/i.test(s)) return 'gyg';
+  if (/b[oó]kun|stripe|自社|ホームページ|homepage|website|公式サイト|direct/i.test(s)) return 'own';
+  if (/手入力|manual|電話|phone|walk.?in/i.test(s)) return 'manual';
+  return '';
+}
+
+/* ---------- storage ---------- */
+function key(ws, k){ return NS + '.ws.' + ws + '.' + k; }
+function load(ws){
+  try { var v = JSON.parse(localStorage.getItem(key(ws, 'guests')) || '[]'); return Array.isArray(v) ? v : []; }
+  catch(e){ return []; }
+}
+function save(ws, list){
+  try { localStorage.setItem(key(ws, 'guests'), JSON.stringify(list)); }
+  catch(e){ toast('保存できませんでした（ブラウザの保存領域）'); }
+}
+
+/* ---------- state ---------- */
+var state = {
+  ws: 'mine',
+  method: 'ical',
+  pending: {mine: [], test: []},
+  mailDraft: ''
+};
+try { var w = localStorage.getItem(NS + '.currentWs'); if (WS[w]) state.ws = w; } catch(e){}
+
+function seedYuki(){
+  try {
+    if (localStorage.getItem(key('test', 'seeded'))) return;
+    var t = todayStr();
+    var list = load('test');
+    list.push(
+      {id:uid(), date:addDays(t, 5), time:'10:00', name:'サンプル Liam', people:2, route:'airbnb', amount:'', coupon:'', memo:'サンプル：Airbnb 経由の予約例', uid:'', src:'sample', sample:true},
+      {id:uid(), date:addDays(t, 9), time:'13:30', name:'サンプル 佐藤', people:3, route:'own', amount:'25650', coupon:'紹介', memo:'サンプル：自社サイト・紹介クーポン利用の例', uid:'', src:'sample', sample:true}
+    );
+    save('test', list);
+    localStorage.setItem(key('test', 'seeded'), '1');
+  } catch(e){}
+}
+
+/* ---------- workspace ---------- */
+function renderWs(){
+  document.querySelectorAll('[data-ws]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.ws === state.ws ? 'true' : 'false'); });
+  $('#wsNote').innerHTML = 'いま <b>' + esc(WS[state.ws].label) + '</b> の箱を見ています。データはワークスペースごとに別の保存場所（<code>' + esc(key(state.ws, 'guests')) +
+    '</code>）に入るので、切り替えても混ざりません。保存先はこの端末のブラウザだけです。';
+}
+function setWs(ws){
+  if (!WS[ws] || ws === state.ws) return;
+  state.ws = ws;
+  try { localStorage.setItem(NS + '.currentWs', ws); } catch(e){}
+  renderWs(); renderReview(); renderGuests();
+  toast(WS[ws].label + ' のワークスペースに切り替えました');
+}
+
+/* ---------- methods ---------- */
+var VLABEL = {ok:['できる','v-ok'], cond:['条件つき','v-cond'], no:['できない','v-no']};
+function renderMethods(){
+  $('#methods').innerHTML = METHODS.map(function(m){
+    var v = VLABEL[m.v];
+    return '<button type="button" class="mcard" data-method="' + m.id + '" aria-pressed="' + (m.id === state.method) + '">' +
+      '<div class="mtop"><span class="mkey">方式 ' + m.key + '</span><span class="verdict ' + v[1] + '">' + v[0] + '</span></div>' +
+      '<div class="mname">' + esc(m.name) + '</div>' +
+      '<div class="mdesc">' + esc(m.desc) + '</div>' +
+      '<div class="why">' + esc(m.why) + '</div></button>';
+  }).join('');
+}
+function routeOptions(sel, withEmpty){
+  return (withEmpty ? '<option value=""' + (sel ? '' : ' selected') + '>（不明）</option>' : '') +
+    ROUTES.map(function(r){ return '<option value="' + r[0] + '"' + (r[0] === sel ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('');
+}
+function fileBtn(id, label, accept){
+  return '<label class="btn file">' + label + '<input type="file" id="' + id + '" accept="' + accept + '"></label>';
+}
+function renderPanel(){
+  var p = $('#panel'), h = '';
+  if (state.method === 'ical') {
+    h = '<h3>iCal 取り込み</h3><p class="sub">Airbnb・GetYourGuide などのカレンダー書き出し（.ics）を読み込みます。</p>' +
+      '<div class="stack">' +
+      '<div class="row">' + fileBtn('icsFile', '.ics ファイルを選ぶ', '.ics,text/calendar') + '</div>' +
+      '<label class="field"><span>または中身を貼り付け</span><textarea id="icsText" placeholder="BEGIN:VCALENDAR&#10;BEGIN:VEVENT&#10;DTSTART:20261220T010000Z&#10;SUMMARY:…"></textarea></label>' +
+      '<div class="row"><button type="button" class="btn primary" id="icsParse">貼り付けた内容を読む</button></div>' +
+      '<div class="divider"></div>' +
+      '<label class="field"><span>カレンダーの URL（試験）</span><input type="url" id="icsUrl" placeholder="https://www.airbnb.com/calendar/ical/….ics"></label>' +
+      '<div class="row"><button type="button" class="btn" id="icsFetch">URL から読んでみる</button></div>' +
+      '<p class="note">ブラウザから他社の URL を直接読むと、相手側の設定（CORS）で弾かれることがほとんどです。弾かれたらその旨を表示します。<b>本番ではサーバー側で決まった間隔で取りに行く設計</b>です。</p>' +
+      '<div class="msg" id="icsMsg"></div></div>';
+  } else if (state.method === 'mail') {
+    h = '<h3>予約メール貼り付け</h3><p class="sub">予約確認メールの本文をそのまま貼ってください。複数通は「-----」の行で区切れます。</p>' +
+      '<div class="stack">' +
+      '<label class="field"><span>メール本文</span><textarea id="mailText" style="min-height:180px" placeholder="例）New booking from … / Date: … / Number of guests: …">' + esc(state.mailDraft) + '</textarea></label>' +
+      '<div class="row"><button type="button" class="btn primary" id="mailParse">読み取って確認へ</button><button type="button" class="btn ghost" id="mailSample">サンプル文を入れる</button></div>' +
+      '<p class="note">拾う項目：日付・時刻・人数・名前らしい語・経路（Airbnb / ByFood / GetYourGuide / Bokun）・金額・クーポン・予約番号。<b>拾えなかった項目は空欄のまま</b>確認画面に出るので、そこで直してから入れてください。</p>' +
+      '<div class="msg" id="mailMsg"></div></div>';
+  } else if (state.method === 'csv') {
+    h = '<h3>CSV 取り込み</h3><p class="sub">予約一覧の書き出しや、紹介クーポンを管理しているスプレッドシートを CSV にして読み込みます。</p>' +
+      '<div class="stack">' +
+      '<div class="row">' + fileBtn('csvFile', 'CSV ファイルを選ぶ', '.csv,text/csv,.tsv,text/tab-separated-values') + '</div>' +
+      '<label class="field"><span>または中身を貼り付け（スプレッドシートからのコピーも可）</span><textarea id="csvText" placeholder="日付,名前,人数,経路,金額,クーポン&#10;2026/12/20,…"></textarea></label>' +
+      '<div class="row"><button type="button" class="btn primary" id="csvParse">貼り付けた内容を読む</button></div>' +
+      '<p class="note">1行目の見出しから列を推定します（例：日付 / date、名前 / name、人数 / guests、経路 / channel、金額 / amount、クーポン / promo code、紹介料 / referral fee、メモ / notes）。<b>クーポン列があれば紹介料メモとして残します。</b></p>' +
+      '<div class="msg" id="csvMsg"></div></div>';
+  } else if (state.method === 'manual') {
+    h = '<h3>手入力クイック追加</h3><p class="sub">最少の項目だけ。確認画面を通さず、そのままゲスト一覧に入ります。</p>' +
+      '<form id="manualForm" class="stack" autocomplete="off">' +
+      '<div class="grid2">' +
+      '<label class="field"><span>日付 *</span><input type="date" name="date" required value="' + todayStr() + '"></label>' +
+      '<label class="field"><span>時刻</span><input type="time" name="time"></label>' +
+      '<label class="field"><span>名前 *</span><input type="text" name="name" required placeholder="例）Emma"></label>' +
+      '<label class="field"><span>人数</span><input type="number" name="people" min="1" max="99" inputmode="numeric" value="2"></label>' +
+      '<label class="field"><span>経路</span><select name="route">' + routeOptions('manual') + '</select></label>' +
+      '</div>' +
+      '<label class="field"><span>メモ</span><input type="text" name="memo" placeholder="例）電話で受付・ベジタリアン1名"></label>' +
+      '<div class="row"><button type="submit" class="btn primary">ゲスト一覧に追加</button></div>' +
+      '<div class="msg" id="manualMsg"></div></form>';
+  } else if (state.method === 'sample') {
+    h = '<h3>サンプルで試す</h3><p class="sub">架空のデータで「取り込み→確認→一覧」の流れを見られます。入るものには全部「サンプル」が付きます。</p>' +
+      '<div class="row"><button type="button" class="btn primary" id="sampleIcal">Airbnb 風 iCal サンプル</button><button type="button" class="btn" id="sampleCsv">CSV サンプル（クーポン付き）</button></div>' +
+      '<p class="note" style="margin-top:12px">CSV サンプルには iCal サンプルと同じ日・同じ名前の行が1件入っているので、両方入れると<b>「重複の可能性」</b>の動きも確認できます。</p>';
+  }
+  p.innerHTML = h;
+}
+
+/* ---------- candidates / review ---------- */
+function mkCand(o, src, sample){
+  return {
+    cid: uid(), date: o.date || '', time: o.time || '', name: (o.name || '').trim(), people: o.people ? +o.people : '',
+    route: o.route || '', amount: o.amount || '', coupon: o.coupon || '', memo: o.memo || '', uid: o.uid || '',
+    src: src, sample: !!sample, checked: true, dup: false
+  };
+}
+function markDups(list){
+  var guests = load(state.ws);
+  var seenU = {}, seenDN = {};
+  guests.forEach(function(g){ if (g.uid) seenU[g.uid] = 1; if (g.date && normName(g.name)) seenDN[g.date + '|' + normName(g.name)] = 1; });
+  list.forEach(function(c){
+    var dn = c.date && normName(c.name) ? c.date + '|' + normName(c.name) : '';
+    c.dup = !!((c.uid && seenU[c.uid]) || (dn && seenDN[dn]));
+    if (c.uid) seenU[c.uid] = 1;
+    if (dn) seenDN[dn] = 1;
+  });
+}
+function addPending(cands, msgEl, label){
+  if (!cands.length) {
+    if (msgEl) { msgEl.className = 'msg err'; msgEl.textContent = label + '：予約らしいものが見つかりませんでした。'; }
+    return;
+  }
+  var all = state.pending[state.ws].concat(cands);
+  markDups(all);
+  all.forEach(function(c){ if (cands.indexOf(c) >= 0) c.checked = !c.dup; });
+  state.pending[state.ws] = all;
+  if (msgEl) { msgEl.className = 'msg'; msgEl.textContent = label + '：' + cands.length + '件を読み取りました。下の確認画面で選んでから入れてください。'; }
+  renderReview();
+  var sec = $('#reviewSec');
+  if (sec && sec.scrollIntoView) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function renderReview(){
+  var list = state.pending[state.ws], sec = $('#reviewSec'), box = $('#review');
+  if (!list.length) { sec.hidden = true; box.innerHTML = ''; return; }
+  sec.hidden = false;
+  var nChecked = list.filter(function(c){ return c.checked; }).length;
+  var nDup = list.filter(function(c){ return c.dup; }).length;
+  box.innerHTML = '<h3>取り込み確認</h3><p class="sub">' + list.length + '件の候補' + (nDup ? '（うち重複の可能性 ' + nDup + '件・最初はチェックを外しています）' : '') +
+    '。空欄はここで直せます。チェックした行だけゲスト一覧に入ります。</p>' +
+    list.map(function(c, i){
+      var tags = '<span class="tag src">' + esc(SRC_LABEL[c.src] || c.src) + '</span>';
+      if (c.sample) tags += '<span class="tag src">サンプル</span>';
+      if (c.dup) tags += '<span class="tag dup">重複の可能性</span>';
+      if (!c.date) tags += '<span class="tag need">日付が必要</span>';
+      if (!c.name) tags += '<span class="tag need">名前なし</span>';
+      return '<div class="cand' + (c.dup ? ' dup' : '') + (c.checked ? '' : ' off') + '" data-i="' + i + '">' +
+        '<input type="checkbox" class="chk" data-f="checked" aria-label="この候補を入れる"' + (c.checked ? ' checked' : '') + '>' +
+        '<div class="cbody"><div class="ctags">' + tags + '</div><div class="cgrid">' +
+        '<label class="field"><span>日付</span><input type="date" data-f="date" value="' + esc(c.date) + '"></label>' +
+        '<label class="field"><span>時刻</span><input type="time" data-f="time" value="' + esc(c.time) + '"></label>' +
+        '<label class="field"><span>名前</span><input type="text" data-f="name" value="' + esc(c.name) + '" placeholder="（未取得）"></label>' +
+        '<label class="field"><span>人数</span><input type="number" min="1" max="99" data-f="people" value="' + esc(c.people) + '" placeholder="?"></label>' +
+        '<label class="field"><span>経路</span><select data-f="route">' + routeOptions(c.route, true) + '</select></label>' +
+        '<label class="field"><span>クーポン</span><input type="text" data-f="coupon" value="' + esc(c.coupon) + '"></label>' +
+        '<label class="field wide"><span>メモ</span><input type="text" data-f="memo" value="' + esc(c.memo) + '"></label>' +
+        '</div></div></div>';
+    }).join('') +
+    '<div class="review-foot"><button type="button" class="btn ghost" id="revCancel">取り消す</button>' +
+    '<button type="button" class="btn accent" id="revCommit"' + (nChecked ? '' : ' disabled') + '>ゲスト一覧へ入れる（' + nChecked + '件）</button></div>' +
+    '<div class="msg err" id="revMsg"></div>';
+}
+function commitReview(){
+  var list = state.pending[state.ws];
+  var picked = list.filter(function(c){ return c.checked; });
+  var missing = picked.filter(function(c){ return !c.date; });
+  if (missing.length) { $('#revMsg').textContent = '日付が空の行が ' + missing.length + '件あります。日付を入れるか、チェックを外してください。'; return; }
+  var guests = load(state.ws);
+  picked.forEach(function(c){
+    guests.push({id:uid(), date:c.date, time:c.time, name:c.name || '（名前未取得）', people:c.people ? +c.people : '', route:c.route || 'other',
+      amount:c.amount, coupon:c.coupon, memo:c.memo, uid:c.uid, src:c.src, sample:c.sample});
+  });
+  save(state.ws, guests);
+  state.pending[state.ws] = list.filter(function(c){ return !c.checked; });
+  if (state.pending[state.ws].length) markDups(state.pending[state.ws]);
+  renderReview(); renderGuests();
+  toast(picked.length + '件をゲスト一覧に入れました');
+}
+
+/* ---------- guests ---------- */
+function renderGuests(){
+  var list = load(state.ws).slice().sort(function(a, b){ return (a.date + (a.time || '99:99')).localeCompare(b.date + (b.time || '99:99')); });
+  var total = list.reduce(function(s, g){ return s + (+g.people || 0); }, 0);
+  $('#gcount').textContent = list.length ? list.length + '件・のべ ' + total + '名' : '0件';
+  $('#clearAll').hidden = !list.length;
+  if (!list.length) {
+    $('#guests').innerHTML = '<div class="empty"><b>' + esc(WS[state.ws].label) + ' のゲスト一覧はまだ空です。</b><br>上の「入れ方を選ぶ」から取り込むか、<br>「サンプルで試す」で流れを見られます。</div>';
+    return;
+  }
+  var lastMonth = '', h = '';
+  list.forEach(function(g){
+    var ym = g.date.slice(0, 7);
+    if (ym !== lastMonth) { lastMonth = ym; h += '<div class="month">' + (+ym.slice(0, 4)) + '年' + (+ym.slice(5, 7)) + '月</div>'; }
+    var r = ROUTE_LABEL[g.route] ? g.route : 'other';
+    var meta = '<span class="badge ' + r + '">' + esc(ROUTE_LABEL[r]) + '</span>';
+    if (g.people) meta += '<span class="chip">' + esc(g.people) + '名</span>';
+    if (g.coupon) meta += '<span class="chip coupon">クーポン ' + esc(g.coupon) + '</span>';
+    if (g.amount) meta += '<span class="chip">¥' + esc(Number(String(g.amount).replace(/[^\d.]/g, '')).toLocaleString('ja-JP')) + '</span>';
+    if (g.sample) meta += '<span class="chip sample">サンプル</span>';
+    h += '<div class="g"><div class="gdate"><div class="d">' + (+g.date.slice(5, 7)) + '/' + (+g.date.slice(8, 10)) + '</div><div class="w">' + weekday(g.date) + '曜</div>' +
+      (g.time ? '<div class="t">' + esc(g.time) + '</div>' : '') + '</div>' +
+      '<div class="gmain"><div class="gname">' + esc(g.name) + '</div><div class="gmeta">' + meta + '</div>' +
+      (g.memo ? '<div class="gmemo">' + esc(g.memo) + '</div>' : '') + '</div>' +
+      '<button type="button" class="del" data-del="' + esc(g.id) + '" aria-label="' + esc(g.name) + ' を削除">×</button></div>';
+  });
+  $('#guests').innerHTML = h;
+}
+
+/* ---------- iCal ---------- */
+function icalUnescape(s){ return String(s || '').replace(/\\n/gi, '\n').replace(/\\([,;\\])/g, '$1'); }
+function icalDate(prop){
+  // prop = {params, value}
+  if (!prop) return {date:'', time:''};
+  var v = prop.value.trim(), m = v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
+  if (!m) return {date:parseDate(v), time:parseTime(v)};
+  if (!m[4] || /VALUE=DATE(?!-)/i.test(prop.params)) return {date:validYMD(+m[1], +m[2], +m[3]) || '', time:''};
+  if (m[7]) { // UTC → 日本時間
+    var d = new Date(Date.UTC(+m[1], +m[2]-1, +m[3], +m[4], +m[5]) + 9*3600*1000);
+    return {date:d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()), time:pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes())};
+  }
+  // TZID 付き・浮動時刻は日本時間として素直に読む
+  return {date:validYMD(+m[1], +m[2], +m[3]) || '', time:m[4] + ':' + m[5]};
+}
+function parseIcs(text){
+  var lines = String(text).replace(/\r\n?/g, '\n').split('\n'), un = [];
+  lines.forEach(function(l){ if (/^[ \t]/.test(l) && un.length) un[un.length-1] += l.slice(1); else un.push(l); });
+  var events = [], cur = null;
+  un.forEach(function(l){
+    if (/^BEGIN:VEVENT/i.test(l)) { cur = {}; return; }
+    if (/^END:VEVENT/i.test(l)) { if (cur) events.push(cur); cur = null; return; }
+    if (!cur) return;
+    var m = l.match(/^([A-Za-z-]+)((?:;[^:]*)?):(.*)$/);
+    if (!m) return;
+    var name = m[1].toUpperCase();
+    if (!(name in cur)) cur[name] = {params:m[2] || '', value:m[3]};
+  });
+  return events.map(function(ev){
+    var s = icalDate(ev.DTSTART), e = icalDate(ev.DTEND);
+    var summary = icalUnescape(ev.SUMMARY && ev.SUMMARY.value), desc = icalUnescape(ev.DESCRIPTION && ev.DESCRIPTION.value);
+    var u = ev.UID ? ev.UID.value.trim() : '';
+    var route = detectRoute(summary + ' ' + desc + ' ' + u) || '';
+    var name = summary;
+    if (/^(reserved|not available|blocked|airbnb \(not available\)|予約済み?|ブロック)/i.test(name.trim())) name = '';
+    name = name.replace(/\s*[\(（](airbnb|byfood|getyourguide|gyg|bokun)[\)）]\s*$/i, '');
+    var people = '', pm = desc.match(/(\d+)\s*(?:名|人|guests?|adults?|people|participants?|pax)/i);
+    if (pm) people = +pm[1];
+    var memo = [];
+    if (e.time && s.time) memo.push('終了 ' + e.time);
+    var short = desc.replace(/\s+/g, ' ').trim();
+    if (short) memo.push(short.length > 80 ? short.slice(0, 80) + '…' : short);
+    return {date:s.date, time:s.time, name:name, people:people, route:route, uid:u, memo:memo.join(' / ')};
+  });
+}
+function icsIn(text, sample){
+  var msg = $('#icsMsg');
+  if (!/BEGIN:VEVENT/i.test(text)) {
+    if (msg) { msg.className = 'msg err'; msg.textContent = 'iCal の形式（BEGIN:VEVENT）が見つかりませんでした。'; }
+    return;
+  }
+  var rows = parseIcs(text).map(function(o){ return mkCand(o, sample ? 'sample' : 'ical', sample); });
+  addPending(rows, msg, 'iCal');
+}
+
+/* ---------- mail ---------- */
+function firstMatch(text, res){
+  for (var i = 0; i < res.length; i++) { var m = text.match(res[i]); if (m) return m; }
+  return null;
+}
+function parseMail(text){
+  var lines = text.split('\n');
+  var body = lines.filter(function(l){ return !/^\s*(date|sent|送信日時|受信日時|日付)\s*[:：]\s*\w{3},/i.test(l) && !/^\s*(sent|送信日時|受信日時)\s*[:：]/i.test(l); }).join('\n');
+  // 日付：ツアー日らしい行を優先
+  var date = '', time = '';
+  var keyLine = body.split('\n').filter(function(l){ return /(ツアー日|参加日|開催日|日程|実施日|予約日時|tour date|activity date|travel date|date of (?:tour|activity|experience)|^\s*date\s*[:：]|^\s*when\s*[:：]|日時\s*[:：])/i.test(l); });
+  for (var i = 0; i < keyLine.length && !date; i++) { date = parseDate(keyLine[i]); if (date) time = parseTime(keyLine[i]); }
+  if (!date) date = parseDate(body);
+  if (!time) {
+    var tl = lines.filter(function(l){ return /(時刻|開始|集合|start|time|from|at\s+\d)/i.test(l) && !/^\s*(sent|送信日時|受信日時)/i.test(l); });
+    for (var j = 0; j < tl.length && !time; j++) time = parseTime(tl[j]);
+    if (!time) time = parseTime(body);
+  }
+  // 人数
+  var people = '';
+  var pm = firstMatch(body, [
+    /(?:人数|参加人数|ゲスト数|予約人数)\s*[:：]?\s*(\d+)/,
+    /(?:number of (?:guests|people|participants|travell?ers)|participants|travell?ers|guests|pax|group size)\s*[:：]?\s*(\d+)/i,
+    /(\d+)\s*(?:名|人)(?!気)/,
+    /(\d+)\s*(?:adults?|guests?|people|persons?|participants?|travell?ers?|pax)\b/i,
+    /adults?\s*[:：x×]?\s*(\d+)/i
+  ]);
+  if (pm && +pm[1] > 0 && +pm[1] < 100) people = +pm[1];
+  // 名前
+  var name = '';
+  var nm = firstMatch(body, [
+    /(?:お名前|氏名|予約者名?|代表者名?|ゲスト名|お客様名)\s*[:：]\s*([^\n]+)/,
+    /(?:lead travell?er|main travell?er|guest name|customer name|travell?er name|full name|booked by|name)\s*[:：]\s*([^\n]+)/i,
+    /(?:new booking|new reservation|booking|reservation|request) (?:from|by)\s+([A-Z][\w'.-]+(?:\s+[A-Z][\w'.-]+){0,2})/,
+    /([A-Z][a-z'-]+(?:\s+[A-Z][a-z'-]+)?)\s+(?:has\s+)?(?:booked|reserved|confirmed)/,
+    /^\s*([^\s、。:：]{1,16}(?:\s[^\s、。:：]{1,16})?)\s*様/m
+  ]);
+  if (nm) {
+    name = nm[1].replace(/\s*[(（].*$/, '').replace(/[,.。、]+$/, '').trim().slice(0, 40);
+    if (/^(お客|guest|customer|traveler|traveller)$/i.test(name)) name = '';
+  }
+  // 経路
+  var route = detectRoute(body);
+  // 金額
+  var amount = '', am = firstMatch(body, [/(?:¥|￥|JPY)\s?([\d,]+)/i, /([\d,]{3,})\s*円/]);
+  if (am) amount = am[1].replace(/,/g, '');
+  // クーポン
+  var coupon = '', cm = body.match(/(?:クーポン(?:コード)?|紹介コード|promo(?:tion)? code|coupon(?: code)?|discount code|voucher code)\s*[:：]?\s*[「"']?([^\s」"',、。]+)/i);
+  if (cm) coupon = cm[1];
+  // 予約番号
+  var u = '', um = body.match(/(?:booking (?:reference|ref\.?|id|number|code)|reservation (?:code|id|number)|confirmation (?:code|number)|予約番号|予約ID)\s*[:：#]?\s*([A-Za-z0-9-]{4,})/i);
+  if (um) u = um[1];
+  var memo = [];
+  if (coupon) memo.push('紹介クーポン「' + coupon + '」利用（紹介料は別途確認）');
+  if (u) memo.push('予約番号 ' + u);
+  return {date:date, time:time, name:name, people:people, route:route, amount:amount, coupon:coupon, uid:u ? (route || 'mail') + ':' + u : '', memo:memo.join(' / ')};
+}
+var SAMPLE_MAIL = function(){
+  var d = addDays(todayStr(), 12).split('-'), d14 = addDays(todayStr(), 14).split('-');
+  var en = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d[1]-1];
+  return '【サンプル文・架空の予約です】\n' +
+    'Subject: New booking - Tokyo Food Walk (GetYourGuide)\n\n' +
+    'You have a new booking!\n' +
+    'Booking reference: GYG-SAMPLE01\n' +
+    'Lead traveler: Sample Olivia Brown\n' +
+    'Date: ' + en + ' ' + (+d[2]) + ', ' + d[0] + ' 2:00 PM\n' +
+    'Participants: 3 Adults\n' +
+    'Total: JPY 27000\n';
+};
+
+/* ---------- CSV ---------- */
+function parseCsvText(text){
+  text = String(text).replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+  var first = text.split('\n')[0] || '';
+  var delim = (first.split('\t').length > first.split(',').length) ? '\t' : ',';
+  var rows = [], row = [], f = '', q = false;
+  for (var i = 0; i < text.length; i++) {
+    var c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i+1] === '"') { f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === delim) { row.push(f); f = ''; }
+    else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(function(r){ return r.some(function(x){ return String(x).trim() !== ''; }); });
+}
+var COLS = {
+  date:   ['ツアー日','参加日','開催日','実施日','利用日','tour date','activity date','travel date','experience date','start date','開始日','date','日付','日程','日時','予約日'],
+  time:   ['開始時刻','時刻','開始','集合時刻','start time','time'],
+  people: ['参加人数','人数','名数','ゲスト数','number of guests','guests','pax','participants','people','travelers','travellers','quantity','qty','adults'],
+  first:  ['first name','firstname','名'],
+  last:   ['last name','lastname','surname','姓'],
+  name:   ['お名前','名前','氏名','予約者','予約者名','代表者','ゲスト名','ゲスト','顧客名','お客様名','lead traveler','lead traveller','guest name','customer name','full name','name','guest','customer'],
+  route:  ['予約経路','経路','チャネル','販売チャネル','流入元','source','channel','platform','booking channel'],
+  amount: ['金額','料金','売上','合計','支払額','決済額','amount','total','price','revenue','paid'],
+  fee:    ['紹介料','紹介手数料','referral fee','commission','affiliate fee'],
+  coupon: ['クーポンコード','クーポン','紹介コード','紹介者','promo code','coupon code','discount code','coupon','promo','referral code','referral'],
+  memo:   ['メモ','備考','notes','note','memo','comment','comments','remarks'],
+  uid:    ['予約番号','予約id','booking id','booking reference','booking ref','reference','confirmation code','reservation id','uid','id']
+};
+function mapHeaders(hdr){
+  var H = hdr.map(function(h){ return String(h).trim().toLowerCase(); }), used = {}, map = {};
+  H.forEach(function(h, i){ if (/timestamp|タイムスタンプ/.test(h)) used[i] = 1; }); // フォームの送信日時は予約日ではない
+  Object.keys(COLS).forEach(function(k){
+    var syn = COLS[k], idx = -1;
+    for (var s = 0; s < syn.length && idx < 0; s++) { var j = H.indexOf(syn[s]); if (j >= 0 && !used[j]) idx = j; }
+    if (idx < 0 && syn !== COLS.first && syn !== COLS.last) {
+      for (var s2 = 0; s2 < syn.length && idx < 0; s2++) {
+        if (syn[s2].length < (/^[\x00-\x7f]+$/.test(syn[s2]) ? 3 : 2)) continue;
+        for (var j2 = 0; j2 < H.length; j2++) { if (!used[j2] && H[j2].indexOf(syn[s2]) >= 0) { idx = j2; break; } }
+      }
+    }
+    if (idx >= 0) { map[k] = idx; used[idx] = 1; }
+  });
+  return map;
+}
+var COL_JA = {date:'日付', time:'時刻', name:'名前', first:'名', last:'姓', people:'人数', route:'経路', amount:'金額', coupon:'クーポン', fee:'紹介料', memo:'メモ', uid:'予約番号'};
+function csvIn(text, sample){
+  var msg = $('#csvMsg');
+  var rows = parseCsvText(text);
+  if (rows.length < 2) { if (msg) { msg.className = 'msg err'; msg.textContent = '見出し行＋1行以上のデータが必要です。'; } return; }
+  var map = mapHeaders(rows[0]);
+  if (map.date == null) { if (msg) { msg.className = 'msg err'; msg.textContent = '日付の列が見つかりませんでした。見出しに「日付」や「date」を含めてください。見出し：' + rows[0].join(' / '); } return; }
+  function cell(r, k){ return map[k] != null ? String(r[map[k]] == null ? '' : r[map[k]]).trim() : ''; }
+  var cands = rows.slice(1).map(function(r){
+    var rawDate = cell(r, 'date');
+    var name = cell(r, 'name') || [cell(r, 'first'), cell(r, 'last')].filter(Boolean).join(' ');
+    var routeRaw = cell(r, 'route'), coupon = cell(r, 'coupon'), fee = cell(r, 'fee');
+    var memo = [];
+    if (coupon) memo.push('紹介料メモ：クーポン「' + coupon + '」経由' + (fee ? '・紹介料 ' + fee : '（紹介料は別途計算）'));
+    else if (fee) memo.push('紹介料 ' + fee);
+    if (cell(r, 'memo')) memo.push(cell(r, 'memo'));
+    var pn = parseInt(cell(r, 'people').replace(/[^\d]/g, ''), 10);
+    return mkCand({
+      date: parseDate(rawDate), time: parseTime(cell(r, 'time')) || (/\s/.test(rawDate) ? parseTime(rawDate.slice(rawDate.search(/\s/) + 1)) : ''),
+      name: name, people: pn > 0 && pn < 100 ? pn : '', route: detectRoute(routeRaw) || (routeRaw ? 'other' : ''),
+      amount: cell(r, 'amount').replace(/[^\d.]/g, ''), coupon: coupon, uid: cell(r, 'uid') ? 'csv:' + cell(r, 'uid') : '', memo: memo.join(' / ')
+    }, sample ? 'sample' : 'csv', sample);
+  });
+  addPending(cands, msg, 'CSV');
+  if (msg) {
+    var found = Object.keys(map).map(function(k){ return COL_JA[k] + '←「' + rows[0][map[k]] + '」'; }).join('、');
+    msg.textContent += ' 列の対応：' + found;
+  }
+}
+
+/* ---------- samples ---------- */
+function sampleIcs(){
+  var t = todayStr();
+  function ymd(n){ return addDays(t, n).replace(/-/g, ''); }
+  function utc(n, hJst){ // 日本時間 hJst 時 → UTC 表記
+    var p = addDays(t, n).split('-').map(Number);
+    var d = new Date(Date.UTC(p[0], p[1]-1, p[2], hJst - 9));
+    return d.getUTCFullYear() + pad(d.getUTCMonth()+1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + '0000Z';
+  }
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SAMPLE//Airbnb-like sample//JA',
+    'BEGIN:VEVENT','UID:sample-airbnb-0001@airbnb.com','DTSTART:' + utc(3, 10),'DTEND:' + utc(3, 13),
+    'SUMMARY:Sample Emma (Airbnb)','DESCRIPTION:サンプル（架空）\\n2 guests\\nReservation URL: https://www.airbnb.com/…','END:VEVENT',
+    'BEGIN:VEVENT','UID:sample-airbnb-0002@airbnb.com','DTSTART:' + utc(7, 14),'DTEND:' + utc(7, 17),
+    'SUMMARY:Sample Noah (Airbnb)','DESCRIPTION:サンプル（架空）\\n4 guests','END:VEVENT',
+    'BEGIN:VEVENT','UID:sample-airbnb-0003@airbnb.com','DTSTART;VALUE=DATE:' + ymd(10),'DTEND;VALUE=DATE:' + ymd(11),
+    'SUMMARY:Reserved','DESCRIPTION:サンプル（架空）実際の Airbnb iCal と同じく名前が入っていない例','END:VEVENT',
+    'END:VCALENDAR'].join('\r\n');
+}
+function sampleCsv(){
+  var t = todayStr();
+  function sl(n){ return addDays(t, n).replace(/-/g, '/'); }
+  return ['日付,開始時刻,名前,人数,経路,金額,クーポン,紹介料,メモ',
+    sl(3) + ',10:00,Sample Emma,2,Airbnb,18000,,,サンプル（iCal サンプルと重複する行）',
+    sl(6) + ',13:00,サンプル 田中,2,自社ホームページ,17100,紹介,855,サンプル（架空）',
+    sl(8) + ',9:30,Sample Mia,1,ByFood,9500,,,サンプル（架空）',
+    sl(12) + ',15:00,サンプル 山本,4,自社サイト,34200,紹介,1710,サンプル（架空）'].join('\n');
+}
+
+/* ---------- file reading ---------- */
+function readFile(input, cb){
+  var f = input.files && input.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){ cb(String(r.result || '')); input.value = ''; };
+  r.onerror = function(){ toast('ファイルを読めませんでした'); };
+  r.readAsText(f);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', function(e){
+  var t = e.target.closest('button, [data-ws]');
+  if (!t) return;
+  if (t.dataset.ws) { setWs(t.dataset.ws); return; }
+  if (t.dataset.method) {
+    state.method = t.dataset.method; renderMethods(); renderPanel();
+    var p = $('#panel'); if (window.innerWidth < 760 && p.scrollIntoView) p.scrollIntoView({behavior:'smooth', block:'start'});
+    return;
+  }
+  if (t.dataset.del) {
+    var list = load(state.ws), g = list.filter(function(x){ return x.id === t.dataset.del; })[0];
+    if (g && confirm('「' + g.name + '」（' + g.date + '）を一覧から削除しますか？')) {
+      save(state.ws, list.filter(function(x){ return x.id !== g.id; })); renderGuests(); toast('削除しました');
+    }
+    return;
+  }
+  switch (t.id) {
+    case 'icsParse': icsIn($('#icsText').value, false); break;
+    case 'icsFetch': {
+      var url = $('#icsUrl').value.trim(), msg = $('#icsMsg');
+      if (!/^https?:\/\//i.test(url)) { msg.className = 'msg err'; msg.textContent = 'http(s):// から始まる URL を入れてください。'; break; }
+      msg.className = 'msg'; msg.textContent = '取得を試しています…';
+      fetch(url, {mode:'cors'}).then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      }).then(function(text){ icsIn(text, false); }).catch(function(err){
+        msg.className = 'msg err';
+        msg.textContent = 'ブラウザから直接は読めませんでした（' + (err && err.message ? err.message : 'エラー') + '）。多くの予約サイトは CORS という仕組みで他サイトからの読み取りを止めています。今は .ics をダウンロードしてファイルで入れてください。本番ではサーバー側で定期的に取りに行く設計です。';
+      });
+      break;
+    }
+    case 'mailParse': {
+      var text = $('#mailText').value; state.mailDraft = text;
+      if (!text.trim()) { var mm = $('#mailMsg'); mm.className = 'msg err'; mm.textContent = 'メール本文を貼り付けてください。'; break; }
+      var parts = text.split(/\n\s*[-=_]{3,}\s*\n/).filter(function(s){ return s.trim(); });
+      var isSample = /【サンプル文/.test(text);
+      addPending(parts.map(function(p){ var o = parseMail(p); if (isSample && /【サンプル文/.test(p)) o.memo = ['サンプル（架空）', o.memo].filter(Boolean).join(' / '); return mkCand(o, 'mail', isSample && /【サンプル文/.test(p)); }), $('#mailMsg'), 'メール');
+      break;
+    }
+    case 'mailSample': state.mailDraft = SAMPLE_MAIL(); $('#mailText').value = state.mailDraft; break;
+    case 'csvParse': csvIn($('#csvText').value, false); break;
+    case 'sampleIcal': icsIn(sampleIcs(), true); break;
+    case 'sampleCsv': csvIn(sampleCsv(), true); break;
+    case 'revCommit': commitReview(); break;
+    case 'revCancel': state.pending[state.ws] = []; renderReview(); toast('取り込み候補を取り消しました'); break;
+    case 'exportJson': {
+      var data = {app:'dandori-share', version:1, workspace:state.ws, exportedAt:new Date().toISOString(), guests:load(state.ws)};
+      var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = 'dandori-backup-' + state.ws + '.json'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+      toast('バックアップを保存しました'); break;
+    }
+    case 'clearAll':
+      if (confirm(WS[state.ws].label + ' のゲスト一覧をすべて消しますか？（もう一方のワークスペースには影響しません）')) { save(state.ws, []); renderGuests(); toast('空にしました'); }
+      break;
+  }
+});
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if (t.id === 'icsFile') readFile(t, function(s){ icsIn(s, false); });
+  else if (t.id === 'csvFile') readFile(t, function(s){ csvIn(s, false); });
+  else if (t.id === 'importJson') readFile(t, function(s){
+    try {
+      var d = JSON.parse(s);
+      if (!d || d.app !== 'dandori-share' || !Array.isArray(d.guests)) throw new Error('形式が違います');
+      if (!confirm(WS[state.ws].label + ' の一覧を、バックアップの ' + d.guests.length + ' 件で置き換えますか？')) return;
+      save(state.ws, d.guests); renderGuests(); toast('バックアップから戻しました');
+    } catch(err){ toast('読み込めませんでした（だんどりーのバックアップファイルを選んでください）'); }
+  });
+  var cand = t.closest && t.closest('.cand');
+  if (cand && t.dataset.f) {
+    var c = state.pending[state.ws][+cand.dataset.i];
+    if (!c) return;
+    if (t.dataset.f === 'checked') c.checked = t.checked; else c[t.dataset.f] = t.value;
+    if (t.dataset.f !== 'checked' && t.dataset.f !== 'date' && t.dataset.f !== 'name') return;
+    if (t.dataset.f !== 'checked') markDups(state.pending[state.ws]);
+    // 再描画しても、移動先の入力欄にフォーカスを戻す
+    setTimeout(function(){
+      var a = document.activeElement, ac = a && a.closest && a.closest('.cand');
+      var fi = ac ? ac.dataset.i : null, ff = a && a.dataset ? a.dataset.f : null;
+      renderReview();
+      if (fi != null && ff) { var n = document.querySelector('.cand[data-i="' + fi + '"] [data-f="' + ff + '"]'); if (n) n.focus(); }
+    }, 0);
+  }
+});
+document.addEventListener('submit', function(e){
+  if (e.target.id !== 'manualForm') return;
+  e.preventDefault();
+  var f = e.target.elements, msg = $('#manualMsg');
+  var date = f.date.value, name = f.name.value.trim();
+  if (!date || !name) { msg.className = 'msg err'; msg.textContent = '日付と名前は必須です。'; return; }
+  var guests = load(state.ws);
+  var dupe = guests.some(function(g){ return g.date === date && normName(g.name) === normName(name); });
+  guests.push({id:uid(), date:date, time:f.time.value, name:name, people:+f.people.value || '', route:f.route.value, amount:'', coupon:'', memo:f.memo.value.trim(), uid:'', src:'manual', sample:false});
+  save(state.ws, guests); renderGuests();
+  msg.className = dupe ? 'msg err' : 'msg';
+  msg.textContent = name + ' を追加しました' + (dupe ? '（同じ日・同じ名前の予約がすでにあります。重複していないか確認してください）' : '') + '。';
+  f.name.value = ''; f.memo.value = '';
+});
+
+/* ---------- init ---------- */
+seedYuki();
+renderWs(); renderMethods(); renderPanel(); renderReview(); renderGuests();
+})();
+</script>
+</body>
+</html>
