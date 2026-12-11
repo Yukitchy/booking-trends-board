@@ -12,31 +12,31 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6fb;color:#16233f;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.7;overflow-x:hidden}
-a{color:#0b5fff}
-.hero{background:linear-gradient(160deg,#0b5fff,#00a3c8);color:#fff;padding:44px 16px 36px;text-align:center}
+body{margin:0;background:#fff7ec;color:#16233f;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:#f57c00}
+.hero{background:linear-gradient(160deg,#ff8a00,#ffb300);color:#fff;padding:44px 16px 36px;text-align:center}
 .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.9}
 h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-width:760px}
 .lead{max-width:640px;margin:0 auto;opacity:.95}
 .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
-.cta{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 30px;margin-top:22px;background:#ffd400;color:#16233f;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.cta{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 30px;margin-top:22px;background:#fff;color:#e65100;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
-.phase{background:#fff;border-radius:18px;padding:20px;margin-bottom:28px;box-shadow:0 2px 10px rgba(22,35,63,.07)}
+.phase{background:#fff;border-radius:24px;padding:20px;margin-bottom:28px;box-shadow:0 2px 10px rgba(22,35,63,.07)}
 .phase h2{font-size:18px;margin:0 0 12px}
 .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:720px){.phases{grid-template-columns:1fr}}
-.ph{border:2px solid #e3e9f6;border-radius:14px;padding:14px}
-.ph b{color:#0b5fff}
+.ph{border:2px solid #ffe0b2;border-radius:14px;padding:14px}
+.ph b{color:#f57c00}
 .ph p{margin:4px 0 0;font-size:14px;color:#4c5a75}
-.progress{position:sticky;top:0;z-index:5;background:rgba(244,246,251,.94);backdrop-filter:blur(6px);padding:10px 4px;margin-bottom:18px}
+.progress{position:sticky;top:0;z-index:5;background:rgba(255,247,236,.94);backdrop-filter:blur(6px);padding:10px 4px;margin-bottom:18px}
 .dots{display:flex;align-items:center;gap:0;max-width:560px;margin:0 auto}
-.dot{width:34px;height:34px;flex:none;border-radius:50%;background:#fff;border:2px solid #c9d6f2;color:#7c8db1;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px}
-.dot.on{background:#0b5fff;border-color:#0b5fff;color:#fff}
-.bar{flex:1;height:4px;background:#dbe4f7;border-radius:2px}
-.step{background:#fff;border-radius:22px;padding:26px;margin-bottom:26px;box-shadow:0 2px 12px rgba(22,35,63,.08);display:grid;grid-template-columns:1fr 280px;gap:30px;align-items:center}
+.dot{width:34px;height:34px;flex:none;border-radius:50%;background:#fff;border:2px solid #ffcc80;color:#7c8db1;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px}
+.dot.on{background:#0b5fff;border-color:#f57c00;color:#fff}
+.bar{flex:1;height:4px;background:#ffe0b2;border-radius:2px}
+.step{background:#fff;border-radius:28px;padding:26px;margin-bottom:26px;box-shadow:0 2px 12px rgba(22,35,63,.08);display:grid;grid-template-columns:1fr 280px;gap:30px;align-items:center}
 @media(max-width:720px){.step{grid-template-columns:1fr;padding:22px 18px}}
-.tag{display:inline-block;background:#0b5fff;color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;border-radius:999px;padding:3px 14px}
+.tag{display:inline-block;background:#ff8a00;color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;border-radius:999px;padding:3px 14px}
 .step h2{font-size:clamp(20px,4.6vw,27px);line-height:1.4;margin:12px 0 8px}
 .step p{margin:0 0 10px;color:#33415e}
 .step ol{margin:8px 0;padding-left:22px;color:#33415e}
@@ -51,21 +51,23 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 .seg span{flex:1;text-align:center;padding:6px 0;border-radius:999px;font-weight:700;color:#7c8db1}
 .seg .sel{background:#16233f;color:#fff}
 .mbtn{display:block;text-align:center;border-radius:12px;padding:12px;font-weight:800;margin-bottom:10px;border:1.5px solid #16233f;color:#16233f;background:#fff}
-.mbtn.pri{background:#0b5fff;border-color:#0b5fff;color:#fff}
+.mbtn.pri{background:#0b5fff;border-color:#f57c00;color:#fff}
 .mbtn.yel{background:#ffd400;border-color:#ffd400}
 .mcard{background:#fff;border:1px solid #e4e0d6;border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .mcard b{display:block;font-size:13px}
 .mcard small{color:#7c8db1}
-.chip{display:inline-block;background:#e3ecff;color:#0b5fff;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;margin-right:4px}
+.chip{display:inline-block;background:#e3ecff;color:#f57c00;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;margin-right:4px}
 .chip.y{background:#fff3bf;color:#8a6d00}
 .check{color:#0a9d58;font-weight:800}
 .dup{color:#d92d20;font-weight:800}
-.faq{background:#fff;border-radius:18px;padding:22px;box-shadow:0 2px 10px rgba(22,35,63,.07)}
+.faq{background:#fff;border-radius:24px;padding:22px;box-shadow:0 2px 10px rgba(22,35,63,.07)}
 .faq h2{margin:0 0 8px;font-size:19px}
 .faq h3{margin:18px 0 4px;font-size:15px}
 .faq p{margin:0;color:#33415e;font-size:14px}
 .final{text-align:center;margin-top:34px}
 .final .cta{margin-top:6px}
+.mascot{width:min(210px,52vw);display:block;margin:14px auto 0;filter:drop-shadow(0 10px 16px rgba(0,0,0,.18))}
+.bubble{background:#fff;color:#5d4037;border-radius:20px;padding:12px 18px;max-width:520px;margin:14px auto 0;font-weight:700;position:relative}
 .note{font-size:13px;color:#7c8db1;text-align:center;margin-top:14px}
 </style></head><body>
 
@@ -74,7 +76,9 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 <h1>だんどりーの使い方は<br>5ステップだけ。</h1>
 <p class="lead">ファイルを開いて、予約を入れて、確認するだけ。インストールも登録もいりません。入れたデータは、あなたの端末の中だけに保存されます。</p>
 <div class="badges"><span class="badge">無料</span><span class="badge">登録不要</span><span class="badge">PC・スマホ両対応</span><span class="badge">データは端末の中だけ</span></div>
-<a class="cta" href="../dandori-share/app.html">まず開いてみる</a>
+<img class="mascot" src="./mascot.png" alt="スマホでゲスト一覧を見せる案内役のイラスト">
+<div class="bubble">むずかしい設定はありません。順番に押していくだけです。</div>
+<a class="cta" href="../dandori-share/app.html">さっそく開いてみる</a>
 </header>
 
 <div class="wrap">
@@ -84,7 +88,7 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 <div class="phases">
 <div class="ph"><b>フェーズ1　開く</b><p>STEP 1〜2。ファイルを開いて、使う箱を選ぶ。ここは一度だけ。</p></div>
 <div class="ph"><b>フェーズ2　入れる</b><p>STEP 3〜4。予約を取り込んで、確認してゲスト一覧へ。毎回やるのはここ。</p></div>
-<div class="ph"><b>フェーズ3　守る</b><p>STEP 5。バックアップをファイルに保存。端末を替える時もこれで移せる。</p></div>
+<div class="ph"><b>フェーズ3　守る</b><p>STEP 5。保存ファイルを作っておく。端末を替える時もこれで移せる。</p></div>
 </div>
 </section>
 
@@ -140,9 +144,9 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 <h2>予約の入れ方を選ぶ</h2>
 <p>Airbnb・ByFood・GetYourGuide・自社サイト。予約の入口は違っても、入れ方は4つから選ぶだけです。</p>
 <ol>
-<li><b>iCal</b>：カレンダーの .ics ファイルを入れる、または中身を貼り付ける</li>
+<li><b>カレンダーファイル</b>：予約カレンダーのファイルを入れる、または中身を貼り付ける</li>
 <li><b>予約メール貼り付け</b>：予約メールの文面をそのまま貼る</li>
-<li><b>CSV</b>：表のデータを貼り付ける。クーポンや紹介料の列も残ります</li>
+<li><b>表のデータ</b>：スプレッドシートの表を貼り付ける。クーポンや紹介料も一緒に残ります</li>
 <li><b>手入力</b>：1件だけなら直接打つ</li>
 </ol>
 <div class="tip">迷ったら予約メール貼り付けが一番手軽です。日付・時刻・人数・名前を読み取ります。</div>
@@ -150,9 +154,9 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 <div class="phone"><div class="screen"><div class="notch"></div>
 <div class="scr-title">予約を取り込む</div>
 <div class="scr-sub">入れ方を1つ選ぶ</div>
-<span class="mbtn pri">iCal（.ics）</span>
+<span class="mbtn pri">カレンダーファイル</span>
 <span class="mbtn">予約メール貼り付け</span>
-<span class="mbtn">CSV</span>
+<span class="mbtn">表のデータ</span>
 <span class="mbtn">手入力</span>
 </div></div>
 </section>
@@ -167,7 +171,7 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 <li>重複の警告が出たものは、初期状態では入りません</li>
 <li>「ゲスト一覧へ入れる」を押す</li>
 </ol>
-<div class="tip">一覧は日付順に並び、経路・人数・クーポンも一緒に見えます。ここまでで使い始め完了です。</div>
+<div class="tip">一覧は日付順に並び、経路・人数・クーポンも一緒に見えます。ここまでで、もう使い始められています。</div>
 </div>
 <div class="phone"><div class="screen"><div class="notch"></div>
 <div class="scr-title">取り込み確認</div>
@@ -182,10 +186,10 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 <section class="step" id="s5">
 <div>
 <span class="tag">STEP 5</span>
-<h2>バックアップを保存する</h2>
+<h2>保存ファイルを作っておく</h2>
 <p>データはこの端末のブラウザの中だけにあります。だから、守るのも自分の手で。ボタン1つでファイルに書き出せます。</p>
 <ol>
-<li>「バックアップを保存」を押してファイルを保存する</li>
+<li>「バックアップを保存」を押して、ファイルを保存する</li>
 <li>別の端末では「バックアップから戻す」で読み込む</li>
 </ol>
 <div class="warn">ブラウザの履歴・サイトデータを消すと一覧も消えます。大事なデータは、入れた日にバックアップを保存してください。</div>
@@ -205,9 +209,9 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 <h3>お金はかかりますか？</h3>
 <p>お試し版は無料で、登録もいりません。</p>
 <h3>入れたデータはどこへ行きますか？</h3>
-<p>開いている端末のブラウザの中だけに保存され、どこにも送信されません。別の端末とは自動で共有されないので、移す時はバックアップファイルを使ってください。</p>
+<p>開いている端末のブラウザの中だけに保存され、どこにも送信されません。別の端末とは自動で共有されないので、移す時は保存ファイルを使ってください。</p>
 <h3>Airbnbなどと自動でつながりますか？</h3>
-<p>今はつながりません。API直接連携は各社の申請・審査が要るためです。今はiCalファイルや予約メール貼り付けで入れる形です。iCalのURLを自動で読み続けることも、ブラウザの制限で今はできません。</p>
+<p>今はつながりません。各社の仕組みと直接つなぐには、申請や審査が要るためです。今はカレンダーファイルや予約メール貼り付けで入れる形です。カレンダーを自動で読み続けることも、今はできません。</p>
 <h3>複数人で一緒に使えますか？</h3>
 <p>今はできません。写真アルバムや請求書もまだありません。まずは1人で、予約を一覧に集めるところから試してください。</p>
 </section>
