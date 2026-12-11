@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>抽選コクピット｜ポケカ・ワンピカードBOX抽選</title>
+<meta property="og:title" content="抽選コクピット｜ポケカ・ワンピカードBOX抽選">
+<meta property="og:description" content="受付中のBOX抽選を締切順に。残り時間と未申込がひと目で分かる。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b1220'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23ffc928' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff4d5e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070c17;--panel:#0b1220;--row:#121c31;--rowline:#22345c;--ink:#e8eefc;--sub:#8fa2c6;
+  --accent:#ffc928;--red:#ff4d5e;--green:#2fd67c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,.cd,.round{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif}
+a{color:inherit}
+button,a.btn{min-height:40px;font-family:inherit;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 12px}
+.top .kicker{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--accent)}
+.top h1{margin:2px 0 0;font-size:24px;font-weight:800;line-height:1.2}
+.top .upd{font-size:11px;color:var(--sub);text-align:right;line-height:1.5}
+.radar{background:var(--panel);border-radius:22px;padding:20px 16px;border:1px solid #1e2c4a}
+.cd-label{font-size:12px;font-weight:900;letter-spacing:.16em;color:#7f93bd}
+.cd{font-weight:800;font-size:clamp(34px,9vw,58px);line-height:1.15;color:#fff;margin:2px 0}
+.cd em{font-style:normal;color:var(--red)}
+.cd-sub{color:#93a5c9;font-size:13px;line-height:1.6}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.stat{background:var(--row);border:1px solid var(--rowline);border-radius:12px;padding:8px 12px;min-width:96px}
+.stat b{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-size:19px;line-height:1.3}
+.stat span{font-size:11px;color:var(--sub);font-weight:700}
+.bar{height:8px;background:#1a2742;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#8bf0b4);border-radius:99px;transition:width .4s}
+.filters{position:sticky;top:0;z-index:10;display:flex;gap:7px;flex-wrap:wrap;padding:12px 0 10px;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
+.chip{border:1.5px solid #2c4066;background:var(--panel);color:#a9bce0;border-radius:99px;padding:0 14px;font-size:13px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.group{margin-top:14px}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px;font-size:12.5px;font-weight:900;color:#c7d3ee}
+.ghead .left{color:var(--red);font-family:"M PLUS Rounded 1c",sans-serif}
+.ghead.closed,.ghead.closed .left{color:var(--sub)}
+.rule{font-size:12px;color:#ffd7db;background:rgba(255,77,94,.12);border:1px solid rgba(255,77,94,.4);border-radius:10px;padding:7px 11px;margin:0 0 8px;line-height:1.6}
+.r-row{display:flex;align-items:center;gap:12px;background:var(--row);border:1px solid var(--rowline);border-radius:14px;padding:12px 13px;margin-bottom:8px}
+.r-row.done{opacity:.55}
+.r-row.closed{opacity:.4}
+.dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(255,77,94,.18)}
+.done .dot{background:var(--green);box-shadow:0 0 0 4px rgba(47,214,124,.16)}
+.closed .dot{background:#4a5878;box-shadow:none}
+.main{flex:1;min-width:0}
+.name{font-weight:900;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.meta{font-size:12px;color:var(--sub);margin-top:2px;line-height:1.5}
+.new{display:inline-block;font-size:10.5px;font-weight:900;background:var(--accent);color:#231a00;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.chk{display:inline-block;font-size:10.5px;font-weight:900;border:1px solid #c79a1b;color:#ffd770;border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:2px}
+.badge{display:inline-block;font-size:11px;font-weight:900;border-radius:6px;padding:1px 7px;vertical-align:2px;margin-right:4px}
+.badge.poke{background:#3a2f00;color:var(--accent)}
+.badge.one{background:#3d1712;color:#ff9a8f}
+.acts{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--red);color:#fff;text-decoration:none;
+  font-weight:900;font-size:13.5px;border-radius:11px;padding:0 15px;border:none;white-space:nowrap}
+.done-btn{border:1.5px solid #2c4066;background:transparent;color:#a9bce0;border-radius:11px;padding:0 13px;font-weight:700;font-size:13px;white-space:nowrap}
+.done-btn[aria-pressed="true"]{color:var(--green);border-color:var(--green);background:rgba(47,214,124,.1)}
+.empty{padding:30px;text-align:center;color:var(--sub);border:1.5px dashed var(--rowline);border-radius:16px;font-weight:700}
+.sec{margin-top:26px}
+.sec h2{font-family:"M PLUS Rounded 1c",sans-serif;font-size:17px;margin:0 2px 8px}
+.notes{background:var(--panel);border:1px solid #1e2c4a;border-radius:16px;padding:6px 14px}
+.note{padding:9px 0;border-bottom:1px solid #1a2742;font-size:13px;line-height:1.55}
+.note:last-child{border-bottom:none}
+.note time{display:block;font-size:11px;color:var(--sub)}
+.foot{margin-top:24px;color:var(--sub);font-size:12px;line-height:1.8}
+.foot button{background:none;border:1px solid #2c4066;color:#a9bce0;border-radius:9px;padding:0 10px;font-size:12px;min-height:32px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,90px);background:var(--ink);color:var(--bg);
+  font-weight:900;font-size:14px;padding:12px 20px;border-radius:99px;transition:transform .3s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media (max-width:560px){.r-row{flex-wrap:wrap}.acts{flex-basis:100%}.acts>*{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><div class="kicker">CARD LOTTERY COCKPIT</div><h1>抽選コクピット</h1></div>
+    <div class="upd" id="upd">読み込み中…</div>
+  </div>
+
+  <section class="radar">
+    <div class="cd-label" id="cd-label">次の締切まで</div>
+    <div class="cd" id="cd">—</div>
+    <div class="cd-sub" id="cd-sub"></div>
+    <div class="stats">
+      <div class="stat"><b id="s-open">—</b><span>受付中</span></div>
+      <div class="stat"><b id="s-todo">—</b><span>未申込</span></div>
+      <div class="stat"><b id="s-done">—</b><span>申込済み</span></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  </section>
+
+  <div class="filters" id="filters">
+    <button class="chip" data-f="all" aria-pressed="true">全部</button>
+    <button class="chip" data-f="poke" aria-pressed="false">ポケカ</button>
+    <button class="chip" data-f="one" aria-pressed="false">ワンピ</button>
+    <button class="chip" data-f="todo" aria-pressed="false">未申込のみ</button>
+    <button class="chip" data-f="closed" aria-pressed="false">締切済みも表示</button>
+  </div>
+
+  <main id="list"></main>
+
+  <section class="sec">
+    <h2>通知</h2>
+    <div class="notes" id="notes"><div class="note">まだ通知はない。</div></div>
+  </section>
+
+  <p class="foot">申込は各リンク先で本人が行う（このページから申し込みは送らない）。「申込済み」チェックはこの端末のブラウザに保存され、再読み込みしても残る。抽選情報は自動収集で追加され、開始・締切24時間前・3時間前・締切を通知欄に出す。<br>
+  <button id="export">申込状態をコピー</button> <button id="reset">申込状態をリセット</button></p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var KEY="lotteryCockpit.applied.v1", SEEN="lotteryCockpit.seen.v1";
+var items=[], applied=load(KEY,{}), seen=load(SEEN,null), filter="all", showClosed=false;
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function t(s){return s?new Date(s).getTime():null}
+function fmt(ms){var d=new Date(ms);var w="日月火水木金土"[d.getDay()];
+  return (d.getMonth()+1)+"/"+d.getDate()+"("+w+") "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2)}
+function isClosed(it){var d=t(it.deadline);return d!=null&&d<=Date.now()}
+function isOpen(it){return !isClosed(it)&&(!it.start||t(it.start)<=Date.now())}
+function toast(m){var e=document.getElementById("toast");e.textContent=m;e.classList.add("show");clearTimeout(e._h);e._h=setTimeout(function(){e.classList.remove("show")},2200)}
+
+function render(){
+  var vis=items.filter(function(it){
+    if(isClosed(it)&&!showClosed)return false;
+    if(filter==="poke"||filter==="one")return it.g===filter;
+    if(filter==="todo")return !applied[it.id]&&!isClosed(it);
+    return true;
+  });
+  var groups={};
+  vis.forEach(function(it){var k=it.deadline||"none";(groups[k]=groups[k]||[]).push(it)});
+  var keys=Object.keys(groups).sort(function(a,b){
+    if(a==="none")return 1;if(b==="none")return -1;
+    var ca=t(a)<=Date.now(),cb=t(b)<=Date.now();if(ca!==cb)return ca?1:-1;return t(a)-t(b)});
+  var html=keys.map(function(k){
+    var g=groups[k],closed=k!=="none"&&t(k)<=Date.now();
+    var shops=[...new Set(g.map(function(i){return i.shop}))].join("・");
+    var head=k==="none"?'<span>締切要確認</span><span>'+esc(shops)+'</span>':
+      '<span>'+esc(shops)+'　締切 '+fmt(t(k))+'</span><span class="left" data-left="'+k+'"></span>';
+    var rules=[...new Set(g.map(function(i){return i.rule}).filter(Boolean))];
+    return '<div class="group"><div class="ghead'+(closed?" closed":"")+'">'+head+'</div>'+
+      (rules.length&&!closed?'<div class="rule">'+rules.map(esc).join(" ／ ")+'</div>':"")+
+      g.map(row).join("")+'</div>';
+  }).join("");
+  document.getElementById("list").innerHTML=html||'<div class="empty">この条件の抽選はない。全部申し込み済みか、フィルタを変えてみて。</div>';
+  stats();tick();
+}
+function row(it){
+  var done=!!applied[it.id],closed=isClosed(it),isNew=seen&&seen.indexOf(it.id)<0;
+  var when=[];
+  if(it.start&&t(it.start)>Date.now())when.push("受付開始 "+fmt(t(it.start)));
+  return '<div class="r-row'+(done?" done":"")+(closed?" closed":"")+'"><span class="dot"></span>'+
+    '<div class="main"><div class="name"><span class="badge '+it.g+'">'+(it.g==="one"?"ワンピ":"ポケカ")+'</span>'+esc(it.name)+
+    (isNew?'<span class="new">NEW</span>':"")+(it.needs_check?'<span class="chk">要確認</span>':"")+'</div>'+
+    '<div class="meta">'+esc(it.sub)+(when.length?" ／ "+when.join(" "):"")+'</div></div>'+
+    '<div class="acts"><a class="btn" href="'+esc(it.url)+'" target="_blank" rel="noopener">申し込む →</a>'+
+    '<button class="done-btn" data-id="'+esc(it.id)+'" aria-pressed="'+done+'">'+(done?"✓ 申込済み":"申込済みにする")+'</button></div></div>';
+}
+function stats(){
+  var open=items.filter(isOpen),todo=open.filter(function(i){return !applied[i.id]});
+  var done=open.length-todo.length;
+  document.getElementById("s-open").textContent=open.length+"件";
+  document.getElementById("s-todo").textContent=todo.length+"件";
+  document.getElementById("s-done").textContent=done+" / "+open.length;
+  document.getElementById("bar").style.width=(open.length?done/open.length*100:0)+"%";
+}
+function tick(){
+  var now=Date.now();
+  var next=items.filter(function(i){return !isClosed(i)&&i.deadline}).sort(function(a,b){return t(a.deadline)-t(b.deadline)})[0];
+  var cd=document.getElementById("cd"),sub=document.getElementById("cd-sub");
+  if(!next){cd.textContent="受付中の締切なし";sub.textContent="新しい抽選が見つかったらここに並ぶ。";}
+  else{
+    var s=Math.floor((t(next.deadline)-now)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sc=s%60;
+    cd.innerHTML=(d>0?"あと <em>"+d+"日</em> ":"")+"<em>"+h+"</em>時間 <em>"+m+"</em>分 <em>"+sc+"</em>秒";
+    var same=items.filter(function(i){return i.deadline===next.deadline&&!isClosed(i)});
+    var left=same.filter(function(i){return !applied[i.id]}).length;
+    sub.innerHTML=esc(next.shop)+"　締切 <b>"+fmt(t(next.deadline))+"</b>　この締切の未申込 <b>"+left+"件</b>";
+  }
+  document.querySelectorAll("[data-left]").forEach(function(el){
+    var s=Math.floor((t(el.dataset.left)-now)/1000);
+    if(s<=0){el.textContent="締切済み";return}
+    var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+    el.textContent="あと "+(d?d+"日":"")+h+"時間"+m+"分";
+  });
+}
+function notes(list){
+  if(!list||!list.length)return;
+  document.getElementById("notes").innerHTML=list.slice(0,20).map(function(n){
+    return '<div class="note"><time>'+fmt(t(n.ts))+'</time>'+(n.url?'<a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.msg)+'</a>':esc(n.msg))+'</div>';
+  }).join("");
+}
+document.addEventListener("click",function(e){
+  var c=e.target.closest("[data-f]");
+  if(c){var f=c.dataset.f;
+    if(f==="closed"){showClosed=!showClosed;c.setAttribute("aria-pressed",showClosed)}
+    else{filter=f;document.querySelectorAll("[data-f]").forEach(function(b){if(b.dataset.f!=="closed")b.setAttribute("aria-pressed",b.dataset.f===f)})}
+    render();return}
+  var b=e.target.closest("[data-id]");
+  if(b){var id=b.dataset.id,it=items.find(function(i){return i.id===id});
+    if(applied[id]){delete applied[id];toast(it.name+" を未申込に戻した")}
+    else{applied[id]=new Date().toISOString();toast("✓ "+it.name+" 申込済み")}
+    save(KEY,applied);render();return}
+});
+document.getElementById("export").onclick=function(){
+  var txt=items.filter(function(i){return applied[i.id]}).map(function(i){return "✓ "+i.name+"（"+i.shop+"）"}).join("\n")||"申込済みなし";
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast("コピーした")},function(){toast(txt)});
+};
+document.getElementById("reset").onclick=function(){if(confirm("この端末の申込済みチェックを全部消す？")){applied={};save(KEY,applied);render()}};
+
+var bust="?t="+Math.floor(Date.now()/60000);
+fetch("data/lotteries.json"+bust).then(function(r){return r.json()}).then(function(db){
+  items=db.items||[];
+  document.getElementById("upd").innerHTML="データ更新<br>"+(db.updated?fmt(t(db.updated)):"—");
+  render();
+  // 初回訪問は全件既読扱い。以後は前回見ていない抽選に NEW を付ける
+  var ids=items.map(function(i){return i.id});
+  if(seen===null){seen=ids.slice();render()}
+  save(SEEN,ids);
+}).catch(function(){document.getElementById("list").innerHTML='<div class="empty">データを読み込めなかった。再読み込みしてみて。</div>'});
+fetch("data/notify.json"+bust).then(function(r){return r.json()}).then(function(n){notes(n.items)}).catch(function(){});
+setInterval(tick,1000);
+</script>
+</body>
+</html>
