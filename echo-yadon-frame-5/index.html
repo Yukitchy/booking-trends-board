@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ヤドン ホーム 写真フレーム5案 見比べ（Echo横向き）</title>
+<meta name="description" content="Echo横向き960×480のヤドン ホーム画面（日時特大）に写真フレームを入れた5案の見比べ。フレームの置き方だけを変えて比べるやぁん。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ヤドン ホーム 写真フレーム5案 見比べ（Echo横向き）">
+<meta property="og:description" content="日時特大の画面で、ヤドンの左に写真フレーム。ポラロイド・白枠・木枠・丸角・テープ留めの5案を並べたやぁん。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/echo-yadon-frame-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/echo-yadon-frame-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b2530">
+<style>
+:root{
+  --ink:#3a3340; --ink-soft:#7a6f80; --line:#e7dccb;
+  --panel-a:#fbf6ee; --panel-b:#f2e8d8;
+  --card:#ffffff; --accent:#d9687f; --accent-soft:#fbe7ec;
+  --yellow:#ffd84d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html,body{background:#2b2530;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Roboto,sans-serif;
+  color:#f4eef6;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  padding:28px 16px 56px}
+.page{max-width:988px;margin:0 auto}
+.page-head{margin-bottom:24px}
+.page-head h1{font-size:22px;line-height:1.4;font-weight:700}
+.page-head p{margin-top:6px;font-size:13px;line-height:1.7;color:#c9bfcd}
+.page-head .note{display:inline-flex;align-items:center;height:24px;margin-top:10px;padding:0 10px;border-radius:12px;
+  background:rgba(255,216,77,.14);color:var(--yellow);font-size:12px;font-weight:700;line-height:1}
+
+/* 案ブロック */
+.plan{margin-top:28px;padding:12px;border-radius:18px;border:2px solid transparent;transition:border-color .15s ease,background .15s ease}
+.plan.on{border-color:var(--yellow);background:rgba(255,216,77,.07)}
+.plan-head{appearance:none;border:0;background:none;color:inherit;font:inherit;cursor:pointer;
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:4px 2px 12px}
+.plan-no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:16px;font-weight:700;line-height:1}
+.plan-name{flex:1;min-width:0;font-size:17px;font-weight:700;line-height:1.4}
+.plan-name small{display:block;font-size:12px;font-weight:400;color:#c9bfcd;line-height:1.5}
+.plan-pick{flex:none;display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 12px;border-radius:13px;
+  font-size:12px;font-weight:700;line-height:1;border:1px solid rgba(255,255,255,.3);color:#c9bfcd}
+.plan.on .plan-pick{background:var(--yellow);border-color:var(--yellow);color:#3a3340}
+.plan-head:focus-visible{outline:3px solid rgba(255,216,77,.6);outline-offset:2px;border-radius:10px}
+
+/* ステージ枠：横幅に合わせて960x480を等比縮小 */
+.frame{position:relative;width:100%;aspect-ratio:2/1;overflow:hidden;border-radius:10px;background:var(--panel-a)}
+.stage{position:absolute;left:0;top:0;width:960px;height:480px;transform-origin:0 0;overflow:hidden;color:var(--ink);
+  --stage-h:480px; --half:480px;
+  --pad:32px; --gap:16px;
+  --col-x:32px; --col-w:416px;          /* 内容四角とアイコン群で共有 */
+  --tile-h:88px; --tile-ico:30px; --tile-fs:14px;
+  --grid-h:calc(var(--tile-h) * 2 + var(--gap));
+  --box-h:calc(var(--stage-h) - var(--pad) * 2 - var(--gap) - var(--grid-h));
+  --box-fs:17px; --box-title:20px;
+  --radius:16px;
+}
+
+/* 左半分 */
+.panel{position:absolute;left:0;top:0;width:var(--half);height:var(--stage-h);
+  background:linear-gradient(180deg,var(--panel-a) 0%,var(--panel-b) 100%)}
+.box{position:absolute;left:var(--col-x);top:var(--pad);width:var(--col-w);height:var(--box-h);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 24px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(58,51,64,.06)}
+.box-head{display:flex;align-items:center;gap:10px;height:28px;flex:none}
+.box-head .ico{width:24px;height:24px;color:var(--accent);flex:none}
+.box-title{font-size:var(--box-title);font-weight:700;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.sample{flex:none;display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 8px;
+  border-radius:10px;background:#f3efe9;color:var(--ink-soft);font-size:11px;line-height:1;letter-spacing:.02em}
+.box-body{margin-top:14px;list-style:none;display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+.box-body li{font-size:var(--box-fs);line-height:1.5;display:flex;gap:10px;align-items:baseline}
+.box-body li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);transform:translateY(-3px)}
+.box-foot{flex:none;font-size:11px;color:var(--ink-soft);line-height:16px;text-align:right}
+.box-body,.box-head{transition:opacity .18s ease}
+.box.swap .box-body,.box.swap .box-head{opacity:0}
+
+.grid{position:absolute;left:var(--col-x);top:calc(var(--stage-h) - var(--pad) - var(--grid-h));
+  width:var(--col-w);height:var(--grid-h);display:grid;
+  grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,var(--tile-h));gap:var(--gap)}
+.tile{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);
+  color:var(--ink);font:inherit;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  transition:background .15s ease,color .15s ease,border-color .15s ease,transform .1s ease}
+.tile svg{width:var(--tile-ico);height:var(--tile-ico);display:block}
+.tile span{display:block;font-size:var(--tile-fs);font-weight:600;line-height:1;text-align:center}
+.tile:active{transform:scale(.97)}
+.tile[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tile:focus-visible{outline:3px solid rgba(217,104,127,.45);outline-offset:2px}
+
+/* 右半分：絵（正方形の絵を480x480にcover、右下基準でヤドンを切らない） */
+.scene{position:absolute;left:var(--half);top:0;width:var(--half);height:var(--stage-h);overflow:hidden}
+.scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+
+/* 右上全体：日時＋次の予定まで（案2『日時特大』を5案共通に、日付は24px太字へ） */
+.clock{position:absolute;top:var(--pad);left:calc(var(--half) + var(--pad));right:var(--pad);
+  display:flex;flex-direction:column;align-items:flex-end;text-align:right;
+  padding:12px 20px 14px;border-radius:var(--radius);
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(40,60,80,.12)}
+.c-date{font-size:24px;font-weight:700;line-height:30px;color:var(--ink);letter-spacing:.02em}
+.c-time{font-size:80px;font-weight:700;line-height:84px;font-variant-numeric:tabular-nums;letter-spacing:0}
+.c-next{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:4px;flex-wrap:nowrap;white-space:nowrap}
+.c-lbl{font-size:13px;font-weight:600;line-height:20px;color:var(--ink-soft)}
+.c-left{font-size:15px;font-weight:700;line-height:22px;font-variant-numeric:tabular-nums}
+.c-ev{display:block;font-size:13px;line-height:18px;color:var(--ink-soft);margin-top:2px;white-space:nowrap}
+.c-ev .sample{margin-left:6px;vertical-align:1px;background:rgba(243,239,233,.9)}
+
+/* ---- 写真フレーム（ヤドンの左・時計の下）。骨格は共通、見た目だけ案ごと ---- */
+.pf{position:absolute;z-index:1}
+.pf-win{position:relative;overflow:hidden;background:#ddd}
+.pf-win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  opacity:0;transition:opacity 1.2s ease}
+.pf-win img.show{opacity:1}
+.pf-tag{position:absolute;right:6px;bottom:6px;z-index:2;display:inline-flex;align-items:center;justify-content:center;
+  height:18px;padding:0 7px;border-radius:9px;background:rgba(255,255,255,.86);color:var(--ink-soft);
+  font-size:10px;font-weight:600;line-height:1}
+@media (prefers-reduced-motion:reduce){.pf-win img{transition:none}}
+
+/* 案1 ポラロイド風：白枠太め・下余白・少し左に傾き */
+.f1 .pf{left:524px;top:246px;padding:10px 10px 40px;background:#fffdf8;border-radius:3px;
+  transform:rotate(-4deg);box-shadow:0 6px 16px rgba(40,50,60,.22),0 1px 3px rgba(40,50,60,.18)}
+.f1 .pf-win{width:180px;height:135px}
+.f1 .pf-cap{position:absolute;left:10px;right:10px;bottom:0;height:40px;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:600;line-height:1;color:var(--ink-soft);letter-spacing:.04em}
+
+/* 案2 まっすぐ白枠＋影 */
+.f2 .pf{left:512px;top:248px;padding:8px;background:#fff;border-radius:2px;
+  box-shadow:0 10px 24px rgba(40,50,60,.26),0 2px 4px rgba(40,50,60,.16)}
+.f2 .pf-win{width:216px;height:162px}
+
+/* 案3 木枠風：茶色の額縁・右に傾き */
+.f3 .pf{left:518px;top:250px;padding:12px;border-radius:3px;transform:rotate(3deg);
+  background:linear-gradient(135deg,#9a6a43 0%,#7a4f2f 45%,#8d5f3b 70%,#6d4428 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,235,205,.22),inset 0 0 0 4px rgba(60,35,20,.35),0 8px 18px rgba(40,30,20,.3)}
+.f3 .pf-win{width:196px;height:147px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+
+/* 案4 丸角フレーム大きめ */
+.f4 .pf{left:512px;top:242px;padding:6px;background:rgba(255,255,255,.92);border-radius:24px;
+  box-shadow:0 8px 22px rgba(40,60,80,.22)}
+.f4 .pf-win{width:240px;height:180px;border-radius:18px}
+.f4 .pf-tag{right:12px;bottom:10px}
+
+/* 案5 テープ留め風：小さめ・上に半透明テープ */
+.f5 .pf{left:546px;top:276px;padding:6px;background:#fff;transform:rotate(-2deg);
+  box-shadow:0 4px 12px rgba(40,50,60,.2)}
+.f5 .pf-win{width:168px;height:126px}
+.f5 .pf-tape{position:absolute;left:50%;top:-12px;width:78px;height:24px;margin-left:-39px;z-index:3;
+  transform:rotate(3deg);background:rgba(255,240,170,.62);
+  border-left:1px dashed rgba(200,180,110,.5);border-right:1px dashed rgba(200,180,110,.5);
+  box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+.foot-note{margin-top:32px;font-size:12px;line-height:1.7;color:#a99fae;text-align:center}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="page-head">
+    <h1>ヤドン ホーム 写真フレーム5案 見比べ（Echo横向き 960×480）</h1>
+    <p>土台は前回の案2「日時特大」（日付は24px太字に拡大）。ヤドンの左側に写真フレームを置き、数秒ごとにランダム順でふわっと入れ替わります。5案の違いはフレームの見た目と置き方だけです。見出しをタップすると「選択中」になります。</p>
+    <span class="note">サンプル写真・Immich連携は別途</span>
+  </header>
+  <div id="plans"></div>
+  <p class="foot-note">日時は実時刻（日本時間）。次の予定と左上の内容はサンプルです（実データ未連携）。<br>フレーム内はリポジトリ内の食べメモ写真をサンプルとして表示しています（Immich連携は別途）。</p>
+</main>
+
+<script>
+(function(){
+  var S='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  var ICONS={
+    plan:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5" '+S+'/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h3M13.5 13h3M7.5 16.5h3" '+S+'/>',
+    wait:'<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4.5 8 5 8 8.5s-8 4-8 8.5M16 3.5c0 4.5-8 5-8 8.5s8 4 8 8.5" '+S+'/>',
+    food:'<path d="M3.5 12h17a8.5 8.5 0 0 1-17 0zM9 20.5h6M14 3.5 9.5 10M18.5 4.5 12.5 10" '+S+'/>',
+    weather:'<circle cx="9" cy="8.5" r="3" '+S+'/><path d="M9 2.5v1.2M3 8.5h1.2M4.8 4.3l.9.9M13.2 4.3l-.9.9M8 20h9a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 8 20z" '+S+'/>',
+    tour:'<path d="M5.5 21V3.5M5.5 4.5h12l-2.5 4 2.5 4h-12" '+S+'/>',
+    memo:'<path d="M14.5 4.5l5 5L9 20H4v-5L14.5 4.5zM12.5 6.5l5 5" '+S+'/>'
+  };
+  var ITEMS=[
+    {id:'plan',label:'予定',title:'今日の予定やぁん',lines:['10:00 オンラインレッスンやぁん','14:00 秋葉原ツアーやぁん','夜はゆっくりするやぁん']},
+    {id:'wait',label:'判断待ち',title:'判断待ちが2件やぁん',lines:['ゲストへの返信文、見てほしいやぁん','OGP候補、どれにするか決めてやぁん']},
+    {id:'food',label:'食べメモ',title:'食べメモやぁん',lines:['お昼はしあわせセットやったやぁん','次はカレー屋さん行きたいやぁん']},
+    {id:'weather',label:'天気',title:'今日の天気やぁん',lines:['晴れのち くもり やぁん','最高 12℃ ／ 最低 4℃ やぁん','上着もっていくやぁん']},
+    {id:'tour',label:'ツアー',title:'次のツアーやぁん',lines:['14:00 秋葉原 2名やぁん','集合はUDX前やぁん','前後1時間は空けとくやぁん']},
+    {id:'memo',label:'メモ',title:'メモやぁん',lines:['電池を買うやぁん','しっぽで釣りするのは週末やぁん']}
+  ];
+  var EVENTS=[{h:5,m:0,name:'レッスン'},{h:10,m:0,name:'オンラインレッスン'},{h:14,m:0,name:'秋葉原ツアー'},{h:20,m:30,name:'レッスン'}];
+
+  // フレーム内のサンプル写真（リポジトリ内の既存画像を相対参照）
+  var PHOTOS=[
+    {src:'../tabememo/img/20261211-lunch.jpg',alt:'カツカレーとうどんのランチ'},
+    {src:'../tabememo/img/20261207-lunch.jpg',alt:'お皿にのった2つのまんじゅう'},
+    {src:'../tabememo/img/20261208-lunch.jpg',alt:'天ぷらのせざるそば'}
+  ];
+  var INTERVAL=5000;
+
+  var PLANS=[
+    {name:'ポラロイド風',sub:'白枠太め・下に余白・少し左に傾き'},
+    {name:'まっすぐ白枠＋影',sub:'傾けずに白い細枠と影で浮かせる'},
+    {name:'木枠風',sub:'茶色の額縁・右に少し傾き'},
+    {name:'丸角フレーム大きめ',sub:'角を丸めて写真を大きく見せる'},
+    {name:'テープ留め風',sub:'小さめの写真を上のテープで留める'}
+  ];
+
+  function clockHTML(){
+    return '<div class="c-date"></div><div class="c-time"></div>'+
+      '<div class="c-next"><span class="c-lbl">次の予定まで</span><span class="c-left"></span></div>'+
+      '<span class="c-ev"><span class="c-evt"></span><span class="sample">サンプル</span></span>';
+  }
+  function photoHTML(v){
+    var imgs='';
+    PHOTOS.forEach(function(p){imgs+='<img src="'+p.src+'" alt="'+p.alt+'（サンプル写真）" decoding="async">'});
+    return '<figure class="pf" aria-label="写真フレーム（サンプル）">'+
+      (v===5?'<span class="pf-tape" aria-hidden="true"></span>':'')+
+      '<div class="pf-win">'+imgs+'<span class="pf-tag">サンプル写真</span></div>'+
+      (v===1?'<figcaption class="pf-cap">きょうの一枚</figcaption>':'')+
+    '</figure>';
+  }
+
+  var root=document.getElementById('plans');
+  var planEls=[];
+  PLANS.forEach(function(p,k){
+    var v=k+1;
+    var sec=document.createElement('section');
+    sec.className='plan';
+    sec.innerHTML=
+      '<button type="button" class="plan-head" aria-pressed="false">'+
+        '<span class="plan-no">'+v+'</span>'+
+        '<span class="plan-name">案'+v+' '+p.name+'<small>'+p.sub+'</small></span>'+
+        '<span class="plan-pick">タップで選択</span>'+
+      '</button>'+
+      '<div class="frame"><div class="stage f'+v+'" role="application" aria-label="案'+v+' '+p.name+'">'+
+        '<div class="panel"></div>'+
+        '<section class="box" aria-live="polite">'+
+          '<div class="box-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"></svg><h2 class="box-title"></h2><span class="sample">サンプル</span></div>'+
+          '<ul class="box-body"></ul>'+
+          '<p class="box-foot">※表示はサンプルです（実データ未連携）</p>'+
+        '</section>'+
+        '<nav class="grid" role="tablist" aria-label="メニュー"></nav>'+
+        '<div class="scene"><img src="sky-yadon.jpg" alt="空の下、池のほとりでのんびりするヤドン"></div>'+
+        '<div class="clock" aria-label="現在日時と次の予定">'+clockHTML()+'</div>'+
+        photoHTML(v)+
+      '</div></div>';
+    root.appendChild(sec);
+    planEls.push(sec);
+    setupStage(sec.querySelector('.stage'));
+    setupPhotos(sec.querySelector('.pf-win'));
+    sec.querySelector('.plan-head').addEventListener('click',function(){pick(k)});
+  });
+
+  function pick(k){
+    planEls.forEach(function(el,i){
+      var on=(i===k);
+      el.classList.toggle('on',on);
+      el.querySelector('.plan-head').setAttribute('aria-pressed',on?'true':'false');
+      el.querySelector('.plan-pick').textContent=on?'選択中':'タップで選択';
+    });
+  }
+
+  // 案ごとに独立したアイコン切り替え
+  function setupStage(stage){
+    var grid=stage.querySelector('.grid'),box=stage.querySelector('.box'),
+        ico=stage.querySelector('.box-head .ico'),title=stage.querySelector('.box-title'),body=stage.querySelector('.box-body');
+    var tiles=[],cur=-1;
+    ITEMS.forEach(function(it,i){
+      var b=document.createElement('button');
+      b.type='button';b.className='tile';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[it.id]+'</svg><span>'+it.label+'</span>';
+      b.addEventListener('click',function(){select(i)});
+      grid.appendChild(b);tiles.push(b);
+    });
+    function render(i){
+      var it=ITEMS[i];
+      ico.innerHTML=ICONS[it.id];title.textContent=it.title;body.innerHTML='';
+      it.lines.forEach(function(t){var li=document.createElement('li');li.textContent=t;body.appendChild(li)});
+    }
+    function select(i){
+      if(i===cur)return;
+      tiles.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false')});
+      if(cur<0){render(i);cur=i;return}
+      cur=i;box.classList.add('swap');
+      setTimeout(function(){render(i);box.classList.remove('swap')},180);
+    }
+    select(0);
+  }
+
+  // 写真の入れ替え：ランダム順（1巡ごとにシャッフル、同じ写真の連続なし）でクロスフェード
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+  function setupPhotos(win){
+    var imgs=win.querySelectorAll('img'),n=imgs.length,order=[],last=-1;
+    function next(){
+      if(!order.length){
+        order=shuffle(Array.from({length:n},function(_,i){return i}));
+        if(n>1&&order[0]===last)order.push(order.shift());
+      }
+      var i=order.shift();
+      for(var k=0;k<n;k++)imgs[k].classList.toggle('show',k===i);
+      last=i;
+    }
+    next();
+    // 案ごとに少しずらして、全案が同時に切り替わらないようにする
+    setTimeout(function(){next();setInterval(next,INTERVAL)},INTERVAL+Math.floor(Math.random()*1500));
+  }
+
+  // 時計（Asia/Tokyo・1秒更新）と次の予定までの残り時間
+  var W=['日','月','火','水','木','金','土'],WI={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  var TZF=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
+  function p(n){return(n<10?'0':'')+n}
+  var dEls=document.querySelectorAll('.c-date'),tEls=document.querySelectorAll('.c-time'),
+      lEls=document.querySelectorAll('.c-left'),eEls=document.querySelectorAll('.c-evt');
+  function setAll(list,fn){for(var i=0;i<list.length;i++)fn(list[i])}
+  function tick(){
+    var t={};TZF.formatToParts(new Date()).forEach(function(x){t[x.type]=x.value});
+    var h=+t.hour%24,mi=+t.minute,se=+t.second;
+    var dateTxt=t.year+'年'+(+t.month)+'月'+(+t.day)+'日('+W[WI[t.weekday]]+')';
+    var timeTxt=p(h)+':'+p(mi)+':'+p(se);
+    var nowS=h*3600+mi*60+se,ev=null,day='今日';
+    for(var i=0;i<EVENTS.length;i++){var es=EVENTS[i].h*3600+EVENTS[i].m*60;if(es>nowS){ev=EVENTS[i];break}}
+    if(!ev){ev=EVENTS[0];day='明日'}
+    var diff=ev.h*3600+ev.m*60-nowS;if(diff<=0)diff+=86400;
+    var rh=Math.floor(diff/3600),rm=Math.floor(diff%3600/60);
+    var leftPlain='あと'+(rh>0?rh+'時間':'')+rm+'分';
+    var evTxt=day+' '+p(ev.h)+':'+p(ev.m)+' '+ev.name;
+    setAll(dEls,function(e){e.textContent=dateTxt});
+    setAll(tEls,function(e){e.textContent=timeTxt});
+    setAll(lEls,function(e){e.textContent=leftPlain});
+    setAll(eEls,function(e){e.textContent=evTxt});
+  }
+  tick();
+  setTimeout(function(){tick();setInterval(tick,1000)},1000-(Date.now()%1000));
+
+  // ステージを枠の横幅に合わせて等比縮小
+  var frames=document.querySelectorAll('.frame');
+  function fit(){
+    for(var i=0;i<frames.length;i++){
+      var s=Math.min(1,frames[i].clientWidth/960);
+      frames[i].firstChild.style.transform='scale('+s+')';
+    }
+  }
+  fit();
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',function(){setTimeout(fit,200)});
+  if(window.ResizeObserver){var ro=new ResizeObserver(fit);for(var j=0;j<frames.length;j++)ro.observe(frames[j])}
+})();
+</script>
+</body>
+</html>
