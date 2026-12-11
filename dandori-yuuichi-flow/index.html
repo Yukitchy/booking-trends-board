@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>だんどりー事業化の流れ｜ユウイチさんと話した要点</title>
+<meta property="og:title" content="だんどりー事業化の流れ｜ユウイチさんと話した要点">
+<meta property="og:description" content="知人相手に自分のサーバーで無料運用→人気になってきたらサーバー借りて有料運用。3段階と移行トリガー、価格・インフラ・更新の論点図。">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/dandori-yuuichi-flow/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/dandori-yuuichi-flow/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2316233f'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f5c518' font-family='sans-serif' font-weight='bold'>だ</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#f6efdd;color:#16233f}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 48px}
+.kicker{font-size:12px;letter-spacing:.18em;font-weight:700;color:#8a6d1a}
+h1{font-size:clamp(24px,5vw,40px);line-height:1.25;margin:6px 0 8px}
+.lead{font-size:15px;line-height:1.7;color:#3c4a66;max-width:760px}
+.hero{width:100%;border-radius:18px;margin:16px 0 6px;display:block}
+.axis{background:#16233f;color:#fff;border-radius:16px;padding:18px 20px;margin:18px 0}
+.axis b{color:#f5c518}.axis p{line-height:1.8;font-size:16px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:18px 0}
+.phase{background:#fff;border:3px solid #16233f;border-radius:18px;padding:18px}
+.phase.p1{border-color:#d9a400}.phase.p2{background:#16233f;color:#fff}
+.tag{display:inline-block;background:#f5c518;color:#16233f;font-weight:800;font-size:12px;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.phase h2{font-size:20px;line-height:1.4;margin-bottom:8px}
+.phase ul{padding-left:18px;line-height:1.75;font-size:14px}
+.arrow{align-self:center;font-size:28px;font-weight:800;color:#d9a400}
+.trigger{background:#fff7d6;border:2px dashed #d9a400;border-radius:16px;padding:16px 20px;margin:18px 0}
+.trigger h2{font-size:17px;margin-bottom:8px}.trigger ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.trigger li{background:#fff;border:1.5px solid #d9a400;border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0}
+.card{background:#fff;border-radius:16px;padding:16px 18px;border-top:6px solid #16233f}
+.card h3{font-size:16px;margin-bottom:6px}.card p{font-size:14px;line-height:1.75;color:#3c4a66}
+.src{font-size:12px;color:#7a8499;line-height:1.8;margin-top:22px;border-top:1px solid #ddd2b8;padding-top:12px}
+@media(max-width:720px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+</style></head><body><div class="wrap">
+<div class="kicker">DANDORI BUSINESS FLOW</div>
+<h1>ユウイチさんと話した要点</h1>
+<p class="lead">だんどりーを他のガイドにも使わせる事業化の進め方。あきこさんの悩み図とは別に、展開の流れそのものをまとめた図。</p>
+<img class="hero" src="hero.jpg" alt="スマホを持つガイドと、大きくなっていく3つの踏み石、クラウドサーバーのイラスト">
+<div class="axis"><p>軸はひとつ。<b>知人相手に自分のサーバーで無料運用 → 人気になってきたらサーバーを借りて有料運用。</b><br>最初から有料・クラウドにしない。実利用で磨いてから課金する。</p></div>
+
+<div class="flow">
+<section class="phase"><span class="tag">PHASE 0</span><h2>あきこさん1人テスト</h2><ul>
+<li>無料・自分のサーバー（Mac mini）</li>
+<li>まず1人に使わせて最小検証</li>
+<li>アカウント分離・予約一元管理・ゲストカルテ</li>
+<li>写真共有は容量上限＋期限付きで小さく</li></ul></section>
+<div class="arrow">→</div>
+<section class="phase p1"><span class="tag">PHASE 1</span><h2>知人モニター 〜30人</h2><ul>
+<li>無料・自分のサーバーのまま拡大</li>
+<li>ガイド同士のつながり＋口コミで募集</li>
+<li>無料の代わりにフィードバック必須</li>
+<li>紹介クーポン・Stripe決済・枠クローズを追加</li></ul></section>
+<div class="arrow">→</div>
+<section class="phase p2"><span class="tag">PHASE 2</span><h2>サーバー借りて有料化</h2><ul>
+<li>クラウドへ移行（アプリ＋DB＋写真）</li>
+<li>使う側は「自分で用意しなくていい」形</li>
+<li>月3,000円目安のサブスク</li>
+<li>規約・課金・サポート窓口を整備</li></ul></section>
+</div>
+
+<section class="trigger"><h2>⚠ Phase 2へ移る合図（どれか1つで検討）</h2><ul>
+<li>利用者10人超</li><li>写真容量がHDDを圧迫</li><li>遅延・落ちる</li>
+<li>「払うから続けたい」の声が複数</li><li>サポートが週数時間超</li></ul></section>
+
+<div class="grid">
+<div class="card"><h3>💴 価格感</h3><p>月3,000円程度の感触。会話では500円・1,000円という声も。Bokun（月5,900円）の半額以下が目安。</p></div>
+<div class="card"><h3>🖥 インフラ</h3><p>最初は自分のHDDで限界まで。以降はクラウドか各自の環境か。写真の実体が自宅HDDなのが最大の課題。</p></div>
+<div class="card"><h3>🔄 更新の届け方</h3><p>頻繁なマイナーアップデートが前提。UIが急に変わると使う側が困るので、変更通知と段階反映が論点。</p></div>
+<div class="card"><h3>🗣 広げ方</h3><p>広告ではなく、ガイド同士のつながりの中でモニターを募り、口コミで広げる。</p></div>
+<div class="card"><h3>🎯 強み</h3><p>ツアーガイド向けツールは作り手がほぼいない。予約→アンケート→当日→写真→レビュー→請求まで、現場の目線自体が参入障壁。</p></div>
+<div class="card"><h3>💸 チップ</h3><p>Stripe経由でガイド個人にチップを払える仕組みも、だんどりー側の機能として話に出た。</p></div>
+<div class="card"><h3>🧭 ユウイチさんの心得</h3><p>「AIに丸投げすると誰がやっても同じになる」。作業の9割5分をAIに投げても、仮説・切り口・要所のチェックは自分が入れる。大きなまま受けずフェーズに割る。</p></div>
+</div>
+
+<p class="src">出典：2026-12-11 ユウキ発言「最後にゆういちさんと話した感じで、知人相手に自分のサーバーで無料運用→人気になってきたらサーバー借りて有料運用という流れを早く進めたい」／2026-12-09 インバウンドもくもく会議事録「特別節：だんどりーの事業化」「ゆういちさんの助言 ― AI活用と差別化」／事業化計画 plan.md（段階・トリガーの具体化）。議事録では流れの発言者はユウキ・参加者と記録されており、ユウイチさん個人の発言として確認できるのは「AIに丸投げしない」等の助言部分。イラスト：Neon生成（job 20261211-100005-ef3963）。</p>
+</div></body></html>
