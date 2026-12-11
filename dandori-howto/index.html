@@ -12,52 +12,52 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff7ec;color:#16233f;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.7;overflow-x:hidden}
-a{color:#f57c00}
-.hero{background:linear-gradient(160deg,#ff8a00,#ffb300);color:#fff;padding:44px 16px 36px;text-align:center}
-.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.9}
+body{margin:0;background:#faf8f3;color:#1b2a4a;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:#c8553d}
+.hero{background:#faf8f3;color:#1b2a4a;padding:44px 16px 36px;text-align:center;border-bottom:1px solid #e4e0d6}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;color:#c8553d}
 h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-width:760px}
-.lead{max-width:640px;margin:0 auto;opacity:.95}
+.lead{max-width:640px;margin:0 auto;color:#5b6478}
 .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
-.cta{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 30px;margin-top:22px;background:#fff;color:#e65100;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.badge{background:#fff;border:1px solid #e4e0d6;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;color:#1b2a4a}
+.cta{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 30px;margin-top:22px;background:#c8553d;color:#fff;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #8a3524}
 .wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
 .phase{background:#fff;border-radius:24px;padding:20px;margin-bottom:28px;box-shadow:0 2px 10px rgba(22,35,63,.07)}
 .phase h2{font-size:18px;margin:0 0 12px}
 .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:720px){.phases{grid-template-columns:1fr}}
-.ph{border:2px solid #ffe0b2;border-radius:14px;padding:14px}
-.ph b{color:#f57c00}
+.ph{border:2px solid #e4e0d6;border-radius:14px;padding:14px}
+.ph b{color:#c8553d}
 .ph p{margin:4px 0 0;font-size:14px;color:#4c5a75}
-.progress{position:sticky;top:0;z-index:5;background:rgba(255,247,236,.94);backdrop-filter:blur(6px);padding:10px 4px;margin-bottom:18px}
+.progress{position:sticky;top:0;z-index:5;background:rgba(250,248,243,.94);backdrop-filter:blur(6px);padding:10px 4px;margin-bottom:18px}
 .dots{display:flex;align-items:center;gap:0;max-width:560px;margin:0 auto}
-.dot{width:34px;height:34px;flex:none;border-radius:50%;background:#fff;border:2px solid #ffcc80;color:#7c8db1;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px}
-.dot.on{background:#0b5fff;border-color:#f57c00;color:#fff}
-.bar{flex:1;height:4px;background:#ffe0b2;border-radius:2px}
+.dot{width:34px;height:34px;flex:none;border-radius:50%;background:#fff;border:2px solid #e4e0d6;color:#5b6478;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px}
+.dot.on{background:#1b2a4a;border-color:#1b2a4a;color:#fff}
+.bar{flex:1;height:4px;background:#e4e0d6;border-radius:2px}
 .step{background:#fff;border-radius:28px;padding:26px;margin-bottom:26px;box-shadow:0 2px 12px rgba(22,35,63,.08);display:grid;grid-template-columns:1fr 280px;gap:30px;align-items:center}
 @media(max-width:720px){.step{grid-template-columns:1fr;padding:22px 18px}}
-.tag{display:inline-block;background:#ff8a00;color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;border-radius:999px;padding:3px 14px}
+.tag{display:inline-block;background:#c8553d;color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;border-radius:999px;padding:3px 14px}
 .step h2{font-size:clamp(20px,4.6vw,27px);line-height:1.4;margin:12px 0 8px}
 .step p{margin:0 0 10px;color:#33415e}
 .step ol{margin:8px 0;padding-left:22px;color:#33415e}
 .tip{background:#fff8db;border-left:5px solid #ffd400;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:14px}
 .warn{background:#ffeef0;border-left:5px solid #ff5a6e;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:14px}
-.phone{width:min(280px,100%);margin:0 auto;background:#16233f;border-radius:38px;padding:10px;box-shadow:0 14px 30px rgba(22,35,63,.25)}
+.phone{width:min(280px,100%);margin:0 auto;background:#1b2a4a;border-radius:38px;padding:10px;box-shadow:0 14px 30px rgba(22,35,63,.25)}
 .screen{background:#faf8f3;border-radius:30px;padding:18px 14px 20px;min-height:430px;font-size:13px}
-.notch{width:90px;height:20px;background:#16233f;border-radius:0 0 12px 12px;margin:-18px auto 14px}
+.notch{width:90px;height:20px;background:#1b2a4a;border-radius:0 0 12px 12px;margin:-18px auto 14px}
 .scr-title{font-weight:800;font-size:16px;margin-bottom:4px}
 .scr-sub{color:#7c8db1;font-size:11px;margin-bottom:14px}
-.seg{display:flex;background:#e8ecf6;border-radius:999px;padding:3px;margin-bottom:14px}
+.seg{display:flex;background:#f2efe7;border-radius:999px;padding:3px;margin-bottom:14px}
 .seg span{flex:1;text-align:center;padding:6px 0;border-radius:999px;font-weight:700;color:#7c8db1}
-.seg .sel{background:#16233f;color:#fff}
-.mbtn{display:block;text-align:center;border-radius:12px;padding:12px;font-weight:800;margin-bottom:10px;border:1.5px solid #16233f;color:#16233f;background:#fff}
-.mbtn.pri{background:#0b5fff;border-color:#f57c00;color:#fff}
-.mbtn.yel{background:#ffd400;border-color:#ffd400}
+.seg .sel{background:#1b2a4a;color:#fff}
+.mbtn{display:block;text-align:center;border-radius:12px;padding:12px;font-weight:800;margin-bottom:10px;border:1.5px solid #1b2a4a;color:#1b2a4a;background:#fff}
+.mbtn.pri{background:#1b2a4a;border-color:#1b2a4a;color:#fff}
+.mbtn.yel{background:#c8553d;border-color:#c8553d;color:#fff}
 .mcard{background:#fff;border:1px solid #e4e0d6;border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .mcard b{display:block;font-size:13px}
 .mcard small{color:#7c8db1}
-.chip{display:inline-block;background:#e3ecff;color:#f57c00;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;margin-right:4px}
-.chip.y{background:#fff3bf;color:#8a6d00}
+.chip{display:inline-block;background:#fbeee9;color:#c8553d;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;margin-right:4px}
+.chip.y{background:#f2efe7;color:#5b6478}
 .check{color:#0a9d58;font-weight:800}
 .dup{color:#d92d20;font-weight:800}
 .faq{background:#fff;border-radius:24px;padding:22px;box-shadow:0 2px 10px rgba(22,35,63,.07)}
@@ -66,8 +66,8 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 .faq p{margin:0;color:#33415e;font-size:14px}
 .final{text-align:center;margin-top:34px}
 .final .cta{margin-top:6px}
-.mascot{width:min(210px,52vw);display:block;margin:14px auto 0;filter:drop-shadow(0 10px 16px rgba(0,0,0,.18))}
-.bubble{background:#fff;color:#5d4037;border-radius:20px;padding:12px 18px;max-width:520px;margin:14px auto 0;font-weight:700;position:relative}
+.family{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin:18px auto 0;max-width:560px}.family img{width:24%;height:auto}.family img.big{width:30%}.stepdan{width:84px;height:auto;float:right;margin:0 0 8px 12px}
+.bubble{background:#fff;color:#1b2a4a;border:1px solid #e4e0d6;border-radius:20px;padding:12px 18px;max-width:520px;margin:14px auto 0;font-weight:700;position:relative}
 .note{font-size:13px;color:#7c8db1;text-align:center;margin-top:14px}
 </style></head><body>
 
@@ -76,8 +76,8 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 <h1>だんどりーの使い方は<br>5ステップだけ。</h1>
 <p class="lead">ファイルを開いて、予約を入れて、確認するだけ。インストールも登録もいりません。入れたデータは、あなたの端末の中だけに保存されます。</p>
 <div class="badges"><span class="badge">無料</span><span class="badge">登録不要</span><span class="badge">PC・スマホ両対応</span><span class="badge">データは端末の中だけ</span></div>
-<img class="mascot" src="./mascot.png" alt="スマホでゲスト一覧を見せる案内役のイラスト">
-<div class="bubble">むずかしい設定はありません。順番に押していくだけです。</div>
+<div class="family"><img src="./dan-yellow.png" alt="段一家・黄色"><img class="big" src="./dan-parent.png" alt="段一家・親"><img src="./dan-red.png" alt="段一家・赤"><img src="./dan-orange.png" alt="段一家・オレンジ"></div>
+<div class="bubble">段一家が案内します。むずかしい設定はありません。順番に押していくだけです。</div>
 <a class="cta" href="../dandori-share/app.html">さっそく開いてみる</a>
 </header>
 
@@ -98,6 +98,7 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 
 <section class="step" id="s1">
 <div>
+<img class="stepdan" src="./dan-guest.png" alt="段一家・親">
 <span class="tag">STEP 1</span>
 <h2>ファイルを開く</h2>
 <p>だんどりーはファイル1つで動きます。アプリのインストールも、アカウント登録もありません。</p>
@@ -119,6 +120,7 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 
 <section class="step" id="s2">
 <div>
+<img class="stepdan" src="./dan-yellow.png" alt="段一家・黄色">
 <span class="tag">STEP 2</span>
 <h2>使う箱を選んで、まずサンプル</h2>
 <p>画面の上には「自分用」と「お試し用」の2つの箱があります。練習はお試し用、本番は自分用。混ざりません。</p>
@@ -140,6 +142,7 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 
 <section class="step" id="s3">
 <div>
+<img class="stepdan" src="./dan-orange.png" alt="段一家・オレンジ">
 <span class="tag">STEP 3</span>
 <h2>予約の入れ方を選ぶ</h2>
 <p>Airbnb・ByFood・GetYourGuide・自社サイト。予約の入口は違っても、入れ方は4つから選ぶだけです。</p>
@@ -163,6 +166,7 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 
 <section class="step" id="s4">
 <div>
+<img class="stepdan" src="./dan-red.png" alt="段一家・赤">
 <span class="tag">STEP 4</span>
 <h2>確認して、ゲスト一覧へ</h2>
 <p>取り込んだ予約は、すぐには一覧に入りません。まず確認画面で中身を見て、直してから入れます。</p>
@@ -185,6 +189,7 @@ h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:10px auto 8px;max-wid
 
 <section class="step" id="s5">
 <div>
+<img class="stepdan" src="./dan-parent.png" alt="段一家・親">
 <span class="tag">STEP 5</span>
 <h2>保存ファイルを作っておく</h2>
 <p>データはこの端末のブラウザの中だけにあります。だから、守るのも自分の手で。ボタン1つでファイルに書き出せます。</p>
