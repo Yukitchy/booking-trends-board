@@ -1,0 +1,66 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ヤドン案3 配置磨き込み5案</title>
+<meta property="og:title" content="ヤドン案3 配置磨き込み5案">
+<meta property="og:description" content="ヤドンの位置と枠三つのサイズ・配置を綺麗に揃えた5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/yadon-assistant-layout-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/yadon-assistant-layout-5/">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f3efe4;color:#1c2430;padding:28px 16px 48px}
+h1{font-size:26px;white-space:nowrap} .sub{margin:8px 0 24px;color:#5a6472;font-size:14px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,390px));gap:28px;justify-content:center}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.card h2{font-size:17px;margin-bottom:6px}.card p{font-size:13px;color:#5a6472;line-height:1.6;margin-bottom:12px}
+/* phone: 共通ルール 左右マージン12px / ギャップ8px / 角丸16px */
+.phone{position:relative;width:100%;aspect-ratio:390/640;border-radius:28px;overflow:hidden;background:#bfe3f2}
+.phone img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.top{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:stretch}
+.date{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+.pills{flex:1;display:flex;flex-direction:column;gap:8px}
+.pill{height:24px;border-radius:12px;background:rgba(20,24,32,.88);color:#fff;font-size:11px;display:flex;align-items:center;padding:0 12px}
+.notice{position:absolute;top:76px;left:76px;right:12px;height:36px;border-radius:12px;background:rgba(30,110,220,.92);color:#fff;font-size:12px;display:flex;align-items:center;padding:0 12px}
+.side{position:absolute;top:128px;display:flex;flex-direction:column;gap:10px}
+.side.l{left:12px}.side.r{right:12px}
+.btn{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.stack{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px}
+.speech{height:56px;background:#fff;border-radius:16px;padding:10px 14px;font-size:13px;line-height:1.45;display:flex;align-items:center}
+.bar{height:44px;background:rgba(20,24,32,.92);color:#fff;border-radius:16px;padding:0 14px;font-size:12px;display:flex;align-items:center;justify-content:space-between}
+.ellipse{height:56px;background:#ffd21f;border-radius:28px;padding:0 14px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.face{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 78%}
+/* 案2 等高 */
+.v2 .speech,.v2 .bar,.v2 .ellipse{height:52px}.v2 .ellipse{border-radius:16px}
+/* 案3 吹き出し幅絞り左端揃え */
+.v3 .speech{width:72%}
+/* 案4 1カード統合 */
+.v4 .stack{background:rgba(255,255,255,.96);border-radius:20px;padding:8px;gap:8px}
+.v4 .speech{background:#f3efe4}
+/* 案5 黄色主役 */
+.v5 .ellipse{height:72px;border-radius:36px;font-size:16px}.v5 .speech{height:48px}.v5 .bar{height:40px}
+.note{max-width:820px;margin:28px auto 0;font-size:13px;color:#5a6472;line-height:1.8}
+</style></head><body>
+<h1>ヤドン案3 配置磨き込み5案</h1>
+<p class="sub">土台は案3の構成（上部ピル＋お知らせ、左右の丸ボタン、下部に吹き出し／黒バー／黄色楕円の枠三つ）。共通ルールは左右マージン12px・ギャップ8px・角丸16pxで数値を揃えた。ヤドン絵はNeon生成済みの素材。予定はサンプル表示。</p>
+<div class="grid" id="grid"></div>
+<p class="note">全案とも枠三つの左右端と間隔は数値で統一し、吹き出しが黒バーに重ならない高さを確保した。ヤドンは枠と重ならない位置に置き、頭と体が見えるようにした。</p>
+<script>
+const designs=[
+ {n:1,name:"全幅等マージン",desc:"枠三つは全幅・同マージン12px・同ギャップ8px。ヤドンは上寄せで体まで見せる。",cls:"v1",pos:"center 82%"},
+ {n:2,name:"枠等高スタック",desc:"枠三つの高さを52pxに統一。ヤドンは小さめ中央で静かに。",cls:"v2",pos:"center 74%"},
+ {n:3,name:"吹き出し左寄せ",desc:"吹き出しだけ幅72%に絞り、左端は他枠と揃える。ヤドンは右の空きへ。",cls:"v3",pos:"72% 82%"},
+ {n:4,name:"枠三つ1カード統合",desc:"枠三つを1枚の白カード内に3行で統合。ヤドンはカードの上に大きく。",cls:"v4",pos:"center 88%"},
+ {n:5,name:"黄色楕円主役",desc:"黄色楕円を72pxに大きくし、吹き出しと黒バーは同幅・同角丸で従属。",cls:"v5",pos:"center 78%"},
+];
+document.getElementById('grid').innerHTML=designs.map(d=>`
+<section class="card"><h2>案${d.n} ${d.name}</h2><p>${d.desc}</p>
+<div class="phone ${d.cls}">
+<img class="bg" src="yadon.png" alt="ヤドン" style="object-position:${d.pos}">
+<div class="top"><div class="date"><span>12/11</span><span>金</span></div>
+<div class="pills"><div class="pill">今日の残り 2/3件</div><div class="pill">判断待ち 2件・あとでOK</div></div></div>
+<div class="notice">背中で語るやぁん。尻尾は水の中やぁん。</div>
+<div class="side l"><div class="btn">メモ</div><div class="btn">食べ</div><div class="btn">判断</div></div>
+<div class="side r"><div class="btn">ツアー</div><div class="btn">レッスン</div><div class="btn">写真</div></div>
+<div class="stack">
+<div class="speech">今日の予定は3件やぁん。次は11:00秋葉原ツアーやぁん。</div>
+<div class="bar"><span>11:00 秋葉原アニメツアー 2名</span><span>›</span></div>
+<div class="ellipse"><span>スケジュールを見る</span><img class="face" src="yadon.png" alt=""></div>
+</div></div></section>`).join('');
+</script></body></html>
