@@ -1,0 +1,70 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>よみきき タップでノイズカット 5案</title>
+<meta property="og:title" content="よみきき タップでノイズカット 5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/yomikiki-tap-cut-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/yomikiki-tap-cut-5/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f1ea;color:#171717}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}h1{font-size:28px;line-height:1.25;margin:8px 0}.sub{color:#555;line-height:1.7}
+.hero{width:100%;border-radius:16px;display:block}.note{background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px 16px;line-height:1.7;margin:16px 0}
+.card{background:#fff;border:2px solid #171717;border-radius:18px;padding:18px;margin:18px 0;box-shadow:5px 5px 0 #171717}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#d92b2b;color:#fff;font-weight:800}
+h2{display:inline;font-size:21px;margin-left:8px}.tag{display:inline-block;background:#ffe9a8;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:10px 0}
+.phone{background:#111;border-radius:22px;padding:14px;color:#fff;margin:12px 0}.wave{display:flex;align-items:center;gap:3px;height:64px}
+.bar{flex:1;background:#888;border-radius:3px}.bar.hot{background:#ff3b30}.bar.cut{background:#2ecc71}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:800;background:#d92b2b;color:#fff;cursor:pointer}
+.btn2{background:#fff;color:#111;border:2px solid #111}.row{display:flex;gap:8px}.row .btn{flex:1}
+.sheet{background:#fff;color:#111;border-radius:14px;padding:12px;margin-top:10px;line-height:1.6}
+p{line-height:1.75}.pros{color:#176b35}.cons{color:#8a5a00}.result{font-weight:800;color:#176b35;min-height:24px}
+.chip{display:inline-block;border:1.5px solid #111;border-radius:999px;padding:6px 12px;margin:4px;font-weight:700;background:#fff;cursor:pointer}
+@media(max-width:390px){h1{font-size:24px}.card{padding:14px}}
+</style></head><body><div class="wrap">
+<h1>気になったらタップ、カット修正</h1>
+<p class="sub">よみきき再生中にノイズ・咳・言い直しを見つけたら、その場をタップ。検知して前後を試聴し、修正版へ反映する仕組みの5案。全部タップして試せる。</p>
+<img class="hero" src="hero.png" alt="波形をタップしてカットするイラスト">
+<div class="note"><b>共通の裏側</b>：タップ時刻±3秒を解析し、無音・咳・クリック・フィラーを検知。発話を切らない境界へ自動調整し、長さを変えない無音化か、短く詰めるカットかを選ぶ。反映はステム再ミックスで修正版を生成し、元は残す。</div>
+
+<section class="card"><span class="num">1</span><h2>ワンタップ即カット</h2><br><span class="tag">おすすめ・最速</span>
+<div class="phone"><div>4:29 / 28:49　入門編・修行編</div><div class="wave" id="w1"></div>
+<button class="btn" onclick="cut1(this)">✂ ここをカット</button><div class="result" id="r1"></div></div>
+<p>再生バーの横に常設ボタン。押した瞬間の前後3秒から咳・クリックを検知し、確認なしで修正版へ積む。間違えたら履歴から1タップで戻す。</p>
+<p class="pros">速い・聴きながら止まらない</p><p class="cons">誤検知は後で戻す前提</p></section>
+
+<section class="card"><span class="num">2</span><h2>候補シート確認</h2><br><span class="tag">安全</span>
+<div class="phone"><div>4:29付近を解析中…</div><div class="wave" id="w2"></div>
+<div class="sheet"><b>検知：咳クリック 4:30.6</b><br>前後試聴して選ぶ
+<div class="row"><button class="btn btn2" onclick="say('r2','▶ 前後3秒を再生')">▶ 試聴</button>
+<button class="btn" onclick="say('r2','✓ 4:30.2–4:30.9 を無音化して反映')">カット</button></div>
+<div class="result" id="r2"></div></div></div>
+<p>タップすると下からシートが出て、検知区間・種類・自信度を表示。試聴してから確定する。</p>
+<p class="pros">誤カットがほぼ無い</p><p class="cons">毎回1手増える</p></section>
+
+<section class="card"><span class="num">3</span><h2>波形なぞり選択</h2><br><span class="tag">自由度最大</span>
+<div class="phone"><div>波形を指でなぞって範囲選択</div><div class="wave" id="w3"></div>
+<div class="row"><button class="btn btn2" onclick="say('r3','選択 4:29.8–4:31.2（境界を無音へ自動調整）')">範囲を検知</button>
+<button class="btn" onclick="say('r3','✓ 選択範囲を詰めてカット')">詰める</button></div><div class="result" id="r3"></div></div>
+<p>気になる所を波形上で直接なぞる。境界は発話の切れ目へ吸着し、無音化／詰める／音量だけ下げるを選べる。</p>
+<p class="pros">長い言い直しにも使える</p><p class="cons">スマホでは細かい操作が要る</p></section>
+
+<section class="card"><span class="num">4</span><h2>フラグ積み上げ一括</h2><br><span class="tag">今の旗の拡張</span>
+<div class="phone"><div>🚩 フラグ 3件</div>
+<div class="sheet">4:30 咳クリック<br>7:12 言い直し<br>12:40 ノイズ
+<button class="btn" onclick="say('r4','✓ 3件まとめて検知・修正版を生成')">まとめて直す</button>
+<div class="result" id="r4"></div></div></div>
+<p>聴いている間は旗を立てるだけ。終わってから全件を一括解析し、候補一覧でまとめて承認する。</p>
+<p class="pros">再生を止めない・処理が一度で済む</p><p class="cons">直るまで少し待つ</p></section>
+
+<section class="card"><span class="num">5</span><h2>AI先回り候補</h2><br><span class="tag">見つける手間ゼロ</span>
+<div class="phone"><div>AIが先に見つけた候補 6件</div>
+<div><span class="chip" onclick="say('r5','4:30 咳クリック → 試聴')">4:30 咳</span><span class="chip" onclick="say('r5','9:03 フィラー → 試聴')">9:03 えー</span><span class="chip" onclick="say('r5','15:44 クリック → 試聴')">15:44 音</span></div>
+<button class="btn" onclick="say('r5','✓ 承認した候補だけ修正版へ反映')">承認分を反映</button><div class="result" id="r5"></div></div>
+<p>生成時に全編を走査し、咳・ノイズ・フィラー候補を先に並べる。ユウキは試聴して承認／却下だけ。</p>
+<p class="pros">聞き逃しが減る</p><p class="cons">候補の誤検知レビューが要る</p></section>
+
+<div class="note"><b>選び方</b>：速さなら1、安全なら2、自由なら3、今の旗運用のままなら4、手間ゼロなら5。組み合わせも可（例：4＋2）。番号で教えて。</div>
+</div><script>
+function wave(id){const w=document.getElementById(id);for(let i=0;i<36;i++){const b=document.createElement('div');b.className='bar'+(i>16&&i<20?' hot':'');b.style.height=(18+Math.abs(Math.sin(i*1.7))*42)+'px';w.appendChild(b)}}
+['w1','w2','w3'].forEach(wave);
+function say(id,t){document.getElementById(id).textContent=t}
+function cut1(btn){document.querySelectorAll('#w1 .hot').forEach(b=>b.className='bar cut');say('r1','✓ 4:30.6 の咳クリックを検知して無音化。修正版へ反映');btn.textContent='↩ 戻す'}
+</script></body></html>
