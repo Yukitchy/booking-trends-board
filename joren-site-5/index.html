@@ -1,0 +1,115 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JOREN サイトデザイン5案</title>
+<meta property="og:title" content="JOREN サイトデザイン5案"><meta property="og:description" content="藍を基調にした、知る人ぞ知る常連店マップの5方向">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/joren-site-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/joren-site-5/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101736;color:#f2eee3;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.65}
+.wrap{max-width:1120px;margin:auto;padding:28px 18px 70px}h1{font-size:clamp(26px,5vw,44px);line-height:1.15;margin:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kicker{letter-spacing:.28em;font-size:11px;color:#c9a86a}.lead{color:#c7cbe0;max-width:760px}.rec{background:#f4efe2;color:#17204a;border-left:6px solid #c4302a;padding:16px 18px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:26px}
+.card{background:#171f45;border:1px solid #2c376e;padding:18px}.card h2{margin:0 0 4px;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{color:#aeb6d8;font-size:13px;margin:0 0 14px}
+.phone{width:min(340px,100%);margin:auto;background:#f6f1e4;color:#1a2148;border-radius:26px;overflow:hidden;position:relative;box-shadow:0 18px 40px #0008}
+.screen{height:560px;overflow:hidden;padding-bottom:74px;position:relative}
+.bottomnav{position:absolute;left:0;right:0;bottom:0;height:66px;background:#fbf8ef;border-top:1px solid #ddd3ba;display:grid;grid-template-columns:repeat(4,1fr);z-index:5}
+.bottomnav.dark{background:#111938;border-top-color:#2c376e;color:#e9e4d4}
+.bn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;letter-spacing:.04em}
+.bn img{width:26px;height:26px;object-fit:contain;mix-blend-mode:multiply}.dark .bn img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.bn.on{color:#c4302a;font-weight:700}
+.hd{display:flex;align-items:center;gap:10px;padding:16px}.hd img{width:44px;height:44px;object-fit:contain}.brand{font-weight:800;letter-spacing:.18em}.tag{font-size:10px;letter-spacing:.22em;opacity:.75}
+.hero{padding:8px 20px 18px}.hero h3{font-family:Georgia,"Hiragino Mincho ProN",serif;font-size:31px;line-height:1.18;margin:8px 0}.hero p{font-size:13px;color:#4a5178}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 20px}.chip{border:1px solid #1d2a63;color:#1d2a63;border-radius:999px;padding:4px 11px;font-size:11px}.chip.on{background:#1d2a63;color:#f6f1e4}
+.shop{margin:16px;background:#fffdf7;border:1px solid #e2d9c2;padding:14px}.shop h4{margin:0;font-size:17px}.meta{font-size:12px;color:#6a6f8c}
+.badge{display:inline-block;background:#1d2a63;color:#f6f1e4;font-size:10px;letter-spacing:.08em;padding:3px 8px;border-radius:2px}.badge.red{background:#c4302a}.badge.gold{background:#c9a86a;color:#17204a}.badge.ghost{background:transparent;border:1px solid #9aa0bd;color:#5a6084}
+.note{font-size:13px;color:#c7cbe0;margin-top:14px}.note b{color:#f2eee3}
+/* 案2 dark */
+.darkscr{background:#101736;color:#f2eee3}.darkscr .hero p{color:#aeb6d8}.darkscr .shop{background:#182154;border-color:#2c376e;color:#f2eee3}.darkscr .meta{color:#aeb6d8}
+.stamp{position:absolute;right:18px;top:96px;width:58px;height:58px;border:2px solid #c4302a;color:#e0564d;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;transform:rotate(10deg);text-align:center;line-height:1.2}
+/* 案3 magazine */
+.magphoto{height:250px;background:linear-gradient(160deg,#24306e,#101736 70%);position:relative;color:#f6f1e4;padding:18px}
+.magphoto .big{font-family:Georgia,serif;font-size:38px;line-height:1.05;position:absolute;left:18px;bottom:18px}.magphoto .ph{position:absolute;right:14px;top:14px;font-size:10px;letter-spacing:.2em;opacity:.8}
+/* 案4 map */
+.maparea{height:300px;background:#e8e2cf;position:relative;background-image:linear-gradient(#d8d0b8 1px,transparent 1px),linear-gradient(90deg,#d8d0b8 1px,transparent 1px);background-size:44px 44px}
+.pin{position:absolute;background:#1d2a63;color:#fff;font-size:10px;padding:4px 8px;border-radius:999px;transform:translate(-50%,-100%)}.pin:after{content:"";position:absolute;left:50%;top:100%;border:6px solid transparent;border-top-color:#1d2a63;transform:translateX(-50%)}
+.pin.red{background:#c4302a}.pin.red:after{border-top-color:#c4302a}.river{position:absolute;left:-10%;right:-10%;top:58%;height:34px;background:#b9c8dd;transform:rotate(-7deg);opacity:.8}
+/* 案5 list */
+.row{display:flex;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid #e2d9c2}.rank{font-family:Georgia,serif;font-size:24px;color:#c9a86a;width:34px}.row h4{margin:0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}th,td{border:1px solid #2c376e;padding:10px;text-align:left;vertical-align:top}th{background:#1d2a63}
+@media(max-width:560px){h1{font-size:24px}.wrap{padding:20px 12px 60px}}
+</style></head><body><div class="wrap">
+<div class="kicker">JOREN · LOCAL REGULARS ONLY · TOKYO</div>
+<h1>JOREN サイトデザイン5案</h1>
+<p class="lead">ロゴ案3「常連席」の藍・紺を基調に、上級者向けで落ち着いた「知る人ぞ知る」トーンで5方向に分けたやぁん。スマホは全案下固定メニュー、PCは通常ヘッダー前提やぁん。店データは秋葉原試行の参考通過2店＋未確認店の例で、未確認は明記したやぁん。写真枠は実店舗写真が揃うまで藍の面で示し、関係ない写真では埋めてないやぁん。</p>
+<div class="rec"><b>おすすめは案1「藍の暖簾＋紙色」</b>やぁん。藍ヘッダーと紙色カードで上品さと読みやすさが両立し、判定バッジも一番伝わるやぁん。尖らせるなら案2ダーク藍全面やぁん。</div>
+
+<div class="grid">
+
+<section class="card"><h2>1. 藍の暖簾＋紙色カード</h2><p class="sub">おすすめ · 王道で上品 · 明朝見出し＋ゴシック本文</p>
+<div class="phone"><div class="screen">
+<div style="background:#16215a;color:#f6f1e4"><div class="hd"><img src="img/logo-white.png"><div><div class="brand">JOREN</div><div class="tag">LOCAL REGULARS ONLY</div></div></div>
+<div class="hero" style="color:#f6f1e4"><h3>Where Tokyo<br>regulars eat.</h3><p style="color:#c7cbe0">No tourist queues. Just the counters locals return to.</p></div></div>
+<div class="chips" style="padding-top:16px"><span class="chip on">Akihabara</span><span class="chip">Soba</span><span class="chip">Curry</span><span class="chip">Izakaya</span></div>
+<div class="shop"><span class="badge">LOCALS 87%</span> <span class="badge gold">3,924 REVIEWS</span><h4>Kanda Matsuya</h4><div class="meta">Soba · Kanda · 参考通過（外国語率12.9%）</div></div>
+<div class="shop"><span class="badge ghost">判定待ち・未確認</span><h4>Aoshima Shokudo</h4><div class="meta">Ramen · Akihabara · 4,106 reviews</div></div>
+</div><nav class="bottomnav">
+<div class="bn on"><img src="img/icon-map.png">Map</div><div class="bn"><img src="img/icon-shops.png">Shops</div><div class="bn"><img src="img/icon-pick.png">How we pick</div><div class="bn"><img src="img/icon-about.png">Saved</div></nav></div>
+<p class="note"><b>色・書体：</b>藍 #16215A＋紙色 #F6F1E4＋朱の差し色。見出し明朝、本文ゴシック。<br><b>PC：</b>上部ヘッダー＋左にエリア、右にカード2列。<br><b>下固定：</b>構成A（Map/Shops/How we pick/Saved）</p></section>
+
+<section class="card"><h2>2. ダーク藍全面＋朱判子</h2><p class="sub">夜の路地 · 一番「知る人ぞ知る」 · 判子が記号</p>
+<div class="phone"><div class="screen darkscr">
+<div class="hd"><img src="img/logo-white.png"><div><div class="brand">JOREN</div><div class="tag">常連 · TOKYO</div></div></div>
+<div class="stamp">常連<br>認定</div>
+<div class="hero"><h3>Enter quietly.<br>Eat like a regular.</h3><p>Chosen by review language, not by hype. English reviews under 20%, 100+ reviews.</p></div>
+<div class="shop"><span class="badge red">LOCALS 90%</span><h4>Bondy Jimbocho</h4><div class="meta">Curry · Jimbocho · 参考通過（外国語率10.4%）</div></div>
+<div class="shop"><span class="badge ghost">判定待ち・未確認</span><h4>Mimasuya</h4><div class="meta">Izakaya · Kanda · 1,328 reviews</div></div>
+</div><nav class="bottomnav dark">
+<div class="bn on"><img src="img/icon-map.png">Map</div><div class="bn"><img src="img/icon-shops.png">Shops</div><div class="bn"><img src="img/icon-pick.png">Rules</div><div class="bn"><img src="img/icon-about.png">About</div></nav></div>
+<p class="note"><b>色・書体：</b>藍 #101736 全面＋生成り文字＋朱判子。欧文セリフ大見出し。<br><b>PC：</b>全面ダーク、中央1カラムの没入型。<br><b>下固定：</b>構成B（Map/Shops/Rules/About）</p></section>
+
+<section class="card"><h2>3. 雑誌編集型・大きな写真</h2><p class="sub">読み物として強い · 写真が揃うと最強</p>
+<div class="phone"><div class="screen">
+<div class="magphoto"><span class="ph">SHOP PHOTO</span><div class="hd" style="padding:0"><img src="img/logo-white.png"><div><div class="brand">JOREN</div><div class="tag">AKIHABARA ISSUE</div></div></div>
+<div class="big">The regulars'<br>Akihabara.</div></div>
+<div class="hero"><p><b>How we pick:</b> English reviews ≤20%, 100+ reviews, checked by hand.</p></div>
+<div class="shop"><span class="badge">No.01 · LOCALS 87%</span><h4>Kanda Matsuya — soba since 1884</h4><div class="meta">参考通過 · 物語と注文の作法まで読ませる</div></div>
+</div><nav class="bottomnav">
+<div class="bn"><img src="img/icon-map.png">Areas</div><div class="bn on"><img src="img/icon-shops.png">Stories</div><div class="bn"><img src="img/icon-pick.png">Genres</div><div class="bn"><img src="img/icon-about.png">About</div></nav></div>
+<p class="note"><b>色・書体：</b>写真全面＋藍の帯、特大セリフ。編集デザイン文法。<br><b>PC：</b>雑誌見開き、写真と本文の2カラム。<br><b>下固定：</b>構成C（Areas/Stories/Genres/About）</p></section>
+
+<section class="card"><h2>4. 地図主役型</h2><p class="sub">その場で使える · ピン＝判定バッジ</p>
+<div class="phone"><div class="screen">
+<div class="hd"><img src="img/logo.png"><div><div class="brand">JOREN</div><div class="tag">AKIHABARA MAP</div></div></div>
+<div class="maparea"><div class="river"></div>
+<span class="pin red" style="left:38%;top:34%">Matsuya 87%</span>
+<span class="pin" style="left:66%;top:52%">Aoshima ?</span>
+<span class="pin" style="left:30%;top:72%">Bondy 90%</span></div>
+<div class="shop"><span class="badge">LOCALS 87%</span><h4>Kanda Matsuya</h4><div class="meta">ピンをタップで下からカード。? は判定待ち・未確認</div></div>
+</div><nav class="bottomnav">
+<div class="bn on"><img src="img/icon-map.png">Map</div><div class="bn"><img src="img/icon-shops.png">List</div><div class="bn"><img src="img/icon-pick.png">Filter</div><div class="bn"><img src="img/icon-about.png">Saved</div></nav></div>
+<p class="note"><b>色・書体：</b>紙色地図＋藍ピン＋朱の通過ピン。実用ゴシック。<br><b>PC：</b>左リスト＋右地図の分割画面。<br><b>下固定：</b>構成D（Map/List/Filter/Saved）</p></section>
+
+<section class="card"><h2>5. リスト＋判定バッジ型</h2><p class="sub">判定の透明性が主役 · 信頼で勝つ</p>
+<div class="phone"><div class="screen">
+<div class="hd"><img src="img/logo.png"><div><div class="brand">JOREN</div><div class="tag">HOW WE PICK</div></div></div>
+<div class="hero"><h3 style="font-size:25px">Picked by locals,<br>proven by numbers.</h3><p>English ≤20% · 100+ reviews · checked 2026-12-13</p></div>
+<div class="row"><div class="rank">1</div><div><h4>Kanda Matsuya</h4><div class="meta">Soba · 外国語率12.9% · 参考通過</div></div></div>
+<div class="row"><div class="rank">2</div><div><h4>Bondy Jimbocho</h4><div class="meta">Curry · 外国語率10.4% · 参考通過</div></div></div>
+<div class="row"><div class="rank">—</div><div><h4>19 shops under review</h4><div class="meta">判定待ち・未確認は隠さず表示</div></div></div>
+</div><nav class="bottomnav">
+<div class="bn"><img src="img/icon-map.png">Map</div><div class="bn"><img src="img/icon-shops.png">Shops</div><div class="bn on"><img src="img/icon-pick.png">How we pick</div><div class="bn"><img src="img/icon-about.png">About</div></nav></div>
+<p class="note"><b>色・書体：</b>紙色＋藍＋金の順位数字。表と数字の編集。<br><b>PC：</b>判定ログ表つきの長尺ページ。<br><b>下固定：</b>構成B（Map/Shops/How we pick/About）</p></section>
+
+</div>
+
+<h2 style="margin-top:44px">下固定メニューの項目構成案</h2>
+<p class="lead">スマホの下固定は4項目が上限やぁん。何を入れるかでサイトの性格が決まるやぁん。</p>
+<table><tr><th>構成</th><th>項目</th><th>狙い</th><th>適用案</th></tr>
+<tr><td><b>A 実用型</b></td><td>Map / Shops / How we pick / Saved</td><td>その場で探して保存。旅行中の再訪に強い</td><td>案1</td></tr>
+<tr><td><b>B 信頼型</b></td><td>Map / Shops / Rules（How we pick）/ About</td><td>判定基準と運営者を見せて信頼を作る</td><td>案2・案5</td></tr>
+<tr><td><b>C 編集型</b></td><td>Areas / Stories / Genres / About</td><td>読み物として回遊。SEO記事と相性がよい</td><td>案3</td></tr>
+<tr><td><b>D 地図型</b></td><td>Map / List / Filter / Saved</td><td>地図と一覧の切替が主操作。現地利用特化</td><td>案4</td></tr></table>
+<p class="lead">おすすめは構成Aやぁん。Savedがあると「あとで行く」保存ができて、ツアーゲストへ渡したあとの再訪理由になるやぁん。判定基準はHow we pickとして常時見える位置に置くのが、他マップとの差になるやぁん。</p>
+
+<h2>番号で選んでやぁん</h2>
+<p class="lead">1 藍の暖簾＋紙色（おすすめ）／2 ダーク藍全面＋朱判子／3 雑誌編集型／4 地図主役型／5 リスト＋判定バッジ型。組み合わせ指定（例：案1の見た目＋構成B）もできるやぁん。</p>
+</div></body></html>
