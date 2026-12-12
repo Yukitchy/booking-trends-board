@@ -21,6 +21,17 @@ body:not([data-view="shops"]) header{padding-bottom:14px}
 .hero{position:relative;z-index:1;padding:26px 2px 20px}.hero h1{font-family:Georgia,"Hiragino Mincho ProN",serif;font-size:clamp(34px,8vw,64px);line-height:1.02;margin:0;max-width:760px}
 .hero h1 em{color:#e8b64c;font-style:normal}.hero p{color:#d7dbf2;font-size:16px;line-height:1.55;max-width:620px}
 .rule{display:inline-flex;gap:8px;flex-wrap:wrap}.rule span{border:1px solid #5b67a8;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700}
+.heroPhoto{position:relative;z-index:1;margin:14px -18px 0;min-height:560px;display:flex;align-items:flex-end;overflow:hidden}
+.heroPhoto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.heroShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,23,54,.55),transparent 30%,transparent 38%,rgba(16,23,54,.95))}
+.heroCap{position:relative;z-index:2;padding:24px 20px;color:#fff;max-width:760px}
+.pain{font-size:17px;color:#ffd9d9;text-decoration:line-through;text-decoration-color:#c1272d;text-decoration-thickness:3px;font-weight:700}
+.heroCap h1{font-family:Georgia,"Hiragino Mincho ProN",serif;font-size:clamp(36px,8vw,64px);line-height:1.12;margin:10px 0}
+.heroCap h1 em{color:#ffb03a;font-style:normal}
+.heroCap p{font-size:14px;line-height:1.6;color:#e6e9ff;margin:0 0 14px;max-width:620px}
+.heroChips{display:flex;gap:8px;flex-wrap:wrap}
+.heroChips span{display:inline-flex;border:1.5px solid rgba(255,255,255,.7);color:#fff;font-weight:700;font-size:11px;padding:6px 10px;border-radius:999px}
+.heroTrial{margin-top:12px;font-size:11px;color:rgba(255,255,255,.75);line-height:1.5}
 .collage{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;padding:0 0 18px;position:relative;z-index:1}
 .ph{border-radius:18px;min-height:150px;position:relative;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:14px;background:linear-gradient(145deg,#28367c,#101736)}
 .ph:nth-child(2){background:linear-gradient(145deg,#7a2d2d,#3c1420)}.ph:nth-child(3){background:linear-gradient(145deg,#8a6414,#3d2c08)}
@@ -77,14 +88,12 @@ footer{max-width:1120px;margin:auto;padding:0 16px 34px;color:#7a7f96;font-size:
  <div class="top"><img src="img/logo-white.png" alt="JOREN logo"><div class="brand">JOREN<small>LOCAL REGULARS ONLY</small></div>
  <button class="area" type="button">AKIHABARA ▾</button></div>
  <div id="heroBlock">
- <div class="hero"><h1>Where Tokyo <em>regulars</em> eat.</h1>
- <p>No tourist queues. Just the counters locals return to — picked by the language of their reviews, not by hype.</p>
- <div class="rule"><span>ENGLISH REVIEWS ≤ 20%</span><span>100+ REVIEWS</span><span>CHECKED BY HAND</span></div></div>
- <div class="collage">
-  <div class="ph" data-kanji="蕎"><small>SHOP PHOTO · COMING</small><b>Soba counters<br>since forever</b></div>
-  <div class="ph" data-kanji="麺"><small>SHOP PHOTO · COMING</small><b>Ramen,<br>no queue theatre</b></div>
-  <div class="ph" data-kanji="酒"><small>SHOP PHOTO · COMING</small><b>Izakaya<br>after dark</b></div>
- </div>
+ <div class="heroPhoto"><img src="img/hero-ramen-20261213.jpg" alt="ラーメン"><div class="heroShade"></div>
+ <div class="heroCap"><div class="pain">Tired of tourist queues?</div>
+ <h1>Eat where Tokyo <em>regulars</em> eat.</h1>
+ <p>We pick counters with few English reviews — the places locals actually return to.</p>
+ <div class="heroChips"><span>ENGLISH REVIEWS ≤20%</span><span>100+ REVIEWS</span></div>
+ <div class="heroTrial">Trial photo — final use needs the shop's permission / licence check.</div></div></div>
  </div>
 </header>
 
