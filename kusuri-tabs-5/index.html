@@ -1,0 +1,130 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>薬箱アプリ 下タブ構成5案 — 買う・オンライン診療・病院</title>
+<meta property="og:title" content="薬箱アプリ 下タブ構成5案">
+<meta property="og:description" content="会話フロー型に、薬局で買う・オンライン診療・病院へ行くサポートをどう入れるか。下タブ構成の5案比較。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/kusuri-tabs-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/kusuri-tabs-5/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#eef7f2;color:#17352a}
+header{padding:28px 18px 8px;max-width:1180px;margin:auto}
+h1{font-size:clamp(20px,4.6vw,34px);margin:0 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead{line-height:1.75;margin:0}
+.rec{background:#fff;border:3px solid #19a97b;border-radius:18px;padding:14px 16px;max-width:1180px;margin:14px auto;line-height:1.75}
+main{max-width:1180px;margin:auto;padding:10px 14px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px}
+.card{background:#fff;border-radius:24px;padding:18px;box-shadow:0 6px 24px rgba(20,80,60,.10)}
+.card h2{margin:0 0 4px;font-size:20px;line-height:1.35}
+.tag{display:inline-block;background:#19a97b;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;vertical-align:2px;margin-left:6px;white-space:nowrap}
+.sub{color:#4c6b5f;margin:0 0 12px;line-height:1.65;font-size:14px}
+.phone{width:min(340px,100%);margin:auto;border:10px solid #17352a;border-radius:38px;overflow:hidden;background:#f7fbf8;position:relative}
+.screen{padding:14px 14px 84px;min-height:580px}
+.safe{background:#fff3e0;border:2px solid #f0a13c;color:#7a4a00;border-radius:14px;padding:8px 10px;font-size:12px;font-weight:700;line-height:1.55;margin-bottom:12px}
+.bubble{background:#fff;border:2px solid #cfe8da;border-radius:16px 16px 16px 4px;padding:10px 12px;line-height:1.65;font-size:14px;margin:0 24px 10px 0}
+.bubble.me{background:#19a97b;color:#fff;border-color:#19a97b;border-radius:16px 16px 4px 16px;margin:0 0 10px 64px;text-align:left}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.opts span{background:#fff;border:2px solid #19a97b;color:#0d7a57;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.panel{background:#eaf6ef;border-radius:16px;padding:12px;line-height:1.65;font-size:13.5px;margin:10px 0}
+.panel b{color:#0d7a57}
+.panel ul{margin:6px 0 0;padding-left:18px}
+.cta{display:block;text-align:center;background:#17352a;color:#fff;border-radius:999px;padding:11px;font-weight:700;font-size:14px;margin:10px 0 4px}
+.tabs{position:absolute;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:2px solid #dcebe2;padding:8px 4px 12px}
+.tabs button{flex:1;background:none;border:0;font:inherit;font-size:11.5px;font-weight:700;color:#6b8578;padding:4px 1px;cursor:pointer;line-height:1.35}
+.tabs button .ic{display:block;font-size:19px;line-height:1.2}
+.tabs button.on{color:#0d7a57}
+.tabs button.on .ic{transform:translateY(-1px)}
+.detail{margin-top:14px;font-size:14px;line-height:1.75}
+.detail h3{margin:14px 0 4px;font-size:15px}
+.detail ul{margin:4px 0;padding-left:19px}
+.flow{background:#f2f8f4;border-left:5px solid #19a97b;border-radius:0 12px 12px 0;padding:9px 12px;margin:10px 0}
+footer{max-width:1180px;margin:auto;padding:6px 18px 44px;line-height:1.8}
+.pick{background:#17352a;color:#fff;border-radius:18px;padding:16px 18px}
+@media(max-width:380px){main{grid-template-columns:1fr;padding:10px 10px 20px}.card{padding:14px}}
+</style></head><body>
+<header>
+<h1>薬箱アプリ 下タブ構成5案</h1>
+<p class="lead">前提は案5「会話フロー型」です。案内文は普通の丁寧で簡潔な文章にします。そこへ「薬局で買う」「オンライン診療」「病院へ行く」の3サポートを、下タブへどう入れるかを5通りで比べます。モックの下タブは実際にタップでき、画面が切り替わります。</p>
+</header>
+<div class="rec"><b>おすすめは案2「会話＋次の一手統合型」です。</b>会話の結論から「次の一手」へそのまま進めて、買う・オンライン診療・病院の3択を1画面で比べられます。タブは4つで迷いが少なく、症状が重いときは受診を先に出す安全設計も組み込みやすい形です。タブの分かりやすさを最優先するなら案1です。</div>
+<main id="board"></main>
+<footer>
+<div class="pick"><b>番号で選んでください。</b><br>
+1 標準5タブ型（探す／薬箱／買う／受診／記録）<br>
+2 会話＋次の一手統合型（探す／薬箱／次の一手／記録）おすすめ<br>
+3 症状別ルート型（ホーム／薬箱／サポート／記録）<br>
+4 受診ハブ型（探す／薬箱／受診／買う／記録）<br>
+5 最小3タブ型（探す／薬箱／サポート）<br>
+組み合わせ指定もできます。選ばれた構成で試作アプリへ実装します。</div>
+<p><b>全案共通の安全設計。</b>病名や「これを飲めば治る」の断定はしません。出すのは候補、除外理由、確認事項です。息苦しさ、顔や唇の腫れ、高熱、強い痛み等の受診目安は候補より先に判定し、該当時は受診案内を優先します。薬局のおすすめは成分カテゴリと選び方の目安までで、最終判断は薬剤師確認を前提にします。オンライン診療と病院は、症状メモ生成と外部導線までを担い、処方可否と薬の選択は医師が判断します。用法用量は添付文書、薬袋、薬剤師確認が前提です。</p>
+</footer>
+<script>
+const SAFE='受診目安：息苦しさ・顔の腫れ・高熱・強い痛みがある場合は、薬探しより先に受診してください。';
+const CHAT=`<div class="bubble">こんにちは。今日はどんな症状でお困りですか。</div>
+<div class="opts"><span>鼻水</span><span>鼻づまり</span><span>くしゃみ</span><span>のど</span><span>熱</span><span>頭痛</span></div>
+<div class="bubble me">鼻水が止まりません</div>
+<div class="bubble">承知しました。熱や息苦しさはありますか。服用中の薬と、眠気が出てもよいかも確認します。</div>
+<div class="panel"><b>手持ちの候補</b><ul><li>鼻水向けとして登録された薬：2件</li><li>除外：期限切れ1件</li><li>服用前に飲み合わせと眠気を確認</li></ul></div>`;
+const BUY=`<div class="bubble">薬局で買う場合の目安です。症状に合う成分カテゴリから選ぶと迷いません。</div>
+<div class="panel"><b>おすすめの選び方</b><ul><li>鼻水中心：抗ヒスタミン薬のカテゴリ</li><li>眠気を避けたい：眠気の少ないタイプを薬剤師へ相談</li><li>鼻づまり併発：点鼻薬の併用可否を確認</li><li>持病・服用中の薬・妊娠授乳は必ず伝える</li></ul></div>
+<div class="panel"><b>店員へ見せるメモ</b><br>鼻水が主症状です。眠気の少ないものはありますか。服用中の薬との飲み合わせも確認したいです。</div>
+<span class="cta">近くの薬局を探す</span>`;
+const ONLINE=`<div class="bubble">オンライン診療の進め方です。症状メモを持って進むと、問診が短く済みます。</div>
+<div class="panel"><b>手順</b><ul><li>1. 症状メモを作成（開始時期・熱の有無・服用中の薬・持病・アレルギー）</li><li>2. 対応するオンライン診療サービスを選ぶ</li><li>3. ビデオ診察で医師が判断</li><li>4. 処方されれば自宅配送。最短翌日の例あり</li></ul></div>
+<div class="panel"><b>注意</b><br>初診では処方を控える判断もあり得ます。希望の薬がある場合は「以前効いた薬があるか相談したい」と伝える形にします。</div>
+<span class="cta">症状メモを作る</span>`;
+const HOSP=`<div class="bubble">病院へ行く場合の準備です。耳鼻科が目安です。</div>
+<div class="panel"><b>持っていくもの</b><ul><li>保険証（マイナ保険証）</li><li>お薬手帳、服用中の薬のメモ</li><li>症状メモ（いつから・熱・鼻水の様子）</li></ul></div>
+<div class="panel"><b>受付で伝えること</b><br>鼻水が続いています。熱はありません。服用中の薬とアレルギーはメモの通りです。</div>
+<span class="cta">近くの耳鼻科を探す</span>`;
+const BOX=`<div class="bubble">薬箱です。手持ちの薬と期限を確認できます。</div>
+<div class="panel"><b>登録済み</b><ul><li>鼻水向けの薬：2件（期限内）</li><li>期限切れ：1件（候補から除外中）</li><li>残量が少ない薬：1件</li></ul></div>
+<span class="cta">薬を登録する</span>`;
+const REC=`<div class="bubble">記録です。症状と服用、受診の経過を残せます。</div>
+<div class="panel"><b>最近の記録</b><ul><li>今日：鼻水、候補2件を確認</li><li>前回：受診メモを作成</li><li>薬の期限が近いもの：1件</li></ul></div>`;
+const NEXT=`<div class="bubble">手持ちで足りない場合の次の一手です。3つから選べます。</div>
+<div class="panel"><b>1. 薬局で買う</b><br>成分カテゴリの目安と、店員へ見せるメモを用意します。</div>
+<div class="panel"><b>2. オンライン診療</b><br>症状メモを作って、ビデオ診察から配送まで進めます。</div>
+<div class="panel"><b>3. 病院へ行く</b><br>耳鼻科の目安、持ち物、受付で伝える文を用意します。</div>
+<div class="bubble">症状が強い場合や受診目安に当たる場合は、2か3を先に案内します。</div>`;
+const SUPPORT=NEXT;
+const plans=[
+{n:1,t:'標準5タブ型',tag:'分かりやすさ最優先',sub:'探す／薬箱／買う／受診／記録。3サポートを「買う」と「受診」に分け、受診の中にオンライン診療と病院を置きます。',
+tabs:[['🔎','探す',CHAT],['▣','薬箱',BOX],['🛒','買う',BUY],['🏥','受診',ONLINE+HOSP],['☰','記録',REC]],
+detail:`<h3>各タブの中身</h3><ul><li><b>探す</b>：会話フローで症状確認、手持ち候補と除外理由</li><li><b>買う</b>：成分カテゴリのおすすめ、眠気の有無、店員へ見せるメモ、近くの薬局</li><li><b>受診</b>：上段オンライン診療、下段病院。症状メモは共通</li><li><b>薬箱・記録</b>：在庫、期限、症状と服用の経過</li></ul>
+<div class="flow"><b>つなぎ</b>：会話で候補なし、または期限切れのみのとき「買う」「受診」ボタンを会話末尾に出し、症状メモを引き継ぎます。</div>
+<h3>強みと弱み</h3><ul><li>強み：タブ名だけで行き先が分かる</li><li>弱み：5タブで少し多い。買うと受診のどちらがよいかは自分で選ぶ</li></ul>`},
+{n:2,t:'会話＋次の一手統合型',tag:'おすすめ',sub:'探す／薬箱／次の一手／記録の4タブ。買う・オンライン診療・病院を「次の一手」1画面で比べます。',
+tabs:[['🔎','探す',CHAT],['▣','薬箱',BOX],['➜','次の一手',NEXT],['☰','記録',REC]],
+detail:`<h3>各タブの中身</h3><ul><li><b>探す</b>：会話フロー。結論で「手持ちで足りる／足りない」を出す</li><li><b>次の一手</b>：買う、オンライン診療、病院の3択カード。各カードから詳細画面へ</li><li><b>薬箱・記録</b>：在庫と経過。症状メモは3択すべてへ引き継ぎ</li></ul>
+<div class="flow"><b>つなぎ</b>：会話の結論から次の一手へ直行。受診目安に当たれば買うを後ろへ下げ、オンライン診療と病院を先に出します。</div>
+<h3>強みと弱み</h3><ul><li>強み：迷いが少なく、重さに応じた順序変更ができる</li><li>弱み：「次の一手」という名前の意味は初回だけ説明が要る</li></ul>`},
+{n:3,t:'症状別ルート型',tag:'症状から自動分岐',sub:'ホーム／薬箱／サポート／記録。症状を選ぶと、手持ち・買う・受診の推奨ルートを先に提示します。',
+tabs:[['⌂','ホーム',CHAT],['▣','薬箱',BOX],['✚','サポート',SUPPORT],['☰','記録',REC]],
+detail:`<h3>各タブの中身</h3><ul><li><b>ホーム</b>：会話フローと、症状別の推奨ルート表示</li><li><b>サポート</b>：推奨ルートを先頭に、残り2つも選べる形</li><li><b>薬箱・記録</b>：在庫と経過</li></ul>
+<div class="flow"><b>つなぎ</b>：鼻水のみで軽ければ「買う」が先頭、熱や強い症状があれば「受診」が先頭。理由も1行で添えます。</div>
+<h3>強みと弱み</h3><ul><li>強み：判断をアプリが手伝い、次に何をすべきか速い</li><li>弱み：推奨の根拠を誤解されやすい。断定に見えない文言設計が必須</li></ul>`},
+{n:4,t:'受診ハブ型',tag:'安全優先',sub:'探す／薬箱／受診／買う／記録。受診を中央に置き、オンライン診療と病院を同格で並べます。',
+tabs:[['🔎','探す',CHAT],['▣','薬箱',BOX],['🏥','受診',ONLINE+HOSP],['🛒','買う',BUY],['☰','記録',REC]],
+detail:`<h3>各タブの中身</h3><ul><li><b>受診</b>：オンライン診療と病院を上下同格。症状メモ、持ち物、伝え方まで</li><li><b>買う</b>：成分カテゴリの目安と薬剤師相談メモ</li><li><b>探す・薬箱・記録</b>：会話、在庫、経過</li></ul>
+<div class="flow"><b>つなぎ</b>：受診目安チェックで該当したら、会話を止めて受診タブへ誘導します。</div>
+<h3>強みと弱み</h3><ul><li>強み：重い症状の見落としを防ぎやすい</li><li>弱み：軽い鼻水でも受診が目立ち、日常使いでは重く感じる</li></ul>`},
+{n:5,t:'最小3タブ型',tag:'一番シンプル',sub:'探す／薬箱／サポートの3タブ。買う・オンライン診療・病院はサポート内の3択にまとめます。',
+tabs:[['🔎','探す',CHAT],['▣','薬箱',BOX+REC],['✚','サポート',SUPPORT]],
+detail:`<h3>各タブの中身</h3><ul><li><b>探す</b>：会話フローと手持ち候補</li><li><b>サポート</b>：買う、オンライン診療、病院の3択と各詳細</li><li><b>薬箱</b>：在庫。記録は薬箱内の下部へ統合も可能</li></ul>
+<div class="flow"><b>つなぎ</b>：会話末尾の「サポートを見る」から3択へ。症状メモは引き継ぎます。</div>
+<h3>強みと弱み</h3><ul><li>強み：画面がすっきりし、覚えることが少ない</li><li>弱み：買うと受診の区別が1階層深くなり、急ぐときに遠い</li></ul>`}
+];
+const board=document.getElementById('board');
+plans.forEach((p,pi)=>{
+ const card=document.createElement('section');card.className='card';
+ card.innerHTML=`<h2>${p.n}. ${p.t}<span class="tag">${p.tag}</span></h2><p class="sub">${p.sub}</p>
+ <div class="phone"><div class="screen"><div class="safe">${SAFE}</div><div class="body"></div></div>
+ <nav class="tabs">${p.tabs.map((t,i)=>`<button data-i="${i}" class="${i===0?'on':''}"><span class="ic">${t[0]}</span>${t[1]}</button>`).join('')}</nav></div>
+ <div class="detail">${p.detail}</div>`;
+ const body=card.querySelector('.body');body.innerHTML=p.tabs[0][2];
+ card.querySelectorAll('.tabs button').forEach(btn=>btn.addEventListener('click',()=>{
+   card.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+   btn.classList.add('on');body.innerHTML=p.tabs[+btn.dataset.i][2];
+   card.querySelector('.screen').scrollTop=0;
+ }));
+ board.appendChild(card);
+});
+</script></body></html>
