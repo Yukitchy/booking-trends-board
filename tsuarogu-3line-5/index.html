@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="つあろぐ">
+<meta property="og:title" content="つあろぐ 3行要約 見た目5案">
+<meta property="og:description" content="折りたたみ要約の代わりに、記事冒頭へ置く3行要約の見た目5案。">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tsuarogu-3line-5/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tsuarogu-3line-5/og.jpg">
+<title>つあろぐ 3行要約 見た目5案</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1ea;color:#23201b;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+.brand{font-weight:900;letter-spacing:.08em}.brand small{color:#d8452b;letter-spacing:.22em;display:block}
+h1{font-size:clamp(22px,5vw,32px);line-height:1.4;margin:14px 0 6px}
+.lead{color:#756f64;font-weight:700;font-size:14px;margin:0 0 8px}
+.rule{background:#23201b;color:#fffdf8;border-radius:14px;padding:14px 16px;margin:16px 0 28px;font-size:14px}
+.rule b{color:#ffd83d}
+.design{margin:0 0 36px}
+.design>h2{font-size:19px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.num{background:#d8452b;color:#fff;width:30px;height:30px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto}
+.tag{font-size:12px;background:#ece6d6;border-radius:99px;padding:2px 10px;font-weight:800;color:#756f64}
+.desc{color:#756f64;font-size:14px;margin:0 0 12px}
+.phone{background:#fffdf8;border:2px solid #23201b;border-radius:22px;padding:18px 16px;box-shadow:0 6px 0 rgba(35,32,27,.12)}
+.meta{color:#756f64;font-size:12px;font-weight:700;margin:0}
+.ptitle{font-size:20px;line-height:1.45;margin:4px 0 14px;font-weight:900}
+.more{margin-top:12px;background:none;border:0;padding:0;font:inherit;font-size:13px;font-weight:800;color:#1f6f78;cursor:pointer}
+.long{display:none;margin-top:10px;font-size:14px;color:#4a463d;border-top:1px dashed #d8d0bd;padding-top:10px}
+.open .long{display:block}
+/* 案1 三行カード */
+.d1{background:#f7f2e4;border:2px solid #23201b;border-radius:16px;padding:14px 16px}
+.d1 .h{font-size:12px;font-weight:900;letter-spacing:.14em;color:#d8452b;margin:0 0 8px}
+.d1 ol{margin:0;padding:0;list-style:none;counter-reset:l}
+.d1 li{counter-increment:l;display:flex;gap:10px;padding:7px 0;border-top:1px solid #e3dac4;font-weight:700;font-size:15px}
+.d1 li:first-child{border-top:0}
+.d1 li::before{content:counter(l);flex:0 0 auto;width:22px;height:22px;border-radius:99px;background:#23201b;color:#fffdf8;font-size:12px;display:inline-flex;align-items:center;justify-content:center;transform:translateY(3px)}
+/* 案2 一文＋チップ */
+.d2 .one{font-size:17px;font-weight:800;line-height:1.75;margin:0}
+.d2 .one mark{background:linear-gradient(transparent 62%,#ffe58a 62%);color:inherit;padding:0 2px}
+.d2 .chips{margin-top:12px}
+.d2 .chip{display:inline-block;background:#ece6d6;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:800;margin:2px 2px 2px 0}
+/* 案3 左赤バー */
+.d3{border-left:6px solid #d8452b;padding:2px 0 2px 16px}
+.d3 p{margin:0 0 6px;font-size:16px;font-weight:700}
+.d3 p:last-of-type{margin-bottom:0}
+.d3 .who{color:#756f64;font-size:12px;font-weight:800;letter-spacing:.1em;margin-bottom:8px}
+/* 案4 黒帯 */
+.d4{border:2px solid #23201b;border-radius:16px;overflow:hidden}
+.d4 .bar{background:#23201b;color:#fffdf8;padding:10px 16px;display:flex;align-items:center;gap:8px;font-weight:900;font-size:14px}
+.d4 .bar .dot{width:9px;height:9px;border-radius:99px;background:#ffd83d}
+.d4 .bar span{margin-left:auto;font-size:11px;color:#cfc9b8;font-weight:700}
+.d4 .body{padding:14px 16px;background:#fff}
+.d4 p{margin:0 0 7px;font-size:15px;font-weight:700;display:flex;gap:8px}
+.d4 p:last-child{margin-bottom:0}
+.d4 p::before{content:"—";color:#d8452b;font-weight:900;flex:0 0 auto}
+/* 案5 付箋 */
+.d5{background:#fff3b8;border-radius:4px 4px 18px 4px;padding:18px 18px 14px;transform:rotate(-.6deg);box-shadow:0 8px 16px rgba(35,32,27,.14);position:relative}
+.d5::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(2deg);width:96px;height:22px;background:rgba(216,69,43,.35);border-radius:2px}
+.d5 .h{font-size:12px;font-weight:900;letter-spacing:.14em;margin:2px 0 8px}
+.d5 p{margin:0 0 6px;font-size:15px;font-weight:700}
+.foot{color:#756f64;font-size:13px;text-align:center;margin-top:8px}
+@media(max-width:380px){.phone{padding:16px 13px}.ptitle{font-size:18px}}
+</style></head><body><div class="wrap">
+<div class="brand"><small>TOUR LOG</small>つあろぐ</div>
+<h1>3行要約 見た目5案</h1>
+<p class="lead">折りたたみ要約の代わりに、記事冒頭へそのまま置く形。実物はメンタルよわよわ12/12回で組んだ。</p>
+<div class="rule">共通ルール案：<b>3行だけ・開かなくても全部読める</b>。1行目は「何の話か」、2行目は「一番の山場」、3行目は「着地・次の一手」。長い要約は各案の「もっと読む」へ畳む。</div>
+
+<section class="design"><h2><span class="num">1</span>三行カード<span class="tag">おすすめ・一番分かりやすい</span></h2>
+<p class="desc">番号付き3行。目次や本文と喧嘩しない紙色カードで、全記事に同じ形で置ける。</p>
+<div class="phone"><p class="meta">2026-12-12 板橋収録／ヨシくんとユウキ</p><p class="ptitle">AI自動化と、波との付き合い方</p>
+<div class="d1"><p class="h">3行でいうと</p><ol>
+<li>Mac mini常時稼働で、AIに寝ている間も仕事をさせる体制の裏側を話した。</li>
+<li>集客は広告より「会と信頼」。技術同人誌から相談へつなげる作戦が出た。</li>
+<li>後編は体調の波と向き合い、環境を変えず「ほどほどに生きる」に着地した。</li>
+</ol><button class="more" onclick="this.closest('.phone').classList.toggle('open')">もっと読む ▾</button>
+<div class="long">前編は仕事の話。指示役のAIの下でClaudeとGemini（Neon）を使い分ける体制、ポッドキャスト自動編集と予約投稿、noteの伸ばし方まで。後編は、うつで約1週間休んだ後の回復と、薬と睡眠、頑張り続けた末の過去を振り返る回。</div>
+</div></div></section>
+
+<section class="design"><h2><span class="num">2</span>一文＋キーワード<span class="tag">一番短い・一覧にも使える</span></h2>
+<p class="desc">要約を一文に圧縮し、拾い読みはチップで。一覧カードへそのまま流用できる。</p>
+<div class="phone"><p class="meta">2026-12-12 板橋収録／ヨシくんとユウキ</p><p class="ptitle">AI自動化と、波との付き合い方</p>
+<div class="d2"><p class="one">AIに任せて休む仕組み作りと、<mark>ほどほどに生きる</mark>目標に着地した、仕事と体調の両方を話した回。</p>
+<div class="chips"><span class="chip">Mac mini常時稼働</span><span class="chip">AI分担</span><span class="chip">技術同人誌</span><span class="chip">集客</span><span class="chip">波との付き合い</span></div>
+<button class="more" onclick="this.closest('.phone').classList.toggle('open')">もっと読む ▾</button>
+<div class="long">前編は自動化と集客、後編は体調の波。長い要約はここへ畳む。</div>
+</div></div></section>
+
+<section class="design"><h2><span class="num">3</span>左赤バー<span class="tag">一番静か・本文に溶ける</span></h2>
+<p class="desc">枠なし。記事の導入文としてそのまま読めるので、読み物感が一番強い。</p>
+<div class="phone"><p class="meta">2026-12-12 板橋収録／ヨシくんとユウキ</p><p class="ptitle">AI自動化と、波との付き合い方</p>
+<div class="d3"><p class="who">この日の記録</p>
+<p>Mac mini常時稼働で、AIに寝ている間も仕事をさせる体制の裏側を話した。</p>
+<p>集客は広告より「会と信頼」。技術同人誌から相談へつなげる作戦が出た。</p>
+<p>後編は体調の波と向き合い、「ほどほどに生きる」に着地した。</p></div>
+<button class="more" onclick="this.closest('.phone').classList.toggle('open')">もっと読む ▾</button>
+<div class="long">前編は自動化と集客、後編は体調の波。長い要約はここへ畳む。</div>
+</div></section>
+
+<section class="design"><h2><span class="num">4</span>黒帯見出し<span class="tag">一番目立つ・区切りが明確</span></h2>
+<p class="desc">黒帯で「ここが要約」と一目で分かる。目次・本文との境目が一番はっきりする。</p>
+<div class="phone"><p class="meta">2026-12-12 板橋収録／ヨシくんとユウキ</p><p class="ptitle">AI自動化と、波との付き合い方</p>
+<div class="d4"><div class="bar"><span class="dot"></span>3行でいうと<span>前編#12・後編#13</span></div>
+<div class="body">
+<p>Mac mini常時稼働で、AIに寝ている間も仕事をさせる体制の裏側を話した。</p>
+<p>集客は広告より「会と信頼」。技術同人誌から相談へつなげる作戦が出た。</p>
+<p>後編は体調の波と向き合い、「ほどほどに生きる」に着地した。</p>
+</div></div>
+<button class="more" onclick="this.closest('.phone').classList.toggle('open')">もっと読む ▾</button>
+<div class="long">前編は自動化と集客、後編は体調の波。長い要約はここへ畳む。</div>
+</div></section>
+
+<section class="design"><h2><span class="num">5</span>付箋メモ<span class="tag">一番やわらかい・手書き感</span></h2>
+<p class="desc">記録ノートに貼った付箋の形。つあろぐの「記録」らしさは一番出る。</p>
+<div class="phone"><p class="meta">2026-12-12 板橋収録／ヨシくんとユウキ</p><p class="ptitle">AI自動化と、波との付き合い方</p>
+<div class="d5"><p class="h">メモ：3行でいうと</p>
+<p>・Mac mini常時稼働、AIに寝ている間も働かせる体制。</p>
+<p>・集客は広告より会と信頼。技術同人誌が入口。</p>
+<p>・体調の波と向き合い、ほどほどに生きる着地。</p></div>
+<button class="more" onclick="this.closest('.phone').classList.toggle('open')">もっと読む ▾</button>
+<div class="long">前編は自動化と集客、後編は体調の波。長い要約はここへ畳む。</div>
+</div></section>
+
+<p class="foot">番号で選んでほしいやぁん。組み合わせも可。</p>
+</div></body></html>
