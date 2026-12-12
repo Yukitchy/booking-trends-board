@@ -1,0 +1,66 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ConoHa＋R2 運用組み合わせ｜だんどりー本番設計</title>
+<meta name="description" content="ConoHa VPSにアプリとDB、Cloudflare R2に写真とバックアップ。miniが落ちても顧客本番が止まらない運用設計。">
+<meta property="og:type" content="website"><meta property="og:title" content="ConoHa＋R2 運用組み合わせ｜だんどりー本番設計">
+<meta property="og:description" content="写真・バックアップ・緊急時まで含めた本番運用の組み合わせ。">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/conoha-r2-ops/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/conoha-r2-ops/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yukitchy.github.io/booking-trends-board/conoha-r2-ops/og.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:#1d2b45;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;line-height:1.75;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}img{max-width:100%;display:block;border-radius:16px}
+h1{font-size:30px;line-height:1.35;margin:22px 0 8px}h2{font-size:21px;margin:34px 0 10px}h3{font-size:17px;margin:18px 0 6px}p{margin:8px 0}
+.lead{color:#5a6478}.card{background:#fff;border:1px solid #e4e8ef;border-radius:16px;padding:16px;margin:12px 0}
+.good{background:#e6f6f3;border-color:#bfe8df}.warn{background:#fef1e8;border-color:#f5d3b8}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{border:1px solid #e4e8ef;padding:9px;text-align:left;vertical-align:top}th{background:#eef1f6}
+.flow{display:grid;gap:10px}.box{background:#fff;border:2px solid #1d2b45;border-radius:14px;padding:12px;text-align:center;font-weight:700}.arrow{text-align:center;color:#20a596;font-weight:900}
+ul{padding-left:1.3em}li{margin:5px 0}.small{font-size:13px;color:#5a6478}.price{font-size:24px;font-weight:900}
+@media(max-width:420px){h1{font-size:25px}table{font-size:13px}}
+</style></head><body><main class="wrap">
+<h1>ConoHa＋R2<br>運用組み合わせ</h1>
+<p class="lead">結論は、顧客本番だけを自宅から切り離す形やぁん。miniは開発・検証・AI作業用に残し、顧客が触るものはクラウド側で完結させるやぁん。</p>
+<img src="hero.png" alt="クラウド運用のイメージ">
+
+<h2>置き場所の分け方</h2>
+<div class="flow">
+<div class="box">顧客・ゲスト<br><span class="small">スマホ／PCのブラウザ</span></div><div class="arrow">↓ HTTPS</div>
+<div class="box">ConoHa VPS 4GB・東京<br><span class="small">アプリ本体＋DB＋定期ジョブ</span></div><div class="arrow">↓ 写真の読み書き／日次バックアップ</div>
+<div class="box">Cloudflare R2<br><span class="small">ゲスト写真・添付・DBダンプ・設定控え</span></div>
+</div>
+<div class="card"><h3>Mac miniの役割</h3><p>開発、検証、AI作業、原本の手元控えだけやぁん。miniのWi-Fiが切れても、HDDが見えなくなっても、顧客本番は止まらないやぁん。</p></div>
+
+<h2>写真ファイルの扱い</h2>
+<table><tr><th>種類</th><th>置き場所</th><th>理由</th></tr>
+<tr><td>ゲストへ見せる写真</td><td>R2</td><td>容量が増えてもVPSを圧迫しない。取り出し転送料が無料。</td></tr>
+<tr><td>サムネイル</td><td>R2（生成後）</td><td>表示を速くし、原本と分けて消せる。</td></tr>
+<tr><td>原本の手元控え</td><td>mini／外付けHDD</td><td>本番の正本にはしない。消えても顧客表示は止まらない。</td></tr>
+<tr><td>DB・予約・顧客情報</td><td>ConoHa上のDB</td><td>検索と更新が速い。写真そのものはDBに入れない。</td></tr></table>
+<p>R2は10GBまで無料、超えた分は1GBあたり月約2〜3円やぁん。1TBでも月約2,200円目安やぁん。最初は無料枠で十分で、写真が増えた分だけ従量で増えるやぁん。</p>
+<div class="card warn"><h3>公開範囲</h3><p>ゲスト写真は全公開にしないやぁん。推測できないURLか、有効期限つきリンクで渡すやぁん。ダウンロード期限は従来どおり最終閲覧から12か月を基本にし、期限切れはR2側でも削除するやぁん。</p></div>
+
+<h2>バックアップは3層</h2>
+<table><tr><th>層</th><th>頻度</th><th>戻せるもの</th></tr>
+<tr><td>1. ConoHa自動バックアップ</td><td>1日1回・最大30世代</td><td>サーバー丸ごと</td></tr>
+<tr><td>2. R2へDBダンプ＋設定</td><td>毎日</td><td>DBだけ、設定だけの復旧。ConoHa側障害でも残る</td></tr>
+<tr><td>3. 復元テスト</td><td>月1回</td><td>実際にログインとゲスト一覧表示まで確認</td></tr></table>
+<p>同じ事業者の中だけに置くと、アカウント侵害や事業者障害で本番と控えが同時に死ぬやぁん。だからR2へ日次で外へ出すやぁん。</p>
+
+<h2>緊急時の動き</h2>
+<div class="card good"><h3>miniが落ちた／Wi-Fiが切れた</h3><p>顧客本番はそのまま動くやぁん。こちらは復旧を急がず、開発作業だけ止まるやぁん。</p></div>
+<div class="card"><h3>ConoHaが落ちた</h3><p>まず自動バックアップから同じConoHaへ復元するやぁん。長引く場合はR2のDBダンプと写真を使って、別VPSへDocker Composeごと移すやぁん。写真がR2にあるので、移すのはアプリとDBだけで済むやぁん。</p></div>
+<div class="card"><h3>誤って消した</h3><p>DBはR2の日次ダンプかConoHaの世代から戻すやぁん。写真はR2側で削除を遅らせる設定にし、すぐには完全消去しないやぁん。</p></div>
+<div class="card warn"><h3>アカウント侵害</h3><p>ConoHaとCloudflareの両方に二段階認証を入れ、パスワードは別々にするやぁん。R2のキーはアプリ用に権限を絞り、漏れたらそのキーだけ止めるやぁん。</p></div>
+
+<h2>月額の目安</h2>
+<div class="card"><p class="price">月 約2,552円〜</p><p>ConoHa VPS 4GB本体2,189円＋自動バックアップ363円。R2は10GBまで0円、写真が100GB級になっても数百円やぁん。有料利用者10人×月3,000円なら売上30,000円に対して原価率約8.5%やぁん。</p></div>
+
+<h2>導入の順番</h2>
+<ul>
+<li>ConoHa VPS 4GB東京を契約し、二段階認証を有効化</li>
+<li>Cloudflare R2のバケットを作り、アプリ専用キーを発行</li>
+<li>アプリをDocker Composeで載せ、写真保存先をR2へ切り替え</li>
+<li>DBダンプの日次退避と、月1回の復元テストを自動化</li>
+<li>あきこさん1人で試し、問題なければ知人モニターへ広げる</li>
+</ul>
+<p class="small">契約・購入はまだしていないやぁん。料金は2026-12-12確認時点の目安で、契約画面で最終金額と東京リージョン在庫を再確認するやぁん。</p>
+</main></body></html>
