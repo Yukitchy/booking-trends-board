@@ -1,0 +1,179 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>番組曜日ずらし 毎日投稿5案</title>
+<meta property="og:title" content="番組曜日ずらし 毎日投稿5案">
+<meta property="og:description" content="金曜に重なる番組を月〜日に散らし、毎日ユウキの声が聞ける編成5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/radio-weekday-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/radio-weekday-5/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f2ec;color:#1c1c1c}
+main{max-width:820px;margin:0 auto;padding:26px 16px 70px}
+h1{font-size:27px;margin:0 0 8px;white-space:nowrap;letter-spacing:-.02em}
+.lead{color:#5c5c55;line-height:1.75;margin:0 0 16px}
+.now{background:#1c1c1c;color:#fff;border-radius:16px;padding:18px;margin:16px 0 8px}
+.now b{color:#ffd23f}.now p{margin:6px 0;line-height:1.75;font-size:14px}
+section{background:#fff;border:2px solid #1c1c1c;border-radius:18px;padding:20px 18px;margin:22px 0;box-shadow:5px 5px 0 #1c1c1c}
+.tag{display:inline-block;background:#e63946;color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px}
+.tag.rec{background:#1c1c1c;color:#ffd23f}
+h2{font-size:22px;margin:10px 0 6px;white-space:nowrap}
+.why{color:#5c5c55;line-height:1.75;margin:0 0 16px;font-size:14px}
+.detail{background:#fff8d6;border:1.5px dashed #c9a227;border-radius:12px;padding:12px 14px;margin-top:14px;line-height:1.7;font-size:14px;min-height:52px}
+.detail b{display:block;font-size:15px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;font-size:13px;line-height:1.7}
+.pc div{border-radius:12px;padding:10px 12px}.good{background:#e8f6ec}.bad{background:#fdecec}
+.pc b{display:block;margin-bottom:2px}
+button{font:inherit;cursor:pointer}
+/* 案1 カレンダー格子 */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal button{border:2px solid #1c1c1c;border-radius:12px;background:#fff;padding:10px 2px 8px;text-align:center;line-height:1.35}
+.cal .d{font-size:12px;font-weight:800;color:#888;display:block}
+.cal .s{font-size:13px;font-weight:800;display:block;margin-top:4px;word-break:break-all}
+.cal button.on{background:#ffd23f}
+.cal button.sun{background:#ffe3e3}.cal button.sat{background:#e3ecff}
+.cal button.sun.on,.cal button.sat.on{background:#ffd23f}
+@media(max-width:560px){.cal{grid-template-columns:repeat(4,1fr)}h1{font-size:23px}h2{font-size:19px}}
+/* 案2 縦タイムライン */
+.tl{border-left:3px solid #1c1c1c;margin-left:52px}
+.tl button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #eee;padding:11px 4px;position:relative}
+.tl button:before{content:"";position:absolute;left:-9px;top:50%;transform:translateY(-50%);width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #1c1c1c}
+.tl button.on:before{background:#e63946}
+.tl .t{position:absolute;left:-58px;width:44px;text-align:right;font-weight:800;font-size:13px;color:#888}
+.tl .dy{font-weight:800;background:#1c1c1c;color:#fff;border-radius:8px;padding:2px 9px;font-size:13px}
+.tl .nm{font-weight:800}.tl .th{color:#888;font-size:13px}
+/* 案3 表彰台 */
+.podium{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;align-items:end;margin-bottom:12px}
+.podium button{border:2px solid #1c1c1c;border-radius:14px 14px 0 0;background:#fff;padding:14px 6px;text-align:center;line-height:1.4}
+.podium .big{font-size:17px;font-weight:900;display:block}
+.podium .dy{font-size:12px;color:#888;font-weight:800}
+.podium .p1{height:150px;background:#ffd23f}.podium .p2{height:112px;background:#e3ecff}.podium .p3{height:88px;background:#ffe3e3}
+.podium button.on{outline:3px solid #e63946;outline-offset:-3px}
+.weekday{display:flex;flex-wrap:wrap;gap:6px}
+.weekday button{border:1.5px solid #1c1c1c;background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px}
+.weekday button.on{background:#1c1c1c;color:#ffd23f}
+/* 案4 収録→公開フロー */
+.flow{display:grid;gap:8px}
+.flow button{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;width:100%;background:#fbfaf6;border:1.5px solid #ddd6c4;border-radius:12px;padding:10px 12px;text-align:left}
+.flow .rec2{font-size:13px;color:#5c5c55}.flow .rec2 b{color:#1c1c1c;display:block;font-size:14px}
+.flow .arr{font-weight:900;color:#e63946;font-size:18px}
+.flow .pub{font-weight:900;text-align:right}.flow .pub span{display:block;font-size:12px;color:#888;font-weight:700}
+.flow button.on{border-color:#e63946;background:#fff3f3}
+/* 案5 朝夜2列 */
+.ampm{display:grid;grid-template-columns:64px 1fr 1fr;gap:6px;align-items:stretch}
+.ampm .hd{font-weight:900;text-align:center;font-size:13px;padding:6px 0}
+.ampm .dy{font-weight:900;display:flex;align-items:center;justify-content:center;background:#1c1c1c;color:#fff;border-radius:10px}
+.ampm button{border:1.5px solid #ddd;border-radius:10px;background:#fff;padding:10px 6px;font-weight:800;font-size:13px;line-height:1.4}
+.ampm button.am{background:#fff8d6}.ampm button.pm{background:#e8e6ff}
+.ampm button.empty{border-style:dashed;color:#bbb;font-weight:400;background:#fafafa}
+.ampm button.on{outline:3px solid #e63946;outline-offset:-3px}
+.rule{background:#fff;border:2px solid #1c1c1c;border-radius:16px;padding:18px;margin:22px 0;line-height:1.85;font-size:14px}
+.rule h3{margin:0 0 8px;font-size:17px}
+.rule ul{margin:0;padding-left:20px}
+.pick{text-align:center;font-weight:900;font-size:17px;margin:26px 0 0}
+</style></head><body><main>
+<h1>番組曜日ずらし 毎日投稿5案</h1>
+<p class="lead">曜日配分の考え方そのものが違う5案やぁん。各案の曜日をタップすると、その日の狙いが出るやぁん。</p>
+<div class="now"><p><b>今の詰まり</b>　金曜にみんらじ・メンタルよわよわ・厚木トーク・アキバなう・素人AI候補が重なり、日曜に体験ツアーガイド。月〜木と土は空いているやぁん。</p>
+<p>ファンが全部追うと金曜に5本まとめて来て聞き漏れる。散らせば「毎日ユウキの声」になるやぁん。</p></div>
+
+<section id="p1"><span class="tag rec">案1 おすすめ</span>
+<h2>毎日1本・曜日固定カレンダー</h2>
+<p class="why">月〜日まで1日1番組を固定。「水曜はみんらじ」と曜日で覚えてもらう一番シンプルな編成。月1番組（イレギュラーコーヒー・patina・おしごと図鑑・北坂戸）は日曜の隔週枠と交代する特番扱い。</p>
+<div class="cal">
+<button data-t="月曜 アキバなう|週の頭は軽い街ネタで入りやすく、通勤・通学の耳に置く。"><span class="d">月</span><span class="s">アキバなう</span></button>
+<button data-t="火曜 素人AIラジオ|平日真ん中手前、仕事の工夫ネタが一番刺さる曜日。"><span class="d">火</span><span class="s">素人AI</span></button>
+<button data-t="水曜 みんらじ|週の真ん中に看板番組。哲郎さん回はここで固定。"><span class="d">水</span><span class="s">みんらじ</span></button>
+<button data-t="木曜 体験ツアーガイド|週末の旅行計画が始まる木曜にツアー話。予約導線とも相性がいい。"><span class="d">木</span><span class="s">体験ガイド</span></button>
+<button data-t="金曜 メンタルよわよわ|1週間おつかれさまの金曜夜に、ゆるく聞ける回を置く。"><span class="d">金</span><span class="s">メンタル</span></button>
+<button class="sat" data-t="土曜 厚木トーク|休日の長尺聞き流し枠。ヤギさん回は土曜の定番に。"><span class="d">土</span><span class="s">厚木トーク</span></button>
+<button class="sun" data-t="日曜 隔週交代|愛の猫パンチとアニメつまみ食いを隔週。月1番組はこの枠に特番として入る。"><span class="d">日</span><span class="s">猫／つまみ</span></button>
+</div><div class="detail">曜日をタップしてね</div>
+<div class="pc"><div class="good"><b>良いところ</b>覚えやすさ最大。X投稿も「今日は水曜みんらじ」で型が作れる。</div>
+<div class="bad"><b>注意</b>週1番組が7本必要。日曜隔週で調整する分、収録が止まると穴が目立つ。</div></div>
+</section>
+
+<section id="p2"><span class="tag">案2</span>
+<h2>帯番組・時間で覚える編成</h2>
+<p class="why">曜日より「朝6時／週末9時」の時間を固定する案。平日朝は仕事系、週末朝はゆるい系と、聞く場面で分ける。</p>
+<div class="tl">
+<button data-t="月曜 6:00 みんらじ|週の始まりに経営・民泊の話で背筋を伸ばす。"><span class="t">6:00</span><span class="dy">月</span><span class="nm">みんらじ</span><span class="th">仕事の朝</span></button>
+<button data-t="火曜 6:00 素人AIラジオ|AIの工夫は平日朝に聞いてその日試せる。"><span class="t">6:00</span><span class="dy">火</span><span class="nm">素人AI</span><span class="th">仕事の朝</span></button>
+<button data-t="水曜 6:00 体験ツアーガイド|真ん中水曜に看板。週末予約の仕込みにもなる。"><span class="t">6:00</span><span class="dy">水</span><span class="nm">体験ガイド</span><span class="th">仕事の朝</span></button>
+<button data-t="木曜 6:00 アキバなう|木曜朝の軽い街ネタで週末へつなぐ。"><span class="t">6:00</span><span class="dy">木</span><span class="nm">アキバなう</span><span class="th">仕事の朝</span></button>
+<button data-t="金曜 6:00 メンタルよわよわ|金曜朝にゆるめて週末へ。夜聞き直しも想定。"><span class="t">6:00</span><span class="dy">金</span><span class="nm">メンタル</span><span class="th">ゆるめる朝</span></button>
+<button data-t="土曜 9:00 厚木トーク|休日は少し遅い9時。長尺を家事しながら。"><span class="t">9:00</span><span class="dy">土</span><span class="nm">厚木トーク</span><span class="th">休日の朝</span></button>
+<button data-t="日曜 9:00 猫パンチ／つまみ食い隔週|日曜9時は趣味枠。月1特番もここ。"><span class="t">9:00</span><span class="dy">日</span><span class="nm">猫／つまみ</span><span class="th">休日の朝</span></button>
+</div><div class="detail">曜日をタップしてね</div>
+<div class="pc"><div class="good"><b>良いところ</b>「毎朝6時にユウキ」で習慣化しやすい。通勤の定位置を狙える。</div>
+<div class="bad"><b>注意</b>朝に合わない番組（夜のメンタル等）の置き場に無理が出る。</div></div>
+</section>
+
+<section id="p3"><span class="tag">案3</span>
+<h2>旗艦は週末・平日は専門店</h2>
+<p class="why">一番聞かれる2番組を土日に置き、平日は濃いファン向けの専門番組で埋める案。週末に新規が入り、平日に常連が残る形。</p>
+<div class="podium">
+<button class="p2" data-t="日曜 みんらじ|日曜の旗艦2。週の締めに民泊・経営の本編。"><span class="dy">日曜</span><span class="big">みんらじ</span></button>
+<button class="p1" data-t="土曜 体験ツアーガイド|土曜の旗艦1。旅行を考える休日に一番強い番組を置く。"><span class="dy">土曜</span><span class="big">体験ガイド</span></button>
+<button class="p3" data-t="金曜 猫パンチ／つまみ食い隔週|金曜夜の趣味枠。週末旗艦への前座。"><span class="dy">金曜</span><span class="big">猫／つまみ</span></button>
+</div>
+<div class="weekday">
+<button data-t="月曜 アキバなう|平日専門店その1。街ネタの常連向け。">月 アキバなう</button>
+<button data-t="火曜 素人AIラジオ|平日専門店その2。AI勢の常連向け。">火 素人AI</button>
+<button data-t="水曜 メンタルよわよわ|週真ん中の息抜き枠。">水 メンタル</button>
+<button data-t="木曜 厚木トーク|木曜の長尺常連枠。">木 厚木トーク</button>
+</div><div class="detail">番組をタップしてね</div>
+<div class="pc"><div class="good"><b>良いところ</b>新規が来る週末に強い番組が当たる。FB週刊まとめも週末旗艦を頭にできる。</div>
+<div class="bad"><b>注意</b>平日番組が「格下」に見える並び。相方への説明が要る。</div></div>
+</section>
+
+<section id="p4"><span class="tag">案4</span>
+<h2>収録から最速公開・鮮度優先</h2>
+<p class="why">収録曜日から2〜3日で出す案。話題が古くならず、編集の山も週に散る。曜日固定より鮮度を取る編成。</p>
+<div class="flow">
+<button data-t="メンタルよわよわ|ヨシくんは土日しか収録できないので、週末収録→月曜公開が最速。"><span class="rec2"><b>メンタル</b>土日収録</span><span class="arr">→</span><span class="pub">月曜<span>公開</span></span></button>
+<button data-t="みんらじ|火曜夜収録→木曜公開。哲郎さんとの鮮度を保つ。"><span class="rec2"><b>みんらじ</b>火曜夜収録</span><span class="arr">→</span><span class="pub">木曜<span>公開</span></span></button>
+<button data-t="体験ツアーガイド|木曜朝収録→土曜公開。週末の旅行需要に当てる。"><span class="rec2"><b>体験ガイド</b>木曜朝収録</span><span class="arr">→</span><span class="pub">土曜<span>公開</span></span></button>
+<button data-t="素人AIラジオ|木曜収録→金曜公開。AIネタは鮮度が命なので翌日。"><span class="rec2"><b>素人AI</b>木曜収録</span><span class="arr">→</span><span class="pub">金曜<span>公開</span></span></button>
+<button data-t="アキバなう・厚木トーク・猫／つまみ|収録日が流動的な番組は空きの火・水・日を埋める調整弁。"><span class="rec2"><b>アキバ／厚木／猫・つまみ</b>流動収録</span><span class="arr">→</span><span class="pub">火・水・日<span>公開</span></span></button>
+</div><div class="detail">番組をタップしてね</div>
+<div class="pc"><div class="good"><b>良いところ</b>編集が週に散って金曜の山が消える。時事ネタが腐らない。</div>
+<div class="bad"><b>注意</b>収録がずれると公開曜日もずれる。「曜日で覚える」効果は弱い。</div></div>
+</section>
+
+<section id="p5"><span class="tag">案5</span>
+<h2>朝・夜の二部制</h2>
+<p class="why">朝は情報系、夜はじっくり系と聞く場面で分ける案。1日1本のまま、時間帯だけ番組の性格に合わせる。</p>
+<div class="ampm">
+<div></div><div class="hd">朝 6:00</div><div class="hd">夜 21:00</div>
+<div class="dy">月</div><button class="am" data-t="月曜朝 アキバなう|週の頭の朝に軽い街ネタ。">アキバなう</button><button class="empty" data-t="月曜夜は空き|毎日1本を守るため夜は空ける。">—</button>
+<div class="dy">火</div><button class="empty" data-t="火曜朝は空き|夜の素人AIに集中。">—</button><button class="pm" data-t="火曜夜 素人AIラジオ|AIの話は夜に腰を据えて聞く・試す。">素人AI</button>
+<div class="dy">水</div><button class="am" data-t="水曜朝 みんらじ|真ん中水曜の朝に看板番組。">みんらじ</button><button class="empty" data-t="水曜夜は空き|朝の本編を夜に聞き直す余白。">—</button>
+<div class="dy">木</div><button class="empty" data-t="木曜朝は空き|夜の体験ガイドへ。">—</button><button class="pm" data-t="木曜夜 体験ツアーガイド|週末旅行を計画する木曜夜にツアー話。">体験ガイド</button>
+<div class="dy">金</div><button class="empty" data-t="金曜朝は空き|夜のメンタルへ。">—</button><button class="pm" data-t="金曜夜 メンタルよわよわ|1週間おつかれさまの金曜夜に一番合う。">メンタル</button>
+<div class="dy">土</div><button class="am" data-t="土曜朝 厚木トーク|休日の朝に長尺を流す。">厚木トーク</button><button class="empty" data-t="土曜夜は空き|日曜趣味枠へ。">—</button>
+<div class="dy">日</div><button class="empty" data-t="日曜朝は空き|夜の趣味枠へ。">—</button><button class="pm" data-t="日曜夜 猫パンチ／つまみ食い隔週|日曜夜の趣味時間。月1特番もここ。">猫／つまみ</button>
+</div><div class="detail">枠をタップしてね</div>
+<div class="pc"><div class="good"><b>良いところ</b>番組の性格と聞く場面が合う。メンタル金曜夜は特に強い。</div>
+<div class="bad"><b>注意</b>時間が2種類ある分、覚える要素が増える。告知文で毎回時間明記が要る。</div></div>
+</section>
+
+<div class="rule"><h3>どの案でも共通の移行ルール案</h3><ul>
+<li>予約済みの回（12/18・12/25公開分など）はそのまま。新編成は年明け最初の週から。</li>
+<li>前後編は同じ曜日の2週連続を維持し、曜日移動は前編の週からまとめて行う。</li>
+<li>収録が止まった番組の曜日は、月1番組の特番や再放送ベストで埋めて「毎日」を切らさない。</li>
+<li>Xは1話ごと「今日は◯曜・◯◯」の型、FBは週刊ラインナップ画像＋コメント欄リンクと連動させる。</li>
+<li>よみききの公開予定日おすすめは、選んだ編成の曜日を自動で出すよう合わせる。</li>
+</ul></div>
+<p class="pick">番号で選んでね</p>
+</main>
+<script>
+document.querySelectorAll('section').forEach(function(sec){
+  var detail=sec.querySelector('.detail');
+  sec.querySelectorAll('button[data-t]').forEach(function(b){
+    b.addEventListener('click',function(){
+      sec.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var p=b.dataset.t.split('|');
+      detail.innerHTML='<b>'+p[0]+'</b>'+p[1];
+    });
+  });
+});
+</script></body></html>
