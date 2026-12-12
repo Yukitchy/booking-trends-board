@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>why-hire記事 見せ方5案</title>
+<meta property="og:title" content="why-hire記事 見せ方5案">
+<meta property="og:description" content="文章ばかりの記事を、ブログらしく読みやすくする配置5案。実写真入りスマホモックで比較。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/why-hire-layout-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/why-hire-layout-5/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#f1efea;color:#1a1a1a;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 64px}
+.eyebrow{font-size:12px;letter-spacing:.18em;font-weight:800;color:#c8102e}
+h1{font-size:clamp(22px,4.5vw,38px);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead{margin:10px 0 6px;color:#444;max-width:760px}
+.note{font-size:13px;color:#666;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
+.plan{background:#fff;border:2px solid #1a1a1a;border-radius:18px;padding:16px;box-shadow:6px 6px 0 #1a1a1a}
+.plan.rec{outline:3px solid #c8102e}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.num{background:#1a1a1a;color:#fff;font-weight:900;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex:none}
+.rec .num{background:#c8102e}
+.phead h2{font-size:19px;line-height:1.3}
+.badge{margin-left:auto;background:#c8102e;color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.sub{font-size:13px;color:#555;margin-bottom:12px}
+.phone{width:min(340px,100%);margin:0 auto;border:3px solid #1a1a1a;border-radius:28px;overflow:hidden;background:#fff}
+.screen{height:600px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.screen img{display:block;width:100%;object-fit:cover}
+.meta{margin-top:14px;font-size:13.5px}
+.meta b{color:#c8102e}
+.meta ul{margin:4px 0 0 18px}
+.pick{margin-top:26px;background:#1a1a1a;color:#fff;border-radius:16px;padding:18px 20px;font-size:15px}
+.pick b{color:#ffd23f}
+/* shared mock bits */
+.m{font-size:14px;line-height:1.65}
+.m h3{line-height:1.3}
+.chip{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:99px}
+/* 1 cards */
+.p1-hero{position:relative}
+.p1-hero img{height:210px}
+.p1-hero .ov{position:absolute;inset:auto 0 0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff}
+.p1-hero h3{font-size:21px}
+.p1-body{padding:14px;background:#faf7f0}
+.p1-toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.p1-toc span{flex:none;background:#fff;border:1.5px solid #1a1a1a;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:700}
+.vcard{background:#fff;border:1.5px solid #e3ddd0;border-left:6px solid #2f9e44;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.vcard.skip{border-left-color:#e67700}.vcard.price{border-left-color:#c8102e}
+.vcard h4{font-size:15px;margin-bottom:3px}
+.vcard p{font-size:13px;color:#444}
+.scard{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;border:1.5px solid #e3ddd0}
+.scard h4{font-size:15.5px;margin:4px 0}
+.scard p{font-size:13px;color:#444}
+.scard img{height:130px;border-radius:8px;margin-bottom:8px}
+/* 2 compare */
+.p2-head{padding:16px;background:#10243e;color:#fff}
+.p2-head h3{font-size:20px}
+.seg{display:flex;background:#e8edf3;border-radius:12px;padding:4px;margin:14px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 2px;font-weight:800;font-size:13px;border-radius:9px;cursor:pointer;color:#445}
+.seg button.on{background:#10243e;color:#fff}
+.p2-body{padding:0 14px 16px}
+.cmp{width:100%;border-collapse:collapse;font-size:13px}
+.cmp th,.cmp td{border-bottom:1px solid #e5e5e5;padding:9px 6px;text-align:left;vertical-align:top}
+.cmp th{color:#778;font-size:11.5px;letter-spacing:.06em}
+.cmp td.hl{background:#fff3d6;font-weight:700}
+.verdict{background:#10243e;color:#fff;border-radius:12px;padding:14px;margin-top:14px}
+.verdict b{color:#ffd23f}
+/* 3 photo bands */
+.p3-hero{position:relative}.p3-hero img{height:300px}
+.p3-hero .ov{position:absolute;inset:auto 0 0;padding:40px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff}
+.p3-hero h3{font-size:23px}
+.band{position:relative}.band img{height:170px}
+.band .cap{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.78);color:#fff;padding:6px 12px;border-radius:8px;font-weight:800;font-size:14px}
+.p3-sec{padding:16px}
+.p3-sec h4{font-size:17px;margin-bottom:6px}
+.p3-sec p{font-size:13.5px;color:#333}
+.pull{font-size:17px;font-weight:800;border-left:5px solid #c8102e;padding:4px 0 4px 12px;margin:12px 0;line-height:1.5}
+/* 4 qa */
+.p4-head{padding:16px;background:#fff7e6;border-bottom:2px solid #1a1a1a}
+.p4-head h3{font-size:20px}
+.p4-body{padding:12px 14px 18px;background:#fffdf7}
+details.qa{border:1.5px solid #e8dfc8;border-radius:12px;background:#fff;margin-bottom:9px;overflow:hidden}
+details.qa summary{cursor:pointer;padding:12px 14px;font-weight:800;font-size:14.5px;list-style:none;display:flex;gap:8px;align-items:flex-start}
+details.qa summary::-webkit-details-marker{display:none}
+.qmark{background:#e67700;color:#fff;border-radius:6px;font-size:11px;padding:2px 7px;flex:none;margin-top:2px}
+details.qa .a{padding:0 14px 13px 44px;font-size:13.5px;color:#333}
+details.qa .a img{height:120px;border-radius:8px;margin:8px 0}
+.prog{height:8px;background:#eee;border-radius:99px;margin:10px 0 4px;overflow:hidden}
+.prog i{display:block;height:100%;width:38%;background:#e67700}
+/* 5 magazine */
+.p5{padding:20px 18px;background:#fdfcf9}
+.p5 .kick{font-size:11px;letter-spacing:.22em;font-weight:800;color:#8a6d1f;text-align:center}
+.p5 h3{font-family:Georgia,"Hiragino Mincho ProN",serif;font-size:26px;text-align:center;line-height:1.3;margin:8px 0}
+.p5 .by{text-align:center;font-size:12px;color:#777;border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:7px 0;margin-bottom:14px}
+.p5 img{height:190px;margin-bottom:6px}
+.p5 .cap2{font-size:11.5px;color:#888;margin-bottom:14px}
+.p5 p{font-family:Georgia,"Hiragino Mincho ProN",serif;font-size:14.5px;margin-bottom:12px}
+.p5 p:first-of-type::first-letter{font-size:44px;float:left;line-height:.9;padding:2px 8px 0 0;color:#c8102e;font-weight:700}
+.p5 .box{border:2px solid #1a1a1a;padding:13px 15px;margin:14px 0;background:#fff}
+.p5 .box h4{font-size:13px;letter-spacing:.12em;margin-bottom:6px}
+.p5 .box li{font-size:13.5px;margin-left:17px}
+.p5 h4.ch{font-family:Georgia,serif;font-size:18px;margin:16px 0 8px}
+.p5 .chno{color:#c8102e;font-size:12px;letter-spacing:.2em;font-weight:800}
+</style></head><body>
+<div class="wrap">
+<p class="eyebrow">WHY-HIRE ARTICLE · LAYOUT 5</p>
+<h1>why-hire記事 見せ方5案</h1>
+<p class="lead">「文章ばかりで読みにくい」を直す配置案やぁん。全部実写真入りスマホモックで、中はスクロール・タップで実際に読める形にしたやぁん。内容は元記事の要点そのままで、変えるのは見せ方だけやぁん。</p>
+<p class="note">モック内の写真はプレビュー版の実写真5点（ユウキ・アニメイト・ガシャポン・アーケード・夜の秋葉原）を使用。番号で選んでやぁん。</p>
+
+<div class="grid">
+
+<!-- 1 -->
+<section class="plan rec">
+<div class="phead"><span class="num">1</span><h2>要点カード型</h2><span class="badge">おすすめ</span></div>
+<p class="sub">結論を先に3枚のカードで見せて、本文はカード単位で流し読みできる形。</p>
+<div class="phone"><div class="screen m">
+<div class="p1-hero"><img src="img/hero-yuuki.jpg" alt="Yuuki in Akihabara"><div class="ov"><span class="chip" style="background:#c8102e;color:#fff">TOKYO · PRIVATE GUIDE</span><h3>Why Hire a Private Guide in Tokyo?</h3><p style="font-size:12.5px;opacity:.9">An honest take for anime fans · 4 min read</p></div></div>
+<div class="p1-body">
+<div class="p1-toc"><span>結論</span><span>比較</span><span>要らない場合</span><span>料金</span><span>FAQ</span></div>
+<div class="vcard"><h4>✓ 雇う価値あり</h4><p>時間が短い・買い物リストが具体的・興味がバラバラ・子連れのとき。</p></div>
+<div class="vcard skip"><h4>△ 要らない場合</h4><p>自由な日が3日以上ある、迷うのが楽しい、ざっと見るだけならDIYで十分。</p></div>
+<div class="vcard price"><h4>¥ 料金はグループ単位</h4><p>秋葉原半日 3〜6名 ¥45,000／組。人数が増えるほど1人あたりは安くなる。</p></div>
+<div class="scard"><img src="img/animate.jpg" alt="Animate Akihabara"><span class="chip" style="background:#ffe3e8;color:#c8102e">WHAT A GUIDE DOES</span><h4>ガイドが実際にやること</h4><p>回る順番の設計、カウンターでの通訳、状態ラベルの読み合わせ、予定が崩れたときの組み替え。価値は「その場の判断」。</p></div>
+<div class="scard"><img src="img/gachapon.jpg" alt="Gachapon machines"><span class="chip" style="background:#e6f4ea;color:#2f9e44">COLLECTORS</span><h4>リストがあるコレクターへ</h4><p>シリーズ・キャラ・新品か中古か・箱の要否を先に送って。在庫は約束できないけど、店の回る順番と状態判断は任せて。</p></div>
+<div class="scard"><h4>予約前に聞くべきこと</h4><p>誰が案内するか、料金は1人かグループか、別途費用、集合場所、悪天候時、当日の変更可否。</p></div>
+</div></div></div>
+<div class="meta"><b>強み</b><ul><li>最初の1画面で結論が全部わかる</li><li>カード単位で拾い読みでき、離脱しにくい</li><li>目次チップで目的の節へ飛べる</li></ul><b>弱み</b><ul><li>読み物としての没入感は薄め</li></ul></div>
+</section>
+
+<!-- 2 -->
+<section class="plan">
+<div class="phead"><span class="num">2</span><h2>比較表主役型</h2></div>
+<p class="sub">DIY／グループ／プライベートの比較を冒頭に置き、タップで列を切り替える形。</p>
+<div class="phone"><div class="screen m">
+<div class="p2-head"><span class="chip" style="background:#ffd23f;color:#1a1a1a">COMPARE FIRST</span><h3>DIY vs Group vs Private</h3><p style="font-size:13px;opacity:.9">まず3つの回り方を比べる。結論は表の下。</p></div>
+<div class="seg" id="seg"><button data-c="1">DIY</button><button data-c="2">Group</button><button data-c="3" class="on">Private</button></div>
+<div class="p2-body">
+<table class="cmp" id="cmp">
+<tr><th></th><th>DIY</th><th>Group</th><th>Private</th></tr>
+<tr><th>ROUTE</th><td>自分で計画</td><td>固定</td><td>リストに合わせて設計</td></tr>
+<tr><th>PACE</th><td>自由</td><td>全体に合わせる</td><td>自由・休憩込み</td></tr>
+<tr><th>LANGUAGE</th><td>アプリと身振り</td><td>ガイド共有</td><td>ガイド専属</td></tr>
+<tr><th>PRICE</th><td>交通・食事のみ</td><td>1人あたり</td><td>グループ単位</td></tr>
+<tr><th>BEST FOR</th><td>リピーター</td><td>初回の概観</td><td>短期滞在・家族</td></tr>
+</table>
+<div class="verdict">結論：<b>時間が短い日ほどプライベートが効く。</b>半日を無駄にするコストの方がガイド料より高いから。</div>
+<img src="img/arcades.jpg" alt="Akihabara arcades" style="height:150px;border-radius:12px;margin-top:14px">
+<p style="font-size:13.5px;margin-top:10px">ガイドが買うのは「秘密の入場権」ではなく、順番・通訳・判断。普通のアニメショップは誰でも入れる。</p>
+</div></div></div>
+<div class="meta"><b>強み</b><ul><li>比較検討中の読者の疑問に即答</li><li>タップ切替で表がスマホでも読める</li></ul><b>弱み</b><ul><li>表が主役で、写真と物語は脇役</li><li>感情で予約する層には刺さりにくい</li></ul></div>
+</section>
+
+<!-- 3 -->
+<section class="plan">
+<div class="phead"><span class="num">3</span><h2>写真帯セクション型</h2></div>
+<p class="sub">全幅の写真帯で節を分け、写真→短文のリズムで最後まで読ませる形。</p>
+<div class="phone"><div class="screen m">
+<div class="p3-hero"><img src="img/night.jpg" alt="Akihabara at night"><div class="ov"><span class="chip" style="background:#c8102e;color:#fff">AKIHABARA · NIGHT</span><h3>Why Hire a Private Guide in Tokyo?</h3><p style="font-size:13px">短い滞在を、無駄なく回るために。</p></div></div>
+<div class="p3-sec"><p>雇う価値があるのは、時間が短い・リストが具体的・興味がバラバラ・子連れのとき。逆に自由な日が3日以上あるなら、迷う楽しみごとDIYが正解。</p>
+<p class="pull">ガイドが買うのは秘密の入場権ではなく、順番と判断。</p></div>
+<div class="band"><img src="img/animate.jpg" alt="Animate Akihabara"><span class="cap">① 大型店は上から回る</span></div>
+<div class="p3-sec"><h4>順番で半日が決まる</h4><p>最初に入るビルを間違えると、興味と合わないフロアで午後が終わる。価値の高い店を先に、昼食とガシャポンで買い物時間を食わない設計が仕事。</p></div>
+<div class="band"><img src="img/gachapon.jpg" alt="Gachapon"><span class="cap">② 状態ラベルを一緒に読む</span></div>
+<div class="p3-sec"><h4>コレクターの判断材料</h4><p>中古フィギュアの箱ダメージが問題になる場合とならない場合。棚の前で一緒に見て、払う前に判断する。</p></div>
+<div class="band"><img src="img/arcades.jpg" alt="Arcades"><span class="cap">③ 料金はグループ単位</span></div>
+<div class="p3-sec"><h4>4人でも4枚のチケットじゃない</h4><p>秋葉原半日 3〜6名 ¥45,000／組、Private Tokyo Day 4h ¥45,000・6h ¥60,000（1〜6名）。食事・入場・交通は実費。</p></div>
+</div></div></div>
+<div class="meta"><b>強み</b><ul><li>写真のリズムで最後までスクロールさせる</li><li>SNSから来た読者に一番刺さる</li></ul><b>弱み</b><ul><li>情報の拾い読みには不向き</li><li>写真の質と点数に依存する</li></ul></div>
+</section>
+
+<!-- 4 -->
+<section class="plan">
+<div class="phead"><span class="num">4</span><h2>Q&amp;Aアコーディオン型</h2></div>
+<p class="sub">記事全体を質問リストにして、気になる所だけタップで開く形。</p>
+<div class="phone"><div class="screen m">
+<div class="p4-head"><span class="chip" style="background:#1a1a1a;color:#fff">QUESTIONS · 8</span><h3>ガイド、要る？要らない？</h3><p style="font-size:13px;color:#555">気になる質問だけ開いて読める。</p><div class="prog"><i></i></div><p style="font-size:11.5px;color:#888">読み進め 3 / 8</p></div>
+<div class="p4-body">
+<details class="qa" open><summary><span class="qmark">Q1</span>結局、どんな人に要る？</summary><div class="a">時間が短い、買い物リストが具体的、グループの興味がバラバラ、子連れ。この4つが重なるほど効く。</div></details>
+<details class="qa"><summary><span class="qmark">Q2</span>要らないのはどんな場合？</summary><div class="a">自由な日が3日以上ある、日本語が少し読める、ざっと観光したい、偶然の発見が好き。そのお金はフィギュアへ。</div></details>
+<details class="qa"><summary><span class="qmark">Q3</span>ガイドは実際に何をする？</summary><div class="a"><img src="img/animate.jpg" alt="Animate">回る順番の設計、通訳、状態ラベルの読み合わせ、予定変更の組み替え。</div></details>
+<details class="qa"><summary><span class="qmark">Q4</span>料金は1人？グループ？</summary><div class="a">秋葉原半日は1〜2名 ¥18,000／人、3〜6名 ¥45,000／組。Private Tokyo Dayは1〜6名で4h ¥45,000・6h ¥60,000。</div></details>
+<details class="qa"><summary><span class="qmark">Q5</span>欲しいフィギュアは保証される？</summary><div class="a">されない。在庫は毎日変わる。上げられるのは確率と状態判断の質だけ。</div></details>
+<details class="qa"><summary><span class="qmark">Q6</span>店に入るのにガイドが要る？</summary><div class="a">要らない。普通の店は誰でも入れる。特別な入場権を匂わせる売り方は疑ってよい。</div></details>
+<details class="qa"><summary><span class="qmark">Q7</span>予約前に何を聞くべき？</summary><div class="a">誰が案内するか、料金単位、別途費用、集合場所、悪天候時、当日の変更可否。</div></details>
+<details class="qa"><summary><span class="qmark">Q8</span>DIYにするなら？</summary><div class="a">分刻みでなく時間ブロックで計画、大型店は上から、昼食は混雑を外して、パスポート携帯で免税手続き。</div></details>
+</div></div></div>
+<div class="meta"><b>強み</b><ul><li>疑問単位で読めて、途中離脱しても満足が残る</li><li>FAQ構造化データと相性がよい</li></ul><b>弱み</b><ul><li>開く手間があり、通読率は下がる</li><li>写真の見せ場が作りにくい</li></ul></div>
+</section>
+
+<!-- 5 -->
+<section class="plan">
+<div class="phead"><span class="num">5</span><h2>雑誌編集型</h2></div>
+<p class="sub">明朝・ドロップキャップ・囲み記事で、読み物としての格を上げる形。</p>
+<div class="phone"><div class="screen m"><div class="p5">
+<p class="kick">TOKYO · PRIVATE GUIDE · HONEST TAKE</p>
+<h3>Why Hire a Private Guide in Tokyo?</h3>
+<p class="by">Words &amp; guiding by Yuuki · Anime Sensei · 4 min read</p>
+<img src="img/hero-yuuki.jpg" alt="Yuuki in Akihabara">
+<p class="cap2">秋葉原にて。ガイドの仕事は、店への入場権ではなく順番と判断を売ること。</p>
+<p>時間が短い日、買い物リストが具体的な日、興味の違う同行者がいる日。そういう日にプライベートガイドは効く。逆に自由な日が3日以上あるなら、迷う楽しみごと自分のものにした方がいい。</p>
+<div class="box"><h4>AT A GLANCE</h4><ul><li>効く：短期滞在・コレクター・子連れ</li><li>要らない：日数に余裕・発見が好き</li><li>料金：グループ単位（3〜6名 ¥45,000／組）</li></ul></div>
+<p class="chno">CHAPTER 01</p><h4 class="ch">順番が半日を決める</h4>
+<p>最初に入るビルを間違えれば、興味と合わないフロアで午後が終わる。大型店は上から回り、昼食は混雑の前に。地図のピンからは見えない判断が、ガイドの本体だ。</p>
+<img src="img/night.jpg" alt="Akihabara at night" style="height:150px">
+<p class="cap2">夜の秋葉原。回る順番ひとつで、同じ半日でも中身が変わる。</p>
+<p class="chno">CHAPTER 02</p><h4 class="ch">要らない場合を、先に言う</h4>
+<p>普通のアニメショップは誰でも入れる。特別な入場権が必要だと言い出す売り手は、疑ってかかっていい。この記事が「要らない場合」から始まるのは、そのためだ。</p>
+</div></div></div>
+<div class="meta"><b>強み</b><ul><li>信頼感と格が一番高い。指名予約に効く</li><li>他記事と並んだときの差別化</li></ul><b>弱み</b><ul><li>結論までが遠く、拾い読みに弱い</li><li>制作・維持の手間が一番大きい</li></ul></div>
+</section>
+
+</div>
+<div class="pick">おすすめは <b>1 要点カード型</b> やぁん。結論先出しで離脱を防ぎつつ、写真カードでブログらしくなるやぁん。写真の迫力を優先するなら <b>3</b>、信頼感なら <b>5</b> やぁん。番号で選んでやぁん。</div>
+</div>
+<script>
+var seg=document.getElementById('seg'),cmp=document.getElementById('cmp');
+function hl(c){for(var r=0;r<cmp.rows.length;r++){for(var i=1;i<4;i++){cmp.rows[r].cells[i].classList.toggle('hl',i===c);}}}
+seg.addEventListener('click',function(e){if(e.target.tagName!=='BUTTON')return;
+[].forEach.call(seg.children,function(b){b.classList.remove('on')});
+e.target.classList.add('on');hl(+e.target.dataset.c);});
+hl(3);
+</script>
+</body></html>
