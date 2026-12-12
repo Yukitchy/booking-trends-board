@@ -1,0 +1,147 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>よみきき 公開待ち一覧 見た目5案 v2</title>
+<meta property="og:title" content="よみきき 公開待ち一覧 見た目5案 v2">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/yomikiki-list-5-v2/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/yomikiki-list-5-v2/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f1ea;color:#171717}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}h1{font-size:25px;margin:8px 0;white-space:nowrap}
+@media(max-width:430px){h1{font-size:20px}}
+.sub{color:#555;line-height:1.7}.hero{width:100%;border-radius:16px;display:block;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
+.note{background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px 16px;line-height:1.7;margin:16px 0}
+.card{background:#fff;border:2px solid #171717;border-radius:18px;padding:18px;margin:18px 0;box-shadow:5px 5px 0 #171717}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#d92b2b;color:#fff;font-weight:800;vertical-align:middle;flex:none}
+h2{display:inline;font-size:19px;margin-left:8px;vertical-align:middle}
+.tag{display:inline-block;background:#ffe9a8;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:10px 0}
+.phone{background:#f7f5f0;border:2px solid #171717;border-radius:22px;padding:14px;margin:12px 0;overflow:hidden}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:2px 2px 10px}
+.head b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.head span{font-size:12px;color:#777;white-space:nowrap;flex:none}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e0d8;border-radius:12px;padding:11px 12px;margin:8px 0;cursor:pointer;min-width:0}
+.row.sel{border-color:#171717;box-shadow:inset 0 0 0 1px #171717}
+.ep{font-weight:800;font-size:13px;color:#999;flex:none;width:38px}
+.main{flex:1;min-width:0}
+.ttl{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.meta{font-size:12px;color:#888;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .ok{color:#1d8a4e;font-weight:700}.meta .warn{color:#b7791f;font-weight:700}
+.check{flex:none;width:26px;height:26px;border-radius:50%;background:#1d8a4e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:#e8a13a}
+.dots{flex:none;width:30px;height:30px;border:none;background:transparent;font-size:18px;color:#aaa;cursor:pointer;border-radius:8px;padding:0}
+.dots:active{background:#eee}
+.delbar{display:none;gap:8px;margin:-2px 0 8px}.delbar.open{display:flex}
+.delbar button{flex:1;padding:9px;border-radius:10px;border:1px solid #ddd;background:#fff;font-weight:700;font-family:inherit;cursor:pointer}
+.delbar .danger{background:#d92b2b;color:#fff;border-color:#d92b2b}
+.desc{line-height:1.7;color:#444;margin:8px 0 0}
+/* 案2 */
+.v2 .row{border:none;border-bottom:1px solid #e8e5dc;border-radius:0;background:transparent;padding:12px 4px 12px 12px;margin:0}
+.v2 .row.done{border-left:3px solid #1d8a4e}.v2 .row.done .ttl{color:#888;font-weight:600}
+.v2 .row.todo{border-left:3px solid #e8a13a}
+/* 案3 */
+.date{flex:none;width:46px;text-align:center;background:#f4f1ea;border-radius:10px;padding:6px 0}
+.date b{display:block;font-size:16px;line-height:1.1}.date span{font-size:10px;color:#888;font-weight:700}
+.date.done{background:#e2f4e8}.date.done b{color:#146c3a}
+/* 案4 */
+.group{font-size:12px;font-weight:800;color:#888;margin:12px 2px 4px;letter-spacing:.04em}
+.fold{width:100%;display:flex;justify-content:space-between;align-items:center;background:#eceae4;border:none;border-radius:12px;padding:12px 14px;font-family:inherit;font-weight:700;cursor:pointer;font-size:14px}
+.foldbody{display:none}.foldbody.open{display:block}
+/* 案5 */
+.v5 .row{border-radius:16px;padding:16px 14px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.pill{flex:none;font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.p-ok{background:#e2f4e8;color:#146c3a}.p-warn{background:#fdf0d8;color:#8a5a12}
+button.pick{font-family:inherit;cursor:pointer;border:2px solid #171717;background:#ffd83d;border-radius:999px;padding:9px 16px;font-weight:800;margin-top:12px}
+</style></head><body><div class="wrap">
+<h1>公開待ち一覧 見た目5案 v2</h1>
+<p class="sub">今のピンク全面＋✓二重＋尺と「消す」が重なる形をやめて、シュッと整理する案だけ集めたやぁん。全案タップで試せるやぁん。</p>
+<img class="hero" src="hero.png" alt="">
+<div class="note"><b>全案共通の直し</b><br>・行の全面色をやめる（色は小さな印だけ）<br>・✓は1か所だけ<br>・尺はタイトル下の小さい行へ（右端で喧嘩させない）<br>・「消す」は右端の ⋯ の中へ（常時表示しない）<br>・タイトルは1行省略、幅が狭くても重ならない</div>
+
+<div class="card"><span class="num">1</span><h2>白行＋右端チェック丸</h2><br><span class="tag">おすすめ・一番シュッと</span>
+<div class="phone" data-mock>
+<div class="head"><b>体験ツアーガイドの公開待ち</b><span>未対応 0 / 3本</span></div>
+<div class="row sel"><span class="ep">#154</span><div class="main"><div class="ttl">大学生ガイドがインスタ8ヶ月でフォロワー3万人超</div><div class="meta"><span class="ok">受付済み</span> · 12/13 06:00 · 24:46</div></div><span class="check">✓</span><button class="dots" aria-label="その他">⋯</button></div>
+<div class="delbar"><button class="danger">この回を消す</button><button class="cancel">やめる</button></div>
+<div class="row"><span class="ep">#155</span><div class="main"><div class="ttl">料金の決め方とやらかし談｜OTAの手数料</div><div class="meta"><span class="ok">受付済み</span> · 12/20 06:00 · 21:45</div></div><span class="check">✓</span><button class="dots">⋯</button></div>
+<div class="delbar"><button class="danger">この回を消す</button><button class="cancel">やめる</button></div>
+<div class="row"><span class="ep">#156</span><div class="main"><div class="ttl">2026年ツアーガイドが買ってよかったもの</div><div class="meta"><span class="ok">受付済み</span> · 12/27 06:00 · 40:48</div></div><span class="check">✓</span><button class="dots">⋯</button></div>
+<div class="delbar"><button class="danger">この回を消す</button><button class="cancel">やめる</button></div>
+</div>
+<p class="desc">白い行に情報は2行だけ。済んだ印は右端の緑丸1つ。⋯を押すと消すボタンが出る。</p></div>
+
+<div class="card"><span class="num">2</span><h2>細い左線だけ</h2><br><span class="tag">一番静か</span>
+<div class="phone v2" data-mock>
+<div class="head"><b>体験ツアーガイドの公開待ち</b><span>未対応 1 / 3本</span></div>
+<div class="row done sel"><span class="ep">#154</span><div class="main"><div class="ttl">大学生ガイドがインスタ8ヶ月でフォロワー3万人超</div><div class="meta">受付済み · 12/13 06:00 · 24:46</div></div><button class="dots">⋯</button></div>
+<div class="delbar"><button class="danger">この回を消す</button><button class="cancel">やめる</button></div>
+<div class="row done"><span class="ep">#155</span><div class="main"><div class="ttl">料金の決め方とやらかし談｜OTAの手数料</div><div class="meta">受付済み · 12/20 06:00 · 21:45</div></div><button class="dots">⋯</button></div>
+<div class="delbar"><button class="danger">この回を消す</button><button class="cancel">やめる</button></div>
+<div class="row todo"><span class="ep">#156</span><div class="main"><div class="ttl">2026年ツアーガイドが買ってよかったもの</div><div class="meta"><span class="warn">要確認</span> · 12/27 06:00 · 40:48</div></div><button class="dots">⋯</button></div>
+<div class="delbar"><button class="danger">この回を消す</button><button class="cancel">やめる</button></div>
+</div>
+<p class="desc">枠も色面もなし。済んだ回は左の緑線＋文字が薄いだけ、要確認は橙の線。紙の目次みたいな静けさ。</p></div>
+
+<div class="card"><span class="num">3</span><h2>日付ブロック左固定</h2><br><span class="tag">いつ出るか一目</span>
+<div class="phone" data-mock>
+<div class="head"><b>体験ツアーガイドの公開待ち</b><span>未対応 0 / 3本</span></div>
+<div class="row sel"><div class="date done"><b>13</b><span>12月</span></div><div class="main"><div class="ttl">#154 大学生ガイドがインスタ8ヶ月で3万人超</div><div class="meta"><span class="ok">受付済み</span> · 06:00 · 24:46</div></div><button class="dots">⋯</button></div>
+<div class="delbar"><button class="danger">この回を消す</button><button class="cancel">やめる</button></div>
+<div class="row"><div class="date done"><b>20</b><span>12月</span></div><div class="main"><div class="ttl">#155 料金の決め方とやらかし談</div><div class="meta"><span class="ok">受付済み</span> · 06:00 · 21:45</div></div><button class="dots">⋯</button></div>
+<div class="delbar"><button class="danger">この回を消す</button><button class="cancel">やめる</button></div>
+<div class="row"><div class="date done"><b>27</b><span>12月</span></div><div class="main"><div class="ttl">#156 2026年買ってよかったもの</div><div class="meta"><span class="ok">受付済み</span> · 06:00 · 40:48</div></div><button class="dots">⋯</button></div>
+<div class="delbar"><button class="danger">この回を消す</button><button class="cancel">やめる</button></div>
+</div>
+<p class="desc">左端がカレンダー。公開日が主役で、済んだ日付だけ緑になる。✓自体を置かない。</p></div>
+
+<div class="card"><span class="num">4</span><h2>済んだ回は畳む</h2><br><span class="tag">要対応だけ目に入る</span>
+<div class="phone" data-mock>
+<div class="head"><b>体験ツアーガイドの公開待ち</b><span>未対応 1 / 3本</span></div>
+<div class="group">要対応</div>
+<div class="row sel"><span class="ep">#156</span><div class="main"><div class="ttl">2026年ツアーガイドが買ってよかったもの</div><div class="meta"><span class="warn">要確認</span> · 12/27 06:00 · 40:48</div></div><span class="dot"></span><button class="dots">⋯</button></div>
+<div class="delbar"><button class="danger">この回を消す</button><button class="cancel">やめる</button></div>
+<div class="group">対応済み</div>
+<button class="fold" type="button"><span>✓ 受付済み 2本（12/13・12/20）</span><span>▾</span></button>
+<div class="foldbody">
+<div class="row"><span class="ep">#154</span><div class="main"><div class="ttl">大学生ガイドがインスタ8ヶ月で3万人超</div><div class="meta">受付済み · 12/13 06:00 · 24:46</div></div><span class="check">✓</span></div>
+<div class="row"><span class="ep">#155</span><div class="main"><div class="ttl">料金の決め方とやらかし談</div><div class="meta">受付済み · 12/20 06:00 · 21:45</div></div><span class="check">✓</span></div>
+</div>
+</div>
+<p class="desc">済んだ回は1行に畳んで、開きたい時だけ開く。普段は要対応だけが見える。</p></div>
+
+<div class="card"><span class="num">5</span><h2>余白カード＋小ピル</h2><br><span class="tag">やわらかめ</span>
+<div class="phone v5" data-mock>
+<div class="head"><b>体験ツアーガイドの公開待ち</b><span>未対応 0 / 3本</span></div>
+<div class="row sel"><div class="main"><div class="ttl">#154 大学生ガイドがインスタ8ヶ月で3万人超</div><div class="meta">12/13 06:00 · 24:46</div></div><span class="pill p-ok">受付済み</span><button class="dots">⋯</button></div>
+<div class="delbar"><button class="danger">この回を消す</button><button class="cancel">やめる</button></div>
+<div class="row"><div class="main"><div class="ttl">#155 料金の決め方とやらかし談</div><div class="meta">12/20 06:00 · 21:45</div></div><span class="pill p-ok">受付済み</span><button class="dots">⋯</button></div>
+<div class="delbar"><button class="danger">この回を消す</button><button class="cancel">やめる</button></div>
+<div class="row"><div class="main"><div class="ttl">#156 2026年買ってよかったもの</div><div class="meta">12/27 06:00 · 40:48</div></div><span class="pill p-ok">受付済み</span><button class="dots">⋯</button></div>
+<div class="delbar"><button class="danger">この回を消す</button><button class="cancel">やめる</button></div>
+</div>
+<p class="desc">行を離してカード化、状態は小さいピル1つだけ。✓も色面もなし。</p></div>
+
+<div class="note">番号で選んでほしいやぁん。組み合わせもそのまま言ってほしいやぁん。</div>
+</div>
+<script>
+document.querySelectorAll('[data-mock]').forEach(function(m){
+  m.querySelectorAll('.row').forEach(function(r){
+    r.addEventListener('click',function(e){
+      if(e.target.closest('.dots'))return;
+      m.querySelectorAll('.row').forEach(function(x){x.classList.remove('sel')});
+      r.classList.add('sel');
+    });
+  });
+  m.querySelectorAll('.dots').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var bar=b.closest('.row').nextElementSibling;
+      if(bar&&bar.classList.contains('delbar'))bar.classList.toggle('open');
+    });
+  });
+  m.querySelectorAll('.cancel').forEach(function(b){
+    b.addEventListener('click',function(){b.closest('.delbar').classList.remove('open')});
+  });
+  var fold=m.querySelector('.fold');
+  if(fold)fold.addEventListener('click',function(){
+    var body=m.querySelector('.foldbody');body.classList.toggle('open');
+    fold.lastElementChild.textContent=body.classList.contains('open')?'▴':'▾';
+  });
+});
+</script></body></html>
