@@ -64,6 +64,18 @@ pre.prompt{background:#23201b;color:#fffdf8;border-radius:12px;padding:14px;over
 table.pick{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
 table.pick th,table.pick td{border:1px solid #d8d2c2;padding:8px;text-align:left;vertical-align:top}
 table.pick th{background:#f7f2e4}
+/* 図案1 イラスト主役＋ステップ帯（2026-12-12確定） */
+.fig-illus{padding:12px}
+.fig-illus>img{border-radius:12px;border:1px solid #e3dac4}
+.fig-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.fig-step{font:inherit;cursor:pointer;border:2px solid #23201b;background:#fff;border-radius:12px;padding:9px 10px;text-align:left;font-weight:800;font-size:13px;line-height:1.45;color:#23201b}
+.fig-step small{display:block;color:#756f64;font-weight:700;font-size:11px}
+.fig-step .n{display:inline-flex;width:20px;height:20px;border-radius:99px;background:#23201b;color:#fff;align-items:center;justify-content:center;font-size:11px;margin-right:6px;vertical-align:2px}
+.fig-step.blocked{background:#fdecea;border-color:#d8452b}.fig-step.blocked .n{background:#d8452b}
+.fig-step.on{outline:3px solid #ffd83d}
+.fig-detail{margin-top:10px;background:#f7f2e4;border:1px solid #e3dac4;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;min-height:52px;line-height:1.6}
+.fig-detail b{color:#d8452b}
+@media(max-width:360px){.fig-steps{grid-template-columns:1fr 1fr}.fig-step{font-size:12px;padding:8px}}
 </style></head><body><div class="wrap">
 <a class="brand" href="../"><small>TOUR LOG</small><br>つあろぐ</a>
 <h1>メンタルよわよわラジオ 12/12収録<br>AI自動化と、波との付き合い方</h1>
@@ -107,7 +119,14 @@ table.pick th{background:#f7f2e4}
 <article class="chap" id="ep12-6"><h3><span class="no">6</span>note投稿の効率化の悩み<span class="tc">10:18</span></h3>
 <p class="digest">音声から記事を作る流れはできたが、noteにAPIがなく投稿が自動化できない。</p>
 <p>悩みはnote記事の効率化。Notionに書いた執筆ルールを読み込ませ、タイプレスで2〜3分話した内容からChatGPTが記事を作る。<b>タイトルとリード文の候補を5個ずつ出し</b>、ラジオボタンで選ぶと記事ができる。ただし<b>noteにはAPIがなく、投稿が自動化できない</b>。これにはClaude in Chromeのようなブラウザ操作が有力で、スマホでは難しいため、常時つけっぱなしのPCやMac miniが役立つという。</p>
-<figure class="fig"><div class="flow"><div class="box">2〜3分話す<small>音声入力</small></div><div class="arr">→</div><div class="box">AIが記事化<small>執筆ルール読み込み</small></div><div class="arr">→</div><div class="box">タイトル・リード候補5案<small>選ぶだけ</small></div><div class="arr">→</div><div class="box hot">note投稿<small>APIがなく手作業</small></div></div><figcaption class="figcap">図：note記事づくりの流れ。最後の投稿だけ自動化できず、ここが詰まりどころ。</figcaption></figure>
+<figure class="fig fig-illus"><img src="img/mental-1212-note-flow-20261212.jpg" alt="話す、記事になる、投稿の門で止まるイラスト">
+<div class="fig-steps">
+<button type="button" class="fig-step on" data-d="<b>1 話す。</b>タイプレスで2〜3分話すだけ。"><span class="n">1</span>2〜3分話す<small>音声入力</small></button>
+<button type="button" class="fig-step" data-d="<b>2 記事化。</b>執筆ルールを読み込ませたAIが記事を作る。"><span class="n">2</span>AIが記事化<small>執筆ルール読み込み</small></button>
+<button type="button" class="fig-step" data-d="<b>3 選ぶ。</b>タイトルとリード文の候補5案から選ぶだけ。"><span class="n">3</span>候補5案から選ぶ<small>タイトル・リード文</small></button>
+<button type="button" class="fig-step blocked" data-d="<b>4 ここで止まる。</b>noteにAPIがなく、投稿だけ手作業になる。"><span class="n">4</span>note投稿<small>APIがなく手作業</small></button>
+</div><div class="fig-detail"><b>1 話す。</b>タイプレスで2〜3分話すだけ。</div>
+<figcaption class="figcap">図：note記事づくりの流れ。最後の投稿だけ自動化できず、ここが詰まりどころ。</figcaption></figure>
 <div class="refs"><b>参考リンク</b><ul><li><a href="https://note.com/yoshimaru2">ヨシくんのnote</a></li></ul></div></article>
 <article class="chap" id="ep12-7"><h3><span class="no">7</span>コントローラーで遠隔操作<span class="tc">12:43</span></h3>
 <p class="digest">ゲームコントローラーと音声入力で、自宅のMac miniをどこからでも操作する。</p>
@@ -257,4 +276,4 @@ table.pick th{background:#f7f2e4}
 </section>
 
 <p class="note">音源はメンタルよわよわラジオ#12（12/18公開予定）・#13（12/25公開予定）。このページは収録の記録と提案の置き場。</p>
-</div></body></html>
+</div><script>document.querySelectorAll('.fig-illus').forEach(function(f){var d=f.querySelector('.fig-detail');f.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){f.querySelectorAll('[data-d]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');d.innerHTML=b.getAttribute('data-d')})})});</script></body></html>
