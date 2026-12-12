@@ -1,0 +1,107 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>薬箱アプリ 5案 — 手持ちの薬から探す</title>
+<meta property="og:title" content="薬箱アプリ 5案 — 手持ちの薬から探す">
+<meta property="og:description" content="写真で在庫化、症状から探す、お薬手帳連携、オンライン診療直結、全部入り。安全設計つき比較ボード。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/kusuri-box-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/kusuri-box-5/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f3f1ea;color:#17202a}
+header{background:#0f3d3e;color:#fff;padding:28px 18px 22px}header .k{letter-spacing:.18em;font-size:11px;color:#9fd8cb;font-weight:700}
+h1{margin:6px 0 8px;font-size:clamp(24px,6vw,40px);line-height:1.15;white-space:nowrap}header p{margin:0;max-width:760px;line-height:1.7;color:#d7ece8}
+main{max-width:1120px;margin:auto;padding:18px 14px 60px}.rec{background:#fff;border:3px solid #17202a;padding:16px;margin:14px 0;box-shadow:6px 6px 0 #e4572e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.card{background:#fff;border:2px solid #17202a;padding:16px}
+.num{display:inline-block;background:#e4572e;color:#fff;font-weight:800;padding:2px 10px}.card h2{margin:8px 0 4px;font-size:21px}.tag{color:#52606d;margin:0 0 12px;line-height:1.6}
+.phone{width:min(300px,100%);margin:12px auto;border:3px solid #17202a;border-radius:28px;overflow:hidden;background:#fbfbf8;position:relative}
+.screen{padding:16px 14px 74px;min-height:430px}.screen h3{margin:4px 0 10px;font-size:20px;line-height:1.3}
+.pill{display:inline-block;border:2px solid #0f3d3e;border-radius:999px;padding:5px 10px;margin:3px;font-size:13px;background:#e6f4f1}
+.pill.on{background:#0f3d3e;color:#fff}.item{border:2px solid #d8dee3;border-radius:14px;padding:10px;margin:8px 0;background:#fff;line-height:1.5}
+.item b{display:block}.ok{color:#087f5b;font-weight:800}.warn{color:#c92a2a;font-weight:800}.muted{color:#68737d;font-size:13px}
+.cta{display:block;text-align:center;background:#e4572e;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:13px;margin:12px 0}
+.cta2{background:#0f3d3e}.photo{height:130px;border-radius:16px;background:linear-gradient(135deg,#bfe3db,#f6d7a7);display:grid;place-items:center;font-size:44px;border:2px dashed #0f3d3e}
+.nav{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:2px solid #17202a;text-align:center;font-size:11px;padding:8px 2px 10px}
+.nav b{color:#e4572e}.nav span{display:block;font-size:19px;line-height:1.2}
+ul{line-height:1.75;padding-left:20px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.meta div{background:#f3f1ea;padding:9px;font-size:13px;line-height:1.5}
+section.box{background:#fff;border:2px solid #17202a;padding:18px;margin:20px 0}table{width:100%;border-collapse:collapse;line-height:1.6}th,td{border-bottom:1px solid #d8dee3;padding:10px;text-align:left;vertical-align:top}
+.safe{border-color:#c92a2a;box-shadow:6px 6px 0 #c92a2a}.pick{font-size:19px;font-weight:800;line-height:1.8}
+@media(max-width:420px){h1{font-size:23px}.grid{grid-template-columns:1fr}th,td{padding:8px 5px;font-size:14px}}
+</style></head><body>
+<header><div class="k">KUSURI BOX · IDEA BOARD</div><h1>薬箱アプリ 5案</h1>
+<p>鼻水で困ったときに、新しく買う前に「手持ちの薬で合うものはあるか」をすぐ見つける。写真で在庫化し、症状から候補を絞り、無ければ受診・オンライン診療へつなぐ。</p></header>
+<main>
+<div class="rec"><b>おすすめは案5「全部入り」</b>を最終形にしつつ、最初は案1＋案2の最小版から作るのが現実的。写真で在庫を作り、症状タップで候補と注意点を出すところまでなら、外部連携なしで試せる。</div>
+
+<div class="grid">
+<article class="card"><span class="num">1</span><h2>写真在庫型</h2><p class="tag">薬を広げて撮る。候補を出して、本人が確認して在庫化。</p>
+<div class="phone"><div class="screen"><h3>薬箱を撮って登録</h3><div class="photo">💊 📷</div>
+<div class="item"><b>候補 1：抗ヒスタミン薬らしきシート</b><span class="muted">文字の一部だけ読めた · 確認が必要</span></div>
+<div class="item"><b>候補 2：点鼻薬らしきボトル</b><span class="ok">名前と期限を確認</span></div>
+<a class="cta" href="#">1つずつ確認する</a><p class="muted">自動確定しない。名前・期限・残量を本人が直して保存。</p></div>
+<div class="nav"><div><span>⌂</span>ホーム</div><div><b><span>▣</span>薬箱</b></div><div><span>＋</span>撮る</div><div><span>☰</span>記録</div></div></div>
+<ul><li>強み：在庫作りの面倒を一番減らす</li><li>弱み：シートだけ・裏面・似た包装は誤認しやすい</li><li>必須：候補表示→手動確認→期限入力</li></ul>
+<div class="meta"><div>作りやすさ<br><b>中</b></div><div>安全の肝<br><b>自動確定禁止</b></div></div></article>
+
+<article class="card"><span class="num">2</span><h2>症状から探す型</h2><p class="tag">今の症状をタップ。手持ちの中から候補と除外理由を出す。</p>
+<div class="phone"><div class="screen"><h3>今、どう困ってる？</h3>
+<span class="pill on">鼻水</span><span class="pill">鼻づまり</span><span class="pill">くしゃみ</span><span class="pill">のど</span><span class="pill">熱</span><span class="pill">頭痛</span>
+<div class="item"><b>手持ちの候補</b>鼻水向けとして登録された薬が2件</div>
+<div class="item"><span class="warn">除外：期限切れ 1件</span><br><span class="muted">眠気・飲み合わせは服用前に確認</span></div>
+<a class="cta" href="#">候補と注意点を見る</a><p class="muted">病名は断定しない。「合う可能性」と確認事項だけ出す。</p></div>
+<div class="nav"><div><b><span>⌂</span>探す</b></div><div><span>▣</span>薬箱</div><div><span>＋</span>撮る</div><div><span>☰</span>記録</div></div></div>
+<ul><li>強み：困った瞬間に最短で答えへ</li><li>弱み：在庫データの正確さが前提</li><li>必須：受診目安と警告を候補より先に判定</li></ul>
+<div class="meta"><div>作りやすさ<br><b>易〜中</b></div><div>安全の肝<br><b>断定しない</b></div></div></article>
+
+<article class="card"><span class="num">3</span><h2>お薬手帳連携型</h2><p class="tag">過去処方を取り込み、手元に残っていそうな薬を照合。</p>
+<div class="phone"><div class="screen"><h3>過去の処方と照合</h3>
+<div class="item"><b>前回処方：鼻炎向けの薬</b><span class="muted">処方日・日数を表示</span></div>
+<div class="item"><b>手元に残ってる？</b><span class="pill">ある</span><span class="pill">ない</span><span class="pill">分からない</span></div>
+<a class="cta cta2" href="#">スクショ／QRを取り込む</a>
+<p class="muted">処方履歴＝在庫ではない。残量は必ず本人確認。</p></div>
+<div class="nav"><div><span>⌂</span>探す</div><div><span>▣</span>薬箱</div><div><b><span>↻</span>連携</b></div><div><span>☰</span>記録</div></div></div>
+<ul><li>強み：名前を思い出せなくても過去から引ける</li><li>弱み：個人アプリ向け公開APIは期待薄</li><li>現実解：QR・スクショ・手入力の取り込み</li></ul>
+<div class="meta"><div>作りやすさ<br><b>中〜難</b></div><div>安全の肝<br><b>残量確認</b></div></div></article>
+
+<article class="card"><span class="num">4</span><h2>オンライン診療直結型</h2><p class="tag">手持ちに無ければ、症状メモを持って受診へすぐ進む。</p>
+<div class="phone"><div class="screen"><h3>手持ちに合う薬なし</h3>
+<div class="item"><b>医師へ伝えるメモ</b>鼻水・開始時期・熱なし・服用中の薬・持病・アレルギー</div>
+<div class="item"><b>希望の伝え方</b><span class="muted">「以前効いた薬があるか相談したい」</span></div>
+<a class="cta" href="#">オンライン診療を探す</a><a class="cta cta2" href="#">近くの耳鼻科・薬局</a>
+<p class="muted">処方可否と薬の選択は医師が判断。配送は最短翌日が目安の例あり。</p></div>
+<div class="nav"><div><span>⌂</span>探す</div><div><span>▣</span>薬箱</div><div><b><span>＋</span>受診</b></div><div><span>☰</span>記録</div></div></div>
+<ul><li>強み：無かったときの次の一手まで完結</li><li>弱み：提携・予約・決済まで作ると重い</li><li>現実解：まず症状メモ生成＋外部導線</li></ul>
+<div class="meta"><div>作りやすさ<br><b>易（導線）</b></div><div>安全の肝<br><b>医師判断</b></div></div></article>
+
+<article class="card"><span class="num">5</span><h2>全部入り型（おすすめ）</h2><p class="tag">写真在庫＋症状検索＋手帳取り込み＋受診導線を1つに。</p>
+<div class="phone"><div class="screen"><h3>鼻水、今ある薬で？</h3>
+<div class="item"><span class="ok">候補あり</span><b>登録済みの鼻炎向け薬</b><span class="muted">期限内 · 眠気注意 · 添付文書を確認</span></div>
+<div class="item"><span class="warn">先に確認</span><br>熱・息苦しさ・顔の腫れ・強い痛みは無い？</div>
+<a class="cta" href="#">飲む前の確認へ</a><a class="cta cta2" href="#">無ければ受診メモを作る</a></div>
+<div class="nav"><div><b><span>⌂</span>探す</b></div><div><span>▣</span>薬箱</div><div><span>＋</span>撮る</div><div><span>☰</span>受診</div></div></div>
+<ul><li>強み：ユウキの困りごとを最初から最後まで解く</li><li>弱み：最初から全部作ると重い</li><li>進め方：案1＋2→取り込み→受診導線</li></ul>
+<div class="meta"><div>作りやすさ<br><b>段階開発</b></div><div>安全の肝<br><b>警告優先</b></div></div></article>
+</div>
+
+<section class="box"><h2>連携調査の正直な結論</h2>
+<table><tr><th>経路</th><th>現実</th><th>このアプリでの扱い</th></tr>
+<tr><td>電子お薬手帳の公開API</td><td>厚労省ガイドラインでは、マイナポータルAPI連携やJAHIS形式の入出力が電子版お薬手帳事業者向けに整理されている。個人開発アプリが任意のお薬手帳へ直接つなぐ公開経路は確認できなかった。</td><td>直接連携を前提にしない</td></tr>
+<tr><td>QRコード</td><td>薬局がお薬手帳用QRを出す運用があり、電子版お薬手帳が読み取る想定。</td><td>QR撮影で処方情報を取り込む候補</td></tr>
+<tr><td>スクショ・写真</td><td>今使っているアプリ画面を撮れば、文字認識で薬名候補を出せる。誤認は起こる。</td><td>候補→本人確認で登録</td></tr>
+<tr><td>CSV・手入力</td><td>アプリごとに有無が違う。使っているアプリ名が分かれば個別確認できる。</td><td>あれば取り込み、無ければ手入力</td></tr>
+<tr><td>オンライン診療</td><td>鼻炎・花粉症でビデオ診察→処方→自宅配送の例を確認。初診では抗アレルギー薬の処方を控える判断もあり得る。配送は最短翌日の例。</td><td>症状メモ生成＋外部導線から開始</td></tr></table>
+<p class="muted">出典確認：厚生労働省「電子版お薬手帳ガイドライン」通知、オンライン診療サービスの公開ページ（一般調査。ユウキのアカウントは未使用）。</p></section>
+
+<section class="box"><h2>写真判別の限界と設計</h2>
+<ul><li>箱・ラベル・シートの文字が読める写真は候補化しやすい。シートだけ、裏面、重なり、反射、似た包装は誤認しやすい。</li>
+<li>「ぶちまけて1枚」だけでは全点確定しない。全体写真で候補を出し、読めないものだけ寄って撮り直す流れが現実的。</li>
+<li>薬名だけでなく、期限・残量・誰の薬か・処方薬か市販薬かを本人確認して保存する。</li>
+<li>他人の処方薬、期限切れ、用途不明の薬は候補から外し、薬剤師への相談導線を出す。</li></ul></section>
+
+<section class="box safe"><h2>安全設計（全案共通）</h2>
+<ul><li>病名や「これを飲めば治る」の断定はしない。出すのは候補、除外理由、確認事項。</li>
+<li>用法用量はアプリが決めず、添付文書・薬袋・薬剤師確認を前提にする。</li>
+<li>期限切れ、飲み合わせ、持病、妊娠・授乳、運転、眠気、アルコール等の警告を候補表示前に確認する。</li>
+<li>息苦しさ、顔・唇の腫れ、意識がぼんやり、高熱、強い痛み、血が混じる等の受診目安は、薬探しより先に受診案内を出す。</li>
+<li>処方薬の流用・他人への譲渡を促さない。過去処方は「相談材料」として扱う。</li></ul></section>
+
+<section class="box"><p class="pick">番号で選んでやぁん<br>1 写真在庫型／2 症状から探す型／3 お薬手帳連携型／4 オンライン診療直結型／5 全部入り型</p>
+<p>組み合わせ指定も可。選ばれた案で試作アプリを作る。スマホは下固定メニュー前提。</p></section>
+</main></body></html>
