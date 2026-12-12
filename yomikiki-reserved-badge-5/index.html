@@ -1,0 +1,76 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>よみきき 予約済み表記5案</title>
+<meta property="og:title" content="よみきき 予約済み表記5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/yomikiki-reserved-badge-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/yomikiki-reserved-badge-5/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f1ea;color:#171717}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}h1{font-size:26px;margin:8px 0;white-space:nowrap}
+@media(max-width:430px){h1{font-size:21px}}
+.sub{color:#555;line-height:1.7}.hero{width:100%;border-radius:16px;display:block}
+.note{background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px 16px;line-height:1.7;margin:16px 0}
+.card{background:#fff;border:2px solid #171717;border-radius:18px;padding:18px;margin:18px 0;box-shadow:5px 5px 0 #171717}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#d92b2b;color:#fff;font-weight:800;vertical-align:middle}
+h2{display:inline;font-size:19px;margin-left:8px;vertical-align:middle}
+.tag{display:inline-block;background:#ffe9a8;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:10px 0}
+.phone{background:#f7f5f0;border:2px solid #171717;border-radius:22px;padding:14px;margin:12px 0}
+.icons{display:flex;gap:10px;margin-bottom:12px}.ic{position:relative;width:54px;height:54px;border-radius:14px;background:#ddd;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;border:2px solid transparent}
+.ic.sel{border-color:#171717;background:#fff}.bdg{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;border-radius:999px;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.red{background:#d92b2b}.green{background:#1d8a4e}.gray{background:#999}
+.row{background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px;margin:8px 0;display:flex;gap:10px;align-items:center}
+.row .t{flex:1;line-height:1.45}.row small{color:#777}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.p-green{background:#e2f4e8;color:#146c3a;border:1px solid #9fd3ae}.p-red{background:#fde3e3;color:#a31212;border:1px solid #f0a3a3}.p-gray{background:#eee;color:#666;border:1px solid #ccc}.p-blue{background:#e3ecfd;color:#1d4fa1;border:1px solid #a9c2f0}
+.dimrow{opacity:.55}.leftbar{border-left:6px solid #1d8a4e}.leftred{border-left:6px solid #d92b2b}
+button{font-family:inherit;cursor:pointer;border:2px solid #171717;background:#ffd83d;border-radius:999px;padding:8px 14px;font-weight:800}
+.fold{background:#eceae4;border-radius:12px;padding:12px;font-weight:700}
+p{line-height:1.75}.res{font-weight:800;color:#176b35;min-height:24px}
+</style></head><body><div class="wrap">
+<h1>よみきき 予約済み表記5案</h1>
+<p class="sub">投稿予約まで終わった回に赤丸が残ると「まだチェックが足りない」と誤解する問題の改善案やぁん。原則は、赤は「今やること」だけ、対応済みは緑かグレーで静かに、やぁん。</p>
+<img class="hero" src="hero.png" alt="">
+<div class="note">共通ルール案：番組アイコン右上の数字は「未対応の本数」だけ数える。予約済み・公開済みは数に入れない。全案タップして状態切り替えを試せるやぁん。</div>
+
+<div class="card"><span class="num">1</span><h2>緑チェック＋予約日時ピル</h2><br><span class="tag">おすすめ・一番分かりやすい</span>
+<div class="phone"><div class="icons"><div class="ic">体験<span class="bdg red">1</span></div><div class="ic">みん<span class="bdg green">✓</span></div><div class="ic sel">厚木<span class="bdg green">✓</span></div></div>
+<div class="row"><div class="t"><b>#113</b> セブ島20日間出張のリアル<br><small>19:50</small></div><span class="pill p-green">✓ 予約済み 12/18 06:00</span></div>
+<div class="row"><div class="t"><b>#114</b> 広島旅と戦争の記憶<br><small>31:39</small></div><span class="pill p-green">✓ 予約済み 12/25 06:00</span></div>
+<button onclick="tog(this)">未対応に戻して試す</button><div class="res"></div></div>
+<p>赤丸をやめて、状態と日時を言葉で出す。番組バッジは全部済んだら緑✓、未対応がある時だけ赤数字。</p></div>
+
+<div class="card"><span class="num">2</span><h2>対応済みは薄く、左に緑バー</h2><br><span class="tag">一覧の邪魔をしない</span>
+<div class="phone">
+<div class="row leftred"><div class="t"><b>#156</b> ベストバイ回<br><small>要確認・ポピ未反映</small></div><span class="pill p-red">要対応</span></div>
+<div class="row leftbar dimrow"><div class="t"><b>#113</b> セブ島20日間出張のリアル<br><small>予約済み 12/18 06:00</small></div><span>✓</span></div>
+<div class="row leftbar dimrow"><div class="t"><b>#114</b> 広島旅と戦争の記憶<br><small>予約済み 12/25 06:00</small></div><span>✓</span></div>
+<button onclick="tog(this)">薄さを切り替えて試す</button><div class="res"></div></div>
+<p>目が自然に未対応の行へ行く。済んだ回は読めるけど主張しない。</p></div>
+
+<div class="card"><span class="num">3</span><h2>状態を3色チップで言葉分け</h2><br><span class="tag">状態が一目で分かる</span>
+<div class="phone">
+<div class="row"><div class="t"><b>#156</b> ベストバイ回</div><span class="pill p-red">● 要確認</span></div>
+<div class="row"><div class="t"><b>#113</b> セブ島20日間出張</div><span class="pill p-blue">◷ 予約済み</span></div>
+<div class="row"><div class="t"><b>#112</b> 中国回</div><span class="pill p-gray">✓ 公開済み</span></div>
+<button onclick="tog(this)">チップを回して試す</button><div class="res"></div></div>
+<p>赤＝要確認、青＝予約済み、グレー＝公開済み。色だけに頼らず言葉も付ける。</p></div>
+
+<div class="card"><span class="num">4</span><h2>番組バッジは未対応だけ</h2><br><span class="tag">上部アイコンの誤解を断つ</span>
+<div class="phone"><div class="icons"><div class="ic">体験<span class="bdg red">2</span></div><div class="ic">みん</div><div class="ic sel">厚木</div><div class="ic">ir.</div></div>
+<p style="margin:6px 0">厚木は2本とも予約済みなのでバッジなし。体験だけ未対応2本で赤2。</p>
+<button onclick="tog(this)">厚木に未対応を足して試す</button><div class="res"></div></div>
+<p>数字の意味を「公開待ちの本数」から「今やる本数」へ変える。済んだ番組は静かになる。</p></div>
+
+<div class="card"><span class="num">5</span><h2>対応済みは折りたたみへ</h2><br><span class="tag">一覧が一番すっきり</span>
+<div class="phone">
+<div class="row leftred"><div class="t"><b>#156</b> ベストバイ回<br><small>要確認</small></div><span class="pill p-red">要対応</span></div>
+<div class="fold" id="fold5">▸ 対応済み 2本（予約済み）</div>
+<div id="foldbody" style="display:none">
+<div class="row dimrow"><div class="t"><b>#113</b> セブ島20日間出張</div><span class="pill p-green">✓ 予約済み</span></div>
+<div class="row dimrow"><div class="t"><b>#114</b> 広島旅と戦争の記憶</div><span class="pill p-green">✓ 予約済み</span></div></div>
+<button onclick="let b=document.getElementById('foldbody');let f=document.getElementById('fold5');let o=b.style.display=='none';b.style.display=o?'block':'none';f.textContent=(o?'▾':'▸')+' 対応済み 2本（予約済み）'">開閉を試す</button><div class="res"></div></div>
+<p>未対応だけが一覧に残る。済んだ回はタップで開けば見られる。</p></div>
+
+<p>番号で選んでほしいやぁん。組み合わせも可やぁん。おすすめは1＋4（行は緑ピル、番組バッジは未対応だけ）やぁん。</p>
+</div><script>
+function tog(b){let r=b.parentElement.querySelector('.res');r.textContent=r.textContent?'':'切り替えた状態を想像して見てほしいやぁん。赤は要対応だけに残るやぁん。'}
+</script></body></html>
