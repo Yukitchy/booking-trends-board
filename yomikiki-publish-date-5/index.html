@@ -1,0 +1,117 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>よみきき 公開予定日編集 5案</title>
+<meta property="og:title" content="よみきき 公開予定日編集 5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/yomikiki-publish-date-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/yomikiki-publish-date-5/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f1ea;color:#171717}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}h1{font-size:28px;line-height:1.25;margin:8px 0}.sub{color:#555;line-height:1.7}
+.hero{width:100%;border-radius:16px;display:block}.note{background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px 16px;line-height:1.7;margin:16px 0}
+.card{background:#fff;border:2px solid #171717;border-radius:18px;padding:18px;margin:18px 0;box-shadow:5px 5px 0 #171717}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#d92b2b;color:#fff;font-weight:800}
+h2{display:inline;font-size:21px;margin-left:8px}.tag{display:inline-block;background:#ffe9a8;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:10px 0}
+.phone{background:#f7f5f0;border:2px solid #171717;border-radius:22px;padding:14px;margin:12px 0}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:800;background:#d92b2b;color:#fff;cursor:pointer;margin-top:10px}
+.btn2{background:#fff;color:#111;border:2px solid #111}.row{display:flex;gap:8px}.row .btn{flex:1}
+p{line-height:1.75}.pros{color:#176b35}.cons{color:#8a5a00}.result{font-weight:800;color:#176b35;min-height:24px;margin-top:8px}
+.prev{background:#eee;border-radius:12px;padding:12px;line-height:1.6}.rec{background:#fff0f0;border:2px solid #d92b2b;border-radius:12px;padding:12px;line-height:1.6;margin-top:10px}
+.big{font-size:22px;font-weight:800}.small{font-size:13px;color:#555}
+input[type=datetime-local]{width:100%;padding:12px;font-size:16px;border:2px solid #111;border-radius:12px;margin-top:8px;background:#fff}
+.tl{display:flex;gap:0;overflow-x:auto;padding:14px 2px}.node{min-width:118px;text-align:center;position:relative;padding-top:22px;line-height:1.5}
+.node:before{content:"";position:absolute;top:8px;left:0;right:0;height:4px;background:#ccc}.node:after{content:"";position:absolute;top:2px;left:50%;margin-left:-8px;width:16px;height:16px;border-radius:50%;background:#999;border:3px solid #fff}
+.node.hot:after{background:#d92b2b}.node.done:after{background:#2e9e5b}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal div{padding:10px 0;border-radius:10px;background:#fff;border:1px solid #ddd;cursor:pointer}
+.cal .dow{background:none;border:0;font-weight:800;color:#777;cursor:default}.cal .prevd{background:#e6f4ea}.cal .recd{background:#d92b2b;color:#fff;font-weight:800}.cal .past{opacity:.35}
+.chip{display:block;width:100%;text-align:left;border:2px solid #111;border-radius:14px;padding:13px;margin:8px 0;background:#fff;cursor:pointer;font-size:15px;line-height:1.6}
+.chip.sel{border-color:#d92b2b;background:#fff0f0}
+.queue{display:flex;flex-direction:column;gap:8px}.q{display:flex;justify-content:space-between;gap:8px;background:#fff;border:1.5px solid #111;border-radius:12px;padding:12px;line-height:1.5}
+@media(max-width:390px){h1{font-size:24px}.card{padding:14px}}
+</style></head><body><div class="wrap">
+<h1>公開予定日、編集できるように</h1>
+<p class="sub">よみききの「公開予定」をタップしたら、前回アップ日と「そこから1週間先」の提案を見ながら直せる画面の5案。全部タップして試せる。</p>
+<img class="hero" src="hero.png" alt="カレンダーを指すサルのイラスト">
+<div class="note"><b>例の数字（みんらじ#161）</b><br>
+前回アップ済み最新：<b>#160 2026/11/27（金）06:00</b><br>
+そこから1週間先：<b>2026/12/04（金）06:00</b>（もう過ぎてる）<br>
+今の設定：2026/12/08（火）06:00（これも過ぎてる）<br>
+だから提案は「1週間先を基準に、過ぎていたら次の通常枠へ繰り上げ」＝<b>2026/12/18（金）06:00</b>。後編#162はその1週間後 12/25（金）06:00。</div>
+
+<div class="card"><span class="num">1</span><h2>おすすめカード＋ワンタップ採用</h2><br><span class="tag">おすすめ・最速</span>
+<p>公開予定をタップするとシートが開き、前回・1週間先・おすすめが縦に並ぶ。採用は1タップ、手で直すなら日時ピッカー。</p>
+<div class="phone">
+<div class="prev">前回アップ済み<br><b>#160　11/27（金）06:00</b><br><span class="small">＋7日 ＝ 12/04（金）06:00（経過）</span></div>
+<div class="rec">おすすめ<br><span class="big">12/18（金）06:00</span><br><span class="small">通常枠（金曜06:00）の次回。後編#162は12/25へ自動連動</span></div>
+<button class="btn" onclick="setR(1,'12/18（金）06:00 を採用したやぁん')">おすすめで設定</button>
+<input type="datetime-local" id="dt1" value="2026-12-18T06:00">
+<button class="btn btn2" onclick="setR(1,fmt('dt1')+' に設定したやぁん')">この日時で設定</button>
+<div class="result" id="r1"></div></div>
+<p class="pros">◎ 判断材料と決定が1画面。迷わない</p><p class="cons">△ 前後編の全体像は見えない</p></div>
+
+<div class="card"><span class="num">2</span><h2>タイムラインで間隔を見る</h2><br><span class="tag">間隔が一目瞭然</span>
+<p>前回→1週間先→おすすめ→後編を横の線でつなぐ。空きすぎ・詰まりすぎが目で分かる。</p>
+<div class="phone"><div class="tl">
+<div class="node done"><b>#160</b><br>11/27（金）<br><span class="small">公開済み</span></div>
+<div class="node"><b>＋7日</b><br>12/04（金）<br><span class="small">経過</span></div>
+<div class="node"><b>#161 今</b><br>12/08（火）<br><span class="small">経過</span></div>
+<div class="node hot"><b>#161 提案</b><br>12/18（金）<br><span class="small">おすすめ</span></div>
+<div class="node"><b>#162</b><br>12/25（金）<br><span class="small">＋7日</span></div>
+</div>
+<input type="datetime-local" id="dt2" value="2026-12-18T06:00">
+<button class="btn" onclick="setR(2,fmt('dt2')+' に設定、後編は+7日へ連動やぁん')">この日時で設定</button>
+<div class="result" id="r2"></div></div>
+<p class="pros">◎ 週1ペースの崩れが見える</p><p class="cons">△ スマホでは横スクロールが要る</p></div>
+
+<div class="card"><span class="num">3</span><h2>カレンダー月表示シート</h2><br><span class="tag">日付感覚派</span>
+<p>12月のカレンダーに前回（緑）・おすすめ（赤）を塗る。日をタップして時刻は06:00固定、変えたい時だけ時刻欄。</p>
+<div class="phone"><b>2026年12月</b>
+<div class="cal" id="cal"></div>
+<p class="small">緑＝前回アップ日（11/27は前月）／赤＝おすすめ 12/18</p>
+<button class="btn" onclick="setR(3,selDay+' 06:00 に設定したやぁん')">選んだ日で設定</button>
+<div class="result" id="r3"></div></div>
+<p class="pros">◎ 曜日・月末・年末年始が見える</p><p class="cons">△ 前回が前月だと見えない（注記で補う）</p></div>
+
+<div class="card"><span class="num">4</span><h2>候補3択チップ</h2><br><span class="tag">考えずに選ぶ</span>
+<p>理由つき候補を3つだけ出す。細かい日時は「自分で決める」から。</p>
+<div class="phone">
+<div class="prev">前回 #160　11/27（金）06:00 公開済み</div>
+<button class="chip" onclick="pick(this,4,'12/13（日）06:00（最速）')">🚀 <b>最速</b>　12/13（日）06:00<br><span class="small">明日朝。間隔は空くが遅れを取り戻す</span></button>
+<button class="chip sel" onclick="pick(this,4,'12/18（金）06:00（通常枠）')">⭐ <b>通常枠</b>　12/18（金）06:00<br><span class="small">前回と同じ金曜06:00。おすすめ</span></button>
+<button class="chip" onclick="pick(this,4,'12/25（金）06:00（ゆっくり）')">🐢 <b>ゆっくり</b>　12/25（金）06:00<br><span class="small">後編と合わせて年末に前後編</span></button>
+<input type="datetime-local" id="dt4" value="2026-12-18T06:00">
+<button class="btn btn2" onclick="setR(4,fmt('dt4')+' に設定したやぁん')">自分で決める</button>
+<div class="result" id="r4"></div></div>
+<p class="pros">◎ 選択肢に理由があり決めやすい</p><p class="cons">△ 候補の出し方ルールが要る</p></div>
+
+<div class="card"><span class="num">5</span><h2>キュー全体を並べて調整</h2><br><span class="tag">前後編・複数回向け</span>
+<p>未公開の回を全部並べ、1つ動かすと後ろが＋7日で連動。公開済み最新が先頭に固定表示。</p>
+<div class="phone"><div class="queue">
+<div class="q"><span><b>#160</b> 公開済み</span><b>11/27（金）06:00</b></div>
+<div class="q"><span><b>#161</b> 前編</span><b id="q161">12/18（金）06:00</b></div>
+<div class="q"><span><b>#162</b> 後編</span><b id="q162">12/25（金）06:00</b></div>
+</div>
+<div class="row"><button class="btn btn2" onclick="shift(-7)">1週間前へ</button><button class="btn btn2" onclick="shift(7)">1週間後へ</button></div>
+<button class="btn" onclick="setR(5,'この並びで保存したやぁん')">この並びで保存</button>
+<div class="result" id="r5"></div></div>
+<p class="pros">◎ 前後編の間隔が絶対に崩れない</p><p class="cons">△ 1回だけ直したい時は大げさ</p></div>
+
+<div class="note"><b>共通の裏側</b>：前回アップ日は投稿キットの公開済み最新から自動取得。提案＝前回＋7日、過ぎていたら番組の通常曜日・時刻の次回へ繰り上げ。保存したら投稿キットの公開予定を書き換え、自動投稿ONの回は予約も追随。Schedule確定は今まで通りユウキの確認後。</div>
+<p class="sub">番号で選んでやぁん。組み合わせ（例：1＋5）もありやぁん。</p>
+</div>
+<script>
+function setR(n,t){document.getElementById('r'+n).textContent='✓ '+t}
+function fmt(id){var v=document.getElementById(id).value;return v?v.replace('T',' '):'未入力'}
+function pick(el,n,t){el.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');setR(n,t+' を選んだやぁん')}
+var selDay='12/18（金）';
+(function(){var cal=document.getElementById('cal');['日','月','火','水','木','金','土'].forEach(d=>{var e=document.createElement('div');e.className='dow';e.textContent=d;cal.appendChild(e)});
+for(var i=0;i<2;i++){var e=document.createElement('div');e.textContent='';e.style.visibility='hidden';cal.appendChild(e)}
+var dow=['日','月','火','水','木','金','土'];
+for(var d=1;d<=31;d++){var e=document.createElement('div');e.textContent=d;var wd=(2+d-1)%7;
+if(d<13)e.className='past'; if(d===18)e.className='recd';
+(function(d,wd,e){e.onclick=function(){selDay='12/'+d+'（'+dow[wd]+'）';setR(3,selDay+' を選んだやぁん')}})(d,wd,e);
+cal.appendChild(e)}})();
+var base=new Date(2026,11,18);
+function shift(days){base.setDate(base.getDate()+days);var dow=['日','月','火','水','木','金','土'];
+function f(dt){return (dt.getMonth()+1)+'/'+dt.getDate()+'（'+dow[dt.getDay()]+'）06:00'}
+document.getElementById('q161').textContent=f(base);var b2=new Date(base);b2.setDate(b2.getDate()+7);
+document.getElementById('q162').textContent=f(b2)}
+</script></body></html>
