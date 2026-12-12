@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>薬箱 — 症状から探す</title>
+<meta property="og:title" content="薬箱 — 症状から探す"><meta property="og:description" content="手持ちの薬の中から、今の症状に合う候補と注意点を探す試作アプリ">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/kusuri-box-app/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/kusuri-box-app/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#F6F3EC;color:#1d2733}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 110px}
+h1{font-size:28px;margin:4px 0;white-space:nowrap}.sub{color:#5a6a7a;font-size:14px;margin:0 0 16px}
+.card{background:#fff;border:2px solid #1d2733;border-radius:16px;padding:16px;margin:14px 0;box-shadow:4px 4px 0 #1d2733}
+h2{font-size:18px;margin:0 0 10px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #1d2733;background:#fff;border-radius:999px;padding:9px 15px;font-size:15px;font-weight:700;cursor:pointer}
+.chip.on{background:#0B7285;color:#fff}
+.btn{display:block;width:100%;background:#E03131;color:#fff;border:2px solid #1d2733;border-radius:12px;padding:14px;font-size:17px;font-weight:800;cursor:pointer;margin-top:12px}
+.btn2{background:#fff;color:#1d2733}
+.warn{background:#FFF3E0;border-color:#E67700;box-shadow:4px 4px 0 #E67700}
+.danger{background:#FFE3E3;border-color:#C92A2A;box-shadow:4px 4px 0 #C92A2A}
+.ok{background:#E6FCF5;border-color:#0B7285;box-shadow:4px 4px 0 #0B7285}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:2px solid #c9d2dc;border-radius:10px;font-size:16px;background:#fff}
+.med{border:2px solid #e3e8ee;border-radius:12px;padding:12px;margin:10px 0}
+.med b{font-size:16px}.tag{display:inline-block;background:#E7F5FF;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin:2px}
+.tag.exp{background:#FFE3E3}.small{font-size:13px;color:#5a6a7a;line-height:1.6}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #eef1f4;font-size:15px}
+.check input{width:22px;height:22px;flex:none;margin-top:1px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #1d2733;display:flex;z-index:9}
+nav button{flex:1;background:none;border:0;padding:10px 2px 12px;font-size:13px;font-weight:800;color:#5a6a7a;cursor:pointer}
+nav button.on{color:#0B7285}nav .ic{display:block;font-size:20px}
+section{display:none}section.on{display:block}
+@media(min-width:760px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.wrap{padding-bottom:40px}nav{left:auto;right:24px;bottom:24px;border:2px solid #1d2733;border-radius:16px;box-shadow:4px 4px 0 #1d2733}nav button{padding:10px 18px}}
+</style></head><body><div class="wrap">
+<h1>💊 薬箱 — 症状から探す</h1>
+<p class="sub">手持ちの薬の中から候補と注意点を出す試作。病名や「これを飲め」は断定しない。</p>
+
+<section id="s-search" class="on">
+<div class="card danger"><h2>まず受診の目安チェック</h2>
+<p class="small">当てはまるものがあれば、薬探しより先に受診や相談を優先。</p>
+<div id="redflags"></div>
+<div id="redflag-result"></div></div>
+
+<div class="card"><h2>今、どう困ってる？</h2><div class="chips" id="symptoms"></div>
+<div class="card warn" style="box-shadow:none;margin:14px 0 0"><h2 style="font-size:15px">服用前の確認</h2><div id="checks"></div></div>
+<button class="btn" onclick="search()">手持ちから候補を探す</button>
+<div id="result"></div></div>
+
+<div class="card"><h2>手持ちに無かったとき</h2>
+<p class="small">医師へ伝える症状メモを作って、オンライン診療や近くの耳鼻科へそのまま持っていける形にする。</p>
+<label>いつから・どんな症状</label><textarea id="memo-symptom" rows="2" placeholder="例：昨日の夜から鼻水とくしゃみ、熱なし"></textarea>
+<label>服用中の薬・持病・アレルギー</label><textarea id="memo-history" rows="2" placeholder="例：なし／花粉症"></textarea>
+<button class="btn btn2" onclick="makeMemo()">症状メモを作る</button>
+<div id="memo-out"></div>
+<p class="small">導線の置き場所：オンライン診療を探す／近くの耳鼻科・薬局を探す（試作ではリンク未接続。処方可否と薬の選択は医師が判断、配送は最短翌日が目安の例あり）</p></div>
+</section>
+
+<section id="s-box"><div class="card"><h2>薬箱（手持ち登録）</h2><div id="medlist"></div>
+<button class="btn btn2" onclick="loadSample()">サンプルデータを入れる</button></div>
+<div class="card"><h2>薬を追加</h2>
+<label>名前</label><input id="f-name" placeholder="例：アレルギー鼻炎の薬">
+<label>用途タグ（症状）</label><div class="chips" id="f-tags"></div>
+<label>期限</label><input id="f-exp" type="month">
+<label>残量</label><input id="f-qty" placeholder="例：8錠">
+<label>区分</label><select id="f-kind"><option>市販薬</option><option>処方薬</option></select>
+<label>注意メモ</label><input id="f-note" placeholder="例：眠気あり、運転前は避ける">
+<button class="btn" onclick="addMed()">薬箱へ追加</button></div></section>
+
+<section id="s-photo"><div class="card"><h2>撮る（次段）</h2>
+<p class="small">写真在庫は案1として後段で実装。薬を広げて撮り、候補を出して本人が名前・期限・残量を確認して在庫化する流れ。シートだけ・裏面・似た包装は誤認しやすいため自動確定しない。</p>
+<p class="small">お薬手帳取り込みも次段。公開APIが確認できていないため、QR撮影・スクショ文字認識・手入力から始める。</p></div></section>
+
+<section id="s-record"><div class="card"><h2>記録</h2><div id="records"><p class="small">まだ記録なし。候補を探すとここに残る。</p></div></div></section>
+
+<div class="card warn"><h2 style="font-size:15px">安全について</h2>
+<p class="small">用法用量はアプリが決めない。添付文書・薬袋・薬剤師確認が前提。期限切れ、他人の処方薬、用途不明の薬は候補から外す。飲み合わせ・持病・妊娠授乳・運転・眠気・アルコールは服用前に確認。</p></div>
+</div>
+<nav>
+<button class="on" data-s="search" onclick="tab(this)"><span class="ic">⌕</span>探す</button>
+<button data-s="box" onclick="tab(this)"><span class="ic">▣</span>薬箱</button>
+<button data-s="photo" onclick="tab(this)"><span class="ic">＋</span>撮る</button>
+<button data-s="record" onclick="tab(this)"><span class="ic">☰</span>記録</button>
+</nav>
+<script>
+const SYMPTOMS=["鼻水","鼻づまり","くしゃみ","のど","熱","頭痛","咳","腹痛"];
+const REDFLAGS=["息苦しさがある","顔・唇・舌が腫れている","意識がぼんやりする","高熱が続いている","強い痛みがある","血が混じっている"];
+const CHECKS=["飲み合わせが気になる薬を飲んでいる","持病がある","妊娠中・授乳中","このあと運転する","眠気が出ると困る","お酒を飲んだ・飲む予定"];
+let selected=new Set(), formTags=new Set();
+let meds=JSON.parse(localStorage.getItem("kusuri-meds")||"[]");
+let records=JSON.parse(localStorage.getItem("kusuri-records")||"[]");
+function save(){localStorage.setItem("kusuri-meds",JSON.stringify(meds));localStorage.setItem("kusuri-records",JSON.stringify(records));}
+function tab(b){document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+b.dataset.s));window.scrollTo(0,0);}
+function chips(el,set){el.innerHTML=SYMPTOMS.map(s=>`<button type="button" class="chip ${set.has(s)?"on":""}" onclick="toggle(this,'${s}',${el.id==="symptoms"?"selected":"formTags"})">${s}</button>`).join("");}
+function toggle(b,s,set){set.has(s)?set.delete(s):set.add(s);b.classList.toggle("on");}
+document.getElementById("redflags").innerHTML=REDFLAGS.map((r,i)=>`<label class="check"><input type="checkbox" onchange="redflag()"> ${r}</label>`).join("");
+document.getElementById("checks").innerHTML=CHECKS.map(c=>`<label class="check"><input type="checkbox" class="precheck" value="${c}"> ${c}</label>`).join("");
+function redflag(){const any=[...document.querySelectorAll("#redflags input")].some(x=>x.checked);
+document.getElementById("redflag-result").innerHTML=any?`<div class="card danger" style="box-shadow:none"><b>薬探しより先に受診・相談を優先。</b><p class="small">症状が強いときは医療機関や救急相談へ。手持ち薬で様子見を決めない。</p></div>`:"";}
+function expired(m){if(!m.exp)return false;const now=new Date();const ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");return m.exp<ym;}
+function renderMeds(){document.getElementById("medlist").innerHTML=meds.length?meds.map((m,i)=>`<div class="med"><b>${m.name}</b> <span class="tag">${m.kind}</span>${expired(m)?'<span class="tag exp">期限切れ</span>':""}<br>${(m.tags||[]).map(t=>`<span class="tag">${t}</span>`).join("")}<p class="small">期限 ${m.exp||"未入力"}／残量 ${m.qty||"未入力"}${m.note?"／"+m.note:""}</p><button class="chip" onclick="delMed(${i})">削除</button></div>`).join(""):'<p class="small">まだ登録なし。サンプルを入れるか、手入力で追加。</p>';}
+function delMed(i){meds.splice(i,1);save();renderMeds();}
+function addMed(){const name=document.getElementById("f-name").value.trim();if(!name){alert("名前を入れて");return;}
+meds.push({name,tags:[...formTags],exp:document.getElementById("f-exp").value,qty:document.getElementById("f-qty").value,kind:document.getElementById("f-kind").value,note:document.getElementById("f-note").value});
+formTags.clear();chips(document.getElementById("f-tags"),formTags);save();renderMeds();alert("薬箱へ追加した");}
+function loadSample(){meds=[
+{name:"アレルギー鼻炎の薬（サンプル）",tags:["鼻水","くしゃみ","鼻づまり"],exp:"2027-03",qty:"8錠",kind:"市販薬",note:"眠気が出ることがある"},
+{name:"点鼻薬（サンプル）",tags:["鼻づまり"],exp:"2026-09",qty:"半分",kind:"市販薬",note:"使いすぎ注意"},
+{name:"解熱鎮痛薬（サンプル）",tags:["熱","頭痛","のど"],exp:"2025-12",qty:"4錠",kind:"市販薬",note:"期限切れ除外の例"},
+{name:"のどトローチ（サンプル）",tags:["のど","咳"],exp:"2027-06",qty:"12個",kind:"市販薬",note:""}];
+save();renderMeds();}
+function search(){const out=document.getElementById("result");
+if(!selected.size){out.innerHTML='<p class="small">症状を1つ以上選んで。</p>';return;}
+if(!meds.length){out.innerHTML='<div class="card warn" style="box-shadow:none"><b>薬箱が空。</b><p class="small">薬箱タブでサンプルを入れるか、手持ちを登録して。</p></div>';return;}
+const checks=[...document.querySelectorAll(".precheck:checked")].map(x=>x.value);
+const cand=[],excl=[];
+meds.forEach(m=>{const hit=(m.tags||[]).filter(t=>selected.has(t));
+if(!hit.length)return;
+if(expired(m)){excl.push({m,reason:"期限切れのため除外"});return;}
+cand.push({m,hit});});
+let html="";
+if(checks.length)html+=`<div class="card warn" style="box-shadow:none"><b>服用前に確認が要る項目</b><p class="small">${checks.join("／")}。添付文書・薬袋で確認し、不安なら薬剤師へ相談。</p></div>`;
+html+=cand.length?cand.map(({m,hit})=>`<div class="card ok" style="box-shadow:none"><b>${m.name}</b><p class="small">合う可能性：${hit.join("・")}向けとして登録。期限 ${m.exp||"未入力"}／残量 ${m.qty||"未入力"}／${m.kind}${m.note?"／"+m.note:""}</p><p class="small">用法用量は添付文書・薬袋・薬剤師確認が前提。</p></div>`).join("")
+:'<div class="card warn" style="box-shadow:none"><b>手持ちに合う候補なし。</b><p class="small">下の症状メモを作って、オンライン診療や近くの耳鼻科・薬局へ。</p></div>';
+if(excl.length)html+=excl.map(({m,reason})=>`<div class="med"><b>${m.name}</b><p class="small">除外理由：${reason}</p></div>`).join("");
+out.innerHTML=html;
+records.unshift({at:new Date().toLocaleString("ja-JP"),symptoms:[...selected],cand:cand.map(c=>c.m.name)});
+records=records.slice(0,20);save();renderRecords();}
+function makeMemo(){const s=document.getElementById("memo-symptom").value||[...selected].join("・")||"（症状未入力）";
+const h=document.getElementById("memo-history").value||"（未入力）";
+document.getElementById("memo-out").innerHTML=`<div class="card ok" style="box-shadow:none"><b>医師へ伝えるメモ</b><p class="small">症状：${s}<br>服用中の薬・持病・アレルギー：${h}<br>希望：以前効いた薬があるか相談したい。手持ち薬で足りるか、処方が要るか教えてほしい。</p></div>`;}
+function renderRecords(){document.getElementById("records").innerHTML=records.length?records.map(r=>`<div class="med"><b>${r.at}</b><p class="small">症状：${r.symptoms.join("・")}／候補：${r.cand.length?r.cand.join("、"):"なし"}</p></div>`).join(""):'<p class="small">まだ記録なし。候補を探すとここに残る。</p>';}
+chips(document.getElementById("symptoms"),selected);chips(document.getElementById("f-tags"),formTags);
+renderMeds();renderRecords();
+</script></body></html>
