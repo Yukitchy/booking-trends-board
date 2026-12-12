@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="つあろぐ">
+<meta property="og:title" content="つあろぐ 図の理解補助 見た目5案">
+<meta property="og:description" content="note記事づくりの図を題材に、イラスト入りで理解を助ける見た目5案。">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tsuarogu-figure-5/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tsuarogu-figure-5/og.jpg">
+<title>つあろぐ 図の理解補助 見た目5案</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1ea;color:#23201b;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+.brand{font-weight:900;letter-spacing:.08em}.brand small{color:#d8452b;letter-spacing:.22em;display:block}
+h1{font-size:clamp(22px,5vw,32px);line-height:1.4;margin:14px 0 6px}
+.lead{color:#756f64;font-weight:700;font-size:14px;margin:0}
+.rule{background:#23201b;color:#fffdf8;border-radius:14px;padding:14px 16px;margin:16px 0 28px;font-size:14px}
+.rule b{color:#ffd83d}
+.design{margin:0 0 38px}
+.design>h2{font-size:19px;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{background:#d8452b;color:#fff;width:30px;height:30px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto}
+.tag{font-size:12px;background:#ece6d6;border-radius:99px;padding:2px 10px;font-weight:800;color:#756f64}
+.desc{color:#756f64;font-size:14px;margin:0 0 12px}
+.phone{background:#fffdf8;border:2px solid #23201b;border-radius:22px;padding:16px;box-shadow:0 6px 0 rgba(35,32,27,.12);overflow:hidden}
+.meta{color:#756f64;font-size:12px;font-weight:700;margin:0}
+.ptitle{font-size:19px;line-height:1.45;margin:4px 0 6px;font-weight:900}
+.pbody{font-size:14px;margin:0 0 12px}
+.pbody mark{background:linear-gradient(transparent 55%,#ffe58a 55%);font-weight:800;padding:0 2px}
+.figcap{font-size:12px;color:#756f64;font-weight:700;margin:8px 2px 0}
+.detail{margin-top:12px;background:#f7f2e4;border:1px solid #e3dac4;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;min-height:52px}
+.detail b{color:#d8452b}
+button{font:inherit;cursor:pointer}
+/* 案1 イラスト主役 */
+.d1 img{width:100%;display:block;border-radius:14px;border:1px solid #e3dac4}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.step{border:2px solid #23201b;background:#fff;border-radius:12px;padding:9px 10px;text-align:left;font-weight:800;font-size:13px;line-height:1.45}
+.step small{display:block;color:#756f64;font-weight:700;font-size:11px}
+.step .n{display:inline-flex;width:20px;height:20px;border-radius:99px;background:#23201b;color:#fff;align-items:center;justify-content:center;font-size:11px;margin-right:6px;vertical-align:2px}
+.step.blocked{background:#fdecea;border-color:#d8452b}
+.step.blocked .n{background:#d8452b}
+.step.on{outline:3px solid #ffd83d}
+/* 案2 注釈ピン */
+.pinwrap{position:relative}
+.pinwrap img{width:100%;display:block;border-radius:14px;border:1px solid #e3dac4}
+.pin{position:absolute;width:30px;height:30px;border-radius:99px;border:2px solid #fff;background:#1f6f78;color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);transform:translate(-50%,-50%)}
+.pin.red{background:#d8452b}
+.pin.on{background:#ffd83d;color:#23201b}
+/* 案3 縦タイムライン */
+.tl{position:relative;margin:4px 0 0 14px;padding-left:26px}
+.tl::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:#e3dac4;border-radius:99px}
+.tlrow{position:relative;display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;text-align:left;padding:8px 0}
+.tlrow::before{content:"";position:absolute;left:-33px;top:50%;transform:translateY(-50%);width:15px;height:15px;border-radius:99px;background:#1f6f78;border:3px solid #fffdf8;box-shadow:0 0 0 2px #1f6f78}
+.tlrow.blocked::before{background:#d8452b;box-shadow:0 0 0 2px #d8452b}
+.crop{flex:0 0 92px;height:64px;border-radius:10px;overflow:hidden;border:1px solid #e3dac4}
+.crop img{width:100%;height:100%;object-fit:cover;display:block}
+.tlrow b{font-size:15px;display:block;line-height:1.4}
+.tlrow small{color:#756f64;font-weight:700;font-size:12px}
+.tlrow.on b{color:#d8452b}
+/* 案4 詰まり強調 */
+.d4 img{width:100%;display:block;border-radius:14px;border:1px solid #e3dac4}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin-top:10px}
+.ba .box{border-radius:12px;padding:10px;font-size:13px;font-weight:800;line-height:1.5}
+.ba .ok{background:#e6f2f0;border:2px solid #1f6f78}
+.ba .ng{background:#fdecea;border:2px solid #d8452b}
+.ba .arrow{align-self:center;font-weight:900;color:#d8452b;font-size:18px}
+.ba small{display:block;color:#756f64;font-weight:700;font-size:11px}
+/* 案5 漫画4コマ */
+.comic{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel{border:2px solid #23201b;border-radius:12px;overflow:hidden;background:#fff;text-align:left;padding:0}
+.panel .ph{height:104px;overflow:hidden;position:relative}
+.panel img{width:100%;height:100%;object-fit:cover;display:block}
+.panel .pn{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:99px;background:#23201b;color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.panel .pc{padding:8px 10px;font-size:13px;font-weight:800;line-height:1.45}
+.panel .pc small{display:block;color:#756f64;font-weight:700;font-size:11px}
+.panel.blocked{border-color:#d8452b}.panel.blocked .pn{background:#d8452b}
+.panel.on{outline:3px solid #ffd83d}
+@media(max-width:360px){.crop{flex-basis:76px}.ba{grid-template-columns:1fr}.ba .arrow{transform:rotate(90deg);justify-self:center}}
+</style></head><body><div class="wrap">
+<div class="brand"><small>TOUR LOG</small>つあろぐ</div>
+<h1>図の理解補助 見た目5案</h1>
+<p class="lead">題材は1つだけ。「note記事づくりの流れ、最後の投稿だけ自動化できない」図を、文字だけに頼らず一目で分かる形にする5案。全案タップして試せる。</p>
+<div class="rule">共通ルール案：<b>絵で流れを見せ、文字は短いラベルだけ。詰まりどころは赤1か所だけ。</b> 箱を並べるだけの図はやめる。</div>
+
+<section class="design"><h2><span class="num">1</span>イラスト主役＋ステップ帯<span class="tag">おすすめ</span></h2>
+<p class="desc">絵が全体の流れを語り、下の4チップは確認用。読まなくても「最後で止まる」が伝わる。</p>
+<div class="phone"><p class="meta">6 note投稿の効率化の悩み · 10:18</p><p class="ptitle">音声から記事を作る流れはできたが、<mark>noteにAPIがなく投稿が自動化できない。</mark></p>
+<div class="d1"><img src="hero.jpg" alt="話す、記事になる、投稿の門で止まるイラスト">
+<div class="steps">
+<button class="step on" data-d="<b>1 話す。</b>タイプレスで2〜3分話すだけ。"><span class="n">1</span>2〜3分話す<small>音声入力</small></button>
+<button class="step" data-d="<b>2 記事化。</b>執筆ルールを読み込ませたAIが記事を作る。"><span class="n">2</span>AIが記事化<small>執筆ルール読み込み</small></button>
+<button class="step" data-d="<b>3 選ぶ。</b>タイトルとリード文の候補5案から選ぶだけ。"><span class="n">3</span>候補5案から選ぶ<small>タイトル・リード文</small></button>
+<button class="step blocked" data-d="<b>4 ここで止まる。</b>noteにAPIがなく、投稿だけ手作業になる。"><span class="n">4</span>note投稿<small>APIがなく手作業</small></button>
+</div><div class="detail"><b>1 話す。</b>タイプレスで2〜3分話すだけ。</div>
+<p class="figcap">図：note記事づくりの流れ。最後の投稿だけ自動化できず、ここが詰まりどころ。</p></div></div></section>
+
+<section class="design"><h2><span class="num">2</span>イラスト＋注釈ピン</h2>
+<p class="desc">絵の上に番号ピンを置き、タップで説明が切り替わる。図と文章が同じ場所で結びつく。</p>
+<div class="phone"><p class="meta">6 note投稿の効率化の悩み · 10:18</p><p class="ptitle">どこで止まるか、絵の上で指せる。</p>
+<div class="pinwrap"><img src="hero.jpg" alt="note記事づくりのイラスト">
+<button class="pin on" style="left:18%;top:42%" data-d="<b>1 話す。</b>スマホに2〜3分話す。ここは楽。">1</button>
+<button class="pin" style="left:52%;top:48%" data-d="<b>2 記事になる。</b>AIが執筆ルールどおりに記事化する。">2</button>
+<button class="pin" style="left:64%;top:30%" data-d="<b>3 選ぶ。</b>タイトル候補5案から選ぶだけ。">3</button>
+<button class="pin red" style="left:88%;top:62%" data-d="<b>4 門が閉まっている。</b>noteにAPIがなく投稿が自動化できない。">4</button>
+</div><div class="detail"><b>1 話す。</b>スマホに2〜3分話す。ここは楽。</div>
+<p class="figcap">ピンをタップすると説明が切り替わる。</p></div></section>
+
+<section class="design"><h2><span class="num">3</span>縦タイムライン＋切り抜き</h2>
+<p class="desc">スマホで上から下へ読む流れに合わせ、同じイラストを場面ごとに切り抜いて添える。</p>
+<div class="phone"><p class="meta">6 note投稿の効率化の悩み · 10:18</p><p class="ptitle">上から順に、詰まりまで。</p>
+<div class="tl">
+<button class="tlrow on" data-d="<b>1 話す。</b>2〜3分の音声入力から始まる。"><span class="crop"><img src="hero.jpg" style="object-position:8% 50%" alt=""></span><span><b>2〜3分話す</b><small>音声入力</small></span></button>
+<button class="tlrow" data-d="<b>2 記事化。</b>執筆ルールを読み込んだAIが書く。"><span class="crop"><img src="hero.jpg" style="object-position:52% 50%" alt=""></span><span><b>AIが記事化</b><small>執筆ルール読み込み</small></span></button>
+<button class="tlrow" data-d="<b>3 選ぶ。</b>候補5案からタイトルとリード文を選ぶ。"><span class="crop"><img src="hero.jpg" style="object-position:62% 30%" alt=""></span><span><b>候補5案から選ぶ</b><small>タイトル・リード文</small></span></button>
+<button class="tlrow blocked" data-d="<b>4 ここで止まる。</b>投稿だけ手作業。常時稼働のMac miniが要る理由。"><span class="crop"><img src="hero.jpg" style="object-position:92% 55%" alt=""></span><span><b>note投稿で止まる</b><small>APIがなく手作業</small></span></button>
+</div><div class="detail"><b>1 話す。</b>2〜3分の音声入力から始まる。</div></div></section>
+
+<section class="design"><h2><span class="num">4</span>詰まり強調 Before／After</h2>
+<p class="desc">「ここまでは自動、ここから手作業」の境目を主役にする。結論が一番速く伝わる。</p>
+<div class="phone"><p class="meta">6 note投稿の効率化の悩み · 10:18</p><p class="ptitle">自動化できている所と、できていない所。</p>
+<div class="d4"><img src="hero.jpg" alt="投稿の門で止まるイラスト">
+<div class="ba"><div class="box ok">ここまで自動<small>話す → AIが記事化 → 候補5案から選ぶ</small></div><div class="arrow">→</div><div class="box ng">ここから手作業<small>note投稿。APIがないため自動化できない</small></div></div>
+<p class="figcap">だから常時つけっぱなしのPCやMac miniでブラウザ操作させる、という次の話につながる。</p></div></div></section>
+
+<section class="design"><h2><span class="num">5</span>漫画4コマ</h2>
+<p class="desc">同じイラストを4コマに切り分け、物語として読ませる。つあろぐらしい親しみは一番強い。</p>
+<div class="phone"><p class="meta">6 note投稿の効率化の悩み · 10:18</p><p class="ptitle">4コマで読む、note投稿の悩み。</p>
+<div class="comic">
+<button class="panel on" data-d="<b>1コマ目。</b>まず2〜3分話す。"><span class="ph"><img src="hero.jpg" style="object-position:10% 50%" alt=""><span class="pn">1</span></span><span class="pc">話す<small>2〜3分の音声入力</small></span></button>
+<button class="panel" data-d="<b>2コマ目。</b>AIが記事にしてくれる。"><span class="ph"><img src="hero.jpg" style="object-position:50% 55%" alt=""><span class="pn">2</span></span><span class="pc">記事になる<small>AIが執筆ルールで書く</small></span></button>
+<button class="panel" data-d="<b>3コマ目。</b>タイトル候補から選ぶだけ。"><span class="ph"><img src="hero.jpg" style="object-position:64% 28%" alt=""><span class="pn">3</span></span><span class="pc">選ぶ<small>候補5案から選ぶだけ</small></span></button>
+<button class="panel blocked" data-d="<b>4コマ目。</b>投稿の門が閉まっている。ここだけ手作業。"><span class="ph"><img src="hero.jpg" style="object-position:92% 55%" alt=""><span class="pn">4</span></span><span class="pc">止まる<small>noteにAPIがない</small></span></button>
+</div><div class="detail"><b>1コマ目。</b>まず2〜3分話す。</div></div></section>
+
+</div><script>
+document.querySelectorAll('.phone').forEach(function(p){
+  var detail=p.querySelector('.detail'); if(!detail)return;
+  p.querySelectorAll('[data-d]').forEach(function(b){
+    b.addEventListener('click',function(){
+      p.querySelectorAll('[data-d]').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on'); detail.innerHTML=b.getAttribute('data-d');
+    });
+  });
+});
+</script></body></html>
