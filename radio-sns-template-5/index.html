@@ -1,0 +1,288 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ラジオ週刊SNSテンプレ5案</title>
+<meta property="og:title" content="ラジオ週刊SNSテンプレ5案">
+<meta property="og:description" content="Xは1話ごと、Facebookは週刊まとめ。自動投稿テンプレートの5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/radio-sns-template-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/radio-sns-template-5/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f4ec;color:#1d2433}
+main{max-width:780px;margin:0 auto;padding:26px 16px 70px}
+h1{font-size:27px;margin:0 0 8px;white-space:nowrap;letter-spacing:-.02em}
+.lead{color:#5c6575;line-height:1.75;margin:0 0 18px}
+.hero{width:100%;border-radius:18px;display:block;border:1px solid #e7dfcf}
+.flow{display:flex;gap:8px;align-items:stretch;margin:18px 0;flex-wrap:wrap}
+.flow div{flex:1;min-width:130px;background:#fff;border:1px solid #e7dfcf;border-radius:14px;padding:12px 14px;line-height:1.6;font-size:14px}
+.flow b{display:block;font-size:15px}
+.arrow{align-self:center;color:#c0392b;font-weight:800}
+.note{background:#172033;color:#fff;border-radius:16px;padding:16px 18px;line-height:1.85;margin:18px 0}
+.note b{color:#ffd166}
+section{background:#fff;border:1px solid #e7dfcf;border-radius:20px;padding:22px 18px;margin:24px 0}
+.tag{display:inline-block;background:#c0392b;color:#fff;border-radius:999px;padding:4px 13px;font-size:13px;font-weight:800}
+.tag.rec{background:#0e7c6b}
+h2{font-size:22px;margin:12px 0 6px;white-space:nowrap;letter-spacing:-.02em}
+.why{color:#5c6575;line-height:1.75;margin:0 0 16px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{border:1.5px solid #1d2433;background:#fff;color:#1d2433;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer;font-size:14px}
+.tabs button.on{background:#1d2433;color:#fff}
+.pane{display:none}.pane.on{display:block}
+.xpost,.fbpost{border:1px solid #e3e6ea;border-radius:16px;padding:16px;background:#fff;line-height:1.75;font-size:15px}
+.xpost.who,.fbpost.who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.ava{width:40px;height:40px;border-radius:50%;background:#f2c14e;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.who small{color:#8a929e;display:block}
+.xpost a,.fbpost a{color:#0e7c6b;word-break:break-all}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.meta span{background:#f1ede1;border-radius:999px;padding:5px 12px;font-size:13px;line-height:1.5}
+.detailbtn{margin-top:16px;border:0;background:#172033;color:#fff;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer}
+.detail{display:none;margin-top:14px;background:#fcfaf4;border:1px dashed #d8cfb8;border-radius:14px;padding:16px;line-height:1.85;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.detail.open{display:block}
+.copy{margin-top:10px;border:1.5px solid #0e7c6b;background:#fff;color:#0e7c6b;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer}
+/* 案2 カード画像モック */
+.sumcard{border:1px solid #e3e6ea;border-radius:16px;overflow:hidden;margin-top:12px;background:#fffdf7}
+.sumcard.band{background:#172033;color:#fff;padding:10px 16px;font-weight:800;display:flex;justify-content:space-between;gap:10px}
+.sumcard.band span:last-child{color:#ffd166;white-space:nowrap}
+.sum3{border-left:6px solid #c0392b;margin:16px;padding:2px 0 2px 14px;line-height:1.9;font-weight:700}
+.sum3 small{display:block;color:#c0392b;font-weight:800;letter-spacing:.08em}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.collage div{border-radius:12px;padding:14px;color:#fff;font-weight:800;line-height:1.6;min-height:86px}
+.collage small{display:block;font-weight:600;opacity:.9}
+/* 案3 引用 */
+.bigquote{font-size:21px;font-weight:800;line-height:1.75;border-left:6px solid #f2c14e;padding-left:16px;margin:14px 0}
+.qlist div{border-bottom:1px solid #eee6d4;padding:12px 0;line-height:1.75}
+.qlist b{color:#c0392b}
+/* 案4 曜日カレンダー */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}
+.week div{border:1px solid #e7dfcf;border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;line-height:1.5;min-height:74px}
+.week b{display:block;font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;margin:6px auto 2px}
+.chip{display:inline-block;color:#fff;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:800;margin-right:6px}
+/* 案5 吹き出し */
+.bubble{background:#eef6f4;border-radius:18px 18px 18px 4px;padding:14px 16px;line-height:1.8;margin:12px 0;max-width:92%}
+.bubble.q{background:#fff3d6;border-radius:18px 18px 4px 18px;margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #eee6d4;line-height:1.65;vertical-align:top}
+th{width:30%}
+small.foot{color:#8a929e;line-height:1.8;display:block;margin-top:20px}
+@media(max-width:420px){h1{font-size:23px}h2{font-size:20px}.week div{font-size:11px}}
+</style></head><body><main>
+<h1>ラジオ週刊SNSテンプレ5案</h1>
+<p class="lead">Xは公開のたびに1話ずつ、Facebookは週に1回まとめて。どちらも、よみききと投稿キットにある情報だけで自動生成できる形にした5案やぁん。モックは実在の今週分（12/13〜12/19公開）で組んであるやぁん。</p>
+<img class="hero" src="img/hero.webp" alt="エピソードが1話ずつ飛んでいき、週刊の束にもなるイラスト">
+
+<div class="flow">
+<div><b>材料は自動</b>番組・話数・タイトル・ゲスト・3行要約・章立て・Spotify／bunkoリンク・公開日時</div><span class="arrow">→</span>
+<div><b>X 1話ごと</b>公開当日の朝6時台に1投稿。番組ごとに色とタグ固定</div><span class="arrow">→</span>
+<div><b>Facebook 週刊</b>日曜夜に今週分を1投稿に束ねる。来週予告も付く</div>
+</div>
+<div class="note"><b>共通の約束</b><br>
+・投稿文は自動生成して、最初は確認カードでGOを押すだけにする。慣れたら完全自動へ。<br>
+・リンクは Spotify と読み物版（bunko）の両方。片方だけにしない。<br>
+・ゲスト回はゲスト情報を一番上に置く。拡散お願いの文は付けない。</div>
+
+<!-- 案1 -->
+<section><span class="tag rec">案1 おすすめ</span><h2>定型3行＋週刊目次</h2>
+<p class="why">いつものシェア文の型をそのままXへ。Facebookは目次みたいに並べるだけ。書く作業ゼロで、一番事故が少ない。</p>
+<div class="tabs"><button class="on" onclick="tab(this)">X 1話ごと</button><button onclick="tab(this)">Facebook 週刊</button></div>
+<div class="pane on"><div class="xpost">
+<div class="who"><div class="ava">ユ</div><div><b>ユウキ</b><small>12/13 06:05</small></div></div>
+大学生ガイドがインスタ8ヶ月でフォロワー3万人超｜京都ツアーを一人で回す集客術（ゲスト：Yumaさん）<br>
+Spotify はこちら <a href="#">open.spotify.com/episode/…</a><br>
+読み物版はこちら <a href="#">bunko.yuukipodcast.com/tourguide/ep154/</a><br>
+#体験ツアーガイドラジオ
+</div></div>
+<div class="pane"><div class="fbpost">
+<div class="who"><div class="ava">ユ</div><div><b>ユウキ</b><small>日曜 20:00 ・ 今週のラジオ</small></div></div>
+今週アップしたラジオ4本です🎙<br><br>
+<b>12/13 体験ツアーガイドラジオ #154</b><br>大学生ガイドがインスタ8ヶ月でフォロワー3万人超（ゲスト：Yumaさん）<br><a href="#">Spotify</a>／<a href="#">読み物版</a><br><br>
+<b>12/18 みんらじ #161</b> Kenさん前編<br><a href="#">Spotify</a>／<a href="#">読み物版</a><br><br>
+<b>12/18 厚木トーク #113</b> セブ島20日間出張のリアルと、ジョリビー愛<br><a href="#">Spotify</a>／<a href="#">読み物版</a><br><br>
+<b>12/18 メンタルよわよわ #12</b> AIを使った仕事効率化のリアル<br><a href="#">Spotify</a>／<a href="#">読み物版</a>
+</div></div>
+<div class="meta"><span>手間：ほぼゼロ</span><span>画像：なし／リンクカード任せ</span><span>向く人：まず回し始めたい</span></div>
+<button class="detailbtn" onclick="t(this)">テンプレ全文</button>
+<div class="detail">
+{{タイトル}}
+Spotify はこちら {{spotify_url}}
+読み物版はこちら {{bunko_url}}
+#{{番組タグ}}
+
+
+今週アップしたラジオ{{本数}}本です🎙
+
+{{#各話}}
+{{公開日}} {{番組名}} #{{話数}}
+{{タイトル}}
+Spotify {{spotify_url}}／読み物版 {{bunko_url}}
+{{/各話}}</div>
+</section>
+
+<!-- 案2 -->
+<section><span class="tag">案2</span><h2>3行要約カード画像</h2>
+<p class="why">つあろぐで決めた「3行でいうと」左赤バーを、そのまま画像カードにして添付する。タイムラインで止まるのは文字より絵。Facebookは今週分を4枚コラージュ1画像に。</p>
+<div class="tabs"><button class="on" onclick="tab(this)">X 1話ごと</button><button onclick="tab(this)">Facebook 週刊</button></div>
+<div class="pane on"><div class="xpost">
+<div class="who"><div class="ava">ユ</div><div><b>ユウキ</b><small>12/13 06:05</small></div></div>
+🎙 体験ツアーガイドラジオ #154 公開<br>
+ゲストは京都の大学生ガイドYumaさん。<br>
+<a href="#">Spotify</a>／<a href="#">読み物版</a> #体験ツアーガイドラジオ
+<div class="sumcard"><div class="band"><span>体験ツアーガイドラジオ #154</span><span>12/13 公開</span></div>
+<div class="sum3"><small>3行でいうと</small>
+インスタ8ヶ月でフォロワー3万人超の大学生ガイドが来た。<br>
+京都ツアーは集客から案内まで一人で回している。<br>
+鍵は、投稿を「宣伝」でなく「記録」にしたこと。</div></div>
+</div></div>
+<div class="pane"><div class="fbpost">
+<div class="who"><div class="ava">ユ</div><div><b>ユウキ</b><small>日曜 20:00 ・ 今週のラジオ</small></div></div>
+今週の4本、3行ずつでどうぞ。気になった1本だけでも🎙
+<div class="collage">
+<div style="background:#c0392b">体験 #154<small>Yumaさん前編<br>3万人超の集客術</small></div>
+<div style="background:#0e7c6b">みんらじ #161<small>Kenさん前編</small></div>
+<div style="background:#e08a00">厚木 #113<small>セブ島とジョリビー愛</small></div>
+<div style="background:#5b6abf">メンタル #12<small>AI仕事効率化のリアル</small></div>
+</div>
+<br>各話のリンクはコメント欄にまとめました。
+</div></div>
+<div class="meta"><span>手間：カード自動生成</span><span>画像：3行カード／週刊コラージュ</span><span>向く人：見た目で止めたい</span></div>
+<button class="detailbtn" onclick="t(this)">テンプレ全文</button>
+<div class="detail">
+🎙 {{番組名}} #{{話数}} 公開
+{{ゲスト行／一言}}
+{{spotify_url}}／{{bunko_url}} #{{番組タグ}}
+＋添付画像：3行要約カード（番組色帯＋左赤バー3行）
+
+
+今週の{{本数}}本、3行ずつでどうぞ。気になった1本だけでも🎙
+＋添付画像：今週分コラージュ1枚
+各話リンクは本文末尾かコメント欄に一覧</div>
+</section>
+
+<!-- 案3 -->
+<section><span class="tag">案3</span><h2>一言切り抜き引用</h2>
+<p class="why">タイトル告知をやめて、章立てから一番刺さる一言を引用で出す。告知より「中身」で止まる。Facebookは今週の一言集。</p>
+<div class="tabs"><button class="on" onclick="tab(this)">X 1話ごと</button><button onclick="tab(this)">Facebook 週刊</button></div>
+<div class="pane on"><div class="xpost">
+<div class="who"><div class="ava">ユ</div><div><b>ユウキ</b><small>12/13 06:05</small></div></div>
+<div class="bigquote">「フォロワーを増やす投稿と、予約が入る投稿は、別物でした」</div>
+京都の大学生ガイドYumaさん（体験ツアーガイドラジオ #154）<br>
+<a href="#">Spotify</a>／<a href="#">読み物版</a>
+</div></div>
+<div class="pane"><div class="fbpost">
+<div class="who"><div class="ava">ユ</div><div><b>ユウキ</b><small>日曜 20:00 ・ 今週の一言</small></div></div>
+今週のラジオから、残った一言を4つ。
+<div class="qlist">
+<div><b>体験 #154</b>「フォロワーを増やす投稿と、予約が入る投稿は別物」</div>
+<div><b>みんらじ #161</b> Kenさん前編の一言がここに入る</div>
+<div><b>厚木 #113</b>「ジョリビーは、セブの日常そのもの」</div>
+<div><b>メンタル #12</b>「ほどほどに進めるのが、結局一番速い」</div>
+</div>
+<br>各話リンクは末尾に一覧。
+</div></div>
+<div class="meta"><span>手間：一言の自動候補から選ぶ</span><span>画像：任意</span><span>向く人：新規に届けたい</span></div>
+<button class="detailbtn" onclick="t(this)">テンプレ全文</button>
+<div class="detail">
+「{{切り抜き一言}}」
+
+{{誰の言葉か}}（{{番組名}} #{{話数}}）
+{{spotify_url}}／{{bunko_url}}
+
+※一言は章立て・要約から候補3つを自動生成し、確認カードで1つ選ぶ。選ばなければ案1の定型に自動フォールバック。
+
+
+今週のラジオから、残った一言を{{本数}}つ。
+{{#各話}}{{番組名}} #{{話数}}「{{一言}}」{{/各話}}
+各話リンク一覧</div>
+</section>
+
+<!-- 案4 -->
+<section><span class="tag">案4</span><h2>番組別カラー＋曜日固定</h2>
+<p class="why">番組ごとに色・絵文字・タグ・投稿時刻を固定して、連載として覚えてもらう。Facebook週刊は番組別セクション＋来週予告つき。</p>
+<div class="week">
+<div><b>日</b><div class="dot" style="background:#c0392b"></div>体験</div>
+<div><b>月</b></div><div><b>火</b></div><div><b>水</b></div>
+<div><b>木</b></div>
+<div><b>金</b><div class="dot" style="background:#0e7c6b"></div>みんらじ<div class="dot" style="background:#e08a00"></div>厚木<div class="dot" style="background:#5b6abf"></div>メンタル</div>
+<div><b>土</b></div>
+</div>
+<div class="tabs"><button class="on" onclick="tab(this)">X 1話ごと</button><button onclick="tab(this)">Facebook 週刊</button></div>
+<div class="pane on"><div class="xpost">
+<div class="who"><div class="ava">ユ</div><div><b>ユウキ</b><small>金曜 06:05 固定</small></div></div>
+<span class="chip" style="background:#0e7c6b">🏠 みんらじ</span> #161 公開<br>
+Kenさん前編<br>
+<a href="#">Spotify</a>／<a href="#">読み物版</a> #みんらじ
+</div></div>
+<div class="pane"><div class="fbpost">
+<div class="who"><div class="ava">ユ</div><div><b>ユウキ</b><small>日曜 20:00 ・ 週刊まとめ</small></div></div>
+<span class="chip" style="background:#c0392b">🎙 体験</span> #154 Yumaさん前編 <a href="#">聴く</a><br><br>
+<span class="chip" style="background:#0e7c6b">🏠 みんらじ</span> #161 Kenさん前編 <a href="#">聴く</a><br><br>
+<span class="chip" style="background:#e08a00">🍜 厚木</span> #113 セブ島とジョリビー愛 <a href="#">聴く</a><br><br>
+<span class="chip" style="background:#5b6abf">🌙 メンタル</span> #12 AI仕事効率化 <a href="#">聴く</a><br><br>
+<b>来週予告</b>：体験 #155 Yumaさん後編（12/20）ほか
+</div></div>
+<div class="meta"><span>手間：番組設定を最初に1回</span><span>画像：番組色チップ</span><span>向く人：番組を育てたい</span></div>
+<button class="detailbtn" onclick="t(this)">テンプレ全文</button>
+<div class="detail">
+番組ごとに 色／絵文字／ハッシュタグ／X投稿時刻 を固定。
+例）体験=赤🎙 金曜以外も公開日06:05、みんらじ=緑🏠、厚木=橙🍜、メンタル=青🌙
+
+
+{{絵文字}} {{番組名}} #{{話数}} 公開
+{{タイトル}}
+{{spotify_url}}／{{bunko_url}} #{{番組タグ}}
+
+
+{{#各話}}{{絵文字}} {{番組名}} #{{話数}} {{タイトル}} {{spotify_url}}{{/各話}}
+来週予告：{{来週の公開予定一覧}}</div>
+</section>
+
+<!-- 案5 -->
+<section><span class="tag">案5</span><h2>質問投げ・会話型</h2>
+<p class="why">告知で終わらせず、最後にリスナーへの質問を置く。返信が集まると次の収録ネタにもなる。Facebook週刊は質問まとめ＋次回への質問募集。</p>
+<div class="tabs"><button class="on" onclick="tab(this)">X 1話ごと</button><button onclick="tab(this)">Facebook 週刊</button></div>
+<div class="pane on"><div class="xpost">
+<div class="who"><div class="ava">ユ</div><div><b>ユウキ</b><small>12/13 06:05</small></div></div>
+🎙 体験ツアーガイドラジオ #154 公開<br>
+大学生ガイドYumaさんに、インスタ集客の裏側を聞きました。<br>
+<a href="#">Spotify</a>／<a href="#">読み物版</a>
+<div class="bubble q">みなさんの仕事では、SNSは「宣伝」と「記録」どっち寄りですか？</div>
+</div></div>
+<div class="pane"><div class="fbpost">
+<div class="who"><div class="ava">ユ</div><div><b>ユウキ</b><small>日曜 20:00 ・ 今週のラジオと質問</small></div></div>
+今週の4本と、それぞれの質問です。1つだけでもコメントもらえると嬉しいです🎙
+<div class="bubble"><b>体験 #154</b> SNSは宣伝と記録、どっち寄り？</div>
+<div class="bubble"><b>厚木 #113</b> 海外で「これだけは食べる」一品は？</div>
+<div class="bubble"><b>メンタル #12</b> AIに任せて楽になった作業は？</div>
+次回収録への質問もここで募集します。
+</div></div>
+<div class="meta"><span>手間：質問候補から選ぶ</span><span>画像：任意</span><span>向く人：返信・常連を増やしたい</span></div>
+<button class="detailbtn" onclick="t(this)">テンプレ全文</button>
+<div class="detail">
+🎙 {{番組名}} #{{話数}} 公開
+{{一言紹介}}
+{{spotify_url}}／{{bunko_url}}
+
+{{リスナーへの質問}}
+
+※質問は要約から候補3つを自動生成。選ばなければ質問なしで投稿。
+
+
+今週の{{本数}}本と、それぞれの質問です。
+{{#各話}}{{番組名}} #{{話数}} {{質問}}{{/各話}}
+次回収録への質問募集＋各話リンク一覧</div>
+</section>
+
+<section><h2>比べ方</h2>
+<table>
+<tr><th></th><th>止まる力</th><th>手間</th><th>事故の少なさ</th></tr>
+<tr><th>1 定型3行</th><td>中</td><td>ほぼゼロ</td><td>一番安全</td></tr>
+<tr><th>2 3行カード</th><td>強</td><td>自動生成</td><td>安全</td></tr>
+<tr><th>3 一言引用</th><td>一番強</td><td>選ぶだけ</td><td>引用の正確さ要確認</td></tr>
+<tr><th>4 番組カラー</th><td>中</td><td>最初だけ</td><td>安全</td></tr>
+<tr><th>5 質問投げ</th><td>返信が増える</td><td>選ぶだけ</td><td>安全</td></tr>
+</table>
+<p class="why" style="margin-top:14px">組み合わせもできるやぁん。例）土台は案1、画像は案2、最後に案5の質問を付ける、みたいな形やぁん。番号か組み合わせで教えてほしいやぁん。</p>
+</section>
+<small class="foot">モックの引用文・質問文は見本やぁん。実装時は章立て・要約から候補を自動生成して確認カードで選ぶ形にするやぁん。外部フォントなし。</small>
+</main>
+<script>
+function t(b){b.nextElementSibling.classList.toggle('open')}
+function tab(b){var s=b.closest('section');var bs=s.querySelectorAll('.tabs button');var ps=s.querySelectorAll('.pane');var i=[].indexOf.call(bs,b);bs.forEach(function(x,j){x.classList.toggle('on',j===i)});ps.forEach(function(x,j){x.classList.toggle('on',j===i)})}
+</script></body></html>
