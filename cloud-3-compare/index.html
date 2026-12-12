@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>だんどりー本番クラウド 3社比較｜推奨は ConoHa VPS</title>
+<meta name="description" content="だんどりー顧客用の本番サーバーをどこに置くか。ConoHa VPS・XServer VPS・さくらのVPS の4GBプランを、料金・バックアップ・仕様で比較。コスパ重視の推奨は ConoHa＋Cloudflare R2 日次退避。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="だんどりー本番クラウド 3社比較｜推奨は ConoHa VPS">
+<meta property="og:description" content="ConoHa・XServer・さくらの4GBプランを料金・バックアップ・仕様で比較。コスパ重視の推奨構成つき。">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/cloud-3-compare/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/cloud-3-compare/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yukitchy.github.io/booking-trends-board/cloud-3-compare/og.jpg">
+<style>
+  :root{
+    --ink:#1d2b45; --sub:#5a6478; --line:#e4e8ef; --bg:#f6f8fb; --card:#fff;
+    --teal:#20a596; --teal-bg:#e6f6f3; --coral:#ee6461; --coral-bg:#fdecec;
+    --orange:#f08a4b; --orange-bg:#fef1e8; --navy-bg:#eef1f6;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;
+    font-size:16px; line-height:1.75; overflow-x:hidden;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 16px 56px}
+  img{max-width:100%; height:auto; display:block}
+  h1,h2,h3{line-height:1.4; margin:0}
+  p{margin:0}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* hero */
+  .hero{padding-top:20px}
+  .hero-img{background:#fff; border-radius:20px; overflow:hidden; border:1px solid var(--line)}
+  .hero-img img{width:100%; aspect-ratio:3/2; object-fit:cover}
+  .eyebrow{display:inline-block; margin-top:20px; font-size:13px; font-weight:700; letter-spacing:.06em; color:var(--teal)}
+  h1{font-size:clamp(23px,5.6vw,32px); margin-top:4px; letter-spacing:.01em}
+  .lead{margin-top:10px; color:var(--sub); font-size:15px}
+
+  /* verdict */
+  .verdict{
+    margin-top:22px; background:var(--card); border:2px solid var(--teal); border-radius:16px;
+    padding:18px 18px 16px;
+  }
+  .verdict-label{
+    display:inline-flex; align-items:center; justify-content:center;
+    height:26px; padding:0 12px; border-radius:13px; line-height:1;
+    background:var(--teal); color:#fff; font-size:13px; font-weight:700;
+  }
+  .verdict h2{font-size:21px; margin-top:10px}
+  .verdict-price{margin-top:6px; font-size:15px; color:var(--sub)}
+  .verdict-price strong{font-size:26px; color:var(--ink); margin-right:2px}
+  .stack{margin:14px 0 0; padding:0; list-style:none; display:grid; gap:8px}
+  .stack li{display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:1.6}
+  .stack .tag{
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+    min-width:64px; height:24px; padding:0 8px; border-radius:6px; line-height:1;
+    font-size:12px; font-weight:700; margin-top:1px;
+  }
+  .tag.t1{background:var(--teal-bg); color:#137a6e}
+  .tag.t2{background:var(--orange-bg); color:#b55a1f}
+  .tag.t3{background:var(--navy-bg); color:var(--ink)}
+
+  section{margin-top:40px}
+  h2.sec{font-size:20px; padding-left:12px; border-left:4px solid var(--teal)}
+  .sec-note{margin-top:6px; font-size:13px; color:var(--sub)}
+
+  /* compare table */
+  .table-box{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  table{width:100%; border-collapse:collapse; table-layout:fixed}
+  thead th{
+    padding:12px 6px; font-size:14px; font-weight:700; text-align:center; vertical-align:middle;
+    border-bottom:1px solid var(--line); line-height:1.35;
+  }
+  thead th.rec{background:var(--teal-bg)}
+  thead th small{display:block; font-size:11px; font-weight:700; color:var(--teal); margin-top:2px}
+  tr.item th{
+    text-align:left; font-size:12px; font-weight:700; color:var(--sub); letter-spacing:.04em;
+    background:var(--bg); padding:6px 12px; border-top:1px solid var(--line);
+  }
+  tbody td{
+    padding:10px 6px; text-align:center; vertical-align:middle; font-size:14px; line-height:1.5;
+    overflow-wrap:anywhere;
+  }
+  tbody td.rec{background:#f4fbfa}
+  td .big{font-size:17px; font-weight:700}
+  td .s{display:block; font-size:11.5px; color:var(--sub)}
+  .good{color:#137a6e; font-weight:700}
+  .warn{color:#c2491f; font-weight:700}
+
+  /* provider cards */
+  .cards{margin-top:14px; display:grid; gap:14px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px}
+  .card.rec{border:2px solid var(--teal)}
+  .card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .card h3{font-size:18px}
+  .badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    height:24px; padding:0 10px; border-radius:12px; line-height:1; font-size:12px; font-weight:700;
+  }
+  .badge.b1{background:var(--teal); color:#fff}
+  .badge.b2{background:var(--orange-bg); color:#b55a1f}
+  .badge.b3{background:var(--navy-bg); color:var(--ink)}
+  .price{margin-top:8px; font-size:14px; color:var(--sub)}
+  .price strong{font-size:24px; color:var(--ink)}
+  .card dl{margin:12px 0 0; display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:14.5px; line-height:1.6}
+  .card dt{color:var(--sub); white-space:nowrap}
+  .card dd{margin:0; min-width:0}
+  .pc{margin-top:12px; display:grid; gap:6px; font-size:14.5px; line-height:1.6}
+  .pc p{padding-left:1.4em; text-indent:-1.4em}
+  .pc .p::before{content:"＋ "; color:var(--teal); font-weight:700}
+  .pc .c::before{content:"－ "; color:var(--coral); font-weight:700}
+
+  /* reasons */
+  .reasons{margin:14px 0 0; padding:0; list-style:none; display:grid; gap:10px; counter-reset:r}
+  .reasons li{
+    counter-increment:r; position:relative; background:var(--card); border:1px solid var(--line);
+    border-radius:14px; padding:14px 14px 14px 56px; font-size:15px; line-height:1.65;
+  }
+  .reasons li::before{
+    content:counter(r); position:absolute; left:14px; top:14px;
+    width:28px; height:28px; border-radius:50%; background:var(--teal); color:#fff;
+    display:flex; align-items:center; justify-content:center; line-height:1;
+    font-size:14px; font-weight:700;
+  }
+  .reasons b{display:block; font-size:16px; margin-bottom:2px}
+
+  /* architecture */
+  .arch{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; display:grid; gap:10px}
+  .node{border-radius:12px; padding:12px 14px; font-size:14.5px; line-height:1.6}
+  .node b{display:block; font-size:15.5px}
+  .node.n1{background:var(--teal-bg)}
+  .node.n2{background:var(--orange-bg)}
+  .node.n3{background:var(--navy-bg)}
+  .arrow{text-align:center; color:var(--sub); font-size:13px; line-height:1.4}
+
+  /* checklist */
+  .check{margin:14px 0 0; padding:0; list-style:none; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden}
+  .check li{display:flex; gap:12px; align-items:flex-start; padding:12px 16px; border-top:1px solid var(--line); font-size:15px; line-height:1.6}
+  .check li:first-child{border-top:0}
+  .box{flex:0 0 auto; width:18px; height:18px; border:2px solid var(--teal); border-radius:4px; margin-top:3px}
+  .check small{display:block; font-size:13px; color:var(--sub)}
+
+  footer{margin-top:40px; font-size:12.5px; color:var(--sub); line-height:1.7}
+
+  @media (max-width:420px){
+    body{font-size:15px}
+    .wrap{padding:0 12px 48px}
+    thead th{font-size:12.5px; padding:10px 3px}
+    tbody td{font-size:12.5px; padding:9px 3px}
+    td .big{font-size:15px}
+    td .s{font-size:10.5px}
+    .card{padding:16px 14px}
+    .card dl{grid-template-columns:1fr; gap:0}
+    .card dt{margin-top:6px; font-size:12.5px}
+    .reasons li{padding-left:50px}
+    .reasons li::before{left:12px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="hero-img"><img src="hero.png" alt="3台のサーバーラックと雲のイラスト" width="1240" height="827"></div>
+    <span class="eyebrow">だんどりー 本番環境の置き場所</span>
+    <h1>顧客用の本番クラウド、3社比較</h1>
+    <p class="lead">4GBクラスのVPSを東京リージョン前提で比べました。判断軸はコスパ（月額・バックアップ込みの総額）と、止まったときに戻せるかどうか。</p>
+
+    <div class="verdict">
+      <span class="verdict-label">推奨</span>
+      <h2>ConoHa VPS 4GB（東京）</h2>
+      <p class="verdict-price num"><strong>2,552</strong>円／月（本体2,189円＋自動バックアップ363円）</p>
+      <ul class="stack">
+        <li><span class="tag t1">本番</span><span>ConoHa VPS 4GB。自動バックアップで30世代まで戻せる</span></li>
+        <li><span class="tag t2">退避</span><span>Cloudflare R2 へ日次でDB・ファイルを退避（事業者の外にもう1つ）</span></li>
+        <li><span class="tag t3">開発</span><span>mini は開発・検証用。顧客データの本番は置かない</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="sec">比較表</h2>
+    <p class="sec-note">いずれも4GBプラン・調査時点の月額。税込/税抜とキャンペーン有無は契約画面で再確認。</p>
+    <div class="table-box">
+      <table>
+        <colgroup><col><col><col></colgroup>
+        <thead>
+          <tr>
+            <th class="rec">ConoHa<small>推奨</small></th>
+            <th>XServer</th>
+            <th>さくら</th>
+          </tr>
+        </thead>
+        <tbody class="num">
+          <tr class="item"><th colspan="3">月額（バックアップ込み）</th></tr>
+          <tr>
+            <td class="rec"><span class="big">2,552円</span><span class="s">本体2,189＋BK363</span></td>
+            <td><span class="big">2,480円</span><span class="s">BK込み（要確認）</span></td>
+            <td><span class="big">3,960円</span><span class="s">BKは自前</span></td>
+          </tr>
+          <tr class="item"><th colspan="3">年額の目安</th></tr>
+          <tr>
+            <td class="rec">30,624円</td>
+            <td>29,760円</td>
+            <td>47,520円</td>
+          </tr>
+          <tr class="item"><th colspan="3">CPU / ストレージ</th></tr>
+          <tr>
+            <td class="rec">4コア<span class="s">SSD 100GB</span></td>
+            <td><span class="warn">要確認</span><span class="s">公式で確認</span></td>
+            <td>4コア<span class="s">SSD 200GB</span></td>
+          </tr>
+          <tr class="item"><th colspan="3">バックアップ</th></tr>
+          <tr>
+            <td class="rec"><span class="good">1日1回</span><span class="s">最大30世代</span></td>
+            <td>日次<span class="s">最大7日</span></td>
+            <td><span class="warn">なし</span><span class="s">自分で退避</span></td>
+          </tr>
+          <tr class="item"><th colspan="3">転送量</th></tr>
+          <tr>
+            <td class="rec"><span class="good">課金なし</span></td>
+            <td>国内<span class="s">詳細要確認</span></td>
+            <td>—<span class="s">要確認</span></td>
+          </tr>
+          <tr class="item"><th colspan="3">契約のしばり・強み</th></tr>
+          <tr>
+            <td class="rec">1か月まとめ</td>
+            <td>日本語<span class="s">サポート強い</span></td>
+            <td><span class="warn">最低3か月</span><span class="s">容量が大きい</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">各社カード</h2>
+    <div class="cards">
+
+      <article class="card rec">
+        <div class="card-head"><h3>ConoHa VPS 4GB（東京）</h3><span class="badge b1">推奨</span></div>
+        <p class="price num"><strong>2,552</strong>円／月（年 約30,624円）</p>
+        <dl>
+          <dt>料金の内訳</dt><dd>本体 2,189円（1か月まとめ払い）＋自動バックアップ 363円</dd>
+          <dt>仕様</dt><dd>4コア・SSD 100GB・転送量課金なし</dd>
+          <dt>バックアップ</dt><dd>1日1回、最大30世代</dd>
+        </dl>
+        <div class="pc">
+          <p class="p">バックアップ込みでも2,500円台。30世代あれば「数日前に壊れていた」にも気づいてから戻せる</p>
+          <p class="p">転送課金なしで、顧客が増えても請求が読める</p>
+          <p class="c">SSDは100GB。写真など大きなファイルは R2 側に逃がす設計にする</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>XServer VPS クラウド 4GB</h3><span class="badge b2">次点</span></div>
+        <p class="price num"><strong>2,480</strong>円／月（年 約29,760円）</p>
+        <dl>
+          <dt>拠点</dt><dd>国内</dd>
+          <dt>仕様</dt><dd>要確認（CPU・SSD容量・転送量を公式で確認）</dd>
+          <dt>バックアップ</dt><dd>日次、最大7日</dd>
+        </dl>
+        <div class="pc">
+          <p class="p">月額は3社で最安。日本語サポートが強く、困ったときに聞きやすい</p>
+          <p class="c">戻せるのは最大7日前まで。気づくのが遅れると間に合わない</p>
+          <p class="c">仕様が未確認。契約前に4GBプランの中身を確かめる必要あり</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>さくらのVPS 4G（東京）</h3><span class="badge b3">見送り</span></div>
+        <p class="price num"><strong>3,960</strong>円／月（年 約47,520円）</p>
+        <dl>
+          <dt>仕様</dt><dd>4コア・SSD 200GB</dd>
+          <dt>バックアップ</dt><dd>標準の自動バックアップなし（自分で退避）</dd>
+          <dt>契約</dt><dd>最低3か月（初回 11,880円〜）</dd>
+        </dl>
+        <div class="pc">
+          <p class="p">SSD 200GBで容量に余裕がある。老舗で安定</p>
+          <p class="c">ConoHaより月1,400円以上高く、しかもバックアップは自前</p>
+          <p class="c">最低3か月しばりで、試して合わなければ乗り換え、がしにくい</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">ConoHa を推す理由</h2>
+    <ol class="reasons">
+      <li><b>「戻せる」込みの値段でいちばん得</b>XServer との差は月72円。その72円で、戻せる範囲が7日→30世代に広がる。顧客データを預かる本番では、この差が効く。</li>
+      <li><b>仕様がはっきりしている</b>4コア・SSD 100GB・転送課金なしまで確認済み。XServer は仕様が未確認のまま契約することになる。</li>
+      <li><b>請求が読める</b>転送量で請求が膨らまない。1か月まとめ払いで、さくらのような3か月しばりもない。</li>
+      <li><b>二重のバックアップが安く組める</b>ConoHa の自動バックアップ（事業者内）＋R2 への日次退避（事業者外）。ConoHa 側に障害が出てもデータは手元に残る。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 class="sec">推奨構成</h2>
+    <div class="arch">
+      <div class="node n1"><b>本番：ConoHa VPS 4GB（東京）</b>顧客が使うだんどりー本体とDB。自動バックアップ（1日1回・30世代）をオン。</div>
+      <p class="arrow">▼ 毎日1回、DBダンプとアップロードファイルを送る</p>
+      <div class="node n2"><b>退避：Cloudflare R2</b>事業者の外に置く2つ目のバックアップ。保存量が少ないうちは無料枠内に収まる見込み（要確認）。</div>
+      <p class="arrow">▲ 本番とは切り離し</p>
+      <div class="node n3"><b>開発：mini</b>新機能の開発・検証用。顧客の本番データは置かず、公開もしない。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">契約前の確認</h2>
+    <ul class="check">
+      <li><span class="box"></span><span>リージョンが「東京」になっているか<small>申し込み画面の初期値のまま進めない</small></span></li>
+      <li><span class="box"></span><span>4GBプランを「1か月まとめ」で選んでいるか<small>時間課金・長期割引と価格が違う。2,189円になっているか</small></span></li>
+      <li><span class="box"></span><span>自動バックアップ（363円）をオンにしたか<small>オプション扱い。付け忘れると戻せない</small></span></li>
+      <li><span class="box"></span><span>表示価格が税込か税抜か<small>このページの金額は調査時点の値</small></span></li>
+      <li><span class="box"></span><span>自動更新と支払い方法<small>カード期限切れで止まらないように</small></span></li>
+      <li><span class="box"></span><span>Cloudflare R2 のバケットとアクセスキーを用意<small>日次退避のスクリプトから使う。無料枠と料金を確認</small></span></li>
+      <li><span class="box"></span><span>バックアップから実際に戻せるか、一度試す<small>本番公開前に復元テストまでやって完了</small></span></li>
+    </ul>
+  </section>
+
+  <footer>
+    料金・仕様は2026年12月時点の調査値です。キャンペーンや改定で変わるため、契約時に各社の公式ページで最終確認してください。
+  </footer>
+
+</main>
+</body>
+</html>
