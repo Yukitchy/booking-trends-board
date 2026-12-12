@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FB週刊ラインナップ画像 サムネ入り5案</title>
+<meta property="og:title" content="FB週刊ラインナップ画像 サムネ入り5案">
+<meta property="og:description" content="番組サムネ入りの今週のラインナップ一枚画像、配置違い5案。リンクはコメント欄へ。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/fb-weekly-lineup-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/fb-weekly-lineup-5/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F1EFEA;color:#1A1A1A;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+header{padding:28px 20px 8px;max-width:1100px;margin:0 auto}
+.kicker{color:#D63A2F;font-weight:800;letter-spacing:.08em;font-size:13px}
+h1{font-size:clamp(24px,5vw,40px);margin:6px 0 8px;line-height:1.2}
+.lead{color:#5C564A;line-height:1.7;margin:0 0 4px}
+.grid{max-width:1100px;margin:0 auto;padding:16px 20px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{background:#fff;border:2px solid #1A1A1A;border-radius:18px;padding:16px}
+.card.rec{outline:4px solid #D63A2F;outline-offset:-4px}
+.num{display:inline-block;background:#1A1A1A;color:#fff;font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px}
+.rec .num{background:#D63A2F}
+h2{font-size:20px;margin:10px 0 6px}
+p{color:#5C564A;line-height:1.65;margin:0 0 12px;font-size:15px}
+.card img{width:100%;height:auto;display:block;border:1px solid #E4DCCB;border-radius:10px;cursor:zoom-in}
+.card.zoom{grid-column:1/-1}
+.card.zoom img{cursor:zoom-out;max-width:640px;margin:0 auto}
+.hint{font-size:13px;color:#8A8272;margin-top:8px}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:#5C564A;line-height:1.7;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">YUUKI PODCAST WEEKLY</div>
+<h1>FB週刊ラインナップ画像 サムネ入り5案</h1>
+<p class="lead">文字だけじゃなく番組サムネを入れた「今週のラインナップ」一枚画像（1080×1350）。見本は12/13〜12/20公開分の5回。各回のリンクはコメント欄へ貼る前提。画像タップで拡大。</p>
+</header>
+<main class="grid">
+<section class="card rec"><span class="num">1 おすすめ</span><h2>左サムネ列リスト</h2><p>各回の左に番組サムネ、右に日付チップ＋番組名＋タイトル。毎週の中身が変わっても同じ形で回せる一番事故の少ない型。</p><img src="plan1.png" alt="案1 左サムネ列リスト"><div class="hint">タップで拡大</div></section>
+<section class="card"><span class="num">2</span><h2>曜日タイムライン</h2><p>左に曜日サークルと縦線、右端にサムネ。「何曜日に何が出るか」が一目で分かる。曜日固定編成と相性がいい。</p><img src="plan2.png" alt="案2 曜日タイムライン"><div class="hint">タップで拡大</div></section>
+<section class="card"><span class="num">3</span><h2>カードグリッド</h2><p>1回目を大きく、残りを2×2カードで。サムネが一番大きく見えて、フィードで目を引く。</p><img src="plan3.png" alt="案3 カードグリッド"><div class="hint">タップで拡大</div></section>
+<section class="card"><span class="num">4</span><h2>サムネ帯ヒーロー</h2><p>上部に番組サムネを帯で並べてから一覧へ。番組の顔ぶれが先に伝わる雑誌表紙っぽい配置。</p><img src="plan4.png" alt="案4 サムネ帯ヒーロー"><div class="hint">タップで拡大</div></section>
+<section class="card"><span class="num">5</span><h2>黒地ポラロイド</h2><p>黒地にサムネをポラロイド風に傾けて貼り、下はシンプルな一覧。一番ポスター感が強い。</p><img src="plan5.png" alt="案5 黒地ポラロイド"><div class="hint">タップで拡大</div></section>
+</main>
+<footer>サムネは各番組の実物カバー（体験ツアーガイド／みんらじ／メンタルよわよわ／厚木トーク）。選んだ案をテンプレ化して、毎週 lineup を差し替えるだけで同じ見た目の画像を生成する形にする。</footer>
+<script>
+document.querySelectorAll('.card img').forEach(function(img){
+  img.addEventListener('click',function(){ img.closest('.card').classList.toggle('zoom'); });
+});
+</script>
+</body>
+</html>
