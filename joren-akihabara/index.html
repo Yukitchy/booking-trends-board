@@ -16,6 +16,8 @@ header:before{content:"";position:absolute;inset:auto -40px -70px auto;width:240
 .top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.top img{width:54px;height:54px;object-fit:contain;background:#f6f1e4;border-radius:14px;padding:4px}
 .brand{font-family:Georgia,"Hiragino Mincho ProN",serif;font-size:30px;letter-spacing:.14em;line-height:1}.brand small{display:block;font-family:inherit;font-size:10px;letter-spacing:.28em;margin-top:6px;color:#c9cdea}
 .area{margin-left:auto;border:1px solid #5b67a8;color:#fff;background:transparent;border-radius:999px;padding:8px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+#heroBlock{display:none}body[data-view="shops"] #heroBlock{display:block}
+body:not([data-view="shops"]) header{padding-bottom:14px}
 .hero{position:relative;z-index:1;padding:26px 2px 20px}.hero h1{font-family:Georgia,"Hiragino Mincho ProN",serif;font-size:clamp(34px,8vw,64px);line-height:1.02;margin:0;max-width:760px}
 .hero h1 em{color:#e8b64c;font-style:normal}.hero p{color:#d7dbf2;font-size:16px;line-height:1.55;max-width:620px}
 .rule{display:inline-flex;gap:8px;flex-wrap:wrap}.rule span{border:1px solid #5b67a8;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700}
@@ -70,10 +72,11 @@ dialog::backdrop{background:rgba(10,14,40,.72)}.showcard{padding:34px 26px;text-
 .showcard .big{font-size:clamp(30px,8vw,46px);font-weight:900;line-height:1.45}.showcard p{color:#c9cdea;line-height:1.6}
 .showcard button{background:#e8b64c;border:0;border-radius:999px;padding:12px 22px;font-weight:900;font-size:16px}
 footer{max-width:1120px;margin:auto;padding:0 16px 34px;color:#7a7f96;font-size:13px;line-height:1.7}
-</style></head><body>
+</style></head><body data-view="shops">
 <header>
  <div class="top"><img src="img/logo-white.png" alt="JOREN logo"><div class="brand">JOREN<small>LOCAL REGULARS ONLY</small></div>
  <button class="area" type="button">AKIHABARA ▾</button></div>
+ <div id="heroBlock">
  <div class="hero"><h1>Where Tokyo <em>regulars</em> eat.</h1>
  <p>No tourist queues. Just the counters locals return to — picked by the language of their reviews, not by hype.</p>
  <div class="rule"><span>ENGLISH REVIEWS ≤ 20%</span><span>100+ REVIEWS</span><span>CHECKED BY HAND</span></div></div>
@@ -81,6 +84,7 @@ footer{max-width:1120px;margin:auto;padding:0 16px 34px;color:#7a7f96;font-size:
   <div class="ph" data-kanji="蕎"><small>SHOP PHOTO · COMING</small><b>Soba counters<br>since forever</b></div>
   <div class="ph" data-kanji="麺"><small>SHOP PHOTO · COMING</small><b>Ramen,<br>no queue theatre</b></div>
   <div class="ph" data-kanji="酒"><small>SHOP PHOTO · COMING</small><b>Izakaya<br>after dark</b></div>
+ </div>
  </div>
 </header>
 
@@ -225,9 +229,10 @@ document.addEventListener("click",e=>{
  const pin=e.target.closest("[data-pin]");if(pin){selectPin(+pin.dataset.pin)}
 });
 function showView(v){
+ document.body.dataset.view=v;
  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="view-"+v));
  document.querySelectorAll(".bottom button").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
- window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo({top:0,left:0,behavior:"instant"});
 }
 function selectPin(i){
  document.querySelectorAll(".pin").forEach((p,j)=>p.classList.toggle("sel",i===j));
