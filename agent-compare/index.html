@@ -1,0 +1,67 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エージェント比較図</title>
+<meta property="og:title" content="エージェント比較図 Duet Claude Muse Neon Codex">
+<meta property="og:description" content="できること・できないことを一目で">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/agent-compare/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/agent-compare/">
+<link rel="icon" href="og.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f1efea;color:#111827}
+header{background:#111827;color:#fff;padding:28px 18px}h1{margin:0;font-size:clamp(22px,6vw,40px);white-space:nowrap}header p{color:#d1d5db;margin:8px 0 0}
+main{max-width:980px;margin:auto;padding:18px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.card{background:#fff;border:3px solid #111827;border-radius:14px;padding:12px;text-align:center}
+.card b{display:block;font-size:18px}.card span{font-size:12px;color:#4b5563}
+.duet{border-color:#7c3aed}.Muse{border-color:#dc2626}.muse{border-color:#2563eb}.neon{border-color:#059669}.codex{border-color:#d97706}
+h2{margin:28px 0 10px}
+.wrap{overflow-x:auto;background:#fff;border:2px solid #111827;border-radius:14px}
+table{border-collapse:collapse;min-width:760px;width:100%;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid #e5e7eb;text-align:center}th{background:#111827;color:#fff}td:first-child,th:first-child{text-align:left;font-weight:700}
+.y{color:#059669;font-weight:800}.n{color:#dc2626;font-weight:800}.m{color:#d97706;font-weight:800}
+.note{background:#fff7ed;border-left:6px solid #f59e0b;padding:14px;border-radius:10px;line-height:1.7}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rule div{background:#fff;border-radius:14px;padding:16px;border:2px solid #111827}
+@media(max-width:640px){.flow{grid-template-columns:1fr 1fr}.rule{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>エージェント比較図</h1><p>Duetでできないこと、Claudeでできることを一目で</p></header>
+<main>
+<div class="flow">
+<div class="card duet"><b>Duet</b><span>大量ドラフト工場</span></div>
+<div class="card Muse"><b>Claude</b><span>mini・VMで実作業</span></div>
+<div class="card muse"><b>Muse</b><span>司令塔・判断・報告</span></div>
+<div class="card neon"><b>Neon</b><span>大量読み・画像生成</span></div>
+<div class="card codex"><b>Codex</b><span>実装・検証の別枠</span></div>
+</div>
+
+<div class="note"><b>一番大事な違い</b><br>Duetはクラウドの作業部屋で文章や調査を作るだけ。ユウキのMacやファイルには触れない。<br>Claudeサブスクはmini・VMの中で動くので、実ファイルを直してpushまでできる。</div>
+
+<h2>できること表</h2>
+<div class="wrap"><table>
+<tr><th>作業</th><th>Duet</th><th>Claude</th><th>Muse</th><th>Neon</th><th>Codex</th></tr>
+<tr><td>調査・ドラフト量産</td><td class="y">◎ 得意</td><td class="y">○</td><td class="y">○</td><td class="y">◎ 大量読み</td><td class="y">○</td></tr>
+<tr><td>実ファイル編集</td><td class="n">×</td><td class="y">◎</td><td class="y">○</td><td class="n">×</td><td class="y">◎</td></tr>
+<tr><td>push・本番公開</td><td class="n">×</td><td class="y">◎</td><td class="y">○ 指示・確認</td><td class="n">×</td><td class="m">△ 経路次第</td></tr>
+<tr><td>ブラウザ操作</td><td class="n">×</td><td class="y">○ mini Chrome</td><td class="y">○ 専用ブラウザ</td><td class="n">×</td><td class="n">×</td></tr>
+<tr><td>メール・LINE送信</td><td class="n">×</td><td class="m">△ 経路あり</td><td class="y">○ GO後</td><td class="n">×</td><td class="n">×</td></tr>
+<tr><td>画像生成</td><td class="m">△</td><td class="n">× 絵は苦手</td><td class="y">○</td><td class="y">◎ 第一選択</td><td class="n">×</td></tr>
+<tr><td>実機確認</td><td class="n">×</td><td class="y">○ mini実機</td><td class="m">△ 画面確認</td><td class="n">×</td><td class="n">×</td></tr>
+<tr><td>秘密情報の扱い</td><td class="n">渡さない</td><td class="m">ローカル内のみ</td><td class="m">最小限</td><td class="n">渡さない</td><td class="n">渡さない</td></tr>
+<tr><td>枠・コスト</td><td>週$500失効</td><td>週間枠</td><td>別枠</td><td>Google AI Pro</td><td>ChatGPT枠</td></tr>
+</table></div>
+
+<h2>使い分け</h2>
+<div class="rule">
+<div><b>文章を大量に作る</b><p>DuetとNeon。記事、教材、FAQ、営業文の下書き。</p></div>
+<div><b>実際に直して公開する</b><p>ClaudeとCodex。コード修正、push、本番確認。</p></div>
+<div><b>判断して報告する</b><p>Muse。何をやるか決め、結果を裏取りしてユウキへ出す。</p></div>
+<div><b>絵を作る</b><p>Neon第一選択。ロゴ、イラスト、アイコン、地図素材。</p></div>
+</div>
+
+<h2>例</h2>
+<div class="note">
+記事100本の下書き → Duet<br>
+その記事をサイトに入れてpush → Claude<br>
+公開してよいか判断 → ユウキとMuse<br>
+記事の絵 → Neon<br>
+コードの検証 → Codex
+</div>
+</main></body></html>
