@@ -1,0 +1,110 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>よみきき 曜日アイコン5案</title>
+<meta property="og:title" content="よみきき 曜日アイコン5案">
+<meta property="og:description" content="サムネのチェック逆側に付ける月丸・金丸の見せ方5案。タップで試せるモック入り">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/yomikiki-weekday-icon-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/yomikiki-weekday-icon-5/">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f1ea;color:#171717}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 64px}
+h1{font-size:26px;margin:6px 0 8px;white-space:nowrap;letter-spacing:-.02em}
+@media(max-width:430px){h1{font-size:21px}.wrap{padding:18px 12px 56px}}
+.sub{color:#555;line-height:1.75;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.legend span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #e0dcd2;border-radius:999px;padding:4px 10px 4px 4px;font-size:12px;font-weight:700}
+.legend i{width:20px;height:20px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;line-height:1}
+.note{background:#fff;border:1px solid #ddd;border-radius:14px;padding:13px 16px;line-height:1.75;margin:14px 0;font-size:14px}
+.card{background:#fff;border:2px solid #171717;border-radius:18px;padding:18px;margin:20px 0;box-shadow:5px 5px 0 #171717}
+@media(max-width:430px){.card{padding:14px 12px}}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#d92b2b;color:#fff;font-weight:800;vertical-align:middle;flex:none}
+h2{display:inline;font-size:19px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.tag{display:inline-block;background:#ffe9a8;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:10px 0 2px}
+.tag.rec{background:#171717;color:#ffd83d}
+/* 実物ナビ再現: 高さ64・サムネ40px・未対応バッジ右上-6px・非選択は薄い */
+.phone{background:#F7F5F3;border:2px solid #171717;border-radius:20px;padding:12px 12px 14px;margin:12px 0;overflow:hidden}
+.navline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 12px}
+.navline b{font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+.navline span{font-size:12px;color:#777;white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:13px;padding:8px 5px 4px;align-items:start}
+@media(max-width:430px){.strip{gap:11px}}
+.thumb{position:relative;border:0;background:none;padding:0;cursor:pointer;font-family:inherit}
+.art{position:relative;width:100%;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:24%;color:#fff;font-weight:800;font-size:11px;line-height:1.25;text-align:center;padding:9px 2px 2px;opacity:.62;overflow:hidden}
+@media(max-width:430px){.art{font-size:9px}}
+.thumb.on .art{opacity:1;box-shadow:0 0 0 2px #F7F5F3,0 0 0 4px #171717}
+.cnt{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#B02117;color:#fff;font-size:11px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;z-index:3}
+.wd{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;font-weight:800;line-height:1;color:#fff;background:var(--c)}
+/* 案1 左上重ね丸 */
+.v1 .wd{top:-6px;left:-6px;width:21px;height:21px;border-radius:50%;font-size:11px;box-shadow:0 0 0 2px #F7F5F3}
+@media(max-width:430px){.v1 .wd{width:19px;height:19px;font-size:10px;top:-6px;left:-6px}.cnt{top:-6px;right:-6px}}
+/* 案2 下端カラー帯 */
+.v2 .wd{left:0;right:0;bottom:0;height:34%;border-radius:0 0 10px 10px;font-size:10px;letter-spacing:.08em}
+.v2 .art{padding-bottom:36%}
+/* 案3 サムネ下ピル列 */
+.v3 .wd{position:static;margin:6px auto 0;width:24px;height:19px;border-radius:999px;font-size:11px}
+.v3 .thumb{display:flex;flex-direction:column;align-items:stretch}
+/* 案4 左端タブ柱 */
+.v4 .wd{left:0;top:0;bottom:0;width:34%;border-radius:10px 0 0 10px;font-size:12px}
+.v4 .art{padding-left:36%}
+/* 案5 色リング＋カレンダー角チップ */
+.v5 .art{box-shadow:0 0 0 3px var(--c)}
+.v5 .thumb.on .art{box-shadow:0 0 0 2px #F7F5F3,0 0 0 5px #171717,0 0 0 8px var(--c)}
+.v5 .wd{left:-5px;bottom:-5px;width:21px;height:21px;border-radius:6px;background:#fff;color:var(--c);border:2px solid var(--c);font-size:11px}
+.detail{margin:12px 2px 0;background:#fff;border:1px solid #e3e0d8;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6}
+.detail b{font-size:14px}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e0d8;border-radius:12px;padding:10px 12px;margin-top:8px}
+.row .ep{font-weight:800;font-size:13px;color:#999;flex:none}
+.row .main{flex:1;min-width:0}
+.row .ttl{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .meta{font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .meta .ok{color:#1d8a4e;font-weight:700}
+.check{flex:none;width:26px;height:26px;border-radius:50%;background:#1d8a4e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.dots{flex:none;color:#aaa;font-size:18px}
+.desc{line-height:1.75;color:#444;margin:10px 0 0;font-size:14px}
+.desc b{color:#171717}
+.foot{line-height:1.8;color:#555;font-size:14px;margin-top:24px}
+</style></head><body><div class="wrap">
+<h1>よみきき 曜日アイコン5案</h1>
+<p class="sub">上部サムネ列の、未対応バッジ（右上）の逆側に曜日を付ける見せ方やぁん。全案タップで番組を切り替えて試せる。サムネ絵は実物差し替え前提の色タイルで代用しとる。</p>
+<div class="legend" id="legend"></div>
+<div class="note"><b>実物の前提</b>：サムネ40px・角丸10px・未対応バッジは右上に重なる赤丸・選んでない番組は薄表示。曜日色は全案共通で、薄表示でも曜日だけは濃いまま残す想定。</div>
+<div id="cards"></div>
+<p class="foot">番号で選んでやぁん。色の割り当てだけ変えたい場合も番号＋一言でOKやぁん。</p>
+</div>
+<script>
+const SHOWS=[
+ {d:"月",name:"アキバなう",short:"アキバ",c:"#3B5BDB",art:"linear-gradient(135deg,#5f7adb,#2b3a8f)",n:2},
+ {d:"火",name:"素人AIラジオ",short:"素人AI",c:"#E03131",art:"linear-gradient(135deg,#e8590c,#a61e4d)",n:1},
+ {d:"水",name:"みんらじ",short:"みんらじ",c:"#0B7285",art:"linear-gradient(135deg,#15aabf,#0b5563)",n:0},
+ {d:"木",name:"体験ツアーガイドラジオ",short:"体験",c:"#2F9E44",art:"linear-gradient(135deg,#51cf66,#1e6b34)",n:0},
+ {d:"金",name:"メンタルよわよわラジオ",short:"よわよわ",c:"#E67700",art:"linear-gradient(135deg,#fab005,#b25e09)",n:2},
+ {d:"土",name:"厚木トーク",short:"厚木",c:"#1971C2",art:"linear-gradient(135deg,#4dabf7,#144a7a)",n:0},
+ {d:"日",name:"愛の猫パンチ",short:"猫パン",c:"#C2255C",art:"linear-gradient(135deg,#f783ac,#862e4d)",n:0},
+];
+const PLANS=[
+ {cls:"v1",title:"左上重ね丸",tag:"おすすめ・指示どおり",desc:"<b>分かりやすさ◎</b>：バッジと左右対称で、月丸・金丸が一目。サムネ絵もほぼ隠れない。<b>弱点</b>：丸が2つ並ぶので小さい画面では少し賑やか。",wd:s=>s.d},
+ {cls:"v2",title:"下端カラー帯",tag:"一番読みやすい",desc:"<b>分かりやすさ◎</b>：「月曜」と帯で読めるし、色面が大きくて遠目でも判別できる（REFERO系のラベル帯）。<b>弱点</b>：サムネ絵の下3割が隠れる。",wd:s=>s.d+"曜"},
+ {cls:"v3",title:"サムネ下ピル列",tag:"絵を一切隠さない",desc:"<b>分かりやすさ○</b>：カレンダーの曜日行みたいに整列して、絵は無傷。<b>弱点</b>：ナビが縦に約25px伸びる。視線が上下に分かれる。",wd:s=>s.d},
+ {cls:"v4",title:"左端タブ柱",tag:"本の背表紙風",desc:"<b>分かりやすさ○</b>：左の色柱が並ぶと編成表みたいで、色の列が効く。<b>弱点</b>：絵の左3割が隠れ、番組名タイルが狭くなる。",wd:s=>s.d},
+ {cls:"v5",title:"色リング＋角チップ",tag:"色で覚える人向け",desc:"<b>分かりやすさ○</b>：リングの色＋左下の白チップで二重に分かる。カレンダー付箋風。<b>弱点</b>：選択中の黒リングと色リングが重なって一番賑やか。",wd:s=>s.d},
+];
+document.getElementById("legend").innerHTML=SHOWS.map(s=>`<span><i style="background:${s.c}">${s.d}</i>${s.name}</span>`).join("");
+document.getElementById("cards").innerHTML=PLANS.map((p,pi)=>`
+<section class="card"><span class="num">${pi+1}</span><h2>${p.title}</h2><br><span class="tag${pi===0?" rec":""}">${p.tag}</span>
+<div class="phone ${p.cls}" data-plan="${pi}">
+ <div class="navline"><b>ヨミキキ</b><span>未対応 5本</span></div>
+ <div class="strip">${SHOWS.map((s,i)=>`<button class="thumb${i===3?" on":""}" data-i="${i}" style="--c:${s.c}" aria-label="${s.d}曜 ${s.name}"><span class="art" style="background:${s.art}">${s.short}</span><span class="wd">${p.wd(s)}</span>${s.n?`<span class="cnt">${s.n}</span>`:""}</button>`).join("")}</div>
+ <div class="detail"></div>
+ <div class="row"><span class="ep">#154</span><div class="main"><div class="ttl">大学生ガイドがインスタ8ヶ月でフォロワー3万人超</div><div class="meta"><span class="ok">受付済み</span> · 木曜 06:00 · 24:46</div></div><span class="check">✓</span><span class="dots">⋯</span></div>
+</div>
+<p class="desc">${p.desc}</p></section>`).join("");
+document.querySelectorAll(".phone").forEach(phone=>{
+ const detail=phone.querySelector(".detail");
+ const show=i=>{const s=SHOWS[i];detail.innerHTML=`<b style="color:${s.c}">${s.d}曜</b> <b>${s.name}</b> · ${s.n?`未対応 ${s.n}本`:"未対応なし"}`;};
+ show(3);
+ phone.querySelectorAll(".thumb").forEach(t=>t.addEventListener("click",()=>{
+   phone.querySelectorAll(".thumb").forEach(x=>x.classList.remove("on"));
+   t.classList.add("on");show(+t.dataset.i);
+ }));
+});
+</script></body></html>
