@@ -23,6 +23,16 @@ input,select,textarea{width:100%;padding:11px;border:2px solid #c9d2dc;border-ra
 .tag.exp{background:#FFE3E3}.small{font-size:13px;color:#5a6a7a;line-height:1.6}
 .check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #eef1f4;font-size:15px}
 .check input{width:22px;height:22px;flex:none;margin-top:1px}
+.freebox{display:flex;gap:8px;align-items:stretch}.freebox textarea{flex:1;min-width:0;resize:vertical}
+.mic{flex:none;width:58px;border:2px solid #1d2733;border-radius:12px;background:#E7F5FF;font-size:24px;cursor:pointer}
+.mic.rec{background:#E03131;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.voice-note{font-size:13px;color:#5a6a7a;line-height:1.6;margin:8px 0 0}
+.chat{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.bubble{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.bubble.bot{background:#E7F5FF;border:2px solid #0B7285;align-self:flex-start;border-bottom-left-radius:4px}
+.bubble.user{background:#1d2733;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.nextsteps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #1d2733;display:flex;z-index:9}
 nav button{flex:1;background:none;border:0;padding:10px 2px 12px;font-size:13px;font-weight:800;color:#5a6a7a;cursor:pointer}
 nav button.on{color:#0B7285}nav .ic{display:block;font-size:20px}
@@ -37,6 +47,20 @@ section{display:none}section.on{display:block}
 <p class="small">当てはまるものがあれば、薬探しより先に受診や相談を優先。</p>
 <div id="redflags"></div>
 <div id="redflag-result"></div></div>
+
+<div class="card"><h2>自由に書いて相談</h2>
+<p class="small">症状を文章で書くか、音声で話してください。読み取れた症状を下のボタンへ反映して、手持ちの候補と注意点を出します。病名や「これを飲め」は断定しません。</p>
+<div class="freebox"><textarea id="free-text" rows="3" placeholder="例：昨日の夜から鼻水が止まらなくて、くしゃみも出ます。熱はありません。このあと運転します。"></textarea><button type="button" class="mic" id="mic-btn" onclick="toggleVoice()" aria-label="音声入力">🎙</button></div>
+<p class="voice-note" id="voice-note"></p>
+<button class="btn" onclick="thinkFree()">この文章で考えてもらう</button>
+<div class="chat" id="chat"><div class="bubble bot">こんにちは。症状を文章か音声で教えてください。手持ちの薬に候補があれば提示し、無ければ薬局で買う・オンライン診療・病院の次の一手まで案内します。</div></div>
+<div id="free-result"></div>
+<div class="nextsteps" id="nextsteps" style="display:none">
+<button type="button" class="chip" onclick="nextStep('buy')">薬局で買う</button>
+<button type="button" class="chip" onclick="nextStep('online')">オンライン診療で頼む</button>
+<button type="button" class="chip" onclick="nextStep('hospital')">病院へ行く</button>
+</div>
+<div id="nextstep-out"></div></div>
 
 <div class="card"><h2>今、どう困ってる？</h2><div class="chips" id="symptoms"></div>
 <div class="card warn" style="box-shadow:none;margin:14px 0 0"><h2 style="font-size:15px">服用前の確認</h2><div id="checks"></div></div>
@@ -126,6 +150,78 @@ function makeMemo(){const s=document.getElementById("memo-symptom").value||[...s
 const h=document.getElementById("memo-history").value||"（未入力）";
 document.getElementById("memo-out").innerHTML=`<div class="card ok" style="box-shadow:none"><b>医師へ伝えるメモ</b><p class="small">症状：${s}<br>服用中の薬・持病・アレルギー：${h}<br>希望：以前効いた薬があるか相談したい。手持ち薬で足りるか、処方が要るか教えてほしい。</p></div>`;}
 function renderRecords(){document.getElementById("records").innerHTML=records.length?records.map(r=>`<div class="med"><b>${r.at}</b><p class="small">症状：${r.symptoms.join("・")}／候補：${r.cand.length?r.cand.join("、"):"なし"}</p></div>`).join(""):'<p class="small">まだ記録なし。候補を探すとここに残る。</p>';}
+
+const KEYWORDS={"鼻水":["鼻水","鼻が垂","鼻汁","ずるずる","ズルズル"],"鼻づまり":["鼻づまり","鼻詰まり","鼻が詰","鼻がつま","息がしにくい鼻"],"くしゃみ":["くしゃみ","クシャミ"],"のど":["のど","喉","咽頭"],"熱":["熱","発熱","微熱"],"頭痛":["頭痛","頭が痛","頭が重"],"咳":["咳","せき","痰"],"腹痛":["腹痛","お腹が痛","腹が痛","胃が痛","下痢"]};
+const RED_KEYWORDS=["息苦し","呼吸が苦","顔が腫","唇が腫","舌が腫","意識がぼんやり","ぼーっと","高熱","血が混","血便","吐血","強い痛み","激痛"];
+const CHECK_KEYWORDS=[["運転","このあと運転する"],["眠気","眠気が出ると困る"],["妊娠","妊娠中・授乳中"],["授乳","妊娠中・授乳中"],["お酒","お酒を飲んだ・飲む予定"],["飲酒","お酒を飲んだ・飲む予定"],["持病","持病がある"]];
+function thinkFree(){
+ const text=document.getElementById("free-text").value.trim();
+ const out=document.getElementById("free-result");
+ if(!text){out.innerHTML='<p class="small">文章を入力するか、音声で話してください。</p>';return;}
+ addBubble(text,"user");
+ const found=Object.keys(KEYWORDS).filter(k=>KEYWORDS[k].some(w=>text.includes(w)));
+ const reds=RED_KEYWORDS.filter(w=>text.includes(w));
+ // negation guard for fever: 熱はない/熱なし -> remove 熱 if only negated
+ let syms=found.slice();
+ if(/熱(は|が)?(ない|なし|ありません)/.test(text) && !/(熱があ|発熱|微熱)/.test(text)) syms=syms.filter(x=>x!=="熱");
+ selected=new Set(syms); chips(document.getElementById("symptoms"),selected);
+ // reflect checks
+ const hitChecks=new Set(CHECK_KEYWORDS.filter(([w])=>text.includes(w)).map(([,c])=>c));
+ document.querySelectorAll(".precheck").forEach(x=>{x.checked=hitChecks.has(x.value);});
+ let html="";
+ if(reds.length){
+   html+=`<div class="card danger" style="box-shadow:none"><b>受診・相談を優先してください。</b><p class="small">文章に「${reds.join("・")}」が含まれていました。薬探しより先に医療機関や救急相談へ。手持ち薬で様子見を決めないでください。</p></div>`;
+ }
+ html+=syms.length?`<p class="small">読み取れた症状：<b>${syms.join("・")}</b>（下のボタンへ反映済み。違うものはタップで直せます）</p>`
+   :'<p class="small">症状キーワードを読み取れませんでした。下のボタンから選ぶか、症状名を入れて書き直してください。</p>';
+ if(hitChecks.size)html+=`<p class="small">服用前の確認へ反映：${[...hitChecks].join("／")}</p>`;
+ out.innerHTML=html;
+ if(reds.length){
+   addBubble("受診・相談を優先してください。薬探しより先に医療機関や救急相談へどうぞ。","bot");
+   document.getElementById("result").innerHTML="";
+ } else if(syms.length){
+   search();
+   const hasCand=document.querySelector("#result .card.ok");
+   addBubble(hasCand?`手持ちの中に、${syms.join("・")}向けとして登録された候補がありました。下の候補と注意点を確認してください。合わなければ次の一手も選べます。`
+     :`手持ちの中に、${syms.join("・")}に合う候補は見つかりませんでした。次の一手を選んでください。薬局で買う、オンライン診療で頼む、病院へ行く、の3つを案内します。`,"bot");
+ } else {
+   addBubble("症状を読み取れませんでした。鼻水・熱・頭痛のように症状名を入れて、もう一度教えてください。下のボタンから選んでも大丈夫です。","bot");
+ }
+ document.getElementById("nextsteps").style.display="flex";
+ document.getElementById("memo-symptom").value=text;
+}
+
+function addBubble(text,who){const c=document.getElementById("chat");const d=document.createElement("div");d.className="bubble "+who;d.textContent=text;c.appendChild(d);d.scrollIntoView({behavior:"smooth",block:"nearest"});}
+function nextStep(kind){
+ const syms=[...selected].join("・")||"症状";
+ const memo=document.getElementById("free-text").value.trim();
+ const bodies={
+ buy:`薬局で買う場合（${syms}）\n・成分カテゴリの目安を薬剤師に伝え、飲み合わせ・持病・眠気・運転の可否を確認してください。\n・店員へ見せるメモ：「${memo||syms+"で困っています。手持ちに合う薬がありませんでした。"}」\n・用法用量は添付文書と薬剤師の説明が前提です。`,
+ online:`オンライン診療で頼む場合\n1. 症状メモを用意する（いつから・症状・熱の有無・服用中の薬・持病・アレルギー）。\n2. 診療サービスの予約画面で「鼻炎・風邪症状」等の診療科を選び、ビデオ診察を予約する。\n3. 診察で「以前効いた薬があるか相談したい」と伝え、処方可否は医師の判断に任せる。\n4. 処方されれば薬は配送（最短翌日が目安の例あり）。初診では処方を控える判断もあり得ます。`,
+ hospital:`病院へ行く場合\n・持ち物：保険証（マイナ保険証）、お薬手帳、服用中の薬の名前が分かるもの。\n・受付で伝える文：「${memo||syms+"の症状で受診したいです。"}」\n・息苦しさ・顔の腫れ・高熱・強い痛みがあるときは、予約より先に電話相談や救急相談を優先してください。`};
+ addBubble(bodies[kind],"bot");
+ document.getElementById("nextstep-out").innerHTML="";
+}
+let recog=null,recording=false;
+function voiceSupport(){return window.SpeechRecognition||window.webkitSpeechRecognition;}
+function initVoiceNote(){
+ const note=document.getElementById("voice-note"),btn=document.getElementById("mic-btn");
+ if(voiceSupport()){note.textContent="🎙を押して話すと、文章欄へ入ります。もう一度押すと止まります。";}
+ else{note.textContent="このブラウザは音声入力に未対応です。キーボードのマイクボタン（音声入力）を使うか、文章で入力してください。";btn.disabled=true;btn.style.opacity=".45";btn.title="音声入力に未対応";}
+}
+function toggleVoice(){
+ const SR=voiceSupport(); if(!SR){initVoiceNote();return;}
+ const btn=document.getElementById("mic-btn"),note=document.getElementById("voice-note"),ta=document.getElementById("free-text");
+ if(recording&&recog){recog.stop();return;}
+ recog=new SR(); recog.lang="ja-JP"; recog.interimResults=true; recog.continuous=false;
+ let base=ta.value?ta.value.replace(/\s+$/,"")+" ":"";
+ recog.onstart=()=>{recording=true;btn.classList.add("rec");btn.textContent="■";note.textContent="聞き取り中…話し終わったら■を押してください。";};
+ recog.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;ta.value=base+t;};
+ recog.onerror=e=>{note.textContent="音声入力でエラー（"+e.error+"）。マイク許可を確認するか、文章で入力してください。";};
+ recog.onend=()=>{recording=false;btn.classList.remove("rec");btn.textContent="🎙";if(ta.value.trim())note.textContent="入力できました。内容を確認して「この文章で考えてもらう」を押してください。";};
+ try{recog.start();}catch(err){note.textContent="音声入力を開始できませんでした。文章で入力してください。";}
+}
+initVoiceNote();
 chips(document.getElementById("symptoms"),selected);chips(document.getElementById("f-tags"),formTags);
 renderMeds();renderRecords();
 </script></body></html>
