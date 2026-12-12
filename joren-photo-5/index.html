@@ -1,0 +1,105 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JOREN 写真優先5案</title>
+<meta property="og:title" content="JOREN 写真優先5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/joren-photo-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/joren-photo-5/">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#0e1430;color:#f6f1e4;padding:28px 16px 60px}
+.wrap{max-width:1180px;margin:auto}h1{font-size:clamp(24px,4vw,40px);line-height:1.2;white-space:nowrap}
+.lead{margin:12px 0 8px;color:#cfd6f2;line-height:1.7;max-width:760px}
+.note{background:#1a2350;border:1px solid #33408a;border-radius:12px;padding:12px 16px;margin:14px 0 30px;font-size:14px;line-height:1.7;color:#dbe1ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:34px}
+.plan h2{font-size:20px;margin-bottom:6px}.plan .sub{color:#aeb9e8;font-size:14px;margin-bottom:14px;line-height:1.6}
+.rec{color:#ffb03a;font-weight:700}
+.phone{width:min(340px,100%);margin:auto;background:#f6f1e4;color:#16215a;border-radius:34px;overflow:hidden;position:relative;box-shadow:0 18px 50px rgba(0,0,0,.5);border:6px solid #05081c;padding-bottom:64px}
+.nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:#101736;color:#cfd6f2;display:flex;z-index:5}
+.nav div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px}
+.nav img{width:22px;height:22px;object-fit:contain;filter:invert(1) brightness(1.6)}
+.nav .on{color:#fff;font-weight:700}
+.badge{display:inline-flex;align-items:center;justify-content:center;background:#c1272d;color:#fff;font-weight:800;font-size:12px;letter-spacing:.04em;padding:5px 10px;border-radius:999px;line-height:1}
+.badge.q{background:transparent;border:1.5px dashed #fff;color:#fff}
+.card{margin:14px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(22,33,90,.14)}
+.card img.ph{width:100%;height:190px;object-fit:cover;display:block}
+.card .bd{padding:12px 14px}.card h3{font-size:17px}.card p{font-size:13px;color:#5a6285;margin-top:3px;line-height:1.5}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+img{display:block}
+/* 1 full hero */
+.p1 .hero{position:relative;height:430px}.p1 .hero>img{width:100%;height:100%;object-fit:cover}
+.p1 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,23,54,.45),transparent 35%,transparent 45%,rgba(16,23,54,.92))}
+.p1 .top{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.p1 .top img{height:40px}.p1 .cap{position:absolute;left:18px;right:18px;bottom:20px;color:#fff}
+.p1 .cap h3{font-family:Georgia,serif;font-size:32px;line-height:1.15;margin:10px 0 6px}
+.p1 .cap p{font-size:14px;color:#e6e9ff;line-height:1.55}
+/* 2 collage */
+.p2 .head{background:#16215a;color:#fff;padding:16px;display:flex;align-items:center;gap:12px}
+.p2 .head img{height:38px}.p2 .head b{letter-spacing:.18em}.p2 .head span{display:block;font-size:11px;color:#aeb9e8;letter-spacing:.08em}
+.p2 .col{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:150px 150px;gap:4px}
+.p2 .col img{width:100%;height:100%;object-fit:cover}.p2 .col img:first-child{grid-row:span 2}
+.p2 .ttl{padding:16px 16px 2px}.p2 .ttl h3{font-family:Georgia,serif;font-size:26px;line-height:1.2}
+/* 3 tall cards */
+.p3{background:#101736;color:#fff}.p3 .head{padding:18px 18px 6px;display:flex;justify-content:space-between;align-items:center}
+.p3 .head img{height:36px}.p3 .head h3{font-family:Georgia,serif;font-size:22px}
+.p3 .tall{margin:14px;border-radius:20px;overflow:hidden;position:relative;height:340px}
+.p3 .tall img{width:100%;height:100%;object-fit:cover}
+.p3 .tall .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 16px;background:linear-gradient(transparent,rgba(10,14,40,.94));color:#fff}
+.p3 .tall h4{font-size:21px;margin:8px 0 3px}.p3 .tall p{font-size:13px;color:#dbe1ff}
+/* 4 hanko */
+.p4 .head{background:#f6f1e4;padding:16px;display:flex;align-items:center;gap:12px;border-bottom:3px solid #16215a}
+.p4 .head img{height:40px}.p4 .head h3{font-size:19px;letter-spacing:.06em}
+.p4 .phwrap{position:relative}.p4 .card img.ph{height:220px}
+.hanko{position:absolute;right:12px;bottom:-16px;width:74px;height:74px;border-radius:50%;background:#c1272d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg);border:2.5px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.3);line-height:1.15}
+.hanko b{font-size:17px}.hanko span{font-size:10px;font-weight:800;letter-spacing:.05em}
+/* 5 magazine */
+.p5 .cover{position:relative;height:470px}.p5 .cover>img{width:100%;height:100%;object-fit:cover}
+.p5 .mast{position:absolute;top:0;left:0;right:0;padding:16px;background:linear-gradient(rgba(16,23,54,.75),transparent);color:#fff;text-align:center}
+.p5 .mast img{height:44px;margin:auto}.p5 .mast p{font-size:11px;letter-spacing:.32em;margin-top:6px}
+.p5 .cover .cap{position:absolute;left:18px;right:18px;bottom:18px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.p5 .cover h3{font-family:Georgia,serif;font-size:34px;line-height:1.12;margin:10px 0 6px}
+.p5 .strip{display:flex;gap:4px}.p5 .strip img{width:33.4%;height:96px;object-fit:cover}
+.foot{margin-top:36px;color:#aeb9e8;line-height:1.8;font-size:15px}
+</style></head><body><div class="wrap">
+<h1>JOREN 写真優先5案</h1>
+<p class="lead">案1の藍・紙色を土台に、実写真を試しに入れた状態で見比べる5案やぁん。大きな料理写真で「うまそう、行ってみたい」のワクワクを優先したやぁん。</p>
+<div class="note">写真は eatmap の既存ローカル素材から試しに投入したサンプルやぁん（神田まつやのそば等、被写体確認済み）。最終採用時は店の許可・ライセンス確認が要るやぁん。判定バッジ・下固定メニュー（Map／Shops／Manners／Saved）は全案維持やぁん。</div>
+<div class="grid">
+
+<section class="plan"><h2>1. 全面写真ヒーロー <span class="rec">おすすめ</span></h2><p class="sub">ラーメン全面＋藍グラデーション。開いた瞬間にシズル感が来る一番ワクワクする形。</p>
+<div class="phone p1"><div class="hero"><img src="img/ramen1.jpg" alt="ラーメン"><div class="shade"></div>
+<div class="top"><img src="img/logo-white.png" alt="JOREN"><span class="badge">LOCALS 87%</span></div>
+<div class="cap"><span class="badge">AKIHABARA · SOBA</span><h3>Where Tokyo<br>regulars eat.</h3><p>No tourist queues. Just the counters locals return to.</p></div></div>
+<div class="card"><img class="ph" src="img/soba.jpg" alt="そば"><div class="bd"><div class="row"><h3>Kanda Matsuya</h3><span class="badge">LOCALS 87%</span></div><p>Soba · Kanda · 参考通過（外国語率12.9%）</p></div></div>
+<div class="nav"><div><img src="img/icon-map.png">Map</div><div class="on"><img src="img/icon-shops.png">Shops</div><div><img src="img/icon-pick.png">Manners</div><div><img src="img/icon-about.png">Saved</div></div></div></section>
+
+<section class="plan"><h2>2. 写真コラージュ</h2><p class="sub">左大1枚＋右2枚のeatmap式コラージュ。店の空気と料理を一度に見せる。</p>
+<div class="phone p2"><div class="head"><img src="img/logo-white.png" alt="JOREN"><div><b>JOREN</b><span>LOCAL REGULARS ONLY</span></div></div>
+<div class="col"><img src="img/yakiniku.jpg" alt="焼肉"><img src="img/ramen2.jpg" alt="ラーメン"><img src="img/sushi.jpg" alt="寿司"></div>
+<div class="ttl"><h3>Tonight, eat like<br>a regular.</h3></div>
+<div class="card"><img class="ph" src="img/don.jpg" alt="丼"><div class="bd"><div class="row"><h3>Showa Shokudo</h3><span class="badge q" style="border-color:#16215a;color:#16215a">? UNDER REVIEW</span></div><p>Teishoku · Akihabara · 判定待ち・未確認</p></div></div>
+<div class="nav"><div><img src="img/icon-map.png">Map</div><div class="on"><img src="img/icon-shops.png">Shops</div><div><img src="img/icon-pick.png">Manners</div><div><img src="img/icon-about.png">Saved</div></div></div></section>
+
+<section class="plan"><h2>3. 縦長写真カード</h2><p class="sub">ダーク藍に縦長カードを積む。スクロールするたび料理が迫ってくる没入型。</p>
+<div class="phone p3"><div class="head"><img src="img/logo-white.png" alt="JOREN"><h3>Regulars' picks</h3></div>
+<div class="tall"><img src="img/soba2.jpg" alt="そば"><div class="cap"><span class="badge">LOCALS 90%</span><h4>Bondy Jimbocho</h4><p>Curry · Jimbocho · 参考通過（外国語率10.4%）</p></div></div>
+<div class="tall" style="height:260px"><img src="img/steak.jpg" alt="ステーキ"><div class="cap"><span class="badge q">? UNDER REVIEW</span><h4>Juke Steak</h4><p>Meat · Akihabara · 判定待ち・未確認</p></div></div>
+<div class="nav"><div><img src="img/icon-map.png">Map</div><div class="on"><img src="img/icon-shops.png">Shops</div><div><img src="img/icon-pick.png">Manners</div><div><img src="img/icon-about.png">Saved</div></div></div></section>
+
+<section class="plan"><h2>4. 写真＋判子バッジ</h2><p class="sub">紙色カードに大きな写真、朱の「常連認定」判子が記号。信頼と食欲の両立。</p>
+<div class="phone p4"><div class="head"><img src="img/logo.png" alt="JOREN"><h3>常連の店だけ。</h3></div>
+<div class="card"><div class="phwrap"><img class="ph" src="img/soba.jpg" alt="そば"><div class="hanko"><b>常連</b><span>認定 87%</span></div></div>
+<div class="bd"><h3>Kanda Matsuya</h3><p>Soba · Kanda · 参考通過（外国語率12.9%）</p></div></div>
+<div class="card"><div class="phwrap"><img class="ph" src="img/ramen2.jpg" alt="ラーメン"><div class="hanko" style="background:#5a6285"><b>判定</b><span>待ち ?</span></div></div>
+<div class="bd"><h3>Kikanbo Kanda</h3><p>Ramen · Kanda · 判定待ち・未確認</p></div></div>
+<div class="nav"><div><img src="img/icon-map.png">Map</div><div class="on"><img src="img/icon-shops.png">Shops</div><div><img src="img/icon-pick.png">Manners</div><div><img src="img/icon-about.png">Saved</div></div></div></section>
+
+<section class="plan"><h2>5. 雑誌表紙型</h2><p class="sub">表紙のような特大タイトル＋写真全面、下に写真ストリップ。読み物として強い。</p>
+<div class="phone p5"><div class="cover"><img src="img/night.jpg" alt="秋葉原の夜">
+<div class="mast"><img src="img/logo-white.png" alt="JOREN"><p>AKIHABARA ISSUE · No.01</p></div>
+<div class="cap"><span class="badge">LOCALS ONLY</span><h3>The regulars'<br>Akihabara.</h3><p>English reviews under 20%. Checked by hand.</p></div></div>
+<div class="strip"><img src="img/ramen1.jpg" alt=""><img src="img/yakiniku.jpg" alt=""><img src="img/sushi.jpg" alt=""></div>
+<div class="card"><img class="ph" src="img/don.jpg" alt="丼"><div class="bd"><div class="row"><h3>Showa Shokudo</h3><span class="badge q" style="border-color:#16215a;color:#16215a">? UNDER REVIEW</span></div><p>Teishoku · Akihabara · 判定待ち・未確認</p></div></div>
+<div class="nav"><div><img src="img/icon-map.png">Map</div><div class="on"><img src="img/icon-shops.png">Shops</div><div><img src="img/icon-pick.png">Manners</div><div><img src="img/icon-about.png">Saved</div></div></div></section>
+
+</div>
+<p class="foot">おすすめは案1全面写真ヒーローやぁん。開いた瞬間のワクワクが一番強くて、判定バッジも写真の上で読めるやぁん。案4判子バッジをカード側に組み合わせる形も強いやぁん。番号で選んでやぁん。組み合わせ指定もできるやぁん。</p>
+</div></body></html>
