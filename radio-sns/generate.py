@@ -2,13 +2,17 @@
 """ラジオSNSテンプレ生成（X=案2 3行要約カード／FB週刊=案3 一文ハイライト型）。
 
 episodes.json と shows.json を読んで out/ に出す。実投稿はしない。
-- out/x-<show>-<ep>.txt      X投稿文（1話ごと、公開当日朝）
+- out/x-<show>-<ep>.txt      Xメインポスト（Spotifyリンクのみ）
+- out/x-<show>-<ep>-reply.txt X返信ポスト（メインポストへぶら下げ、bunko読み物版リンクのみ）
 - out/x-card-<show>-<ep>.png X添付の3行要約カード（1200x675、左赤バー）
 - out/fb-weekly.txt          FB週刊まとめ本文（案3：一文ハイライト＋最下部にコメント案内。箇条書きなし）
 - out/fb-comments.txt        FBコメント欄へ1回ずつ貼るリンク文面（回ごとに1コメント）
 FBコメントのOGP仕様：1コメントにつきリンクプレビューは1つで、最初のリンクが採用される。
 そのため各コメントは必ず Spotify リンクを先、読み物版を後に置く（Spotifyのサムネイル優先）。
 全回を1コメントにまとめると先頭回のSpotifyしかプレビューにならないので、回ごとに分ける。
+XのOGP仕様：1ポストにつきリンクカードは1つ。メインにSpotifyとbunkoを両方入れると
+片方しかカードにならないため、メイン＝Spotifyのみ、返信＝bunkoのみに分離する。
+どちらにも画像を添付しない（画像添付するとリンクカードが出ない）。3行カードPNGは素材として生成するだけ。
 リンクが空欄の回は {{spotify_url}} のまま残るので、投稿前に未確定に気づける。
 """
 import json, os
@@ -34,12 +38,21 @@ def wrap(d, text, f, maxw):
     return lines
 
 def x_text(show, ep):
+    # メインポスト：Spotifyリンクのみ（SpotifyのOGPカードを出す）。bunkoは入れない。
     lines = [f"🎙 {show['name']} #{ep['ep']} 公開"]
     if ep.get("guest"): lines.append(ep["guest"])
     lines.append(f"Spotify はこちら {ep.get('spotify_url') or '{{spotify_url}}'}")
-    lines.append(f"読み物版はこちら {ep.get('bunko_url') or '{{bunko_url}}'}")
+    lines.append("読み物版は返信に貼ります👇")
     lines.append(f"#{show['tag']}")
-    return "\n".join(lines) + "\n"
+    body = "\n".join(lines) + "\n"
+    assert "読み物版はこちら" not in body
+    return body
+
+def x_reply_text(show, ep):
+    # 返信ポスト：bunko読み物版リンクのみ（bunkoのOGPカードを出す）。Spotifyは入れない。
+    body = f"読み物版はこちら {ep.get('bunko_url') or '{{bunko_url}}'}\n"
+    assert "Spotify" not in body
+    return body
 
 def x_card(show, ep, path):
     W, H = 1200, 675
@@ -98,6 +111,8 @@ def main():
         s = shows[ep["show"]]
         t = os.path.join(OUT, f"x-{ep['show']}-{ep['ep']}.txt")
         open(t, "w", encoding="utf-8").write(x_text(s, ep)); made.append(t)
+        r = os.path.join(OUT, f"x-{ep['show']}-{ep['ep']}-reply.txt")
+        open(r, "w", encoding="utf-8").write(x_reply_text(s, ep)); made.append(r)
         c = os.path.join(OUT, f"x-card-{ep['show']}-{ep['ep']}.png")
         x_card(s, ep, c); made.append(c)
     for name, body in [("fb-weekly.txt", fb_weekly(shows, data)),
