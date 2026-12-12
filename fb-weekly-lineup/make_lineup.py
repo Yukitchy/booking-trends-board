@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""FB週刊ラインナップ画像テンプレ。lineup.jsonを書き換えて再実行するだけ。"""
+"""FB週刊ラインナップ画像テンプレ（案1 左サムネ列リストで確定 2026-12-12）。
+
+使い方: lineup.json をその週分に書き換えて `python3 make_lineup.py`。
+- episodes は最大7回（毎日1本編成でも1枚に収まる）。各回に date/dow/show/title/thumb/color。
+- thumb は thumbs/<thumb>.png（番組カバー）。無い番組は色ブロックで代用される。
+- 生成物は lineup.png（1080x1350）。FBへこの1枚を投稿し、各回リンクはコメント欄へ。
+"""
 import json, os
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
@@ -9,46 +15,88 @@ REG = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 W, H = 1080, 1350
 PAPER, INK, RED, MUTED, CARD, LINE = "#F7F3EA", "#1A1A1A", "#D63A2F", "#7A7264", "#FFFFFF", "#E4DCCB"
 
-def font(path, size): return ImageFont.truetype(path, size)
-def wrap(draw, text, f, maxw):
+
+def F(size, bold=True):
+    return ImageFont.truetype(BOLD if bold else REG, size)
+
+
+def thumb_img(name, size, color):
+    path = os.path.join(HERE, "thumbs", str(name) + ".png")
+    if name and os.path.exists(path):
+        im = Image.open(path).convert("RGB").resize((size, size), Image.LANCZOS)
+        return im.filter(ImageFilter.UnsharpMask(radius=2, percent=80, threshold=2))
+    return Image.new("RGB", (size, size), color)
+
+
+def paste_round(img, th, x, y, radius=18):
+    mask = Image.new("L", th.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, th.size[0], th.size[1]], radius=radius, fill=255)
+    img.paste(th, (x, y), mask)
+
+
+def wrap(d, text, f, maxw, maxlines=2):
     lines, cur = [], ""
     for ch in text:
-        if draw.textlength(cur + ch, font=f) > maxw and cur:
+        if d.textlength(cur + ch, font=f) > maxw and cur:
             lines.append(cur); cur = ch
-        else: cur += ch
-    if cur: lines.append(cur)
-    return lines[:2]
+        else:
+            cur += ch
+    if cur:
+        lines.append(cur)
+    if len(lines) > maxlines:
+        lines = lines[:maxlines]
+        lines[-1] = lines[-1][:-1] + "…"
+    return lines
+
 
 def main():
     data = json.load(open(os.path.join(HERE, "lineup.json"), encoding="utf-8"))
-    eps = data["episodes"][:6]
-    img = Image.new("RGB", (W, H), PAPER); d = ImageDraw.Draw(img)
+    eps = data["episodes"][:7]
+    img = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, 18], fill=RED)
-    d.text((64, 56), "YUUKI PODCAST WEEKLY", font=font(BOLD, 30), fill=RED)
-    d.text((64, 98), "今週のラインナップ", font=font(BOLD, 76), fill=INK)
-    d.text((64, 192), data["week_label"] + " 公開分", font=font(REG, 36), fill=MUTED)
-    d.rectangle([64, 252, 220, 264], fill=RED)
-    top, bottom = 296, 1210
-    gap = 18
-    ch = (bottom - top - gap * (len(eps) - 1)) // max(len(eps), 1)
+    d.text((64, 52), "YUUKI PODCAST WEEKLY", font=F(30), fill=RED)
+    d.text((64, 94), "今週のラインナップ", font=F(74), fill=INK)
+    d.text((64, 186), data["week_label"] + " 公開分", font=F(36, False), fill=MUTED)
+    d.rectangle([64, 244, 220, 256], fill=RED)
+
+    top, bottom, gap = 288, 1214, 16
+    n = max(len(eps), 1)
+    ch = (bottom - top - gap * (n - 1)) // n
+    # 回数が多い週は文字を少し小さくして2行タイトルを収める
+    title_size = 35 if n <= 5 else (32 if n == 6 else 29)
+    line_h = title_size + 9
     y = top
     for ep in eps:
+        color = ep.get("color", INK)
         d.rounded_rectangle([64, y, W - 64, y + ch], radius=24, fill=CARD, outline=LINE, width=2)
-        # date block
-        d.rounded_rectangle([88, y + 22, 228, y + ch - 22], radius=18, fill=INK)
-        db = font(BOLD, 40); dw = d.textlength(ep["date"], font=db)
-        d.text((158 - dw / 2, y + ch / 2 - 52), ep["date"], font=db, fill="#FFFFFF")
-        dow = font(BOLD, 30); ww = d.textlength(ep["dow"], font=dow)
-        d.text((158 - ww / 2, y + ch / 2 + 4), ep["dow"], font=dow, fill="#FFC9C2")
-        d.text((260, y + 24), ep["show"], font=font(BOLD, 30), fill=RED)
-        tf = font(BOLD, 37)
-        for i, ln in enumerate(wrap(d, ep["title"], tf, W - 64 - 260 - 28)):
-            d.text((260, y + 66 + i * 47), ln, font=tf, fill=INK)
+        ts = ch - 36
+        paste_round(img, thumb_img(ep.get("thumb"), ts, color), 82, y + 18)
+        d = ImageDraw.Draw(img)
+        tx = 82 + ts + 24
+        chip = f'{ep["date"]}（{ep["dow"]}）'
+        cf = F(28); cw = d.textlength(chip, font=cf) + 36
+        d.rounded_rectangle([tx, y + 20, tx + cw, y + 68], radius=24, fill=color)
+        d.text((tx + cw / 2, y + 44), chip, font=cf, fill="#FFFFFF", anchor="mm")
+        d.text((tx + cw + 18, y + 44), ep["show"], font=F(29), fill=MUTED, anchor="lm")
+        tf = F(title_size)
+        for i, ln in enumerate(wrap(d, ep["title"], tf, W - 64 - tx - 24)):
+            d.text((tx, y + 76 + i * line_h), ln, font=tf, fill=INK)
         y += ch + gap
-    d.text((64, 1248), "▶ 各回のリンクはコメント欄へ", font=font(BOLD, 38), fill=INK)
-    d.text((64, 1302), "Spotifyで配信中", font=font(REG, 30), fill=MUTED)
-    out = os.path.join(HERE, "lineup.png"); img.save(out)
-    img.convert("RGB").resize((1200, 630), Image.LANCZOS).save(os.path.join(HERE, "og.jpg"), quality=88)
-    print(out, img.size)
 
-if __name__ == "__main__": main()
+    d.text((64, 1246), "▶ 各回のリンクはコメント欄へ", font=F(38), fill=INK)
+    d.text((64, 1300), "Spotifyで配信中", font=F(30, False), fill=MUTED)
+    out = os.path.join(HERE, "lineup.png")
+    img.save(out)
+    # og: 黒地＋タイトル＋実物サムネ（半分ロゴ・半分スクショ型の簡易版）
+    og = Image.new("RGB", (1200, 630), "#141414"); od = ImageDraw.Draw(og)
+    od.text((64, 120), "今週のラインナップ", font=F(72), fill="#FFFFFF")
+    od.text((64, 220), "FB週刊まとめ画像テンプレ", font=F(40, False), fill="#B9B2A4")
+    od.rectangle([64, 300, 300, 314], fill=RED)
+    og.paste(img.resize((420, 525), Image.LANCZOS), (700, 52))
+    og.save(os.path.join(HERE, "og.jpg"), quality=88)
+    print(out, img.size, f"{n} episodes")
+
+
+if __name__ == "__main__":
+    main()
