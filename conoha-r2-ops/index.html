@@ -21,6 +21,16 @@ ul{padding-left:1.3em}li{margin:5px 0}.small{font-size:13px;color:#5a6478}.price
 <p class="lead">結論は、顧客本番だけを自宅から切り離す形やぁん。miniは開発・検証・AI作業用に残し、顧客が触るものはクラウド側で完結させるやぁん。</p>
 <img src="hero.png" alt="クラウド運用のイメージ">
 
+<h2>何のために、何を契約するのか</h2>
+<table><tr><th>契約するもの</th><th>何のため</th><th>値段</th></tr>
+<tr><td><b>ConoHa VPS 4GB・東京</b></td><td>だんどりー本体を24時間動かすため。予約・顧客情報のDBもここ。</td><td><b>月2,189円</b></td></tr>
+<tr><td><b>ConoHa 自動バックアップ</b></td><td>サーバーが壊れた時に丸ごと戻すため。1日1回・最大30世代。</td><td><b>月363円</b></td></tr>
+<tr><td><b>Cloudflare R2</b></td><td>ゲスト写真と、DBの控えを置くため。ConoHaが落ちても写真と控えは残る。</td><td><b>10GBまで月0円</b><br>超えた分は1GBあたり月約2〜3円。100GBで数百円、1TBで月約2,200円</td></tr>
+<tr><td>ドメイン（必要なら）</td><td>顧客に見せるURLを分かりやすくするため。最初は無くても始められる。</td><td>年1,000〜2,000円程度</td></tr>
+</table>
+<div class="card good"><p class="price">合計 月2,552円〜</p><p>最初に払うのはConoHaの2,552円だけやぁん。R2は写真が10GBを超えるまで0円やぁん。miniは今のまま開発用で、追加契約なしやぁん。</p></div>
+<p class="small">ConoHa本体は1か月まとめ払いの目安。時間課金のままだと上限が月3,608円になるので、安定したらまとめ払いに寄せるやぁん。契約はまだしていないやぁん。</p>
+
 <h2>置き場所の分け方</h2>
 <div class="flow">
 <div class="box">顧客・ゲスト<br><span class="small">スマホ／PCのブラウザ</span></div><div class="arrow">↓ HTTPS</div>
