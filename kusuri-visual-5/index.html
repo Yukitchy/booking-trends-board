@@ -1,0 +1,118 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>薬箱アプリ ビジュアル5案 — 症状タッチで探す</title>
+<meta property="og:title" content="薬箱アプリ ビジュアル5案">
+<meta property="og:description" content="症状をタッチしてピピッと手持ち薬の候補へ。人体図・大きなカード・顔ズーム・ピクトグラム・会話フローの5案。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/kusuri-visual-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/kusuri-visual-5/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;background:#eef7f2;color:#17352a}
+header{padding:28px 18px 8px;max-width:1100px;margin:auto}
+h1{font-size:clamp(22px,5vw,36px);margin:0 0 8px;white-space:nowrap}
+.lead{line-height:1.7;margin:0 0 6px}
+.rec{background:#fff;border:3px solid #19a97b;border-radius:18px;padding:14px 16px;max-width:1100px;margin:14px auto;line-height:1.7}
+main{max-width:1100px;margin:auto;padding:10px 14px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.card{background:#fff;border-radius:24px;padding:18px;box-shadow:0 6px 24px rgba(20,80,60,.10)}
+.card h2{margin:0 0 4px;font-size:21px}.tag{display:inline-block;background:#19a97b;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;vertical-align:2px;margin-left:6px}
+.sub{color:#4c6b5f;margin:0 0 12px;line-height:1.6;font-size:14px}
+.phone{width:min(340px,100%);margin:auto;border:10px solid #17352a;border-radius:38px;overflow:hidden;background:#f7fbf8;position:relative}
+.screen{padding:14px 14px 76px;min-height:560px}
+.safe{background:#fff3e0;border:2px solid #f0a13c;color:#7a4a00;border-radius:14px;padding:8px 10px;font-size:12px;font-weight:700;line-height:1.5;margin-bottom:12px}
+.q{font-size:20px;font-weight:800;margin:4px 0 12px;line-height:1.4}
+.nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:2px solid #dcebe2;display:flex}
+.nav div{flex:1;text-align:center;font-size:11px;padding-top:8px;color:#6b857a}
+.nav b{display:block;font-size:20px;line-height:1.1}
+.nav .on{color:#0d7a57;font-weight:800}
+.cand{margin-top:12px;background:#17352a;color:#fff;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.6}
+.cand b{color:#8ff0c8}
+button{font:inherit;cursor:pointer}
+.sym{border:3px solid transparent;background:#fff;border-radius:20px;padding:8px 4px 6px;text-align:center;font-weight:800;font-size:14px;color:#17352a;box-shadow:0 3px 10px rgba(20,80,60,.08)}
+.sym img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.sym.sel{border-color:#19a97b;background:#e4f7ee;transform:scale(1.03)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.grid3 .sym{font-size:12px;border-radius:16px;padding:5px 2px 4px}
+.bodywrap{position:relative;text-align:center}
+.bodywrap img.body{height:400px;border-radius:20px}
+.spot{position:absolute;transform:translate(-50%,-50%);border:3px solid #fff;background:#ff6b81;color:#fff;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.spot.sel{background:#0d7a57}
+.facewrap{position:relative}
+.facewrap img.face{width:100%;border-radius:22px;display:block}
+.chip{position:absolute;border:3px solid #fff;border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.chip.sel{background:#19a97b;color:#fff}
+.chat{display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:86%;padding:12px 14px;border-radius:20px;line-height:1.6;font-size:15px}
+.bot{background:#fff;align-self:flex-start;border-bottom-left-radius:6px;box-shadow:0 3px 10px rgba(20,80,60,.08)}
+.me{background:#19a97b;color:#fff;align-self:flex-end;border-bottom-right-radius:6px;font-weight:800}
+.mascotrow{display:flex;gap:10px;align-items:flex-end}
+.mascotrow img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #ffd66e}
+.replies{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.reply{border:2.5px solid #19a97b;background:#fff;color:#0d7a57;border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px}
+.reply.sel{background:#19a97b;color:#fff}
+.meta{font-size:14px;line-height:1.75;margin-top:14px}
+.meta b{color:#0d7a57}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.flow span{background:#e4f7ee;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+footer{max-width:1100px;margin:auto;padding:0 18px 44px;line-height:1.8}
+@media(max-width:360px){h1{font-size:20px}.screen{min-height:520px}}
+</style></head><body>
+<header><h1>薬箱アプリ ビジュアル5案</h1>
+<p class="lead">Sick Guide Japanみたいに、文字を読む前に絵をタッチしてピピッと候補まで行ける形で5方向に分けたやぁん。モック内の症状は実際にタップできて、下の候補バーが切り替わるやぁん。</p></header>
+<div class="rec"><b>おすすめは案2「大きな症状カード型」</b>やぁん。鼻水みたいな今の困りごとは部位より症状名で自覚してることが多くて、大きな絵カード2列なら迷わず1タップで候補へ行けるやぁん。人体図（案1）は部位がはっきりしてる痛みに強くて、案2と組み合わせるのが最終形やぁん。</div>
+<main id="main"></main>
+<footer>
+<p><b>全案共通の安全設計</b>：受診目安（息苦しさ・顔や唇の腫れ・高熱・強い痛み）は症状選択より先に常時表示。候補の前に飲み合わせ・持病・妊娠授乳・運転・眠気の確認を挟む。病名や「これを飲め」の断定はせず、候補と除外理由と確認事項だけ出す。用法用量は添付文書・薬袋・薬剤師確認が前提。</p>
+<p>番号で選んでやぁん。組み合わせ指定（例：案2のカード＋案1の人体図をタブ切替）もできるやぁん。</p>
+</footer>
+<script>
+const SYM=[["runny","鼻水"],["stuffy","鼻づまり"],["sneeze","くしゃみ"],["throat","のど"],["fever","熱"],["headache","頭痛"],["cough","咳"],["stomach","腹痛"]];
+const CAND={"鼻水":"手持ち候補 2件（抗ヒスタミン系）／期限切れ1件を除外","鼻づまり":"手持ち候補 1件（点鼻薬）／眠気の確認あり","くしゃみ":"手持ち候補 2件／飲み合わせ確認あり","のど":"手持ち候補 1件（トローチ）／高熱なら受診優先","熱":"手持ち候補 1件（解熱鎮痛）／38.5℃以上は受診目安","頭痛":"手持ち候補 1件／強い痛み・吐き気は受診優先","咳":"手持ち候補 1件／息苦しさがあれば受診優先","腹痛":"手持ち候補 1件／強い痛みは受診優先"};
+const SAFE='<div class="safe">⚠ 息苦しさ・顔の腫れ・高熱・強い痛みがあるときは、薬探しより先に受診してやぁん</div>';
+const NAV='<div class="nav"><div class="on"><b>⌂</b>探す</div><div><b>▣</b>薬箱</div><div><b>＋</b>撮る</div><div><b>☰</b>記録</div></div>';
+function cand(id){return `<div class="cand" id="${id}">症状をタッチすると、ここに<b>手持ちの候補</b>がすぐ出るやぁん</div>`}
+function pick(el,id,label){
+  const phone=el.closest('.phone');
+  phone.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById(id).innerHTML=`<b>${label}</b> → ${CAND[label]}<br><span style="font-size:12px">服用前に飲み合わせ・眠気・運転を確認してやぁん</span>`;
+}
+const designs=[
+{n:1,t:"人体図タップ型",tag:"部位で選ぶ",sub:"体の絵を直接タッチ。痛い場所が分かってるとき最速。Sick Guide Japanの本命文法。",
+ body:`${SAFE}<div class="q">どこがつらい？<br>体をタッチしてやぁん</div><div class="bodywrap"><img class="body" src="img/body.jpg" alt="人体図">
+ <button class="spot" style="left:50%;top:12%" onclick="pick(this,'c1','頭痛')">頭</button>
+ <button class="spot" style="left:50%;top:24%" onclick="pick(this,'c1','鼻水')">鼻</button>
+ <button class="spot" style="left:50%;top:33%" onclick="pick(this,'c1','のど')">のど</button>
+ <button class="spot" style="left:50%;top:46%" onclick="pick(this,'c1','咳')">胸・咳</button>
+ <button class="spot" style="left:50%;top:58%" onclick="pick(this,'c1','腹痛')">お腹</button></div>${cand('c1')}`,
+ meta:"<b>色・書体</b>：白地＋ミント、部位ピンはコーラルピンク。丸ゴシック太字。<br><b>強み</b>：言葉が要らない。子ども・外国人にも伝わる。<br><b>弱み</b>：鼻水と鼻づまりみたいな同部位の症状分けは2タップ目が要る。",
+ flow:["体をタッチ","症状を絞る","警告チェック","候補表示"]},
+{n:2,t:"大きな症状カード型",tag:"おすすめ",sub:"症状の絵カードを大きく2列。鼻水なら鼻水の絵を押すだけ。1タップで候補へ。",
+ body:`${SAFE}<div class="q">今、どう困ってる？</div><div class="grid2">${SYM.slice(0,6).map(s=>`<button class="sym" onclick="pick(this,'c2','${s[1]}')"><img src="img/${s[0]}.jpg" alt="${s[1]}">${s[1]}</button>`).join('')}</div>${cand('c2')}`,
+ meta:"<b>色・書体</b>：パステルカード＋緑の選択枠。丸ゴシック特大。<br><b>強み</b>：症状名で自覚してる困りごとに最短。絵が大きくて押し間違えない。<br><b>弱み</b>：症状が増えるとスクロールが長くなる。",
+ flow:["絵カードをタッチ","警告チェック","候補表示"]},
+{n:3,t:"顔・鼻ズーム型",tag:"顔まわり特化",sub:"顔を大きく見せて、鼻・のど・額のチップを周りに置く。風邪症状に特化した没入型。",
+ body:`${SAFE}<div class="q">顔のどこがつらい？</div><div class="facewrap"><img class="face" src="img/face.jpg" alt="顔ズーム">
+ <button class="chip" style="left:6%;top:6%" onclick="pick(this,'c3','頭痛')">頭が痛い</button>
+ <button class="chip" style="right:4%;top:38%" onclick="pick(this,'c3','鼻水')">鼻水</button>
+ <button class="chip" style="left:4%;top:52%" onclick="pick(this,'c3','鼻づまり')">鼻づまり</button>
+ <button class="chip" style="left:8%;bottom:5%" onclick="pick(this,'c3','のど')">のど</button>
+ <button class="chip" style="right:6%;bottom:12%" onclick="pick(this,'c3','熱')">熱っぽい</button></div>${cand('c3')}`,
+ meta:"<b>色・書体</b>：ミント背景＋白チップ、選択で緑反転。丸ゴシック。<br><b>強み</b>：鼻水の今みたいな風邪症状で一番直感的。絵の力が強い。<br><b>弱み</b>：腹痛など顔以外の症状は別画面が要る。",
+ flow:["顔チップをタッチ","警告チェック","候補表示"]},
+{n:4,t:"ピクトグラム一覧型",tag:"一覧で速い",sub:"小さめアイコンを3列で全部見せる。慣れた人がピピッと選ぶ高速型。",
+ body:`${SAFE}<div class="q">症状を選んでやぁん</div><div class="grid3">${SYM.map(s=>`<button class="sym" onclick="pick(this,'c4','${s[1]}')"><img src="img/${s[0]}.jpg" alt="${s[1]}">${s[1]}</button>`).join('')}<button class="sym" onclick="pick(this,'c4','熱')"><img src="img/mascot.jpg" alt="その他">その他</button></div>${cand('c4')}`,
+ meta:"<b>色・書体</b>：白地＋パステルアイコン、小さめ丸ゴシック。<br><b>強み</b>：全症状が1画面。探す時間が一番短い。<br><b>弱み</b>：絵が小さい分、初見の分かりやすさは案2に劣る。",
+ flow:["一覧からタッチ","警告チェック","候補表示"]},
+{n:5,t:"会話フロー型",tag:"マスコット案内",sub:"カプセルマスコットが聞いて、返事ボタンをタッチ。迷う人を置いていかない型。",
+ body:`${SAFE}<div class="chat">
+ <div class="mascotrow"><img src="img/mascot.jpg" alt="マスコット"><div class="bubble bot">どうしたやぁん？<br>つらいところを教えてやぁん</div></div>
+ <div class="replies">${["鼻水","鼻づまり","のど","熱","頭痛","咳"].map(s=>`<button class="reply" onclick="pick(this,'c5','${s}')">${s}</button>`).join('')}</div>
+ <div class="bubble bot">ありがとうやぁん。飲み合わせと眠気だけ確認したら、手持ちの候補を出すやぁん</div></div>${cand('c5')}`,
+ meta:"<b>色・書体</b>：チャット白地＋緑吹き出し、マスコット黄色アクセント。丸ゴシック。<br><b>強み</b>：質問形式で警告チェックを自然に挟める。初心者に優しい。<br><b>弱み</b>：慣れた人には1往復ぶん遅い。",
+ flow:["マスコットが質問","返事をタッチ","確認質問","候補表示"]}
+];
+document.getElementById('main').innerHTML=designs.map(d=>`
+<section class="card"><h2>${d.n}. ${d.t}<span class="tag">${d.tag}</span></h2><p class="sub">${d.sub}</p>
+<div class="phone"><div class="screen">${d.body}</div>${NAV}</div>
+<div class="flow">${d.flow.map(f=>`<span>${f}</span>`).join('')}</div>
+<p class="meta">${d.meta}</p></section>`).join('');
+</script></body></html>
