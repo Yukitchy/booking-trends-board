@@ -1,0 +1,90 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refero参照でモチーフを取る実手順</title>
+<meta property="og:title" content="Refero参照でモチーフを取る実手順">
+<meta property="og:description" content="Referoで実プロダクトUIを探し、構造・色・文字・部品をモチーフとして抽象化し、5案と本番実装へ落とすまでの手順図解">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/how-refero-motif/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/how-refero-motif/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f3ea;color:#171a1d;line-height:1.75}
+main{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+.kicker{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.18em;color:#b91c1c;font-weight:700}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.25;margin:8px 0}
+.lead{color:#454b50;margin:0 0 18px}
+figure{margin:0;background:#fff;border:2px solid #171a1d;border-radius:18px;padding:10px}
+figure img{width:100%;height:auto;display:block;border-radius:12px}
+figcaption{font-size:13px;color:#5b625f;padding:8px 4px 2px}
+.flow{display:grid;gap:14px;margin-top:22px}
+.step{background:#fff;border:1px solid #ddd6c8;border-radius:16px;padding:18px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#171a1d;color:#fff;font-weight:800;margin-right:8px;vertical-align:middle}
+.step h2{display:inline;font-size:20px}
+.step p{margin:10px 0 0}
+ul{padding-left:1.2em;margin:8px 0}li{margin:4px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:#f0eadc;border-radius:6px;padding:1px 5px;word-break:break-all}
+pre{background:#141a1f;color:#dce8e4;border-radius:14px;padding:16px;overflow:auto;font-size:13px;line-height:1.65}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin-top:12px;font-size:14px}
+th,td{border:1px solid #e2dccf;padding:10px;text-align:left;vertical-align:top}th{background:#171a1d;color:#fff}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:14px 16px;margin-top:18px}
+.ok{background:#ecfdf5;border-color:#a7f3d0}
+a{color:#0f766e}
+@media(max-width:520px){table{font-size:13px}th,td{padding:8px}}
+</style></head><body><main>
+<div class="kicker">REFERO / MOTIF EXTRACTION</div>
+<h1>Refero参照でモチーフを取る実手順</h1>
+<p class="lead">結論から言うと、Referoのスクリーンショットを貼ったり丸ごと真似たりしているわけではない。<b>実プロダクトUIを検索して候補を絞り、構造・色・文字・余白・部品の「効いている仕組み」だけを言葉と数値に抽象化し、それを5案の設計条件としてClaude CodeとNeon（Gemini）に渡す</b>のが実手順。</p>
+<figure><img src="diagram-neon-20261212.png" alt="左から、デザイン参照ライブラリを検索する画面、UIカードを拡大して見る様子、色と文字の要素を抽出する図、5つのデザインモックアップ、1案を選ぶ人の図">
+<figcaption>図：検索 → 拡大観察 → モチーフ抽出 → 5案生成 → 選択。この図自体もNeon（Gemini）生成（job 20261212-051428-2f7057）。文字情報は画像に焼かず、HTML側で正確に書く。</figcaption></figure>
+
+<div class="flow">
+<section class="step"><span class="num">1</span><h2>依頼を検索条件に分解する</h2>
+<p>最初に「かっこいいサイト」ではなく、検索できる条件に割る。ページ種別（LP／一覧／詳細／ダッシュボード／予約フロー）、対象ユーザー、スマホとPCの優先度、情報密度、必要な部品（カード、フィルタ、表、カルーセル、固定CTAなど）、避けたい雰囲気を決める。</p>
+<ul><li>例：「サウナ一覧、スマホ優先、写真主役、フィルタが要る、量産感は避ける」</li><li>ここが曖昧だと、Referoで見ても候補が散らかる。</li></ul></section>
+
+<section class="step"><span class="num">2</span><h2>Referoを5つの軸で検索する</h2>
+<p><a href="https://refero.design/">Refero</a>は実プロダクトの画面アーカイブ。検索軸は主に <b>Page Types</b>（ページ種別）、<b>Flows</b>（複数画面の流れ）、<b>UX Patterns</b>（フィルタ、空状態、ダークモード等）、<b>UI Elements</b>（カード、ダイアログ、表、サイドバー等）、<b>Sites</b>（特定プロダクトの全画面）。加えて <b>Styles</b> では、色・タイポグラフィ・余白・部品をまとめた <code>DESIGN.md</code> 形式のスタイル情報も読める。</p>
+<ul><li>キーワードは見た目より課題で入れる：<code>pricing</code>、<code>filtering and sorting</code>、<code>empty state</code>、<code>card list</code> など。</li>
+<li>気に入ったプロダクトがあれば、そのSites／Stylesを開いて画面群とスタイル定義をまとめて読む。</li></ul></section>
+
+<section class="step"><span class="num">3</span><h2>候補を3〜7件に絞る</h2>
+<p>実在のプロのサイトを3〜7件並べるのが基本。1件だけだとそのブランドの真似になりやすく、多すぎると方向が決まらない。候補ごとに「何が効いているか」を1行で言えるものだけ残す。</p>
+<ul><li>残す理由の例：「大きな見出しと少ない要素で高級感が出ている」「フィルタチップの件数表示が分かりやすい」</li><li>残さない理由の例：「写真が良いだけ」「ブランドロゴの力で良く見えている」</li></ul></section>
+
+<section class="step"><span class="num">4</span><h2>モチーフを項目ごとに抽出する</h2>
+<p>ここが核心。スクリーンショットを眺めて「雰囲気」を掴むのではなく、下表の項目で観察結果を言語化・数値化する。</p>
+<table><tr><th>項目</th><th>見るもの</th><th>抽出例</th></tr>
+<tr><td>構造</td><td>ヘッダー、ヒーロー、一覧、詳細の並びと切り替え方式</td><td>「タイトル内スイッチャーで1エリアずつ表示」</td></tr>
+<tr><td>色</td><td>地色、文字色、差し色とその役割、コントラスト</td><td>「生成りの地＋黒インク＋差し色1色だけ」</td></tr>
+<tr><td>文字</td><td>見出しの大きさ、太さ、字間、ラベルの書体</td><td>「特大見出し＋等幅の小ラベル」</td></tr>
+<tr><td>余白・形</td><td>密度、角丸、罫線、影、カードの外枠の有無</td><td>「外枠なし、写真と帯が地に直接乗る」</td></tr>
+<tr><td>部品</td><td>ボタン、ピル、チップ、バッジ、表、カルーセルの形</td><td>「件数付きフィルタチップ、矢印＋件数表示」</td></tr>
+<tr><td>写真・絵</td><td>写真の大きさ、切り抜き、コラージュ、イラストの役割</td><td>「左大1枚＋右2枚の3枚コラージュ」</td></tr>
+<tr><td>動き</td><td>横スワイプ、折りたたみ、固定表示、遷移</td><td>「説明は折りたたみ、タップで展開」</td></tr></table></section>
+
+<section class="step"><span class="num">5</span><h2>「借りるもの」と「借りないもの」を分ける</h2>
+<p>モチーフとして借りるのは、構造の仕組み、色の役割分担、文字の階層、余白のリズム、部品の形。借りないのは、ロゴ、ブランド名、コピー文、写真そのもの、画面の丸写し。抽出結果は1〜2文のモチーフ文に圧縮する。</p>
+<pre>モチーフ文の例：
+"warm paper background, black ink, oversized serif headline,
+small monospace labels, low density, one accent color,
+photo cards without outer frames"</pre></section>
+
+<section class="step"><span class="num">6</span><h2>モチーフを実装条件に翻訳する</h2>
+<p>モチーフ文を、そのまま雰囲気指示で終わらせず、2つの経路に落とす。</p>
+<ul><li><b>コード側（Claude Code）</b>：CSS変数（地色・文字色・差し色・角丸・余白）、見出しサイズ、グリッド列数、部品仕様として渡す。レイアウトとUI部品はコードで組む。</li>
+<li><b>絵側（Neon）</b>：ロゴ・イラスト・アイコン生成プロンプトにモチーフ文を差し込む。実際に使っているヘルパー <code>neon_design.py</code> には <code>--refero</code> オプションがあり、指定文が <code>Design motif reference (REFERO / refero.design): ...</code> として生成プロンプトへ注入される。</li></ul>
+<pre>python3 ~/workspace/neon-helpers/neon_design.py illustration \
+  --refero "warm paper, black ink, one red accent, editorial" \
+  --prompt "workflow diagram, five panels, no text"</pre></section>
+
+<section class="step"><span class="num">7</span><h2>同じ中身で5案を作って見比べる</h2>
+<p>中身（文章・写真・データ）は全案共通にして、モチーフの当て方だけを振る。方向が本当に分かれるよう、案ごとに軸を固定する（例：余白と明朝／雑誌編集／カードUI／ダーク／ポップ）。絵が主役の素材はNeon生成、配置と部品はClaude Code実装。GitHub Pagesに公開して、スマホ実寸で見比べられる形にする。</p></section>
+
+<section class="step"><span class="num">8</span><h2>実物で検証してから出す</h2>
+<ul><li>390pxと320pxで横はみ出しがないか実測する。</li><li>ボタン・ピル・バッジ内の文字が上下左右中央か、拡大してピクセルで見る。</li><li>写真の被写体がその店・場所そのものか全点目視する。</li><li><code>og:image</code> と <code>og:url</code> がライブで返るか確認する。外部フォント取得は入れず、システムフォントで組む。</li><li>参照元と並べ、構造が意図どおり効いているか、逆に丸写しになっていないかを確認する。</li></ul></section>
+
+<section class="step"><span class="num">9</span><h2>選ばれた案をそのまま本番へ</h2>
+<p>番号で選ばれたら、要件と見た目を変えずにその案を本番へ反映する。候補ファイルそのものを使い、作り直した別物を候補と称さない。push後は本番URLを開いて反映を確認してから、リンク付きで報告する。</p></section>
+</div>
+
+<div class="note"><b>正直な留保：</b>この手順は「Referoを毎回APIで自動検索している」という意味ではない。現行の運用は、公開されているRefero／Stylesページを検索・閲覧してモチーフを抽出し、抽出文を設計条件と生成プロンプトへ渡す形が中心。ReferoにはMCPやDESIGN.md配布の仕組みもあるが、常時接続を前提にはしていない。</div>
+<div class="note ok"><b>一言でいうと：</b>Referoは「答えをコピーする場所」ではなく、「実プロダクトで効いている仕組みを観察して、自分のページの設計条件に翻訳する場所」として使っている。</div>
+</main></body></html>
