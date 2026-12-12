@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moonlight 9.0.14 実機確認チェック</title>
+<meta property="og:title" content="Moonlight 9.0.14 実機確認チェック">
+<meta property="og:description" content="LB5秒保持・選択確定1回・全ボタン。プロファイル期限2026-12-18 09:04、入れ直しは12/16頃まで。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/moonlight-check-914/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/moonlight-check-914/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'>M</text></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f1efea;color:#161616}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(22px,6vw,34px);line-height:1.15;margin:8px 0 6px;white-space:nowrap}
+.sub{color:#555;margin:0 0 16px;font-size:14px}
+.alert{background:#161616;color:#fff;border-radius:14px;padding:14px 16px;margin:14px 0}
+.alert b{color:#ffd23f}.alert p{margin:4px 0;font-size:14px;line-height:1.6}
+h2{font-size:17px;margin:26px 0 8px;border-bottom:3px solid #161616;padding-bottom:5px}
+label{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #161616;border-radius:12px;padding:13px 14px;margin:8px 0;cursor:pointer;font-size:15px;line-height:1.55}
+label small{display:block;color:#666;font-size:13px;margin-top:2px}
+input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:#d92b2b}
+label:has(input:checked){opacity:.55}label:has(input:checked) .t{text-decoration:line-through}
+table{width:100%;border-collapse:collapse;background:#fff;border:2px solid #161616;border-radius:12px;overflow:hidden;font-size:14px}
+td,th{padding:9px 11px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
+th{background:#161616;color:#fff}tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap;width:34%}
+.note{background:#fff7d6;border:2px solid #e3b505;border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.65;margin:14px 0}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#d92b2b;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:18px}
+#done{text-align:center;font-weight:700;margin:12px 0 0}
+footer{color:#777;font-size:12px;margin-top:28px;line-height:1.6}
+</style></head><body><main>
+<p class="sub">ML-913 ／ 9.0.14導入済み（2026-12-11）／ 実機操作はユウキ確認分</p>
+<h1>Moonlight 実機確認</h1>
+<p class="sub">所要3分。Moonlightを開き直してmini（またはm2）に接続してから順に押すだけ。</p>
+
+<div class="alert">
+<p>プロファイル期限 <b>2026-12-18 09:04 JST</b></p>
+<p>次回入れ直しは <b>12/16頃まで</b>。期限を過ぎると起動できなくなる。</p>
+</div>
+
+<h2>1. LBまわり（本命）</h2>
+<label><input type="checkbox" data-k="lb5"><span class="t"><b>LBを5秒以上保持</b><small>ホイールと右下アイコンが点滅しない。スティックを倒したまま保持して選択が落ちない。</small></span></label>
+<label><input type="checkbox" data-k="confirm1"><span class="t"><b>選択してLBを離す＝確定1回だけ</b><small>確定は最大0.22秒遅れる仕様。2回発火したら異常。</small></span></label>
+<label><input type="checkbox" data-k="turbo"><span class="t"><b>Mボタンをダブルクリック（ターボ全解除）</b><small>Homeランプが緑に2回点滅すれば解除。真因はLBのターボ連射だったため、解除しておくのが正しい。ゲームモードではターボがそのままホストへ行く。</small></span></label>
+
+<h2>2. 全ボタン一通り</h2>
+<table>
+<tr><th>入力</th><th>期待する動き</th></tr>
+<tr><td>A</td><td>Mission Control（Ctrl+↑）</td></tr>
+<tr><td>B ／ X ／ Y</td><td>右クリック ／ 左クリック ／ 中クリック</td></tr>
+<tr><td>RB</td><td>Enter</td></tr>
+<tr><td>LT ／ RT</td><td>前／次のSpace。LT+RT同時押しでDelete</td></tr>
+<tr><td>十字キー</td><td>矢印。LB併用で更新／タブ移動</td></tr>
+<tr><td>L3 ／ R3</td><td>全画面／範囲スクショ。LB併用でホイール設定</td></tr>
+<tr><td>Menu ／ View</td><td>ズームイン／アウト。同時押しで音声入力</td></tr>
+<tr><td>左／右スティック</td><td>カーソル／スクロール。LB中はホイール選択</td></tr>
+<tr><td>LB+RB</td><td>通常／ゲームモード切替が1回だけ切り替わる（連打往復しない）</td></tr>
+</table>
+<label><input type="checkbox" data-k="allbtn"><span class="t"><b>上の全ボタンを押して全部反応した</b><small>反応しないボタンがあれば名前をメモして知らせる。</small></span></label>
+
+<h2>3. 期限の段取り</h2>
+<div class="note">
+入れ直し手順は実証済み：m2で旧プロファイル退避 → 署名ビルド＋実機インストール → 新期限確認（9.0.14導入時に実施、期限が12/14→12/18へ延びた）。<br>
+定期入れ直しの常駐ジョブ化と、12/16リマインドは<b>まだ未設置</b>（GO待ち）。設置すれば5日おきに自動で回し、期限48時間前までに成功しなければ通知する形。
+</div>
+<label><input type="checkbox" data-k="deadline"><span class="t"><b>12/16頃の入れ直し段取りを決めた</b><small>常駐化GOか、その都度声かけか。</small></span></label>
+
+<button id="copy">結果をコピーして報告用にする</button>
+<p id="done"></p>
+<footer>根拠：report-9.0.14.md（真因＝GameSir G8 PlusのLBターボ8Hz、対策＝LB解放0.22秒ブリッジ）。表示最大化は解決済み。点滅が再発したら直後に声をかけてもらえれば、gmc-logの lb bridge 行と接続／切断行で切り分ける。</footer>
+</main>
+<script>
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+const saved=JSON.parse(localStorage.getItem('ml914')||'{}');
+boxes.forEach(b=>{b.checked=!!saved[b.dataset.k];b.onchange=()=>{saved[b.dataset.k]=b.checked;localStorage.setItem('ml914',JSON.stringify(saved));upd()}});
+function upd(){const n=boxes.filter(b=>b.checked).length;document.getElementById('done').textContent=n+' / '+boxes.length+' 完了'+(n===boxes.length?'。全部OKやぁん':'')}
+upd();
+document.getElementById('copy').onclick=async()=>{
+ const names={lb5:'LB5秒保持・点滅なし',confirm1:'選択確定1回',turbo:'Mダブルクリックでターボ解除',allbtn:'全ボタン反応',deadline:'12/16入れ直し段取り決定'};
+ const txt='Moonlight 9.0.14 実機確認\n'+boxes.map(b=>(b.checked?'☑ ':'☐ ')+names[b.dataset.k]).join('\n');
+ try{await navigator.clipboard.writeText(txt);document.getElementById('done').textContent='コピーした。そのまま貼って送れる。'}
+ catch(e){prompt('コピーして送ってね',txt)}
+};
+</script></body></html>
