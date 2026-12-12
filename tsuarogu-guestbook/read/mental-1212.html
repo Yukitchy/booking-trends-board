@@ -27,23 +27,33 @@ ol,ul{padding-left:1.4em}li{margin:6px 0}
 .chap .tc{margin-left:auto;flex:0 0 auto;color:#756f64;font-size:13px;font-weight:700}
 .digest{color:#1f6f78;font-weight:700}
 
+.fold>summary{cursor:pointer;list-style:none;font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"▸";margin-left:auto;color:#756f64;font-size:16px;transition:transform .15s}
+.fold[open]>summary::after{transform:rotate(90deg)}
+.fold>summary .hint{font-size:12px;color:#756f64;font-weight:700}
+details.leadfold{margin:0 0 6px}
+details.leadfold>summary{cursor:pointer;list-style:none;color:#1f6f78;font-weight:800;font-size:14px}
+details.leadfold>summary::-webkit-details-marker{display:none}
+details.leadfold>summary::before{content:"▸ "}
+details.leadfold[open]>summary::before{content:"▾ "}
 </style></head><body><div class="wrap">
 <a class="brand" href="../"><small>TOUR LOG</small><br>つあろぐ</a>
 <h1>メンタルよわよわラジオ 12/12収録<br>AI自動化と、波との付き合い方</h1>
 <p class="meta">2026-12-12 板橋収録／ヨシくんとユウキ／前編#12・後編#13／ツアー以外</p>
 
-<section class="card"><h2>この日の記録</h2>
+<details class="card fold"><summary>要約<span class="hint">この日の記録・タップで開く</span></summary>
 <p>前編は仕事の話。Mac miniを常時稼働の基地にして、指示役のAIの下でClaudeとGemini（Neon）を使い分ける体制、サウナ日程調整サイト、ポッドキャスト自動編集と予約投稿、コントローラーと音声入力での遠隔操作まで、ユウキの自動化の裏側をヨシくん（システムエンジニア）が質問責めにする回になった。</p>
 <p>後半は集客の話へ。noteの伸ばし方、フリーエンジニア向け集客で広告が成約につながらない悩み、合コンや会の場で信頼を作って最初の顧客を集めた知人の話、そして技術同人誌を出して登壇・勉強会・相談へつなげる作戦まで広がった。</p>
 <p>後編は体調の話。うつで約1週間仕事を休んだ後、釣り堀公園で息子と過ごし、夕方の映画で回復した経緯。辞める決意をして結局辞めなかった月曜、主治医が双極の可能性を心配した診察、薬と睡眠、頑張り続けた末に布団から出られなくなった過去を振り返り、環境を変えずほどほどに生きる目標に着地した。</p>
 <p><span class="chip">Mac mini常時稼働</span><span class="chip">AI分担</span><span class="chip">自動編集</span><span class="chip">note</span><span class="chip">技術同人誌</span><span class="chip">集客</span><span class="chip">波との付き合い</span></p>
-</section>
+</details>
 
-<section class="card"><h2>目次</h2>
+<details class="card fold"><summary>目次<span class="hint">前編#12・後編#13 全24章・タップで開く</span></summary>
 <h3>前編 #12</h3><ol><li><a href="#ep12-1">Mac miniを買う理由</a></li><li><a href="#ep12-2">MuseとClaudeとNeonの分担</a></li><li><a href="#ep12-3">サウナ日程調整サイトの実例</a></li><li><a href="#ep12-4">デザインは参考サイト読み込み</a></li><li><a href="#ep12-5">ポッドキャスト自動編集と投稿</a></li><li><a href="#ep12-6">note投稿の効率化の悩み</a></li><li><a href="#ep12-7">コントローラーで遠隔操作</a></li><li><a href="#ep12-8">AIの師匠とコンサルの話</a></li><li><a href="#ep12-9">note伸長とAIでの分析</a></li><li><a href="#ep12-10">エンジニア集客の広告の悩み</a></li><li><a href="#ep12-11">合コンで顧客を作った知人</a></li><li><a href="#ep12-12">技術同人誌で集客する計画</a></li></ol><h3>後編 #13</h3><ol><li><a href="#ep13-1">制作欲の爆発と最悪の1週間</a></li><li><a href="#ep13-2">釣り堀公園と映画での回復</a></li><li><a href="#ep13-3">辞める決意と辞めなかった月曜</a></li><li><a href="#ep13-4">主治医が見せた怖い顔</a></li><li><a href="#ep13-5">睡眠と薬と買い込んだ本</a></li><li><a href="#ep13-6">躁を抑える薬と体質の話</a></li><li><a href="#ep13-7">軽躁だった過去と父の介護</a></li><li><a href="#ep13-8">ハイが続いた末のキャパオーバー</a></li><li><a href="#ep13-9">抑えつつ少しずつ進める</a></li><li><a href="#ep13-10">理解ある上司と会社員の道</a></li><li><a href="#ep13-11">受け入れる覚悟と無理の怖さ</a></li><li><a href="#ep13-12">成功者の代償とほどほどの目標</a></li></ol>
-</section>
+</details>
 
-<section class="card"><h2>前編 #12　読み物</h2><p class="lead">Mac miniなど常時稼働のマシンにAIエージェントを置く利点から話が始まる。開いている時しか動かないノートPCと違い、寝ている間も仕事をさせられるという。指示役のMuseの下でClaudeとNeonを使い分け、サウナの日程調整サイトやポッドキャストの自動編集・投稿の仕組みを作った例が紹介される。ゲームコントローラーで自宅のMac miniを遠隔操作する方法や、AIコンサルの師匠の話も出る。後半は、noteのフォロワー増加、広告運用の悩み、合コンで顧客を集めた知人の話、技術同人誌での集客案へと進む。</p>
+<section class="card"><h2>前編 #12　読み物</h2><details class="leadfold"><summary>要約</summary><p class="lead">Mac miniなど常時稼働のマシンにAIエージェントを置く利点から話が始まる。開いている時しか動かないノートPCと違い、寝ている間も仕事をさせられるという。指示役のMuseの下でClaudeとNeonを使い分け、サウナの日程調整サイトやポッドキャストの自動編集・投稿の仕組みを作った例が紹介される。ゲームコントローラーで自宅のMac miniを遠隔操作する方法や、AIコンサルの師匠の話も出る。後半は、noteのフォロワー増加、広告運用の悩み、合コンで顧客を集めた知人の話、技術同人誌での集客案へと進む。</p></details>
 <article class="chap" id="ep12-1"><h3><span class="no">1</span>Mac miniを買う理由<span class="tc">0:04</span></h3>
 <p class="digest">ノートPCの負荷を逃がせることと、常時稼働で寝ている間も働いてくれる点が利点という話。</p>
 <p>Codexのスマホアプリから自分のMacにつないで作業しているが、MacBookがあってもMac miniが欲しい理由は何か、という質問から始まる。答えは、重い作業を「大きな脳みそ」としてMac miniに任せられること。ちなみにMacBookのメモリは32GBで、利用率が逼迫しているならより買う価値があるという。さらに大きいのは、ノートPCは開いている時しか動かない一方、スタンドアローンで置けば寝ている間も仕事をしてくれる点だという。</p>
@@ -93,7 +103,7 @@ ol,ul{padding-left:1.4em}li{margin:6px 0}
 <p>聞き手が今考えているのは、年収400〜600万の人が800万を目指せるようにする技術系の同人誌。10年間で学んだことを15〜30分話してAIで整え、本を作る人に渡すだけで、原稿はできている。販売や勉強会での登壇、連絡先からキャリア相談につなげ、1人ずつ増やす作戦だという。自宅が広いので勉強会を開く案も出て、約30分話したところで区切りとなる。</p>
 </article>
 </section>
-<section class="card"><h2>後編 #13　読み物</h2><p class="lead">うつで約1週間仕事を休むほど苦しんだ後、ある土曜に釣り堀公園で息子と過ごして穏やかな気持ちになり、夕方の映画でさらに回復した。勢いで仕事を辞めて旅行や転職を計画したが、結局やめなかった。診察では主治医から双極の可能性を心配され、炭酸リチウムを飲みながら自分を抑えている。頑張りすぎた末に落ち込んだ過去や上下の波を振り返り、上司の理解にも触れつつ、環境を変えずほどほどに生きることを目標に据える。</p>
+<section class="card"><h2>後編 #13　読み物</h2><details class="leadfold"><summary>要約</summary><p class="lead">うつで約1週間仕事を休むほど苦しんだ後、ある土曜に釣り堀公園で息子と過ごして穏やかな気持ちになり、夕方の映画でさらに回復した。勢いで仕事を辞めて旅行や転職を計画したが、結局やめなかった。診察では主治医から双極の可能性を心配され、炭酸リチウムを飲みながら自分を抑えている。頑張りすぎた末に落ち込んだ過去や上下の波を振り返り、上司の理解にも触れつつ、環境を変えずほどほどに生きることを目標に据える。</p></details>
 <article class="chap" id="ep13-1"><h3><span class="no">1</span>制作欲の爆発と最悪の1週間<span class="tc">0:04</span></h3>
 <p class="digest">今日2回目の収録。元気になった経緯を、直前の最悪の1週間から時系列で語る。</p>
 <p>今日2回目の収録で、制作欲が爆発しているようだと見られ、どうしたのかと聞かれる。結論は分からない。何かのおかげで元気になったのかも不明なので、あったことを時系列で話すという。</p>
