@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""ラジオSNSテンプレ生成（X=案2 3行要約カード／FB=案4 番組別カラー＋曜日固定）。
+"""ラジオSNSテンプレ生成（X=案2 3行要約カード／FB週刊=案3 一文ハイライト型）。
 
 episodes.json と shows.json を読んで out/ に出す。実投稿はしない。
 - out/x-<show>-<ep>.txt      X投稿文（1話ごと、公開当日朝）
 - out/x-card-<show>-<ep>.png X添付の3行要約カード（1200x675、左赤バー）
-- out/fb-weekly.txt          FB週刊まとめ本文（日曜20:00、番組別セクション＋来週予告）
-- out/fb-comments.txt        FBコメント欄へ1回ずつ貼るリンク文面
+- out/fb-weekly.txt          FB週刊まとめ本文（案3：一文ハイライト＋最下部にコメント案内。箇条書きなし）
+- out/fb-comments.txt        FBコメント欄へ1回ずつ貼るリンク文面（回ごとに1コメント）
+FBコメントのOGP仕様：1コメントにつきリンクプレビューは1つで、最初のリンクが採用される。
+そのため各コメントは必ず Spotify リンクを先、読み物版を後に置く（Spotifyのサムネイル優先）。
+全回を1コメントにまとめると先頭回のSpotifyしかプレビューにならないので、回ごとに分ける。
 リンクが空欄の回は {{spotify_url}} のまま残るので、投稿前に未確定に気づける。
 """
 import json, os
@@ -59,33 +62,31 @@ def x_card(show, ep, path):
     img.save(path)
     return path
 
+FB_LINK_LINE = "👇 各回のリンクはコメント欄にまとめました。コメント欄からチェックお願いします！"
+
 def fb_weekly(shows, data):
-    eps = data["episodes"]
-    out = [f"今週アップしたラジオ{len(eps)}本です🎙（{data['week_label']}）", ""]
-    for ep in eps:
-        s = shows[ep["show"]]
-        out.append(f"{s['emoji']} {s['name']}（{s['weekday']}曜）")
-        out.append(f"#{ep['ep']} {ep['title']}")
-        if ep.get("guest"): out.append(ep["guest"])
-        out.append("")
-    out.append("各回のリンクはコメント欄にまとめました。")
-    if data.get("next_week"):
-        out.append("")
-        out.append("来週予告")
-        for ep in data["next_week"]:
-            s = shows[ep["show"]]
-            out.append(f"{s['emoji']} {ep['date']} {s['short']} #{ep['ep']} {ep['title']}")
-    return "\n".join(out) + "\n"
+    # 案3「一文ハイライト型」：本文は週のハイライトを文章で短く。
+    # 何をアップしたかはラインナップ画像に入るので箇条書きは置かない。
+    highlight = data.get("fb_highlight") or f"今週のラジオ{len(data['episodes'])}本、現場の話がそろった1週間でした🎙"
+    return highlight.rstrip() + "\n\n" + FB_LINK_LINE + "\n"
 
 def fb_comments(shows, data):
+    # 回ごとに1コメント。各コメントの最初のリンク＝Spotifyに固定し、
+    # OGPプレビュー（1コメント1つ）がSpotifyのサムネイルになるようにする。
     blocks = []
-    for ep in data["episodes"]:
+    for i, ep in enumerate(data["episodes"]):
         s = shows[ep["show"]]
-        blocks.append("\n".join([
+        lines = []
+        if i == 0:
+            lines += ["聴きたい回を選んでください👇 Spotifyと読み物版、両方あります。", ""]
+        lines += [
             f"{s['emoji']} {s['name']} #{ep['ep']} {ep['title']}",
             f"Spotify はこちら {ep.get('spotify_url') or '{{spotify_url}}'}",
             f"読み物版はこちら {ep.get('bunko_url') or '{{bunko_url}}'}",
-        ]))
+        ]
+        block = "\n".join(lines)
+        assert block.index("Spotify はこちら") < block.index("読み物版はこちら")
+        blocks.append(block)
     return "\n\n---\n\n".join(blocks) + "\n"
 
 def main():
