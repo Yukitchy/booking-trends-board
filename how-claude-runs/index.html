@@ -1,0 +1,56 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YawnはどうやってClaudeを動かしているか</title>
+<meta property="og:title" content="YawnはどうやってClaudeを動かしているか">
+<meta property="og:description" content="オーケストレーター（Muse/Yawn）→ Claude Code / gui-runner / Neon(Gemini) への委任アーキテクチャ図解">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/how-claude-runs/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/how-claude-runs/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f6f8;color:#14202b;line-height:1.7}
+main{max-width:980px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:clamp(24px,5vw,40px);line-height:1.25;margin:12px 0 8px}
+.lead{color:#44515c;margin:0 0 18px}
+figure{margin:0;background:#fff;border:1px solid #dde3e8;border-radius:18px;padding:10px}
+figure img{width:100%;height:auto;display:block;border-radius:12px}
+figcaption{font-size:13px;color:#5b6a75;padding:8px 4px 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.card{background:#fff;border:1px solid #dde3e8;border-radius:16px;padding:16px}
+.card h2{font-size:18px;margin:0 0 6px}.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#0f766e;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.tag.o{background:#ea580c}.tag.n{background:#1d4ed8}.tag.p{background:#be185d}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:#eef2f5;border-radius:6px;padding:1px 5px;word-break:break-all}
+pre{background:#0f1c26;color:#d7e6ef;border-radius:14px;padding:16px;overflow:auto;font-size:13px;line-height:1.6}
+h2.sec{margin:28px 0 10px;font-size:22px}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:14px 16px;margin-top:18px}
+</style></head><body><main>
+<h1>YawnはどうやってClaudeを動かしているか</h1>
+<p class="lead">一言でいうと、<b>人間 → オーケストレーター（Muse / Yawn）→ 実行系（Claude Code・gui-runner・Neon）</b> の3層構成。Yawn自身が全部やるのではなく、タスクを分解して適切な実行系に委任し、成果物を実物で検証してから人間に返す。</p>
+<figure><img src="diagram-neon-20261212.png" alt="左に人間、中央に司令塔のYawn、右にClaude Code・Mac miniの社員部屋・Neon(Gemini)が並び、双方向矢印で委任と結果返却を示す図">
+<figcaption>図：左＝ユウキ、中央＝Muse（Yawn、オーケストレーター）、右上＝Claude Code（実装）、右中＝Mac mini / m2 の gui-runner・社員部屋、右下＝Neon（Gemini、画像生成・大量読み）。この図自体も Neon（Gemini）に生成させたもの。</figcaption></figure>
+
+<div class="grid">
+<section class="card"><span class="tag p">Layer 1 / Human</span><h2>ユウキ（指示・最終判断）</h2><p>自然言語で指示するだけ。送信・公開・決済・Schedule確定など不可逆操作の最終GOは人間が持つ。承認は一括形式で、個別プロンプトを連発させない運用。</p></section>
+<section class="card"><span class="tag">Layer 2 / Orchestrator</span><h2>Muse（Yawn）</h2><p>常駐エージェント。会話・メモリ・カレンダー・Gmail等のコネクタを持ち、タスク分解、委任先選定、並列化、進捗管理、成果物の実物検証（ライブURL・スクショ・ログ）、報告を担当。いわゆる control plane。</p></section>
+<section class="card"><span class="tag o">Layer 3a / Coding Agent</span><h2>Claude Code（VM内）</h2><p>VM内 <code>~/workspace/agent-tools/</code> に Claude Code / Codex を導入済み。ヘッドレス（<code>claude -p</code>）で実装・修正・ビルドを委任。サブスク枠は Muse 本体と別系統なので、重い実装を逃がしてトークン消費を分散する。</p></section>
+<section class="card"><span class="tag o">Layer 3b / Local Workers</span><h2>Mac mini / m2（gui-runner・社員部屋）</h2><p>ローカル実機でしかできない仕事（ログイン済みChrome操作、ローカルファイル、GUIアプリ）は Mac 側へ。ジョブファイル（cwd・ログパス・指示文）をキューに置き、LaunchAgent の gui-runner が直列実行。人格つき作業部屋（受付セイ経由で担当社員へ引き継ぎ）もここ。SSH / Tailscale 経由で VM から到達する。</p></section>
+<section class="card"><span class="tag n">Layer 3c / Multimodal</span><h2>Neon（Gemini / agy）</h2><p>Mac mini 上の Antigravity CLI（<code>agy</code>）経由で Gemini を遠隔実行。画像生成（ロゴ・イラスト・OGP素材・この図）、大量ドキュメント読み、翻訳、案出しを担当。生成物はジョブディレクトリに保存され、VMへ回収して検証する。</p></section>
+<section class="card"><span class="tag">Verification</span><h2>検証と納品</h2><p>「起動した」「exit 0」は完了とみなさない。ライブページの200・og:image、実ファイルの中身、スクショ目視、git push の <code>PUSH_OK</code> まで確認してから、リンク付きで同一メッセージで納品する。</p></section>
+</div>
+
+<h2 class="sec">実行フロー（例：このページ）</h2>
+<pre>ユウキ「図で説明して（Geminiに描かせて）」
+  → Yawn: タスク分解（絵=Neon / ページ実装=コード / 公開=GitHub Pages）
+  → Neon (mini, agy): 図を生成 → VMへ回収 → 目視確認
+  → HTML組み立て（外部フォントなし・OGP設定）
+  → git commit → mini経由で push（SSH鍵はmini側）
+  → 本番URL 200 / og:image を確認 → リンク付きで報告</pre>
+
+<h2 class="sec">なぜ分けるのか</h2>
+<ul>
+<li><b>枠（レートリミット）の分散</b>：Muse本体・Claudeサブスク・ChatGPT・Geminiは別枠。並列レーンで同時実行し、待ち時間を潰す。</li>
+<li><b>適材適所</b>：判断・検証＝Yawn、実装＝Claude Code、絵・大量読み＝Neon、実機依存＝Mac。</li>
+<li><b>障害分離</b>：1レーンが詰まっても他は進む。完了判定は実物ベースなので、空振り（起動だけ・無言失敗）を検知できる。</li>
+<li><b>人間は最終判断だけ</b>：不可逆操作はGO待ちで止める。それ以外は自律実行。</li>
+</ul>
+<div class="note"><b>エンジニア向け一言：</b>これは「LLMに全部やらせる」ではなく、オーケストレーターがサブエージェント／外部CLI／ローカルワーカーをツールとして呼び分け、成果物を検証してから返す、マルチエージェント＋ジョブキュー構成です。</div>
+</main></body></html>
