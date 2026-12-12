@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude週間枠レポート 12/12夜</title>
+<meta property="og:title" content="Claude週間枠レポート — 23%から67%へ">
+<meta property="og:description" content="何にどれだけ使って、何ができたか。2026-12-12夜〜13日朝の実測レポート">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/claude-week-report-20261213/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/claude-week-report-20261213/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1ea;color:#161616;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 70px}
+h1{font-size:clamp(26px,6vw,44px);line-height:1.2;margin:6px 0 4px;white-space:nowrap}
+.kicker{color:#c81e1e;font-weight:800;letter-spacing:.14em;font-size:13px}
+.sub{color:#555;margin:0 0 22px}
+.card{background:#fff;border:2px solid #161616;border-radius:16px;padding:20px 22px;margin:16px 0;box-shadow:5px 5px 0 #161616}
+h2{font-size:22px;margin:0 0 12px;border-bottom:4px solid #e03131;padding-bottom:6px}
+h3{font-size:17px;margin:18px 0 6px}
+.big{display:flex;gap:12px;flex-wrap:wrap}
+.stat{flex:1 1 150px;background:#161616;color:#fff;border-radius:12px;padding:16px;text-align:center}
+.stat b{display:block;font-size:34px;line-height:1.1}.stat span{font-size:13px;color:#ddd}
+.stat.yellow{background:#ffd43b;color:#161616}.stat.yellow span{color:#444}
+.bar{height:26px;background:#e7e2d6;border:2px solid #161616;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,#e03131 0 14px,#c81e1e 14px 28px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid #ddd;padding:9px 8px;text-align:left;vertical-align:top}
+th{background:#faf7f0}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:1px 10px;margin-left:6px;vertical-align:2px}
+.done{background:#d3f9d8}.draft{background:#fff3bf}.todo{background:#ffe3e3}
+ul{margin:6px 0;padding-left:22px}li{margin:5px 0}
+a{color:#c81e1e;font-weight:700}
+.note{background:#fff8db;border-left:6px solid #f08c00;padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+.small{font-size:13px;color:#666}
+@media(max-width:480px){.card{padding:16px}table{font-size:14px}h1{white-space:normal}}
+</style></head><body><div class="wrap">
+<div class="kicker">CLAUDE CODE WEEKLY REPORT</div>
+<h1>週間枠レポート 12/12夜</h1>
+<p class="sub">何にどれだけ使って、何ができたか。2026年12月12日夜〜13日朝の実測と成果物の一覧。</p>
+
+<div class="card"><h2>1. 結論</h2>
+<div class="big">
+<div class="stat"><b>23%</b><span>12/12 19:00頃 使用</span></div>
+<div class="stat yellow"><b>67%</b><span>12/13 05:00 使用</span></div>
+<div class="stat"><b>33%</b><span>残り</span></div>
+<div class="stat"><b>12/14</b><span>06:00 リセット</span></div>
+</div>
+<div class="bar"><i style="width:67%"></i></div>
+<p class="small">週間枠（全モデル）67%使用。Fable枠は11%使用・残り89%で、ほぼ手つかず。/usage表示では直近24時間で4,850リクエスト・108セッション、直近7日で5,399リクエスト・142セッション（このマシン分のみの近似値）。</p>
+<p><b>一晩で44ポイント使った。</b>「残り30%まで」が目標だったので、残り33%はほぼ着地。ただし中身は「公開できる完成品」より「GO待ちドラフトの山」が中心で、ここが正直な評価。</p>
+</div>
+
+<div class="card"><h2>2. 何に使ったか</h2>
+<table>
+<tr><th>時間帯</th><th>使用率</th><th>やっていたこと</th></tr>
+<tr><td>〜19:00</td><td>23%</td><td>日中の通常作業（よみきき改善、ポッドキャスト予約、ラジオSNS、つあろぐ等）</td></tr>
+<tr><td>19:00〜19:50</td><td>23→26%</td><td>夜間レーン第1波8本＋集客第2波6レーン。8並列でも消費は3ptだけだった</td></tr>
+<tr><td>19:51〜翌05:00</td><td>26→67%</td><td>「残り30%まで、刺さる記事と集客施策をぶっ回す」指示で第3〜8波を投入。opus/max・8レーン並列の記事量産が消費の本体</td></tr>
+</table>
+<div class="note"><b>跳ねたのは深夜の記事量産。</b>波ごとの実測は第3波後38%→第4波後44%→第5波後52%→第6波後59%（02:32）→第7波後63%（04:21）→05:00に67%。1波あたり約4〜12ptを、ほぼ全部ドラフト生成に使った。カテゴリ別の正確な％内訳は計測手段がないため出せない。推定では深夜分41ptの8割以上が記事・SNS・ガイドブック等のテキスト量産。</div>
+<h3>カテゴリ別の中身</h3>
+<ul>
+<li><b>集客・記事（最大）</b>：英語記事130本超、SNS展開数百本、ガイドブック小冊子3冊分、FAQバンク100問、営業メール・提携候補、OTA掲載文、italki改善案</li>
+<li><b>ポッドキャスト基盤</b>：よみきき公開予定日・曜日固定・予約済み再投稿の仕様実装、Spotify投稿予約9本、ラジオSNSテンプレート</li>
+<li><b>予約メール／ゲスト体験</b>：今朝の予約メール5案、Welcome postcard実装とテスト送信、磨き込み5案（進行中）</li>
+<li><b>つあろぐ</b>：メンタル記事の図イラスト化・3行要約全38記事、ツアー以外エントリ追加</li>
+<li><b>運用・検証</b>：eatmap画像監査、だんどりー修正とテスト268件、JOREN試作、補助金下準備</li>
+</ul>
+<p class="small">Duetブリッツ30件はClaude週間枠ではなくDuetクレジット（確認時点で$43.56/$500使用）なので、この67%には含まれていない。別枠として並行で回っている。</p>
+</div>
+
+<div class="card"><h2>3. できたこと</h2>
+<h3>公開済み・本番反映済み<span class="tag done">完了</span></h3>
+<ul>
+<li>よみきき：公開予定日のおすすめカード、曜日固定編成（月アキバ〜日猫パンチ）、予約済みでも日時変更をSpotifyへ反映する仕様</li>
+<li>Spotify投稿予約9本（体験#154〜#156、みんらじ#161・#162、厚木#113・#114、メンタル#12・#13）</li>
+<li>ラジオSNS：XはSpotifyリンク＋返信に読み物版、FBは週刊まとめ案3＋ラインナップ画像テンプレート <a href="https://yukitchy.github.io/booking-trends-board/radio-sns/">確認ページ</a></li>
+<li>つあろぐメンタル記事：図10点イラスト化、3行要約を全38記事へ <a href="https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/mental-1212.html">記事</a></li>
+<li>予約メール5案ボード <a href="https://yukitchy.github.io/booking-trends-board/booking-welcome-mail-5/">ボード</a>／案1プレビュー <a href="https://yukitchy.github.io/booking-trends-board/booking-welcome-mail-preview/">プレビュー</a>（テストメールはユウキ本人宛てに送信済み、ゲスト未送信）</li>
+<li>Patrick Dolanさんへジブリ入場サポート提案を送信済み（1人¥10,000・チケット代と交通費込み）</li>
+</ul>
+<h3>ドラフト完成・GO待ち<span class="tag draft">判断待ち</span></h3>
+<ul>
+<li>英語記事130本超（秋葉原・池袋・中野・浅草・食・レッスン・地方・季節など各2,000語級）。未確認箇所は明記済み</li>
+<li>秋葉原完全ガイド小冊子18,011語、池袋・中野ガイド16,135語、リードマグネット小冊子8,310語</li>
+<li>集客マスタープラン：直接予約がAirbnbより高く見える問題、レビュー表記陳腐化、家族価格矛盾疑いの事実修正リスト</li>
+<li>提携候補40件＋CRM初期行、日英アプローチ文。紹介料率が決まれば即送信可能</li>
+<li>OTA掲載文（タイトル25案・説明文3種・FAQ10）、italkiプロフィール改善案、返信テンプレート群</li>
+<li>eatmap孤児写真182枚の対応表＋止血パッチ（適用GO待ち）、JOREN試作プロトタイプ</li>
+</ul>
+<h3>未完・進行中<span class="tag todo">残件</span></h3>
+<ul>
+<li>Welcome postcard磨き込み5案（今朝投入、選択後に本実装）</li>
+<li>Cal.comツアー説明文の簡素化（作業中）</li>
+<li>素人AI#21の投稿予約（LRA検品不合格で未予約）</li>
+<li>Viator／GYG枠クローズ未完分、Immich／PhotoArchive復旧確認</li>
+</ul>
+</div>
+
+<div class="card"><h2>4. 残り33%をどう使うと効くか</h2>
+<ul>
+<li><b>記事を増やすより、公開できる形にする。</b>130本のうち優先10本だけ一次確認・写真差し込み・tipsパイプライン掲載まで仕上げれば、ドラフトの山が資産に変わる</li>
+<li><b>直接優位の修正。</b>価格表示とレビュー表記の事実修正は、予約転換に一番直結する</li>
+<li><b>Welcome postcardの本実装。</b>予約検知→別送メールの自動化まで通すと、今後の全予約に効く</li>
+<li>Fable枠が89%残っている。判断・設計が要る仕事（価格戦略、事業計画の壁打ち）はFable側へ寄せると枠効率がいい</li>
+</ul>
+</div>
+
+<div class="card"><h2>5. 反省点</h2>
+<ul>
+<li><b>量産の歩留まり。</b>深夜41ptの大半が未公開ドラフトで、一次確認なしでは1本も出せない。次は「書く波」と「仕上げて公開する波」を交互にすべきだった</li>
+<li><b>空振り。</b>第6波では参照フォルダ指定漏れでレーンが空振りする事故があり、exit 0でも実質ゼロの教訓を再確認した</li>
+<li><b>重複の芽。</b>記事テーマが波をまたいで近接し、カニバリ監査が第8波で必要になった。最初に全体の目次を固定すべきだった</li>
+<li><b>良かった点。</b>8並列でも枠消費は読み取り・調査系なら小さい（第1・2波で3pt）。重いのはopus/maxの長文生成で、使い分けの目安が実測できた</li>
+</ul>
+<p class="small">数字の出所：/usage実測（12/12 19:00頃23%、19:50頃26%、12/13 02:32に59%、04:21に63%、05:00に67%）。成果物の本数・語数は各波report.mdの実測値。カテゴリ別％は推定と明記した箇所以外は断定していない。</p>
+</div>
+</div></body></html>
