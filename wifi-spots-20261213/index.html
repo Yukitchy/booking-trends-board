@@ -22,25 +22,27 @@ th{background:#eff6ff}.num{text-align:right;font-variant-numeric:tabular-nums}
 .rank{font-size:20px;font-weight:900;color:#2563eb}
 .small{color:#64748b;font-size:13px}code{background:#f1f5f9;padding:1px 6px;border-radius:6px}
 </style></head><body><main>
-<div class="eyebrow">WIFI SPOTS · 2026.12.13 16:00–16:28 実測</div>
+<div class="eyebrow">WIFI SPOTS · 2026.12.13 16:00–16:42 実測</div>
 <h1>Wi-Fiスポット安定順位</h1>
-<p>結論は <mark>Canalpalace2_MLO が本命</mark>。miniは弱いCanalShare（-74dBm）に張り付いていたのをMLOへ移したら、ping平均 <b>23.0ms → 4.5ms</b>、networkQuality下り平均 <b>1,139Mbps</b> になった。</p>
+<p>結論は <mark>Canalpalace2_MLO が本命</mark>。miniは弱いCanalShare（-74dBm）に張り付いていたのをMLOへ移したら、ping平均 <b>23.0ms → 4.5ms</b>、networkQuality下り平均 <b>1,139Mbps</b> になった。保存済みになったADDress2・CanalPalace2_1・CanalPalace2も各3回測り、<mark>2位はADDress2（下り平均856Mbps・ping平均2.9ms）</mark>だった。</p>
 
-<div class="card alert"><b>m2は現在オフライン。</b> 全スポット巡回中に接続が戻らず、16:28時点でSSH到達不可。m2の画面でWi-Fiメニューから <b>CanalPalace2_1</b> か <b>Canalpalace2_MLO</b> を手で選び直すと復旧する見込み。巡回ログはm2内 <code>~/wifi-autoswitch/m2-cycle.log</code> に残っている。</div>
+<div class="card alert"><b>m2はADDress2へ手動接続済み（16:34画面確認）。</b> ただしSSH到達はまだ戻っていない。mini側は保存済みスポットを巡回測定してMLO接続へ復帰済み。巡回ログはm2内 <code>~/wifi-autoswitch/m2-cycle.log</code>、mini追加測定は <code>~/wifi-autoswitch/measure3.log</code>。</div>
 
 <div class="card"><h2>安定順位</h2>
 <table><tr><th>順位</th><th>スポット</th><th>根拠</th><th>判定</th></tr>
 <tr><td class="rank">1</td><td><b>Canalpalace2_MLO</b></td><td>mini実測 -46dBm、ping平均4.5ms、下り平均1,139Mbps・上り平均651Mbps（各3回）</td><td>本命。両機の最優先に固定</td></tr>
-<tr><td class="rank">2</td><td><b>CanalPalace2_1</b></td><td>電波は最強（mini -31dBm / m2 -34dBm）。m2では接続成功 -44dBm・1200Mbps</td><td>miniは保存パスワードが無く接続不可。1回手でつなげば候補化</td></tr>
-<tr><td class="rank">3</td><td><b>CanalPalace2</b></td><td>mini -37dBm / m2 -38dBm（2.4GHz）、5GHzでも-40〜-52dBm</td><td>miniは保存パスワード無しで接続不可</td></tr>
-<tr><td class="rank">4</td><td><b>CanalPalace2_6G</b></td><td>mini -43dBm（6GHz ch69）</td><td>保存パスワード無しで接続不可</td></tr>
-<tr><td class="rank">5</td><td><b>CanalShare</b></td><td>mini接続可だが-74dBm、ping平均23.0ms・最大307ms、下り約122Mbps</td><td>弱い。優先順位から外す</td></tr>
-<tr><td class="rank">6</td><td><b>CanalPalace3系</b></td><td>-72〜-84dBmと弱く、保存パスワードも無し</td><td>使わない</td></tr></table></div>
+<tr><td class="rank">2</td><td><b>ADDress2</b></td><td>mini接続 -46dBm・tx2401Mbps、ping平均2.9ms、下り平均856Mbps・上り平均708Mbps（各3回）</td><td>保存済み。有事の第2候補</td></tr>
+<tr><td class="rank">3</td><td><b>CanalPalace2_1</b></td><td>mini接続 -46dBm・tx1080Mbps、ping平均6.2ms、下り平均766Mbps・上り平均735Mbps（各3回）</td><td>保存済み。第3候補</td></tr>
+<tr><td class="rank">4</td><td><b>CanalPalace2</b></td><td>mini接続 -46dBm・tx286Mbps、ping平均8.6ms、下り平均682Mbps・上り平均730Mbps（各3回）</td><td>保存済み。第4候補</td></tr>
+<tr><td class="rank">5</td><td><b>CanalPalace2_6G</b></td><td>miniスキャン -43dBm（6GHz ch69）。保存済みだが速度未測定</td><td>次回測定対象</td></tr>
+<tr><td class="rank">6</td><td><b>CanalShare</b></td><td>mini接続可だが-74dBm、ping平均23.0ms・最大307ms、下り約122Mbps</td><td>弱い。優先順位から外す</td></tr>
+<tr><td class="rank">7</td><td><b>CanalPalace3系</b></td><td>-72〜-84dBmと弱く、保存パスワードも無し</td><td>使わない</td></tr></table></div>
 
 <div class="card"><h2>電波の強さ（miniスキャン）</h2>
 <div class="bar"><span>CanalPalace2_1</span><div class="track"><div class="fill" style="width:96%"></div></div><span class="num">-31 dBm</span></div>
 <div class="bar"><span>CanalPalace2</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="num">-37 dBm</span></div>
 <div class="bar"><span>Canalpalace2_MLO</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="num">-37 dBm</span></div>
+<div class="bar"><span>ADDress2</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="num">-37 dBm</span></div>
 <div class="bar"><span>CanalPalace2_6G</span><div class="track"><div class="fill" style="width:80%"></div></div><span class="num">-43 dBm</span></div>
 <div class="bar"><span>CanalShare</span><div class="track"><div class="fill weak" style="width:34%"></div></div><span class="num">-68 dBm</span></div>
 <div class="bar"><span>CanalPalace3</span><div class="track"><div class="fill weak" style="width:28%"></div></div><span class="num">-72 dBm</span></div>
@@ -49,6 +51,9 @@ th{background:#eff6ff}.num{text-align:right;font-variant-numeric:tabular-nums}
 <div class="card"><h2>速度3回平均（networkQuality）</h2>
 <table><tr><th>機体・スポット</th><th class="num">下り平均</th><th class="num">上り平均</th><th>内訳</th></tr>
 <tr><td>mini · MLO</td><td class="num"><b>1,139 Mbps</b></td><td class="num"><b>651 Mbps</b></td><td>下り 1,208 / 1,194 / 1,014、上り 536 / 659 / 758</td></tr>
+<tr><td>mini · ADDress2</td><td class="num"><b>856 Mbps</b></td><td class="num"><b>708 Mbps</b></td><td>下り 880 / 836 / 852、上り 596 / 790 / 738</td></tr>
+<tr><td>mini · CanalPalace2_1</td><td class="num">766 Mbps</td><td class="num">735 Mbps</td><td>下り 749 / 802 / 746、上り 801 / 741 / 663</td></tr>
+<tr><td>mini · CanalPalace2</td><td class="num">682 Mbps</td><td class="num">730 Mbps</td><td>下り 604 / 603 / 839、上り 779 / 699 / 711</td></tr>
 <tr><td>m2 · 巡回前</td><td class="num">233 Mbps</td><td class="num">392 Mbps</td><td>1回のみ。2回目でSSH切断のため平均なし</td></tr>
 <tr><td>mini · CanalShare</td><td class="num">約122 Mbps</td><td class="num">—</td><td>curl 10MB×3回平均15.3MB/s。networkQualityは完走せず</td></tr></table></div>
 
@@ -57,10 +62,10 @@ th{background:#eff6ff}.num{text-align:right;font-variant-numeric:tabular-nums}
 <ol>
 <li>5分ごとに電波（RSSI）とpingを測る</li>
 <li>RSSI -65dBm以下、またはping平均30ms超が2回続いたら切替開始</li>
-<li>優先リストを「MLO → CanalPalace2_1 → CanalPalace2」の順にし、弱いCanalShare・CanalPalace3系は外す</li>
+<li>優先リストを「MLO → ADDress2 → CanalPalace2_1 → CanalPalace2」の順にし、弱いCanalShare・CanalPalace3系は外す</li>
 <li>Wi-Fi電源を切って3秒後に戻し、自動接続させる</li>
 <li>つながらなければ前のスポットへ戻し、ログを残す</li>
 </ol>
-<p class="small">前提は各スポットのパスワードがその機体に保存済みであること。miniはMLOとCanalShareしか保存が無く、他は1回手でつないで保存する必要がある。m2はMLOの再登録でセキュリティ種別の不一致が疑われ、巡回中に復帰できなかったため、自動化は復旧後に安全側（切替は1日1回まで、失敗時は即戻す）で組み直す。</p></div>
+<p class="small">前提は各スポットのパスワードがその機体に保存済みであること。miniはMLO・ADDress2・CanalPalace2_1・CanalPalace2・CanalPalace2_6Gまで保存済みになった。MLOはWPA3系のためWPA2指定で再登録するとつながらない（m2巡回事故の原因）。自動化は安全側（切替は1日1回まで、失敗時は即戻す）で組み直す。</p></div>
 <p class="small">測定ログ：mini <code>~/wifi-autoswitch/mini-cycle.log</code> / <code>nq.log</code>、m2 <code>~/wifi-autoswitch/m2-cycle.log</code>。スクリプト正本はVM側 <code>~/workspace/wifi-autoswitch/</code>。</p>
 </main></body></html>
