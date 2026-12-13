@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>俺の玉コックピット</title>
+<meta property="og:title" content="俺の玉コックピット">
+<meta property="og:description" content="判断待ちを期限順に。何の話か・経緯・実物リンク・選択肢を1枚で。タップで選んで答えをコピー。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tama-cockpit/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tama-cockpit/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23d92323'/></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f1efea;color:#161616;padding-bottom:96px}
+header{background:#111;color:#fff;padding:26px 20px 20px}.k{color:#ff5a4e;font-weight:900;letter-spacing:.18em;font-size:12px}
+h1{margin:6px 0 4px;font-size:clamp(30px,7vw,46px);line-height:1.05;white-space:nowrap}header p{margin:0;color:#d8d8d8;font-size:14px;line-height:1.6}
+.rule{height:5px;background:#d92323;width:72px;margin:14px 0}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#222;border:1px solid #444;border-radius:10px;padding:8px 12px;font-size:13px}.stat b{font-size:19px;color:#fff}
+.bar{position:sticky;top:0;z-index:20;background:#f1efea;border-bottom:2px solid #161616;padding:10px 14px;display:flex;gap:8px;overflow-x:auto;align-items:center}
+.chip{flex:0 0 auto;border:2px solid #161616;background:#fff;border-radius:999px;padding:7px 14px;font-weight:900;font-size:14px;cursor:pointer}
+.chip.on{background:#d92323;color:#fff;border-color:#d92323}.bar input{flex:1 0 130px;border:2px solid #161616;border-radius:999px;padding:8px 14px;font-size:14px;background:#fff}
+main{max-width:900px;margin:0 auto;padding:8px 14px 40px}
+.lane{font-size:13px;font-weight:900;letter-spacing:.14em;margin:26px 2px 10px;display:flex;align-items:center;gap:10px}.lane:after{content:"";flex:1;height:2px;background:#161616}
+.lane span{background:#d92323;color:#fff;border-radius:999px;padding:2px 10px;letter-spacing:0}
+.card{background:#fff;border:2px solid #161616;border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:4px 4px 0 #161616}
+.card.decided{opacity:.55}.card.decided h2{text-decoration:line-through}
+.top{display:flex;gap:10px;align-items:flex-start}.num{background:#161616;color:#fff;font-weight:900;border-radius:9px;min-width:36px;height:36px;display:grid;place-items:center;font-size:17px}
+h2{font-size:20px;margin:2px 0;line-height:1.3}.due{margin-left:auto;text-align:right;font-weight:900;color:#d92323;font-size:14px;white-space:nowrap}.due small{display:block;color:#666;font-weight:700;font-size:11px}
+.what{font-size:15px;line-height:1.65;margin:10px 0 0}.what mark{background:#ffe45c;padding:0 3px}
+.hist{background:#f7f4ec;border-left:4px solid #d92323;padding:10px 12px;font-size:13.5px;line-height:1.7;margin:11px 0}
+.hist b{display:inline-block;background:#161616;color:#fff;border-radius:5px;padding:0 7px;font-size:11px;margin-right:6px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.links a{border:1.5px solid #0b57d0;color:#0b57d0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;text-decoration:none;background:#eef4ff}
+.opts{display:grid;gap:8px;margin-top:10px}@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{text-align:left;border:2px solid #161616;border-radius:12px;padding:11px 12px;font-size:14px;line-height:1.55;background:#fff;cursor:pointer;font-family:inherit;color:#161616}
+.opt b{display:block;font-size:15px}.opt .tag{font-size:11px;font-weight:900;color:#d92323;letter-spacing:.08em}
+.opt.rec{background:#161616;color:#fff}.opt.rec .tag{color:#ff8a80}.opt.sel{outline:3px solid #d92323;outline-offset:2px}
+.weight{font-size:12px;color:#666;margin-top:9px;font-weight:700}
+.answer{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.answer .txt{flex:1;font-size:14px;line-height:1.45;min-width:0}.answer button{background:#d92323;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:900;font-size:15px;cursor:pointer;flex:0 0 auto}
+.answer button:disabled{background:#555;cursor:default}
+footer{font-size:13px;color:#444;line-height:1.8;margin-top:30px;background:#fff;border:2px solid #161616;border-radius:14px;padding:16px}
+footer b{color:#d92323}.empty{text-align:center;color:#666;padding:40px 0;font-weight:700}
+</style></head><body>
+<header><div class="k">TAMA COCKPIT ・ 案2インボックス型</div><h1>俺の玉コックピット</h1>
+<p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。選択肢をタップすると答えが下に出るので、コピーしてチャットに貼るだけ。</p>
+<div class="rule"></div><div class="stats" id="stats"></div>
+<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 15:12 JST ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<div class="bar" id="bar"></div>
+<main id="main"></main>
+<div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてやぁん</div><button id="copyBtn" disabled>答えをコピー</button></div>
+<script>
+const LANES=[["today","今日決める"],["tomorrow","明日まで"],["week","今週中"],["any","いつでも"],["done","決まったもの"]];
+const ITEMS=[
+{id:1,lane:"today",due:"今日18:00",dueSub:"コンサル開始",title:"ケンイチさん今日150分の使い方",weight:"重さ 中 ・ 選べば今日の進行が決まる",
+what:"今日18:00〜20:30の第2回で、<mark>何をやるか</mark>を決める話。彼のレベルに合わせた5案を用意した。",
+hist:[["依頼","彼のレベルに合わせて今日やるべきことのアイデアを5案"],["対応","5案の紹介ページを作成し公開した"],["今","案を選べば、その進行でスライドと実演を組む"]],
+links:[["今日やること5案","https://yukitchy.github.io/booking-trends-board/kenichi-today-5/"],["統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],["今日のスライド","https://yukitchy.github.io/booking-trends-board/kenichi-consult2/"]],
+opts:[["1 実演","動いている実物を見て盗んでもらう"],["2 宿題確認","前回の3宿題を閉じる",1],["3 自動化","返信下書きをその場で1本作る"],["4 集客","入口を1つ増やす"],["5 ロードマップ","90日の順番と期限を決める"],["迷ったら 2→1→5","宿題確認から実演、最後に90日の順番"]]},
+{id:2,lane:"today",due:"今日17時まで",dueSub:"会う前",title:"ケンイチさん統合アーカイブを渡すか",weight:"重さ 小 ・ 送信はGOが出てから",
+what:"まとめと各回アーカイブを統合したページが完成した。<mark>今日会う前に送るか、対面で見せるか</mark>の話。",
+hist:[["依頼","まとめと議事録を統合し、各回アーカイブを見せられる形に"],["対応","案5増量版とつあろぐ議事録を統合し、第1回・第2回のタイムライン化まで公開した"],["今","ケンイチさんへの送信はまだしていない"]],
+links:[["統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],["まとめ案5増量版","https://yukitchy.github.io/booking-trends-board/kenichi-summary/"],["第1回議事録","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/kenichi-1115.html"]],
+opts:[["対面で見せる","今日の場で開いて、その場で説明する",1],["会う前にLINEで送る","先に読んでもらってから始める"],["今日は渡さない","内容をもう少し磨いてから"]]},
+{id:3,lane:"today",due:"今日中",dueSub:"返信待ち",title:"Fabienさんへ再撮影の返信を送るか",weight:"重さ 小 ・ メール送信は事前確認",
+what:"Airbnb無料フォトシュートの再提案への返信。<mark>下書きは作成済みで未送信</mark>。",
+hist:[["経緯","今日の撮影はゲスト役が集まらず、昨夜ユウキが謝罪メールを送信済み"],["新着","今日14:07にFabienさんから「2人だけでもできる」と再提案"],["下書き","日程を確認して候補日を連絡する、という内容でGmail下書きを作成済み"]],
+links:[],opts:[["このまま送る","候補日は後で送る形"],["候補日を入れて送る","日程を決めてから送る",1],["保留","今は返さない"]]},
+{id:4,lane:"today",due:"停止中",dueSub:"要支払い",title:"Google広告 未払い25,116円",weight:"重さ 中 ・ 本人のブラウザでしか払えない",
+what:"広告アカウント257-249-3972の未払い残高25,116円でサービス停止中。<mark>Google広告がAIエージェントのアクセスを拒否</mark>したため、こちらでは請求確認も支払いもできない。",
+hist:[["経緯","12/10にサービス停止の通知。カード2枚とも金融機関不承認"],["対応","ログインまで進んだが、請求ページでAIアクセス拒否の表示"],["今","支払いはしていない。ユウキ本人のブラウザかアプリで開く必要がある"]],
+links:[],opts:[["自分で支払う","自分のブラウザで請求ページを開いて払う",1],["サポート回答を待つ","ケース9-7946000041735の回答待ち"],["後回し","広告は止めたまま"]]},
+{id:5,lane:"today",due:"早めに",dueSub:"実名公開中",title:"生徒カルテ 実名公開の扱い",weight:"重さ 中 ・ 公開ページに生徒34名の実名と日時",
+what:"生徒カルテにitalkiと自社予約の実データ127件・34名を入れた。便利だが<mark>公開ページなので誰でも見える</mark>。",
+hist:[["依頼","実際はもっといるはず。italkiと自社サイト予約の両方を入れて"],["対応","カレンダー実データで34名全員を反映し公開した"],["今","メールやMeetリンクは入れていないが、実名とレッスン日時は見える"]],
+links:[["生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]],
+opts:[["非公開化へ移す","認証付きの場所へ移して本格運用",1],["名前を伏せる","イニシャル等にして公開のまま"],["このまま","気にしない"]]},
+{id:6,lane:"today",due:"今日中",dueSub:"選べば実装",title:"週カレンダー スマホ全体表示の配置",weight:"重さ 小 ・ 5案とも実際に押せる",
+what:"週カレンダーをスマホ1画面で全体表示する配置の話。<mark>5案の見比べボードが公開済み</mark>。",
+hist:[["依頼","スマホで見た時に全体が映るよう配置を工夫して5案"],["対応","圧縮・空き折りたたみ・週ストリップ・アジェンダ・ズーム切替の5案を公開した"],["今","番号を選べば、その配置で生徒カルテへ実装する"]],
+links:[["全体表示5案","https://yukitchy.github.io/booking-trends-board/student-portal-weekfit-5/"],["生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]],
+opts:[["1 全体フィット圧縮型","7〜23時全部が映る。文字は小さい"],["2 空き折りたたみ型","レッスン帯だけ拡大"],["3 週ストリップ＋日詳細型","週は件数、日を開くと詳細"],["4 アジェンダ7行型","7日全部＋名前まで"],["5 フィット⇔ズーム型","既定は全体、ズームで詳細"],["推奨 1＋5","案1を既定に案5のズーム切替を付ける",1]]},
+{id:7,lane:"tomorrow",due:"12/14 9:59",dueSub:"締切",title:"楽天ブックス抽選10件に申し込むか",weight:"重さ 小 ・ 締切を過ぎると消える",
+what:"抽選コクピットで楽天ブックス10件が明日9:59締切。<mark>申し込みはまだしていない</mark>。",
+hist:[["経緯","定期収集で締切24時間前として上がった"],["対応","候補を抽選コクピットに整理した。応募は送信に当たるためGO待ち"],["今","申し込むか見送るかだけ決めれば進める"]],
+links:[["抽選コクピット","https://yukitchy.github.io/booking-trends-board/card-lottery-cockpit/"]],
+opts:[["申し込む","GO一言で進める",1],["見送る","今回の10件は流す"]]},
+{id:8,lane:"tomorrow",due:"12/14 11:16頃",dueSub:"再確認",title:"Meta広告制限の再確認",weight:"重さ 小 ・ 審査ボタンが出るか見る",
+what:"2020年からの広告制限が続いている。<mark>SMS二段階認証を追加して24時間後</mark>に、審査ボタンが出るか再確認する話。",
+hist:[["経緯","制限理由は二段階認証未使用だが、実際はオンという食い違い"],["対応","LETページは非公開化済み。SMSをバックアップ方法に追加した"],["今","審査ボタンはまだ無く、課金は発生していない"]],
+links:[],opts:[["明日再確認して報告","ボタンが出たら審査へ進む準備をする",1],["放置","テスト広告は当面なし"]]},
+{id:9,lane:"week",due:"12/18 9:04",dueSub:"プロファイル期限",title:"Moonlightの全ボタン実機確認",weight:"重さ 小 ・ 5分で終わる",
+what:"miniへのMoonlight接続は直ったが、<mark>スティックだけでなく全ボタンの確認</mark>が残っている。今日はXでB挙動・無操作で荒ぶる症状も出た。",
+hist:[["経緯","コントローラー修正は全ボタン確認してから完了、が約束"],["対応","コード側のX/B割り当ては正常と確認。ターボやリマップの疑いが残る"],["今","実機で全ボタンを1回ずつ押して確認すれば閉じる"]],
+links:[["チェックリスト","https://yukitchy.github.io/booking-trends-board/moonlight-check-914/"]],
+opts:[["今使っている間に確認","全ボタンを押して結果を伝える",1],["期限切れ後に再発行","その場で直す"]]},
+{id:10,lane:"week",due:"期限なし",dueSub:"公開許可待ち",title:"tour-photos push方式 A1かA2か",weight:"重さ 中 ・ 履歴の扱いが変わる",
+what:"未push211件の中に秘密情報1点と100MB超の動画5本（約2.17GB）があり、そのままではpushできない。<mark>A1/A2の詳説ページは作成済みだが公開待ち</mark>。",
+hist:[["依頼","A1とA2でどういうことをするのか詳しく説明するページを作って"],["対応","詳説ページを作成した。公開先へのpush許可が出るまで止めている"],["今","公開許可と、A1かA2かの選択が要る"]],
+links:[],opts:[["詳説ページを公開して読む","公開許可が出たらリンクを出す",1],["A1 履歴書き換え","211件の粒度を残して秘密と大容量を除く"],["A2 squash","現在の完成状態を1件にまとめる"],["何もしない","ローカルのまま"]]},
+{id:11,lane:"week",due:"期限なし",dueSub:"公開判断",title:"why-hire記事の公開判断",weight:"重さ 小",
+what:"見せ方は案3に決定し、机で作業している宣材写真へ差し替え済み。マーカーと参照リンクも増量した。<mark>本番公開するか</mark>の話。",
+hist:[["経緯","見せ方5案から案3を選択。顔ズーム写真は使わない指示"],["対応","案3で実装し、マーカー17か所と参照リンクカードを入れてプレビュー公開した"],["今","公開判断だけ残っている"]],
+links:[["why-hireプレビュー","https://yukitchy.github.io/booking-trends-board/why-hire-preview/"],["見せ方5案","https://yukitchy.github.io/booking-trends-board/why-hire-layout-5/"]],
+opts:[["このまま公開","プレビューを本番にする",1],["プレビューのまま","もう少し磨く"]]},
+{id:12,lane:"any",due:"期限なし",dueSub:"",title:"つあろぐ重複を統合するか",weight:"重さ 小",
+what:"12/12ヨシくん宅の同じ集まりが、メンタル記事と「昼食会と相談」カードの2件になっている。",
+hist:[["経緯","メンタル収録と昼食会が同じ日にあり、記事が2本できた"],["対応","前半が重なり、後半の昼食会・相談はカード側だけにあることを確認した"],["今","統合するか分けたままか"]],
+links:[["メンタル記事","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/mental-1212.html"],["つあろぐ一覧","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/"]],
+opts:[["分けたまま","収録と昼食会で分ける",1],["統合する","メンタル記事を正に後半を付け足す"]]},
+{id:13,lane:"any",due:"期限なし",dueSub:"実機操作",title:"SnapToMuse6の再インストール",weight:"重さ 小 ・ iPhone側の操作",
+what:"背面タップ2回で画面をMuseのチャット欄に入れて指示する仕組み。<mark>共有シート版6が正解</mark>で、入れ直し待ち。",
+hist:[["経緯","スクショ添付で写真フォルダが溜まる問題から始まった"],["対応","メール自動送信版7は指示できないため不採用。版6で実機確認済み"],["今","6の再導入と背面タップ割り当て直しが残っている"]],
+links:[["SnapToMuse入口","https://yukitchy.github.io/booking-trends-board/snap-to-muse/"]],
+opts:[["入口から6を入れる","背面タップ2回へ割り当てる",1],["今のまま","スクショ添付で続ける"]]},
+{id:14,lane:"any",due:"期限なし",dueSub:"家で確認",title:"Echo用ケーブルの動作確認",weight:"重さ 小",
+what:"Echo Show 5用に12V・DC丸プラグ外径4.0mm内径1.7mmのType-C→DCケーブルが正解と確認済み。",
+hist:[["経緯","電源仕様を調べて、合うケーブルを特定した"],["対応","候補はあきばお〜の500円ケーブル"],["今","家で実際に電源が入るかの確認が残っている"]],
+links:[],opts:[["挿して起動確認","入らなければ電源側を疑う",1],["後回し",""]]},
+{id:15,lane:"any",due:"期限なし",dueSub:"",title:"メンタル ネタボード5案の選択",weight:"重さ 小",
+what:"メンタルよわよわのネタボード見た目5案v2が選択待ち。",
+hist:[["経緯","ネタ帳の見せ方を5案で作り直した"],["対応","v2ボードを公開した"],["今","番号を選べばその形で実装する"]],
+links:[["ネタボード5案v2","https://yukitchy.github.io/booking-trends-board/mental-yowayowa-neta-5-v2/"]],
+opts:[["ボードを見て番号で選ぶ","リンク先で比べて決める",1],["今のままでよい",""]]},
+{id:16,lane:"any",due:"期限なし",dueSub:"ログイン不可",title:"Instagram uenotourの閉鎖",weight:"重さ 小 ・ ログインできればすぐ",
+what:"投稿0件・フォロワー31人のuenotourを閉じたいが、ログインできず止まっている。",
+hist:[["経緯","LETページは非公開化済み。uenotourも閉じる流れ"],["対応","保存ログインでも接続できず、切替候補にも出なかった"],["今","時間をおくか、uenotourでログインした状態を用意してもらうか"]],
+links:[["uenotour","https://www.instagram.com/uenotour/"]],
+opts:[["ログイン状態を用意する","用意できたら閉鎖を再開",1],["放置","当面そのまま"]]},
+{id:101,lane:"done",due:"12/13 21:00",dueSub:"実行予定",title:"今夜21時 X投稿を走らせる",what:"体験#154 Yumaさん回。読み物版は正リンクep152。Spotify実URLが取れなければ投稿しない設計。",hist:[["決定","走らせる"]],links:[["読み物版ep152","https://bunko.yuukipodcast.com/tourguide/ep152/"]],opts:[]},
+{id:102,lane:"done",due:"12/14 0:00",dueSub:"開始",title:"Duet残額は0時から使い切る",what:"失効12/14 6:00。一回限りジョブ登録済みで、残額実測してから追加投入する。",hist:[["決定","0時から使い切り開始"]],links:[],opts:[]},
+{id:103,lane:"done",due:"12/16・12/23",dueSub:"予約変更済み",title:"メンタル前編12/16・後編12/23",what:"Spotify予約を変更し、一覧でScheduled表示まで確認済み。",hist:[["決定","前倒し"],["対応","前編#12を12/16、後編#13を12/23へ変更完了"]],links:[["読み物版","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/mental-1212.html"]],opts:[]},
+{id:104,lane:"done",due:"完了",dueSub:"",title:"ケンイチまとめ案5＋統合アーカイブ",what:"案5増量版と統合アーカイブを公開済み。渡し方は玉2で決める。",hist:[["決定","案5、図とリンク増量"],["対応","統合アーカイブまで公開完了"]],links:[["統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"]],opts:[]},
+{id:105,lane:"done",due:"完了",dueSub:"",title:"生徒ポータル案2 生徒カルテ型",what:"スマホ下固定メニュー5案から案2を選択。実際にいじれる形で公開し、実データも反映済み。",hist:[["決定","2 生徒カルテ型"],["対応","インタラクティブ版と週カレンダーを公開"]],links:[["生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]],opts:[]},
+{id:106,lane:"done",due:"終了",dueSub:"",title:"せばすちゃん候補A/Bは無視",what:"引用返信の対象が特定できず、ユウキ判断でこの玉は終了。",hist:[["決定","無視してよい"]],links:[],opts:[]}
+];
+let filter="all",query="",selected=null;
+const decided=JSON.parse(localStorage.getItem("tama-decided")||"{}");
+const main=document.getElementById("main"),bar=document.getElementById("bar"),stats=document.getElementById("stats");
+function counts(){const open=ITEMS.filter(i=>i.lane!=="done");return{today:open.filter(i=>i.lane==="today").length,open:open.length,done:ITEMS.filter(i=>i.lane==="done").length,decided:Object.keys(decided).length}}
+function renderStats(){const c=counts();stats.innerHTML=`<div class="stat">今日 <b>${c.today}</b>件</div><div class="stat">判断待ち <b>${c.open}</b>件</div><div class="stat">この端末で選択済み <b>${c.decided}</b>件</div><div class="stat">決まったもの <b>${c.done}</b>件</div>`}
+function renderBar(){bar.innerHTML=[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}">${v}</button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`;
+bar.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+const q=document.getElementById("q");q.oninput=()=>{query=q.value;renderMain();const nq=document.getElementById("q");nq.focus();nq.setSelectionRange(nq.value.length,nq.value.length)}}
+function card(i){const sel=decided[i.id];
+return `<article class="card ${sel?"decided":""}" id="card-${i.id}"><div class="top"><div class="num">${i.lane==="done"?"✓":i.id}</div><h2>${i.title}</h2><div class="due">${i.due}<small>${i.dueSub||""}</small></div></div>
+<p class="what">${i.what}</p>
+<div class="hist">${i.hist.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join("")}</div>
+${i.links.length?`<div class="links">${i.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}
+${i.opts.length?`<div class="opts">${i.opts.map((o,idx)=>`<button class="opt ${o[2]?"rec":""} ${sel===idx?"sel":""}" data-id="${i.id}" data-idx="${idx}">${o[2]?'<span class="tag">推奨</span>':""}<b>${o[0]}</b>${o[1]||""}</button>`).join("")}</div>`:""}
+${i.weight?`<div class="weight">${i.weight}</div>`:""}</article>`}
+function renderMain(){let html="",shown=0;
+for(const [lane,label] of LANES){if(filter!=="all"&&filter!==lane)continue;
+const items=ITEMS.filter(i=>i.lane===lane&&(!query||JSON.stringify(i).includes(query)));
+if(!items.length)continue;shown+=items.length;
+html+=`<div class="lane">${label}<span>${items.length}件</span></div>`+items.map(card).join("")}
+main.innerHTML=shown?html+`<footer><b>出し方の約束</b><br>「俺の玉」と言われたら、まず一次情報で精査して済んだものを外し、このページを最新化してからリンクを出す。チャットでは最優先の1件だけを、経緯とリンクと選択肢つきで出す。番号だけ・記号だけの玉は出さない。メール送信など取り消せないものは事前確認する。決まった玉は「決まったもの」へ移し、決まるまで繰り返し出す。</footer>`:'<div class="empty">該当なしやぁん</div>';
+main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.id),idx=+b.dataset.idx;
+decided[item.id]=idx;localStorage.setItem("tama-decided",JSON.stringify(decided));
+selected=`玉${item.id}「${item.title}」→ ${item.opts[idx][0]}`;
+document.getElementById("answerTxt").textContent=selected;
+document.getElementById("copyBtn").disabled=false;renderStats();renderMain();
+document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})})}
+function render(){renderStats();renderBar();renderMain()}
+document.getElementById("copyBtn").onclick=async()=>{if(!selected)return;
+try{await navigator.clipboard.writeText(selected);document.getElementById("copyBtn").textContent="コピーした";}
+catch(e){document.getElementById("answerTxt").textContent=selected+"（長押しでコピーしてやぁん）"}
+setTimeout(()=>document.getElementById("copyBtn").textContent="答えをコピー",1800)};
+render();
+</script></body></html>
