@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:type" content="article"><meta property="og:title" content="けんいちさん第2回｜今日やること5案">
-<meta property="og:description" content="2026.12.13 19:00 リベ新橋オフィス、終了後は夕飯。実演・宿題確認・自動化・集客・ロードマップ、今日やること5案。">
+<meta property="og:type" content="article"><meta property="og:title" content="コンサル相手カルテ｜けんいちさん・ちほりさん">
+<meta property="og:description" content="コンサル相手をタブで切り替えて、現在地と抱えている問題を見るページ。けんいちさんとちほりさん（toaru）。">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/kenichi-today-5/">
-<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/kenichi-today-5/og-20261213c.jpg">
-<title>けんいちさん第2回｜今日やること5案</title><style>
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/kenichi-today-5/og-consult-clients-20261213.jpg">
+<title>コンサル相手カルテ｜けんいちさん・ちほりさん</title><style>
 *{box-sizing:border-box}body{margin:0;background:#eef6ff;color:#161616;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75}
 a{color:#2563eb}
 .layout{display:grid;grid-template-columns:210px 1fr;max-width:1120px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 0 2px #bfdbfe}
@@ -79,28 +79,72 @@ td:first-child{white-space:nowrap;font-weight:900;color:#1e3a8a}
 .ptbl td:first-child{white-space:normal}
 .ptbl .num{font-family:ui-monospace,Menlo,monospace;font-weight:900;color:#2563eb;white-space:nowrap}
 @media(max-width:560px){.tabpanel{padding:2px 12px 14px}.tabs button{padding:8px 12px;font-size:14px}.ptbl th,.ptbl td{padding:7px 8px}}
+
+/* 相手切替・左メニュー固定 */
+aside{display:flex;flex-direction:column;overflow:hidden;height:100dvh;padding:16px 14px}
+.person-switch{flex:none;margin:0 0 14px}
+.person-switch-label{font-size:12px;font-weight:900;letter-spacing:.08em;color:#6b5200;margin:0 2px 7px}
+.person-btns{display:grid;grid-template-columns:1fr;gap:7px}
+.person-btn{appearance:none;border:2px solid #161616;border-radius:14px;background:#fff;color:#1e3a8a;padding:10px 12px;text-align:left;font:inherit;font-weight:900;font-size:16px;line-height:1.25;cursor:pointer}
+.person-btn small{display:block;font-size:11.5px;font-weight:800;opacity:.72;margin-top:2px}
+.person-btn.on{background:#2563eb;color:#fff;box-shadow:4px 4px 0 #161616}
+.person-btn:focus-visible,.tabs button:focus-visible,.lane:focus-visible{outline:3px solid #161616;outline-offset:2px}
+.navgroup{display:flex;flex-direction:column;gap:7px;min-height:0}
+.navgroup[hidden],.person-panel[hidden]{display:none!important}
+.lane{margin:0;padding:8px 11px}
+.profile .ava.initial{display:grid;place-items:center;color:#fff;font-size:30px;font-weight:900}
+.state-table td:first-child{white-space:normal}
+.checklist{margin:4px 0;padding-left:1.25em}
+@media(max-height:760px){aside{padding-top:12px}.person-switch{margin-bottom:10px}.person-btn{padding:8px 11px;font-size:15px}.lane{padding:7px 10px}.lane small{display:none}.navgroup{gap:6px}}
+@media(max-width:720px){
+  .layout{width:100%;min-width:0}
+  aside{position:sticky;top:0;z-index:30;height:auto;overflow:visible;padding:12px 12px 10px;min-width:0;max-width:100vw}
+  main{min-width:0;max-width:100vw}
+  .person-switch{width:100%;margin:0 0 9px}
+  .person-btns{grid-template-columns:1fr 1fr}
+  .person-btn{text-align:center;padding:9px 8px;min-width:0}
+  .navgroup{flex-direction:row;overflow-x:auto;width:100%;max-width:100%;min-width:0;padding-bottom:2px;scrollbar-width:none}
+  .navgroup::-webkit-scrollbar{display:none}
+  .lane{flex:none;white-space:nowrap}
+  .sec{scroll-margin-top:150px}
+}
 </style></head><body><div class="layout">
-<aside><div class="mono">KENICHI 01 — LANES</div>
+<aside>
+<div class="person-switch">
+<div class="person-switch-label">コンサル相手</div>
+<div class="person-btns" role="tablist" aria-label="コンサル相手">
+<button type="button" class="person-btn on" data-person="kenichi" role="tab" aria-selected="true">けんいちさん<small>民泊 × 体験ツアー</small></button>
+<button type="button" class="person-btn" data-person="chihori" role="tab" aria-selected="false">ちほりさん<small>toaru・金沢</small></button>
+</div>
+</div>
+<nav class="navgroup" data-navgroup="kenichi" aria-label="けんいちさんのメニュー">
+<a class="lane on" href="#kenichi-top" data-tablink="today">今日やること<small>全体像と5案比較</small></a>
 <a class="lane" href="#p1">1 実演<small>実物を見て盗む</small></a>
-<a class="lane on" href="#p2">2 宿題確認<small>前回の続きを閉じる</small></a>
+<a class="lane" href="#p2">2 宿題確認<small>前回の続きを閉じる</small></a>
 <a class="lane" href="#p3">3 自動化<small>返信下書きの型</small></a>
 <a class="lane" href="#p4">4 集客<small>入口を1つ増やす</small></a>
 <a class="lane" href="#p5">5 ロードマップ<small>90日の順番</small></a>
 <a class="lane" href="#problems" data-tablink="problems">抱えている問題<small>診断カルテ</small></a>
 <a class="lane" href="#links">資料リンク<small>実演セット・調査</small></a>
+</nav>
+<nav class="navgroup" data-navgroup="chihori" aria-label="ちほりさんのメニュー" hidden>
+<a class="lane on" href="#chihori-now" data-tablink="chihori-now">現在地<small>決まったこと・待ち</small></a>
+<a class="lane" href="#chihori-problems" data-tablink="chihori-problems">抱えている問題<small>診断カルテ</small></a>
+<a class="lane" href="#chihori-next" data-tablink="chihori-now">次の一手<small>再開時の順番</small></a>
+<a class="lane" href="#chihori-links" data-tablink="chihori-now">資料リンク<small>相談記録・提案</small></a>
+</nav>
 </aside>
 <main>
-<div class="mono">KENICHI — SESSION 2 ／ 2026.12.13</div>
-<h1>今日やること、<span class="hl">5つの使い方</span></h1>
+<section class="person-panel" id="person-kenichi" data-person-panel="kenichi">
+<h1 id="kenichi-top">今日やること、<span class="hl">5つの使い方</span></h1>
 <div class="profile"><div class="ava"><img src="kenichi-face-20261213.jpg" alt="けんいちさんの顔写真"></div><div class="pbody">
-<div class="plabel">PROFILE</div>
 <p class="pname">けんいちさん</p>
 <p class="prole">民泊オーナー × 体験ツアーガイド（新橋・豊洲）</p>
 <p class="pdesc">昼は東京の会社員（大学の国際部門で15年以上）、夜は新橋でサラリーマンの夜を案内する国家資格ガイド。Airbnb・Viator・GetYourGuide・Tripadvisorの全チャネルで<b class="mark">★5.0</b>。民泊と体験ツアーの両方を回していて、今日のテーマはその2つをつなぐこと。</p>
 <div class="plinks"><a href="https://tokyo-private-guide.pages.dev/">自社サイト ↗</a><a href="https://tokyo-hidden-izakaya.pages.dev/">直販予約 ↗</a><a href="https://www.airbnb.com/experiences/7095669">Airbnb体験 ↗</a><a href="https://www.instagram.com/ken_tokyoguide/">Instagram @ken_tokyoguide ↗</a></div>
 </div></div>
 <div class="tabs" role="tablist"><button type="button" class="on" data-tab="today" role="tab" aria-selected="true">今日やること</button><button type="button" data-tab="problems" role="tab" aria-selected="false">抱えている問題</button></div>
-<div class="tabpanel" id="tab-today">
+<div class="tabpanel" id="tab-today" data-subpanel="today">
 <p class="lead0">けんいちさん第2回で何をやるか、進め方を5案に分けました。どれも「聞いて終わり」にはせず、<b class="mark">今夜のうちに実物か決定を1つ持ち帰る</b>形です。専門用語には（かっこ）で説明を付けました。</p>
 <div class="meta"><span class="hot">19:00 リベ新橋オフィス</span><span class="y">終了後は新橋で夕飯</span><span>民泊</span><span>体験ツアー</span><span>集客</span><span>事務</span><span>前回 2026.11.15</span></div>
 
@@ -182,7 +226,7 @@ td:first-child{white-space:nowrap;font-weight:900;color:#1e3a8a}
 
 <p class="foot">けんいちさん第2回 今日やること5案 ／ ユウキ 2026.12.13（青×黄・左サイドバー型を適用）</p>
 </div>
-<div class="tabpanel" id="tab-problems" hidden>
+<div class="tabpanel" id="tab-problems" data-subpanel="problems" hidden>
 <p class="prob-lead">考え方は「いいアイデアは複数の問題を一気に解決する」。だから打ち手の前に、けんいちさんが<b class="mark">誰のどんな問題</b>を抱えているかを吸収して並べます。結論は、<b class="mark">商品は全チャネル★5.0で強い。弱いのは接続と運用</b>です。</p>
 <p class="note">数字は2026.12.13に実物で確認したもの（<a href="../kenichi-listing-audit/">リスティング改善調査</a>）と、前回2026.11.15の宿題3つが根拠です。民泊候補は本人確認が前提で、断定はしていません。</p>
 <div class="tblwrap"><table class="ptbl">
@@ -196,18 +240,163 @@ td:first-child{white-space:nowrap;font-weight:900;color:#1e3a8a}
 </table></div>
 <p class="note" style="margin-top:14px">読み方：右端は「一手で何個の問題が同時に解けるか」。3つの行から先に触ると、今日の進め方（宿題確認→実演→決める）とそのままつながります。根拠は<a href="../kenichi-listing-audit/">リスティング改善調査</a>と<a href="../kenichi-archive/">統合アーカイブ</a>。</p>
 </div>
+
+</section>
+<section class="person-panel" id="person-chihori" data-person-panel="chihori" hidden>
+<h1>ちほりさんの<span class="hl">現在地と問題</span></h1>
+<div class="profile"><div class="ava initial" aria-hidden="true">ち</div><div class="pbody">
+<p class="pname">ちほりさん</p>
+<p class="prole">株式会社あるところに／Cafe &amp; Sake Bar toaru（金沢）</p>
+<p class="pdesc">金沢の酒蔵2軒をめぐり、toaruで利き酒と自作ラベルづくりをする体験ツアーを育てている相手。商品の核はできていて、今の山場は<b class="mark">予約を受け止める仕組みと、自社へつながる入口</b>です。</p>
+<div class="plinks"><a href="../toaru-meetings/mtg-2026-11-26.html">第2回相談記録 ↗</a><a href="../toaru-meetings/booking-system-scope.html">予約管理の業務内容 ↗</a><a href="../booking-system-chihori/">提案ページ5案 ↗</a><a href="https://www.byfood.com/experiences/kanazawa-sake-brewery-tour-tasting-custom-label-57691">byFood掲載 ↗</a></div>
+</div></div>
+<div class="tabs" role="tablist" aria-label="ちほりさんの表示切替"><button type="button" class="on" data-tab="chihori-now" role="tab" aria-selected="true">現在地</button><button type="button" data-tab="chihori-problems" role="tab" aria-selected="false">抱えている問題</button></div>
+<div class="tabpanel" id="tab-chihori-now" data-subpanel="chihori-now">
+<p class="lead0">2026年11月26日の第2回相談と、その後の連絡をもとにした現在地です。打ち手の前に、<b class="mark">決まったこと・待ちになっていること・次に動く順番</b>を分けます。</p>
+<div class="meta"><span class="hot">最終相談 2026.11.26</span><span class="y">12月は免許・許可を優先</span><span>予約管理は正式発注前</span><span>本格稼働は1月以降見込み</span></div>
+<div class="sum"><p>商品はViatorとbyFoodに載るところまで進んだ。次に効くのは集客を増やすことより先に、予約が入った瞬間に気づける受け皿です。</p>
+<p>予約管理一元化は範囲と進め方を提示済み。社内確認とヒアリング、正式発注の判断が進めば、そのまま制作へ入れる状態です。</p>
+<p>12月は酒販免許・古物商許可と他の業務を優先する時期。再開時は、受け皿→自社入口→口コミの順で閉じます。</p></div>
+
+<div class="sec" id="chihori-state"><div class="sec-head"><h2>現在地｜決まったことと待ち</h2></div>
+<div class="tblwrap"><table class="state-table">
+<tr><th>項目</th><th>状態</th><th>根拠・次の確認</th></tr>
+<tr><td>商品と掲載</td><td>酒蔵2軒＋利き酒＋自作ラベル。ViatorとbyFoodに掲載済み</td><td>2026.11.26相談記録。価格とプランは見直し余地あり</td></tr>
+<tr><td>予約管理</td><td>一元化の制作代行を提示済み。正式発注前</td><td>社内確認と開発ヒアリングの回答待ち</td></tr>
+<tr><td>自社入口</td><td>ツアーページを会社サイト配下へ移す方針</td><td>Googleビジネスプロフィール（地図と検索の店舗情報）との紐付けまでが一式</td></tr>
+<tr><td>口コミ</td><td>Tripadvisorの依頼リンクを確認済み</td><td>お礼・写真・レビューを1通にまとめる型を使う。Google側は紐付け後</td></tr>
+<tr><td>紹介</td><td>Shingo Travelへの紹介は実施済み</td><td>おてらステイへの紹介は未完</td></tr>
+<tr><td>進行時期</td><td>12月は免許・許可と他業務を優先</td><td>AI構築は、動けるようになった時点の連絡待ち</td></tr>
+</table></div>
+<p class="note">状態は2026年11月26日の相談記録と12月10日時点の連絡をもとにしています。掲載状況や予約数は、再開時に実物で再確認します。</p></div>
+
+<div class="sec" id="chihori-next"><div class="sec-head"><span class="n">次</span><h2>次の一手｜再開時の順番</h2></div>
+<p class="lead">「いいアイデアは複数の問題を一気に解決する」の物差しでは、予約の受け皿が一番強い一手です。見落とし・二重予約・社内共有・直販導線を同時に閉じられます。</p>
+<div class="flow"><div class="box">社内確認<small>業務内容とヒアリング</small></div><div class="arr">›</div><div class="box hot">正式発注を決める<small>範囲と開始時期</small></div><div class="arr">›</div><div class="box">予約の受け皿<small>通知・台帳・カレンダー</small></div><div class="arr">›</div><div class="box">入口と口コミ<small>自社ページ・レビュー導線</small></div></div>
+<div class="grid">
+<div class="mini"><h3>ユウキ側</h3><ul class="checklist"><li>再開連絡を受けたら、掲載と予約経路を実物で再確認</li><li>正式発注後に予約管理を制作</li><li>おてらステイ紹介の続き</li></ul></div>
+<div class="mini"><h3>ちほりさん側</h3><ul class="checklist"><li>業務内容の社内確認とヒアリング回答</li><li>ツアーページの移設と店舗情報の紐付け</li><li>byFoodのプランと価格の見直し</li></ul></div>
+<div class="mini"><h3>決めること</h3><ul class="checklist"><li>予約管理を正式発注するか</li><li>再開時期と、本格稼働までの優先順位</li><li>口コミをどの経路から集めるか</li></ul></div>
+</div></div>
+
+<div class="sec" id="chihori-links"><div class="sec-head"><h2>資料リンク</h2></div>
+<div class="links">
+<a class="main" href="../toaru-meetings/mtg-2026-11-26.html">第2回相談記録<small>2026.11.26・決まったことと次にやること</small></a>
+<a href="../toaru-meetings/booking-system-scope.html">予約管理システムの開発<small>社内確認用の業務内容とヒアリング</small></a>
+<a href="../booking-system-chihori/">提案ページ5案<small>実物デモと要望フォームつき</small></a>
+<a href="../toaru-meetings/security-notes.html">セキュリティ資料<small>お客様情報とSNS連携の守り方</small></a>
+<a href="../toaru-meetings/mtg-2026-10-19.html">第1回相談記録<small>2026.10.19</small></a>
+<a href="https://www.byfood.com/experiences/kanazawa-sake-brewery-tour-tasting-custom-label-57691">byFood掲載ページ<small>Kanazawa Sake Brewery Tour and Tasting with Custom Label</small></a>
+</div></div>
+<p class="foot">ちほりさん現在地 ／ 最終相談2026.11.26・2026.12.13整理</p>
+</div>
+<div class="tabpanel" id="tab-chihori-problems" data-subpanel="chihori-problems" hidden>
+<p class="prob-lead">考え方は「いいアイデアは複数の問題を一気に解決する」。ちほりさんの結論は、<b class="mark">商品の核はある。弱いのは予約を受け止める仕組みと、自社へつながる入口</b>です。</p>
+<p class="note">根拠は2026年11月26日の相談記録と、その後の連絡です。掲載数字は再開時に実物で再確認します。</p>
+<div class="tblwrap"><table class="ptbl">
+<tr><th>問題</th><th>誰が困る</th><th>証拠（実物・記録）</th><th>放置すると</th><th>一手で解ける数</th></tr>
+<tr><td><b>予約に気づけない</b></td><td>ちほりさん、社内スタッフ、ゲスト</td><td>一番の不安として相談で明言。普段は携帯を見る余裕が少ない</td><td>見落とし、二重予約、当日の混乱</td><td class="num">4つ</td></tr>
+<tr><td><b>予約導線が散らばる</b></td><td>予約するゲスト、管理する社内</td><td>Viator・byFood・自社が別々。byFoodは価格編集とプラン作り直し中</td><td>確認場所が増え、直販にも寄らない</td><td class="num">3つ</td></tr>
+<tr><td><b>ツアーページが検索に載らない</b></td><td>見つけたいゲスト、ちほりさん</td><td>今のページは検索・計測に載らず、会社サイトにもツアー専用ページが見当たらない</td><td>掲載サイト任せで、自社の入口が育たない</td><td class="num">3つ</td></tr>
+<tr><td><b>口コミの受け皿が弱い</b></td><td>比較するゲスト、ちほりさん</td><td>Tripadvisorの依頼方法は確認済み。Google側は会社サイトとの紐付け待ち</td><td>良い体験が次の予約へつながらない</td><td class="num">3つ</td></tr>
+<tr><td><b>集客の物語と発信が途切れる</b></td><td>知らないゲスト、ちほりさん</td><td>Instagramは2026.11.26時点で630人。プロフィールのリンクは地図のみ、モニター募集告知は見当たらず</td><td>自作ラベルの面白さが届かず、入口が増えない</td><td class="num">3つ</td></tr>
+<tr><td><b>進める余力と優先順位</b></td><td>ちほりさん、ユウキ</td><td>宿の開業準備に加え、酒販免許・古物商許可を優先。12月はAI構築を待つ連絡</td><td>全部を同時に進めて、どれも閉じない</td><td class="num">2つ</td></tr>
+</table></div>
+<p class="note" style="margin-top:14px">読み方：右端は「一手で何個の問題が同時に解けるか」。予約管理の受け皿は4つを同時に閉じるため、再開時の最初の一手です。根拠は<a href="../toaru-meetings/mtg-2026-11-26.html">第2回相談記録</a>と<a href="../toaru-meetings/booking-system-scope.html">予約管理の業務内容</a>。</p>
+</div>
+</section>
+
 <script>
 (function(){
-  var btns=document.querySelectorAll('.tabs button[data-tab]');
-  function show(name){
-    btns.forEach(function(b){var on=b.getAttribute('data-tab')===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
-    document.getElementById('tab-today').hidden=name!=='today';
-    document.getElementById('tab-problems').hidden=name!=='problems';
+  var personBtns=document.querySelectorAll('.person-btn[data-person]');
+  var titles={kenichi:'コンサル相手カルテ｜けんいちさん',chihori:'コンサル相手カルテ｜ちほりさん'};
+  var currentPerson='kenichi', currentSub='today';
+  function setActiveLane(person,href){
+    var nav=document.querySelector('[data-navgroup="'+person+'"]');
+    if(!nav) return;
+    nav.querySelectorAll('.lane').forEach(function(a){
+      var on=a.getAttribute('href')===href;
+      a.classList.toggle('on',on);
+      if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
   }
-  btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-tab'))})});
-  document.querySelectorAll('[data-tablink="problems"]').forEach(function(a){a.addEventListener('click',function(){show('problems')})});
-  document.querySelectorAll('aside .lane:not([data-tablink])').forEach(function(a){a.addEventListener('click',function(){show('today')})});
-  if(location.hash==='#problems')show('problems');
+  function syncLaneToSub(person,name){
+    if(person==='kenichi') setActiveLane(person,name==='problems'?'#problems':'#kenichi-top');
+    else setActiveLane(person,name==='chihori-problems'?'#chihori-problems':'#chihori-now');
+  }
+  function setHash(hash){ if(location.hash!==hash) history.replaceState(null,'',hash); }
+  function showSub(person,name,updateHash){
+    var panel=document.querySelector('[data-person-panel="'+person+'"]');
+    if(!panel) return;
+    panel.querySelectorAll('.tabs button[data-tab]').forEach(function(b){
+      var on=b.getAttribute('data-tab')===name;
+      b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
+    });
+    panel.querySelectorAll('[data-subpanel]').forEach(function(p){ p.hidden=p.getAttribute('data-subpanel')!==name; });
+    currentSub=name; syncLaneToSub(person,name);
+    if(updateHash){
+      if(person==='kenichi') setHash(name==='problems'?'#problems':'#kenichi');
+      else setHash(name==='chihori-problems'?'#chihori-problems':'#chihori');
+    }
+  }
+  function showPerson(person,sub,updateHash){
+    currentPerson=person;
+    personBtns.forEach(function(b){
+      var on=b.getAttribute('data-person')===person;
+      b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
+    });
+    document.querySelectorAll('[data-person-panel]').forEach(function(p){ p.hidden=p.getAttribute('data-person-panel')!==person; });
+    document.querySelectorAll('[data-navgroup]').forEach(function(n){ n.hidden=n.getAttribute('data-navgroup')!==person; });
+    document.title=titles[person]||document.title;
+    showSub(person,sub||(person==='chihori'?'chihori-now':'today'),updateHash);
+  }
+  personBtns.forEach(function(b){ b.addEventListener('click',function(){ showPerson(b.getAttribute('data-person'),null,true); window.scrollTo({top:0,behavior:'smooth'}); }); });
+  document.querySelectorAll('[data-person-panel]').forEach(function(panel){
+    var person=panel.getAttribute('data-person-panel');
+    panel.querySelectorAll('.tabs button[data-tab]').forEach(function(b){
+      b.addEventListener('click',function(){ showSub(person,b.getAttribute('data-tab'),true); });
+    });
+  });
+  document.querySelectorAll('[data-navgroup]').forEach(function(nav){
+    var person=nav.getAttribute('data-navgroup');
+    nav.querySelectorAll('.lane').forEach(function(a){
+      a.addEventListener('click',function(){
+        var target=a.getAttribute('data-tablink');
+        if(!target) target=(person==='kenichi'?'today':'chihori-now');
+        showPerson(person,target,false);
+        setActiveLane(person,a.getAttribute('href'));
+      });
+    });
+  });
+  var sectionMap={ 'kenichi-top':'#kenichi-top','p1':'#p1','p2':'#p2','p3':'#p3','p4':'#p4','p5':'#p5','links':'#links','chihori-state':'#chihori-now','chihori-next':'#chihori-next','chihori-links':'#chihori-links' };
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        var panel=entry.target.closest('[data-person-panel]');
+        var sub=entry.target.closest('[data-subpanel]');
+        if(!panel||panel.hidden||(sub&&sub.hidden)) return;
+        var person=panel.getAttribute('data-person-panel');
+        if(person!==currentPerson) return;
+        var href=sectionMap[entry.target.id];
+        if(href) setActiveLane(person,href);
+      });
+    },{rootMargin:'-28% 0px -58% 0px',threshold:0});
+    Object.keys(sectionMap).forEach(function(id){ var el=document.getElementById(id); if(el) observer.observe(el); });
+  }
+  function routeFromHash(){
+    var hash=location.hash;
+    if(hash==='#chihori'||hash==='#chihori-now') showPerson('chihori','chihori-now',false);
+    else if(hash==='#chihori-next'||hash==='#chihori-links'||hash==='#chihori-state'){
+      showPerson('chihori','chihori-now',false);
+      setActiveLane('chihori',hash==='#chihori-state'?'#chihori-now':hash);
+    }
+    else if(hash==='#chihori-problems') showPerson('chihori','chihori-problems',false);
+    else if(hash==='#problems') showPerson('kenichi','problems',false);
+    else if(hash==='#kenichi'||hash===''||hash==='#kenichi-top') showPerson('kenichi','today',false);
+  }
+  window.addEventListener('hashchange',routeFromHash);
+  routeFromHash();
 })();
 </script>
 </main></div></body></html>
