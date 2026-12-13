@@ -1,0 +1,110 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5案比較ハブ</title>
+<meta property="og:title" content="5案比較ハブ">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/compare-hub/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/compare-hub/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f6f9ff;color:#16233a}
+header{background:linear-gradient(135deg,#fff,#eaf2ff);border-bottom:3px solid #2563eb;padding:28px 20px 18px}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+.kicker{color:#2563eb;font-weight:900;letter-spacing:.18em;font-size:12px}
+h1{font-size:clamp(30px,5vw,52px);margin:6px 0 8px;line-height:1.05}
+.lead{color:#52627d;max-width:760px;line-height:1.7}
+mark{background:#fff1a8;padding:0 4px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #dbe6f7;padding:10px 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.tab{border:2px solid #16233a;background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;white-space:nowrap}
+.tab.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.search{margin-top:10px;width:100%;padding:12px 14px;border:1px solid #cbd9ef;border-radius:12px;font-size:16px}
+main{padding:22px 0 110px}
+.latest{background:#fff;border:2px solid #2563eb;border-radius:20px;padding:20px;box-shadow:0 12px 30px rgba(37,99,235,.12);margin-bottom:18px}
+.badge{display:inline-block;background:#dc2626;color:#fff;font-weight:900;border-radius:999px;padding:3px 10px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #dbe6f7;border-radius:16px;padding:16px}
+.card h3{margin:8px 0 6px;font-size:19px;line-height:1.35}
+.meta{color:#687892;font-size:13px}.desc{color:#42536e;line-height:1.65;font-size:14px}
+.proj{color:#2563eb;font-weight:900;font-size:12px;letter-spacing:.08em}
+.done{color:#047857;font-weight:900}.wait{color:#dc2626;font-weight:900}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-block}
+.open{background:#16233a;color:#fff}.embed{background:#eaf2ff;color:#1d4ed8}.pick{background:#fff;border:2px solid #2563eb;color:#1d4ed8}
+.choices{display:none;margin-top:12px;border-top:1px dashed #cbd9ef;padding-top:12px}
+.choices.show{display:block}
+.nums{display:flex;gap:8px}.nums button{flex:1;padding:12px 0;border-radius:10px;border:2px solid #16233a;background:#fff;font-weight:900;font-size:17px;cursor:pointer}
+.nums button.sel{background:#2563eb;color:#fff}
+.other{display:flex;gap:8px;margin-top:8px}.other input{flex:1;padding:11px;border:1px solid #cbd9ef;border-radius:10px}
+iframe{width:100%;height:72vh;border:2px solid #16233a;border-radius:16px;background:#fff;margin-top:14px;display:none}
+iframe.show{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#16233a;color:#fff;padding:12px 18px;display:none;z-index:9}
+#bar.show{display:block}#bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between}
+#copy{background:#dc2626;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-weight:900;cursor:pointer}
+#toast{position:fixed;inset:0;background:rgba(10,18,35,.72);display:none;place-items:center;z-index:20;padding:20px}
+#toast.show{display:grid}.sheet{background:#fff;border-radius:20px;padding:28px;max-width:520px;text-align:center}
+.sheet h2{margin:0 0 10px}.sheet p{line-height:1.7;color:#42536e}
+@media(max-width:640px){.grid{grid-template-columns:1fr}iframe{height:66vh}}
+</style></head><body>
+<header><div class="wrap"><div class="kicker">COMPARE HUB</div><h1>5案比較ハブ</h1>
+<p class="lead">比較ページは今後この1枚に溜める。最新が一番上、<mark>プロジェクト切替</mark>で絞り込み、その場で開いて選べる。選んだら答えをコピーして、このタブを閉じる試行までやる。</p></div></header>
+<nav><div class="wrap"><div class="tabs" id="tabs"></div>
+<input class="search" id="q" placeholder="検索（例：玉、ケンイチ、ガチャ）"></div></nav>
+<main class="wrap">
+<section class="latest" id="latest"></section>
+<div class="grid" id="grid"></div>
+<iframe id="frame" title="比較ボード"></iframe>
+</main>
+<div id="bar"><div class="wrap"><div id="ans"></div><button id="copy">コピーしてタブを閉じる</button></div></div>
+<div id="toast"><div class="sheet"><h2>コピー済み</h2><p id="toastText"></p><p>ブラウザの制限で自動で閉じられなかったら、このタブを閉じてチャットへ貼ってほしい。</p>
+<button class="btn open" onclick="window.close()">タブを閉じる</button>
+<button class="btn embed" onclick="document.getElementById('toast').classList.remove('show')">残って見る</button></div></div>
+<script>
+const B="https://yukitchy.github.io/booking-trends-board/";
+const DATA=[
+{p:"玉コックピット",t:"玉PC案1 白×青＋オタクリード要素 磨き5案",d:"2026-12-13 15:55",s:"wait",u:"tama-cockpit-pc1-5/",desc:"左サイドバー＋詳細を明るくし、画像・図・リンク増量。最新磨き版。"},
+{p:"why-hire",t:"チェックリスト代替5案",d:"2026-12-13 15:55",s:"wait",u:"why-hire-check-alt-5/",desc:"同じ午後シミュレーター、料金計算機、サンプルルート、ラベル解読器、回る順ビルダー。"},
+{p:"ケンイチ",t:"改善調査デザイン5案",d:"2026-12-13 15:30",s:"done",u:"kenichi-audit-design-5/",desc:"案2生成り×朱を本番適用済み。案1フリー素材版も検討中。"},
+{p:"why-hire",t:"ガチャ写真5案",d:"2026-12-13 15:31",s:"done",u:"why-hire-gacha-5/",desc:"案1オレンジの壁と店内を本番差し替え済み。"},
+{p:"玉コックピット",t:"玉PC配置リデザイン5案",d:"2026-12-13 15:28",s:"done",u:"tama-cockpit-pc-5/",desc:"案1左サイドバー＋詳細を選択。"},
+{p:"玉コックピット",t:"玉スマホ配置5案",d:"2026-12-13 15:21",s:"done",u:"tama-cockpit-mobile-5/",desc:"案2スワイプカード型を本番実装済み。"},
+{p:"生徒ポータル",t:"週カレンダー全体表示5案",d:"2026-12-13 15:12",s:"done",u:"student-portal-weekfit-5/",desc:"案1全体フィット圧縮型を選択。"},
+{p:"ケンイチ",t:"今日150分の使い方5案",d:"2026-12-13 15:12",s:"wait",u:"kenichi-today-5/",desc:"実演・宿題確認・自動化・集客・ロードマップ。"},
+{p:"生徒ポータル",t:"スマホ下固定メニュー5案",d:"2026-12-13 15:01",s:"done",u:"student-portal-mobile-5/",desc:"案2生徒カルテ型を選択し実データ版まで実装。"},
+{p:"玉コックピット",t:"玉出し仕組み5案",d:"2026-12-13 14:35",s:"done",u:"tama-presentation-5/",desc:"案2インボックス型を選択。"},
+{p:"ケンイチ",t:"まとめ見た目5案",d:"2026-12-13 14:36",s:"done",u:"kenichi-summary-5/",desc:"案5を選択し増量版を公開。"},
+{p:"ケンイチ",t:"スライド進め方5案",d:"2026-12-13 13:56",s:"done",u:"kenichi-slide-5/",desc:"本番スライド全14枚へ反映。"}
+];
+let proj="全部",answer="";
+const projects=["全部",...new Set(DATA.map(x=>x.p)),"決まったもの","判断待ち"];
+const tabs=document.getElementById('tabs');
+projects.forEach(p=>{const b=document.createElement('button');b.className='tab'+(p===proj?' on':'');b.textContent=p;
+b.onclick=()=>{proj=p;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.textContent===p));render()};tabs.appendChild(b)});
+function card(x,latest){
+ return `<article class="card" style="${latest?'border:0;padding:0':''}">
+ ${latest?'<span class="badge">最新</span>':''}
+ <div class="proj">${x.p}</div><h3>${x.t}</h3>
+ <div class="meta">${x.d}　<span class="${x.s==='done'?'done':'wait'}">${x.s==='done'?'決まったもの':'判断待ち'}</span></div>
+ <p class="desc">${x.desc}</p>
+ <div class="actions"><button class="btn embed" onclick="embed('${x.u}')">ここで開く</button>
+ <a class="btn open" href="${B+x.u}" target="_blank" rel="noopener">別タブ</a>
+ <button class="btn pick" onclick="this.closest('article').querySelector('.choices').classList.toggle('show')">選ぶ</button></div>
+ <div class="choices"><div class="nums">${[1,2,3,4,5].map(n=>`<button onclick="choose(this,'${x.t}',${n})">${n}</button>`).join('')}</div>
+ <div class="other"><input placeholder="その他（自由入力）"><button class="btn embed" onclick="chooseOther(this,'${x.t}')">これで答える</button></div>
+ <button class="btn embed" style="margin-top:8px" onclick="setAnswer('${x.t} → 解決済')">解決済にする</button></div></article>`;
+}
+function render(){
+ const q=document.getElementById('q').value.trim();
+ let list=DATA.filter(x=>(proj==='全部'||x.p===proj||(proj==='決まったもの'&&x.s==='done')||(proj==='判断待ち'&&x.s==='wait'))&&(!q||(x.p+x.t+x.desc).includes(q)));
+ document.getElementById('latest').innerHTML=list.length?card(list[0],true):'該当なし';
+ document.getElementById('grid').innerHTML=list.slice(1).map(x=>card(x,false)).join('');
+}
+function embed(u){const f=document.getElementById('frame');f.src=B+u;f.classList.add('show');f.scrollIntoView({behavior:'smooth'})}
+function setAnswer(a){answer=a;document.getElementById('ans').textContent=a;document.getElementById('bar').classList.add('show')}
+function choose(btn,title,n){btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');setAnswer(`${title} → ${n}`)}
+function chooseOther(btn,title){const v=btn.previousElementSibling.value.trim();if(v)setAnswer(`${title} → その他：${v}`)}
+document.getElementById('q').addEventListener('input',render);render();
+document.getElementById('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(answer)}catch(e){}
+ document.getElementById('toastText').textContent=answer;
+ document.getElementById('toast').classList.add('show');
+ setTimeout(()=>window.close(),600);
+};
+</script></body></html>
