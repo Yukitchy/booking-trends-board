@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wi-Fi速度の見せ方5案</title>
+<meta property="og:title" content="Wi-Fi速度の見せ方5案">
+<meta property="og:description" content="数字表をやめて図で比べる5案。実測はMLO下り1,139Mbpsが本命。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/wifi-spots-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/wifi-spots-5/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f6f8fb;color:#0f172a;line-height:1.6}
+main{max-width:980px;margin:0 auto;padding:26px 16px 70px}
+.eyebrow{color:#2563eb;font-weight:800;letter-spacing:.14em;font-size:12px}
+h1{font-size:clamp(26px,5vw,40px);margin:4px 0 8px;white-space:nowrap}
+.lead{color:#334155;max-width:760px}mark{background:#fef08a;padding:0 4px;border-radius:4px}
+section{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:22px;margin:20px 0;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.no{font-size:34px;font-weight:900;color:#2563eb;line-height:1}
+h2{font-size:clamp(19px,3.4vw,26px);margin:0;white-space:nowrap}
+.tag{font-size:12px;font-weight:800;color:#b45309;background:#fef3c7;border-radius:99px;padding:2px 10px}
+.why{color:#475569;font-size:14px;margin:6px 0 16px}
+.small{color:#64748b;font-size:13px}
+/* 案1 レースバー */
+.toggle{display:flex;gap:8px;margin-bottom:14px}
+.toggle button{border:1px solid #cbd5e1;background:#fff;border-radius:99px;padding:6px 18px;font-weight:800;cursor:pointer;font-size:14px}
+.toggle button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.race{display:grid;grid-template-columns:150px 1fr 104px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.race .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:26px;background:#eef2f7;border-radius:8px;overflow:hidden}
+.fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#3b82f6,#2563eb);transition:width .6s ease}
+.fill.gold{background:linear-gradient(90deg,#f59e0b,#d97706)}.fill.weak{background:#f87171}.fill.none{background:repeating-linear-gradient(45deg,#e2e8f0 0 8px,#f1f5f9 8px 16px)}
+.val{font-weight:900;font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:560px){.race{grid-template-columns:104px 1fr 86px;font-size:13px}}
+/* 案2 表彰台 */
+.podium{display:flex;align-items:flex-end;gap:10px;justify-content:center;margin-top:8px}
+.step{flex:1;max-width:220px;text-align:center}
+.step .who{font-weight:900;font-size:15px;word-break:break-all}
+.step .sp{font-size:clamp(22px,4.5vw,34px);font-weight:900;color:#2563eb;line-height:1.15}
+.step .unit{font-size:12px;color:#64748b;font-weight:700}
+.block{border-radius:12px 12px 0 0;color:#fff;font-weight:900;font-size:30px;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;margin-top:8px}
+.b1{height:150px;background:linear-gradient(180deg,#f59e0b,#d97706)}.b2{height:108px;background:linear-gradient(180deg,#94a3b8,#64748b)}.b3{height:76px;background:linear-gradient(180deg,#d97706,#92400e);opacity:.85}
+.rest{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.chip{border:1px solid #e2e8f0;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:700;background:#f8fafc}
+/* 案3 メーター */
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.meter{text-align:center;border:1px solid #eef2f7;border-radius:16px;padding:14px 6px 10px;background:#fcfdff}
+.meter .nm{font-weight:800;font-size:13px;word-break:break-all;min-height:2.6em}
+.meter .sp{font-size:24px;font-weight:900;line-height:1.1}
+.meter .sub{font-size:12px;color:#64748b}
+/* 案4 散布図 */
+svg{width:100%;height:auto;display:block}
+.axis{stroke:#cbd5e1;stroke-width:1}.grid{stroke:#eef2f7;stroke-width:1}
+.axlab{font-size:12px;fill:#64748b}.ptlab{font-size:13px;font-weight:700;fill:#0f172a}
+/* 案5 カード */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{border:1px solid #e2e8f0;border-radius:18px;padding:16px;background:linear-gradient(180deg,#fff,#f8fbff)}
+.card.first{border:2px solid #f59e0b}
+.card .rk{font-size:12px;font-weight:900;color:#2563eb;letter-spacing:.1em}
+.card .nm{font-weight:900;font-size:17px;word-break:break-all}
+.card .big{font-size:40px;font-weight:900;line-height:1.1;color:#0f172a}
+.card .big small{font-size:14px;color:#64748b}
+.card .row{display:flex;justify-content:space-between;font-size:13px;color:#475569;border-top:1px dashed #e2e8f0;padding:5px 0}
+.bars{display:inline-flex;align-items:flex-end;gap:2px;height:16px;vertical-align:-2px}
+.bars i{width:4px;background:#2563eb;border-radius:1px;display:block}.bars i.off{background:#e2e8f0}
+.pick{background:#eff6ff;border-color:#bfdbfe}
+</style></head><body><main>
+<div class="eyebrow">WIFI SPOTS · 見せ方比較</div>
+<h1>Wi-Fi速度の見せ方5案</h1>
+<p class="lead">数字の表は読みにくいので、同じ実測（mini・networkQuality各3回平均）を図で比べる5案にした。本命は <mark>Canalpalace2_MLO 下り1,139Mbps</mark>、2位ADDress2 856Mbps。CanalPalace2_6Gは速度未測定のため各案で「測定待ち」と表示している。気に入った番号を教えてやぁん。</p>
+
+<section>
+<div class="head"><span class="no">1</span><h2>レースバー</h2><span class="tag">推奨</span></div>
+<p class="why">長さで一瞬で分かる定番。下り／上りをボタンで切り替えられる。順位と差が同時に見える。</p>
+<div class="toggle"><button id="bd" class="on" onclick="setMode('down')">下り</button><button id="bu" onclick="setMode('up')">上り</button></div>
+<div id="race"></div>
+<p class="small">CanalShareはcurl実測の下り約122Mbps（上り未測定）。6Gは測定待ち。</p>
+</section>
+
+<section>
+<div class="head"><span class="no">2</span><h2>表彰台</h2></div>
+<p class="why">上位3つだけを大きく見せる。結論を一目で伝えたいとき向き。4位以下は下のチップに畳む。</p>
+<div class="podium">
+<div class="step"><div class="who">ADDress2</div><div class="sp">856</div><div class="unit">Mbps 下り</div><div class="block b2">2</div></div>
+<div class="step"><div class="who">Canalpalace2_MLO</div><div class="sp">1,139</div><div class="unit">Mbps 下り</div><div class="block b1">1</div></div>
+<div class="step"><div class="who">CanalPalace2_1</div><div class="sp">766</div><div class="unit">Mbps 下り</div><div class="block b3">3</div></div>
+</div>
+<div class="rest"><span class="chip">4位 CanalPalace2 · 682</span><span class="chip">6G · 測定待ち</span><span class="chip">CanalShare · 約122</span></div>
+</section>
+
+<section>
+<div class="head"><span class="no">3</span><h2>スピードメーター</h2></div>
+<p class="why">車の速度計みたいに針で見せる。1,200Mbpsを満タンにしたときの余裕が直感で分かる。</p>
+<div class="meters" id="meters"></div>
+</section>
+
+<section>
+<div class="head"><span class="no">4</span><h2>速さ×反応の散布図</h2></div>
+<p class="why">横が反応の速さ（ping、小さいほど良い）、縦が下り速度。左上にいるほど優秀。ADDress2は反応だけなら1位なのが見える。</p>
+<svg viewBox="0 0 640 360" role="img" aria-label="pingと下り速度の散布図">
+<line class="grid" x1="60" y1="73" x2="600" y2="73"/><line class="grid" x1="60" y1="143" x2="600" y2="143"/><line class="grid" x1="60" y1="213" x2="600" y2="213"/><line class="grid" x1="60" y1="283" x2="600" y2="283"/>
+<line class="axis" x1="60" y1="30" x2="60" y2="310"/><line class="axis" x1="60" y1="310" x2="600" y2="310"/>
+<text class="axlab" x="8" y="48">1,200</text><text class="axlab" x="20" y="147">800</text><text class="axlab" x="20" y="240">400</text><text class="axlab" x="34" y="314">0</text>
+<text class="axlab" x="60" y="334">ping 0ms</text><text class="axlab" x="300" y="334">12.5ms</text><text class="axlab" x="540" y="334">25ms → 遅い</text>
+<text class="axlab" x="66" y="24">下り Mbps ↑</text>
+<circle cx="157" cy="44" r="11" fill="#f59e0b"/><text class="ptlab" x="174" y="49">MLO 1,139</text>
+<circle cx="123" cy="110" r="10" fill="#2563eb"/><text class="ptlab" x="140" y="115">ADDress2 856</text>
+<circle cx="194" cy="131" r="10" fill="#3b82f6"/><text class="ptlab" x="211" y="136">CanalPalace2_1 766</text>
+<circle cx="246" cy="151" r="10" fill="#60a5fa"/><text class="ptlab" x="263" y="156">CanalPalace2 682</text>
+<circle cx="557" cy="282" r="9" fill="#f87171"/><text class="ptlab" x="470" y="272">CanalShare 約122</text>
+</svg>
+<p class="small">6Gはping・速度とも未測定のため点なし。</p>
+</section>
+
+<section>
+<div class="head"><span class="no">5</span><h2>スポットカード</h2></div>
+<p class="why">1スポット1枚、大きな数字＋電波バー。スマホで縦に眺めるのに一番向く。有事の切替順もそのまま読める。</p>
+<div class="cards" id="cards"></div>
+</section>
+
+<section class="pick">
+<div class="head"><span class="no">◎</span><h2>推奨は案1＋案4</h2></div>
+<p class="why" style="margin-bottom:0">普段の順位確認は案1レースバー、なぜその順なのか（反応の良さ）は案4散布図。番号で選んでくれたら本番ページをその形に作り替えるやぁん。</p>
+</section>
+<p class="small">実測元は <a href="../wifi-spots-20261213/">Wi-Fiスポット安定順位</a>（2026.12.13 mini実測）。</p>
+</main>
+<script>
+var DATA=[
+ {nm:"Canalpalace2_MLO",down:1139,up:651,ping:4.5,dbm:-46,rank:1,cls:"gold"},
+ {nm:"ADDress2",down:856,up:708,ping:2.9,dbm:-46,rank:2,cls:""},
+ {nm:"CanalPalace2_1",down:766,up:735,ping:6.2,dbm:-46,rank:3,cls:""},
+ {nm:"CanalPalace2",down:682,up:730,ping:8.6,dbm:-46,rank:4,cls:""},
+ {nm:"CanalPalace2_6G",down:null,up:null,ping:null,dbm:-43,rank:5,cls:"none"},
+ {nm:"CanalShare",down:122,up:null,ping:23.0,dbm:-74,rank:6,cls:"weak"}
+];
+function fmt(n){return n==null?"—":n.toLocaleString("ja-JP")}
+function setMode(mode){
+ document.getElementById("bd").className=mode==="down"?"on":"";
+ document.getElementById("bu").className=mode==="up"?"on":"";
+ var max=Math.max.apply(null,DATA.map(function(d){return d[mode]||0}));
+ var rows=DATA.slice().sort(function(a,b){return (b[mode]||-1)-(a[mode]||-1)});
+ document.getElementById("race").innerHTML=rows.map(function(d){
+  var v=d[mode],w=v==null?100:Math.max(3,Math.round(v/max*100));
+  var label=v==null?(d.nm.indexOf("6G")>-1?"測定待ち":"未測定"):fmt(v)+" Mbps";
+  return '<div class="race"><span class="nm">'+d.nm+'</span><div class="track"><div class="fill '+d.cls+'" style="width:'+w+'%"></div></div><span class="val">'+label+'</span></div>';
+ }).join("");
+}
+setMode("down");
+function gauge(d){
+ var frac=d.down==null?0:Math.min(1,d.down/1200),ang=Math.PI*(1-frac);
+ var x=75+58*Math.cos(ang),y=78-58*Math.sin(ang);
+ var col=d.down==null?"#cbd5e1":(d.rank===1?"#d97706":(d.down<300?"#f87171":"#2563eb"));
+ return '<div class="meter"><div class="nm">'+d.nm+'</div>'
+ +'<svg viewBox="0 0 150 92"><path d="M17 78 A58 58 0 0 1 133 78" fill="none" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round"/>'
+ +(d.down==null?"":'<path d="M17 78 A58 58 0 0 1 '+x.toFixed(1)+' '+y.toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="12" stroke-linecap="round"/>')
+ +'</svg><div class="sp">'+(d.down==null?"測定待ち":fmt(d.down))+'</div><div class="sub">'+(d.down==null?"6GHz · -43dBm":"Mbps 下り · ping "+d.ping+"ms")+'</div></div>';
+}
+document.getElementById("meters").innerHTML=DATA.map(gauge).join("");
+function bars(dbm){
+ var n=dbm>=-50?4:(dbm>=-60?3:(dbm>=-70?2:1)),h="";
+ for(var i=1;i<=4;i++)h+='<i class="'+(i<=n?"":"off")+'" style="height:'+(4+i*3)+'px"></i>';
+ return '<span class="bars">'+h+'</span>';
+}
+document.getElementById("cards").innerHTML=DATA.map(function(d){
+ return '<div class="card'+(d.rank===1?" first":"")+'"><div class="rk">第'+d.rank+'候補'+(d.rank===1?" · 本命":"")+'</div>'
+ +'<div class="nm">'+d.nm+'</div>'
+ +'<div class="big">'+(d.down==null?"—":fmt(d.down))+' <small>Mbps 下り</small></div>'
+ +'<div class="row"><span>上り</span><b>'+(d.up==null?"未測定":fmt(d.up)+" Mbps")+'</b></div>'
+ +'<div class="row"><span>反応 ping</span><b>'+(d.ping==null?"未測定":d.ping+" ms")+'</b></div>'
+ +'<div class="row"><span>電波</span><b>'+bars(d.dbm)+' '+d.dbm+' dBm</b></div></div>';
+}).join("");
+</script></body></html>
