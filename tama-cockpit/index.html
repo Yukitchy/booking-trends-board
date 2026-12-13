@@ -38,6 +38,16 @@ h2{font-size:20px;margin:2px 0;line-height:1.3}.due{margin-left:auto;text-align:
 .opt b{display:block;font-size:15px}.opt .tag{font-size:11px;font-weight:900;color:#d92323;letter-spacing:.08em}
 .opt.rec{background:#161616;color:#fff}.opt.rec .tag{color:#ff8a80}.opt.sel{outline:3px solid #d92323;outline-offset:2px}
 .weight{font-size:12px;color:#666;margin-top:9px;font-weight:700}
+.shot{display:block;margin:11px 0 0;border:2px solid #161616;border-radius:12px;overflow:hidden;background:#111;text-decoration:none}
+.shot img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}
+.shot figcaption{background:#111;color:#fff;font-size:12px;font-weight:800;padding:7px 11px;display:flex;justify-content:space-between;gap:8px}
+.shot figcaption span:last-child{color:#ff8a80;white-space:nowrap}
+figure.shot{margin-left:0;margin-right:0}
+.other{display:flex;gap:8px;margin-top:8px}
+.other input{flex:1;min-width:0;border:2px dashed #161616;border-radius:12px;padding:11px 12px;font-size:14px;font-family:inherit;background:#fffdf4;color:#161616}
+.other button{flex:0 0 auto;border:2px solid #161616;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:900;font-family:inherit;background:#ffe45c;color:#161616;cursor:pointer}
+.other.sel input{outline:3px solid #d92323;outline-offset:2px}
+@media(max-width:640px){.other{flex-direction:column}.other button{width:100%}}
 .answer{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
 .answer .txt{flex:1;font-size:14px;line-height:1.45;min-width:0}.answer button{background:#d92323;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:900;font-size:15px;cursor:pointer;flex:0 0 auto}
 .answer button:disabled{background:#555;cursor:default}
@@ -48,7 +58,7 @@ footer b{color:#d92323}.empty{text-align:center;color:#666;padding:40px 0;font-w
 <p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。選択肢をタップすると答えが下に出るので、コピーしてチャットに貼るだけ。</p>
 <div class="rule"></div><div class="stats" id="stats"></div>
 <div class="hero-actions"><button class="refresh" id="refreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="refreshLabel">最新状態に更新する</span></button><span class="refresh-note">公開済みの最新版を、キャッシュを切って開き直す。それでも古いときはチャットで「俺の玉」と送ってやぁん。</span></div>
-<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 15:16 JST ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 15:19 JST ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
 <div class="bar" id="bar"></div>
 <main id="main"></main>
 <div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてやぁん</div><button id="copyBtn" disabled>答えをコピー</button></div>
@@ -137,6 +147,20 @@ opts:[["ログイン状態を用意する","用意できたら閉鎖を再開",1
 {id:105,lane:"done",due:"完了",dueSub:"",title:"生徒ポータル案2 生徒カルテ型",what:"スマホ下固定メニュー5案から案2を選択。実際にいじれる形で公開し、実データも反映済み。",hist:[["決定","2 生徒カルテ型"],["対応","インタラクティブ版と週カレンダーを公開"]],links:[["生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]],opts:[]},
 {id:106,lane:"done",due:"終了",dueSub:"",title:"せばすちゃん候補A/Bは無視",what:"引用返信の対象が特定できず、ユウキ判断でこの玉は終了。",hist:[["決定","無視してよい"]],links:[],opts:[]}
 ];
+const IMGS={
+1:["../kenichi-today-5/og-20261213.jpg","今日やること5案","https://yukitchy.github.io/booking-trends-board/kenichi-today-5/"],
+2:["../kenichi-archive/og-20261213.jpg","ケンイチ統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],
+5:["../student-portal-karte/og.jpg","生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"],
+6:["../student-portal-weekfit-5/og.jpg","週カレンダー全体表示5案","https://yukitchy.github.io/booking-trends-board/student-portal-weekfit-5/"],
+9:["../moonlight-check-914/og.jpg","Moonlightチェックリスト","https://yukitchy.github.io/booking-trends-board/moonlight-check-914/"],
+11:["../why-hire-preview/og-20261213.jpg","why-hireプレビュー","https://yukitchy.github.io/booking-trends-board/why-hire-preview/"],
+12:["../tsuarogu-guestbook/og-tourlog-s3.png","つあろぐ","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/"],
+13:["../snap-to-muse/og.jpg","SnapToMuse","https://yukitchy.github.io/booking-trends-board/snap-to-muse/"],
+15:["../mental-yowayowa-neta-5-v2/og-5-v2.jpg","メンタル ネタボード5案v2","https://yukitchy.github.io/booking-trends-board/mental-yowayowa-neta-5-v2/"],
+103:["../tsuarogu-guestbook/og-tourlog-s3.png","メンタル読み物版","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/mental-1212.html"],
+104:["../kenichi-archive/og-20261213.jpg","ケンイチ統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],
+105:["../student-portal-karte/og.jpg","生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]
+};
 let filter="all",query="",selected=null;
 const decided=JSON.parse(localStorage.getItem("tama-decided")||"{}");
 const main=document.getElementById("main"),bar=document.getElementById("bar"),stats=document.getElementById("stats");
@@ -148,9 +172,11 @@ const q=document.getElementById("q");q.oninput=()=>{query=q.value;renderMain();c
 function card(i){const sel=decided[i.id];
 return `<article class="card ${sel?"decided":""}" id="card-${i.id}"><div class="top"><div class="num">${i.lane==="done"?"✓":i.id}</div><h2>${i.title}</h2><div class="due">${i.due}<small>${i.dueSub||""}</small></div></div>
 <p class="what">${i.what}</p>
+${IMGS[i.id]?`<a class="shot" href="${IMGS[i.id][2]}" target="_blank" rel="noopener"><figure class="shot" style="margin:0;border:0;border-radius:0"><img src="${IMGS[i.id][0]}" alt="${IMGS[i.id][1]}の画面" loading="lazy"><figcaption><span>${IMGS[i.id][1]}</span><span>開く ↗</span></figcaption></figure></a>`:""}
 <div class="hist">${i.hist.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join("")}</div>
 ${i.links.length?`<div class="links">${i.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}
 ${i.opts.length?`<div class="opts">${i.opts.map((o,idx)=>`<button class="opt ${o[2]?"rec":""} ${sel===idx?"sel":""}" data-id="${i.id}" data-idx="${idx}">${o[2]?'<span class="tag">推奨</span>':""}<b>${o[0]}</b>${o[1]||""}</button>`).join("")}</div>`:""}
+${i.opts.length?`<div class="other ${typeof sel==="string"&&sel.startsWith("other:")?"sel":""}"><input id="other-${i.id}" type="text" placeholder="その他（自由入力）" value="${typeof sel==="string"&&sel.startsWith("other:")?sel.slice(6).replace(/"/g,"&quot;"):""}"><button type="button" data-other="${i.id}">これで答える</button></div>`:""}
 ${i.weight?`<div class="weight">${i.weight}</div>`:""}</article>`}
 function renderMain(){let html="",shown=0;
 for(const [lane,label] of LANES){if(filter!=="all"&&filter!==lane)continue;
@@ -163,7 +189,16 @@ decided[item.id]=idx;localStorage.setItem("tama-decided",JSON.stringify(decided)
 selected=`玉${item.id}「${item.title}」→ ${item.opts[idx][0]}`;
 document.getElementById("answerTxt").textContent=selected;
 document.getElementById("copyBtn").disabled=false;renderStats();renderMain();
-document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})})}
+document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
+main.querySelectorAll("[data-other]").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.other);
+const input=document.getElementById("other-"+item.id),text=input.value.trim();
+if(!text){input.focus();input.placeholder="その他を書いてやぁん";return}
+decided[item.id]="other:"+text;localStorage.setItem("tama-decided",JSON.stringify(decided));
+selected=`玉${item.id}「${item.title}」→ その他：${text}`;
+document.getElementById("answerTxt").textContent=selected;
+document.getElementById("copyBtn").disabled=false;renderStats();renderMain();
+document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
+main.querySelectorAll(".other input").forEach(inp=>inp.onkeydown=e=>{if(e.key==="Enter")inp.nextElementSibling.click()})}
 function render(){renderStats();renderBar();renderMain()}
 document.getElementById("copyBtn").onclick=async()=>{if(!selected)return;
 try{await navigator.clipboard.writeText(selected);document.getElementById("copyBtn").textContent="コピーした";}
