@@ -1,0 +1,96 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>けんいち改善調査 デザイン5案</title>
+<meta property="og:title" content="けんいち改善調査 デザイン5案">
+<meta property="og:description" content="トップの黒い塊をやめ、軽い色で5案。実内容のモックで見比べ。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/kenichi-audit-design-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/kenichi-audit-design-5/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%232563eb'/></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f5f0;color:#1c1c1c;line-height:1.65}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px 110px}
+.eyebrow{color:#c62828;font-weight:800;letter-spacing:.14em;font-size:13px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:6px 0 10px;white-space:nowrap}
+@media(max-width:560px){h1{font-size:23px}}
+.lead{max-width:760px;color:#444}.lead b{background:#fff0a6;padding:0 4px}
+.note{background:#fff;border:1px solid #e3ded2;border-left:5px solid #c62828;border-radius:12px;padding:14px 16px;margin:18px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e5e0d4;border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card.wide{grid-column:1/-1}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#1c1c1c;color:#fff;font-weight:800}
+.card h2{display:inline;font-size:22px;margin-left:8px}.tag{float:right;font-size:12px;font-weight:800;color:#c62828;border:1px solid #f0b4b4;border-radius:999px;padding:3px 10px}
+.desc{color:#555;font-size:14px;margin:10px 0 14px}
+.mock{border-radius:14px;overflow:hidden;border:1px solid #ddd;font-size:13px}
+.mock .hero{padding:20px}.mock .k{font-size:11px;font-weight:800;letter-spacing:.16em}
+.mock .t{font-size:26px;font-weight:900;line-height:1.25;margin:6px 0}
+.mock .chips span{display:inline-block;border-radius:999px;padding:2px 10px;margin:2px 2px 0 0;font-size:11px;font-weight:700}
+.mock .body{padding:16px 20px}.mock .concl{margin:0 0 8px}.mock mark{padding:0 3px}
+.mock table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}.mock td,.mock th{padding:6px 8px;text-align:left;vertical-align:top}
+.pick{width:100%;margin-top:14px;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:15px;cursor:pointer;background:#1c1c1c;color:#fff}
+.pick:hover{opacity:.85}.pick.sel{background:#c62828}
+/* 1 white blue */
+.m1 .hero{background:linear-gradient(135deg,#eff6ff,#fff);border-bottom:3px solid #2563eb}.m1 .k{color:#2563eb}.m1 .chips span{background:#dbeafe;color:#1e40af}.m1 mark{background:#dbeafe}.m1 th{background:#eff6ff;color:#1e40af}.m1 td{border-top:1px solid #e5e7eb}
+/* 2 cream vermilion */
+.m2{background:#fffaf0}.m2 .hero{background:#fffaf0;border-bottom:1px solid #e8dcc3}.m2 .k{color:#c2410c}.m2 .t{font-family:"Hiragino Mincho ProN",serif}.m2 .chips span{border:1px solid #c2410c;color:#9a3412;background:#fff}.m2 mark{background:#fed7aa}.m2 th{color:#9a3412;border-bottom:2px solid #c2410c}.m2 td{border-top:1px dotted #d6c7a8}
+/* 3 mint */
+.m3 .hero{background:linear-gradient(135deg,#ecfdf5,#f0fdfa)}.m3 .k{color:#059669}.m3 .chips span{background:#fff;color:#047857;border:1px solid #a7f3d0}.m3 mark{background:#a7f3d0}.m3 .body{background:#fbfffd}.m3 th{background:#ecfdf5;color:#065f46;border-radius:6px}.m3 td{border-top:1px solid #d1fae5}
+/* 4 newspaper */
+.m4{background:#fff}.m4 .hero{border-top:6px solid #111;border-bottom:1px solid #111;text-align:center}.m4 .k{color:#c62828}.m4 .t{font-family:"Hiragino Mincho ProN",serif}.m4 .chips span{border:1px solid #111;background:#fff}.m4 mark{background:#ffe58a}.m4 th{border-top:2px solid #111;border-bottom:1px solid #111}.m4 td{border-top:1px solid #ddd}
+/* 5 pastel dashboard */
+.m5{background:#f5f3ff}.m5 .hero{background:linear-gradient(120deg,#ede9fe,#fce7f3,#fef3c7)}.m5 .k{color:#7c3aed}.m5 .chips span{background:#fff;color:#6d28d9}.m5 .body{display:grid;gap:8px}.m5 .concl{background:#fff;border-radius:10px;padding:10px 12px;margin:0}.m5 mark{background:#fde68a}.m5 table{background:#fff;border-radius:10px;overflow:hidden}.m5 th{background:#ede9fe;color:#5b21b6}.m5 td{border-top:1px solid #ede9fe}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}
+table.cmp th,table.cmp td{padding:10px 12px;border-top:1px solid #eee;text-align:left}table.cmp th{background:#f3efe4}
+.other{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.other input{flex:1;min-width:220px;padding:13px;border:1.5px dashed #bbb;border-radius:12px;font-size:15px;background:#fffdf4}
+.other button{border:0;border-radius:12px;padding:13px 20px;background:#facc15;font-weight:800;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#191919;color:#fff;padding:14px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.bar button{background:#c62828;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;white-space:nowrap}
+a{color:#2563eb}
+</style></head><body><div class="wrap">
+<div class="eyebrow">KENICHI AUDIT — DESIGN 5</div>
+<h1>改善調査ページ デザイン5案</h1>
+<p class="lead">現行ページは<a href="../kenichi-listing-audit/">こちら</a>。トップの<b>黒い大きな塊が重い</b>ので、全案とも<b>軽い色のトップ</b>にした。モックの中身は実ページの見出し・結論・数字表そのまま。配置と色だけが違う。</p>
+<div class="note"><b>推奨は案1「白×青」。</b>コンサル資料として一番信用感があり、数字表も読みやすい。和の空気を残すなら案2。</div>
+<div class="grid" id="grid"></div>
+
+<h2 style="margin-top:34px">比べ表</h2>
+<table class="cmp"><tr><th>案</th><th>印象</th><th>向いている場面</th><th>弱み</th></tr>
+<tr><td><b>1 白×青</b></td><td>清潔・信用</td><td>そのまま渡す資料</td><td>無難</td></tr>
+<tr><td><b>2 生成り×朱</b></td><td>和・居酒屋の空気</td><td>けんいちさんの世界観に寄せる</td><td>表はやや弱い</td></tr>
+<tr><td><b>3 ミント</b></td><td>爽やか・前向き</td><td>改善提案を明るく見せる</td><td>軽く見える</td></tr>
+<tr><td><b>4 新聞</b></td><td>硬派・読み物</td><td>じっくり読ませる</td><td>地味</td></tr>
+<tr><td><b>5 パステル</b></td><td>やわらかい・今風</td><td>スマホで眺める</td><td>資料感は薄い</td></tr></table>
+
+<div class="other"><input id="other" placeholder="その他（自由入力）例：1と2の間、もっと写真を入れて"><button onclick="pickOther()">これで答える</button></div>
+<p style="color:#777;font-size:13px">選んだら下のバーに答えが出る。コピーしてチャットに貼るだけ。専門用語には（かっこ）説明を入れる現行ルールは全案共通。</p>
+</div>
+<div class="bar"><span id="ans">案を選んでやぁん</span><button onclick="copyAns()">答えをコピー</button></div>
+<script>
+const designs=[
+{n:1,name:"白×青 清潔コンサル",tag:"推奨",cls:"m1",desc:"トップは薄い青のグラデーション（色の濃淡）。黒は文字だけ。数字表は青見出しで一番読みやすい。"},
+{n:2,name:"生成り×朱 和モダン",tag:"世界観寄せ",cls:"m2",desc:"生成り（きなり＝自然な白）の紙色に朱の差し色、見出しは明朝。新橋の居酒屋ツアーの空気に合う。"},
+{n:3,name:"ミント 爽やか",tag:"明るい",cls:"m3",desc:"薄い緑で「直せば良くなる」前向きな印象。指摘ページの圧が一番下がる。"},
+{n:4,name:"新聞エディトリアル",tag:"読み物",cls:"m4",desc:"白地に細い罫と明朝、赤は小さく。色をほぼ使わず、文章と数字で読ませる。"},
+{n:5,name:"パステル カード型",tag:"スマホ向き",cls:"m5",desc:"結論を白カードに分けて並べる。眺めるのは楽だが、資料としての硬さは一番薄い。"}];
+const mockHTML=`
+<div class="hero"><div class="k">KENICHI — LISTING AUDIT</div>
+<div class="t">売れてるのに、<br>数字がバラバラ。</div>
+<div>商品は強い。直すのは<mark>数字と説明の食い違い</mark>と、<mark>民泊との接続の不在</mark>です。</div>
+<div class="chips"><span>Airbnb</span><span>Viator</span><span>GetYourGuide</span><span>自社サイト2つ</span><span>Instagram</span></div></div>
+<div class="body">
+<p class="concl"><b>結論1</b> 評価は全チャネル★5.0。弱いのは表示の食い違い。</p>
+<p class="concl"><b>結論2</b> 自社サイトに<mark>民泊の話が1行もない</mark>。</p>
+<p class="concl"><b>結論3</b> まず数字の統一（30分）、次に接続1本（60分）。</p>
+<table><tr><th>項目</th><th>実物の表示</th><th>直し方</th></tr>
+<tr><td>レビュー件数</td><td>27／31／16／24／20件</td><td>正本を1つ決める</td></tr>
+<tr><td>定員</td><td>最大5名とMax 8が同居</td><td>全箇所5名へ</td></tr></table>
+</div>`;
+document.getElementById('grid').innerHTML=designs.map(d=>`
+<section class="card${d.n===5?' wide':''}"><span class="num">${d.n}</span><h2>${d.name}</h2><span class="tag">${d.tag}</span>
+<p class="desc">${d.desc}</p><div class="mock ${d.cls}">${mockHTML}</div>
+<button class="pick" onclick="pick(${d.n},'${d.name}',this)">${d.n} ${d.name} で進める</button></section>`).join('');
+let answer="";
+function pick(n,name,btn){document.querySelectorAll('.pick').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+answer=`けんいち改善調査デザイン → ${n} ${name}`;document.getElementById('ans').textContent=answer;}
+function pickOther(){const v=document.getElementById('other').value.trim();if(!v)return;
+answer=`けんいち改善調査デザイン → その他：${v}`;document.getElementById('ans').textContent=answer;}
+function copyAns(){if(answer)navigator.clipboard.writeText(answer);}
+</script></body></html>
