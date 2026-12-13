@@ -197,9 +197,6 @@ header h1{font-size:clamp(38px,7vw,58px)}
 footer{border-color:#f0d860;background:#fffbe8}
 .sw-progress{background:#fde68a}.sw-progress i{background:#2563eb}
 .sw-nav button{border-color:#f0d860}.sw-nav button.on{background:#2563eb;border-color:#2563eb}
-.marquee-bottom{overflow:hidden;background:#ffe45c;color:#3b2f04;border-top:1.5px solid #f5c400;border-bottom:1.5px solid #f5c400;white-space:nowrap;margin:26px 0 8px;border-radius:12px}
-.marquee-bottom .in{display:inline-block;padding:7px 0;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:900;letter-spacing:.14em;font-size:12px;animation:tamaMq 22s linear infinite}
-@keyframes tamaMq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(min-width:1024px){
  .bar{background:#ffe45c;border-right:1.5px solid #f5c400}
  .bar .side-refresh{background:#2563eb;color:#fff}
@@ -501,7 +498,7 @@ for(const [lane,label] of LANES){if(filter==="all"&&lane==="done")continue;if(fi
 const items=ITEMS.filter(i=>effLane(i)===lane&&(!query||JSON.stringify(i).includes(query)));
 if(!items.length)continue;shown+=items.length;
 html+=items.map(card).join("")}
-main.innerHTML=shown?html+`<footer><b>出し方の約束</b><br>「俺の玉」と言われたら、まず一次情報で精査して済んだものを外し、このページを最新化してからリンクを出す。チャットでは最優先の1件だけを、経緯とリンクと選択肢つきで出す。番号だけ・記号だけの玉は出さない。メール送信など取り消せないものは事前確認する。決まった玉は「済み」へ自動で移し、決まるまで繰り返し出す。</footer><div class="marquee-bottom" aria-hidden="true"><span class="in">${"TAMA COCKPIT ✦ DECIDE TODAY ✦ 俺の玉 ✦ ".repeat(6)}</span></div>`:(filter==="all"?'<div class="empty">判断待ちなし。済んだ玉は「済み」タブにあります。</div>':'<div class="empty">該当なし</div>');
+main.innerHTML=shown?html+`<footer><b>出し方の約束</b><br>「俺の玉」と言われたら、まず一次情報で精査して済んだものを外し、このページを最新化してからリンクを出す。チャットでは最優先の1件だけを、経緯とリンクと選択肢つきで出す。番号だけ・記号だけの玉は出さない。メール送信など取り消せないものは事前確認する。決まった玉は「済み」へ自動で移し、決まるまで繰り返し出す。</footer>`:(filter==="all"?'<div class="empty">判断待ちなし。済んだ玉は「済み」タブにあります。</div>':'<div class="empty">該当なし</div>');
 main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.id),idx=+b.dataset.idx;
 decided[item.id]=idx;saveDecided();
 document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
