@@ -242,6 +242,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku
   fit();
   window.addEventListener('resize',fit);
   window.addEventListener('orientationchange',function(){setTimeout(fit,200)});
+
+  // Echo Show対策: 無音ループ再生でホームへ戻るのを防ぐ（最初に1回タップ）
+  var keepAudio=new Audio('silence.wav');
+  keepAudio.loop=true; keepAudio.volume=0.5;
+  function keepAwake(){ if(keepAudio.paused){ keepAudio.play().catch(function(){}); } }
+  document.addEventListener('pointerdown',keepAwake);
+  document.addEventListener('touchstart',keepAwake);
 })();
 </script>
 </body>
