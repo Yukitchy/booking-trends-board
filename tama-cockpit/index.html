@@ -47,21 +47,25 @@ figure.shot{margin-left:0;margin-right:0}
 .other input{flex:1;min-width:0;border:2px dashed #161616;border-radius:12px;padding:11px 12px;font-size:14px;font-family:inherit;background:#fffdf4;color:#161616}
 .other button{flex:0 0 auto;border:2px solid #161616;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:900;font-family:inherit;background:#ffe45c;color:#161616;cursor:pointer}
 .other.sel input{outline:3px solid #d92323;outline-offset:2px}
+.resolved-row{display:flex;margin-top:8px}
+.resolved{flex:1;border:2px solid #137333;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:900;font-family:inherit;background:#e6f4ea;color:#137333;cursor:pointer}
+.resolved.on{background:#137333;color:#fff;outline:3px solid #137333;outline-offset:2px}
+.card.resolved-card{opacity:.55}.card.resolved-card h2{text-decoration:line-through}
 @media(max-width:640px){.other{flex-direction:column}.other button{width:100%}}
 .answer{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
-.answer .txt{flex:1;font-size:14px;line-height:1.45;min-width:0}.answer button{background:#d92323;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:900;font-size:15px;cursor:pointer;flex:0 0 auto}
+.answer .txt{flex:1;font-size:14px;line-height:1.45;min-width:0;white-space:pre-line;max-height:88px;overflow-y:auto}.answer button{background:#d92323;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:900;font-size:15px;cursor:pointer;flex:0 0 auto}
 .answer button:disabled{background:#555;cursor:default}
 footer{font-size:13px;color:#444;line-height:1.8;margin-top:30px;background:#fff;border:2px solid #161616;border-radius:14px;padding:16px}
 footer b{color:#d92323}.empty{text-align:center;color:#666;padding:40px 0;font-weight:700}
 </style></head><body>
 <header><div class="k">TAMA COCKPIT ・ 案2インボックス型</div><h1>俺の玉コックピット</h1>
-<p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。選択肢をタップすると答えが下に出るので、コピーしてチャットに貼るだけ。</p>
+<p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。選択肢は複数選べる。選んだ分は全部下に溜まり、右下ボタンでまとめてコピーしてチャットに貼るだけ。終わった玉は「解決済」ボタンで閉じられる。</p>
 <div class="rule"></div><div class="stats" id="stats"></div>
 <div class="hero-actions"><button class="refresh" id="refreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="refreshLabel">最新状態に更新する</span></button><span class="refresh-note">公開済みの最新版を、キャッシュを切って開き直す。それでも古いときはチャットで「俺の玉」と送ってやぁん。</span></div>
-<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 15:19 JST ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 06:22 JST ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
 <div class="bar" id="bar"></div>
 <main id="main"></main>
-<div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてやぁん</div><button id="copyBtn" disabled>答えをコピー</button></div>
+<div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてやぁん</div><button id="copyBtn" disabled>全部コピー</button></div>
 <script>
 const LANES=[["today","今日決める"],["tomorrow","明日まで"],["week","今週中"],["any","いつでも"],["done","決まったもの"]];
 const ITEMS=[
@@ -161,22 +165,31 @@ const IMGS={
 104:["../kenichi-archive/og-20261213.jpg","ケンイチ統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],
 105:["../student-portal-karte/og.jpg","生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]
 };
-let filter="all",query="",selected=null;
+let filter="all",query="";
 const decided=JSON.parse(localStorage.getItem("tama-decided")||"{}");
 const main=document.getElementById("main"),bar=document.getElementById("bar"),stats=document.getElementById("stats");
-function counts(){const open=ITEMS.filter(i=>i.lane!=="done");return{today:open.filter(i=>i.lane==="today").length,open:open.length,done:ITEMS.filter(i=>i.lane==="done").length,decided:Object.keys(decided).length}}
+function answerLines(){return ITEMS.filter(i=>i.lane!=="done"&&decided[i.id]!==undefined).map(i=>{const sel=decided[i.id];
+if(sel==="resolved")return `玉${i.id}「${i.title}」→ 解決済`;
+if(typeof sel==="string"&&sel.startsWith("other:"))return `玉${i.id}「${i.title}」→ その他：${sel.slice(6)}`;
+return `玉${i.id}「${i.title}」→ ${i.opts[sel][0]}`})}
+function renderAnswer(){const lines=answerLines(),btn=document.getElementById("copyBtn");
+document.getElementById("answerTxt").textContent=lines.length?`${lines.length}件選択済み\n`+lines.join("\n"):"選択肢をタップしてやぁん";
+btn.disabled=!lines.length;btn.textContent=lines.length?`全部コピー（${lines.length}件）`:"全部コピー"}
+function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));renderStats();renderAnswer();renderMain()}
+function counts(){const open=ITEMS.filter(i=>i.lane!=="done");return{today:open.filter(i=>i.lane==="today").length,open:open.length,done:ITEMS.filter(i=>i.lane==="done").length,decided:answerLines().length}}
 function renderStats(){const c=counts();stats.innerHTML=`<div class="stat">今日 <b>${c.today}</b>件</div><div class="stat">判断待ち <b>${c.open}</b>件</div><div class="stat">この端末で選択済み <b>${c.decided}</b>件</div><div class="stat">決まったもの <b>${c.done}</b>件</div>`}
 function renderBar(){bar.innerHTML=[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}">${v}</button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`;
 bar.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
 const q=document.getElementById("q");q.oninput=()=>{query=q.value;renderMain();const nq=document.getElementById("q");nq.focus();nq.setSelectionRange(nq.value.length,nq.value.length)}}
 function card(i){const sel=decided[i.id];
-return `<article class="card ${sel?"decided":""}" id="card-${i.id}"><div class="top"><div class="num">${i.lane==="done"?"✓":i.id}</div><h2>${i.title}</h2><div class="due">${i.due}<small>${i.dueSub||""}</small></div></div>
+return `<article class="card ${sel==="resolved"?"resolved-card":sel!==undefined?"decided":""}" id="card-${i.id}"><div class="top"><div class="num">${i.lane==="done"?"✓":i.id}</div><h2>${i.title}</h2><div class="due">${i.due}<small>${i.dueSub||""}</small></div></div>
 <p class="what">${i.what}</p>
 ${IMGS[i.id]?`<a class="shot" href="${IMGS[i.id][2]}" target="_blank" rel="noopener"><figure class="shot" style="margin:0;border:0;border-radius:0"><img src="${IMGS[i.id][0]}" alt="${IMGS[i.id][1]}の画面" loading="lazy"><figcaption><span>${IMGS[i.id][1]}</span><span>開く ↗</span></figcaption></figure></a>`:""}
 <div class="hist">${i.hist.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join("")}</div>
 ${i.links.length?`<div class="links">${i.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}
 ${i.opts.length?`<div class="opts">${i.opts.map((o,idx)=>`<button class="opt ${o[2]?"rec":""} ${sel===idx?"sel":""}" data-id="${i.id}" data-idx="${idx}">${o[2]?'<span class="tag">推奨</span>':""}<b>${o[0]}</b>${o[1]||""}</button>`).join("")}</div>`:""}
 ${i.opts.length?`<div class="other ${typeof sel==="string"&&sel.startsWith("other:")?"sel":""}"><input id="other-${i.id}" type="text" placeholder="その他（自由入力）" value="${typeof sel==="string"&&sel.startsWith("other:")?sel.slice(6).replace(/"/g,"&quot;"):""}"><button type="button" data-other="${i.id}">これで答える</button></div>`:""}
+${i.lane!=="done"?`<div class="resolved-row"><button type="button" class="resolved ${sel==="resolved"?"on":""}" data-resolved="${i.id}">${sel==="resolved"?"✓ 解決済（タップで取り消し）":"解決済にする"}</button></div>`:""}
 ${i.weight?`<div class="weight">${i.weight}</div>`:""}</article>`}
 function renderMain(){let html="",shown=0;
 for(const [lane,label] of LANES){if(filter!=="all"&&filter!==lane)continue;
@@ -185,25 +198,23 @@ if(!items.length)continue;shown+=items.length;
 html+=`<div class="lane">${label}<span>${items.length}件</span></div>`+items.map(card).join("")}
 main.innerHTML=shown?html+`<footer><b>出し方の約束</b><br>「俺の玉」と言われたら、まず一次情報で精査して済んだものを外し、このページを最新化してからリンクを出す。チャットでは最優先の1件だけを、経緯とリンクと選択肢つきで出す。番号だけ・記号だけの玉は出さない。メール送信など取り消せないものは事前確認する。決まった玉は「決まったもの」へ移し、決まるまで繰り返し出す。</footer>`:'<div class="empty">該当なしやぁん</div>';
 main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.id),idx=+b.dataset.idx;
-decided[item.id]=idx;localStorage.setItem("tama-decided",JSON.stringify(decided));
-selected=`玉${item.id}「${item.title}」→ ${item.opts[idx][0]}`;
-document.getElementById("answerTxt").textContent=selected;
-document.getElementById("copyBtn").disabled=false;renderStats();renderMain();
+decided[item.id]=idx;saveDecided();
 document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
 main.querySelectorAll("[data-other]").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.other);
 const input=document.getElementById("other-"+item.id),text=input.value.trim();
 if(!text){input.focus();input.placeholder="その他を書いてやぁん";return}
-decided[item.id]="other:"+text;localStorage.setItem("tama-decided",JSON.stringify(decided));
-selected=`玉${item.id}「${item.title}」→ その他：${text}`;
-document.getElementById("answerTxt").textContent=selected;
-document.getElementById("copyBtn").disabled=false;renderStats();renderMain();
+decided[item.id]="other:"+text;saveDecided();
 document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
+main.querySelectorAll("[data-resolved]").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.resolved);
+if(decided[item.id]==="resolved")delete decided[item.id];else decided[item.id]="resolved";
+saveDecided();document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
 main.querySelectorAll(".other input").forEach(inp=>inp.onkeydown=e=>{if(e.key==="Enter")inp.nextElementSibling.click()})}
-function render(){renderStats();renderBar();renderMain()}
-document.getElementById("copyBtn").onclick=async()=>{if(!selected)return;
-try{await navigator.clipboard.writeText(selected);document.getElementById("copyBtn").textContent="コピーした";}
-catch(e){document.getElementById("answerTxt").textContent=selected+"（長押しでコピーしてやぁん）"}
-setTimeout(()=>document.getElementById("copyBtn").textContent="答えをコピー",1800)};
+function render(){renderStats();renderBar();renderMain();renderAnswer()}
+document.getElementById("copyBtn").onclick=async()=>{const lines=answerLines();if(!lines.length)return;
+const text=lines.join("\n"),btn=document.getElementById("copyBtn");
+try{await navigator.clipboard.writeText(text);btn.textContent=`${lines.length}件コピーした`;}
+catch(e){document.getElementById("answerTxt").textContent=text+"\n（長押しでコピーしてやぁん）"}
+setTimeout(renderAnswer,1800)};
 render();
 document.getElementById("refreshBtn").onclick=()=>{
 const btn=document.getElementById("refreshBtn");
