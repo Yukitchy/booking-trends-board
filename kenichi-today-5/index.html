@@ -7,7 +7,7 @@
 <title>ユウキのAI相談室｜けんいちさん・ちほりさん</title><style>
 *{box-sizing:border-box}body{margin:0;background:#eef6ff;color:#161616;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75}
 a{color:#2563eb}
-.layout{display:grid;grid-template-columns:210px 1fr;max-width:1120px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 0 2px #bfdbfe}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1120px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 0 2px #bfdbfe}
 aside{background:#ffe45c;border-right:3px solid #161616;padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
 .mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.14em;font-size:11px;font-weight:800;color:#2563eb}
 aside .mono{color:#6b5200}
@@ -53,9 +53,9 @@ b.mark{background:linear-gradient(transparent 58%,#ffe45c 58%,#ffe45c 94%,transp
 .mini h3{margin:0 0 6px;font-size:14px;color:#2563eb}
 .mini p,.mini li{font-size:14px}.mini ul{margin:4px 0;padding-left:1.25em}
 .meter{font-size:13px;font-weight:800;margin:8px 0 0}.meter .dots{color:#2563eb;letter-spacing:2px}.meter .off{color:#bfdbfe}
-.tblwrap{overflow-x:auto;margin-top:14px}
+.tblwrap{overflow-x:auto;margin-top:14px;max-width:100%;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{border-bottom:2px dotted #bfdbfe;padding:10px 12px;text-align:left;vertical-align:top}
+th,td{border-bottom:2px dotted #bfdbfe;padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 th{background:#2563eb;color:#fff;border-bottom:none;white-space:nowrap}
 td:first-child{white-space:nowrap;font-weight:900;color:#1e3a8a}
 .note{color:#52627a;font-size:13px}
@@ -87,13 +87,16 @@ aside{display:flex;flex-direction:column;overflow:hidden;height:100dvh;padding:1
 .person-btns{display:grid;grid-template-columns:1fr;gap:7px}
 .person-btn{appearance:none;border:2px solid #161616;border-radius:14px;background:#fff;color:#1e3a8a;padding:10px 12px;text-align:left;font:inherit;font-weight:900;font-size:16px;line-height:1.25;cursor:pointer}
 .person-btn small{display:block;font-size:11.5px;font-weight:800;opacity:.72;margin-top:2px}
-.person-btn.on{background:#2563eb;color:#fff;box-shadow:4px 4px 0 #161616;position:relative;padding-right:80px}
+.person-btn.on{background:#2563eb;color:#fff;box-shadow:4px 4px 0 #161616;position:relative;padding-right:38px}
 .person-switch{position:relative}
-.share-ico{position:absolute;right:36px;top:29px;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:2px solid #161616;background:#fff;color:#0b2a7a;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2;padding:0}
-.share-ico:active{transform:translateY(-50%) scale(.94)}
+.profile{position:relative}
+.share-ico{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;border:2px solid #161616;background:#fff;color:#0b2a7a;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2;padding:0}
+.share-ico:active{transform:scale(.94)}
 .share-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:#0b2a7a;color:#fff;font-weight:900;font-size:14px;padding:10px 18px;border-radius:999px;border:2px solid #161616;box-shadow:4px 4px 0 #161616;opacity:0;pointer-events:none;transition:.25s;z-index:99}
 .share-toast.show{opacity:1;transform:translateX(-50%)}
 body.share-mode .person-switch{display:none}
+body.share-mode .share-ico{display:none}
+.ref-thumb{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:2px solid #161616;display:block;margin-bottom:10px}
 .person-btn.on::after{content:'\25BE';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;line-height:1}
 .person-switch.open .person-btn.on::after{content:'\25B4'}
 .person-switch:not(.open) .person-btn:not(.on){display:none}
@@ -123,7 +126,6 @@ body.share-mode .person-switch{display:none}
 <aside>
 <div class="service-name">ユウキの<span>AI相談室</span></div>
 <div class="person-switch">
-<button type="button" class="share-ico" id="shareBtn" aria-label="本人用リンクをコピー" title="本人用リンクをコピー">🔗</button>
 <div class="person-btns" role="tablist" aria-label="相手の切り替え">
 <button type="button" class="person-btn on" data-person="kenichi" role="tab" aria-selected="true" aria-haspopup="true" aria-expanded="false" title="押すと相手を切り替えられます">けんいちさん<small>民泊 × 体験ツアー</small></button>
 <button type="button" class="person-btn" data-person="chihori" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" title="押すと相手を切り替えられます">ちほりさん<small>toaru・金沢</small></button>
@@ -150,8 +152,7 @@ body.share-mode .person-switch{display:none}
 </aside>
 <main>
 <section class="person-panel" id="person-kenichi" data-person-panel="kenichi">
-<h1 id="kenichi-top">今日やること、<span class="hl">6つの使い方</span></h1>
-<div class="profile"><div class="ava"><img src="kenichi-face-20261213.jpg" alt="けんいちさんの顔写真"></div><div class="pbody">
+<div class="profile" id="kenichi-top"><button type="button" class="share-ico" aria-label="本人用リンクをコピー" title="本人用リンクをコピー">🔗</button><div class="ava"><img src="kenichi-face-20261213.jpg" alt="けんいちさんの顔写真"></div><div class="pbody">
 <p class="pname">けんいちさん</p>
 <p class="prole">民泊オーナー × 体験ツアーガイド（新橋・豊洲）</p>
 <p class="pdesc">昼は東京の会社員（大学の国際部門で15年以上）、夜は新橋でサラリーマンの夜を案内する国家資格ガイド。Airbnb・Viator・GetYourGuide・Tripadvisorの全チャネルで<b class="mark">★5.0</b>。民泊と体験ツアーの両方を回していて、今日のテーマはその2つをつなぐこと。</p>
@@ -277,10 +278,11 @@ body.share-mode .person-switch{display:none}
 <tr><td><b>3 品川宿ゲストハウス＆ツアーズ</b><small>東京・品川宿</small></td><td>宿（ゲストハウス）</td><td>名前自体に「＆ツアーズ」。宿のページの中に、まち歩きツアー（1時間・3,000円）や朝の座禅（宿泊者価格1,500円）を並べる</td><td>宿の予約が中心で、ツアー開催日はInstagramで告知する形</td><td><b>宿側からの足し方。</b>宿泊者価格と、短い体験を宿の滞在に差し込む置き方。ただし日程告知がSNS頼みなのは弱点</td></tr>
 </table></div>
 <div class="grid">
-<div class="mini"><h3>1 体験→宿の完成形</h3><p>SATOYAMA EXPERIENCE。ツアーの信頼を入口に宿を拠点化し、宿泊者だけの体験で「泊まる理由」も作っています。</p><p><a href="https://satoyama-experience.com/magazine/category/events/" target="_blank" rel="noopener">公式ページを見る ↗</a></p></div>
-<div class="mini"><h3>2 組み合わせの見せ方</h3><p>Tokyo Sake House。「泊まる。巡る。」とモデルプランで、別々の予約でも1つの旅として想像させます。</p><p><a href="https://tokyosakeexperience.com/" target="_blank" rel="noopener">公式ページを見る ↗</a></p></div>
-<div class="mini"><h3>3 宿→体験の足し方</h3><p>品川宿ゲストハウス＆ツアーズ。宿の滞在の中に、短いまち歩きと朝の体験を差し込む形です。</p><p><a href="https://bp-shinagawashuku.com/" target="_blank" rel="noopener">公式ページを見る ↗</a></p></div>
+<div class="mini"><img class="ref-thumb" src="ref-satoyama-20261213.jpg" alt="SATOYAMA EXPERIENCE（飛騨古川の町並み）"><h3>1 体験→宿の完成形</h3><p>SATOYAMA EXPERIENCE。ツアーの信頼を入口に宿を拠点化し、宿泊者だけの体験で「泊まる理由」も作っています。</p><p><a href="https://satoyama-experience.com/magazine/category/events/" target="_blank" rel="noopener">公式ページを見る ↗</a></p></div>
+<div class="mini"><img class="ref-thumb" src="ref-sakehouse-20261213.jpg" alt="Tokyo Sake House（古民家の室内）"><h3>2 組み合わせの見せ方</h3><p>Tokyo Sake House。「泊まる。巡る。」とモデルプランで、別々の予約でも1つの旅として想像させます。</p><p><a href="https://tokyosakeexperience.com/" target="_blank" rel="noopener">公式ページを見る ↗</a></p></div>
+<div class="mini"><img class="ref-thumb" src="ref-shinagawa-20261213.jpg" alt="品川宿ゲストハウス＆ツアーズ（入口）"><h3>3 宿→体験の足し方</h3><p>品川宿ゲストハウス＆ツアーズ。宿の滞在の中に、短いまち歩きと朝の体験を差し込む形です。</p><p><a href="https://bp-shinagawashuku.com/" target="_blank" rel="noopener">公式ページを見る ↗</a></p></div>
 </div>
+<p class="note">写真は各公式ページの画像です。</p>
 <p class="note" style="margin-top:14px">読み方：けんいちさんは体験側の数字（全チャネル★5.0）が強いので、順番は1に近い形が本命です。まず2のモデルプランの見せ方で「夜ツアー→民泊に泊まる」1本を作り、予約の閉じ方は1のように自社で受けるところまで持っていく。3の宿泊者価格は、民泊の部屋に置くカード1枚から始められます。数字と内容は2026年12月13日に各公式ページで確認したものです。</p>
 </div>
 <div class="sec"><div class="sec-head"><h2>前回の記録</h2></div>
@@ -294,8 +296,7 @@ body.share-mode .person-switch{display:none}
 
 </section>
 <section class="person-panel" id="person-chihori" data-person-panel="chihori" hidden>
-<h1>ちほりさんの<span class="hl">現在地と問題</span></h1>
-<div class="profile"><div class="ava"><img src="chihori-face-20261213.jpg" alt="ちほりさんの顔写真"></div><div class="pbody">
+<div class="profile"><button type="button" class="share-ico" aria-label="本人用リンクをコピー" title="本人用リンクをコピー">🔗</button><div class="ava"><img src="chihori-face-20261213.jpg" alt="ちほりさんの顔写真"></div><div class="pbody">
 <p class="pname">ちほりさん</p>
 <p class="prole">株式会社あるところに／Cafe &amp; Sake Bar toaru（金沢）</p>
 <p class="pdesc">金沢の酒蔵2軒をめぐり、toaruで利き酒と自作ラベルづくりをする体験ツアーを育てている相手。商品の核はできていて、今の山場は<b class="mark">予約を受け止める仕組みと、自社へつながる入口</b>です。</p>
@@ -478,14 +479,13 @@ body.share-mode .person-switch{display:none}
   var toast=document.createElement('div'); toast.className='share-toast'; document.body.appendChild(toast);
   var toastTimer=null;
   function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toast.classList.remove('show');},2200); }
-  var shareBtn=document.getElementById('shareBtn');
-  if(shareBtn) shareBtn.addEventListener('click',function(e){
+  document.querySelectorAll('.share-ico').forEach(function(shareBtn){ shareBtn.addEventListener('click',function(e){
     e.stopPropagation();
     var url=location.origin+location.pathname+'?share='+currentPerson+'-'+shareTokens[currentPerson];
     function done(){ showToast(shareNames[currentPerson]+'の本人用リンクをコピーした'); }
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done,function(){ window.prompt('本人用リンク',url); });
     else window.prompt('本人用リンク',url);
-  });
+  }); });
   var shareParam=new URLSearchParams(location.search).get('share')||'';
   var shareMatch=shareParam.match(/^(kenichi|chihori)-([0-9a-f]+)$/);
   if(shareMatch&&shareTokens[shareMatch[1]]===shareMatch[2]){
