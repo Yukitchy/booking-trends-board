@@ -1,0 +1,137 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>けんいち改善調査 案1×素材6パターン</title>
+<meta property="og:title" content="けんいち改善調査 案1×素材6パターン">
+<meta property="og:description" content="白×青の案1に、フリー素材サイト固定で5パターン＋Gemini自作を敷き詰めて見比べ。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/kenichi-audit-material-6/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/kenichi-audit-material-6/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%232563eb'/></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f7fc;color:#17233b;line-height:1.65}
+.wrap{max-width:1120px;margin:auto;padding:28px 18px 120px}
+.eyebrow{color:#2563eb;font-weight:800;letter-spacing:.14em;font-size:13px}
+h1{font-size:clamp(24px,5vw,44px);line-height:1.15;margin:6px 0 10px;white-space:nowrap}
+@media(max-width:560px){h1{font-size:21px}}
+.lead{max-width:820px;color:#3d4c66}.lead b{background:#dbeafe;padding:0 4px}
+.note{background:#fff;border:1px solid #d7e3f5;border-left:5px solid #2563eb;border-radius:12px;padding:14px 16px;margin:18px 0}
+.card{background:#fff;border:1px solid #d7e3f5;border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(37,99,235,.07);margin:22px 0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#2563eb;color:#fff;font-weight:800;vertical-align:middle}
+.card h2{display:inline;font-size:23px;margin-left:8px;vertical-align:middle}
+.tag{float:right;font-size:12px;font-weight:800;color:#1e40af;background:#dbeafe;border-radius:999px;padding:4px 11px}
+.desc{color:#3d4c66;font-size:14px;margin:10px 0 4px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px;font-size:12px}
+.meta span{background:#eff6ff;border:1px solid #d7e3f5;border-radius:999px;padding:3px 10px}
+.meta b{color:#1e40af}
+.mock{border-radius:14px;overflow:hidden;border:1px solid #d7e3f5;background:#fff;font-size:13px}
+.hero{background:linear-gradient(135deg,#eff6ff,#fff);border-bottom:3px solid #2563eb;padding:20px;display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:center}
+@media(max-width:640px){.hero{grid-template-columns:1fr}}
+.k{font-size:11px;font-weight:800;letter-spacing:.16em;color:#2563eb}
+.t{font-size:27px;font-weight:900;line-height:1.25;margin:6px 0}
+mark{background:#dbeafe;padding:0 3px}
+.chips span{display:inline-block;border-radius:999px;padding:2px 10px;margin:4px 2px 0 0;font-size:11px;font-weight:700;background:#dbeafe;color:#1e40af}
+.collage{display:grid;grid-template-columns:1.25fr .75fr;grid-template-rows:118px 118px;gap:10px}
+.collage figure{margin:0;background:#fff;border:1px solid #d7e3f5;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px}
+.collage figure:first-child{grid-row:1/3}
+.collage img{max-width:100%;max-height:100%;object-fit:contain}
+.body{padding:16px 20px 6px}
+.concls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.concls{grid-template-columns:1fr}}
+.concl{border:1px solid #e3ecfa;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;background:#fbfdff}
+.concl img{width:64px;height:64px;object-fit:contain;flex:none}
+.concl p{margin:0}
+.tblwrap{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:center;margin:14px 0 4px}
+@media(max-width:640px){.tblwrap{grid-template-columns:1fr}.tblwrap img{margin:auto}}
+.tblwrap img{width:150px;height:120px;object-fit:contain}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:#eff6ff;color:#1e40af;text-align:left;padding:6px 8px}
+td{border-top:1px solid #e5e7eb;padding:6px 8px;vertical-align:top}
+.strip{display:flex;gap:10px;align-items:flex-end;justify-content:space-around;background:linear-gradient(180deg,#fff,#eff6ff);border-top:1px dashed #bcd2f5;padding:12px 16px 8px;flex-wrap:wrap}
+.strip img{height:86px;max-width:22%;object-fit:contain}
+.slot{display:flex;align-items:center;justify-content:center;text-align:center;background:repeating-linear-gradient(45deg,#eff6ff,#eff6ff 10px,#fff 10px,#fff 20px);border:1.5px dashed #9db9e8;border-radius:12px;color:#1e40af;font-weight:700;font-size:12px;padding:10px;min-height:64px;width:100%}
+.collage .slot{height:100%}.strip .slot{width:22%;height:86px}.tblwrap .slot{height:120px}.concl .slot{width:64px;flex:none}
+.pick{width:100%;margin-top:14px;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:15px;cursor:pointer;background:#17233b;color:#fff}
+.pick:hover{opacity:.88}.pick.sel{background:#2563eb}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}
+table.cmp th,table.cmp td{padding:10px 12px;border-top:1px solid #e3ecfa;text-align:left}
+table.cmp th{background:#eff6ff;color:#1e40af}
+.other{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.other input{flex:1;min-width:220px;padding:13px;border:1.5px dashed #9db9e8;border-radius:12px;font-size:15px;background:#fff}
+.other button{border:0;border-radius:12px;padding:13px 20px;background:#facc15;font-weight:800;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#17233b;color:#fff;padding:14px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;z-index:5}
+.bar button{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;white-space:nowrap}
+a{color:#2563eb}
+</style></head><body><div class="wrap">
+<div class="eyebrow">KENICHI AUDIT — 案1 × MATERIAL 6</div>
+<h1>案1に素材を敷き詰めた6パターン</h1>
+<p class="lead">土台は<b>案1「白×青 清潔コンサル」</b>で全パターン共通。変えたのは素材だけ。<b>1パターンにつき素材サイト1つに固定</b>して、ヒーロー（冒頭の大きな見せ場）・結論3つ・数字表の横・下の帯まで敷き詰めた。最後の6だけ<b>Gemini自作</b>。現行ページは<a href="../kenichi-listing-audit/">こちら</a>、デザイン5案は<a href="../kenichi-audit-design-5/">こちら</a>。</p>
+<div class="note"><b>見どころ。</b>いらすとやは場面が一番具体的で居酒屋感が出る。unDrawとManyPixelsは青に寄せられて資料感が強い。ソコストとLoose Drawingは線画で軽い。Geminiは場面を全部作れるが、今回は画像生成枠が上限で未生成（枠だけ先に置いた）。</div>
+<div id="grid"></div>
+
+<h2 style="margin-top:34px">比べ表</h2>
+<table class="cmp"><tr><th>案</th><th>素材サイト</th><th>印象</th><th>弱み</th></tr>
+<tr><td><b>1</b></td><td>いらすとや</td><td>場面が具体的・親しみ</td><td>商用は1制作物20点まで</td></tr>
+<tr><td><b>2</b></td><td>unDraw</td><td>清潔・コンサル資料</td><td>居酒屋の場面がない</td></tr>
+<tr><td><b>3</b></td><td>ソコスト</td><td>軽い線画・和の店員</td><td>小さく見える</td></tr>
+<tr><td><b>4</b></td><td>Loose Drawing</td><td>ゆるい・今風の線画</td><td>色が薄く迫力弱め</td></tr>
+<tr><td><b>5</b></td><td>ManyPixels</td><td>青統一・場面豊富</td><td>海外風で和感なし</td></tr>
+<tr><td><b>6</b></td><td>Gemini自作</td><td>全場面を狙って作れる</td><td>今回は生成枠上限で未生成</td></tr></table>
+
+<div class="other"><input id="other" placeholder="その他（自由入力）例：1の素材でヒーローだけ大きく、2と6の間"><button onclick="pickOther()">これで答える</button></div>
+<p style="color:#5b6b84;font-size:13px">選んだら下のバーに答えが出る。コピーしてチャットに貼るだけ。素材の利用条件は各サイト規約が正で、採用時に最終確認する。</p>
+</div>
+<div class="bar"><span id="ans">パターンを選んでやぁん</span><button onclick="copyAns()">答えをコピー</button></div>
+<script>
+const P=[
+{n:1,name:"いらすとや固定",tag:"場面最強",dir:"irasutoya",
+ desc:"乾杯・ガイド・ホームステイ・星5まで、欲しい場面が全部ある。日本人向け資料では一番伝わる。",
+ meta:["商用可・1制作物20点まで","クレジット不要","場面の具体性◎"],
+ hero:["toast.png","guide.png","home.png"],concl:["review.png","home.png","graph.png"],tbl:"guide.png",strip:["toast.png","review.png","graph.png","home.png"]},
+{n:2,name:"unDraw固定",tag:"資料感",dir:"undraw",
+ desc:"青に色替え済み。数字・レビュー・旅行の場面が揃い、コンサル資料として一番きれいに収まる。",
+ meta:["商用可・クレジット不要","色変更可（青へ変更済み）","居酒屋場面なし"],
+ hero:["travel.svg","growth.svg","review.svg"],concl:["review.svg","home.svg","data.svg"],tbl:"table.svg",strip:["food.svg","travel.svg","growth.svg","home.svg"]},
+{n:3,name:"ソコスト固定",tag:"和の線画",dir:"socost",
+ desc:"居酒屋店員が男女そろう唯一のサイト。線画で圧が下がり、白×青の土台と喧嘩しない。",
+ meta:["商用可","線画＋カラー","店員・予約・民泊あり"],
+ hero:["clerk-m.png","clerk-f.png","travel.png"],concl:["booking.png","home.png","graph.webp"],tbl:"graph2.png",strip:["guide.png","travel.png","booking.png","clerk-f.png"]},
+{n:4,name:"Loose Drawing固定",tag:"ゆる線画",dir:"loose",
+ desc:"乾杯の手元・旅行者・家族・ホテルまで線画で統一。軽くて今風だが、色の迫力は一番弱い。",
+ meta:["商用可","リンク紹介推奨","線画統一"],
+ hero:["toast.png","traveler.png","family.png"],concl:["chart.png","home.png","data.png"],tbl:"data.png",strip:["hotel.png","family.png","toast.png","traveler.png"]},
+{n:5,name:"ManyPixels固定",tag:"青統一",dir:"manypixels",
+ desc:"Chromablue（青系の画風）で統一。レストラン・バーテンダー・旅行・分析まで場面が豊富。",
+ meta:["商用可・クレジット不要","Chromablueで画風固定","場面数◎"],
+ hero:["restaurant.svg","bartender.svg","traveling.svg"],concl:["check.svg","home.svg","report.svg"],tbl:"planning.svg",strip:["restaurant.svg","traveling.svg","report.svg","home.svg"]},
+{n:6,name:"Gemini自作",tag:"最後に追加",dir:"gemini",
+ desc:"居酒屋で乾杯・ガイド案内・数字分析・民泊・星5・予約まで全場面を生成する自作セット。ただしGemini画像生成枠が上限（リセットまで約115時間）で今回は未生成。下は生成予定の場面枠で、プロンプトは準備済み。",
+ meta:["自作生成・点数制限なし","今回は生成枠上限で未生成","プロンプト準備済み"],
+ hero:["1.png","2.png","4.png"],concl:["5.png","4.png","3.png"],tbl:"6.png",strip:["1.png","2.png","3.png","5.png"]}];
+const GL={"1.png":"生成予定1<br>居酒屋で乾杯","2.png":"生成予定2<br>ガイド案内","3.png":"生成予定3<br>数字分析","4.png":"生成予定4<br>民泊と鍵","5.png":"生成予定5<br>星5レビュー","6.png":"生成予定6<br>予約カレンダー"};
+function img(d,f,alt){return d==="gemini"?`<div class="slot">${GL[f]||alt}</div>`:`<img src="img/${d}/${f}" alt="${alt}" loading="lazy">`}
+function mock(p){return `<div class="mock">
+<div class="hero"><div><div class="k">KENICHI — LISTING AUDIT</div>
+<div class="t">売れてるのに、<br>数字がバラバラ。</div>
+<div>商品は強い。直すのは<mark>数字と説明の食い違い</mark>と、<mark>民泊との接続の不在</mark>です。</div>
+<div class="chips"><span>Airbnb</span><span>Viator</span><span>GetYourGuide</span><span>自社サイト2つ</span><span>Instagram</span></div></div>
+<div class="collage">${p.hero.map(f=>`<figure>${img(p.dir,f,p.name)}</figure>`).join("")}</div></div>
+<div class="body"><div class="concls">
+<div class="concl">${img(p.dir,p.concl[0],"結論1")}<p><b>結論1</b> 評価は全チャネル★5.0。弱いのは表示の食い違い。</p></div>
+<div class="concl">${img(p.dir,p.concl[1],"結論2")}<p><b>結論2</b> 自社サイトに<mark>民泊の話が1行もない</mark>。</p></div>
+<div class="concl">${img(p.dir,p.concl[2],"結論3")}<p><b>結論3</b> まず数字の統一（30分）、次に接続1本（60分）。</p></div></div>
+<div class="tblwrap"><table><tr><th>項目</th><th>実物の表示</th><th>直し方</th></tr>
+<tr><td>レビュー件数</td><td>27／31／16／24／20件</td><td>正本を1つ決める</td></tr>
+<tr><td>定員</td><td>最大5名とMax 8が同居</td><td>全箇所5名へ</td></tr></table>
+${img(p.dir,p.tbl,"数字")}</div></div>
+<div class="strip">${p.strip.map(f=>img(p.dir,f,p.name)).join("")}</div></div>`}
+document.getElementById('grid').innerHTML=P.map(p=>`
+<section class="card"><span class="num">${p.n}</span><h2>${p.name}</h2><span class="tag">${p.tag}</span>
+<p class="desc">${p.desc}</p>
+<div class="meta">${p.meta.map(m=>`<span>${m}</span>`).join("")}</div>
+${mock(p)}
+<button class="pick" onclick="pick(${p.n},'${p.name}',this)">${p.n} ${p.name} で進める</button></section>`).join('');
+let answer="";
+function pick(n,name,btn){document.querySelectorAll('.pick').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+answer=`けんいち案1素材 → ${n} ${name}`;document.getElementById('ans').textContent=answer;}
+function pickOther(){const v=document.getElementById('other').value.trim();if(!v)return;
+answer=`けんいち案1素材 → その他：${v}`;document.getElementById('ans').textContent=answer;}
+function copyAns(){if(answer)navigator.clipboard.writeText(answer);}
+</script></body></html>
