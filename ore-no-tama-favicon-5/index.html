@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>俺の玉 ファビコン切抜5案</title>
+<meta property="og:title" content="俺の玉 ファビコン切抜5案">
+<meta property="og:description" content="タイプロゴ4から切り抜いた透過背景ファビコン5案。実寸16〜128pxで見比べ。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/ore-no-tama-favicon-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/ore-no-tama-favicon-5/">
+<link rel="icon" type="image/png" href="img/fav-1.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#fffbe8,#eef6ff 520px,#fff);color:#243044;padding:28px 16px 60px}
+main{max-width:980px;margin:0 auto}h1{color:#1e3a8a;font-size:clamp(28px,6vw,44px);margin:4px 0 8px}
+.k{color:#b58900;font-family:ui-monospace,Menlo,monospace;font-weight:900;letter-spacing:.2em;font-size:12px}
+p.lead{color:#52627a;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+.card{background:#fff;border:1.5px solid #f0d860;border-radius:18px;padding:18px;box-shadow:0 12px 32px #f5c4002b}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#2563eb;color:#fff;font-weight:900;font-size:19px}
+.card h2{display:inline;font-size:20px;color:#1e3a8a;margin-left:8px}.card p{color:#52627a;font-size:14px;line-height:1.6}
+.stage{border-radius:14px;display:grid;place-items:center;padding:18px;margin:12px 0}
+.stage.yellow{background:#ffe45c}.stage.white{background:#fff;border:1.5px solid #e5e7eb}.stage.dark{background:#1e3a8a}
+.sizes{display:flex;align-items:flex-end;gap:14px;justify-content:center;padding:12px 0 4px}
+.sizes figure{margin:0;text-align:center}.sizes figcaption{font-size:11px;color:#7c8aa0;margin-top:4px;font-family:ui-monospace,Menlo,monospace}
+button{width:100%;border:0;border-radius:999px;background:#2563eb;color:#fff;font-family:inherit;font-weight:900;font-size:15px;padding:13px;cursor:pointer;margin-top:12px}
+button:active{transform:translateY(1px)}.rec{color:#b58900;font-weight:900;font-size:12px;letter-spacing:.12em}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1e3a8a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;transition:.25s;opacity:0}
+#toast.on{transform:translateX(-50%);opacity:1}
+</style></head><body><main>
+<div class="k">ORE NO TAMA — FAVICON</div>
+<h1>ファビコン切抜5案</h1>
+<p class="lead">採用したタイプロゴ4（名捕手）から切り抜いた透過背景5案やぁん。タブで実際に見える16px・32pxの実寸と、黄・白・濃紺の地での見え方を並べた。番号をタップすると選択文をコピーする。推奨は案2、ミットと球が大きくて小さいサイズでも捕球が読める。</p>
+<div class="grid" id="grid"></div>
+</main><div id="toast">コピーしたやぁん</div>
+<script>
+const PLANS=[
+["捕手まるごと","球・ミット・構え全部入り。キャラは一番伝わるが16pxでは細部が潰れる。",""],
+["ミットと球","捕球の瞬間を寄せた切抜。小さくても球とミットが読める。","推奨"],
+["マスク顔","名捕手の顔まわり。濃紺地でも輪郭が残る。",""],
+["玉の字","タイプロゴの「玉」だけ。文字として一番強い。",""],
+["球だけ","黄色い球のドアップ。最小サイズでも色で見つけやすい。",""]];
+const grid=document.getElementById("grid");
+grid.innerHTML=PLANS.map((p,i)=>`<article class="card">
+<span class="num">${i+1}</span><h2>${p[0]}</h2> ${p[2]?`<span class="rec">${p[2]}</span>`:""}
+<div class="stage yellow"><img src="img/fav-${i+1}.png" alt="案${i+1} ${p[0]}" width="150" height="150"></div>
+<div class="sizes">${[16,32,64,128].map(s=>`<figure><img src="img/fav-${i+1}.png" alt="" width="${s}" height="${s}"><figcaption>${s}px</figcaption></figure>`).join("")}</div>
+<div class="stage white"><img src="img/fav-${i+1}.png" alt="" width="64" height="64"></div>
+<div class="stage dark"><img src="img/fav-${i+1}.png" alt="" width="64" height="64"></div>
+<p>${p[1]}</p>
+<button type="button" data-pick="${i+1}">案${i+1}「${p[0]}」にする</button></article>`).join("");
+grid.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-pick]");if(!b)return;
+ const n=b.dataset.pick;
+ try{await navigator.clipboard.writeText(`俺の玉ファビコンは案${n}「${PLANS[n-1][0]}」で`);}catch(_){}
+ const t=document.getElementById("toast");t.textContent=`案${n}をコピーしたやぁん`;t.classList.add("on");
+ setTimeout(()=>t.classList.remove("on"),1800);
+});
+</script></body></html>
