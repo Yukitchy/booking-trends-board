@@ -1,0 +1,90 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tour-photos A1とA2の違い</title>
+<meta property="og:title" content="tour-photos A1とA2の違い">
+<meta property="og:description" content="秘密混入と巨大動画で止まったpushを、履歴を残して直すか、1つにまとめて直すか">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tour-photos-a1a2/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tour-photos-a1a2/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1ea;color:#171717;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75}
+.wrap{max-width:980px;margin:auto;padding:28px 18px 64px}h1{font-size:clamp(28px,6vw,52px);line-height:1.15;margin:8px 0}h2{font-size:26px;margin:42px 0 14px;border-bottom:4px solid #171717;padding-bottom:6px}h3{font-size:21px;margin:0 0 8px}
+.kicker{font-weight:800;letter-spacing:.12em;color:#c62828}.lead{font-size:19px}.mark{background:linear-gradient(transparent 58%,#ffe66d 58%);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:2px solid #171717;border-radius:16px;padding:20px;box-shadow:5px 5px 0 #171717}.card.a1{border-top:12px solid #1565c0}.card.a2{border-top:12px solid #c62828}
+.big{font-size:34px;font-weight:900;line-height:1.2}.note{background:#fff8d6;border-left:8px solid #f2b705;padding:14px 16px;border-radius:10px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #bbb;padding:11px;vertical-align:top;text-align:left}th{background:#171717;color:#fff}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.box{background:#171717;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}.arrow{font-weight:900}.bad{background:#c62828}.good{background:#2e7d32}
+ol li,ul li{margin:7px 0}.small{font-size:14px;color:#555}.verdict{background:#171717;color:#fff;border-radius:16px;padding:22px}.verdict .mark{color:#171717}
+</style></head><body><main class="wrap">
+<div class="kicker">TOUR-PHOTOS PUSH</div>
+<h1>A1とA2で<br>何をするのか</h1>
+<p class="lead">結論から言うと、どちらも<span class="mark">今のファイルの中身は変えずに</span>、GitHubへ送れない原因だけを取り除く方法です。違いは、<b>211件の作業履歴を1件ずつ残すか（A1）</b>、<b>211件を1件にまとめるか（A2）</b>です。</p>
+
+<h2>まず、なぜpushできないのか</h2>
+<p>miniにあるtour-photosは、GitHubより211件先に進んでいます。期間は2026年10月26日から12月11日までで、うち164件は自動コミットです。GitHub側の最新は2026年10月25日時点で、問題のあるものは入っていません。</p>
+<div class="grid">
+<section class="card"><h3>原因1　秘密が履歴に入った</h3><p>2026年12月11日の自動コミットで、ImmichのAPIキーを含むバックアップファイルが1点入りました。翌コミットで追跡は外れましたが、<span class="mark">履歴の中には残っています</span>。このままpushすると、現役のキーがGitHub側の履歴にも残ります。</p></section>
+<section class="card"><h3>原因2　巨大動画が履歴にある</h3><p>100MBを超える動画ソースが5本、合計約2.17GB、履歴に入っています。今のフォルダにはもうありませんが、履歴には残っているため、GitHubの100MB上限でpush自体が拒否されます。</p></section>
+</div>
+<p class="note"><b>大事な点：</b>問題はどちらも未pushの211件の中だけにあります。GitHub側を書き換える必要はなく、force pushも不要です。片方だけ直してもpushできません。</p>
+
+<h2>たとえ話</h2>
+<p>211ページの作業日誌があると思ってください。その中に、鍵の番号を書いたページと、封筒に入らない巨大な写真が挟まっています。</p>
+<div class="grid">
+<section class="card a1"><div class="big">A1</div><h3>日誌を1ページずつ清書する</h3><p>問題のあるページだけを取り除き、残り211ページの日付・見出し・内容を保ったまま作り直します。</p></section>
+<section class="card a2"><div class="big">A2</div><h3>完成品だけを新しい封筒に入れる</h3><p>日誌の途中経過は送らず、現在の完成状態だけを1件の記録としてGitHubへ送ります。</p></section>
+</div>
+
+<h2>A1　履歴書き換え</h2>
+<div class="flow"><span class="box">完全バックアップ</span><span class="arrow">→</span><span class="box">動画5本を退避するか決める</span><span class="arrow">→</span><span class="box">211件を作り直す</span><span class="arrow">→</span><span class="box good">検査</span><span class="arrow">→</span><span class="box">push</span></div>
+<ol>
+<li>自動コミットを止め、miniのリポジトリ全体を別場所へ完全バックアップします。</li>
+<li>巨大動画5本が他に残っていない可能性があるため、必要なら履歴から取り出して外付けHDDなどへ退避します。</li>
+<li>専用ツールgit-filter-repoを使い、新しいコピーの中で、秘密ファイルと巨大動画だけを211件の履歴から除去します。</li>
+<li>各コミットの日時・メッセージ・ファイル内容は保ちます。ただし中身が変わるため、コミットIDは全部新しくなります。</li>
+<li>秘密様ファイルがゼロ、100MB超がゼロ、現在のファイル一式が作業前と一致することを検査します。</li>
+<li>問題なければGitHubへpushし、他のMacにある古いコピーを新しいものへ差し替えます。</li>
+</ol>
+<p><b>向いている場合：</b>「いつ、どの変更をしたか」を後から追える状態を残したい場合。</p>
+<p><b>弱い点：</b>ツール導入と検証が増え、作業はA2より重くなります。古いコミットIDを書いた記録は、新しいIDでは辿れなくなります。</p>
+
+<h2>A2　squash（1件にまとめる）</h2>
+<div class="flow"><span class="box">完全バックアップ</span><span class="arrow">→</span><span class="box">動画5本を退避するか決める</span><span class="arrow">→</span><span class="box">現在の完成状態を1件にする</span><span class="arrow">→</span><span class="box good">検査</span><span class="arrow">→</span><span class="box">push</span></div>
+<ol>
+<li>自動コミットを止め、完全バックアップを取ります。</li>
+<li>巨大動画5本の退避要否を決めます。</li>
+<li>GitHub側の最新地点から新しい履歴を始め、現在のファイル一式を1件のコミットとして積みます。</li>
+<li>現在のファイル一式が作業前と一致し、秘密と巨大ファイルが入っていないことを検査します。</li>
+<li>GitHubへpushし、他のMacの古いコピーを差し替えます。</li>
+</ol>
+<p><b>向いている場合：</b>途中経過より、早く安全にGitHubへ戻すことを優先する場合。211件中164件は自動コミットなので、失う情報は見た目ほど大きくありません。</p>
+<p><b>弱い点：</b>2026年10月26日から12月11日までの変更を、GitHub上では1件ずつ追えなくなります。ただし作業前に取る完全バックアップには旧履歴が残ります。</p>
+
+<h2>並べて比べる</h2>
+<table><tr><th>項目</th><th>A1 履歴書き換え</th><th>A2 squash</th></tr>
+<tr><td>現在のファイル</td><td>変わらない</td><td>変わらない</td></tr>
+<tr><td>211件の履歴</td><td>1件ずつ残る</td><td>1件にまとまる</td></tr>
+<tr><td>コミットID</td><td>全部変わる</td><td>新しい1件になる</td></tr>
+<tr><td>作業の重さ</td><td>重い。専用ツールと検証が必要</td><td>軽い。最速</td></tr>
+<tr><td>秘密ファイル</td><td>履歴から除去</td><td>新しい履歴に入れない</td></tr>
+<tr><td>巨大動画5本</td><td>履歴から除去。退避しなければ消える可能性</td><td>新しい履歴に入れない。退避しなければ旧履歴ごと消える可能性</td></tr>
+<tr><td>GitHub側</td><td>書き換えなし、force push不要</td><td>書き換えなし、force push不要</td></tr>
+<tr><td>向いている判断</td><td>履歴の粒度を守りたい</td><td>速さと単純さを優先したい</td></tr></table>
+
+<h2>どちらでも先に決める2つ</h2>
+<div class="grid">
+<section class="card"><h3>1. 巨大動画5本を退避するか</h3><p>現在のフォルダには無く、履歴が唯一の所在かもしれません。消してよいか分からないなら、先に取り出して保存するのが安全です。</p></section>
+<section class="card"><h3>2. Immichのキーを替えるか</h3><p>キーはまだGitHubへ出ていません。複製先まで確認できれば替えなくても実質露出はゼロです。追い切れない、または一度履歴に入ったキーは替える方針なら、新しいキーへ交換します。</p></section>
+</div>
+
+<h2>やらないこと</h2>
+<ul>
+<li>秘密ファイルを今のフォルダから消すだけでは直りません。履歴に残るためです。</li>
+<li>キー交換だけではpushできません。巨大動画の上限が残るためです。</li>
+<li>何もしない場合、211件分のバックアップはmini頼みになり、滞留も増えます。</li>
+</ul>
+
+<section class="verdict"><h2 style="border:0;margin-top:0">おすすめ</h2>
+<p>履歴を後から追う必要が強くないなら、<span class="mark">A2が最速で単純</span>です。164件は自動コミットで、現在の完成状態はそのまま残ります。</p>
+<p>変更の経緯そのものを資産として残したいなら、A1です。手間は増えますが、211件の粒度を保てます。</p>
+<p class="small" style="color:#ddd">このページは説明用です。履歴書き換え、削除、キー交換、pushはまだ実行していません。</p></section>
+</main></body></html>
