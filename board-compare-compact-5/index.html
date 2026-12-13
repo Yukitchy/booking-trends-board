@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>比較表の圧縮5案｜5案ボード</title>
+<meta name="description" content="スマホで縦に長すぎる比較表を、しゅっと圧縮する見せ方5案。見本は実データ10案分です。">
+<meta property="og:title" content="比較表の圧縮5案">
+<meta property="og:description" content="スマホの比較表、縦幅を1/3にする見せ方5案。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/board-compare-compact-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/board-compare-compact-5/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffe45c'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='900' text-anchor='middle' fill='%230b2a7a'%3E5%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(28px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px;white-space:nowrap}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:760px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px}
+.phone{width:340px;max-width:100%;margin:0 auto;background:#12275e;border-radius:30px;padding:10px}
+.scr{background:#fffdf4;border-radius:22px;padding:14px 12px}
+.ph-h{font-weight:900;color:#0b2a7a;font-size:15px;margin-bottom:8px}
+.r1{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid #e6edff;font-size:12.5px}
+.r1 b{flex:none;color:#0b2a7a}.r1 .aim{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#5b6b93;font-size:11.5px}
+.r1 em,.r5 em{font-style:normal;font-weight:900;color:#2563eb}
+.tile{display:inline-flex;width:calc(50% - 4px);justify-content:space-between;align-items:center;background:#fff;border:1.5px solid #dbe6ff;border-radius:12px;padding:9px 10px;margin:0 0 8px;font-size:12px}
+.tile:nth-child(odd){margin-right:8px}.tile b{color:#0b2a7a}.tile em{font-style:normal;font-weight:900;color:#2563eb}
+.brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px}
+.brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbar{flex:1;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}.bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8)}
+.brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{border:1.5px solid #b9cdf7;background:#fff;color:#0b2a7a;font:800 13px inherit;border-radius:999px;width:38px;height:34px;cursor:pointer}
+.chip.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.detail{background:#fff;border:2px solid #dbe6ff;border-radius:14px;padding:12px 14px;font-size:13px}
+.detail b{color:#0b2a7a;font-size:15px}.detail p{color:#5b6b93;margin:4px 0}.detail em{font-style:normal;font-weight:900;color:#2563eb}
+.r5{display:flex;gap:8px;align-items:baseline;padding:5px 2px;border-bottom:1px solid #e6edff;font-size:11.5px}
+.r5 b{flex:none;color:#0b2a7a}.r5 span{flex:1;color:#5b6b93}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px}
+.bar{flex:1;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}h1{font-size:26px}.stats{display:grid;grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#p1">1 1行リスト</a><a href="#p2">2 2列タイル</a><a href="#p3">3 スコアバー</a><a href="#p4">4 チップ＋詳細</a><a href="#p5">5 表そのまま圧縮</a><div class="sp"></div><a href="https://yukitchy.github.io/booking-trends-board/ai-consult-favicon-5/">今のファビコン10案 ↗</a></aside>
+<main>
+<div class="kicker">5案ボード ＼ スマホ比較表 ／</div>
+<h1>比較表を<span class="hl">しゅっと圧縮</span>5案</h1>
+<p class="lead">スマホの比較表は今、1案ごとに案名・狙い・総合が縦3段で、<b>10案だと画面2枚分</b>あります。同じ実データ（ファビコン10案）で、縦幅をどこまで削れるか5つの形で比べます。見本は全部スマホ幅の実寸イメージです。</p>
+<div class="stats"><div class="stat">今の縦幅 <b>約1,100px</b></div><div class="stat">目標 <b>1/3以下</b></div><div class="stat">推奨 <b>1 1行リスト</b></div><div class="stat">対象 <b>スマホだけ</b></div></div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">同じ物差しは、縦幅・狙いが読めるか・一覧で比べられるかです。縦幅は10案分の目安です。</p>
+<div class="tblwrap"><table><tr><th>案</th><th>縦幅（10案）</th><th>いいところ</th><th>気をつける点</th><th>総合</th></tr><tr><td>1 1行リスト型<span class="rec">推奨</span></td><td>約460px</td><td>10案でも約460px、今の1/3以下</td><td>狙いは1行で切れるので短く書く前提</td><td><b>94</b></td></tr><tr><td>2 2列タイル型</td><td>約300px</td><td>一番しゅっとする、約300pxで10案全部</td><td>狙いが消える。比べる材料が減る</td><td><b>86</b></td></tr><tr><td>3 スコアバー型</td><td>約380px</td><td>どれが強いか一瞬で分かる</td><td>案の番号順ではなくなる</td><td><b>90</b></td></tr><tr><td>4 チップ＋詳細1件型</td><td>約220px</td><td>縦幅は最小、約220px</td><td>比べるにはチップを押して回る必要がある</td><td><b>88</b></td></tr><tr><td>5 表そのまま圧縮型</td><td>約360px</td><td>見た目の変化が一番小さい</td><td>詰めても約360px、狙いは短縮が必須</td><td><b>80</b></td></tr></table></div>
+<section class="plan" id="p1"><div class="num">1</div><h3>1行リスト型<span class="rec">推奨</span></h3><div class="tag">案名・狙い・総合を横1行に収める｜スマホ縦幅の目安 約460px（10案）</div>
+<div class="mock"><div class="phone"><div class="scr"><div class="ph-h">＼ まず比べる ／</div><div class="r1"><b>1 相の字・生成り<span class="rec">推奨</span></b><span class="aim">ロゴの地と濃紺をそのまま縮めた本命</span><em>92</em></div><div class="r1"><b>2 AI・青地</b><span class="aim">青いタブで一番目立つ</span><em>88</em></div><div class="r1"><b>3 相の字・黄地</b><span class="aim">黄サイドバーと地続きの明るさ</span><em>90</em></div><div class="r1"><b>4 ユの字・生成り</b><span class="aim">ユウキの頭文字で軽やか</span><em>82</em></div><div class="r1"><b>5 相の字・濃紺地</b><span class="aim">暗いタブバーでも沈まない</span><em>89</em></div><div class="r1"><b>6 吹き出し回路<span class="rec">推奨</span></b><span class="aim">相談とAIが1つの絵で伝わる</span><em>94</em></div><div class="r1"><b>7 ロボット助手</b><span class="aim">話しかけやすさは一番</span><em>90</em></div><div class="r1"><b>8 回路の頭</b><span class="aim">知能を直球で表す</span><em>86</em></div><div class="r1"><b>9 AIの星</b><span class="aim">16pxでも崩れず見つけやすい</span><em>91</em></div><div class="r1"><b>10 歯車吹き出し</b><span class="aim">自動化と相談の合体</span><em>88</em></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>10案でも約460px、今の1/3以下</li><li>狙いも総合も消えず全部読める</li><li>下サムネレールと役割が被らない</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>狙いは1行で切れるので短く書く前提</li></ul></div></div>
+<div class="meter">総合 <div class="bar"><i style="width:94%"></i></div> 94</div>
+<button class="pick" data-pick="1 1行リスト型">1 これにする</button></section><section class="plan" id="p2"><div class="num">2</div><h3>2列タイル型</h3><div class="tag">案名と総合だけの小タイルを2列に並べる｜スマホ縦幅の目安 約300px（10案）</div>
+<div class="mock"><div class="phone"><div class="scr"><div class="ph-h">＼ まず比べる ／</div><div class="tile"><b>1 相の字・生成り</b><em>92</em></div><div class="tile"><b>2 AI・青地</b><em>88</em></div><div class="tile"><b>3 相の字・黄地</b><em>90</em></div><div class="tile"><b>4 ユの字・生成り</b><em>82</em></div><div class="tile"><b>5 相の字・濃紺地</b><em>89</em></div><div class="tile"><b>6 吹き出し回路</b><em>94</em></div><div class="tile"><b>7 ロボット助手</b><em>90</em></div><div class="tile"><b>8 回路の頭</b><em>86</em></div><div class="tile"><b>9 AIの星</b><em>91</em></div><div class="tile"><b>10 歯車吹き出し</b><em>88</em></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>一番しゅっとする、約300pxで10案全部</li><li>総合の高い順が目で追える</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>狙いが消える。比べる材料が減る</li></ul></div></div>
+<div class="meter">総合 <div class="bar"><i style="width:86%"></i></div> 86</div>
+<button class="pick" data-pick="2 2列タイル型">2 これにする</button></section><section class="plan" id="p3"><div class="num">3</div><h3>スコアバー型</h3><div class="tag">総合順に並べてバーで差を見せる｜スマホ縦幅の目安 約380px（10案）</div>
+<div class="mock"><div class="phone"><div class="scr"><div class="ph-h">＼ まず比べる ／</div><div class="brow"><span>6 吹き出し回路</span><div class="bbar"><i style="width:94%"></i></div><em>94</em></div><div class="brow"><span>1 相の字・生成り</span><div class="bbar"><i style="width:92%"></i></div><em>92</em></div><div class="brow"><span>9 AIの星</span><div class="bbar"><i style="width:91%"></i></div><em>91</em></div><div class="brow"><span>3 相の字・黄地</span><div class="bbar"><i style="width:90%"></i></div><em>90</em></div><div class="brow"><span>7 ロボット助手</span><div class="bbar"><i style="width:90%"></i></div><em>90</em></div><div class="brow"><span>5 相の字・濃紺地</span><div class="bbar"><i style="width:89%"></i></div><em>89</em></div><div class="brow"><span>2 AI・青地</span><div class="bbar"><i style="width:88%"></i></div><em>88</em></div><div class="brow"><span>10 歯車吹き出し</span><div class="bbar"><i style="width:88%"></i></div><em>88</em></div><div class="brow"><span>8 回路の頭</span><div class="bbar"><i style="width:86%"></i></div><em>86</em></div><div class="brow"><span>4 ユの字・生成り</span><div class="bbar"><i style="width:82%"></i></div><em>82</em></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>どれが強いか一瞬で分かる</li><li>順位付けとして一番正直</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>案の番号順ではなくなる</li><li>狙いの文章は入らない</li></ul></div></div>
+<div class="meter">総合 <div class="bar"><i style="width:90%"></i></div> 90</div>
+<button class="pick" data-pick="3 スコアバー型">3 これにする</button></section><section class="plan" id="p4"><div class="num">4</div><h3>チップ＋詳細1件型</h3><div class="tag">番号チップで選んで、詳細は1件だけ出す｜スマホ縦幅の目安 約220px（10案）</div>
+<div class="mock"><div class="phone"><div class="scr"><div class="ph-h">＼ まず比べる ／</div><div class="chips"><button class="chip" data-n="1">1</button><button class="chip" data-n="2">2</button><button class="chip" data-n="3">3</button><button class="chip" data-n="4">4</button><button class="chip" data-n="5">5</button><button class="chip on" data-n="6">6</button><button class="chip" data-n="7">7</button><button class="chip" data-n="8">8</button><button class="chip" data-n="9">9</button><button class="chip" data-n="10">10</button></div><div class="detail" id="detail4"><b>6 吹き出し回路</b><span class="rec">推奨</span><p>相談とAIが1つの絵で伝わる</p><em>総合 94</em></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>縦幅は最小、約220px</li><li>狙いを文章のまま残せる</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>比べるにはチップを押して回る必要がある</li><li>一覧性は5案で一番弱い</li></ul></div></div>
+<div class="meter">総合 <div class="bar"><i style="width:88%"></i></div> 88</div>
+<button class="pick" data-pick="4 チップ＋詳細1件型">4 これにする</button></section><section class="plan" id="p5"><div class="num">5</div><h3>表そのまま圧縮型</h3><div class="tag">今の表の列は残し、余白と文字だけ詰める｜スマホ縦幅の目安 約360px（10案）</div>
+<div class="mock"><div class="phone"><div class="scr"><div class="ph-h">＼ まず比べる ／</div><div class="r5"><b>1 相の字・生成り<span class="rec">推奨</span></b><span>ロゴの地と濃紺をそのまま縮めた本命</span><em>92</em></div><div class="r5"><b>2 AI・青地</b><span>青いタブで一番目立つ</span><em>88</em></div><div class="r5"><b>3 相の字・黄地</b><span>黄サイドバーと地続きの明るさ</span><em>90</em></div><div class="r5"><b>4 ユの字・生成り</b><span>ユウキの頭文字で軽やか</span><em>82</em></div><div class="r5"><b>5 相の字・濃紺地</b><span>暗いタブバーでも沈まない</span><em>89</em></div><div class="r5"><b>6 吹き出し回路<span class="rec">推奨</span></b><span>相談とAIが1つの絵で伝わる</span><em>94</em></div><div class="r5"><b>7 ロボット助手</b><span>話しかけやすさは一番</span><em>90</em></div><div class="r5"><b>8 回路の頭</b><span>知能を直球で表す</span><em>86</em></div><div class="r5"><b>9 AIの星</b><span>16pxでも崩れず見つけやすい</span><em>91</em></div><div class="r5"><b>10 歯車吹き出し</b><span>自動化と相談の合体</span><em>88</em></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>見た目の変化が一番小さい</li><li>PCの表と中身がそのまま揃う</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>詰めても約360px、狙いは短縮が必須</li></ul></div></div>
+<div class="meter">総合 <div class="bar"><i style="width:80%"></i></div> 80</div>
+<button class="pick" data-pick="5 表そのまま圧縮型">5 これにする</button></section>
+<div class="final"><h2>締めの推奨</h2><p>推奨は1「1行リスト型」です。狙いも総合も消さずに縦幅を約1/3へできて、下サムネレールで案を選ぶ今の流れとも被りません。縦幅を最優先するなら4、強さの差を見せたいボードでは3が向きます。決まったら5案ボード標準へ組み込み、ファビコン10案ページから順にスマホ比較表を差し替えます。</p></div>
+<footer>見本データはファビコン10案の実データです。縦幅はスマホ390px幅での目安です。</footer>
+</main></div>
+<script>
+const D={1:["相の字・生成り","ロゴの地と濃紺をそのまま縮めた本命",92,1],2:["AI・青地","青いタブで一番目立つ",88,0],3:["相の字・黄地","黄サイドバーと地続きの明るさ",90,0],4:["ユの字・生成り","ユウキの頭文字で軽やか",82,0],5:["相の字・濃紺地","暗いタブバーでも沈まない",89,0],6:["吹き出し回路","相談とAIが1つの絵で伝わる",94,1],7:["ロボット助手","話しかけやすさは一番",90,0],8:["回路の頭","知能を直球で表す",86,0],9:["AIの星","16pxでも崩れず見つけやすい",91,0],10:["歯車吹き出し","自動化と相談の合体",88,0]};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');const d=D[c.dataset.n];document.getElementById('detail4').innerHTML='<b>'+c.dataset.n+' '+d[0]+'</b>'+(d[3]?'<span class="rec">推奨</span>':'')+'<p>'+d[1]+'</p><em>総合 '+d[2]+'</em>';});
+document.querySelectorAll('.pick').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.pick)}catch(e){}b.classList.add('done');b.textContent='コピーしました：'+b.dataset.pick;});
+</script></body></html>
