@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>スクショ→丸→Muse</title>
-<meta name="description" content="iPhoneの画面を撮ってペンで丸を付け、写真フォルダに残さず共有シートでMuseへ送るためのショートカットと予備ツール">
+<meta name="description" content="iPhoneの画面を撮ってペンで丸を付け、写真フォルダに残さずメールでMuseへ送るためのショートカットと予備ツール">
 <meta property="og:title" content="スクショ→丸→Muse">
-<meta property="og:description" content="写真フォルダに残さない。撮る→丸→共有シート→Muse">
+<meta property="og:description" content="写真フォルダに残さない。撮る→丸→メール→Muse">
 <meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/snap-to-muse/og.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/snap-to-muse/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='%23e33' stroke-width='12'/></svg>">
@@ -35,35 +35,35 @@ code{background:#eee7d6;padding:1px 6px;border-radius:6px}
 <body>
 <main>
 <h1>スクショ→丸→Muse</h1>
-<p class="lead">写真フォルダに残さない形やぁん。形式は<strong>iOSショートカット＋このWeb受け口</strong>。撮った画面にそのままペンで丸を付けて、共有シートからMuseへ送る。Museの入力欄は画像ペーストを受けなかったので、ペースト経路はやめた。</p>
-<div class="flow"><span>撮る</span>→<span>ペンで丸</span>→<span>共有シート</span>→<span>Muse</span></div>
+<p class="lead">写真フォルダに残さない形やぁん。形式は<strong>iOSショートカット＋このWeb受け口</strong>。撮った画面にそのままペンで丸を付けて、メールでMuse（japantour@muse.ai）へ送る。ペーストも共有シートも実機で効かなかったので、確実に届くメール経路にした。</p>
+<div class="flow"><span>撮る</span>→<span>ペンで丸</span>→<span>メール送信</span>→<span>Muse</span></div>
 
 <section class="card">
 <h2>1. ショートカットを入れる</h2>
-<p><a class="btn" href="SnapToMuse3.shortcut" download>共有シート版（SnapToMuse3）をダウンロード</a></p>
+<p><a class="btn" href="SnapToMuse4.shortcut" download>メール版（SnapToMuse4）をダウンロード</a></p>
 <ol>
-<li>古いSnapToMuse／SnapToMuse2はショートカットアプリで削除する（2はコピー止まりで、Muse入力欄に画像ペーストが効かなかった）</li>
+<li>古いSnapToMuse／2／3はショートカットアプリで削除する（ペーストも共有シートも実機で効かなかった）</li>
 <li>ダウンロードしたファイルを開いて「ショートカットを追加」</li>
-<li>ショートカットアプリでSnapToMuse3を1回タップして実行し、許可が出たら許可する（背面タップ前に必ず1回）</li>
-<li>設定→アクセシビリティ→タッチ→背面タップ→ダブルタップでSnapToMuse3を選び直す</li>
+<li>ショートカットアプリでSnapToMuse4を1回タップして実行し、許可が出たら許可する（背面タップ前に必ず1回）</li>
+<li>設定→アクセシビリティ→タッチ→背面タップ→ダブルタップでSnapToMuse4を選び直す</li>
 </ol>
-<p class="note">中身は3アクションだけ：スクリーンショットを撮る → マークアップ → 共有。写真アプリには保存しない。</p>
+<p class="note">中身は4アクション：スクリーンショットを撮る → マークアップ → 指示を入力 → メール作成（宛先japantour@muse.ai・画像添付済み）。写真アプリには保存しない。iPhoneのメールアプリに送信アカウントが要る。</p>
 </section>
 
 <section class="card">
 <h2>2. 使い方</h2>
 <ol>
 <li>見せたい画面でショートカットを実行</li>
-<li>マークアップが開くので、赤ペンで丸・矢印・文字を付けて右上のチェック</li>
-<li>共有シートが出るので、Museを選ぶ</li>
-<li>Muse側で画像が付いたら指示を書いて送信。写真フォルダには何も残らない</li>
+<li>マークアップが開くので、赤ペンで丸・矢印・文字を付けて右上の青いAで確定（何も書かなくてもAで確定）</li>
+<li>指示を入力する欄が出るので書いて完了（空でもOK）</li>
+<li>メール作成画面が開く（宛先と添付は入り済み）ので、送信ボタンを押す。Muse側のメールに届く。写真フォルダには何も残らない</li>
 </ol>
-<p class="note">共有シートにMuseが出ないときは、共有シートの「ファイルに保存」でいったん保存し、Museの「＋」→「ファイルを追加」から添付する。送ったらファイル側は消してよい。</p>
+<p class="note">メールアプリにアカウントが無いときは、先に設定→アプリ→メールでアカウントを追加する。それが面倒なときの逃げ道は、旧SnapToMuse3の共有シートで「ファイルに保存」→Museの「＋」→「ファイルを追加」。</p>
 </section>
 
 <section class="card">
 <h2>3. 予備の丸付け（このページ）</h2>
-<p>すでにコピー済みの画像があるとき用。貼り付けて丸を付け、「共有する」からMuseへ。画像はどこにも送信・保存しない。</p>
+<p>すでにコピー済みの画像があるとき用。貼り付けて丸を付け、「共有する」からメール等へ。画像はどこにも送信・保存しない。</p>
 <div class="row">
 <button id="paste" class="primary">クリップボードから貼る</button>
 <label class="btn btn2" style="cursor:pointer">画像を選ぶ<input id="file" type="file" accept="image/*" hidden></label>
@@ -82,8 +82,8 @@ code{background:#eee7d6;padding:1px 6px;border-radius:6px}
 <h2>仕組みと限界</h2>
 <ul>
 <li>WebページだけではiPhoneの画面を撮れない。撮影と純正マークアップはショートカット側が担当する。</li>
-<li>Museの入力欄は画像ペーストを受けない（実機確認済み）。だから共有シート経由にした。共有シートにMuseが出るかは実機で最終確認が要る。</li>
-<li>共有シートで「画像を保存」を選ぶと写真フォルダに残る。残したくないときは選ばない。</li>
+<li>Museの入力欄は画像ペーストを受けず、共有シートにもMuseが出なかった（実機確認済み）。だからメール経路にした。届いたメールはMuse側で読める。</li>
+<li>送信はメール作成画面で自分で押す形。勝手に送られることはない。</li>
 </ul>
 </section>
 </main>
