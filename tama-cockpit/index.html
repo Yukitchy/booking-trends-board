@@ -262,6 +262,17 @@ footer{border-color:#f0d860;background:#fffbe8}
  .bar .side-resume{margin-top:2px;width:100%;padding:13px 16px;font-size:15px;min-height:52px}
  .bar .side-refresh{margin-top:0;width:100%}
 }
+/* PC案2 一体型セグメント: 再開｜更新を同じ行に半分ずつ、ロゴと横幅を揃える */
+@media(max-width:1023px){.bar .side-actions{display:none}}
+@media(min-width:1024px){
+ .side-logo{width:100%;margin:0 0 12px}
+ .side-logo .brand-logo{width:100%}
+ .bar .side-actions{display:flex;width:100%;flex:0 0 auto;border:3px solid #102a5c;border-radius:999px;overflow:hidden;background:#fff}
+ .bar .side-actions .side-resume,.bar .side-actions .side-refresh{flex:1 1 50%;width:auto;min-width:0;margin:0;padding:0 6px;min-height:48px;height:48px;border:0;border-radius:0;box-shadow:none;font-size:17px;font-weight:900;gap:7px;white-space:nowrap}
+ .bar .side-actions .side-resume{background:#fff;color:#102a5c}
+ .bar .side-actions .side-refresh{background:#2563eb;color:#fff;border-left:3px solid #102a5c}
+ .bar .side-actions .ico{font-size:17px;line-height:1}
+}
 /* 入力欄をタップした時のiPhone自動ズーム（グッと寄る）を防ぐ: 入力文字は16px以上にする */
 input,textarea,select{font-size:16px!important}
 </style></head><body>
@@ -402,7 +413,7 @@ btn.disabled=!lines.length;btn.textContent=lines.length?`この${lines.length}�
 function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone));renderStats();renderAnswer();renderMain();renderSwipe()}
 function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");const by={all:open.length};for(const [k] of LANES)by[k]=ITEMS.filter(i=>effLane(i)===k).length;return{...by,open:open.length,decided:answerLines().length}}
 function renderStats(){const c=counts();bar.querySelectorAll(".chip-count").forEach(el=>{el.textContent=c[el.dataset.countFor]??0});document.querySelectorAll(".bnav-count").forEach(el=>{el.textContent=c[el.dataset.countFor]??0});document.querySelectorAll("[data-bnav]").forEach(b=>b.classList.toggle("on",b.dataset.bnav===filter))}
-function renderBar(){bar.innerHTML=`<h1 class="side-logo"><img class="brand-logo" src="logo-typo4-20261213.png" alt="俺の玉"></h1><button class="side-resume" id="sideResumeBtn" type="button" title="止まっている仕事を棚卸しして再開する（合言葉「再開！！」と同じ）"><span class="ico" aria-hidden="true">▶</span><span id="sideResumeLabel">再開！！</span></button><button class="side-refresh" id="sideRefreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="sideRefreshLabel">最新状態に更新する</span></button><button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}"><span>${v}</span><span class="chip-count" data-count-for="${k}">${counts()[k]??0}</span></button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`;
+function renderBar(){bar.innerHTML=`<h1 class="side-logo"><img class="brand-logo" src="logo-typo4-trim-20261213.png" alt="俺の玉"></h1><div class="side-actions"><button class="side-resume" id="sideResumeBtn" type="button" title="止まっている仕事を棚卸しして再開する（合言葉「再開！！」と同じ）"><span class="ico" aria-hidden="true">▶</span><span id="sideResumeLabel">再開！！</span></button><button class="side-refresh" id="sideRefreshBtn" type="button" title="最新状態に更新する" aria-label="最新状態に更新する"><span class="ico" aria-hidden="true">↻</span><span id="sideRefreshLabel">更新</span></button></div><button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}"><span>${v}</span><span class="chip-count" data-count-for="${k}">${counts()[k]??0}</span></button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`;
 bar.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
 const bs=document.getElementById("backSwipe");if(bs)bs.onclick=()=>{document.body.classList.remove("mode-list");window.scrollTo({top:0,behavior:"smooth"})};
 const sr=document.getElementById("sideRefreshBtn");if(sr)sr.onclick=()=>doRefresh(sr,document.getElementById("sideRefreshLabel"));
@@ -520,10 +531,10 @@ try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000
 const res=await fetch(TAMA_INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lines:["再開！！（俺の玉ページの再開ボタン。進行中のタスクを棚卸しして実状態を確認し、止まっている・失敗したままのものは文脈を引き継いで再開すること。送信・決済・提出など取り消せない操作は結果を確認してから判断し二重実行しない。最後に正常に動いていたもの／再開したもの／再開できないものと理由／ユウキの判断が要るものを短く報告すること）"]}),signal:ctl.signal});
 clearTimeout(timer);const data=await res.json().catch(()=>({}));ok=res.ok&&data.ok===true}catch(e){ok=false}
 const txt=document.getElementById("answerTxt");document.body.classList.add("show-answer");
-if(ok){if(label)label.textContent="再開を依頼しました";if(ico){ico.textContent="✓";ico.style.marginLeft="0"};if(txt)txt.textContent="再開！！を受け付けました。棚卸しして止まっているものを動かし、結果はチャットに出します。"}
-else{if(label)label.textContent="届かんかった…";if(ico){ico.textContent="!";ico.style.marginLeft="0"};if(txt)txt.textContent="受付に届きませんでした。Tailscaleがつながっているか確認して、もう一度押してください。"}
+if(ok){if(label)label.textContent="依頼済み";if(ico){ico.textContent="✓";ico.style.marginLeft="0"};if(txt)txt.textContent="再開！！を受け付けました。棚卸しして止まっているものを動かし、結果はチャットに出します。"}
+else{if(label)label.textContent="届かず…";if(ico){ico.textContent="!";ico.style.marginLeft="0"};if(txt)txt.textContent="受付に届きませんでした。Tailscaleがつながっているか確認して、もう一度押してください。"}
 setTimeout(()=>{btn.disabled=false;if(label)label.textContent="再開！！";if(ico){ico.textContent="▶";ico.style.marginLeft="3px"}document.body.classList.remove("show-answer")},6000)}
-function doRefresh(btn,label){btn.disabled=true;btn.classList.add("loading");if(label)label.textContent="最新版を開いている…";const url=new URL(location.href);url.searchParams.set("v",Date.now().toString());location.replace(url.toString())}
+function doRefresh(btn,label){btn.disabled=true;btn.classList.add("loading");if(label)label.textContent="更新中…";const url=new URL(location.href);url.searchParams.set("v",Date.now().toString());location.replace(url.toString())}
 document.getElementById("mResumeBtn").onclick=e=>doResume(e.currentTarget,null);
 document.getElementById("mRefreshBtn").onclick=e=>doRefresh(e.currentTarget,null);
 document.querySelectorAll("[data-bnav]").forEach(b=>b.onclick=()=>{filter=b.dataset.bnav;document.body.classList.add("mode-list");render();window.scrollTo({top:0,behavior:"smooth"})});
