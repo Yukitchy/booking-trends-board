@@ -95,7 +95,7 @@ details.hist summary{cursor:pointer;font-weight:900}
 <p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。スマホは案2スワイプカード型で1件ずつ決める。選んだ分は全部下に溜まり、右下ボタンでまとめてコピーしてチャットに貼るだけ。<mark>コピーした玉は対処済みとして「決まったもの」へ移る</mark>。終わった玉は「解決済」ボタンでも閉じられる。</p>
 <div class="rule"></div><div class="stats" id="stats"></div>
 <div class="hero-actions"><button class="refresh" id="refreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="refreshLabel">最新状態に更新する</span></button><span class="refresh-note">公開済みの最新版を、キャッシュを切って開き直す。それでも古いときはチャットで「俺の玉」と送ってやぁん。</span></div>
-<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 15:45 JST ・ 貼付済み13件を済みへ移動、下バー残留を修正 ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 15:57 JST ・ 玉1に実演セットと改善調査を反映、玉5を669名へ修正、新玉17〜19追加 ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
 <div class="bar" id="bar"></div>
 <section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
@@ -104,10 +104,10 @@ details.hist summary{cursor:pointer;font-weight:900}
 const LANES=[["today","今日決める"],["tomorrow","明日まで"],["week","今週中"],["any","いつでも"],["done","決まったもの"]];
 const ITEMS=[
 {id:1,lane:"today",due:"今日18:00",dueSub:"コンサル開始",title:"ケンイチさん今日150分の使い方",weight:"重さ 中 ・ 選べば今日の進行が決まる",
-what:"今日18:00〜20:30の第2回で、<mark>何をやるか</mark>を決める話。彼のレベルに合わせた5案を用意した。",
-hist:[["依頼","彼のレベルに合わせて今日やるべきことのアイデアを5案"],["対応","5案の紹介ページを作成し公開した"],["今","案を選べば、その進行でスライドと実演を組む"]],
-links:[["今日やること5案","https://yukitchy.github.io/booking-trends-board/kenichi-today-5/"],["統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],["今日のスライド","https://yukitchy.github.io/booking-trends-board/kenichi-consult2/"]],
-opts:[["1 実演","動いている実物を見て盗んでもらう"],["2 宿題確認","前回の3宿題を閉じる",1],["3 自動化","返信下書きをその場で1本作る"],["4 集客","入口を1つ増やす"],["5 ロードマップ","90日の順番と期限を決める"],["迷ったら 2→1→5","宿題確認から実演、最後に90日の順番"]]},
+what:"今日18:00〜20:30の第2回で、<mark>何をやるか</mark>を決める話。だんどりーを目の前で使ってもらう流れが本命で、実演セット・概要スライド・LP・リスティング改善調査まで準備済み。",
+hist:[["依頼","彼のレベルに合わせて今日やるべきことのアイデアを5案"],["方向","実際にだんどりーを使ってもらう流れに持っていく、必要なセットを渡して目の前で実演"],["対応","実演セット、概要スライド10枚、LP、リスティング改善調査（案2和モダン適用済み）を公開した"],["今","最終確認だけ。推奨は宿題確認30分→実演75分→決める30分"]],
+links:[["実演セット","https://yukitchy.github.io/booking-trends-board/kenichi-dandori-demo/"],["概要スライド","https://yukitchy.github.io/booking-trends-board/dandori-overview/"],["だんどりーLP","https://yukitchy.github.io/booking-trends-board/dandori-lp/"],["リスティング改善調査","https://yukitchy.github.io/booking-trends-board/kenichi-listing-audit/"],["今日やること5案","https://yukitchy.github.io/booking-trends-board/kenichi-today-5/"],["統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"]],
+opts:[["推奨 2→1→5","宿題確認30分→だんどりー実演75分→90日を決める30分",1],["1 実演だけ","150分まるごと実演と本人の予約入力"],["4 集客を足す","改善調査の数字統一を今日やる"],["その他は自由入力","下の欄に書く"]]},
 {id:2,lane:"done",due:"今日17時まで",dueSub:"会う前",title:"ケンイチさん統合アーカイブを渡すか",decision:"対面で見せる（2026-12-13貼付済み）",weight:"重さ 小 ・ 送信はGOが出てから",
 what:"まとめと各回アーカイブを統合したページが完成した。<mark>今日会う前に送るか、対面で見せるか</mark>の話。",
 hist:[["依頼","まとめと議事録を統合し、各回アーカイブを見せられる形に"],["対応","案5増量版とつあろぐ議事録を統合し、第1回・第2回のタイムライン化まで公開した"],["今","ケンイチさんへの送信はまだしていない"]],
@@ -121,9 +121,9 @@ links:[],opts:[["このまま送る","候補日は後で送る形"],["候補日�
 what:"広告アカウント257-249-3972の未払い残高25,116円でサービス停止中。<mark>Google広告がAIエージェントのアクセスを拒否</mark>したため、こちらでは請求確認も支払いもできない。",
 hist:[["経緯","12/10にサービス停止の通知。カード2枚とも金融機関不承認"],["対応","ログインまで進んだが、請求ページでAIアクセス拒否の表示"],["今","支払いはしていない。ユウキ本人のブラウザかアプリで開く必要がある"]],
 links:[],opts:[["自分で支払う","自分のブラウザで請求ページを開いて払う",1],["サポート回答を待つ","ケース9-7946000041735の回答待ち"],["後回し","広告は止めたまま"]]},
-{id:5,lane:"today",due:"早めに",dueSub:"実名公開中",title:"生徒カルテ 実名公開の扱い",weight:"重さ 中 ・ 公開ページに生徒34名の実名と日時",
-what:"生徒カルテにitalkiと自社予約の実データ127件・34名を入れた。便利だが<mark>公開ページなので誰でも見える</mark>。",
-hist:[["依頼","実際はもっといるはず。italkiと自社サイト予約の両方を入れて"],["対応","カレンダー実データで34名全員を反映し公開した"],["今","メールやMeetリンクは入れていないが、実名とレッスン日時は見える"]],
+{id:5,lane:"today",due:"早めに",dueSub:"実名公開中",title:"生徒カルテ 実名公開の扱い",weight:"重さ 中 ・ 公開ページに生徒669名の実名と日時",
+what:"生徒カルテに過去全期間の実データ5,124件・669名を入れた。便利だが<mark>公開ページなので誰でも見える</mark>。",
+hist:[["依頼","将来だけでなく過去のレッスンデータもカレンダーに反映"],["対応","2020年から5,124件・669名を反映し公開した"],["今","メール・電話・Meetリンクは入れていないが、実名とレッスン日時は見える。早めの判断が要る"]],
 links:[["生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]],
 opts:[["非公開化へ移す","認証付きの場所へ移して本格運用",1],["名前を伏せる","イニシャル等にして公開のまま"],["このまま","気にしない"]]},
 {id:6,lane:"done",due:"今日中",dueSub:"選べば実装",title:"週カレンダー スマホ全体表示の配置",decision:"1 全体フィット圧縮型（2026-12-13貼付済み）",weight:"重さ 小 ・ 5案とも実際に押せる",
@@ -178,6 +178,19 @@ what:"投稿0件・フォロワー31人のuenotourを閉じたいが、ログイ
 hist:[["経緯","LETページは非公開化済み。uenotourも閉じる流れ"],["対応","保存ログインでも接続できず、切替候補にも出なかった"],["今","時間をおくか、uenotourでログインした状態を用意してもらうか"]],
 links:[["uenotour","https://www.instagram.com/uenotour/"]],
 opts:[["ログイン状態を用意する","用意できたら閉鎖を再開",1],["放置","当面そのまま"]]},
+{id:17,lane:"today",due:"今日中",dueSub:"push確認",title:"5案比較ハブを公開するか",weight:"重さ 小 ・ タブ残骸対策の本命",
+what:"5案比較ページを毎回増やさず、<mark>同じ1枚に溜めて最新を上部に出す</mark>ハブを作った。プロジェクト切替タブと検索、選んでコピー後にタブを閉じる試行入り。",
+hist:[["依頼","比較ページは毎回同じものを使い、最新案が上部、ページ内タブで切替"],["対応","直近12件を登録したハブを作成済み"],["今","公開pushの確認待ち"]],
+links:[],opts:[["ハブpushして","公開して今後の5案はここへ溜める",1],["やめる","今までどおり個別ページ"]]} ,
+{id:18,lane:"any",due:"期限なし",dueSub:"選択待ち",title:"玉コックピットPC オタクリード磨き5案",weight:"重さ 小",
+what:"玉PC案1白×青に、オタクリードみたいなイカした要素を組み込んだ磨き5案が公開済み。",
+hist:[["依頼","白×青にオタクリード要素を組み込んで5案磨いて"],["対応","磨き5案ボードを公開した"],["今","番号を選べば本番へ適用する"]],
+links:[["オタクリード磨き5案","https://yukitchy.github.io/booking-trends-board/tama-cockpit-otaku-5/"]],
+opts:[["ボードを見て番号で選ぶ","リンク先で比べて決める",1],["今のままでよい",""]]} ,
+{id:19,lane:"today",due:"今日中",dueSub:"m2負荷",title:"m2 airportd暴走への対処",weight:"重さ 小 ・ レッスン時間帯はChromeに触らない",
+what:"15:55実測でairportdがCPU64.5%。loadは2.99でまだ軽いが、<mark>12/12の暴走再発の芽</mark>。",
+hist:[["検知","負荷ウォッチが閾値50%超を検知。自動キルはしていない"],["今","再起動かsudo killall airportdか、様子見か"]],
+links:[],opts:[["様子見","loadが低い間は触らない",1],["再起動する","レッスン外の時間に"],["killallする","sudo killall airportd"]]} ,
 {id:101,lane:"done",due:"12/13 21:00",dueSub:"実行予定",title:"今夜21時 X投稿を走らせる",what:"体験#154 Yumaさん回。読み物版は正リンクep152。Spotify実URLが取れなければ投稿しない設計。",hist:[["決定","走らせる"]],links:[["読み物版ep152","https://bunko.yuukipodcast.com/tourguide/ep152/"]],opts:[]},
 {id:102,lane:"done",due:"12/14 0:00",dueSub:"開始",title:"Duet残額は0時から使い切る",what:"失効12/14 6:00。一回限りジョブ登録済みで、残額実測してから追加投入する。",hist:[["決定","0時から使い切り開始"]],links:[],opts:[]},
 {id:103,lane:"done",due:"12/16・12/23",dueSub:"予約変更済み",title:"メンタル前編12/16・後編12/23",what:"Spotify予約を変更し、一覧でScheduled表示まで確認済み。",hist:[["決定","前倒し"],["対応","前編#12を12/16、後編#13を12/23へ変更完了"]],links:[["読み物版","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/mental-1212.html"]],opts:[]},
