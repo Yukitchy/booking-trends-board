@@ -275,6 +275,16 @@ footer{border-color:#f0d860;background:#fffbe8}
 }
 /* 入力欄をタップした時のiPhone自動ズーム（グッと寄る）を防ぐ: 入力文字は16px以上にする */
 input,textarea,select{font-size:16px!important}
+/* 左固定メニューの余白削減: 248px→208px、内側余白も詰める */
+@media(min-width:1024px){
+ body{padding-left:208px}
+ .bar{width:208px;padding:14px 12px;gap:7px}
+ .answer{left:208px}
+ .bar .chip{padding:9px 14px}
+ .side-logo{margin:0 0 9px}
+ .bar .side-actions .side-resume,.bar .side-actions .side-refresh{font-size:15px;gap:5px;min-height:44px;height:44px}
+ .bar .side-actions .ico{font-size:15px}
+}
 </style></head><body>
 <div class="m-top"><img class="m-logo" src="logo-typo4-20261213.png" alt="俺の玉"><div class="m-top-btns"><button class="m-icon m-resume" id="mResumeBtn" type="button" aria-label="再開！！" title="再開！！（止まっている仕事を棚卸しして再開する）"><span class="ico" aria-hidden="true">▶</span></button><button class="m-icon m-refresh" id="mRefreshBtn" type="button" aria-label="最新状態に更新する" title="最新状態に更新する"><span class="ico" aria-hidden="true">↻</span></button></div></div>
 <div class="bar" id="bar"></div>
