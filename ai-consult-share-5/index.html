@@ -1,0 +1,167 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ユウキのAI相談室 共有ボタン 5案</title><meta name="description" content="コンサル相手ごとに本人だけが見られる共有リンクを発行し、共有ボタンを左メニューの隙間にさりげなく置く5案。実際に動く見本付き。">
+<meta property="og:title" content="共有ボタン 5案"><meta property="og:description" content="本人用リンクを左メニューの隙間からコピー。動く見本で比べる。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/ai-consult-share-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/ai-consult-share-5/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23ffe45c'/><text x='50' y='68' font-size='46' text-anchor='middle' font-weight='900'>🔗</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:780px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}h1{font-size:27px;white-space:nowrap}}
+
+/* 見本の左メニュー */
+.demo-row{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.side{width:250px;flex:none;background:#ffe45c;border:2px solid #e8cf3a;border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:430px;position:relative}
+.side .logo{font-weight:900;color:#0b2a7a;font-size:17px;padding:2px 4px 4px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.person{border:2px solid #12275e;background:#2563eb;color:#fff;border-radius:16px;padding:11px 14px;box-shadow:0 3px 0 #12275e;position:relative}
+.person b{display:block;font-size:16px;font-weight:900;line-height:1.3}
+.person span{display:block;font-size:11.5px;font-weight:700;opacity:.92}
+.mi{background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px;color:#12275e}
+.mi.on{background:#2563eb;color:#fff}
+.side .sp{flex:1}
+.flow{flex:1;min-width:240px;font-size:14px;padding-top:6px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.hint{font-size:12.5px;color:#5b6b93;margin-top:12px;font-weight:700}
+.toast{position:absolute;left:12px;right:12px;bottom:12px;background:#12275e;color:#fff;font-size:12.5px;font-weight:800;border-radius:12px;padding:10px 12px;text-align:center;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:none}
+/* 案1 下端テキスト */
+.share-text{border:0;background:none;cursor:pointer;font:inherit;font-size:12.5px;font-weight:800;color:#5b6b93;padding:8px 4px 2px;text-align:center}
+.share-text:hover{color:#0b2a7a;text-decoration:underline}
+/* 案2 相手カード右端アイコン */
+.share-ico{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:2px solid #12275e;background:#fff;color:#12275e;font-size:15px;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 0 #12275e}
+.share-ico:active{transform:translateY(calc(-50% + 1px))}
+/* 案3 区切り線上の細ピル */
+.divider{border-top:2px solid rgba(18,39,94,.18);margin:4px 2px 0}
+.share-pill{width:100%;border:1.5px solid rgba(18,39,94,.35);background:rgba(255,255,255,.55);color:#12275e;border-radius:999px;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.share-pill:hover{background:#fff}
+/* 案4 ロゴ右アイコン＋ポップオーバー */
+.logo-ico{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #12275e;background:#fff;font-size:14px;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 0 #12275e}
+.pop{position:absolute;top:52px;right:12px;z-index:8;background:#fff;border:2px solid #12275e;border-radius:16px;padding:10px;box-shadow:0 8px 0 rgba(18,39,94,.25);display:none;flex-direction:column;gap:6px;width:196px}
+.pop.open{display:flex}
+.pop button{border:0;background:#fff;text-align:left;border-radius:10px;padding:9px 11px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:800;color:#12275e}
+.pop button:hover{background:#eaf0ff}
+.pop .qr{border:2px dashed #b9cdf7;border-radius:10px;padding:14px 6px;text-align:center;font-size:12px;font-weight:800;color:#5b6b93;display:none}
+.pop .qr.show{display:block}
+/* 案5 …メニュー */
+.dots{align-self:flex-end;border:0;background:none;cursor:pointer;font-size:20px;font-weight:900;color:#5b6b93;padding:2px 8px;line-height:1}
+.dots:hover{color:#0b2a7a}
+.menu{position:absolute;right:12px;bottom:46px;z-index:8;background:#fff;border:2px solid #12275e;border-radius:16px;padding:8px;box-shadow:0 8px 0 rgba(18,39,94,.25);display:none;flex-direction:column;gap:4px;width:210px}
+.menu.open{display:flex}
+.menu button{border:0;background:#fff;text-align:left;border-radius:10px;padding:9px 11px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:800;color:#12275e}
+.menu button:hover{background:#eaf0ff}
+</style></head><body><div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#p1">1 下端テキスト</a><a href="#p2">2 相手カード右端</a><a href="#p3">3 区切り線ピル</a><a href="#p4">4 ロゴ右＋小窓</a><a href="#p5">5 …の中</a><div class="sp"></div><a href="https://yukitchy.github.io/booking-trends-board/kenichi-today-5/">今の相談室ページ ↗</a></aside>
+<main><h1>共有は左メニューの<span class="hl">隙間</span>に</h1>
+<p class="lead">コンサル相手ごとに<b>本人用リンク</b>を発行します。相手が開くと自分のページだけが見えて、他の相手への切り替えや内部メモは出ません。そのリンクをコピーする共有ボタンを、左メニューの隙間にさりげなく置く形を5案に分けました。<b>見本は全部実際に動きます</b>ので、押して比べてください。</p>
+<div class="stats"><span class="stat">相手 <b>2人</b></span><span class="stat">本人用リンク <b>相手ごと1本</b></span><span class="stat">推奨 <b>案1</b></span></div>
+<div class="alert"><b>先に正直な前提：</b>今の公開先はリンクを知っている人が開ける形です。だから本人用リンクは推測できない長い合言葉つきにして、検索に出ない設定を入れ、共有表示では他の相手と内部メモを隠します。漏れたら再発行して古いリンクを無効化できる形にします。本人確認まで厳密にやるなら、後から鍵付きの置き場所へ移すのが次の段です。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2><p class="sub">同じ物差しで5案を並べました。目立ち度は低いほど「さりげない」です。</p>
+<div class="tblwrap"><table><tr><th>案</th><th>置き場所</th><th>目立ち度</th><th>押しやすさ</th><th>総合</th></tr>
+<tr><td>1 下端テキスト <span class="rec">推奨</span></td><td>左メニュー最下部の小さな文字</td><td>低</td><td>中</td><td>94</td></tr>
+<tr><td>2 相手カード右端</td><td>今の相手ボタンの右端に丸アイコン</td><td>中</td><td>高</td><td>90</td></tr>
+<tr><td>3 区切り線ピル</td><td>メニュー下の区切り線の上に細いピル</td><td>低〜中</td><td>中</td><td>88</td></tr>
+<tr><td>4 ロゴ右＋小窓</td><td>ロゴ右のアイコン、押すと小窓</td><td>中</td><td>高</td><td>86</td></tr>
+<tr><td>5 …の中</td><td>最下部の…を開いた中</td><td>最低</td><td>低</td><td>78</td></tr></table></div>
+
+<section class="plan" id="p1"><div class="num">1</div><h3>下端テキスト</h3><p class="tag">左メニュー最下部に、小さな文字だけ</p>
+<div class="mock"><div class="demo-row"><div class="side"><div class="logo">ユウキのAI相談室</div><div class="person"><b>けんいちさん</b><span>民泊 × 体験ツアー</span></div><div class="mi">今日やること</div><div class="mi">1 実演</div><div class="mi on">2 抱えている問題</div><div class="mi">3 宿題確認</div><div class="sp"></div><button class="share-text" data-copy>🔗 本人用リンクをコピー</button><div class="toast"></div></div>
+<div class="flow"><div><i>1</i><p>左メニューの一番下、余白の底に小さな文字だけ置きます。</p></div><div><i>2</i><p>押すと今表示している相手の本人用リンクがコピーされます。</p></div><div><i>3</i><p>相手を切り替えれば、コピーされるリンクもその人のものに替わります。</p></div><div><i>4</i><p>LINEやメールに貼って送れば完了です。</p></div></div></div><p class="hint">↑ 見本は実際に動きます。「本人用リンクをコピー」を押してみてください。</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>一番さりげなく、メニューの主役を邪魔しない</li><li>文字で意味が分かるので迷わない</li><li>相手に見せながら操作しても目立たない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>小さいので、急ぐときは探す一瞬がある</li></ul></div></div>
+<div class="meter"><span>さりげなさ</span><div class="bar"><i style="width:94%"></i></div><b>94</b></div>
+<button class="pick" data-pick="1 下端テキスト">1 これにする</button></section>
+
+<section class="plan" id="p2"><div class="num">2</div><h3>相手カード右端</h3><p class="tag">今の相手ボタンの右端に、丸い共有アイコン</p>
+<div class="mock"><div class="demo-row"><div class="side"><div class="logo">ユウキのAI相談室</div><div class="person"><b>けんいちさん</b><span>民泊 × 体験ツアー</span><button class="share-ico" data-copy title="本人用リンクをコピー">🔗</button></div><div class="mi">今日やること</div><div class="mi">1 実演</div><div class="mi on">2 抱えている問題</div><div class="mi">3 宿題確認</div><div class="sp"></div><div class="toast"></div></div>
+<div class="flow"><div><i>1</i><p>「この人のリンク」という意味が、置き場所そのもので伝わります。</p></div><div><i>2</i><p>アイコン1タップでコピー。共有の回数が多い日は一番速い形です。</p></div><div><i>3</i><p>相手を切り替えると、アイコンもその人のリンクに替わります。</p></div></div></div><p class="hint">↑ 見本は実際に動きます。相手ボタンの右端のアイコンを押してみてください。</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>誰のリンクか間違えようがない</li><li>1タップで一番速い</li><li>下の余白を一切使わない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>相手切り替えの操作と近く、押し間違えの余地がある</li><li>アイコンだけなので初見では意味が分かりにくい</li></ul></div></div>
+<div class="meter"><span>速さ</span><div class="bar"><i style="width:90%"></i></div><b>90</b></div>
+<button class="pick" data-pick="2 相手カード右端">2 これにする</button></section>
+
+<section class="plan" id="p3"><div class="num">3</div><h3>区切り線ピル</h3><p class="tag">メニューの下、区切り線の上に細いピル</p>
+<div class="mock"><div class="demo-row"><div class="side"><div class="logo">ユウキのAI相談室</div><div class="person"><b>けんいちさん</b><span>民泊 × 体験ツアー</span></div><div class="mi">今日やること</div><div class="mi">1 実演</div><div class="mi on">2 抱えている問題</div><div class="mi">3 宿題確認</div><div class="sp"></div><div class="divider"></div><button class="share-pill" data-copy>🔗 本人用に共有</button><div class="toast"></div></div>
+<div class="flow"><div><i>1</i><p>通常メニューと区切り線で分けて、別種の操作だと分かります。</p></div><div><i>2</i><p>細いピルなので主張は弱め。でも押す場所ははっきりしています。</p></div><div><i>3</i><p>押すと今の相手の本人用リンクがコピーされます。</p></div></div></div><p class="hint">↑ 見本は実際に動きます。細いピルを押してみてください。</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>案1より押しやすく、案2より静か</li><li>区切り線で「メニューとは別」が伝わる</li><li>将来「再発行」などを並べる場所にもなる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>メニュー項目が増えると下の余白が痩せる</li></ul></div></div>
+<div class="meter"><span>バランス</span><div class="bar"><i style="width:88%"></i></div><b>88</b></div>
+<button class="pick" data-pick="3 区切り線ピル">3 これにする</button></section>
+
+<section class="plan" id="p4"><div class="num">4</div><h3>ロゴ右＋小窓</h3><p class="tag">ロゴの右にアイコン、押すと小窓が開く</p>
+<div class="mock"><div class="demo-row"><div class="side"><div class="logo">ユウキのAI相談室<button class="logo-ico" data-pop title="共有">🔗</button></div><div class="pop"><button data-copy>🔗 リンクをコピー</button><button data-qr>▦ QRを表示</button><div class="qr">QRコード<br>（見本）</div><button data-reissue>↻ リンクを再発行</button></div><div class="person"><b>けんいちさん</b><span>民泊 × 体験ツアー</span></div><div class="mi">今日やること</div><div class="mi">1 実演</div><div class="mi on">2 抱えている問題</div><div class="mi">3 宿題確認</div><div class="sp"></div><div class="toast"></div></div>
+<div class="flow"><div><i>1</i><p>普段はロゴ横の小さなアイコンだけです。</p></div><div><i>2</i><p>押すと小窓が開き、コピー・QR表示・再発行が選べます。</p></div><div><i>3</i><p>対面で見せる場面ではQR、その場で送るならコピー、と使い分けられます。</p></div></div></div><p class="hint">↑ 見本は実際に動きます。ロゴ右のアイコンを押してみてください。</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>コピー以外の操作（QR・再発行）も同じ場所に収まる</li><li>左メニューの下の余白を使わない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>コピーまで2タップかかる</li><li>ロゴ周りが少し賑やかになる</li></ul></div></div>
+<div class="meter"><span>拡張性</span><div class="bar"><i style="width:86%"></i></div><b>86</b></div>
+<button class="pick" data-pick="4 ロゴ右＋小窓">4 これにする</button></section>
+
+<section class="plan" id="p5"><div class="num">5</div><h3>…の中</h3><p class="tag">最下部の…を開いた中に隠す</p>
+<div class="mock"><div class="demo-row"><div class="side"><div class="logo">ユウキのAI相談室</div><div class="person"><b>けんいちさん</b><span>民泊 × 体験ツアー</span></div><div class="mi">今日やること</div><div class="mi">1 実演</div><div class="mi on">2 抱えている問題</div><div class="mi">3 宿題確認</div><div class="sp"></div><button class="dots" data-menu>…</button><div class="menu"><button data-copy>🔗 本人用リンクをコピー</button><button data-reissue>↻ リンクを再発行</button></div><div class="toast"></div></div>
+<div class="flow"><div><i>1</i><p>普段見えるのは最下部の…だけ。一番静かな形です。</p></div><div><i>2</i><p>…を開くと共有と再発行が出てきます。</p></div><div><i>3</i><p>相手の前で画面を見せても、共有の存在自体が目に入りません。</p></div></div></div><p class="hint">↑ 見本は実際に動きます。最下部の…を押してみてください。</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>5案で一番さりげない</li><li>管理系の操作をまとめる受け皿になる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>コピーまで2タップ、場所を覚える必要がある</li><li>共有が頻繁だと毎回ひと手間かかる</li></ul></div></div>
+<div class="meter"><span>静けさ</span><div class="bar"><i style="width:78%"></i></div><b>78</b></div>
+<button class="pick" data-pick="5 …の中">5 これにする</button></section>
+
+<section class="final"><h2>推奨は案1下端テキスト</h2><p>左メニューの一番下に小さな文字だけ置く形です。意味が文字で分かり、相手に見せながらでも目立ちません。共有の回数が増えてきたら案2の相手カード右端が速くなります。番号が決まったら、その形で相談室ページへ入れます。あわせて、相手ごとの本人用リンク発行（合言葉つき・検索に出ない設定・共有表示では他の相手と内部メモを隠す・再発行で古いリンクを無効化）まで実装します。</p></section>
+<footer>ユウキのAI相談室 共有ボタン5案 ・ 2026-12-13</footer></main></div>
+<script>
+const SAMPLE='https://yukitchy.github.io/booking-trends-board/kenichi-today-5/?share=sample';
+function toast(side,msg){const t=side.querySelector('.toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+  const side=b.closest('.side');
+  try{await navigator.clipboard.writeText(SAMPLE)}catch(e){}
+  toast(side,'けんいちさん用リンクをコピーしました（見本）');
+  const pop=side.querySelector('.pop,.menu');if(pop)pop.classList.remove('open');
+});
+document.querySelectorAll('[data-reissue]').forEach(b=>b.onclick=()=>{
+  const side=b.closest('.side');toast(side,'新しいリンクを発行し、古いリンクを無効化します（見本）');
+  const pop=side.querySelector('.pop,.menu');if(pop)pop.classList.remove('open');
+});
+document.querySelectorAll('[data-pop]').forEach(b=>b.onclick=()=>b.closest('.side').querySelector('.pop').classList.toggle('open'));
+document.querySelectorAll('[data-menu]').forEach(b=>b.onclick=()=>b.closest('.side').querySelector('.menu').classList.toggle('open'));
+document.querySelectorAll('[data-qr]').forEach(b=>b.onclick=()=>b.closest('.pop').querySelector('.qr').classList.toggle('show'));
+document.querySelectorAll('.pick').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.pick)}catch(e){}b.classList.add('done');b.textContent='コピーした：'+b.dataset.pick});
+</script></body></html>
