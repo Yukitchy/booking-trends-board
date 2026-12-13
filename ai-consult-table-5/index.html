@@ -1,0 +1,168 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表の見せ方 5案｜ユウキのAI相談室</title><meta name="description" content="5列の診断カルテ表を、スマホで横スクロールさせずに綺麗に見せる5案。実データ6件入りの動く見本付き。">
+<meta property="og:title" content="表の見せ方 5案"><meta property="og:description" content="横スクロールなしで、診断カルテ6件をスマホで読める形にする5案。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/ai-consult-table-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/ai-consult-table-5/">
+<link rel="icon" href="../kenichi-today-5/kenichi-face-20261213.jpg">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(16px,4vw,54px) 90px;max-width:1080px}
+.kick{font:700 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(26px,5vw,50px);line-height:1.15;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:780px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{border:2px solid #dbe6ff;border-radius:16px;background:#fff;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;word-break:break-word}
+th{background:#2563eb;color:#fff;font-weight:800}tr:last-child td{border-bottom:0}td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px 10px}
+.hint{text-align:center;font-size:12px;color:#5b6b93;font-weight:700;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px}
+.bar{flex:1;height:12px;background:#e6edff;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#0b2a7a);border-radius:999px}
+.pick{display:block;width:100%;margin-top:16px;background:#2563eb;color:#fff;border:0;border-radius:999px;padding:15px;font:800 16px inherit;cursor:pointer}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final a{color:#ffe45c;font-weight:800}
+/* phone mock */
+.phone{width:min(340px,100%);margin:0 auto;background:#fffdf4;border:3px solid #12275e;border-radius:34px;overflow:hidden;box-shadow:0 10px 0 #dbe6ff;height:600px;display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;background:#ffe45c;border-bottom:2px solid #12275e;flex:none}
+.pt{font-size:13px;font-weight:900;color:#0b2a7a}.pc{margin-left:auto;background:#2563eb;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:6px 11px;white-space:nowrap}
+.pb{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px}
+.ps{font-size:19px;font-weight:900;color:#0b2a7a;margin-bottom:12px}
+.card{background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:13px 14px;margin-bottom:11px;box-shadow:0 4px 0 #eaf0ff}
+.ct{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}.ct b{font-size:16px;color:#0b2a7a;line-height:1.35;flex:1}
+.badge{flex:none;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.row{display:grid;grid-template-columns:64px 1fr;gap:9px;padding:6px 0;border-top:1px dashed #dbe6ff;font-size:13px}
+.row span{font-size:11px;font-weight:900;color:#2563eb;padding-top:2px;letter-spacing:.04em}
+.row p{line-height:1.55}.row.risk p{font-weight:800;color:#b91c1c}
+.acc{border:2px solid #dbe6ff;border-radius:16px;overflow:hidden;background:#fff}
+.ai{border-bottom:1px solid #e6edff}.ai:last-child{border-bottom:0}
+.ah{width:100%;display:flex;align-items:center;gap:8px;background:#fff;border:0;padding:14px;font:inherit;text-align:left;cursor:pointer}
+.ah b{flex:1;font-size:15px;color:#0b2a7a;line-height:1.35}.ah i{font-style:normal;color:#2563eb;font-weight:900;transition:transform .2s}
+.ai.open .ah{background:#f4f7ff}.ai.open .ah i{transform:rotate(180deg)}
+.ab{display:none;padding:2px 14px 12px}.ai.open .ab{display:block}
+.focus{display:flex;flex-direction:column;min-height:470px}
+.fcount{font:800 12px ui-monospace,monospace;color:#b8860b;letter-spacing:.14em;margin-bottom:8px}
+.fbody{flex:1}.fbody .card{padding:18px}.fbody .ct b{font-size:21px}.fbody .row{font-size:14.5px;padding:10px 0}
+.fnav{display:flex;align-items:center;gap:10px;margin-top:12px}
+.fnav button{flex:none;background:#2563eb;color:#fff;border:0;border-radius:999px;padding:11px 18px;font:800 14px inherit;cursor:pointer}
+.fnav button:disabled{background:#dbe6ff;color:#5b6b93}
+.dots{flex:1;display:flex;justify-content:center;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:#dbe6ff}.dots i.on{background:#2563eb;width:22px;border-radius:999px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{background:#fff;border:2px solid #dbe6ff;border-radius:15px;padding:12px;text-align:left;font:inherit;cursor:pointer;min-height:92px;display:flex;flex-direction:column;gap:6px}
+.tile b{font-size:14px;color:#0b2a7a;line-height:1.4;flex:1}.tile span{font-size:11px;font-weight:900;color:#8a6d00}
+.tile.on{border-color:#2563eb;background:#f4f7ff;box-shadow:0 4px 0 #ffe45c}
+.tdetail{margin-top:12px}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:14px}
+.chip{aspect-ratio:1;border-radius:50%;border:2px solid #dbe6ff;background:#fff;font:900 15px inherit;color:#0b2a7a;cursor:pointer}
+.chip.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.story .step{display:grid;grid-template-columns:30px 1fr;gap:11px;position:relative;padding-bottom:18px}
+.story .step:before{content:"";position:absolute;left:14px;top:32px;bottom:0;width:3px;background:#dbe6ff;border-radius:99px}
+.story .step:last-child:before{display:none}
+.story .no{width:30px;height:30px;border-radius:50%;background:#ffe45c;border:2px solid #12275e;display:grid;place-items:center;font-weight:900;font-size:13px;z-index:1}
+.story h6{font-size:12px;color:#2563eb;letter-spacing:.08em}.story p{font-size:14.5px;line-height:1.6}
+.story .big{font-size:20px;font-weight:900;color:#0b2a7a;line-height:1.4}
+.rail{display:none}
+@media(max-width:820px){
+ aside{display:none}main{padding:22px 14px 130px}
+ h1{font-size:27px;white-space:nowrap}
+ .grid{grid-template-columns:1fr}
+ .plan{display:none}.plan.show{display:block}
+ .tblwrap table,.tblwrap tbody,.tblwrap tr,.tblwrap td{display:block;width:100%}
+ .tblwrap th{display:none}.tblwrap tr{padding:10px 14px;border-bottom:1px solid #e6edff}
+ .tblwrap td{border:0;padding:2px 0}
+ .rail{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,253,244,.96);border-top:2px solid #dbe6ff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));overflow-x:auto}
+ .rail button{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:2px solid #dbe6ff;border-radius:14px;padding:8px 12px;font:800 11px inherit;color:#0b2a7a;cursor:pointer}
+ .rail button b{font-size:17px}.rail button.on{border-color:#2563eb;background:#f4f7ff;box-shadow:0 3px 0 #ffe45c}
+}
+</style></head><body><div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#p1">1 診断カード</a><a href="#p2">2 アコーディオン</a><a href="#p3">3 1件フォーカス</a><a href="#p4">4 2列タイル</a><a href="#p5">5 物語フロー</a><div class="sp"></div><a href="../kenichi-today-5/">今の相談室 ↗</a></aside>
+<main>
+<p class="kick">ユウキのAI相談室 ＼ 表の見せ方 ／</p>
+<h1>表を<span class="hl">横に流さない</span>5案</h1>
+<p class="lead">診断カルテは<b>5列×6件</b>あるので、スマホで表のまま出すと列が潰れて縦書きみたいになります。列を「見出し＋中身」の縦積みに組み替えて、<b>横スクロールゼロ</b>で読める形を5つ出しました。見本の中身は全部、けんいちさんの実データ6件です。</p>
+<div class="stats"><div class="stat">問題 <b>6件</b></div><div class="stat">列 <b>5→縦積み</b></div><div class="stat">横スクロール <b>0</b></div><div class="stat">推奨 <b>1 診断カード</b></div></div>
+<div class="alert"><b>前提：</b>PC版の表は今のまま読みやすいので変えません。スマホ幅のときだけ、下のどれかの形へ自動で組み替えます。決まった形は相談室の他の表（早見表・参考3件）にも同じやり方で広げます。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">同じ物差しは、全体像の掴みやすさ・1件の読みやすさ・相談の場での使いやすさです。</p>
+<div class="tblwrap"><table><tr><th>案</th><th>狙い</th><th>総合</th></tr><tr><td>1 診断カード型<span class=rec>推奨</span></td><td>表をやめて、1問題1カードに畳み直す</td><td>94</td></tr><tr><td>2 アコーディオン型</td><td>6件の見出しを1画面に、開いた1件だけ詳しく</td><td>90</td></tr><tr><td>3 1件フォーカス型</td><td>1画面に1問題だけ、矢印で次へ</td><td>86</td></tr><tr><td>4 2列タイル型</td><td>6件をタイルで一望、押すと下に詳細</td><td>88</td></tr><tr><td>5 物語フロー型</td><td>誰が困る→証拠→放置→一手、を縦の流れで</td><td>84</td></tr></table></div>
+<section class="plan" id="p1"><div class="num">1</div><h3>診断カード型<span class=rec>推奨</span></h3><p class="tag">表をやめて、1問題1カードに畳み直す</p>
+<div class="mock"><div class="phone"><div class="ph"><span class="pt">ユウキのAI相談室</span><span class="pc">けんいちさん ▾</span></div><div class="pb"><div class="ps">2 抱えている問題</div><div class="card"><div class="ct"><b>1 数字と条件の食い違い</b><span class="badge">一手で3つ</span></div><div class="row"><span>誰が困る</span><p>見比べるゲスト、更新する本人</p></div><div class="row"><span>証拠</span><p>レビュー31／27／24／20／16件、定員5・8名、年齢20・18歳</p></div><div class="row risk"><span>放置すると</span><p>「この人大丈夫か」で予約が逃げる</p></div></div><div class="card"><div class="ct"><b>2 民泊と体験の未接続</b><span class="badge">一手で3つ</span></div><div class="row"><span>誰が困る</span><p>宿泊客、ツアー客、本人</p></div><div class="row"><span>証拠</span><p>自社サイトに民泊の言及ゼロ、前回宿題2</p></div><div class="row risk"><span>放置すると</span><p>宿泊中の夜と再訪・紹介を取りこぼす</p></div></div><div class="card"><div class="ct"><b>3 返信・確認待ち47件</b><span class="badge">一手で3つ</span></div><div class="row"><span>誰が困る</span><p>本人、待たされるゲスト</p></div><div class="row"><span>証拠</span><p>メール・メッセージ20件、レビュー返信の滞留跡</p></div><div class="row risk"><span>放置すると</span><p>入口を増やすほど詰まる</p></div></div><div class="card"><div class="ct"><b>4 自社入口の弱さ</b><span class="badge">一手で3つ</span></div><div class="row"><span>誰が困る</span><p>検索するゲスト、名刺を渡す本人</p></div><div class="row"><span>証拠</span><p>独自ドメインなし、昼ツアー価格なし、SNSリンクなし</p></div><div class="row risk"><span>放置すると</span><p>直販に寄らず手数料が残る</p></div></div><div class="card"><div class="ct"><b>5 Instagram停滞</b><span class="badge">一手で2つ</span></div><div class="row"><span>誰が困る</span><p>見つけてもらえない本人</p></div><div class="row"><span>証拠</span><p>29人、投稿11.22・12.01、旧ハンドル残存</p></div><div class="row risk"><span>放置すると</span><p>素材が眠ったまま集客が止まる</p></div></div><div class="card"><div class="ct"><b>6 バリアフリー表示のズレ疑い</b><span class="badge">一手で3つ</span></div><div class="row"><span>誰が困る</span><p>予約したゲスト、本人</p></div><div class="row"><span>証拠</span><p>車椅子可表示と「階段あり」の同居</p></div><div class="row risk"><span>放置すると</span><p>当日トラブルと低評価</p></div></div></div></div><p class="hint">見本は実際に押せます（スマホ幅の実寸イメージ）</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>横スクロールが消えて、問題ごとに「誰が・証拠・放置」が縦に読める。一手バッジで優先度も一目。</p></div><div class="cell"><h4>気をつける点</h4><p>6件全部読むと縦に長い。ただし縦スクロールは自然で、見出しだけ拾い読みもできる。</p></div></div>
+<div class="meter"><span>総合 94</span><div class="bar"><i style="width:94%"></i></div></div>
+<button class="pick" type="button" data-pick="1 診断カード型">1 これにする</button></section><section class="plan" id="p2"><div class="num">2</div><h3>アコーディオン型</h3><p class="tag">6件の見出しを1画面に、開いた1件だけ詳しく</p>
+<div class="mock"><div class="phone"><div class="ph"><span class="pt">ユウキのAI相談室</span><span class="pc">けんいちさん ▾</span></div><div class="pb"><div class="ps">2 抱えている問題</div><div class="acc"><div class="ai open"><button class="ah" type="button"><b>1 数字と条件の食い違い</b><span class="badge">3つ</span><i>▾</i></button><div class="ab"><div class="row"><span>誰が困る</span><p>見比べるゲスト、更新する本人</p></div><div class="row"><span>証拠</span><p>レビュー31／27／24／20／16件、定員5・8名、年齢20・18歳</p></div><div class="row risk"><span>放置すると</span><p>「この人大丈夫か」で予約が逃げる</p></div></div></div><div class="ai"><button class="ah" type="button"><b>2 民泊と体験の未接続</b><span class="badge">3つ</span><i>▾</i></button><div class="ab"><div class="row"><span>誰が困る</span><p>宿泊客、ツアー客、本人</p></div><div class="row"><span>証拠</span><p>自社サイトに民泊の言及ゼロ、前回宿題2</p></div><div class="row risk"><span>放置すると</span><p>宿泊中の夜と再訪・紹介を取りこぼす</p></div></div></div><div class="ai"><button class="ah" type="button"><b>3 返信・確認待ち47件</b><span class="badge">3つ</span><i>▾</i></button><div class="ab"><div class="row"><span>誰が困る</span><p>本人、待たされるゲスト</p></div><div class="row"><span>証拠</span><p>メール・メッセージ20件、レビュー返信の滞留跡</p></div><div class="row risk"><span>放置すると</span><p>入口を増やすほど詰まる</p></div></div></div><div class="ai"><button class="ah" type="button"><b>4 自社入口の弱さ</b><span class="badge">3つ</span><i>▾</i></button><div class="ab"><div class="row"><span>誰が困る</span><p>検索するゲスト、名刺を渡す本人</p></div><div class="row"><span>証拠</span><p>独自ドメインなし、昼ツアー価格なし、SNSリンクなし</p></div><div class="row risk"><span>放置すると</span><p>直販に寄らず手数料が残る</p></div></div></div><div class="ai"><button class="ah" type="button"><b>5 Instagram停滞</b><span class="badge">2つ</span><i>▾</i></button><div class="ab"><div class="row"><span>誰が困る</span><p>見つけてもらえない本人</p></div><div class="row"><span>証拠</span><p>29人、投稿11.22・12.01、旧ハンドル残存</p></div><div class="row risk"><span>放置すると</span><p>素材が眠ったまま集客が止まる</p></div></div></div><div class="ai"><button class="ah" type="button"><b>6 バリアフリー表示のズレ疑い</b><span class="badge">3つ</span><i>▾</i></button><div class="ab"><div class="row"><span>誰が困る</span><p>予約したゲスト、本人</p></div><div class="row"><span>証拠</span><p>車椅子可表示と「階段あり」の同居</p></div><div class="row risk"><span>放置すると</span><p>当日トラブルと低評価</p></div></div></div></div></div></div><p class="hint">見本は実際に押せます（スマホ幅の実寸イメージ）</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>全体像が1画面で掴めて、気になる問題だけ開ける。相談の場で1件ずつ開く進行に合う。</p></div><div class="cell"><h4>気をつける点</h4><p>開くまで証拠が見えない。全部開くと案1と同じ長さになる。</p></div></div>
+<div class="meter"><span>総合 90</span><div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" type="button" data-pick="2 アコーディオン型">2 これにする</button></section><section class="plan" id="p3"><div class="num">3</div><h3>1件フォーカス型</h3><p class="tag">1画面に1問題だけ、矢印で次へ</p>
+<div class="mock"><div class="phone"><div class="ph"><span class="pt">ユウキのAI相談室</span><span class="pc">けんいちさん ▾</span></div><div class="pb"><div class="ps">2 抱えている問題</div><div class="focus" data-focus><div class="fcount"></div><div class="fbody"></div><div class="fnav"><button type="button" class="fprev">‹ 前</button><div class="dots"></div><button type="button" class="fnext">次 ›</button></div></div></div></div><p class="hint">見本は実際に押せます（スマホ幅の実寸イメージ）</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>文字が大きくて一番読みやすい。対面で1件ずつ話す進め方と相性がいい。</p></div><div class="cell"><h4>気をつける点</h4><p>全体の比較がしにくい。6件見るのに6回押す。</p></div></div>
+<div class="meter"><span>総合 86</span><div class="bar"><i style="width:86%"></i></div></div>
+<button class="pick" type="button" data-pick="3 1件フォーカス型">3 これにする</button></section><section class="plan" id="p4"><div class="num">4</div><h3>2列タイル型</h3><p class="tag">6件をタイルで一望、押すと下に詳細</p>
+<div class="mock"><div class="phone"><div class="ph"><span class="pt">ユウキのAI相談室</span><span class="pc">けんいちさん ▾</span></div><div class="pb"><div class="ps">2 抱えている問題</div><div class="tiles"><button type="button" class="tile on" data-tile="0"><b>1 数字と条件の食い違い</b><span>一手で3つ</span></button><button type="button" class="tile" data-tile="1"><b>2 民泊と体験の未接続</b><span>一手で3つ</span></button><button type="button" class="tile" data-tile="2"><b>3 返信・確認待ち47件</b><span>一手で3つ</span></button><button type="button" class="tile" data-tile="3"><b>4 自社入口の弱さ</b><span>一手で3つ</span></button><button type="button" class="tile" data-tile="4"><b>5 Instagram停滞</b><span>一手で2つ</span></button><button type="button" class="tile" data-tile="5"><b>6 バリアフリー表示のズレ疑い</b><span>一手で3つ</span></button></div><div class="tdetail"></div></div></div><p class="hint">見本は実際に押せます（スマホ幅の実寸イメージ）</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>6件がほぼ1画面に収まり、どこが重いか俯瞰できる。タイルの色で一手の数も示せる。</p></div><div class="cell"><h4>気をつける点</h4><p>タイル内は短い言葉だけ。詳細は下に出るので視線が上下する。</p></div></div>
+<div class="meter"><span>総合 88</span><div class="bar"><i style="width:88%"></i></div></div>
+<button class="pick" type="button" data-pick="4 2列タイル型">4 これにする</button></section><section class="plan" id="p5"><div class="num">5</div><h3>物語フロー型</h3><p class="tag">誰が困る→証拠→放置→一手、を縦の流れで</p>
+<div class="mock"><div class="phone"><div class="ph"><span class="pt">ユウキのAI相談室</span><span class="pc">けんいちさん ▾</span></div><div class="pb"><div class="ps">2 抱えている問題</div><div class="chips"><button type="button" class="chip on" data-chip="0">1</button><button type="button" class="chip" data-chip="1">2</button><button type="button" class="chip" data-chip="2">3</button><button type="button" class="chip" data-chip="3">4</button><button type="button" class="chip" data-chip="4">5</button><button type="button" class="chip" data-chip="5">6</button></div><div class="story"></div></div></div><p class="hint">見本は実際に押せます（スマホ幅の実寸イメージ）</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>表の列が物語の順番になるので、本人に「だから今やる」が伝わりやすい。</p></div><div class="cell"><h4>気をつける点</h4><p>1件あたりの縦が一番長い。比較には向かない。</p></div></div>
+<div class="meter"><span>総合 84</span><div class="bar"><i style="width:84%"></i></div></div>
+<button class="pick" type="button" data-pick="5 物語フロー型">5 これにする</button></section>
+<div class="final"><h2>締めの推奨</h2><p>推奨は<b>1 診断カード型</b>です。表の情報を1つも落とさず、縦に読むだけの形になるので、本人用ページを後から1人で読み返しても迷いません。対面で1件ずつ話す進行を重視するなら2、全体を一望したいなら4が次点です。決まったら相談室スマホ表示へ組み込み、本人用ページにも反映します。</p></div>
+</main></div>
+<nav class="rail" aria-label="案の切り替え"></nav>
+<script>
+const P=[{"t": "数字と条件の食い違い", "who": "見比べるゲスト、更新する本人", "ev": "レビュー31／27／24／20／16件、定員5・8名、年齢20・18歳", "risk": "「この人大丈夫か」で予約が逃げる", "n": 3}, {"t": "民泊と体験の未接続", "who": "宿泊客、ツアー客、本人", "ev": "自社サイトに民泊の言及ゼロ、前回宿題2", "risk": "宿泊中の夜と再訪・紹介を取りこぼす", "n": 3}, {"t": "返信・確認待ち47件", "who": "本人、待たされるゲスト", "ev": "メール・メッセージ20件、レビュー返信の滞留跡", "risk": "入口を増やすほど詰まる", "n": 3}, {"t": "自社入口の弱さ", "who": "検索するゲスト、名刺を渡す本人", "ev": "独自ドメインなし、昼ツアー価格なし、SNSリンクなし", "risk": "直販に寄らず手数料が残る", "n": 3}, {"t": "Instagram停滞", "who": "見つけてもらえない本人", "ev": "29人、投稿11.22・12.01、旧ハンドル残存", "risk": "素材が眠ったまま集客が止まる", "n": 2}, {"t": "バリアフリー表示のズレ疑い", "who": "予約したゲスト、本人", "ev": "車椅子可表示と「階段あり」の同居", "risk": "当日トラブルと低評価", "n": 3}];
+const detail=p=>`<div class="card"><div class="ct"><b>${p.t}</b><span class="badge">一手で${p.n}つ</span></div><div class="row"><span>誰が困る</span><p>${p.who}</p></div><div class="row"><span>証拠</span><p>${p.ev}</p></div><div class="row risk"><span>放置すると</span><p>${p.risk}</p></div></div>`;
+document.querySelectorAll('.ah').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+// focus
+(()=>{const root=document.querySelector('[data-focus]');if(!root)return;let i=0;
+const draw=()=>{root.querySelector('.fcount').textContent=`PROBLEM ${i+1} / ${P.length}`;
+root.querySelector('.fbody').innerHTML=detail(P[i]);
+root.querySelector('.dots').innerHTML=P.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('');
+root.querySelector('.fprev').disabled=i===0;root.querySelector('.fnext').disabled=i===P.length-1;};
+root.querySelector('.fprev').onclick=()=>{if(i>0){i--;draw();}};
+root.querySelector('.fnext').onclick=()=>{if(i<P.length-1){i++;draw();}};draw();})();
+// tiles
+(()=>{const d=document.querySelector('.tdetail');if(!d)return;d.innerHTML=detail(P[0]);
+document.querySelectorAll('[data-tile]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tile]').forEach(x=>x.classList.remove('on'));b.classList.add('on');d.innerHTML=detail(P[+b.dataset.tile]);});})();
+// story
+(()=>{const s=document.querySelector('.story');if(!s)return;
+const draw=p=>{s.innerHTML=`<div class="step"><span class="no">!</span><div><h6>抱えている問題</h6><p class="big">${p.t}</p></div></div>
+<div class="step"><span class="no">1</span><div><h6>誰が困っているか</h6><p>${p.who}</p></div></div>
+<div class="step"><span class="no">2</span><div><h6>証拠（実物）</h6><p>${p.ev}</p></div></div>
+<div class="step"><span class="no">3</span><div><h6>放置すると</h6><p><b style="color:#b91c1c">${p.risk}</b></p></div></div>
+<div class="step"><span class="no">✓</span><div><h6>一手で解ける数</h6><p><b>${p.n}つの問題</b>が同時に解ける打ち手から触る</p></div></div>`;};
+draw(P[0]);
+document.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-chip]').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(P[+b.dataset.chip]);});})();
+// pick copy
+document.querySelectorAll('.pick').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.pick+' これにする');}catch(e){}
+document.querySelectorAll('.pick').forEach(x=>x.classList.remove('done'));b.classList.add('done');b.textContent=b.dataset.pick+' をコピーしました';});
+// mobile rail: 1 plan at a time
+(()=>{const plans=[...document.querySelectorAll('.plan')];const rail=document.querySelector('.rail');
+const names=['診断カード','アコーディオン','フォーカス','2列タイル','物語フロー'];
+plans.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${i+1}</b>${names[i]}`;
+b.onclick=()=>show(i);rail.appendChild(b);});
+function show(i){plans.forEach((p,j)=>p.classList.toggle('show',i===j));
+[...rail.children].forEach((b,j)=>b.classList.toggle('on',i===j));
+if(innerWidth<=820)scrollTo({top:plans[i].offsetTop-10,behavior:'smooth'});}
+show(0);})();
+</script></body></html>
