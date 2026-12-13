@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全サービス評価 見た目5案｜一つで複数の問題を解く</title>
+<meta property="og:title" content="全サービス評価 見た目5案">
+<meta property="og:description" content="作ったサービス・アプリ・ロゴ・プロダクト全45件を、誰のどんな問題をいくつ解くかで評価し、見せ方5案で比べる">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/service-portfolio-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/service-portfolio-5/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23ffe45c'/><text x='50' y='68' font-size='52' text-anchor='middle' font-weight='bold'>解</text></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#172554;background:#f8fafc;line-height:1.65}
+a{color:#2563eb;font-weight:700}.wrap{max-width:1120px;margin:auto;padding:26px 16px 70px}
+.kicker{letter-spacing:.18em;font-size:12px;font-weight:800;color:#2563eb}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.25;margin:6px 0;white-space:nowrap}
+@media(max-width:520px){h1{font-size:24px}}
+.lead{max-width:820px}mark{background:linear-gradient(transparent 60%,#ffe45c 60%)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.nav a{background:#fff;border:2px solid #172554;border-radius:999px;padding:6px 14px;text-decoration:none;color:#172554}
+.summary{background:#fff;border:2px solid #172554;border-radius:16px;padding:18px 20px;box-shadow:6px 6px 0 #ffe45c;margin:20px 0}
+.summary ol{margin:8px 0;padding-left:22px}
+section.design{margin:44px 0;border-radius:20px;overflow:hidden;border:2px solid #172554;background:#fff}
+.dhead{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:18px 20px;flex-wrap:wrap}
+.dhead h2{margin:0;font-size:24px}.dhead p{margin:4px 0 0;color:#475569}
+.copy{background:#ffe45c;border:2px solid #172554;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;font-size:15px}
+.copy:active{transform:translateY(1px)}
+.body{padding:18px 20px 24px}
+.cat{font-size:12px;font-weight:800;letter-spacing:.08em}
+.who{color:#64748b;font-size:13px}.prob{font-size:13.5px}.verd{font-weight:700;font-size:13.5px}.meta{font-size:12.5px;color:#64748b}
+.num{font-weight:900}
+/*1 blueyellow*/
+.d1 .dhead{background:#ffe45c}.d1 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.d1 .card{border:2px solid #172554;border-radius:14px;padding:14px 16px;box-shadow:4px 4px 0 #2563eb;background:#fff}
+.d1 .num{font-size:34px;color:#2563eb;line-height:1}.d1 h3{margin:2px 0;font-size:17px}
+.d1 .top{display:flex;justify-content:space-between;align-items:start}
+/*2 washi*/
+.d2{background:#fffaf0}.d2 .dhead{background:#fffaf0;border-bottom:3px solid #c2410c}
+.d2 h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif}
+.d2 .row{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:13px 2px;border-bottom:1px solid #e7e0d2}
+.d2 .num{font-family:serif;font-size:30px;color:#c2410c;text-align:center}
+.d2 h3{margin:0;font-family:serif;font-size:18px}
+/*3 dark tier*/
+.d3{background:#0f172a;color:#e2e8f0}.d3 .dhead{background:#0f172a;color:#fff}.d3 .dhead p{color:#94a3b8}
+.d3 .tier{display:grid;grid-template-columns:64px 1fr;gap:12px;margin:14px 0}
+.d3 .tlabel{font-size:30px;font-weight:900;text-align:center;border-radius:12px;padding:10px 0;height:fit-content;color:#0f172a}
+.d3 .tS{background:#ffe45c}.d3 .tA{background:#f59e0b}.d3 .tB{background:#38bdf8}.d3 .tC{background:#94a3b8}
+.d3 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.d3 .chip{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:9px 12px;max-width:340px}
+.d3 .chip b{display:block;color:#fff}.d3 .who,.d3 .meta{color:#94a3b8}.d3 a{color:#7dd3fc}
+/*4 dashboard*/
+.d4 .dhead{background:#eff6ff}.d4 .tblwrap{overflow-x:auto}
+.d4 table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+.d4 th,.d4 td{border-bottom:1px solid #dbeafe;padding:9px 10px;text-align:left;vertical-align:top}
+.d4 th{background:#2563eb;color:#fff;position:sticky;top:0}
+.d4 .bar{height:8px;background:#dbeafe;border-radius:99px;width:90px}.d4 .bar i{display:block;height:100%;background:#2563eb;border-radius:99px}
+.d4 .pill{background:#dbeafe;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+/*5 sticky*/
+.d5{background:#f1efe9}.d5 .dhead{background:#f1efe9}
+.d5 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.d5 .note{padding:16px;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.14);transform:rotate(-.6deg)}
+.d5 .note:nth-child(even){transform:rotate(.7deg)}
+.d5 h3{margin:2px 0;font-size:16px}.d5 .num{font-size:26px}
+@media(max-width:640px){.d1 .grid,.d5 .grid{grid-template-columns:1fr}.d3 .tier{grid-template-columns:48px 1fr}.body{padding:14px}}
+</style></head><body><div class="wrap">
+<p class="kicker">SERVICE PORTFOLIO — ALL 45</p>
+<h1>全サービス評価、見た目5案</h1>
+<p class="lead">物差しは任天堂・岩田聡さんが宮本茂さんの考えとして紹介した<mark>「アイデアというのは複数の問題を一気に解決するものである」</mark>。作ったサービス・アプリ・ロゴ・プロダクト<strong>全45件</strong>を「誰の、どんな問題を、いくつ解くか」で評価し、同じ全件を5つの見せ方で描き分けた。気に入った番号を選ぶと、その形で本番ポートフォリオへ適用する。</p>
+<div class="nav"><a href="#d1">1 青黄カード</a><a href="#d2">2 生成り×朱</a><a href="#d3">3 黒地ティア表</a><a href="#d4">4 青ダッシュボード表</a><a href="#d5">5 付箋ボード</a><a href="https://yukitchy.github.io/booking-trends-board/service-portfolio/">現行ページ</a></div>
+<div class="summary"><strong>全件を通した判定</strong>
+<ol>
+<li><strong>俺の玉 7問題</strong>：判断・運用の詰まりをまとめて解く中枢</li>
+<li><strong>だんどりー／生徒カルテ／秘書＋AI社員 5問題</strong>：現場の記憶と受付を解く。商品化候補はこの層</li>
+<li><strong>つあろぐ・よみきき・自動編集・eatmap系・ゲッターザウナ 4問題</strong>：記録・迷い・制作を1本化する群</li>
+<li><strong>ロゴ群は2〜4問題</strong>：認知・信頼・差別化・判別。単体より本体と組むと強い</li>
+<li><strong>2問題の単機能</strong>（薬箱・小ロゴ・アイコン型）は単体で増やさず、既存サービスの中の1機能へ寄せる</li>
+</ol>
+<p class="meta">問題数は2026-12-13時点の実物・実績に基づく評価。ロゴは「解く問題」を認知・信頼・判別・使い回しで数えた。</p></div>
+<div id="app"></div>
+<p class="meta">2026-12-13作成。全45件の内訳：A判断・運用8／Bガイド10／Cレッスン6／D発信4／E暮らし5／Fブランド・ロゴ・教材7／Gこれから5。</p>
+</div>
+<script>
+const D=[["俺の玉", "A 判断・運用", "ユウキ／判断が仕事の人", 7, "散らばり・経緯忘れ・選択肢不明・コピペ往復・停止に気づかない・済み未決混在・スマホで決められない", "中枢。決めた瞬間に対応開始", "本番・毎日", "発生日時と鮮度自動化", "https://yukitchy.github.io/booking-trends-board/tama-cockpit/"], ["秘書トリアージ＋AI社員", "A 判断・運用", "ユウキ", 5, "メール混在・返信ゼロ書き・振り分け迷い・夜間停止・経緯不明", "受付から下書きまで一気通貫", "本番", "送信GOの線引き維持", ""], ["比較ハブ", "A 判断・運用", "ユウキ", 3, "5案残骸・最新不明・選ぶ場所が毎回違う", "散らかり対策", "本番", "今後の5案を寄せる", "https://yukitchy.github.io/booking-trends-board/compare-hub/"], ["公開ページE2E見張り", "A 判断・運用", "ページ量産する人", 3, "画像切れ・無言の故障・目視追いつかない", "静かな保険", "定期稼働", "検知から修復まで", ""], ["せばすちゃん通知", "A 判断・運用", "ユウキ", 3, "通知が届かない・引用特定できない・送信台帳が無い", "通知の信頼性", "本番", "引用返信の実地再テスト", ""], ["SnapToMuse", "A 判断・運用", "ユウキ", 3, "スクショ共有の手間・アプリ選択・写真に残る", "手順を減らす道具", "実機確認済み", "背面タップ直行の安定化", "https://yukitchy.github.io/booking-trends-board/snap-to-muse/"], ["Wi-Fi最速固定＋airportd見張り", "A 判断・運用", "自宅サーバー運用者", 3, "回線落ちで全滅・遅い回線に張り付く・暴走に気づかない", "インフラ保険", "mini導入済み", "m2側導入", "https://yukitchy.github.io/booking-trends-board/wifi-spots-20261213/"], ["請求・見積システム", "A 判断・運用", "個人事業者", 3, "請求漏れ・期限超過・書式ばらつき", "事務の詰まり解消", "運用中", "月曜確認の自動化", ""], ["だんどりー", "B ガイド事業", "ツアーガイド", 5, "予約散在・経緯追えない・次の一手不明・レビュー写真連絡が別・同業向け顧客管理が無い", "業界の空白。売れる形に最接近", "本番・商品化検討", "顧客用基盤と保守分担", "https://yukitchy.github.io/booking-trends-board/dandori-lp/"], ["つあろぐ", "B ガイド事業", "ガイド／ゲスト／新人", 4, "会話が消える・育成材料なし・添削素材なし・思い出が残らない", "1本の録音から4用途", "本番", "重複統合・自動化安定", "https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/"], ["Quest Memories写真ページ", "B ガイド事業", "ゲスト／ガイド", 4, "写真受け渡し・容量期限・レビューきっかけ・投稿素材散在", "渡す残す頼む投稿を一度に", "本番", "期限バナー", ""], ["eatmap系マップ", "B ガイド事業", "来日客／ガイド", 4, "店選び迷い・営業時間不明・場所不明・説明ゼロから", "迷いを1枚で解く", "公開中", "写真とピン正確さ", "https://yukitchy.github.io/where-to-eat/"], ["ゲストページ ユリア式／パトリック式", "B ガイド事業", "予約済みゲスト", 4, "集合迷い・流れ不明・食事候補なし・Viatorリンク破損", "案内往復を減らす", "都度生成・本番", "テンプレ統一", ""], ["why-hire＋料金計算機", "B ガイド事業", "予約を迷う来日客", 3, "雇う理由不明・料金計算不明・OTAとの違い不明", "疑問3つを1ページで", "公開中", "自社サイト掲載判断", "https://yukitchy.github.io/booking-trends-board/why-hire/"], ["予約ウェルカムメール自動化", "B ガイド事業", "ゲスト／ガイド", 4, "初回案内遅れ・集合案内漏れ・質問先行収集なし・定型文作成", "予約直後の不安を消す", "本番", "重複送信防止の監視", ""], ["OTA在庫自動クローズ", "B ガイド事業", "ガイド", 3, "二重予約・枠閉め忘れ・手作業巡回", "事故防止", "運用中", "Viator/GYG枠の完遂", ""], ["レビュー取込＋返信", "B ガイド事業", "ガイド", 3, "レビュー散在・返信漏れ・実績が見えない", "信頼の積み上げ", "運用中", "返信状態の同期", ""], ["tips記事群 animesenseijp", "B ガイド事業", "来日客／検索する人", 3, "店情報が古い・価格不明・行く判断できない", "集客の入口", "公開中", "鮮度と写真品質", ""], ["生徒カルテ", "C レッスン事業", "日本語・英会話の先生", 5, "履歴埋没・回数遡れない・週が見渡せない・スマホ不可・次の一手別管理", "先生業の記憶問題。実データ669名5,124件", "mini内本番", "自動更新・板書接続・名前決定", ""], ["italkiコンシェルジュ", "C レッスン事業", "先生／生徒", 4, "空き判定・自動受理・歓迎文・Meetリンク送信", "受付の自動化", "本番", "返信案の精度", ""], ["板書ドキュメント運用", "C レッスン事業", "生徒と先生", 3, "単語散在・復習材料なし・次回入口不明", "毎回効く地味な土台", "運用中", "カルテ接続", ""], ["Meet字幕キャプチャ議事録", "C レッスン事業", "先生／会議参加者", 3, "文字起こし忘れ・議事録作成・決定事項埋没", "記録の取りこぼし防止", "運用中", "要約の自動化", ""], ["教材 ふくしゅう文庫・Dokkai Dojo・JLPT模試", "C レッスン事業", "日本語学習者", 3, "復習先なし・読解練習不足・直前対策なし", "学習の入口", "LPあり", "カルテ教材タブ接続", ""], ["SOTA'S ENGLISH GYM／そうた英語教習所", "C レッスン事業", "そうた本人", 3, "板書肥大・復習できない・継続の楽しさ不足", "個人専用の学習アプリ", "試作〜運用", "汎用化できるか判断", ""], ["よみきき", "D 発信", "音声を出す人／聞く人", 4, "聞き返せない・要約章立てなし・公開日手作業・読み物にならない", "録る読める届くを1本化", "本番", "章立て精度", ""], ["ポッドキャスト自動編集＋bunko", "D 発信", "配信者と相方", 4, "編集時間・効果音区切り・予約投稿・概要欄読み物が別作業", "制作の詰まりを複数解消", "本番・毎週", "外販できる形か判断", ""], ["ネタ帳ボード", "D 発信", "番組の相方とユウキ", 3, "ネタ散在・発信履歴不明・収録前迷い", "準備の迷いを減らす", "公開中", "X投稿カード化", "https://yukitchy.github.io/booking-trends-board/mental-yowayowa-neta-20261212/"], ["SNS投稿テンプレート運用", "D 発信", "配信者", 3, "告知文作成・リンク貼り分け・曜日ばらつき", "発信のリズム作り", "運用中", "週刊まとめの定着", ""], ["ゲッターザウナ", "E 暮らし・遊び", "サウナ仲間", 4, "行き先迷い・情報散在・日程往復・近くの食事不明", "小さいが複数問題の好例", "公開中", "招待コード安定化", ""], ["応募さん 懸賞", "E 暮らし・遊び", "ユウキ", 3, "懸賞探し・締切逃し・条件確認", "自動化可否判定が肝", "候補収集まで", "規約OK完全自動に絞る", ""], ["食べメモ", "E 暮らし・遊び", "ユウキ", 3, "食事記録忘れ・累計不明・写真と紐付かない", "減量目標の土台", "運用中", "同期の恒常化", "https://yukitchy.github.io/booking-trends-board/tabememo/"], ["遊び台帳 Anime Ledger", "E 暮らし・遊び", "ユウキ", 3, "行った店が残らない・ライブ予定散在・チケット確保不明", "遊びの記録を束ねる", "運用中", "入力の軽さ", ""], ["薬箱アプリ", "E 暮らし・遊び", "ユウキ", 2, "飲み忘れ・在庫不明", "単機能寄り。生活記録へ統合候補", "試作", "続ける仕組み", "https://yukitchy.github.io/booking-trends-board/kusuri-box-app/"], ["Anime Senseiロゴ＋マスコット", "F ブランド・ロゴ・教材", "来日客／ユウキ", 4, "認知されない・信頼伝わらない・同業と似る・素材使い回せない", "赤ANIME＋黒帯＋銀髪SD。ブランドの顔", "本番", "LPリブランディング選択", ""], ["俺の玉タイプロゴ＋玉ファビコン", "F ブランド・ロゴ・教材", "ユウキ", 3, "名前がダサい・タブで判別できない・ホーム画面で埋もれる", "名捕手モチーフで一目で分かる", "本番", "—", "https://yukitchy.github.io/booking-trends-board/tama-cockpit/"], ["JOREN 名前＋ロゴ", "F ブランド・ロゴ・教材", "秋葉原を歩く人", 3, "サービス名が伝わらない・判定基準が見えない・覚えられない", "名前と判定をセットで伝える", "試作公開", "判定サンプリング完遂", "https://yukitchy.github.io/booking-trends-board/joren-akihabara/"], ["Quest Memoriesロゴ", "F ブランド・ロゴ・教材", "ゲスト", 2, "写真ページの出所不明・汎用感", "信頼の印。単体では2問題", "本番", "透過・正本維持", ""], ["よみききロゴ", "F ブランド・ロゴ・教材", "聞く人／読む人", 2, "サービス判別・覚えにくさ", "半分ロゴ半分スクショOGPと連動", "本番", "透過確認の徹底", ""], ["自作アプリ アイコン型 黒×ピンク斜め帯", "F ブランド・ロゴ・教材", "ユウキ", 2, "自作アプリ判別・統一感なし", "一文字で揃える型", "運用中", "新規アプリへ適用", ""], ["toaru 予約の窓口", "F ブランド・ロゴ・教材", "小規模事業者", 4, "予約窓口散在・問い合わせ往復・空き確認・案内文作成", "窓口をひとつに", "LP・デモあり", "実顧客で検証", ""], ["顧客用だんどりー 有料版", "G これから作る", "他のツアーガイド", 5, "予約・ゲスト・次の一手・レビュー・写真", "商品化の本命候補", "構想", "基盤と保守分担", ""], ["ワーホリ検定ポータル", "G これから作る", "来日する若者／送り出し側", 5, "検定・住まい・手続き・仕事・生活", "入口1つに束ねる構想", "構想", "提携先の確定", ""], ["ガイド育成 会話データ活用", "G これから作る", "新人ガイド／運営", 4, "添削・育成・採用判断・品質ばらつき", "つあろぐの発展形", "構想", "データの許諾設計", ""], ["ポッドキャスト制作 外販", "G これから作る", "他の配信者", 4, "編集・章立て・予約・読み物化", "一式で渡せる", "構想", "価格と範囲", ""], ["生徒カルテ 外販", "G これから作る", "個人の先生", 5, "履歴・予定・教材・次の一手・連絡", "先生業の記憶を売る", "構想", "名前・自動更新", ""]];
+const tier=n=>n>=5?"S":n==4?"A":n==3?"B":"C";
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const link=x=>x[8]?` <a href="${x[8]}">実物</a>`:"";
+const designs=[
+["d1","1 青黄カード型","俺の玉と同じ青×黄。大きな問題数で一目で強さが分かる。推奨","d1"],
+["d2","2 生成り×朱 和モダン","明朝の縦リスト。読み物として落ち着いて読める","d2"],
+["d3","3 黒地ティア表","S/A/B/Cで格付け。一番強いものが瞬時に分かる","d3"],
+["d4","4 青ダッシュボード表","表＋バー。比較・検索・並べ替え向きの実務型","d4"],
+["d5","5 付箋ボード型","カテゴリ色の付箋。全体を眺めて眺望が効く","d5"]];
+function body(cls){
+ if(cls=="d1")return `<div class="grid">`+D.map(x=>`<article class="card"><div class="top"><div><div class="cat">${esc(x[1])}・${tier(x[3])}</div><h3>${esc(x[0])}</h3></div><div class="num">${x[3]}<span style="font-size:13px">問題</span></div></div><div class="who">誰の：${esc(x[2])}／${esc(x[6])}</div><p class="prob">${esc(x[4])}</p><p class="verd">${esc(x[5])}</p><p class="meta">次：${esc(x[7])}${link(x)}</p></article>`).join("")+`</div>`;
+ if(cls=="d2")return D.map(x=>`<div class="row"><div class="num">${x[3]}</div><div><div class="cat" style="color:#c2410c">${esc(x[1])}・${tier(x[3])}・${esc(x[6])}</div><h3>${esc(x[0])}</h3><div class="who">誰の：${esc(x[2])}</div><p class="prob">${esc(x[4])}</p><p class="verd">${esc(x[5])}</p><p class="meta">次：${esc(x[7])}${link(x)}</p></div></div>`).join("");
+ if(cls=="d3")return ["S","A","B","C"].map(t=>`<div class="tier"><div class="tlabel t${t}">${t}</div><div class="chips">`+D.filter(x=>tier(x[3])==t).map(x=>`<div class="chip"><b>${esc(x[0])}（${x[3]}問題）</b><span class="who">${esc(x[1])}・${esc(x[2])}</span><div class="prob">${esc(x[4])}</div><div class="meta">${esc(x[5])}／次：${esc(x[7])}${link(x)}</div></div>`).join("")+`</div></div>`).join("");
+ if(cls=="d4")return `<div class="tblwrap"><table><tr><th>問題数</th><th>名前</th><th>カテゴリ</th><th>誰の</th><th>解く問題</th><th>判定</th><th>状態／次</th></tr>`+[...D].sort((a,b)=>b[3]-a[3]).map(x=>`<tr><td><strong>${x[3]}</strong> ${tier(x[3])}<div class="bar"><i style="width:${x[3]/7*100}%"></i></div></td><td><strong>${esc(x[0])}</strong>${link(x)}</td><td><span class="pill">${esc(x[1])}</span></td><td>${esc(x[2])}</td><td>${esc(x[4])}</td><td>${esc(x[5])}</td><td>${esc(x[6])}<br><span class="meta">次：${esc(x[7])}</span></td></tr>`).join("")+`</table></div>`;
+ const colors={"A":"#dbeafe","B":"#ffe4e6","C":"#dcfce7","D":"#fef9c3","E":"#ffedd5","F":"#e9d5ff","G":"#e2e8f0"};
+ return `<div class="grid">`+D.map(x=>`<article class="note" style="background:${colors[x[1][0]]}"><div class="cat">${esc(x[1])}・${tier(x[3])}</div><h3>${esc(x[0])}</h3><div class="num">${x[3]}問題</div><div class="who">誰の：${esc(x[2])}</div><p class="prob">${esc(x[4])}</p><p class="verd">${esc(x[5])}</p><p class="meta">${esc(x[6])}／次：${esc(x[7])}${link(x)}</p></article>`).join("")+`</div>`;
+}
+document.getElementById("app").innerHTML=designs.map(d=>`<section class="design ${d[3]}" id="${d[0]}"><div class="dhead"><div><h2>${d[1]}</h2><p>${d[2]}（全45件入り）</p></div><button class="copy" data-t="全サービス評価は案${d[1]}で本番適用して">これにする</button></div><div class="body">${body(d[3])}</div></section>`).join("");
+document.querySelectorAll(".copy").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.t);b.textContent="コピーした"}catch(e){b.textContent=b.dataset.t}});
+</script></body></html>
