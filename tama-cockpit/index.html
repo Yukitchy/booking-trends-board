@@ -236,6 +236,21 @@ footer{border-color:#f0d860;background:#fffbe8}
  main{padding:4px 12px 40px}
 }
 @media(max-width:1023px){.bar .side-resume,.bar .side-refresh{display:none!important}}
+/* スマホ下固定メニュー: 今日/全部/今週/済み のタブ。対応開始バーは選択時だけその上に出る */
+.bnav{display:none}
+@media(max-width:720px){
+ .bar{display:none!important}
+ .bnav{position:fixed;left:0;right:0;bottom:0;z-index:31;display:grid;grid-template-columns:repeat(4,1fr);height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fffffff5;border-top:1.5px solid #f5c400;backdrop-filter:blur(8px)}
+ .bnav button{border:0;background:transparent;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#52627a;font-size:11px;font-weight:900;padding:4px 0 2px}
+ .bnav .bnav-ico{font-size:19px;line-height:1.15}
+ .bnav .bnav-count{font-size:10px;font-weight:900;color:#7c8aa0;line-height:1}
+ .bnav button.on{color:#2563eb}
+ .bnav button.on .bnav-count{color:#2563eb}
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ .answer{display:none;bottom:calc(58px + env(safe-area-inset-bottom))}
+ body.has-selection .answer,body.show-answer .answer{display:flex}
+ body.has-selection,body.show-answer{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+}
 .chip{gap:8px}
 .chip-count{margin-left:auto;flex:0 0 auto;background:#dbeafe;color:#1e3a8a;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;line-height:1.6}
 .chip.on .chip-count{background:#ffe45c;color:#3b2f04}
@@ -252,6 +267,7 @@ footer{border-color:#f0d860;background:#fffbe8}
 <div class="bar" id="bar"></div>
 <section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
+<nav class="bnav" aria-label="メニュー"><button type="button" data-bnav="today"><span class="bnav-ico" aria-hidden="true">●</span><span>今日</span><span class="bnav-count" data-count-for="today"></span></button><button type="button" data-bnav="all"><span class="bnav-ico" aria-hidden="true">☰</span><span>全部</span><span class="bnav-count" data-count-for="all"></span></button><button type="button" data-bnav="week"><span class="bnav-ico" aria-hidden="true">◷</span><span>今週</span><span class="bnav-count" data-count-for="week"></span></button><button type="button" data-bnav="done"><span class="bnav-ico" aria-hidden="true">✓</span><span>済み</span><span class="bnav-count" data-count-for="done"></span></button></nav>
 <div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてください</div><button id="startBtn" disabled>対応開始</button></div>
 <script>
 const LANES=[["today","今日決める"],["tomorrow","明日まで"],["week","今週中"],["any","いつでも"],["done","決まったもの"]];
@@ -380,10 +396,10 @@ if(typeof sel==="string"&&sel.startsWith("other:"))return `玉${i.id}「${i.titl
 return `玉${i.id}「${i.title}」→ ${i.opts[sel][0]}`})}
 function renderAnswer(){const lines=answerLines(),btn=document.getElementById("startBtn");
 document.getElementById("answerTxt").textContent=lines.length?`${lines.length}件選択済み\n`+lines.join("\n"):"選択肢をタップしてください";
-btn.disabled=!lines.length;btn.textContent=lines.length?`この${lines.length}件で対応開始`:"対応開始"}
+btn.disabled=!lines.length;btn.textContent=lines.length?`この${lines.length}件で対応開始`:"対応開始";document.body.classList.toggle("has-selection",lines.length>0)}
 function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone));renderStats();renderAnswer();renderMain();renderSwipe()}
 function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");const by={all:ITEMS.length};for(const [k] of LANES)by[k]=ITEMS.filter(i=>effLane(i)===k).length;return{...by,open:open.length,decided:answerLines().length}}
-function renderStats(){const c=counts();bar.querySelectorAll(".chip-count").forEach(el=>{el.textContent=c[el.dataset.countFor]??0})}
+function renderStats(){const c=counts();bar.querySelectorAll(".chip-count").forEach(el=>{el.textContent=c[el.dataset.countFor]??0});document.querySelectorAll(".bnav-count").forEach(el=>{el.textContent=c[el.dataset.countFor]??0});document.querySelectorAll("[data-bnav]").forEach(b=>b.classList.toggle("on",b.dataset.bnav===filter))}
 function renderBar(){bar.innerHTML=`<h1 class="side-logo"><img class="brand-logo" src="logo-typo4-20261213.png" alt="俺の玉"></h1><button class="side-resume" id="sideResumeBtn" type="button" title="止まっている仕事を棚卸しして再開する（合言葉「再開！！」と同じ）"><span class="ico" aria-hidden="true">▶</span><span id="sideResumeLabel">再開！！</span></button><button class="side-refresh" id="sideRefreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="sideRefreshLabel">最新状態に更新する</span></button><button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}"><span>${v}</span><span class="chip-count" data-count-for="${k}">${counts()[k]??0}</span></button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`;
 bar.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
 const bs=document.getElementById("backSwipe");if(bs)bs.onclick=()=>{document.body.classList.remove("mode-list");window.scrollTo({top:0,behavior:"smooth"})};
@@ -488,12 +504,12 @@ clearTimeout(timer);const data=await res.json().catch(()=>({}));ok=res.ok&&data.
 if(!ok){/* 届かない時だけ最後の手段としてコピーする（Tailscaleが切れている可能性） */
 let copied=false;try{await navigator.clipboard.writeText(lines.join("\n"));copied=true}catch(e){}
 btn.disabled=false;btn.textContent=`この${lines.length}件で対応開始`;
-txt.textContent="受付に届きませんでした。Tailscaleがつながっているか確認して、もう一度押してください。"+(copied?"念のため決定文はコピーしておきました。":"");
+txt.textContent="受付に届きませんでした。Tailscaleがつながっているか確認して、もう一度押してください。"+(copied?"念のため決定文はコピーしておきました。":"");document.body.classList.add("show-answer");
 return}
 moveSelectedToDone();
 btn.disabled=true;btn.textContent=`${lines.length}件 対応開始`;
-txt.textContent=`${lines.length}件、対応を開始しました。30秒以内に拾って動き出します。結果はチャットにリンク付きで出します。`;
-setTimeout(renderAnswer,4000)};
+txt.textContent=`${lines.length}件、対応を開始しました。30秒以内に拾って動き出します。結果はチャットにリンク付きで出します。`;document.body.classList.add("show-answer");
+setTimeout(()=>{document.body.classList.remove("show-answer");renderAnswer()},4000)};
 render();renderSwipe();
 /* 再開！！: 合言葉「再開！！」と同じ指示を受付へ送る。対応側が進行中タスクを棚卸しし、止まっているものを再開して報告する */
 async function doResume(btn,label){btn.disabled=true;if(label)label.textContent="送信中…";const ico=label?null:btn.querySelector(".ico");
@@ -501,11 +517,12 @@ let ok=false;
 try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
 const res=await fetch(TAMA_INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lines:["再開！！（俺の玉ページの再開ボタン。進行中のタスクを棚卸しして実状態を確認し、止まっている・失敗したままのものは文脈を引き継いで再開すること。送信・決済・提出など取り消せない操作は結果を確認してから判断し二重実行しない。最後に正常に動いていたもの／再開したもの／再開できないものと理由／ユウキの判断が要るものを短く報告すること）"]}),signal:ctl.signal});
 clearTimeout(timer);const data=await res.json().catch(()=>({}));ok=res.ok&&data.ok===true}catch(e){ok=false}
-const txt=document.getElementById("answerTxt");
+const txt=document.getElementById("answerTxt");document.body.classList.add("show-answer");
 if(ok){if(label)label.textContent="再開を依頼しました";if(ico){ico.textContent="✓";ico.style.marginLeft="0"};if(txt)txt.textContent="再開！！を受け付けました。棚卸しして止まっているものを動かし、結果はチャットに出します。"}
 else{if(label)label.textContent="届かんかった…";if(ico){ico.textContent="!";ico.style.marginLeft="0"};if(txt)txt.textContent="受付に届きませんでした。Tailscaleがつながっているか確認して、もう一度押してください。"}
-setTimeout(()=>{btn.disabled=false;if(label)label.textContent="再開！！";if(ico){ico.textContent="▶";ico.style.marginLeft="3px"}},6000)}
+setTimeout(()=>{btn.disabled=false;if(label)label.textContent="再開！！";if(ico){ico.textContent="▶";ico.style.marginLeft="3px"}document.body.classList.remove("show-answer")},6000)}
 function doRefresh(btn,label){btn.disabled=true;btn.classList.add("loading");if(label)label.textContent="最新版を開いている…";const url=new URL(location.href);url.searchParams.set("v",Date.now().toString());location.replace(url.toString())}
 document.getElementById("mResumeBtn").onclick=e=>doResume(e.currentTarget,null);
 document.getElementById("mRefreshBtn").onclick=e=>doRefresh(e.currentTarget,null);
+document.querySelectorAll("[data-bnav]").forEach(b=>b.onclick=()=>{filter=b.dataset.bnav;document.body.classList.add("mode-list");render();window.scrollTo({top:0,behavior:"smooth"})});
 </script></body></html>
