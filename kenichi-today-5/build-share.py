@@ -26,7 +26,7 @@ PERSONS = {
         "role": "民泊 × 体験ツアー",
         "role_long": "民泊オーナー × 体験ツアーガイド",
         "face": "kenichi-face-20261213.jpg",
-        "og": "og-kenichi-20261213.jpg",
+        "og": "og-kenichi-20261213b.jpg",
         "desc": "けんいちさんの現在地・抱えている問題・前回をまとめた本人用ページ。",
         "pill": "今日やること／前回",
         "default_sub": "today",
@@ -43,7 +43,7 @@ PERSONS = {
         "role": "toaru・金沢",
         "role_long": "Cafe & Sake Bar toaru（金沢）",
         "face": "chihori-face-20261213b.jpg",
-        "og": "og-chihori-20261213.jpg",
+        "og": "og-chihori-20261213b.jpg",
         "desc": "ちほりさんの現在地・抱えている問題・前回をまとめた本人用ページ。",
         "pill": "現在地・問題・前回",
         "default_sub": "chihori-now",
@@ -80,48 +80,28 @@ def pill(d, xy, text, fnt, fill, fg, pad_x=28, h=52):
 
 
 def make_og(person, cfg):
-    """本人専用OGP 1200x630。その人の顔写真と名前だけを載せる。"""
-    img = Image.new("RGB", (1200, 630), CREAM)
+    """本人専用OGP 1200x630。案1「最小構成」: 題名と名前と丸い顔写真だけ。
+    けんいちさんは選ばれた候補ファイルそのものを使う。"""
+    if person == "kenichi":
+        src = HERE.parent / "ai-consult-ogp-5" / "ogp1-20261213.jpg"
+        (HERE / cfg["og"]).write_bytes(src.read_bytes())
+        print("og:", cfg["og"], "(候補ファイルそのもの)")
+        return
+    img = Image.new("RGB", (1200, 630), (255, 253, 244))
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, 26, 630], fill=YELLOW)
-    d.rectangle([0, 0, 1200, 14], fill=BLUE)
-
-    pill(d, (72, 56), "本人用ページ", font(30), BLUE, (255, 255, 255))
-    d.text((72, 150), "ユウキの", font=font(76), fill=NAVY)
-    # AI相談室＋黄マーカー
-    d.rectangle([72, 322, 470, 348], fill=YELLOW)
-    d.text((72, 238), "AI相談室", font=font(92), fill=NAVY)
-    d.text((72, 372), cfg["name"], font=font(54), fill=INK)
-    d.text((72, 442), cfg["role_long"], font=font(32), fill=GRAY)
-    pill(d, (72, 512), "いいアイデアは複数の問題を解く", font(28), YELLOW, INK, h=56)
-
-    # 右カード（本人の顔写真だけ）
-    card = [680, 110, 1130, 520]
-    d.rounded_rectangle([card[0] + 10, card[1] + 10, card[2] + 10, card[3] + 10],
-                        radius=28, fill=YELLOW)
-    d.rounded_rectangle(card, radius=28, fill=(255, 255, 255), outline=INK, width=4)
+    d.rectangle([0, 0, 18, 630], fill=YELLOW)
+    d.text((92, 158), "ユウキの", font=font(76), fill=NAVY)
+    d.rectangle([92, 322, 468, 348], fill=YELLOW)
+    d.text((92, 248), "AI相談室", font=font(92), fill=NAVY)
+    d.text((92, 392), cfg["name"], font=font(54), fill=NAVY)
     face = Image.open(HERE / cfg["face"]).convert("RGB")
     side = min(face.size)
     face = face.crop(((face.width - side) // 2, (face.height - side) // 2,
                       (face.width + side) // 2, (face.height + side) // 2))
-    face = face.resize((220, 220), Image.LANCZOS)
-    mask = Image.new("L", (220, 220), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, 220, 220], radius=24, fill=255)
-    img.paste(face, (795, 140), mask)
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle([795, 140, 1015, 360], radius=24, outline=INK, width=4)
-    name = cfg["name"]
-    f = font(46)
-    d.text((905, 378), name, font=f, fill=NAVY, anchor="ma")
-    # 青ピルは中央寄せ
-    label = cfg["pill"]
-    pf = font(26)
-    tw = d.textlength(label, font=pf)
-    w = tw + 48
-    x = 905 - w / 2
-    d.rounded_rectangle([x, 478 - 26, x + w, 478 + 26], radius=26, fill=BLUE)
-    d.text((905, 478), label, font=pf, fill=(255, 255, 255), anchor="mm")
-
+    face = face.resize((430, 430), Image.LANCZOS)
+    mask = Image.new("L", (430, 430), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, 430, 430], fill=255)
+    img.paste(face, (700, 100), mask)
     img.save(HERE / cfg["og"], quality=90)
     print("og:", cfg["og"])
 
