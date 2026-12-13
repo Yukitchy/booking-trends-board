@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>背面タップ→Muse</title>
-<meta name="description" content="背面タップ2回で画面を撮って、そのままMuseのチャット欄へ入れるショートカット">
+<meta name="description" content="背面タップ2回で画面を撮って、選ばず自動でMuseへ送るショートカット">
 <meta property="og:title" content="背面タップ→Muse">
-<meta property="og:description" content="撮る→Museを選ぶ→チャット欄に入る。写真フォルダに残らない">
+<meta property="og:description" content="撮る→自動でMuseへ送信。共有シートの選択なし。写真フォルダに残らない">
 <meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/snap-to-muse/og.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/snap-to-muse/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='%23e33' stroke-width='12'/></svg>">
@@ -28,25 +28,25 @@ ol{margin:8px 0;padding-left:1.3em}
 <body>
 <main>
 <h1>背面タップ→Muse</h1>
-<p class="lead">描く機能なし。背面タップ2回で画面を撮って、Museを選ぶだけ。画像はチャット欄に入る。写真フォルダには残らない。</p>
-<div class="flow"><span>背面タップ2回</span>→<span>Museを選ぶ</span>→<span>送信</span></div>
+<p class="lead">描く機能なし。背面タップ2回で画面を撮って、共有シートで選ばなくても自動でMuseへ送る。写真フォルダには残らない。</p>
+<div class="flow"><span>背面タップ2回</span>→<span>自動でMuseへ送信</span>→<span>チャットで反応</span></div>
 <section class="card">
 <h2>入れる</h2>
-<p><a class="btn" href="SnapToMuse6.shortcut" download>SnapToMuse6をダウンロード</a></p>
+<p><a class="btn" href="SnapToMuse7.shortcut" download>SnapToMuse7をダウンロード</a></p>
 <ol>
-<li>古いSnapToMuse／2／3／4／5はショートカットアプリで削除する</li>
+<li>古いSnapToMuse／2／3／4／5／6はショートカットアプリで削除する</li>
 <li>ダウンロードしたファイルを開いて「ショートカットを追加」</li>
-<li>設定→アクセシビリティ→タッチ→背面タップ→ダブルタップでSnapToMuse6を選ぶ</li>
+<li>設定→アクセシビリティ→タッチ→背面タップ→ダブルタップでSnapToMuse7を選ぶ</li>
 </ol>
 </section>
 <section class="card">
 <h2>使う</h2>
 <ol>
 <li>見せたい画面で背面タップ2回</li>
-<li>共有シートで「Muse」を選ぶ（出ないときは一番下の「その他」→「編集」でMuseをオンにする）</li>
-<li>画像がチャット欄に入るので、そのまま送信</li>
+<li>それだけ。共有シートは出ず、画面が自動でMuseへ送られる</li>
+<li>「Museへ送った」通知が出たら完了。Museがチャットで反応する</li>
 </ol>
-<p class="note">中身は2アクションだけ：スクリーンショットを撮る → スクリーンショットを共有。共有の入力が青い「スクリーンショット」になっていれば正解（灰色の「入力」は旧版の不良）。メールも指示入力もペーストもなし。</p>
+<p class="note">中身は撮る→宛先テキスト→メール自動送信（作成画面なし）→通知。iOSの仕様で、共有シートの選択なしに他アプリの入力欄へ直接入れる経路はないため、Museのメール受け口へ自動送信する形にした。初回だけ、送信元アドレスの確認がMuse側で必要になる場合がある（そのときはチャットで案内する）。</p>
 </section>
 </main>
 </body>
