@@ -1,0 +1,83 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OGP改善 5案｜ユウキのAI相談室</title><meta name="description" content="けんいちさん専用ページのOGPから余計な要素を削った改善5案。">
+<meta property="og:title" content="OGP改善 5案"><meta property="og:description" content="黄ピル・青ピル・白枠を外した、けんいちさん専用OGPの5案。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/ai-consult-ogp-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/ai-consult-ogp-5/">
+<link rel="icon" href="../kenichi-today-5/kenichi-face-20261213.jpg">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}aside a:first-of-type{background:#2563eb;color:#fff}aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(16px,4vw,54px) 90px;max-width:1080px}
+.kick{font:700 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(26px,5vw,50px);line-height:1.15;font-weight:900;color:#0b2a7a;margin:8px 0 14px;white-space:nowrap}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:780px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px;font-size:14.5px}.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}h2 .bk{color:#d9a400}.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{border:2px solid #dbe6ff;border-radius:16px;background:#fff;overflow:hidden}table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}th{background:#2563eb;color:#fff;font-weight:800}tr:last-child td{border-bottom:0}td:first-child{font-weight:900;color:#0b2a7a;white-space:nowrap}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px}.bar{flex:1;height:12px;background:#e6edff;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#0b2a7a);border-radius:999px}
+.pick{display:block;width:100%;margin-top:16px;background:#2563eb;color:#fff;border:0;border-radius:999px;padding:15px;font:800 16px inherit;cursor:pointer}.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}.final h2{color:#ffe45c;margin-top:0}.final a{color:#ffe45c;font-weight:800}
+.scoreboard{display:none}.rail{display:none}
+@media(max-width:820px){aside{display:none}main{padding:22px 14px 150px}.grid{grid-template-columns:1fr}
+.stats{display:grid;grid-template-columns:1fr 1fr}.tblwrap{display:none}
+.scoreboard{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+.srow{display:flex;align-items:center;gap:10px;padding:8px 6px;font-size:13px;font-weight:800;color:#0b2a7a;border-radius:10px}.srow span:first-child{flex:none;width:118px}.srow.top{background:#ffe45c}
+.plan{display:none}.plan.on{display:block}
+.rail{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,253,244,.97);border-top:2px solid #dbe6ff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));overflow-x:auto}
+.rail button{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:2px solid #dbe6ff;border-radius:14px;padding:6px;font:800 11px inherit;color:#0b2a7a;cursor:pointer}
+.rail img{width:64px;height:34px;object-fit:cover;border-radius:8px}.rail button.on{border-color:#2563eb;background:#f4f7ff;box-shadow:0 3px 0 #ffe45c}}
+</style></head><body><div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#p1">1 最小構成</a><a href="#p2">2 顔写真を右いっぱい</a><a href="#p3">3 黄色全面</a><a href="#p4">4 青全面</a><a href="#p5">5 名前が主役</a><div class="sp"></div><a href="../kenichi-today-5/share/kenichi-550f77186cf2b6764b555da3/">今の本人用ページ ↗</a></aside>
+<main>
+<p class="kick">ユウキのAI相談室 ＼ OGP改善 ／</p>
+<h1>OGP改善 <span class="hl">5案</span></h1>
+<p class="lead">けんいちさん専用ページのOGPから、<b>黄ピルの文字・青ピルの文字・顔写真まわりの白枠</b>を全部外した5案。名前の重複も消して、文字は題名と名前だけに絞った。</p>
+<div class="stats"><div class="stat">外した要素 <b>4つ</b></div><div class="stat">案 <b>5</b></div><div class="stat">推奨 <b>1 最小構成</b></div><div class="stat">次点 <b>5 名前が主役</b></div></div>
+<div class="alert"><b>前提：</b>全案とも黄ピル「いいアイデアは複数の問題を解く」、青ピル「本人用ページ」「今日やること／前回」、白枠カードは無し。決まった案を本人用ページのOGPへそのまま差し替える。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">同じ物差しで5案を並べた。スマホでは総合順のスコアバーで出る。</p>
+<div class="tblwrap"><table><tr><th>案</th><th>狙い</th><th>総合</th></tr><tr><td>1 最小構成<span class=rec>推奨</span></td><td>生成り地・丸い顔写真・文字は題名と名前だけ</td><td><b>94</b></td></tr><tr><td>2 顔写真を右いっぱい</td><td>写真が右半分を占める一番目立つ形</td><td><b>90</b></td></tr><tr><td>3 黄色全面</td><td>相談室の黄色を全面に敷いた形</td><td><b>88</b></td></tr><tr><td>4 青全面</td><td>青地に白と黄の文字</td><td><b>86</b></td></tr><tr><td>5 名前が主役</td><td>けんいちさんの名前を一番大きく</td><td><b>92</b></td></tr></table></div>
+<div class="scoreboard"><div class="srow top"><span>1 最小構成</span><span class="bar"><i style="width:94%"></i></span><b>94</b></div><div class="srow"><span>5 名前が主役</span><span class="bar"><i style="width:92%"></i></span><b>92</b></div><div class="srow"><span>2 顔写真を右いっぱい</span><span class="bar"><i style="width:90%"></i></span><b>90</b></div><div class="srow"><span>3 黄色全面</span><span class="bar"><i style="width:88%"></i></span><b>88</b></div><div class="srow"><span>4 青全面</span><span class="bar"><i style="width:86%"></i></span><b>86</b></div></div>
+<section class="plan" id="p1"><div class="num">1</div><h3>最小構成<span class="rec">推奨</span></h3><p class="tag">生成り地・丸い顔写真・文字は題名と名前だけ</p>
+<div class="mock"><img src="ogp1-20261213.jpg" alt="案1 最小構成" style="width:100%;display:block;border-radius:10px"></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4>今の見た目のまま、余計な要素だけ全部消えた形。LINEの小さいプレビューでも題名と顔が読める。</div><div class="cell"><h4>気をつける点</h4>変化は一番小さい。</div></div>
+<div class="meter"><span>総合</span><span class="bar"><i style="width:94%"></i></span><b>94</b></div>
+<button class="pick" data-pick="1 最小構成">1 これにする</button></section><section class="plan" id="p2"><div class="num">2</div><h3>顔写真を右いっぱい</h3><p class="tag">写真が右半分を占める一番目立つ形</p>
+<div class="mock"><img src="ogp2-20261213.jpg" alt="案2 顔写真を右いっぱい" style="width:100%;display:block;border-radius:10px"></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4>顔が大きく、誰のページか一瞬で分かる。白枠なしで写真そのものが主役。</div><div class="cell"><h4>気をつける点</h4>写真の解像度が少し粗く見える場合がある。</div></div>
+<div class="meter"><span>総合</span><span class="bar"><i style="width:90%"></i></span><b>90</b></div>
+<button class="pick" data-pick="2 顔写真を右いっぱい">2 これにする</button></section><section class="plan" id="p3"><div class="num">3</div><h3>黄色全面</h3><p class="tag">相談室の黄色を全面に敷いた形</p>
+<div class="mock"><img src="ogp3-20261213.jpg" alt="案3 黄色全面" style="width:100%;display:block;border-radius:10px"></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4>一覧の中で一番目立つ。相談室ページの黄バーと色がつながる。</div><div class="cell"><h4>気をつける点</h4>黄色が強いので好みが分かれる。</div></div>
+<div class="meter"><span>総合</span><span class="bar"><i style="width:88%"></i></span><b>88</b></div>
+<button class="pick" data-pick="3 黄色全面">3 これにする</button></section><section class="plan" id="p4"><div class="num">4</div><h3>青全面</h3><p class="tag">青地に白と黄の文字</p>
+<div class="mock"><img src="ogp4-20261213.jpg" alt="案4 青全面" style="width:100%;display:block;border-radius:10px"></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4>文字のコントラストが一番強く、小さくても読める。</div><div class="cell"><h4>気をつける点</h4>ページ本体の生成り地とは印象が変わる。</div></div>
+<div class="meter"><span>総合</span><span class="bar"><i style="width:86%"></i></span><b>86</b></div>
+<button class="pick" data-pick="4 青全面">4 これにする</button></section><section class="plan" id="p5"><div class="num">5</div><h3>名前が主役</h3><p class="tag">けんいちさんの名前を一番大きく</p>
+<div class="mock"><img src="ogp5-20261213.jpg" alt="案5 名前が主役" style="width:100%;display:block;border-radius:10px"></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4>本人が受け取った瞬間に「自分のページだ」と分かる。肩書きも1行だけ残した。</div><div class="cell"><h4>気をつける点</h4>題名は小さくなる。</div></div>
+<div class="meter"><span>総合</span><span class="bar"><i style="width:92%"></i></span><b>92</b></div>
+<button class="pick" data-pick="5 名前が主役">5 これにする</button></section>
+<div class="final"><h2>推奨は1、名前で届けたいなら5</h2><p>今の印象を変えずに余計な要素だけ消えるのが1。本人が受け取る場面を主役にするなら、名前が一番大きい5。決まったら本人用ページのOGP画像を差し替えて、新しいファイル名で公開する。</p></div>
+</main></div>
+<nav class="rail" aria-label="案の切り替え"></nav>
+<script>
+document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.pick);b.classList.add('done');b.textContent=b.dataset.pick+' をコピーした';});
+(()=>{const plans=[...document.querySelectorAll('.plan')];const rail=document.querySelector('.rail');
+const names=['1 最小','2 顔大','3 黄全面','4 青全面','5 名前'];
+plans.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML='<img src="ogp'+(i+1)+'-20261213.jpg" alt="">'+names[i];b.onclick=()=>show(i);rail.appendChild(b);});
+function show(i){if(innerWidth>820)return;plans.forEach((p,j)=>p.classList.toggle('on',i===j));[...rail.children].forEach((b,j)=>b.classList.toggle('on',i===j));}
+show(0);addEventListener('resize',()=>{if(innerWidth>820)plans.forEach(p=>p.classList.remove('on'));else show([...rail.children].findIndex(b=>b.classList.contains('on'))<0?0:[...rail.children].findIndex(b=>b.classList.contains('on')));});
+})();
+</script></body></html>
