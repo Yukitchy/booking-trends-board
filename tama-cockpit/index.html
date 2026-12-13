@@ -209,13 +209,13 @@ footer{border-color:#f0d860;background:#fffbe8}
 .chip{gap:8px}
 .chip-count{margin-left:auto;flex:0 0 auto;background:#dbeafe;color:#1e3a8a;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;line-height:1.6}
 .chip.on .chip-count{background:#ffe45c;color:#3b2f04}
-/* 再開！！ボタン: 更新ボタンの上。押すと合言葉「再開！！」と同じ再開処理を頼める */
+/* 再開！！・更新ボタン: 一番大事な要素なので左上ロゴ直下に置く */
 .bar .side-resume{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:999px;padding:11px 18px;font-family:inherit;font-size:14px;font-weight:900;cursor:pointer;min-height:44px}
 .bar .side-resume:active{transform:translateY(1px)}.bar .side-resume:disabled{opacity:.65;cursor:wait}
 .bar .side-resume .ico{display:inline-block;font-size:16px;line-height:1}
 @media(min-width:1024px){
- .bar .side-resume{margin-top:auto;width:100%;padding:13px 16px;font-size:15px;min-height:52px}
- .bar .side-refresh{margin-top:8px}
+ .bar .side-resume{margin-top:2px;width:100%;padding:13px 16px;font-size:15px;min-height:52px}
+ .bar .side-refresh{margin-top:0;width:100%}
 }
 </style></head><body>
 <div class="bar" id="bar"></div>
@@ -353,7 +353,7 @@ btn.disabled=!lines.length;btn.textContent=lines.length?`この${lines.length}�
 function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone));renderStats();renderAnswer();renderMain();renderSwipe()}
 function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");const by={all:ITEMS.length};for(const [k] of LANES)by[k]=ITEMS.filter(i=>effLane(i)===k).length;return{...by,open:open.length,decided:answerLines().length}}
 function renderStats(){const c=counts();bar.querySelectorAll(".chip-count").forEach(el=>{el.textContent=c[el.dataset.countFor]??0})}
-function renderBar(){bar.innerHTML=`<h1 class="side-logo"><img class="brand-logo" src="logo-typo4-20261213.png" alt="俺の玉"></h1><button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}"><span>${v}</span><span class="chip-count" data-count-for="${k}">${counts()[k]??0}</span></button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`+`<button class="side-resume" id="sideResumeBtn" type="button" title="止まっている仕事を棚卸しして再開する（合言葉「再開！！」と同じ）"><span class="ico" aria-hidden="true">▶</span><span id="sideResumeLabel">再開！！</span></button><button class="side-refresh" id="sideRefreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="sideRefreshLabel">最新状態に更新する</span></button>`;
+function renderBar(){bar.innerHTML=`<h1 class="side-logo"><img class="brand-logo" src="logo-typo4-20261213.png" alt="俺の玉"></h1><button class="side-resume" id="sideResumeBtn" type="button" title="止まっている仕事を棚卸しして再開する（合言葉「再開！！」と同じ）"><span class="ico" aria-hidden="true">▶</span><span id="sideResumeLabel">再開！！</span></button><button class="side-refresh" id="sideRefreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="sideRefreshLabel">最新状態に更新する</span></button><button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}"><span>${v}</span><span class="chip-count" data-count-for="${k}">${counts()[k]??0}</span></button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`;
 bar.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
 const bs=document.getElementById("backSwipe");if(bs)bs.onclick=()=>{document.body.classList.remove("mode-list");window.scrollTo({top:0,behavior:"smooth"})};
 const sr=document.getElementById("sideRefreshBtn");if(sr)sr.onclick=()=>doRefresh(sr,document.getElementById("sideRefreshLabel"));
