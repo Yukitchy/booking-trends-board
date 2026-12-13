@@ -270,7 +270,7 @@ footer{border-color:#f0d860;background:#fffbe8}
 <nav class="bnav" aria-label="メニュー"><button type="button" data-bnav="today"><span class="bnav-ico" aria-hidden="true">●</span><span>今日</span><span class="bnav-count" data-count-for="today"></span></button><button type="button" data-bnav="all"><span class="bnav-ico" aria-hidden="true">☰</span><span>全部</span><span class="bnav-count" data-count-for="all"></span></button><button type="button" data-bnav="week"><span class="bnav-ico" aria-hidden="true">◷</span><span>今週</span><span class="bnav-count" data-count-for="week"></span></button><button type="button" data-bnav="done"><span class="bnav-ico" aria-hidden="true">✓</span><span>済み</span><span class="bnav-count" data-count-for="done"></span></button></nav>
 <div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてください</div><button id="startBtn" disabled>対応開始</button></div>
 <script>
-const LANES=[["today","今日決める"],["tomorrow","明日まで"],["week","今週中"],["any","いつでも"],["done","決まったもの"]];
+const LANES=[["today","今日決める"],["tomorrow","明日まで"],["week","今週中"],["any","いつでも"],["done","済み"]];
 const ITEMS=[
 {id:1,lane:"today",due:"今日18:00",dueSub:"コンサル開始",title:"ケンイチさん今日150分の使い方",weight:"重さ 中 ・ 選べば今日の進行が決まる",
 what:"今日18:00〜20:30の第2回で、<mark>何をやるか</mark>を決める話。だんどりーを目の前で使ってもらう流れが本命で、実演セット・概要スライド・LP・リスティング改善調査まで準備済み。",
@@ -398,7 +398,7 @@ function renderAnswer(){const lines=answerLines(),btn=document.getElementById("s
 document.getElementById("answerTxt").textContent=lines.length?`${lines.length}件選択済み\n`+lines.join("\n"):"選択肢をタップしてください";
 btn.disabled=!lines.length;btn.textContent=lines.length?`この${lines.length}件で対応開始`:"対応開始";document.body.classList.toggle("has-selection",lines.length>0)}
 function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone));renderStats();renderAnswer();renderMain();renderSwipe()}
-function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");const by={all:ITEMS.length};for(const [k] of LANES)by[k]=ITEMS.filter(i=>effLane(i)===k).length;return{...by,open:open.length,decided:answerLines().length}}
+function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");const by={all:open.length};for(const [k] of LANES)by[k]=ITEMS.filter(i=>effLane(i)===k).length;return{...by,open:open.length,decided:answerLines().length}}
 function renderStats(){const c=counts();bar.querySelectorAll(".chip-count").forEach(el=>{el.textContent=c[el.dataset.countFor]??0});document.querySelectorAll(".bnav-count").forEach(el=>{el.textContent=c[el.dataset.countFor]??0});document.querySelectorAll("[data-bnav]").forEach(b=>b.classList.toggle("on",b.dataset.bnav===filter))}
 function renderBar(){bar.innerHTML=`<h1 class="side-logo"><img class="brand-logo" src="logo-typo4-20261213.png" alt="俺の玉"></h1><button class="side-resume" id="sideResumeBtn" type="button" title="止まっている仕事を棚卸しして再開する（合言葉「再開！！」と同じ）"><span class="ico" aria-hidden="true">▶</span><span id="sideResumeLabel">再開！！</span></button><button class="side-refresh" id="sideRefreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="sideRefreshLabel">最新状態に更新する</span></button><button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}"><span>${v}</span><span class="chip-count" data-count-for="${k}">${counts()[k]??0}</span></button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`;
 bar.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
@@ -420,11 +420,11 @@ ${!cp&&i.lane!=="done"&&i.opts.length?`<div class="other ${typeof sel==="string"
 ${!cp&&i.lane!=="done"?`<div class="resolved-row"><button type="button" class="resolved ${sel==="resolved"?"on":""}" data-resolved="${i.id}">${sel==="resolved"?"✓ 解決済（タップで取り消し）":"解決済にする"}</button></div>`:""}
 ${i.weight?`<div class="weight">${i.weight}</div>`:""}</article>`}
 function renderMain(){let html="",shown=0;
-for(const [lane,label] of LANES){if(filter!=="all"&&filter!==lane)continue;
+for(const [lane,label] of LANES){if(filter==="all"&&lane==="done")continue;if(filter!=="all"&&filter!==lane)continue;
 const items=ITEMS.filter(i=>effLane(i)===lane&&(!query||JSON.stringify(i).includes(query)));
 if(!items.length)continue;shown+=items.length;
 html+=`<div class="lane">${label}<span>${items.length}件</span></div>`+items.map(card).join("")}
-main.innerHTML=shown?html+`<footer><b>出し方の約束</b><br>「俺の玉」と言われたら、まず一次情報で精査して済んだものを外し、このページを最新化してからリンクを出す。チャットでは最優先の1件だけを、経緯とリンクと選択肢つきで出す。番号だけ・記号だけの玉は出さない。メール送信など取り消せないものは事前確認する。決まった玉は「決まったもの」へ移し、決まるまで繰り返し出す。</footer><div class="marquee-bottom" aria-hidden="true"><span class="in">${"TAMA COCKPIT ✦ DECIDE TODAY ✦ 俺の玉 ✦ ".repeat(6)}</span></div>`:'<div class="empty">該当なし</div>';
+main.innerHTML=shown?html+`<footer><b>出し方の約束</b><br>「俺の玉」と言われたら、まず一次情報で精査して済んだものを外し、このページを最新化してからリンクを出す。チャットでは最優先の1件だけを、経緯とリンクと選択肢つきで出す。番号だけ・記号だけの玉は出さない。メール送信など取り消せないものは事前確認する。決まった玉は「済み」へ自動で移し、決まるまで繰り返し出す。</footer><div class="marquee-bottom" aria-hidden="true"><span class="in">${"TAMA COCKPIT ✦ DECIDE TODAY ✦ 俺の玉 ✦ ".repeat(6)}</span></div>`:(filter==="all"?'<div class="empty">判断待ちなし。済んだ玉は「済み」タブにあります。</div>':'<div class="empty">該当なし</div>');
 main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.id),idx=+b.dataset.idx;
 decided[item.id]=idx;saveDecided();
 document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
@@ -446,7 +446,7 @@ const settled=total-q.filter(i=>decided[i.id]===undefined).length;
 const remain=q.filter(i=>decided[i.id]===undefined).length;
 swipeIdx=Math.max(0,Math.min(swipeIdx,q.length-1));
 const nav=`<div class="sw-nav"><button type="button" class="on" data-sw="decide"><b>●</b>決める</button><button type="button" data-sw="list"><b>☰</b>一覧</button><button type="button" data-sw="done"><b>✓</b>済み ${counts().done}</button></div>`;
-if(!q.length){el.innerHTML=`<div class="sw-head"><b>俺の玉</b><span>判断待ち 0件</span></div><div class="sw-progress"><i style="width:100%"></i></div><div class="sw-done"><b>全部さばけました</b><p>対応を開始した玉は「決まったもの」へ移してある。<br>戻したいものは済み一覧から未決に戻せる。</p><button type="button" data-sw="done">済みを見る</button></div>${nav}`;bindSwipeNav(el);return}
+if(!q.length){el.innerHTML=`<div class="sw-head"><b>俺の玉</b><span>判断待ち 0件</span></div><div class="sw-progress"><i style="width:100%"></i></div><div class="sw-done"><b>全部さばけました</b><p>対応を開始した玉は「済み」へ自動で移してある。<br>戻したいものは済み一覧から未決に戻せる。</p><button type="button" data-sw="done">済みを見る</button></div>${nav}`;bindSwipeNav(el);return}
 const i=q[swipeIdx],sel=decided[i.id];
 el.innerHTML=`<div class="sw-head"><b>あと${remain}件</b><span>${LANES.find(l=>l[0]===i.lane)[1]} · ${swipeIdx+1}/${q.length}枚目</span></div>
 <div class="sw-progress"><i style="width:${total?settled/total*100:0}%"></i></div>
