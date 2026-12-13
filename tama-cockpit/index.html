@@ -4,7 +4,7 @@
 <title>俺の玉コックピット</title>
 <meta property="og:title" content="俺の玉コックピット">
 <meta property="og:description" content="判断待ちを期限順に。何の話か・経緯・実物リンク・選択肢を1枚で。タップで選んで答えをコピー。">
-<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tama-cockpit/og-20261213.jpg">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tama-cockpit/og-20261213b.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tama-cockpit/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23d92323'/></svg>">
 <style>
@@ -90,12 +90,83 @@ footer b{color:#d92323}.empty{text-align:center;color:#666;padding:40px 0;font-w
 .copied-note{background:#e6f4ea;border:2px solid #137333;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:800;color:#0d5c28;line-height:1.6;margin-top:10px}
 .undo{margin-top:8px;width:100%;border:2px solid #161616;background:#fff;border-radius:12px;padding:10px 16px;font-size:13.5px;font-weight:900;font-family:inherit;cursor:pointer}
 details.hist summary{cursor:pointer;font-weight:900}
+
+/* ===== PC/スマホ統一デザイン 2026-12-13: 白×青 清潔コンサル + 黄マーキー/等幅ラベル ===== */
+body{background:linear-gradient(180deg,#eef6ff,#fffbe8 520px,#fff);color:#243044}
+.marquee{overflow:hidden;background:#ffe45c;color:#3b2f04;border-bottom:1.5px solid #f5c400;white-space:nowrap}
+.marquee .in{display:inline-block;padding:7px 0;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:900;letter-spacing:.16em;font-size:12px;animation:mq 24s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .in{animation:none}}
+header{background:transparent;color:#243044;padding:30px 20px 18px;max-width:980px;margin:0 auto}
+.k{color:#2563eb;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.22em}
+h1{color:#1e3a8a}h1 .y{background:linear-gradient(transparent 55%,#ffe45c 55%);padding:0 4px}
+header p{color:#52627a}header p mark{background:#ffe45c;padding:0 3px}
+.rule{height:6px;border-radius:99px;background:linear-gradient(90deg,#2563eb,#f5c400);width:200px}
+.stat{background:#fff;border:1.5px solid #dbeafe;color:#52627a}.stat b{color:#1e3a8a}
+.refresh{background:#2563eb;border-color:#2563eb;box-shadow:0 8px 20px #2563eb33}
+.refresh-note{color:#7c8aa0}
+.bar{background:#eaf2fff2;border-bottom:1.5px solid #bfdbfe;backdrop-filter:blur(8px)}
+.chip{border:1.5px solid #bfdbfe;color:#1e3a8a;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+.chip.on{background:#2563eb;border-color:#2563eb}
+.bar input{border:1.5px solid #bfdbfe;color:#243044;min-height:40px}
+.backSwipe{border:1.5px solid #f5c400;background:#fff3b0;color:#6b5200}
+main{max-width:980px}
+.lane{color:#1e3a8a;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.18em}
+.lane:after{background:#bfdbfe;height:1.5px}.lane span{background:#2563eb;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.card,.sw-card{background:#fff;border:1.5px solid #dbeafe;border-radius:22px;box-shadow:0 12px 32px #64748b1f}
+.num{background:#2563eb;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;border-radius:12px;min-width:44px;height:44px;font-size:19px}
+h2{color:#1e3a8a}.due{color:#2563eb}.due small{color:#7c8aa0}
+.what{color:#334155}.what mark{background:#ffe45c}
+.hist{background:#f5f9ff;border-left:5px solid #2563eb;border-radius:0 12px 12px 0;color:#475569}
+.hist b{background:#2563eb;border-radius:999px;padding:1px 9px}
+.links a{border:1.5px solid #bfdbfe;color:#2563eb;background:#eef6ff}
+.opt{border:1.5px solid #bfdbfe;color:#243044;border-radius:14px;background:#fff}
+.opt .tag{color:#2563eb;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.14em}
+.opt.rec{background:#2563eb;border-color:#2563eb;color:#fff}.opt.rec .tag{color:#ffe45c}
+.opt.sel{outline:3px solid #f59e0b}
+.weight{color:#7c8aa0}
+.shot{border:1.5px solid #bfdbfe;background:#fff;border-radius:16px}
+.shot figcaption{background:#eaf2ff;color:#1e3a8a}.shot figcaption span:last-child{color:#2563eb}
+.other input{border:2px dashed #b6c4d8;background:#fffef7;color:#243044}
+.other button{border:0;background:#fbbf24;color:#3b2f04}
+.other.sel input{outline:3px solid #f59e0b}
+.resolved{border:1.5px solid #86c79a}
+.answer{background:#fffffff2;color:#243044;border-top:1.5px solid #bfdbfe;backdrop-filter:blur(8px);box-shadow:0 -8px 24px #64748b1a}
+.answer button{background:#2563eb;border-radius:12px;min-height:48px}
+.answer button:disabled{background:#cbd5e1}
+.answer button.sub{background:#fff;color:#2563eb;border:1.5px solid #2563eb}
+.answer button.sub:disabled{background:#f1f5f9;color:#94a3b8;border-color:#e2e8f0}
+footer{background:#fff;border:1.5px solid #dbeafe;color:#52627a;border-radius:18px}footer b{color:#2563eb}
+/* スマホ スワイプも同じ部品・同じ色 */
+.sw-head b{color:#1e3a8a}.sw-head span{color:#7c8aa0}
+.sw-progress{background:#dbeafe}.sw-progress i{background:#2563eb}
+.sw-pager button{border:1.5px solid #bfdbfe;color:#1e3a8a}.sw-pager span{color:#7c8aa0}
+.sw-card .opt.sel{background:#2563eb;color:#fff;border-color:#2563eb;outline:3px solid #f59e0b}
+.sw-card .opt.sel .tag{color:#ffe45c}
+.sw-nav button{border:1.5px solid #bfdbfe;color:#1e3a8a;background:#fff}
+.sw-nav button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.sw-done{border:1.5px solid #bfdbfe;box-shadow:0 12px 32px #64748b1f}.sw-done b{color:#1e3a8a}
+.sw-done button{border:0;background:#fbbf24;color:#3b2f04}
+.undo{border:1.5px solid #bfdbfe;color:#1e3a8a}
+/* PC: 左サイドバー＋詳細（案1）の骨格、スマホと同一パレット */
+@media(min-width:1024px){
+ body{padding-left:248px}
+ .marquee{margin-left:-248px}
+ .bar{position:fixed;left:0;top:0;bottom:0;width:248px;z-index:25;flex-direction:column;align-items:stretch;overflow-x:hidden;overflow-y:auto;padding:22px 16px;border-bottom:0;border-right:1.5px solid #bfdbfe}
+ .bar::before{content:"TAMA 01 — LANES";font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;font-weight:900;letter-spacing:.2em;color:#2563eb;margin:2px 2px 10px}
+ .bar .chip{width:100%;justify-content:flex-start;padding:11px 16px}
+ .bar input{flex:0 0 auto;width:100%;margin-top:6px}
+ header{padding-top:36px}
+ .answer{left:248px}
+}
+@media(max-width:720px){header{padding:22px 16px 14px}.num{min-width:40px;height:40px}}
 </style></head><body>
-<header><div class="k">TAMA COCKPIT ・ 案2インボックス型</div><h1>俺の玉コックピット</h1>
-<p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。スマホは案2スワイプカード型で1件ずつ決める。選んだ分は全部下に溜まり、右下ボタンでまとめてコピーしてチャットに貼るだけ。<mark>コピーした玉は対処済みとして「決まったもの」へ移る</mark>。終わった玉は「解決済」ボタンでも閉じられる。</p>
+<div class="marquee" aria-hidden="true"><span class="in">TAMA COCKPIT ＼ 今日決める ／ 期限順 ＼ 選んでコピー ／ TAMA COCKPIT ＼ 今日決める ／ 期限順 ＼ 選んでコピー ／&nbsp;</span></div>
+<header><div class="k">TAMA COCKPIT ・ PC/スマホ統一デザイン</div><h1>俺の<span class="y">玉</span>コックピット</h1>
+<p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。PCは左サイドバー＋一覧、スマホはスワイプカードで1件ずつ決める。見た目と部品は両方で統一した。選んだ分は全部下に溜まり、右下ボタンでまとめてコピーしてチャットに貼るだけ。<mark>コピーした玉は対処済みとして「決まったもの」へ移る</mark>。終わった玉は「解決済」ボタンでも閉じられる。</p>
 <div class="rule"></div><div class="stats" id="stats"></div>
 <div class="hero-actions"><button class="refresh" id="refreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="refreshLabel">最新状態に更新する</span></button><span class="refresh-note">公開済みの最新版を、キャッシュを切って開き直す。それでも古いときはチャットで「俺の玉」と送ってやぁん。</span></div>
-<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 15:57 JST ・ 玉1に実演セットと改善調査を反映、玉5を669名へ修正、新玉17〜19追加 ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<p style="margin-top:10px;font-size:12px;color:#7c8aa0">最終更新 2026-12-13 16:28 JST ・ PC/スマホの見た目を白×青＋黄マーキーで統一（PC左サイドバー／スマホスワイプ） ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
 <div class="bar" id="bar"></div>
 <section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
@@ -199,17 +270,17 @@ links:[],opts:[["様子見","loadが低い間は触らない",1],["再起動す�
 {id:106,lane:"done",due:"終了",dueSub:"",title:"せばすちゃん候補A/Bは無視",what:"引用返信の対象が特定できず、ユウキ判断でこの玉は終了。",hist:[["決定","無視してよい"]],links:[],opts:[]}
 ];
 const IMGS={
-1:["../kenichi-today-5/og-20261213.jpg","今日やること5案","https://yukitchy.github.io/booking-trends-board/kenichi-today-5/"],
-2:["../kenichi-archive/og-20261213.jpg","ケンイチ統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],
+1:["../kenichi-today-5/og-20261213b.jpg","今日やること5案","https://yukitchy.github.io/booking-trends-board/kenichi-today-5/"],
+2:["../kenichi-archive/og-20261213b.jpg","ケンイチ統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],
 5:["../student-portal-karte/og.jpg","生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"],
 6:["../student-portal-weekfit-5/og.jpg","週カレンダー全体表示5案","https://yukitchy.github.io/booking-trends-board/student-portal-weekfit-5/"],
 9:["../moonlight-check-914/og.jpg","Moonlightチェックリスト","https://yukitchy.github.io/booking-trends-board/moonlight-check-914/"],
-11:["../why-hire-preview/og-20261213.jpg","why-hireプレビュー","https://yukitchy.github.io/booking-trends-board/why-hire-preview/"],
+11:["../why-hire-preview/og-20261213b.jpg","why-hireプレビュー","https://yukitchy.github.io/booking-trends-board/why-hire-preview/"],
 12:["../tsuarogu-guestbook/og-tourlog-s3.png","つあろぐ","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/"],
 13:["../snap-to-muse/og.jpg","SnapToMuse","https://yukitchy.github.io/booking-trends-board/snap-to-muse/"],
 15:["../mental-yowayowa-neta-5-v2/og-5-v2.jpg","メンタル ネタボード5案v2","https://yukitchy.github.io/booking-trends-board/mental-yowayowa-neta-5-v2/"],
 103:["../tsuarogu-guestbook/og-tourlog-s3.png","メンタル読み物版","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/mental-1212.html"],
-104:["../kenichi-archive/og-20261213.jpg","ケンイチ統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],
+104:["../kenichi-archive/og-20261213b.jpg","ケンイチ統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],
 105:["../student-portal-karte/og.jpg","生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]
 };
 let filter="all",query="";
