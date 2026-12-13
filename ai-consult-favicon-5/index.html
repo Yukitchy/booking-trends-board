@@ -82,22 +82,21 @@ aside a{padding:8px 14px;font-size:13px}
 
 /* mobile thumbnail rail (board5, 2026-12-13) */
 .mrail{display:none}
+/* mobile score bar compare (compact3, 2026-12-13) */
+.scorebar{display:none}
 @media(max-width:820px){
  main{padding:20px 16px 132px}
  h1{font-size:clamp(24px,7.2vw,30px);white-space:nowrap}
  .lead{font-size:14.5px}
  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  .stat{padding:9px 10px;text-align:center}
- .tblwrap{overflow:visible}
- table{min-width:0}
- table,tr,td{display:block;width:100%}
- table tr:first-child{display:none}
- table tr{padding:10px 14px;border-bottom:1px solid #e6edff}
- table tr:last-child{border-bottom:0}
- td{border:0;padding:2px 0;white-space:normal}
- td:first-child{white-space:normal;font-size:15px}
- td:last-child{font-weight:900;color:#2563eb}
- td:last-child::before{content:"総合 "}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
  .plan{padding:18px 16px;margin:16px 0}
  .plan .num{font-size:40px}
  .mock{padding:14px}
@@ -123,6 +122,7 @@ aside a{padding:8px 14px;font-size:13px}
 <h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
 <p class="sub">同じ物差しは、16pxでの読みやすさ・ロゴとの一致・タブでの見つけやすさです。</p>
 <div class="tblwrap"><table><tr><th>案</th><th>狙い</th><th>総合</th></tr><tr><td>1 相の字・生成り <span class=rec>推奨</span></td><td>ロゴの地と濃紺をそのまま縮めた本命</td><td>92</td></tr><tr><td>2 AI・青地</td><td>青いタブで一番目立つ</td><td>88</td></tr><tr><td>3 相の字・黄地</td><td>黄サイドバーと地続きの明るさ</td><td>90</td></tr><tr><td>4 ユの字・生成り</td><td>ユウキの頭文字で軽やか</td><td>82</td></tr><tr><td>5 相の字・濃紺地</td><td>暗いタブバーでも沈まない</td><td>89</td></tr><tr><td>6 吹き出し回路 <span class=rec>推奨</span></td><td>相談の吹き出しの中にAIの回路網</td><td>94</td></tr><tr><td>7 ロボット助手</td><td>黄地に愛嬌のあるAI助手の顔</td><td>90</td></tr><tr><td>8 回路の頭</td><td>頭の中の回路で知能そのもの</td><td>86</td></tr><tr><td>9 AIの星</td><td>生成AIのきらめき、最小でも最強</td><td>91</td></tr><tr><td>10 歯車吹き出し</td><td>自動化の歯車と相談の吹き出し</td><td>88</td></tr></table></div>
+<div class="scorebar" aria-label="総合順スコアバー"><div class="brow"><span>6 吹き出し回路</span><div class="bbar"><i style="width:94%"></i></div><em>94</em></div><div class="brow"><span>1 相の字・生成り</span><div class="bbar"><i style="width:92%"></i></div><em>92</em></div><div class="brow"><span>9 AIの星</span><div class="bbar"><i style="width:91%"></i></div><em>91</em></div><div class="brow"><span>3 相の字・黄地</span><div class="bbar"><i style="width:90%"></i></div><em>90</em></div><div class="brow"><span>7 ロボット助手</span><div class="bbar"><i style="width:90%"></i></div><em>90</em></div><div class="brow"><span>5 相の字・濃紺地</span><div class="bbar"><i style="width:89%"></i></div><em>89</em></div><div class="brow"><span>2 AI・青地</span><div class="bbar"><i style="width:88%"></i></div><em>88</em></div><div class="brow"><span>10 歯車吹き出し</span><div class="bbar"><i style="width:88%"></i></div><em>88</em></div><div class="brow"><span>8 回路の頭</span><div class="bbar"><i style="width:86%"></i></div><em>86</em></div><div class="brow"><span>4 ユの字・生成り</span><div class="bbar"><i style="width:82%"></i></div><em>82</em></div></div>
 
 <section class="plan" id="p1"><div class="num">01</div><h3>相の字・生成り <span class="rec">推奨</span></h3><div class="tag">ロゴの地と濃紺をそのまま縮めた本命</div>
 <div class="mock"><div class="sizes">
