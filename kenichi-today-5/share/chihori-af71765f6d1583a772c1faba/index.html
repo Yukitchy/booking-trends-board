@@ -304,7 +304,7 @@ body.share-mode .share-ico{display:none}
   }
   var initial=cfg.hash_sub[location.hash];
   if(initial){ showSub(initial); setActiveLane(location.hash); }
-  else showSub(cfg.default_sub);
+  else { showSub(cfg.initial_sub||cfg.default_sub); if(cfg.initial_lane) setActiveLane(cfg.initial_lane); }
   if(location.hash==='#problems'){
     var pe=document.getElementById('problems');
     if(pe) pe.scrollIntoView();

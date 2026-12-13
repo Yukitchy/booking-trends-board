@@ -28,14 +28,16 @@ PERSONS = {
         "face": "kenichi-face-20261213.jpg",
         "og": "og-kenichi-20261213b.jpg",
         "desc": "けんいちさんの現在地・抱えている問題・前回をまとめた本人用ページ。",
-        "pill": "今日やること／前回",
+        "pill": "今日やること／前回／前々回",
         "default_sub": "today",
-        "hash_sub": {"#previous": "previous", "#problems": "today"},
+        "initial_sub": "previous",
+        "initial_lane": "#previous",
+        "hash_sub": {"#previous": "previous", "#previous2": "previous2", "#problems": "today"},
         "section_map": {
             "kenichi-top": "#kenichi-top", "p1": "#p1", "problems": "#problems",
             "p2": "#p2", "p3": "#p3", "p4": "#p4", "p5": "#p5", "links": "#links",
         },
-        "lane_sub": {"#previous": "previous"},
+        "lane_sub": {"#previous": "previous", "#previous2": "previous2"},
     },
     "chihori": {
         "token": "af71765f6d1583a772c1faba",
@@ -179,7 +181,7 @@ SHARE_JS = """
   }
   var initial=cfg.hash_sub[location.hash];
   if(initial){ showSub(initial); setActiveLane(location.hash); }
-  else showSub(cfg.default_sub);
+  else { showSub(cfg.initial_sub||cfg.default_sub); if(cfg.initial_lane) setActiveLane(cfg.initial_lane); }
   if(location.hash==='#problems'){
     var pe=document.getElementById('problems');
     if(pe) pe.scrollIntoView();
@@ -232,7 +234,10 @@ def build_page(person, cfg, src):
     html = re.sub(r'src="(?![a-z]+:|//|#)([^"]+)"', r'src="../../\1"', html)
 
     # --- スクリプトを本人専用の最小版へ差し替え（他方の名前・合言葉を含めない） ---
-    js_cfg = {k: cfg[k] for k in ("default_sub", "hash_sub", "section_map", "lane_sub")}
+    js_cfg = {k: cfg[k] for k in ("default_sub", "hash_sub", "section_map", "lane_sub") if k in cfg}
+    for k in ("initial_sub", "initial_lane"):
+        if k in cfg:
+            js_cfg[k] = cfg[k]
     html = re.sub(r"\n<script>.*?</script>\n", "\n" + SHARE_JS.replace(
         "__CFG__", json.dumps(js_cfg, ensure_ascii=False)) + "\n", html, flags=re.S)
 
