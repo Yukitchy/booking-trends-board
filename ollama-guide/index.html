@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ollama運用ガイド｜単純作業はローカルAIへ</title>
+<meta name="description" content="Mac miniに入れたOllamaの概要と使い方、長所と短所、本隊AIや通常プログラムとの違い、今後の運用法をまとめたページ。">
+<meta property="og:title" content="Ollama運用ガイド">
+<meta property="og:description" content="単純作業はローカルAIへ。概要・使い方・長所短所・今後の運用法。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/ollama-guide/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/ollama-guide/og-20261213.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fffdf4;color:#17233b;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75}
+a{color:#0757c9}.layout{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;background:#ffe45c;padding:28px 18px;border-right:3px solid #17233b}
+.logo{font-size:30px;font-weight:900;letter-spacing:-.04em;line-height:1.05}.logo small{display:block;font-size:13px;letter-spacing:.08em;margin-top:6px}
+nav{display:grid;gap:8px;margin-top:28px}nav a{background:#fff;color:#17233b;text-decoration:none;font-weight:800;border:2px solid #17233b;border-radius:999px;padding:7px 13px;font-size:14px}
+nav a:hover{background:#17233b;color:#fff}.side-note{margin-top:22px;font-size:13px;font-weight:700}
+main{max-width:1040px;width:100%;margin:0 auto;padding:44px 34px 90px}
+.eyebrow{display:inline-block;background:#17233b;color:#fff;font-weight:900;border-radius:999px;padding:3px 12px;font-size:13px}
+h1{font-size:clamp(30px,6vw,58px);line-height:1.12;letter-spacing:-.045em;margin:16px 0 14px;white-space:nowrap}
+.lead{font-size:19px;max-width:780px}.mark{background:linear-gradient(transparent 58%,#ffe45c 58%);font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+.stat{background:#fff;border:2px solid #17233b;border-radius:16px;padding:16px;box-shadow:4px 4px 0 #17233b}
+.stat b{display:block;font-size:28px;line-height:1.1}.stat span{font-size:13px;color:#536078;font-weight:700}
+section{margin-top:54px}h2{font-size:clamp(25px,4vw,36px);line-height:1.25;letter-spacing:-.03em;border-bottom:4px solid #ffe45c;padding-bottom:8px}
+h3{font-size:20px;margin:26px 0 8px}p{margin:10px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:2px solid #d8dfef;border-radius:18px;padding:20px}.card h3{margin-top:0}
+.card.good{border-color:#1c9d68}.card.bad{border-color:#e05252}.card.blue{border-color:#0757c9}
+ul{padding-left:1.25em;margin:8px 0}li{margin:5px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border:2px solid #17233b;border-radius:14px;overflow:hidden}
+th,td{padding:12px 14px;border-bottom:1px solid #d8dfef;text-align:left;vertical-align:top}th{background:#17233b;color:#fff}tr:last-child td{border-bottom:0}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin:20px 0}
+.flow .box{background:#fff;border:2px solid #17233b;border-radius:16px;padding:16px;text-align:center;font-weight:800}
+.flow .box strong{display:block;font-size:19px}.arrow{align-self:center;font-size:26px;font-weight:900}
+pre{position:relative;background:#101827;color:#eaf2ff;border-radius:16px;padding:20px;overflow:auto;line-height:1.65;font-size:14px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.inline{background:#eef3ff;border-radius:6px;padding:1px 6px}
+.copy{position:absolute;top:10px;right:10px;border:0;border-radius:999px;background:#ffe45c;color:#17233b;font-weight:900;padding:5px 12px;cursor:pointer}
+.callout{background:#eef5ff;border-left:8px solid #0757c9;border-radius:12px;padding:16px 18px;margin:18px 0}
+.warn{background:#fff3f3;border-left-color:#e05252}.ok{background:#ecfdf4;border-left-color:#1c9d68}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:900;font-size:12px;background:#ffe45c;border:1.5px solid #17233b}
+footer{margin-top:64px;color:#65718a;font-size:13px;border-top:1px solid #d8dfef;padding-top:18px}
+@media(max-width:760px){
+ .layout{display:block}aside{position:sticky;z-index:10;height:auto;padding:12px 14px;border-right:0;border-bottom:3px solid #17233b}
+ .logo{font-size:20px}.logo small{display:inline;margin-left:8px;font-size:11px}.side-note{display:none}
+ nav{display:flex;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}nav a{white-space:nowrap;padding:5px 11px}
+ main{padding:28px 16px 72px}.stat b{font-size:24px}.lead{font-size:16px}.stats{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}
+ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:2px solid #17233b;padding:8px 0}td{border:0;padding:7px 14px}
+ td::before{content:attr(data-label);display:block;font-size:12px;font-weight:900;color:#0757c9}
+ pre{font-size:12.5px;padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="logo">Ollama<small>運用ガイド</small></div>
+  <nav>
+    <a href="#overview">概要</a><a href="#difference">違い</a><a href="#usage">使い方</a>
+    <a href="#proscons">長所と短所</a><a href="#measured">実測</a><a href="#operation">今後の運用法</a>
+  </nav>
+  <p class="side-note">単純作業はローカルAIへ<br>判断は本隊AIへ<br>集計はプログラムへ</p>
+</aside>
+<main>
+  <span class="eyebrow">2026-12-13 導入</span>
+  <h1>Ollama運用ガイド</h1>
+  <p class="lead">Ollamaは、Mac miniの中でAIモデルを動かすための道具。結論はシンプルで、<span class="mark">件数が多い単純作業はOllama、判断と最終検品は本隊AI、数える作業は通常プログラム</span>に分けるのが一番強い。</p>
+
+  <div class="stats">
+    <div class="stat"><b>上限なし</b><span>トークン課金なし</span></div>
+    <div class="stat"><b>qwen3:4b</b><span>現在のモデル</span></div>
+    <div class="stat"><b>約53 tok/s</b><span>miniでの生成速度</span></div>
+    <div class="stat"><b>mini内のみ</b><span>APIは外部公開しない</span></div>
+  </div>
+
+  <section id="overview">
+    <h2>概要</h2>
+    <p>Ollamaは、クラウドへ送らず手元のコンピューターで大規模言語モデルを動かす実行環境。モデルをダウンロードして常駐させ、ローカルAPI（プログラム同士の窓口）から呼び出せる。</p>
+    <div class="grid3">
+      <div class="card blue"><h3>置き場所</h3><p>Mac mini M6・メモリ32GB。Homebrewで導入し、ログイン時に自動起動する常駐形にした。</p></div>
+      <div class="card blue"><h3>現在の構成</h3><p>Ollama 0.40.22、モデルは <code class="inline">qwen3:4b</code>。容量は約2.5GBで、推論はGPU使用。</p></div>
+      <div class="card blue"><h3>呼び出し口</h3><p><code class="inline">~/workspace/ollama-router/ollama_task.py</code> から使う。入力は標準入力、出力はJSON 1行。</p></div>
+    </div>
+    <div class="callout"><strong>トークン上限はない。</strong> ローカル実行なので、使うほど課金される仕組みではない。代わりにminiの電気と処理時間を使う。大量に回しても財布は痛まないが、miniが忙しくなる点は見る必要がある。</div>
+  </section>
+
+  <section id="difference">
+    <h2>本隊AIやプログラムとの違い</h2>
+    <table>
+      <thead><tr><th>担当</th><th>得意なこと</th><th>苦手なこと</th><th>任せる仕事</th></tr></thead>
+      <tbody>
+        <tr><td data-label="担当"><strong>Ollama</strong></td><td data-label="得意">大量の分類、言語判定、タグ付け、項目抽出</td><td data-label="苦手">深い判断、事実確認、計算、長い文脈の統合</td><td data-label="任せる仕事">1件ごとのラベル付け</td></tr>
+        <tr><td data-label="担当"><strong>本隊AI</strong></td><td data-label="得意">判断、設計、文章の仕上げ、例外処理、最終検品</td><td data-label="苦手">大量の単純作業を延々と続けること</td><td data-label="任せる仕事">方針決定と品質保証</td></tr>
+        <tr><td data-label="担当"><strong>通常プログラム</strong></td><td data-label="得意">集計、割合計算、合否判定、重複除去、形式検証</td><td data-label="苦手">文章の意味を読むこと</td><td data-label="任せる仕事">数える、比べる、弾く</td></tr>
+        <tr><td data-label="担当"><strong>人間</strong></td><td data-label="得意">送信、公開、支払い、最終責任</td><td data-label="苦手">数百件の目視分類</td><td data-label="任せる仕事">取り消せない操作の承認</td></tr>
+      </tbody>
+    </table>
+    <div class="flow">
+      <div class="box"><strong>入力</strong>レビューや一覧</div><div class="arrow">→</div>
+      <div class="box"><strong>Ollama</strong>ID付きで言語判定</div><div class="arrow">→</div>
+      <div class="box"><strong>プログラム</strong>集計して割合と合否</div>
+    </div>
+    <p>レビュー英語率なら、Ollamaは各レビューに <code class="inline">ja / en / ko / zh / mixed</code> のラベルを付けるだけ。英語率の計算とJOREN基準の合否はプログラムが決める。ここを混ぜると、丸めや比較で小さなミスが出る。</p>
+  </section>
+
+  <section id="usage">
+    <h2>使い方</h2>
+    <p>入口は1本に寄せてある。タスク名を指定して本文を流し込むと、JSONで返る。温度は0、出力形式はJSONスキーマ固定なので、後段のプログラムで扱いやすい。</p>
+    <pre><button class="copy" type="button">コピー</button><code># 言語判定
+printf '美味しかった\nGreat food\n맛있어요\n' | \
+  python3 ~/workspace/ollama-router/ollama_task.py lang
+
+# 固定ラベル分類
+printf '餃子を食べた\n会議が終わった\n' | \
+  python3 ~/workspace/ollama-router/ollama_task.py classify --labels 食事,仕事,旅行
+
+# 項目抽出。無い項目はnull
+printf '本文' | \
+  python3 ~/workspace/ollama-router/ollama_task.py extract --fields 店名,住所,電話
+
+# そのほか
+printf '本文' | python3 ~/workspace/ollama-router/ollama_task.py tags
+printf '本文' | python3 ~/workspace/ollama-router/ollama_task.py translate --to en
+printf '長いログ' | python3 ~/workspace/ollama-router/ollama_task.py summarize
+printf '文1\n文2\n' | python3 ~/workspace/ollama-router/ollama_task.py sentiment</code></pre>
+    <div class="grid2">
+      <div class="card good"><h3>回すもの</h3><ul>
+        <li>レビューの言語判定など、件数が多い判定</li>
+        <li>固定ラベルの分類、タグ付け、感情判定</li>
+        <li>店名、住所、日付などの項目抽出</li>
+        <li>粗い翻訳の下訳</li>
+        <li>長いログや一覧の一次要約</li>
+        <li>重複の一次ふるい分け、表記ゆれ候補</li>
+      </ul></div>
+      <div class="card bad"><h3>回さないもの</h3><ul>
+        <li>判断、設計、最終検品</li>
+        <li>ゲスト送信文の確定</li>
+        <li>価格、予約、支払いの決定</li>
+        <li>コード実装とレビュー</li>
+        <li>事実の裏取り</li>
+        <li>集計、割合計算、最終合否</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="proscons">
+    <h2>長所と短所</h2>
+    <div class="grid2">
+      <div class="card good"><h3>長所</h3><ul>
+        <li><strong>トークン上限がない。</strong>大量処理を気兼ねなく回せる。</li>
+        <li><strong>外部へ送らない。</strong>入力がminiの中で完結する。</li>
+        <li><strong>夜間バッチ向き。</strong>急がない分類や下処理を寝ている間に進められる。</li>
+        <li><strong>出力形式を固定できる。</strong>JSONスキーマで後段処理につなげやすい。</li>
+        <li><strong>モデルを差し替えられる。</strong>用途ごとに小さいモデルや大きいモデルを選べる。</li>
+      </ul></div>
+      <div class="card bad"><h3>短所</h3><ul>
+        <li><strong>本隊AIより賢くない。</strong>4B級モデルは曖昧な判断や長い推論で外す。</li>
+        <li><strong>計算が苦手。</strong>割合の丸めや大小比較でもミスした実測がある。</li>
+        <li><strong>知らないことを作る。</strong>事実確認には使えない。</li>
+        <li><strong>miniの資源を使う。</strong>メモリとGPUを占有し、他の作業と競合しうる。</li>
+        <li><strong>取得は別問題。</strong>Googleマップを開いてレビューを集めるような操作はできない。</li>
+      </ul></div>
+    </div>
+    <div class="callout warn"><strong>安全弁が必須。</strong> 結果が <code class="inline">ok=false</code>、確信度が低い、件数が合わない場合は本隊AIへ戻す。境界付近の判定は母数を増やすか本隊が再判定する。パスワードやトークンはローカルでも渡さない。</div>
+  </section>
+
+  <section id="measured">
+    <h2>導入日の実測</h2>
+    <table>
+      <thead><tr><th>テスト</th><th>結果</th><th>読み取り</th></tr></thead>
+      <tbody>
+        <tr><td data-label="テスト">言語判定3件</td><td data-label="結果">日・英・韓を8.5秒で全件正解</td><td data-label="読み取り">小さい判定は実用域</td></tr>
+        <tr><td data-label="テスト">分類2件＋抽出1件</td><td data-label="結果">16秒で正しく返却。無い営業時間はnull</td><td data-label="読み取り">推測で埋めさせない形が効く</td></tr>
+        <tr><td data-label="テスト">レビュー文30件</td><td data-label="結果">ID付きで12.1秒。英語7件は全件正解</td><td data-label="読み取り">IDを付けると件数ずれを防げる</td></tr>
+        <tr><td data-label="テスト">割合計算まで全部</td><td data-label="結果">丸め3件ミス、合否判定も誤り</td><td data-label="読み取り">計算はプログラムへ寄せる</td></tr>
+      </tbody>
+    </table>
+    <p>精度の本測定は2026-12-14朝に実施予定。正解ラベル付き100〜200件で、全体一致率、英語の再現率と適合率、英語割合の推定誤差、処理時間を測る。</p>
+  </section>
+
+  <section id="operation">
+    <h2>今後の運用法</h2>
+    <h3>振り分けの原則</h3>
+    <ol>
+      <li>答えの候補が固定できるかを見る。固定できるならOllama候補。</li>
+      <li>1件間違えても後段で弾けるかを見る。弾けるならOllama候補。</li>
+      <li>件数が多いか、繰り返し発生するかを見る。多いほどOllamaの価値が上がる。</li>
+      <li>判断、事実確認、計算、送信文の確定が混ざるなら本隊AIかプログラムへ分ける。</li>
+    </ol>
+    <h3>広げていく順番</h3>
+    <div class="grid3">
+      <div class="card"><span class="pill">第1段</span><h3>レビュー言語判定</h3><p>JOREN候補店の英語レビュー率。取得経路を用意し、判定だけOllama、集計はプログラム。</p></div>
+      <div class="card"><span class="pill">第2段</span><h3>一覧の下処理</h3><p>問い合わせ、レビュー、ログ、候補リストの分類、タグ付け、一次要約を夜間に回す。</p></div>
+      <div class="card"><span class="pill">第3段</span><h3>精度の定期測定</h3><p>正解データで一致率を測り続け、モデル変更やプロンプト変更の前後を比べる。</p></div>
+    </div>
+    <h3>運用ルール</h3>
+    <ul>
+      <li>入口は <code class="inline">ollama_task.py</code> に統一し、呼び出し方を増やしすぎない。</li>
+      <li>入力にはIDを付け、出力件数が入力件数と合うか必ず検証する。</li>
+      <li>確信度が低いものだけ本隊AIへ回し、全件を二重判定しない。</li>
+      <li>境界付近は母数を増やす。英語率20%前後を少ない件数で断定しない。</li>
+      <li>APIはmini内だけに閉じ、外部公開しない。</li>
+      <li>モデルを大きくする前に、精度不足がモデル起因か入力起因かを切り分ける。</li>
+    </ul>
+    <div class="callout ok"><strong>目指す形。</strong> 本隊AIのトークンは判断と仕上げに使い、Ollamaは大量の下処理を引き受ける。プログラムは数えて弾く。この分担が回り始めると、同じ枠でできる仕事の量が増える。</div>
+  </section>
+
+  <footer>2026-12-13 作成。実体はMac miniのOllama 0.40.22とqwen3:4b。運用ルールの正本は <code>~/workspace/ollama-router/README.md</code>。</footer>
+</main>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var text=btn.parentElement.querySelector('code').innerText;
+    navigator.clipboard.writeText(text).then(function(){btn.textContent='コピー済み';setTimeout(function(){btn.textContent='コピー'},1600)});
+  });
+});
+</script>
+</body>
+</html>
