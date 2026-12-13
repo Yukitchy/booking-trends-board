@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5案ボード スマホ下メニュー5案｜ユウキのAI相談室</title>
+<meta name="description" content="5案比較ボードのスマホ表示を、下メニューで1〜5を切り替える形にする5案。見本は実際に押せます。">
+<meta property="og:title" content="5案ボード スマホ下メニュー5案">
+<meta property="og:description" content="PCは今のまま、スマホだけ下メニューで案を切り替える形の5案。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/board-mobile-menu-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/board-mobile-menu-5/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffe45c'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='900' text-anchor='middle' fill='%230b2a7a'%3E5%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* phone mock */
+.ph{width:290px;max-width:100%;flex:none;background:#12275e;border-radius:34px;padding:10px;margin:0 auto}
+.ph .scr{background:#fffdf4;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:480px;position:relative}
+.ph .top{background:#ffe45c;padding:12px 16px 10px}
+.ph .top .t{font-weight:900;color:#0b2a7a;font-size:17px;line-height:1.3}
+.ph .top .s{font-size:11px;font-weight:800;color:#8a6d00}
+.ph .body{flex:1;overflow:hidden;padding:14px 16px}
+.ph .pnum{font:900 44px ui-monospace,monospace;color:#2563eb;line-height:1}
+.ph .pname{font-weight:900;color:#0b2a7a;font-size:21px;line-height:1.3;margin:4px 0}
+.ph .ptag{font-weight:800;color:#8a6d00;font-size:12.5px}
+.ph .pimg{height:120px;border-radius:14px;margin:12px 0;display:grid;place-items:center;font-size:52px;background:#f4f7ff;border:2px dashed #b9cdf7}
+.ph .pdesc{font-size:13px;color:#33477d}
+.ph .ppick{margin-top:12px;width:100%;border:0;background:#2563eb;color:#fff;font:800 14px inherit;border-radius:999px;padding:12px;cursor:pointer}
+/* menu variants */
+.mtab{display:flex;background:#fff;border-top:2px solid #dbe6ff;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.mtab button{flex:1;border:0;background:none;font:800 10.5px inherit;color:#5b6b93;padding:5px 0 3px;border-radius:12px;cursor:pointer;line-height:1.25}
+.mtab button b{display:block;font:900 17px ui-monospace,monospace}
+.mtab button.on{background:#2563eb;color:#fff}
+.mpill{position:absolute;left:14px;right:14px;bottom:14px;background:#12275e;border-radius:999px;display:flex;padding:6px;box-shadow:0 10px 24px rgba(18,39,94,.35)}
+.mpill button{flex:1;border:0;background:none;color:#c7d4f5;font:900 15px ui-monospace,monospace;padding:9px 0;border-radius:999px;cursor:pointer}
+.mpill button.on{background:#ffe45c;color:#12275e}
+.mdock{background:#fff;border-top:2px solid #dbe6ff;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.mdock .row{display:flex;align-items:center;gap:10px}
+.mdock .nav{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:#ffe45c;color:#12275e;font-size:20px;font-weight:900;cursor:pointer}
+.mdock .mid{flex:1;text-align:center;font-weight:900;color:#0b2a7a;font-size:14px}
+.mdock .prog{height:6px;background:#e6edff;border-radius:99px;margin-top:10px;overflow:hidden}
+.mdock .prog i{display:block;height:100%;background:#2563eb;border-radius:99px;transition:width .25s}
+.msheet{background:#fff;border-top:2px solid #dbe6ff;padding:8px 14px calc(12px + env(safe-area-inset-bottom))}
+.msheet .handle{display:block;width:100%;border:0;background:none;cursor:pointer;padding:2px 0 6px}
+.msheet .handle i{display:block;width:52px;height:5px;border-radius:99px;background:#c7d4f5;margin:0 auto 8px}
+.msheet .cur{font-weight:900;color:#0b2a7a;font-size:15px}
+.msheet .list{display:none;margin-top:8px}
+.msheet.open .list{display:block}
+.msheet .list button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:#f4f7ff;border-radius:12px;padding:11px 13px;margin-top:6px;font:800 14px inherit;color:#12275e;cursor:pointer;text-align:left}
+.msheet .list button.on{background:#2563eb;color:#fff}
+.mrail{background:#fff;border-top:2px solid #dbe6ff;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.mrail .rail{display:flex;gap:10px;overflow-x:auto;padding:2px 14px;scrollbar-width:none}
+.mrail .rail::-webkit-scrollbar{display:none}
+.mrail button{flex:none;width:74px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:8px 4px 6px;cursor:pointer;font:800 10.5px inherit;color:#5b6b93;line-height:1.3}
+.mrail button .ic{font-size:26px;display:block;line-height:1.2}
+.mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+@media(max-width:820px){.mock{padding:14px 10px}h1{font-size:clamp(26px,8.4vw,34px)}.stats{display:grid;grid-template-columns:1fr 1fr}.stat{text-align:center}table{min-width:640px}}
+</style></head><body><div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#plan1">1 下タブバー型</a><a href="#plan2">2 浮かぶピル型</a><a href="#plan3">3 前後ドック型</a><a href="#plan4">4 下シート型</a><a href="#plan5">5 サムネレール型</a><div class="sp"></div><a href="https://yukitchy.github.io/booking-trends-board/ai-consult-favicon-5/">今のファビコン10案 ↗</a></aside>
+<main>
+<div class="kicker">5案ボード ＼ スマホ表示 ／</div>
+<h1>スマホは<span class="hl">下メニュー</span>で<br>案を切り替える</h1>
+<p class="lead">PC版は今の青×黄ボードのまま、<b>スマホだけ配置を変える</b>ための5案です。今のスマホ表示は、見出しが2行に割れる、数字チップが不揃い、比較表の右が切れる、案カードが縦に長くて比べにくい、という状態でした。そこでスマホでは<b>1画面に1案だけ</b>出し、下メニューで1〜5を切り替える形にします。見本の中身は今見ているファビコン6〜10案です。</p>
+<div class="stats"><div class="stat">案 <b>5</b></div><div class="stat">推奨 <b>1 下タブバー</b></div><div class="stat">PC版 <b>変更なし</b></div><div class="stat">見本 <b>押せる</b></div></div>
+<div class="alert"><b>決めるのは下メニューの形だけです。</b>決まったら5案ボード標準テンプレートへ組み込み、今後のボード全部に効くようにします。比較表はスマホでは横スクロールではなく、案ごとの縦カードに組み替えます。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">同じ物差しは、切り替えの速さ・今どこか分かるか・本文の広さです。</p>
+<div class="tblwrap"><table><tr><th>案</th><th>狙い</th><th>切り替え</th><th>案名の表示</th><th>総合</th></tr><tr><td>1 下タブバー型<span class=rec>推奨</span></td><td>いちばん迷わない王道</td><td>1タップ</td><td>案名あり</td><td><b>94</b></td></tr>
+<tr><td>2 浮かぶピル型</td><td>画面を広く使う</td><td>1タップ</td><td>番号のみ</td><td><b>88</b></td></tr>
+<tr><td>3 前後ドック型</td><td>1つずつ順に見る</td><td>前後移動</td><td>案名あり</td><td><b>82</b></td></tr>
+<tr><td>4 下シート型</td><td>普段は畳んでおく</td><td>2タップ</td><td>案名あり</td><td><b>85</b></td></tr>
+<tr><td>5 サムネレール型</td><td>絵で選ぶ</td><td>1タップ</td><td>絵で表示</td><td><b>90</b></td></tr>
+</table></div>
+<section class="plan" id="plan1"><div class="num">1</div><h3>下タブバー型<span class=rec>推奨</span></h3><div class="tag">いちばん迷わない王道</div>
+<div class="mock"><div class="ph" data-phone="1"><div class="scr">
+<div class="top"><div class="s">ユウキのAI相談室 ＼ ファビコン ／</div><div class="t">タブで見つかる<br>ファビコン10案</div></div>
+<div class="body"><div class="pnum"></div><div class="pname"></div><div class="ptag"></div><div class="pimg"></div><div class="pdesc"></div><button class="ppick" type="button"></button></div>
+<nav class="mtab"><button type="button" data-i="0"><b>6</b>吹き出し</button><button type="button" data-i="1"><b>7</b>ロボット</button><button type="button" data-i="2"><b>8</b>回路の頭</button><button type="button" data-i="3"><b>9</b>AIの星</button><button type="button" data-i="4"><b>10</b>歯車吹き</button></nav></div></div><div class="flow"><div><i>1</i><span>下に5つのタブを常時表示、番号＋短い名前</span></div><div><i>2</i><span>押すとその案だけが画面に出る</span></div><div><i>3</i><span>左右スワイプでも前後へ移動</span></div><div><i>▶</i><span><b>左のスマホ見本は実際に押せます。</b>下メニューで6〜10を切り替えてみてください。</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>今どこを見ているか一目で分かる</li><li>5案全部に1タップで届く</li><li>iPhoneアプリの作法そのままで説明不要</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>下の帯が常に場所を取る</li><li>案が6つ以上になると名前が窮屈</li></ul></div></div>
+<div class="meter"><span>総合</span><div class="bar"><i style="width:94%"></i></div><span>94</span></div>
+<button class="pick" type="button" data-pick="1 下タブバー型">1 これにする</button></section>
+<section class="plan" id="plan2"><div class="num">2</div><h3>浮かぶピル型</h3><div class="tag">画面を広く使う</div>
+<div class="mock"><div class="ph" data-phone="2"><div class="scr">
+<div class="top"><div class="s">ユウキのAI相談室 ＼ ファビコン ／</div><div class="t">タブで見つかる<br>ファビコン10案</div></div>
+<div class="body"><div class="pnum"></div><div class="pname"></div><div class="ptag"></div><div class="pimg"></div><div class="pdesc"></div><button class="ppick" type="button"></button></div>
+<nav class="mpill"><button type="button" data-i="0">6</button><button type="button" data-i="1">7</button><button type="button" data-i="2">8</button><button type="button" data-i="3">9</button><button type="button" data-i="4">10</button></nav></div></div><div class="flow"><div><i>1</i><span>下に浮いた濃紺ピルの中に番号だけ</span></div><div><i>2</i><span>選択中は黄丸で表示</span></div><div><i>3</i><span>本文はピルの下まで流れる</span></div><div><i>▶</i><span><b>左のスマホ見本は実際に押せます。</b>下メニューで6〜10を切り替えてみてください。</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>見た目がいちばん今っぽい</li><li>本文の表示面積が広い</li><li>青×黄の文法と合う</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>番号だけだと案の名前が分からない</li><li>本文の最後がピルに隠れやすい</li></ul></div></div>
+<div class="meter"><span>総合</span><div class="bar"><i style="width:88%"></i></div><span>88</span></div>
+<button class="pick" type="button" data-pick="2 浮かぶピル型">2 これにする</button></section>
+<section class="plan" id="plan3"><div class="num">3</div><h3>前後ドック型</h3><div class="tag">1つずつ順に見る</div>
+<div class="mock"><div class="ph" data-phone="3"><div class="scr">
+<div class="top"><div class="s">ユウキのAI相談室 ＼ ファビコン ／</div><div class="t">タブで見つかる<br>ファビコン10案</div></div>
+<div class="body"><div class="pnum"></div><div class="pname"></div><div class="ptag"></div><div class="pimg"></div><div class="pdesc"></div><button class="ppick" type="button"></button></div>
+<div class="mdock"><div class="row"><button class="nav" type="button" data-dir="-1">‹</button><div class="mid"></div><button class="nav" type="button" data-dir="1">›</button></div><div class="prog"><i></i></div></div></div></div><div class="flow"><div><i>1</i><span>‹ › ボタンで前後の案へ</span></div><div><i>2</i><span>真ん中に「7 / 10 ロボット助手」</span></div><div><i>3</i><span>下に進捗バーで残りが見える</span></div><div><i>▶</i><span><b>左のスマホ見本は実際に押せます。</b>下メニューで6〜10を切り替えてみてください。</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>順番に全部見てもらえる</li><li>ボタンが大きく押し間違いなし</li><li>案が増えても形が崩れない</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>気になる案へ一気に飛べない</li><li>比べ直しに何度も押すことになる</li></ul></div></div>
+<div class="meter"><span>総合</span><div class="bar"><i style="width:82%"></i></div><span>82</span></div>
+<button class="pick" type="button" data-pick="3 前後ドック型">3 これにする</button></section>
+<section class="plan" id="plan4"><div class="num">4</div><h3>下シート型</h3><div class="tag">普段は畳んでおく</div>
+<div class="mock"><div class="ph" data-phone="4"><div class="scr">
+<div class="top"><div class="s">ユウキのAI相談室 ＼ ファビコン ／</div><div class="t">タブで見つかる<br>ファビコン10案</div></div>
+<div class="body"><div class="pnum"></div><div class="pname"></div><div class="ptag"></div><div class="pimg"></div><div class="pdesc"></div><button class="ppick" type="button"></button></div>
+<div class="msheet"><button class="handle" type="button"><i></i><span class="cur"></span></button><div class="list"><button type="button" data-i="0"><b>6</b>吹き出し回路</button><button type="button" data-i="1"><b>7</b>ロボット助手</button><button type="button" data-i="2"><b>8</b>回路の頭</button><button type="button" data-i="3"><b>9</b>AIの星</button><button type="button" data-i="4"><b>10</b>歯車吹き出し</button></div></div></div></div><div class="flow"><div><i>1</i><span>普段は現在の案名だけを下に表示</span></div><div><i>2</i><span>つまみを押すと5案の一覧が開く</span></div><div><i>3</i><span>名前を押して切り替え、シートは閉じる</span></div><div><i>▶</i><span><b>左のスマホ見本は実際に押せます。</b>下メニューで6〜10を切り替えてみてください。</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>案の名前を全部読んでから選べる</li><li>普段は本文が最大限広い</li><li>案が10個でも一覧で捌ける</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>切り替えまで2タップかかる</li><li>開けることに気づかない人がいる</li></ul></div></div>
+<div class="meter"><span>総合</span><div class="bar"><i style="width:85%"></i></div><span>85</span></div>
+<button class="pick" type="button" data-pick="4 下シート型">4 これにする</button></section>
+<section class="plan" id="plan5"><div class="num">5</div><h3>サムネレール型</h3><div class="tag">絵で選ぶ</div>
+<div class="mock"><div class="ph" data-phone="5"><div class="scr">
+<div class="top"><div class="s">ユウキのAI相談室 ＼ ファビコン ／</div><div class="t">タブで見つかる<br>ファビコン10案</div></div>
+<div class="body"><div class="pnum"></div><div class="pname"></div><div class="ptag"></div><div class="pimg"></div><div class="pdesc"></div><button class="ppick" type="button"></button></div>
+<nav class="mrail"><div class="rail"><button type="button" data-i="0"><span class="ic">💬</span>6 吹き出し</button><button type="button" data-i="1"><span class="ic">🤖</span>7 ロボット</button><button type="button" data-i="2"><span class="ic">🧠</span>8 回路の頭</button><button type="button" data-i="3"><span class="ic">✦</span>9 AIの星</button><button type="button" data-i="4"><span class="ic">⚙</span>10 歯車吹き</button></div></nav></div></div><div class="flow"><div><i>1</i><span>下に案のサムネイルを横並び</span></div><div><i>2</i><span>押すとその案が大きく出る</span></div><div><i>3</i><span>選択中は青枠で囲む</span></div><div><i>▶</i><span><b>左のスマホ見本は実際に押せます。</b>下メニューで6〜10を切り替えてみてください。</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>ファビコンやロゴなど絵の案に最強</li><li>見比べが直感的で速い</li><li>横スクロールで案数無制限</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>文字だけの案ではサムネが作りにくい</li><li>下の帯が一番高くなる</li></ul></div></div>
+<div class="meter"><span>総合</span><div class="bar"><i style="width:90%"></i></div><span>90</span></div>
+<button class="pick" type="button" data-pick="5 サムネレール型">5 これにする</button></section>
+
+<div class="final"><h2>推奨は1「下タブバー型」</h2><p>番号と名前が常に見えて、どの案にも1タップで届くのが一番迷いません。絵の案が多いボードでは5「サムネレール型」が次点です。決まったら標準テンプレートへ入れて、ファビコン10案ページから順にスマホ表示を直します。</p></div>
+<footer>ユウキのAI相談室｜5案ボード スマホ下メニュー5案</footer>
+</main></div>
+<script>
+const SAMPLE=[["6", "吹き出し回路", "相談とAIが1つの絵", "💬", "濃紺の吹き出しの中に青い回路ノードと黄い点。"], ["7", "ロボット助手", "話しかけやすさ一番", "🤖", "黄地に青いロボットの顔。親しみやすい。"], ["8", "回路の頭", "知能を直球で", "🧠", "横顔の中に回路の脳。16pxでは潰れる。"], ["9", "AIの星", "小さくても崩れない", "✦", "濃紺地に大きな黄い四芒星。タブで見つけやすい。"], ["10", "歯車吹き出し", "自動化と相談の合体", "⚙", "青い歯車の真ん中に黄い吹き出し。"]].map(a=>({n:a[0],name:a[1],tag:a[2],ic:a[3],desc:a[4]}));
+document.querySelectorAll('[data-phone]').forEach(ph=>{
+  let cur=0;
+  const q=s=>ph.querySelector(s);
+  function render(){
+    const p=SAMPLE[cur];
+    q('.pnum').textContent=p.n; q('.pname').textContent=p.name; q('.ptag').textContent=p.tag;
+    q('.pimg').textContent=p.ic; q('.pdesc').textContent=p.desc;
+    q('.ppick').textContent=p.n+' これにする';
+    ph.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));
+    const mid=q('.mdock .mid'); if(mid)mid.textContent=p.n+' / 10　'+p.name;
+    const prog=q('.mdock .prog i'); if(prog)prog.style.width=((cur+1)/SAMPLE.length*100)+'%';
+    const curEl=q('.msheet .cur'); if(curEl)curEl.textContent='案 '+p.n+' '+p.name+'　▴ タップで一覧';
+  }
+  ph.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;render();
+    const sheet=q('.msheet'); if(sheet)sheet.classList.remove('open');}));
+  ph.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{cur=(cur+ +b.dataset.dir+SAMPLE.length)%SAMPLE.length;render();}));
+  const handle=q('.msheet .handle'); if(handle)handle.addEventListener('click',()=>q('.msheet').classList.toggle('open'));
+  render();
+});
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);}catch(e){}
+  document.querySelectorAll('.pick').forEach(x=>x.classList.remove('done'));
+  b.classList.add('done'); b.textContent=t+'（コピーしました）';
+}));
+</script></body></html>
