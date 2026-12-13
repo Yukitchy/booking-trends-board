@@ -3,10 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>俺の玉 ロゴ5案・タイプロゴ5案</title>
 <meta property="og:title" content="俺の玉 ロゴ5案・タイプロゴ5案">
-<meta property="og:description" content="名捕手キャラクターのロゴ5案とタイプロゴ5案。番号で選ぶだけ。">
-<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/ore-no-tama-logo-5/og-20261213.jpg">
+<meta property="og:description" content="躍動する名捕手ロゴ5案とタイプロゴ5案。番号で選ぶだけ。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/ore-no-tama-logo-5/og-20261213b.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/ore-no-tama-logo-5/">
-<link rel="icon" href="img/logo-3.png">
+<link rel="icon" href="img/acro-2.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffbe8;color:#0b2a6b;padding-bottom:110px}
 header{background:#ffe45c;padding:28px 20px 22px;border-bottom:6px solid #2563eb}
@@ -29,20 +29,20 @@ h2{font-size:26px;margin:26px 0 4px}h2 .n{background:#2563eb;color:#fff;border-r
 @media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.card img{height:150px}.card.typo{grid-column:span 2}.card.typo img{height:140px}h1{font-size:30px}}
 </style></head><body>
 <header><div class="k">ORE NO TAMA ／ LOGO</div><h1>俺の玉 ロゴ5案</h1>
-<p>名前は「俺の玉」。判断待ちのボールを受け止める<b>名捕手キャラクター</b>で、ロゴ5案とタイプロゴ5案を作った。ロゴとタイプロゴを1つずつタップして、下のボタンでコピーして貼るだけ。</p></header>
+<p>名前は「俺の玉」。どっしり構える形ではなく、<b>アクロバティックなキャッチを決める躍動感のある名捕手</b>でロゴ5案を作り直した。タイプロゴ5案はそのまま下にある。ロゴとタイプロゴを1つずつタップして、下のボタンでコピーして貼るだけ。</p></header>
 <main>
-<h2><span class="n">A</span>ロゴ（名捕手）</h2><p class="sub">ファビコンや左バーに置くマーク。推奨は3、丸く収まって小さくても読める。</p>
+<h2><span class="n">A</span>ロゴ（躍動する名捕手）</h2><p class="sub">ファビコンや左バーに置くマーク。推奨は2、ひねり跳びが一番躍動感がある。小さく丸く収まるのは5。</p>
 <div class="grid" id="logos"></div>
 <h2><span class="n">B</span>タイプロゴ</h2><p class="sub">見出しに置く文字ロゴ。推奨は3、青と黄が一番素直に効く。キャラも一緒なら4。</p>
 <div class="grid" id="typos"></div>
 </main>
 <div class="bar"><div id="pick">ロゴとタイプロゴを選んでやぁん</div><button id="copy" disabled>選んだ2つをコピー</button></div>
 <script>
-const LOGOS=[["正面ミット","真正面で玉を受け止める。王道で一番伝わる"],["キャッチの瞬間","横から飛び込む動き。勢いがある"],["丸バッジ","円に収まった形。ファビコン向き・推奨"],["ウインク親指","決まった合図。親しみが強い"],["玉を掲げる","決着のポーズ。完了感がある"]];
+const LOGOS=[["横っ飛びダイブ","体を水平に伸ばして飛び込む。一番スピード感がある"],["ひねり跳びバックハンド","跳んで体をひねり、頭上で捕る。躍動感は一番・推奨"],["スライディングすくい捕り","土煙を上げて低く滑り込み、ワンバウンドをすくう"],["真上へ跳んでフライボール","構えから跳ね上がり、最高到達点で捕る"],["前転キャッチ","回転しながら玉を掲げる。丸く収まってファビコン向き"]];
 const TYPOS=[["玉にボールとミット","「玉」の中に玉そのものが入る"],["丸バッジ","円の中に3文字。看板向き"],["「の」が黄色","青・黄・濃紺の横組み。一番素直・推奨"],["名捕手付き","文字の横でキャッチする。キャラ込み"],["黄マーカー","黄色い帯の上に濃紺。ページの見出しと合う"]];
 let sel={logo:0,typo:0};
 function render(id,items,kind){
- document.getElementById(id).innerHTML=items.map((x,i)=>`<button class="card ${kind==='typo'?'typo':''} ${sel[kind]===i+1?'sel':''}" onclick="pick('${kind}',${i+1})"><span class="badge">${kind==='logo'?'ロゴ':'タイプロゴ'} ${i+1}</span><img src="img/${kind}-${i+1}.png" alt="${x[0]}"><b>${i+1} ${x[0]}</b><span>${x[1]}</span></button>`).join('');
+ document.getElementById(id).innerHTML=items.map((x,i)=>`<button class="card ${kind==='typo'?'typo':''} ${sel[kind]===i+1?'sel':''}" onclick="pick('${kind}',${i+1})"><span class="badge">${kind==='logo'?'ロゴ':'タイプロゴ'} ${i+1}</span><img src="img/${kind==='logo'?'acro':'typo'}-${i+1}.png" alt="${x[0]}"><b>${i+1} ${x[0]}</b><span>${x[1]}</span></button>`).join('');
 }
 function pick(kind,n){sel[kind]=n;draw()}
 function draw(){
