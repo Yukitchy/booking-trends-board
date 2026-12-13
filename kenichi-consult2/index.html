@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIコンサル第2回｜2026-12-13</title>
+<meta name="description" content="民泊と体験ツアーの運営にAIを入れる。2026年12月13日 18:00-20:30、第2回のスライド。">
+<meta property="og:title" content="AIコンサル第2回｜2026-12-13">
+<meta property="og:description" content="前回の振り返り、止まっていることの洗い出し、実演、90日ロードマップ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/kenichi-consult2/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/kenichi-consult2/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Crect x='10' y='44' width='44' height='7' fill='%23d92323'/%3E%3Ctext x='32' y='38' font-size='26' font-weight='900' fill='%23fff' text-anchor='middle' font-family='sans-serif'%3EAI%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#f1efea;--ink:#141310;--red:#d92323;--muted:#6b675e;--line:#141310}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;overflow:hidden}
+#bar{position:fixed;top:0;left:0;height:5px;background:var(--red);z-index:20;transition:width .25s}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:15;font-size:12px;font-weight:700;letter-spacing:.12em}
+header .brand{border:2px solid var(--line);padding:3px 8px;background:#fff}
+#count{color:var(--muted)}
+.slide{position:absolute;inset:0;display:none;padding:72px 6vw 84px;flex-direction:column;justify-content:center;max-width:1180px;margin:0 auto;width:100%}
+.slide.on{display:flex}
+.kicker{font-size:13px;font-weight:900;letter-spacing:.22em;color:var(--red);margin-bottom:14px}
+h1{font-size:clamp(34px,7vw,76px);line-height:1.08;font-weight:900;white-space:nowrap}
+h2{font-size:clamp(28px,5.2vw,54px);line-height:1.12;font-weight:900;white-space:nowrap;margin-bottom:22px}
+.rule{width:88px;height:8px;background:var(--red);margin:22px 0}
+.lead{font-size:clamp(16px,2.2vw,22px);line-height:1.75;max-width:46em}
+.meta{margin-top:26px;font-size:15px;font-weight:700;color:var(--muted);line-height:1.9}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:2px solid var(--line);padding:18px;box-shadow:5px 5px 0 var(--line)}
+.card .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;background:var(--ink);color:#fff;font-weight:900;font-size:15px;margin-bottom:10px}
+.card .num.red{background:var(--red)}
+.card h3{font-size:19px;font-weight:900;margin-bottom:8px;line-height:1.35}
+.card p,.card li{font-size:14.5px;line-height:1.7;color:#33302a}
+.card ul{list-style:none}
+.card li{padding-left:1em;text-indent:-1em}
+.card li::before{content:"— "}
+.time{font-size:13px;font-weight:900;color:var(--red);letter-spacing:.06em}
+table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--line);box-shadow:5px 5px 0 var(--line)}
+th,td{border-bottom:1px solid #d8d3c8;padding:11px 14px;text-align:left;font-size:15px;line-height:1.55;vertical-align:top}
+th{background:var(--ink);color:#fff;font-size:13px;letter-spacing:.1em}
+td.t{font-weight:900;white-space:nowrap;width:118px}
+tr:last-child td{border-bottom:none}
+a.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:900;font-size:16px;padding:14px 22px;border:2px solid var(--line);box-shadow:5px 5px 0 var(--red);margin-top:24px}
+.note{margin-top:18px;font-size:13.5px;color:var(--muted);line-height:1.7}
+textarea,input[type=text],input[type=date]{width:100%;border:2px solid var(--line);background:#fffdf6;padding:10px 12px;font:inherit;font-size:15px;line-height:1.6;border-radius:0}
+textarea{min-height:86px;resize:vertical}
+label{font-size:13px;font-weight:900;letter-spacing:.08em;display:block;margin-bottom:6px}
+.row3{display:grid;grid-template-columns:44px 1fr 170px;gap:12px;align-items:center;margin-bottom:14px}
+.row3 .n{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--red);color:#fff;font-weight:900;font-size:18px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:15}
+nav button{font:inherit;font-weight:900;font-size:14px;background:#fff;border:2px solid var(--line);padding:10px 20px;cursor:pointer;box-shadow:3px 3px 0 var(--line);display:inline-flex;align-items:center;justify-content:center;min-width:96px}
+nav button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+#hint{font-size:12px;color:var(--muted);font-weight:700}
+@media(max-width:760px){
+ .slide{padding:64px 20px 92px;justify-content:flex-start;overflow-y:auto}
+ h1{font-size:9.4vw}h2{font-size:7.6vw}
+ .g2,.g3,.g4{grid-template-columns:1fr}
+ .row3{grid-template-columns:40px 1fr}.row3 input[type=date]{grid-column:2}
+ td.t{width:86px}th,td{font-size:13.5px;padding:9px 10px}
+ #hint{display:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><span class="brand">AI CONSULTING #2</span><span id="count"></span></header>
+
+<section class="slide">
+ <p class="kicker">2026-12-13 SUN 18:00–20:30 / 新宿近辺</p>
+ <h1>AIコンサル第2回</h1>
+ <div class="rule"></div>
+ <p class="lead">民泊と体験ツアーの運営で、止まっている作業を洗い出す。今日決めるのは3つだけ。決めたものは期限まで付けて持ち帰る。</p>
+ <p class="meta">市原佑樹（Anime Sensei）× ケンイチさん<br>前回：2026-11-15 15:30–18:00 新宿</p>
+</section>
+
+<section class="slide">
+ <p class="kicker">TODAY</p><h2>今日の流れ（150分）</h2>
+ <table>
+  <tr><td class="t">18:00–18:15</td><td><b>前回振り返り</b>　やったこと・やらなかったことの確認</td></tr>
+  <tr><td class="t">18:15–18:50</td><td><b>止まっていること洗い出し</b>　民泊／ツアー／集客／事務の4区分</td></tr>
+  <tr><td class="t">18:50–19:00</td><td>休憩</td></tr>
+  <tr><td class="t">19:00–19:50</td><td><b>実演</b>　ゲスト対応・レビュー返信・写真・予約管理の実例</td></tr>
+  <tr><td class="t">19:50–20:15</td><td><b>90日ロードマップ</b>　順番と担当を決める</td></tr>
+  <tr><td class="t">20:15–20:30</td><td><b>次にやること3つと期限</b>　その場で書き切る</td></tr>
+ </table>
+</section>
+
+<section class="slide">
+ <p class="kicker">REVIEW</p><h2>前回の振り返り</h2>
+ <p class="lead">前回（11月15日）の内容は、まとめページに全部入っている。今日はこのページを開いて、項目ごとに「やった／やってない／やめた」を付ける。</p>
+ <div><a class="btn" href="https://yukitchy.github.io/kenichi-page/" target="_blank" rel="noopener">前回まとめページを開く ↗</a></div>
+ <p class="note">やってない項目は責める対象ではない。理由が「時間がない」なのか「やり方が分からない」なのか「優先度が低かった」なのかを分ける。理由で打ち手が変わる。</p>
+</section>
+
+<section class="slide">
+ <p class="kicker">CHECK</p><h2>この1か月、数字で確認</h2>
+ <div class="grid g2">
+  <div class="card"><span class="num">1</span><h3>民泊</h3><ul><li>稼働率とADRは前月と比べてどうか</li><li>ゲスト対応に週何時間使ったか</li><li>レビューの返信は滞っていないか</li></ul></div>
+  <div class="card"><span class="num">2</span><h3>体験ツアー</h3><ul><li>予約件数と単価はどうか</li><li>問い合わせへの返信に何時間かかっているか</li><li>写真の共有・レビュー依頼は毎回できているか</li></ul></div>
+  <div class="card"><span class="num">3</span><h3>集客</h3><ul><li>SNS・ページ更新は週何本出たか</li><li>更新が止まった週はあったか、その理由は</li></ul></div>
+  <div class="card"><span class="num">4</span><h3>事務</h3><ul><li>請求・経費・予約の転記に週何時間か</li><li>二重入力している場所はどこか</li></ul></div>
+ </div>
+ <p class="note">数字が出ない項目は「測れていない」として記録する。測る仕組み自体が今日の決定候補になる。</p>
+</section>
+
+<section class="slide">
+ <p class="kicker">WORK 35MIN</p><h2>止まっていること洗い出し</h2>
+ <div class="grid g3">
+  <div class="card"><span class="num red">1</span><h3>出す（15分）</h3><p>思いつく限り書く。大小を問わない。「毎回手でやっている」「後回しにしている」「誰かに聞きたい」も全部対象。</p></div>
+  <div class="card"><span class="num red">2</span><h3>分ける（10分）</h3><p>民泊／ツアー／集客／事務の4区分に振る。あわせて頻度（毎日・週次・月次）と1回あたりの時間を付ける。</p></div>
+  <div class="card"><span class="num red">3</span><h3>選ぶ（10分）</h3><p>「頻度 × 時間」が大きい順に並べる。上位から今日の決定3つの候補にする。</p></div>
+ </div>
+ <p class="note">判断基準は1つだけ。月換算で何時間戻るか。戻る時間が小さいものは、面白くても後回しにする。</p>
+</section>
+
+<section class="slide">
+ <p class="kicker">WORK SHEET</p><h2>洗い出しシート</h2>
+ <div class="grid g2">
+  <div><label>民泊</label><textarea data-save="w-minpaku" placeholder="例：チェックイン案内の送信を毎回手作業／週5回・各10分"></textarea></div>
+  <div><label>体験ツアー</label><textarea data-save="w-tour" placeholder="例：集合場所の案内文を毎回書き直している"></textarea></div>
+  <div><label>集客</label><textarea data-save="w-shukyaku" placeholder="例：Instagram投稿が週1本で止まっている"></textarea></div>
+  <div><label>事務・経理</label><textarea data-save="w-jimu" placeholder="例：予約をカレンダーと台帳に二重入力している"></textarea></div>
+ </div>
+ <p class="note">入力はこの端末に自動保存される。あとで開き直しても残る。</p>
+</section>
+
+<section class="slide">
+ <p class="kicker">DECIDE</p><h2>今日決める3つ</h2>
+ <div class="grid g3">
+  <div class="card"><span class="num red">1</span><h3>やめる・減らす作業</h3><p>洗い出しの上位から1つ。AIに任せるか、手順を固定して短くするか、やめるかを決める。</p></div>
+  <div class="card"><span class="num red">2</span><h3>仕組みにする作業</h3><p>毎回同じ形で繰り返すもの1つ。テンプレート化・自動化のどちらで回すかを決める。</p></div>
+  <div class="card"><span class="num red">3</span><h3>測る数字</h3><p>次回までに毎週見る数字を1つ決める。稼働率、返信時間、投稿本数など、取れるものから。</p></div>
+ </div>
+ <p class="note">3つ以上決めない。決めた3つには、最後の15分で期限を付ける。</p>
+</section>
+
+<section class="slide">
+ <p class="kicker">DEMO 1</p><h2>実演：ゲスト対応の下書き</h2>
+ <p class="lead">問い合わせが来たら、AIが返信案を2つ作る。人間は選んで直して送るだけ。送信ボタンは人間が押す。</p>
+ <div class="grid g3" style="margin-top:22px">
+  <div class="card"><h3>入れるもの</h3><p>予約経路、人数、日時、ゲストの希望。過去に送った案内文も一緒に渡すと、集合場所や時刻が矛盾しない。</p></div>
+  <div class="card"><h3>出てくるもの</h3><p>返信案2つ＋日本語訳。短い案と丁寧な案など、選べる形で出す。</p></div>
+  <div class="card"><h3>効く場面</h3><p>民泊のチェックイン案内、ツアーの集合案内、キャンセル・変更の連絡。定型に近いほど速い。</p></div>
+ </div>
+ <p class="note">注意点：AIは事実を作ることがある。時刻・場所・料金は送る前に必ず目で確認する。</p>
+</section>
+
+<section class="slide">
+ <p class="kicker">DEMO 2</p><h2>実演：レビュー返信</h2>
+ <p class="lead">レビューが付いたら返信案を自動で用意し、投稿まで回す。同じゲストが複数サイトに書いたら、返信文は使い回す。</p>
+ <div class="grid g2" style="margin-top:22px">
+  <div class="card"><h3>やっていること</h3><ul><li>Google・Airbnb等のレビューを定期的に取り込む</li><li>返信案を作って投稿する</li><li>ゲスト名は返信に入れない</li></ul></div>
+  <div class="card"><h3>民泊・ツアーへの当てはめ</h3><ul><li>返信の滞留をゼロにする</li><li>低評価レビューだけ人間が書く</li><li>返信文に次の予約への案内を1行入れる</li></ul></div>
+ </div>
+</section>
+
+<section class="slide">
+ <p class="kicker">DEMO 3</p><h2>実演：写真とゲストページ</h2>
+ <p class="lead">ツアー後、その日の写真でギャラリーと専用ページを作り、リンクを送る。写真ページのリンクは1年間有効と明記する。</p>
+ <div class="grid g3" style="margin-top:22px">
+  <div class="card"><h3>流れ</h3><p>撮影 → 選抜（上限100枚）→ ページ公開 → お礼とレビュー依頼を一緒に送る。</p></div>
+  <div class="card"><h3>事前ページ</h3><p>集合場所・持ち物・おすすめ店を1ページにまとめて事前に送る。現地での質問が減る。</p></div>
+  <div class="card"><h3>民泊への当てはめ</h3><p>物件周辺のおすすめ店・設備の使い方を1ページ化。滞在中の質問対応が減る。</p></div>
+ </div>
+ <p class="note">写真は全点、向きと被写体を目で確認してから出す。自動生成の説明文は事実と違うことがあるので、そのまま使わない。</p>
+</section>
+
+<section class="slide">
+ <p class="kicker">DEMO 4</p><h2>実演：予約まわりの一元化</h2>
+ <p class="lead">予約が入ったら、カレンダー・ゲスト台帳・販売枠の閉鎖までを1つの流れにする。二重入力をなくすのが目的。</p>
+ <div class="grid g2" style="margin-top:22px">
+  <div class="card"><h3>やっていること</h3><ul><li>予約検知 → カレンダー登録（前後1時間の移動バッファ込み）</li><li>ゲスト情報・希望・連絡履歴を台帳に集約</li><li>他チャネルの同時間枠を閉じる</li></ul></div>
+  <div class="card"><h3>決めごと</h3><ul><li>キャンセルは通知のみ。勝手に消さない</li><li>送信・公開・決済の最後の一押しは人間</li><li>記録は原文で残す。要約だけにしない</li></ul></div>
+ </div>
+</section>
+
+<section class="slide">
+ <p class="kicker">ROADMAP</p><h2>90日ロードマップ雛形</h2>
+ <table>
+  <tr><th style="width:150px">期間</th><th>やること</th><th style="width:240px">完了の判定</th></tr>
+  <tr><td class="t">0–30日</td><td>今日決めた3つのうち2つを回し始める。返信案の下書き運用から始めるのが速い</td><td>週1回、数字を確認している</td></tr>
+  <tr><td class="t">31–60日</td><td>残り1つを仕組み化。テンプレートと手順書を残し、誰でも回せる形にする</td><td>手順書を見れば再現できる</td></tr>
+  <tr><td class="t">61–90日</td><td>戻った時間を集客に回す。投稿・ページ更新の本数を増やす</td><td>月換算で戻った時間を数字で言える</td></tr>
+ </table>
+ <p class="note">順番は「時間を戻す → 仕組みにする → 集客に回す」。逆にすると続かない。</p>
+</section>
+
+<section class="slide">
+ <p class="kicker">LAST 15MIN</p><h2>次にやること3つと期限</h2>
+ <div class="row3"><span class="n">1</span><input type="text" data-save="a1" placeholder="やること（動詞で書く）"><input type="date" data-save="d1"></div>
+ <div class="row3"><span class="n">2</span><input type="text" data-save="a2" placeholder="やること（動詞で書く）"><input type="date" data-save="d2"></div>
+ <div class="row3"><span class="n">3</span><input type="text" data-save="a3" placeholder="やること（動詞で書く）"><input type="date" data-save="d3"></div>
+ <p class="note">期限は「今月中」ではなく日付で書く。入力はこの端末に自動保存される。次回の冒頭でこの3つを確認する。</p>
+</section>
+
+<section class="slide">
+ <p class="kicker">FOR YUUKI</p><h2>進行表（ユウキ用カンペ）</h2>
+ <table>
+  <tr><td class="t">18:00</td><td>表紙→流れ。前回まとめページを開いて項目ごとに やった／やってない／やめた を付ける</td></tr>
+  <tr><td class="t">18:15</td><td>数字確認（民泊・ツアー・集客・事務）。出ない数字は「測れていない」と記録</td></tr>
+  <tr><td class="t">18:25</td><td>洗い出しワーク。出す15分→分ける10分→選ぶ10分。シートに入力してもらう</td></tr>
+  <tr><td class="t">18:50</td><td>休憩10分。間に上位候補を「頻度×時間」で並べ直しておく</td></tr>
+  <tr><td class="t">19:00</td><td>今日決める3つを仮決めしてから実演へ。実演は刺さるもの優先で順番入替可</td></tr>
+  <tr><td class="t">19:50</td><td>90日ロードマップに今日の3つを置く。担当と完了判定まで決める</td></tr>
+  <tr><td class="t">20:15</td><td>次にやること3つ＋期限を記入。写真に撮って共有。次回日程をその場で決める</td></tr>
+ </table>
+ <p class="note">前回まとめページは未共有。今日の冒頭でリンクを渡す。実演は画面共有できる実物（だんどりー・ゲストページ・レビュー返信）で見せる。</p>
+</section>
+
+<nav>
+ <button id="prev">← 前へ</button>
+ <span id="hint">← → キー / タップで送る</span>
+ <button id="next">次へ →</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+const bar=document.getElementById('bar'),count=document.getElementById('count');
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+ bar.style.width=((i+1)/slides.length*100)+'%';
+ count.textContent=(i+1)+' / '+slides.length;
+ location.hash=i+1;}
+document.getElementById('next').onclick=e=>{e.stopPropagation();show(i+1)};
+document.getElementById('prev').onclick=e=>{e.stopPropagation();show(i-1)};
+addEventListener('keydown',e=>{
+ if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(e.key==='ArrowRight'||e.key===' ')show(i+1);
+ if(e.key==='ArrowLeft')show(i-1);});
+let tx=null;
+addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;
+ const dx=e.changedTouches[0].clientX-tx;
+ if(Math.abs(dx)>60)show(i+(dx<0?1:-1));tx=null;},{passive:true});
+document.querySelectorAll('[data-save]').forEach(el=>{
+ const k='kenichi2-'+el.dataset.save;
+ el.value=localStorage.getItem(k)||'';
+ el.addEventListener('input',()=>localStorage.setItem(k,el.value));});
+show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
