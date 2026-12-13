@@ -42,6 +42,18 @@ textarea,input.txt{width:100%;padding:13px;border:2px solid #171512;border-radiu
 .ev{font-size:10px;font-weight:800;line-height:1.25;border-radius:6px;padding:3px 4px;margin-bottom:3px;color:#fff;word-break:break-all}
 .month .day{min-height:64px}.month .ev{font-size:9px;padding:2px 3px}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.legend span{font-size:11px;font-weight:800;color:#fff;border-radius:999px;padding:3px 8px}
+.gweek{border:2px solid #171512;border-radius:14px;overflow:hidden;background:#fff}
+.ghead{display:grid;grid-template-columns:34px repeat(7,1fr);border-bottom:2px solid #171512;background:#fff}
+.ghead div{text-align:center;padding:6px 0 5px;font-size:11px;font-weight:800;color:#777;cursor:pointer}
+.ghead b{display:block;font-size:17px;color:#171512;width:28px;height:28px;line-height:28px;margin:2px auto 0;border-radius:50%}
+.ghead .sel b{background:#ffe45c}.ghead .today b{background:#c8102e;color:#fff}
+.gbody{display:grid;grid-template-columns:34px repeat(7,1fr);height:520px;overflow-y:auto;position:relative}
+.gutter{position:relative}.gutter span{position:absolute;right:4px;font-size:9px;color:#999;transform:translateY(-6px)}
+.gcol{position:relative;border-left:1px solid #e3ded0;background:repeating-linear-gradient(to bottom,#fff 0,#fff 47px,#e3ded0 47px,#e3ded0 48px);cursor:pointer}
+.gcol.today{background-color:#fff7f7}
+.gev{position:absolute;left:2px;right:2px;border-radius:6px;color:#fff;font-size:10px;font-weight:800;line-height:1.25;padding:3px 4px;overflow:hidden;box-shadow:0 1px 3px #0004}
+.gev small{display:block;font-weight:600;opacity:.9}
+.nowline{position:absolute;left:34px;right:0;height:2px;background:#c8102e;z-index:3}.nowline:before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#c8102e}
 .mat{display:flex;gap:12px;align-items:center}.icon{width:52px;height:52px;border-radius:14px;background:#ffe45c;border:2px solid #171512;display:grid;place-items:center;font-size:26px;flex:none}
 </style></head><body><div class="phone">
 <header><div><small>ANIME SENSEI LESSONS</small><h1 id="title">生徒カルテ</h1></div><div class="date">12月13日（日）<br>今日 2レッスン</div></header>
@@ -134,21 +146,39 @@ function setCalMode(m){calMode=m;document.getElementById("seg-week").classList.t
 function moveCal(n){if(calMode=="week")anchor.setDate(anchor.getDate()+7*n);else anchor.setMonth(anchor.getMonth()+n);renderCal()}
 function pickDay(ds){sel=ds;renderCal()}
 function renderCal(){
- let start;
- if(calMode=="week"){start=new Date(anchor);start.setDate(start.getDate()-start.getDay());}
- else{start=new Date(anchor.getFullYear(),anchor.getMonth(),1);start.setDate(start.getDate()-start.getDay());}
- const days=calMode=="week"?7:42;
+ const H0=7,H1=23,HH=48;
  document.getElementById("cal-title").textContent=calMode=="week"
-  ? (start.getMonth()+1)+"/"+start.getDate()+" 〜 "+(()=>{const e=new Date(start);e.setDate(e.getDate()+6);return (e.getMonth()+1)+"/"+e.getDate()})()
+  ? (()=>{const st=new Date(anchor);st.setDate(st.getDate()-st.getDay());const e=new Date(st);e.setDate(e.getDate()+6);return (st.getMonth()+1)+"/"+st.getDate()+" 〜 "+(e.getMonth()+1)+"/"+e.getDate()})()
   : anchor.getFullYear()+"年"+(anchor.getMonth()+1)+"月";
- let h='<div class="week'+(calMode=="month"?" month":"")+'">';
- ["日","月","火","水","木","金","土"].forEach((w,i)=>h+='<div class="dow'+(i==0?" sun":i==6?" sat":"")+'">'+w+'</div>');
- for(let i=0;i<days;i++){const d=new Date(start);d.setDate(d.getDate()+i);const ds=fmt(d);
-  const evs=EVENTS.filter(e=>e[0]==ds).sort((a,b)=>a[1].localeCompare(b[1]));
-  h+='<div class="day'+(calMode=="month"&&d.getMonth()!=anchor.getMonth()?" out":"")+(ds=="2026-12-13"?" today":"")+(ds==sel?" sel":"")+'" onclick="pickDay(\''+ds+'\')"><div class="d">'+d.getDate()+'</div>'
-   +evs.map(e=>'<div class="ev" style="background:'+COLORS[e[2]]+'">'+e[1]+" "+e[2]+'</div>').join("")+'</div>';}
- h+='</div>';
- document.getElementById("cal").innerHTML=h;
+ if(calMode=="week"){
+  const st=new Date(anchor);st.setDate(st.getDate()-st.getDay());
+  let h='<div class="gweek"><div class="ghead"><div></div>';
+  for(let i=0;i<7;i++){const d=new Date(st);d.setDate(d.getDate()+i);const ds=fmt(d);
+   h+='<div class="'+(ds=="2026-12-13"?"today":"")+(ds==sel?" sel":"")+'" onclick="pickDay(\''+ds+'\')">'+"日月火水木金土"[i]+'<b>'+d.getDate()+'</b></div>';}
+  h+='</div><div class="gbody" id="gbody"><div class="gutter" style="height:'+((H1-H0)*HH)+'px">';
+  for(let hr=H0;hr<=H1;hr++)h+='<span style="top:'+((hr-H0)*HH)+'px">'+hr+':00</span>';
+  h+='</div>';
+  for(let i=0;i<7;i++){const d=new Date(st);d.setDate(d.getDate()+i);const ds=fmt(d);
+   h+='<div class="gcol'+(ds=="2026-12-13"?" today":"")+'" style="height:'+((H1-H0)*HH)+'px" onclick="pickDay(\''+ds+'\')">';
+   EVENTS.filter(e=>e[0]==ds).forEach(e=>{const [hh,mm]=e[1].split(":").map(Number);const dur=e[2]=="そうた"?30:60;
+    h+='<div class="gev" style="top:'+(((hh-H0)+mm/60)*HH)+'px;height:'+Math.max(dur/60*HH-3,26)+'px;background:'+COLORS[e[2]]+'"><small>'+e[1]+'</small>'+e[2]+'</div>';});
+   h+='</div>';}
+  // now line 15:06 on 12/13 week
+  if(fmt(st)=="2026-12-13")h+='<div class="nowline" style="top:'+(((15.1-H0))*HH)+'px"></div>';
+  h+='</div></div>';
+  document.getElementById("cal").innerHTML=h;
+  const gb=document.getElementById("gbody");if(gb)gb.scrollTop=(15-H0)*HH-160;
+ }else{
+  const start=new Date(anchor.getFullYear(),anchor.getMonth(),1);start.setDate(start.getDate()-start.getDay());
+  let h='<div class="week month">';
+  ["日","月","火","水","木","金","土"].forEach((w,i)=>h+='<div class="dow'+(i==0?" sun":i==6?" sat":"")+'">'+w+'</div>');
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(d.getDate()+i);const ds=fmt(d);
+   const evs=EVENTS.filter(e=>e[0]==ds).sort((a,b)=>a[1].localeCompare(b[1]));
+   h+='<div class="day'+(d.getMonth()!=anchor.getMonth()?" out":"")+(ds=="2026-12-13"?" today":"")+(ds==sel?" sel":"")+'" onclick="pickDay(\''+ds+'\')"><div class="d">'+d.getDate()+'</div>'
+    +evs.map(e=>'<div class="ev" style="background:'+COLORS[e[2]]+'">'+e[1]+" "+e[2]+'</div>').join("")+'</div>';}
+  h+='</div>';
+  document.getElementById("cal").innerHTML=h;
+ }
  document.getElementById("legend").innerHTML=Object.entries(COLORS).map(([n,c])=>'<span style="background:'+c+'">'+n+'</span>').join("");
  const sd=new Date(sel+"T00:00:00");
  document.getElementById("day-title").textContent=(sd.getMonth()+1)+"月"+sd.getDate()+"日（"+"日月火水木金土"[sd.getDay()]+"）のレッスン";
