@@ -157,6 +157,7 @@ SHARE_JS = """
       var on=a.getAttribute('href')===href;
       a.classList.toggle('on',on);
       if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+      if(on&&window.innerWidth<=720) a.scrollIntoView({inline:'center',block:'nearest'});
     });
   }
   function showSub(name){

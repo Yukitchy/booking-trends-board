@@ -110,17 +110,34 @@ body.share-mode .share-ico{display:none}
 .checklist{margin:4px 0;padding-left:1.25em}
 @media(max-height:860px){aside{padding-top:12px}.service-name{font-size:19px;margin-bottom:8px}.person-switch{margin-bottom:10px}.person-btn{padding:8px 11px;font-size:15px}.lane{padding:7px 10px}.lane small{display:none}.navgroup{gap:6px}}
 @media(max-width:720px){
-  .layout{width:100%;min-width:0}
-  aside{position:sticky;top:0;z-index:30;height:auto;overflow:visible;padding:12px 12px 10px;min-width:0;max-width:100vw}
-  main{min-width:0;max-width:100vw}
-  .service-name{width:100%;font-size:20px;margin:0 0 8px}
-  .person-switch{width:100%;margin:0 0 9px}
-  .person-btns{grid-template-columns:1fr}
-  .person-btn{text-align:left;padding:9px 38px 9px 12px;min-width:0}
-  .navgroup{flex-direction:row;overflow-x:auto;width:100%;max-width:100%;min-width:0;padding-bottom:2px;scrollbar-width:none}
+  /* スマホ案2 横スクロールピル：タイトル左上小さく、段落は下固定メニュー */
+  .layout{width:100%;min-width:0;grid-template-columns:1fr}
+  aside{position:fixed;top:0;left:0;right:0;z-index:50;height:52px;overflow:visible;padding:8px 12px;min-width:0;max-width:100vw;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;border-right:none;border-bottom:2px solid #161616}
+  main{min-width:0;max-width:100vw;padding:66px 14px 104px}
+  .service-name{flex:none;margin:0}
+  .service-name img{width:auto;height:24px;max-width:48vw;object-fit:contain;object-position:left center}
+  .person-switch{margin:0 0 0 auto;width:auto}
+  .person-btns{position:relative;display:block}
+  .person-btn{text-align:left;padding:6px 30px 6px 12px;min-width:0;font-size:13px;border-radius:999px;white-space:nowrap}
+  .person-btn small{display:none}
+  .person-btn.on{box-shadow:3px 3px 0 #161616}
+  .person-btn.on::after{right:11px;font-size:14px}
+  .person-switch.open .person-btn:not(.on){position:absolute;right:0;top:44px;width:190px;background:#fff;box-shadow:4px 4px 0 #161616}
+  .navgroup{position:fixed;left:0;right:0;bottom:0;z-index:50;flex-direction:row;overflow-x:auto;width:auto;max-width:100vw;min-width:0;gap:6px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid #161616;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .navgroup::-webkit-scrollbar{display:none}
-  .lane{flex:none;white-space:nowrap}
-  .sec{scroll-margin-top:150px}
+  .lane{flex:none;white-space:nowrap;border-radius:999px;padding:9px 13px;font-size:12.5px}
+  .lane small{display:none}
+  .sec{scroll-margin-top:66px}
+  /* プロフは左のみ：顔＋名前の細いカード（説明・リンクはスマホでは畳む） */
+  .profile{margin:2px 0 14px;padding:10px 52px 10px 12px;gap:10px;align-items:center;box-shadow:4px 4px 0 #ffe45c}
+  .profile .ava{width:44px;height:44px;border-width:2px}
+  .profile .pname{font-size:15px}
+  .profile .prole{font-size:11.5px;margin:0}
+  .profile .pdesc,.profile .plinks{display:none}
+  .share-ico{right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px}
+  .share-ico:active{transform:translateY(-50%) scale(.94)}
+  .share-toast{bottom:86px}
+  .tabs{margin-top:14px}
 }
 </style></head><body><div class="layout">
 <aside>
@@ -391,6 +408,7 @@ body.share-mode .share-ico{display:none}
       var on=a.getAttribute('href')===href;
       a.classList.toggle('on',on);
       if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+      if(on&&window.innerWidth<=720) a.scrollIntoView({inline:'center',block:'nearest'});
     });
   }
   function syncLaneToSub(person,name){
