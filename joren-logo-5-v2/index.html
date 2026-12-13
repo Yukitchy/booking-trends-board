@@ -1,0 +1,37 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JOREN ロゴ5案</title>
+<meta property="og:title" content="JOREN ロゴ5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/joren-logo-5-v2/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/joren-logo-5-v2/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3efe4;color:#16265c;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+header{padding:28px 20px 8px;max-width:980px;margin:auto}h1{font-size:28px;margin:0;white-space:nowrap}header p{color:#555;line-height:1.7}
+main{max-width:980px;margin:auto;padding:16px 20px 48px;display:grid;gap:28px}
+.card{background:#fff;border:1px solid #ddd3bd;border-radius:18px;overflow:hidden}
+.meta{padding:16px 18px}.meta b{font-size:20px}.meta span{color:#c22;font-weight:700}.meta p{color:#555;line-height:1.7;margin:6px 0 0}
+.logo{width:100%;display:block}
+.mock{margin:0 18px 18px;border-radius:16px;overflow:hidden;border:1px solid #16265c}
+.mock .bar{background:#16265c;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+.mock .bar img{height:54px;width:auto;object-fit:cover;object-position:left center}
+.pill{color:#fff;border:1px solid #8fa0d8;border-radius:999px;padding:7px 12px;font-size:12px;letter-spacing:.12em;white-space:nowrap}
+.hero{position:relative}.hero img{width:100%;height:220px;object-fit:cover;display:block;filter:brightness(.72)}
+.hero div{position:absolute;left:18px;bottom:16px;color:#fff;font-family:Georgia,serif;font-size:30px;line-height:1.15}.hero em{color:#f0a832}
+@media(max-width:560px){h1{font-size:24px}.mock .bar img{height:44px}}
+</style></head><body>
+<header><h1>JOREN ロゴ5案</h1><p>黄色枠なし。藍のヘッダーにそのまま置ける形で、実サイトのヒーローと合わせた見え方まで並べた。番号で選んでほしい。</p></header>
+<main id="main"></main>
+<script>
+const data=[
+["暖簾ライン","おすすめ。暖簾の線画と朱の点で、常連店の入口感が一番伝わる。セリフの格もサイトに合う。"],
+["カウンター席","椅子2脚を細線で。現代的で一番すっきり。下タブのアイコンとも相性がいい。"],
+["朱の判子","赤丸判子で記憶に残る。店の看板感は強いが、少し主張が強め。"],
+["灯りとカウンター","灯りの点と横線だけの静かな案。上級者向けの落ち着きは一番ある。"],
+["席の幾何学","椅子を漢字のように組んだ記号。ロゴ単体でも成立するが、意味は少し抽象的。"]];
+document.getElementById('main').innerHTML=data.map((d,i)=>`
+<section class="card">
+<div class="meta"><span>${i+1}</span> <b>${d[0]}</b><p>${d[1]}</p></div>
+<img class="logo" src="img/logo-${i+1}.jpg" alt="JOREN logo ${i+1}">
+<div class="mock"><div class="bar"><img src="img/logo-${i+1}.jpg" alt=""><span class="pill">AKIHABARA ▾</span></div>
+<div class="hero"><img src="img/hero.jpg" alt=""><div>Eat where Tokyo<br><em>regulars</em> eat.</div></div></div>
+</section>`).join('');
+</script></body></html>
