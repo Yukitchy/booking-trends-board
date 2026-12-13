@@ -1,0 +1,211 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>生徒カルテ非公開化 5案</title>
+<meta property="og:title" content="生徒カルテ非公開化 5案">
+<meta property="og:description" content="実名669名分を、ユウキだけが見られる形へ。鍵の掛け方5案の比較。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/student-karte-private-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/student-karte-private-5/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='58' font-weight='900' fill='%23ffe45c' text-anchor='middle'>鍵</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside small{font:800 11px ui-monospace,monospace;letter-spacing:.18em}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+</style></head><body>
+<div class="wrap">
+<aside>
+<small>PRIVATE 01 — PLANS</small>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 Cloudflareの鍵</a>
+<a href="#p2">2 miniの中だけ</a>
+<a href="#p3">3 暗号化して置く</a>
+<a href="#p4">4 Googleの鍵</a>
+<a href="#p5">5 名前を伏せる</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/student-portal-karte/">今のカルテ ↗</a>
+</aside>
+<main>
+<div class="kicker">STUDENT KARTE ＼ 非公開化 ／</div>
+<h1>生徒カルテ、<span class="hl">ユウキだけ</span>が見られる形へ</h1>
+<p class="lead">今のカルテは公開ページに実名とレッスン日時がそのまま載っていて、URLを知れば誰でも開ける。鍵の掛け方は大きく5つある。<b>「どこに置くか」と「何で開けるか」</b>の組み合わせで、安全さと面倒くささが決まる。</p>
+<div class="stats">
+<div class="stat">生徒 <b>669名</b></div>
+<div class="stat">レッスン <b>5,124件</b></div>
+<div class="stat">今の状態 <b>誰でも閲覧可</b></div>
+<div class="stat">推奨 <b>案1</b></div>
+</div>
+<div class="alert"><b>先にやること。</b>どの案を選んでも移行に少し時間がかかる。その間も実名は公開されたままなので、決めたらまず今の公開ページを仮名版へ差し替えるか一旦閉じて、それから新しい置き場所へ移すのが安全。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">安全さ＝他人が中身を読める可能性の低さ。手間＝毎回開くときの面倒さと、最初の設定。</p>
+<div class="tblwrap"><table>
+<tr><th>案</th><th>置き場所</th><th>開け方</th><th>安全さ</th><th>毎回の手間</th><th>最初の設定</th><th>費用</th></tr>
+<tr><td>1 Cloudflareの鍵<span class="rec">推奨</span></td><td>Cloudflare Pages</td><td>Googleログイン（本人だけ許可）</td><td>高い</td><td>ほぼ無し（ログイン保持）</td><td>中（アカウント連携）</td><td>無料枠内</td></tr>
+<tr><td>2 miniの中だけ</td><td>Mac mini（自宅）</td><td>Tailscale（自分の端末だけ）</td><td>一番高い</td><td>VPNをオンにするだけ</td><td>小（既存の仕組み流用）</td><td>無料</td></tr>
+<tr><td>3 暗号化して置く</td><td>今の公開ページのまま</td><td>合言葉を入力して復号</td><td>合言葉次第</td><td>毎回合言葉</td><td>小</td><td>無料</td></tr>
+<tr><td>4 Googleの鍵</td><td>Google Drive／Apps Script</td><td>Googleログイン</td><td>高い</td><td>ほぼ無し</td><td>中〜大（作り替え）</td><td>無料</td></tr>
+<tr><td>5 名前を伏せる</td><td>今の公開ページのまま</td><td>鍵なし（仮名表示）</td><td>低い（推測は可能）</td><td>無し</td><td>小</td><td>無料</td></tr>
+</table></div>
+
+<section class="plan" id="p1">
+<div class="num">01</div>
+<h3>Cloudflareの鍵<span class="rec">推奨</span></h3>
+<p class="tag">公開サーバーに置くけど、玄関で本人確認する</p>
+<div class="mock">
+<div class="phone"><div class="scr"><b>生徒カルテ</b><span>このページは招待制です</span><span class="btn">Googleでログイン</span><span>許可されたアカウントだけ</span></div></div>
+<div class="flow">
+<div><i>1</i><span>カルテをCloudflare Pages（公開用サーバー）へ移す</span></div>
+<div><i>2</i><span>Cloudflare Access（入場チェックの仕組み）で、開ける人をユウキのGoogleアカウント1つだけに絞る</span></div>
+<div><i>3</i><span>他人がURLを開いてもログイン画面で止まり、中身は一切見えない</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>スマホでもPCでも、ログイン済みなら今と同じ速さで開ける</li><li>自宅のminiが止まっても使える</li><li>将来、板書や連絡履歴を足しても同じ鍵で守れる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>最初の連携だけユウキのログイン操作が要る（数分）</li><li>無料枠は利用者50人までで、本人だけなら余裕</li></ul></div>
+</div>
+<div class="meter">安全さ<div class="bar"><i style="width:92%"></i></div>手間の少なさ<div class="bar"><i style="width:88%"></i></div></div>
+<button class="pick" data-pick="玉5「生徒カルテ 実名公開の扱い」→ 1 Cloudflareの鍵（Accessで本人だけ）で非公開化して">1 これにする</button>
+</section>
+
+<section class="plan" id="p2">
+<div class="num">02</div>
+<h3>miniの中だけ</h3>
+<p class="tag">インターネットに出さない。自宅のminiに置いて、自分の端末からだけ入る</p>
+<div class="mock">
+<div class="phone"><div class="scr"><b>Tailscale</b><span>自分の端末同士の<br>専用回線</span><span class="btn y">接続中</span><span>他人の端末は入れない</span></div></div>
+<div class="flow">
+<div><i>1</i><span>カルテをMac miniに置く（よみきき・うぽつと同じ置き方）</span></div>
+<div><i>2</i><span>iPhone・m2からはTailscale（自分の端末だけをつなぐ専用回線）経由で開く</span></div>
+<div><i>3</i><span>公開URL自体が存在しないので、漏れる心配が一番小さい</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>既に動いている仕組みの流用で、設定が一番速い</li><li>データが自宅の外に出ない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>miniや自宅回線が止まると外出先で開けない（Wi-Fi不調の実績あり）</li><li>開く前にTailscaleがオンか確認が要る</li></ul></div>
+</div>
+<div class="meter">安全さ<div class="bar"><i style="width:98%"></i></div>手間の少なさ<div class="bar"><i style="width:65%"></i></div></div>
+<button class="pick" data-pick="玉5「生徒カルテ 実名公開の扱い」→ 2 miniの中だけ（Tailscale限定）で非公開化して">2 これにする</button>
+</section>
+
+<section class="plan" id="p3">
+<div class="num">03</div>
+<h3>暗号化して置く</h3>
+<p class="tag">置き場所は今のまま。中身を読めない形にして、合言葉で開ける</p>
+<div class="mock">
+<div class="phone"><div class="scr"><b>合言葉を入力</b><span>●●●●●●●●</span><span class="btn">カルテを開く</span><span>間違えると何も出ない</span></div></div>
+<div class="flow">
+<div><i>1</i><span>生徒データを暗号化（読めない文字列に変換）して公開ページに置く</span></div>
+<div><i>2</i><span>開くときに合言葉を入れると、端末の中で復号（元の形に戻す）して表示</span></div>
+<div><i>3</i><span>URLが漏れても、合言葉が無ければ中身は読めない</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>今の公開の仕組みのまま移行できて速い</li><li>サーバー契約もログイン連携も要らない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>暗号化された塊を持ち帰って合言葉を総当たりできるので、合言葉は長くする必要がある</li><li>合言葉を忘れると自分も開けない。毎回入力も地味に面倒</li></ul></div>
+</div>
+<div class="meter">安全さ<div class="bar"><i style="width:72%"></i></div>手間の少なさ<div class="bar"><i style="width:55%"></i></div></div>
+<button class="pick" data-pick="玉5「生徒カルテ 実名公開の扱い」→ 3 暗号化して置く（合言葉で復号）で非公開化して">3 これにする</button>
+</section>
+
+<section class="plan" id="p4">
+<div class="num">04</div>
+<h3>Googleの鍵</h3>
+<p class="tag">データはGoogle Driveの中。Googleログインした本人だけが読める</p>
+<div class="mock">
+<div class="phone"><div class="scr"><b>Google Drive</b><span>カルテ用スプレッドシート<br>共有相手：自分だけ</span><span class="btn">Googleでログイン</span></div></div>
+<div class="flow">
+<div><i>1</i><span>生徒データを、自分だけが開けるGoogleスプレッドシートに置く</span></div>
+<div><i>2</i><span>Apps Script（Googleの小さなプログラム実行の仕組み）で、本人ログイン時だけデータを渡す</span></div>
+<div><i>3</i><span>ページ側は受け取ったデータでカルテを描く</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>普段のGoogleアカウントの鍵がそのまま使える</li><li>データ更新をシート編集でできる形に寄せられる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>Apps Script経由は表示が遅くなりがちで、作り替えも一番大きい</li><li>Google側の仕様変更に振り回される</li></ul></div>
+</div>
+<div class="meter">安全さ<div class="bar"><i style="width:90%"></i></div>手間の少なさ<div class="bar"><i style="width:60%"></i></div></div>
+<button class="pick" data-pick="玉5「生徒カルテ 実名公開の扱い」→ 4 Googleの鍵（Drive＋Apps Script）で非公開化して">4 これにする</button>
+</section>
+
+<section class="plan" id="p5">
+<div class="num">05</div>
+<h3>名前を伏せる</h3>
+<p class="tag">鍵は掛けず、実名を仮名に置き換えて公開のまま使う</p>
+<div class="mock">
+<div class="phone"><div class="scr"><b>生徒 S-042</b><span>水曜 19:00 ／ 残り3回</span><span class="btn y">カルテを開く</span><span>実名は出てこない</span></div></div>
+<div class="flow">
+<div><i>1</i><span>実名を番号やイニシャルに置き換えた版を公開ページに置く</span></div>
+<div><i>2</i><span>番号と実名の対応表は手元だけに置く</span></div>
+<div><i>3</i><span>今までどおり鍵なしで一瞬で開ける</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>一番速く実施できて、開く手間はゼロのまま</li><li>移行期間の応急処置としては有効</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>曜日・時刻・回数の組み合わせから本人を推測できる余地が残る</li><li>「ユウキだけが見られる」にはなっていない。恒常策には弱い</li></ul></div>
+</div>
+<div class="meter">安全さ<div class="bar"><i style="width:38%"></i></div>手間の少なさ<div class="bar"><i style="width:100%"></i></div></div>
+<button class="pick" data-pick="玉5「生徒カルテ 実名公開の扱い」→ 5 名前を伏せる（仮名化して公開のまま）にして">5 これにする</button>
+<p class="note">案5は単独ではなく、案1・2への移行が終わるまでの応急処置として組み合わせるのがおすすめ。</p>
+</section>
+
+<div class="final">
+<h2>推奨は案1、急ぎは案5を先に</h2>
+<p>恒常策は案1「Cloudflareの鍵」。スマホでもPCでも今と同じ感覚で開けて、自宅の回線に依存しない。決めたら、まず今の公開ページを仮名版（案5）に差し替えて実名を下げてから、案1へ移す順番で進める。案2は安全さ最優先なら有力で、設定も速い。番号を選んでコピーしてチャットに貼ってやぁん。</p>
+</div>
+<footer>生徒カルテ非公開化5案 ／ 2026-12-13 ／ 今のカルテは <a href="https://yukitchy.github.io/booking-trends-board/student-portal-karte/">こちら</a></footer>
+</main></div>
+<script>
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
