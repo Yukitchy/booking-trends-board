@@ -1,0 +1,151 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ユウキのAI相談室 相手切替 5案</title><meta name="description" content="コンサル相手は今の人だけ見せて、押したら切り替えられる形の5案。実際に動く見本付き。">
+<meta property="og:title" content="相手切替 5案"><meta property="og:description" content="今の相手だけ表示、押して開いて切り替え。動く見本で比べる。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/ai-consult-switch-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/ai-consult-switch-5/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23ffe45c'/><text x='50' y='68' font-size='52' text-anchor='middle' font-weight='900'>⇅</text></svg>">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+.demo{background:#ffe45c;border:2px solid #e8cf3a;border-radius:16px;padding:14px;max-width:300px}
+.demo .lbl{font-size:12px;font-weight:900;color:#12275e;margin:0 0 8px 4px}
+.pbtn{width:100%;text-align:left;border:2px solid #12275e;background:#2563eb;color:#fff;border-radius:16px;padding:12px 14px;cursor:pointer;font:inherit;box-shadow:0 3px 0 #12275e}
+.pbtn b{display:block;font-size:17px;font-weight:900;line-height:1.3}
+.pbtn span{display:block;font-size:12px;font-weight:700;opacity:.9}
+.pbtn .chev{float:right;font-size:16px;font-weight:900}
+.plist{display:none;margin-top:8px;flex-direction:column;gap:8px}
+.plist.open{display:flex}
+.plist button{width:100%;text-align:left;border:2px solid #12275e;background:#fff;color:#12275e;border-radius:16px;padding:11px 14px;cursor:pointer;font:inherit}
+.plist button b{display:block;font-size:16px;font-weight:900;line-height:1.3}
+.plist button span{display:block;font-size:12px;font-weight:700;color:#5b6b93}
+.plist button:hover{background:#fff8d6}
+.plist button.add{border-style:dashed;color:#5b6b93;font-weight:800;text-align:center}
+.rel{position:relative}
+.panel{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:5;background:#fff;border:2px solid #12275e;border-radius:16px;padding:8px;box-shadow:0 8px 0 rgba(18,39,94,.25);display:none;flex-direction:column;gap:6px}
+.panel.open{display:flex}
+.panel button{border:0;background:#fff;text-align:left;border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;color:#12275e}
+.panel button:hover{background:#eaf0ff}
+.panel button b{display:block;font-weight:900}
+.panel button span{font-size:12px;color:#5b6b93;font-weight:700}
+.chip{display:flex;align-items:center;gap:10px;width:100%;border:2px solid #12275e;background:#fff;color:#12275e;border-radius:999px;padding:7px 14px 7px 7px;cursor:pointer;font:inherit;box-shadow:0 3px 0 #12275e}
+.ava{width:40px;height:40px;flex:none;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}
+.chip b{font-size:16px;font-weight:900}
+.chip span{font-size:11.5px;color:#5b6b93;font-weight:700;display:block;line-height:1.25}
+.chip .chev{margin-left:auto;font-weight:900;color:#2563eb}
+.flip{perspective:600px}
+.fcard{border:2px solid #12275e;background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 0 #12275e;transition:transform .35s}
+.fcard.turn{transform:rotateY(90deg)}
+.fcard b{font-size:19px;font-weight:900;color:#0b2a7a;display:block}
+.fcard span{font-size:12.5px;color:#5b6b93;font-weight:700}
+.fcard .sw{margin-top:12px;width:100%;border:2px solid #12275e;background:#ffe45c;color:#12275e;font-weight:900;border-radius:999px;padding:10px;cursor:pointer;font:inherit}
+.search{width:100%;border:2px solid #12275e;border-radius:999px;padding:10px 14px;font:inherit;font-size:14px;margin-bottom:8px}
+.hint{font-size:12.5px;color:#5b6b93;margin-top:10px;font-weight:700}
+.below{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+.below i{font-style:normal;background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px;color:#12275e}
+.below i.on{background:#2563eb;color:#fff}
+</style></head><body><div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#p1">1 アコーディオン型</a><a href="#p2">2 ドロップダウン型</a><a href="#p3">3 顔チップ型</a><a href="#p4">4 カードめくり型</a><a href="#p5">5 検索付きリスト型</a><div class="sp"></div><a href="https://yukitchy.github.io/booking-trends-board/kenichi-today-5/">今の相談室ページ ↗</a></aside>
+<main><h1>相手は<span class="hl">今の人だけ</span>見せる</h1>
+<p class="lead">左メニューのコンサル相手ボタンは、今表示している人だけを出します。押すと他の相手が開いて切り替えられ、それまでは畳んだ状態です。開き方を5案に分けました。<b>見本は全部実際に動きます</b>ので、押して切り替えて比べてください。</p>
+<div class="stats"><span class="stat">相手 <b>2人</b></span><span class="stat">常時表示 <b>今の人だけ</b></span><span class="stat">推奨 <b>案1</b></span></div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2><p class="sub">同じ物差しで5案を並べました。</p>
+<div class="tblwrap"><table><tr><th>案</th><th>開き方</th><th>総合</th></tr><tr><td>1 アコーディオン型 <span class=rec>推奨</span></td><td>今の人だけ青ボタン、押すと下に開く</td><td>94</td></tr><tr><td>2 ドロップダウン型</td><td>浮いたパネルで切り替え、下は動かない</td><td>90</td></tr><tr><td>3 顔チップ型</td><td>丸アイコン＋名前の細いチップ</td><td>88</td></tr><tr><td>4 カードめくり型</td><td>切り替えボタンでカードが入れ替わる</td><td>80</td></tr><tr><td>5 検索付きリスト型</td><td>開くと検索欄つきの一覧</td><td>85</td></tr></table></div>
+<section class="plan" id="p1"><div class="num">1</div><h3>アコーディオン型</h3><p class="tag">今の人だけ青ボタン、押すと下に開く</p><div class="mock" style="display:block"><div class="demo" data-mode="1"><p class="lbl">コンサル相手</p><button class="pbtn" data-toggle><span class="chev">▾</span><b data-cur-name>けんいちさん</b><span data-cur-sub>民泊 × 体験ツアー</span></button><div class="plist"></div><div class="below"><i>今日やること</i><i>1 実演</i><i>2 抱えている問題</i></div></div><p class="hint">↑ 見本は実際に動きます。押して開いて、相手を切り替えてみてください。</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>今の相手だけが見え、左メニューが短くなる</li><li>開いたリストはメニューの流れの中で自然に並ぶ</li><li>相手が増えても同じ形で伸びる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>開くと下のメニューが押し下がる</li></ul></div></div>
+<div class="meter"><span>分かりやすさ</span><div class="bar"><i style="width:94%"></i></div><b>94</b></div>
+<button class="pick" data-pick="1 アコーディオン型">1 これにする</button></section><section class="plan" id="p2"><div class="num">2</div><h3>ドロップダウン型</h3><p class="tag">浮いたパネルで切り替え、下は動かない</p><div class="mock" style="display:block"><div class="demo" data-mode="2"><p class="lbl">コンサル相手</p><div class="rel"><button class="pbtn" data-toggle><span class="chev">▾</span><b data-cur-name>けんいちさん</b><span data-cur-sub>民泊 × 体験ツアー</span></button><div class="panel"></div></div><div class="below"><i>今日やること</i><i>1 実演</i><i>2 抱えている問題</i></div></div><p class="hint">↑ 見本は実際に動きます。押して開いて、相手を切り替えてみてください。</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>開いても下のメニューが動かない</li><li>切り替え専用の場所だと一目で分かる</li><li>閉じれば元の高さにすぐ戻る</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>パネルが下の項目に重なって隠す</li><li>外側クリックで閉じる処理が要る</li></ul></div></div>
+<div class="meter"><span>すっきり感</span><div class="bar"><i style="width:90%"></i></div><b>90</b></div>
+<button class="pick" data-pick="2 ドロップダウン型">2 これにする</button></section><section class="plan" id="p3"><div class="num">3</div><h3>顔チップ型</h3><p class="tag">丸アイコン＋名前の細いチップ</p><div class="mock" style="display:block"><div class="demo" data-mode="3"><p class="lbl">コンサル相手</p><button class="chip" data-toggle><span class="ava" data-cur-ava>け</span><span style="text-align:left"><b data-cur-name>けんいちさん</b><span data-cur-sub>民泊 × 体験ツアー</span></span><span class="chev">⇅</span></button><div class="plist"></div><div class="below"><i>今日やること</i><i>1 実演</i><i>2 抱えている問題</i></div></div><p class="hint">↑ 見本は実際に動きます。押して開いて、相手を切り替えてみてください。</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>一番細く、左メニューの場所を取らない</li><li>顔写真を入れれば誰のページか一目で分かる</li><li>スマホの上部にも同じ形で置ける</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>名前と肩書きが小さくなりやすい</li><li>今の青ボタンの存在感は弱まる</li></ul></div></div>
+<div class="meter"><span>省スペース</span><div class="bar"><i style="width:88%"></i></div><b>88</b></div>
+<button class="pick" data-pick="3 顔チップ型">3 これにする</button></section><section class="plan" id="p4"><div class="num">4</div><h3>カードめくり型</h3><p class="tag">切り替えボタンでカードが入れ替わる</p><div class="mock" style="display:block"><div class="demo" data-mode="4"><p class="lbl">コンサル相手</p><div class="flip"><div class="fcard"><b data-cur-name>けんいちさん</b><span data-cur-sub>民泊 × 体験ツアー</span><button class="sw">⇄ 相手を切り替える</button></div></div><div class="below"><i>今日やること</i><i>1 実演</i><i>2 抱えている問題</i></div></div><p class="hint">↑ 見本は実際に動きます。押して開いて、相手を切り替えてみてください。</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>相手は常に1人だけ、という考えが一番強い</li><li>めくる動きで切り替わったことが伝わる</li><li>2人だけの間は一番速い</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>相手が3人以上になると選びにくい</li><li>誰がいるか一覧では見えない</li></ul></div></div>
+<div class="meter"><span>個性</span><div class="bar"><i style="width:80%"></i></div><b>80</b></div>
+<button class="pick" data-pick="4 カードめくり型">4 これにする</button></section><section class="plan" id="p5"><div class="num">5</div><h3>検索付きリスト型</h3><p class="tag">開くと検索欄つきの一覧</p><div class="mock" style="display:block"><div class="demo" data-mode="5"><p class="lbl">コンサル相手</p><button class="pbtn" data-toggle><span class="chev">▾</span><b data-cur-name>けんいちさん</b><span data-cur-sub>民泊 × 体験ツアー</span></button><div class="plist"></div><div class="below"><i>今日やること</i><i>1 実演</i><i>2 抱えている問題</i></div></div><p class="hint">↑ 見本は実際に動きます。押して開いて、相手を切り替えてみてください。</p></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>相手が10人を超えても探せる</li><li>将来の拡張に一番強い</li><li>追加ボタンも同じ場所に置ける</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>今の2人には検索欄が大げさ</li><li>開いたときの縦の長さが一番大きい</li></ul></div></div>
+<div class="meter"><span>拡張性</span><div class="bar"><i style="width:85%"></i></div><b>85</b></div>
+<button class="pick" data-pick="5 検索付きリスト型">5 これにする</button></section>
+<section class="final"><h2>推奨は案1アコーディオン型</h2><p>今の青ボタンの見た目をそのままに、押したときだけ下へ開く形です。左メニューの流れを壊さず、相手が増えても同じ形で伸びます。場所を一番節約したいなら案3の顔チップ型です。番号が決まったら、その形で相談室ページの左メニューへ適用します。</p></section>
+<footer>ユウキのAI相談室 相手切替5案 ・ 2026-12-13</footer></main></div>
+<script>
+const PEOPLE=[{n:'けんいちさん',s:'民泊 × 体験ツアー',a:'け'},{n:'ちほりさん',s:'toaru・金沢',a:'ち'}];
+document.querySelectorAll('.demo').forEach(demo=>{
+  let cur=0; const mode=demo.dataset.mode;
+  const nameEl=demo.querySelector('[data-cur-name]'), subEl=demo.querySelector('[data-cur-sub]'), avaEl=demo.querySelector('[data-cur-ava]');
+  const list=demo.querySelector('.plist,.panel');
+  function renderList(){
+    if(!list) return; list.innerHTML='';
+    if(mode==='5'){const inp=document.createElement('input');inp.className='search';inp.placeholder='相手を検索';inp.oninput=()=>{[...list.querySelectorAll('button[data-i]')].forEach(b=>b.style.display=b.textContent.includes(inp.value)?'':'none')};list.appendChild(inp);}
+    PEOPLE.forEach((p,i)=>{if(i===cur)return;const b=document.createElement('button');b.dataset.i=i;b.innerHTML='<b>'+p.n+'</b><span>'+p.s+'</span>';b.onclick=()=>select(i);list.appendChild(b);});
+    const add=document.createElement('button');add.className='add';add.textContent='＋ 相手を追加';list.appendChild(add);
+  }
+  function select(i){cur=i;if(nameEl)nameEl.textContent=PEOPLE[i].n;if(subEl)subEl.textContent=PEOPLE[i].s;if(avaEl)avaEl.textContent=PEOPLE[i].a;if(list)list.classList.remove('open');renderList();}
+  const tog=demo.querySelector('[data-toggle]');
+  if(tog&&list)tog.onclick=()=>list.classList.toggle('open');
+  if(mode==='4'){const card=demo.querySelector('.fcard');demo.querySelector('.sw').onclick=()=>{card.classList.add('turn');setTimeout(()=>{select(1-cur);card.classList.remove('turn')},360)};}
+  renderList();
+});
+document.querySelectorAll('.pick').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.pick)}catch(e){}b.classList.add('done');b.textContent='コピーした：'+b.dataset.pick});
+</script></body></html>
