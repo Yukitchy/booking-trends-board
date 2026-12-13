@@ -490,7 +490,7 @@ function renderMain(){let html="",shown=0;
 for(const [lane,label] of LANES){if(filter==="all"&&lane==="done")continue;if(filter!=="all"&&filter!==lane)continue;
 const items=ITEMS.filter(i=>effLane(i)===lane&&(!query||JSON.stringify(i).includes(query)));
 if(!items.length)continue;shown+=items.length;
-html+=`<div class="lane">${label}<span>${items.length}件</span></div>`+items.map(card).join("")}
+html+=items.map(card).join("")}
 main.innerHTML=shown?html+`<footer><b>出し方の約束</b><br>「俺の玉」と言われたら、まず一次情報で精査して済んだものを外し、このページを最新化してからリンクを出す。チャットでは最優先の1件だけを、経緯とリンクと選択肢つきで出す。番号だけ・記号だけの玉は出さない。メール送信など取り消せないものは事前確認する。決まった玉は「済み」へ自動で移し、決まるまで繰り返し出す。</footer><div class="marquee-bottom" aria-hidden="true"><span class="in">${"TAMA COCKPIT ✦ DECIDE TODAY ✦ 俺の玉 ✦ ".repeat(6)}</span></div>`:(filter==="all"?'<div class="empty">判断待ちなし。済んだ玉は「済み」タブにあります。</div>':'<div class="empty">該当なし</div>');
 main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.id),idx=+b.dataset.idx;
 decided[item.id]=idx;saveDecided();
