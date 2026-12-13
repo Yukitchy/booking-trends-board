@@ -1,0 +1,214 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ユウキのAI相談室 スマホ下メニュー 5案</title><meta name="description" content="AI相談室のスマホ表示を、下固定メニューで段落を切り替える形にする5案。タイトルは左上に小さく。実際に押せる見本付き。">
+<meta property="og:title" content="スマホ下メニュー 5案"><meta property="og:description" content="タイトルは左上に小さく、段落は下固定メニューで切り替え。動く見本で比べる。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/ai-consult-mobile-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/ai-consult-mobile-5/">
+<link rel="icon" href="../kenichi-today-5/kenichi-face-20261213.jpg">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(16px,4vw,54px) 90px;max-width:1080px}
+.kick{font:700 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(27px,5.4vw,54px);line-height:1.15;font-weight:900;color:#0b2a7a;margin:8px 0 14px;white-space:nowrap}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:780px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{border:2px solid #dbe6ff;border-radius:16px;background:#fff;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;word-break:break-word}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px}
+.bar{flex:1;height:12px;background:#e6edff;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#0b2a7a);border-radius:999px}
+.pick{display:block;width:100%;margin-top:16px;background:#2563eb;color:#fff;border:0;border-radius:999px;padding:15px;font:800 16px inherit;cursor:pointer}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final a{color:#ffe45c;font-weight:800}
+/* phone mock */
+.phone{width:min(340px,100%);margin:0 auto;background:#fffdf4;border:3px solid #12275e;border-radius:34px;overflow:hidden;box-shadow:0 10px 0 #dbe6ff;display:flex;flex-direction:column;height:560px;position:relative;text-align:left}
+.p-head{display:flex;align-items:center;gap:8px;padding:12px 14px 8px;background:#fffdf4}
+.p-title{font-size:13px;font-weight:900;color:#0b2a7a;letter-spacing:.02em}
+.p-title .dot{color:#d9a400}
+.p-client{margin-left:auto;background:#2563eb;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:6px 11px;white-space:nowrap}
+.p-body{flex:1;overflow:hidden;padding:6px 14px 14px}
+.p-prof{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid #12275e;border-radius:16px;padding:10px 12px;box-shadow:4px 4px 0 #ffe45c}
+.p-prof img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #12275e}
+.p-prof b{font-size:15px;color:#0b2a7a;display:block;line-height:1.3}
+.p-prof span{font-size:11.5px;color:#5b6b93;font-weight:700}
+.p-share{margin-left:auto;width:34px;height:34px;flex:none;border:2px solid #12275e;border-radius:50%;background:#fff;font-size:15px;display:grid;place-items:center}
+.p-sec{margin-top:14px}
+.p-sec h5{font-size:20px;font-weight:900;color:#0b2a7a;line-height:1.3}
+.p-sec h5 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%)}
+.p-sec p{font-size:13.5px;margin-top:8px}
+.p-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.p-chips span{font-size:11.5px;font-weight:800;border:1.5px solid #b9cdf7;color:#0b2a7a;border-radius:999px;padding:4px 10px;background:#fff}
+.p-chips span.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.p-chips span.y{background:#ffe45c;border-color:#f2d24b}
+.p-note{margin-top:12px;background:#eaf0ff;border-left:6px solid #2563eb;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700}
+.p-nav{flex:none;background:#fff;border-top:2px solid #12275e;padding:8px 8px calc(10px + env(safe-area-inset-bottom))}
+.p-nav button{font:inherit;cursor:pointer;border:0;background:none;color:#5b6b93;font-weight:800}
+/* 1 tab5 */
+.nav1{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.nav1 button{font-size:11px;padding:6px 0;border-radius:12px;line-height:1.25}
+.nav1 button i{display:block;font-style:normal;font-size:19px;line-height:1.2}
+.nav1 button.on{background:#2563eb;color:#fff}
+.sheet{display:none;background:#fff;border-top:2px solid #12275e;padding:12px 14px}
+.sheet.open{display:block}
+.sheet b{font-size:13px;color:#0b2a7a}
+.sheet .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sheet .row button{font:800 12.5px inherit;border:2px solid #12275e;background:#fff;color:#12275e;border-radius:999px;padding:7px 12px;cursor:pointer}
+.sheet .row button.on{background:#ffe45c}
+/* 2 scroll pills */
+.nav2{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.nav2::-webkit-scrollbar{display:none}
+.nav2 button{flex:none;font-size:12.5px;border:2px solid #12275e;background:#fff;color:#12275e;border-radius:999px;padding:9px 13px}
+.nav2 button.on{background:#2563eb;color:#fff}
+/* 3 floating dock */
+.dockwrap{padding:0 12px 14px;background:transparent;border-top:0}
+.nav3{display:grid;grid-template-columns:repeat(5,1fr);background:#12275e;border-radius:999px;padding:8px 6px;box-shadow:0 8px 20px rgba(18,39,94,.35)}
+.nav3 button{color:#b9cdf7;font-size:10.5px;line-height:1.25;padding:4px 0;border-radius:999px}
+.nav3 button i{display:block;font-style:normal;font-size:18px}
+.nav3 button.on{background:#ffe45c;color:#12275e}
+/* 4 grid 2 rows */
+.nav4{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.nav4 button{font-size:11.5px;border:2px solid #12275e;background:#fff;color:#12275e;border-radius:12px;padding:9px 0}
+.nav4 button.on{background:#2563eb;color:#fff}
+/* 5 number rail */
+.nav5{display:flex;align-items:center;gap:6px}
+.nav5 .rail{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.nav5 .rail button{height:38px;border-radius:12px;border:2px solid #12275e;background:#fff;color:#12275e;font:900 15px ui-monospace,monospace}
+.nav5 .rail button.on{background:#2563eb;color:#fff}
+.nav5 .arrow{width:40px;height:38px;flex:none;border-radius:12px;background:#ffe45c;color:#12275e;font-size:18px;border:2px solid #12275e}
+.nav5 .lab{font-size:11px;font-weight:800;color:#5b6b93;text-align:center;margin-top:6px}
+@media(max-width:820px){
+ aside{display:none}main{padding:22px 14px 70px}
+ h1{font-size:26px}
+ .plan{padding:18px 14px}.grid{grid-template-columns:1fr}
+ table{font-size:12.5px}th,td{padding:9px 8px}
+ .stats{display:grid;grid-template-columns:1fr 1fr}
+ .phone{height:540px}
+}
+</style></head><body><div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a><a href="#p1">1 下タブ5つ</a><a href="#p2">2 横スクロール</a><a href="#p3">3 浮遊ドック</a><a href="#p4">4 2段グリッド</a><a href="#p5">5 番号レール</a>
+<div class="sp"></div><a href="../kenichi-today-5/">今の相談室 ↗</a>
+</aside>
+<main>
+<div class="kick">ユウキのAI相談室 ＼ スマホ ／</div>
+<h1>スマホ<span class="hl">下メニュー5案</span></h1>
+<p class="lead">今のスマホ表示は、でかいロゴと横にはみ出すピルで本文が押し下げられています。直し方は全案共通で、<b>タイトルは左上に小さく</b>、相手名は右上のチップ、<b>段落の切り替えは下固定メニュー</b>です。見本は全部実際に押せて、本文が切り替わります。</p>
+<div class="stats">
+<div class="stat">段落 <b>9</b></div><div class="stat">推奨 <b>1 下タブ5つ</b></div><div class="stat">タイトル <b>13px</b></div><div class="stat">本文開始 <b>約90px</b></div>
+</div>
+<div class="alert"><b>前提：</b>段落は「今日やること／1実演／2抱えている問題／3宿題確認／4自動化／5集客／6ロードマップ／前回／資料リンク」の9つ。下メニューに全部を同じ大きさで並べると窮屈になるので、案ごとに「よく使うもの」と「残り」の分け方が違います。PC版は今の左メニューのままで、スマホだけ差し替えます。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">同じ物差しは、押しやすさ・段落の見つけやすさ・本文の広さです。</p>
+<div class="tblwrap"><table>
+<tr><th>案</th><th>下メニューの形</th><th>残りの段落</th><th>向いてる場面</th></tr>
+<tr><td>1 下タブ5つ<span class="rec">推奨</span></td><td>今日・実演・問題・前回・その他</td><td>その他を押すと下からシート</td><td>普段使い。一番迷わない</td></tr>
+<tr><td>2 横スクロール</td><td>9段落をピルで横に流す</td><td>全部そのまま並ぶ</td><td>全部を一覧したいとき</td></tr>
+<tr><td>3 浮遊ドック</td><td>濃紺の浮いたバーに5つ</td><td>その他シート</td><td>見た目を今っぽくしたいとき</td></tr>
+<tr><td>4 2段グリッド</td><td>5列×2段で9つ全部表示</td><td>なし（全部見える）</td><td>対面で素早く飛びたいとき</td></tr>
+<tr><td>5 番号レール</td><td>1〜6の番号＋前後矢印</td><td>今日・前回・資料は上部チップ</td><td>順番に進める当日の進行</td></tr>
+</table></div>
+
+<div id="plans"></div>
+
+<div class="final"><h2>推奨は案1</h2>
+<p>下タブ5つ＋その他シートが、親指の届く範囲で一番迷わず、本文も一番広く取れます。対面で段落を全部見せたい場面が多いなら案4、見た目の新しさなら案3です。決まったら、その形で相談室ページのスマホ表示だけを差し替え、PC版と本人用ページにも同じ形を反映します。</p></div>
+</main></div>
+<script>
+const SEC={
+ today:{t:'今日やること',h:'今日やること、<span class="hl">6つの使い方</span>',p:'第2回で何をやるか、進め方を6つに分けました。聞いて終わりにせず、今夜のうちに実物か決定を1つ持ち帰る形です。',c:['19:00 リベ新橋','終了後は夕飯','前回 2026.11.15'],n:'迷ったら推奨ミックス（宿題確認→実演→決める）で進めます。'},
+ demo:{t:'1 実演',h:'1 <span class="hl">実演</span>',p:'だんどりーを目の前で触ってもらい、予約が入ってから返信までの流れをその場で見せます。',c:['実演セット','台本4場面','宿題1週間'],n:'渡すセット5つを先に開いておくと止まりません。'},
+ prob:{t:'2 抱えている問題',h:'2 <span class="hl">抱えている問題</span>',p:'商品は全チャネル★5.0で強い。弱いのは接続と運用で、数字の食い違いと未接続が中心です。',c:['問題6件','返信待ち47件','未接続'],n:'一手で解ける数が多い順に並べてあります。'},
+ hw:{t:'3 宿題確認',h:'3 <span class="hl">宿題確認</span>',p:'前回の宿題3つ（OTAと自社をつなぐ／民泊と体験をつなぐ／名刺）を確認します。参考3件もここです。',c:['宿題3つ','参考3件','名刺'],n:'つなぐ参考はSATOYAMA EXPERIENCEが本命です。'},
+ auto:{t:'4 自動化',h:'4 <span class="hl">自動化</span>',p:'返信・確認待ちを減らす仕組みを、止まっている場所から順に自動化します。',c:['返信の下書き','在庫クローズ','通知'],n:'送信の最後の一押しは本人が押す形にします。'},
+ ads:{t:'5 集客',h:'5 <span class="hl">集客</span>',p:'自社入口を強くして、OTA経由だけに寄らない集客の形を作ります。',c:['自社サイト','Instagram','レビュー'],n:'数字の食い違いを直すのが集客の前提です。'},
+ road:{t:'6 ロードマップ',h:'6 <span class="hl">ロードマップ</span>',p:'90日で、接続→運用→集客の順に進める計画です。',c:['90日','接続','運用','集客'],n:'今日決めるのは最初の一手だけです。'},
+ prev:{t:'前回',h:'<span class="hl">前回</span>のおさらい',p:'第1回（2026.11.15）で話したことと、決まったこと・宿題のまとめです。',c:['第1回','宿題3つ','記録リンク'],n:'前回の結論から今日の続きに入ります。'},
+ links:{t:'資料リンク',h:'<span class="hl">資料リンク</span>',p:'アーカイブ、リスティング改善調査、実演セット、新橋夕飯のまとめです。',c:['アーカイブ','改善調査','実演セット'],n:'対面で開く順に並べてあります。'}
+};
+const PLANS=[
+{n:1,name:'下タブ5つ＋その他シート',tag:'よく使う4つを常時表示、残りはシートへ',score:94,
+ nav:'<div class="nav1">'+[['today','☀','今日'],['demo','▶','実演'],['prob','!','問題'],['prev','↩','前回'],['more','…','その他']].map(x=>`<button data-sec="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('')+'</div>',
+ sheet:['hw','auto','ads','road','links'],
+ good:['親指が届く範囲に主要4段落','本文が一番広く取れる','アプリの標準形で迷わない'],
+ bad:['残り5段落は2タップになる','その他シートの開閉が要る']},
+{n:2,name:'横スクロールピル',tag:'9段落全部を下で横に流す',score:84,
+ nav:'<div class="nav2">'+Object.keys(SEC).map(k=>`<button data-sec="${k}">${SEC[k].t}</button>`).join('')+'</div>',
+ good:['全部の段落が下メニューにある','今のピルの見た目をそのまま下へ移せる','実装が一番軽い'],
+ bad:['右端の段落はスクロールしないと見えない','横スクロールに気づかない人がいる']},
+{n:3,name:'浮遊ドック',tag:'濃紺の浮いたバー＋黄の選択表示',score:88,
+ nav:'<div class="nav3">'+[['today','☀','今日'],['demo','▶','実演'],['prob','!','問題'],['prev','↩','前回'],['more','…','その他']].map(x=>`<button data-sec="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('')+'</div>',dock:true,
+ sheet:['hw','auto','ads','road','links'],
+ good:['今っぽい見た目で相談室らしくなる','選択中が黄で一目で分かる','本文の上に浮くので圧迫感が少ない'],
+ bad:['浮いた分だけ本文の下が隠れる','その他シートは別途要る']},
+{n:4,name:'2段グリッド',tag:'9段落を全部、下に2段で表示',score:86,
+ nav:'<div class="nav4">'+Object.keys(SEC).map(k=>`<button data-sec="${k}">${SEC[k].t.replace(/^[0-9] /,'')}</button>`).join('')+'<button data-sec="today">先頭へ</button></div>',
+ good:['全部見えて1タップで飛べる','対面で段落を探す時間がゼロ','隠れている段落がない'],
+ bad:['下メニューが2段分高く本文が狭い','ボタンが小さめになる']},
+{n:5,name:'番号レール',tag:'1〜6を順に進める当日進行型',score:82,
+ nav:'<div class="nav5"><button class="arrow" data-step="-1">‹</button><div class="rail">'+['demo','prob','hw','auto','ads','road'].map((k,i)=>`<button data-sec="${k}">${i+1}</button>`).join('')+'</div><button class="arrow" data-step="1">›</button></div><div class="lab" data-lab>今日やること</div>',
+ good:['当日の進行順がそのままボタンになる','前後矢印で順に進められる','数字が大きく押しやすい'],
+ bad:['今日・前回・資料は別置きになる','番号だけでは中身が分からない']}
+];
+const ORDER=Object.keys(SEC);
+document.getElementById('plans').innerHTML=PLANS.map(pl=>`
+<section class="plan" id="p${pl.n}">
+<div class="num">${pl.n}</div><h3>${pl.name}${pl.n===1?'<span class="rec">推奨</span>':''}</h3><div class="tag">${pl.tag}</div>
+<div class="mock"><div class="phone" data-phone="${pl.n}">
+<div class="p-head"><div class="p-title">ユウキのAI相談室<span class="dot">.</span></div><div class="p-client">けんいちさん ▾</div></div>
+<div class="p-body">
+<div class="p-prof"><img src="../kenichi-today-5/kenichi-face-20261213.jpg" alt="けんいちさん"><div><b>けんいちさん</b><span>民泊オーナー × 体験ツアーガイド</span></div><div class="p-share">🔗</div></div>
+<div class="p-sec" data-body></div>
+</div>
+${pl.sheet?`<div class="sheet" data-sheet><b>その他の段落</b><div class="row">${pl.sheet.map(k=>`<button data-sec="${k}">${SEC[k].t}</button>`).join('')}</div></div>`:''}
+<div class="p-nav${pl.dock?' dockwrap':''}">${pl.nav}</div>
+</div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul>${pl.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="cell"><h4>気をつける点</h4><ul>${pl.bad.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+<div class="meter"><span>総合</span><div class="bar"><i style="width:${pl.score}%"></i></div><span>${pl.score}</span></div>
+<button class="pick" data-pick="${pl.n} ${pl.name}">${pl.n} これにする</button>
+</section>`).join('');
+document.querySelectorAll('[data-phone]').forEach(phone=>{
+ let cur='today';
+ const body=phone.querySelector('[data-body]'),sheet=phone.querySelector('[data-sheet]'),lab=phone.querySelector('[data-lab]');
+ function show(k){
+  cur=k;const s=SEC[k];
+  body.innerHTML=`<h5>${s.h}</h5><p>${s.p}</p><div class="p-chips">${s.c.map((c,i)=>`<span class="${i===0?'on':i===1?'y':''}">${c}</span>`).join('')}</div><div class="p-note">${s.n}</div>`;
+  phone.querySelectorAll('[data-sec]').forEach(b=>b.classList.toggle('on',b.dataset.sec===k));
+  if(lab)lab.textContent=s.t;
+ }
+ phone.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.sec==='more'){if(sheet)sheet.classList.toggle('open');return;}
+  if(b.dataset.sec){show(b.dataset.sec);if(sheet)sheet.classList.remove('open');}
+  if(b.dataset.step){let i=ORDER.indexOf(cur)+Number(b.dataset.step);i=Math.max(0,Math.min(ORDER.length-1,i));show(ORDER[i]);}
+ });
+ show('today');
+});
+document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(b.dataset.pick);}catch(e){}
+ b.textContent='コピーしました：'+b.dataset.pick;b.classList.add('done');
+}));
+</script></body></html>
