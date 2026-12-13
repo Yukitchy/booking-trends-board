@@ -21,21 +21,21 @@ body{background:var(--paper);color:var(--ink);font-family:"Hiragino Kaku Gothic 
 header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:15;font-size:12px;font-weight:700;letter-spacing:.12em}
 header .brand{border:2px solid var(--line);padding:3px 8px;background:#fff}
 #count{color:var(--muted)}
-.slide{position:absolute;inset:0;display:none;padding:72px 6vw 84px;flex-direction:column;justify-content:center;max-width:1180px;margin:0 auto;width:100%}
+.slide{position:absolute;inset:0;display:none;padding:88px 6vw 100px;flex-direction:column;justify-content:safe center;overflow-y:auto;max-width:1180px;margin:0 auto;width:100%}
 .slide.on{display:flex}
 .kicker{font-size:13px;font-weight:900;letter-spacing:.22em;color:var(--red);margin-bottom:14px}
 h1{font-size:clamp(34px,7vw,76px);line-height:1.08;font-weight:900;white-space:nowrap}
-h2{font-size:clamp(28px,5.2vw,54px);line-height:1.12;font-weight:900;white-space:nowrap;margin-bottom:22px}
+h2{font-size:clamp(26px,4.6vw,48px);line-height:1.12;font-weight:900;white-space:nowrap;margin-bottom:18px}
 .rule{width:88px;height:8px;background:var(--red);margin:22px 0}
 .lead{font-size:clamp(16px,2.2vw,22px);line-height:1.75;max-width:46em}
 .meta{margin-top:26px;font-size:15px;font-weight:700;color:var(--muted);line-height:1.9}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-.card{background:#fff;border:2px solid var(--line);padding:18px;box-shadow:5px 5px 0 var(--line)}
+.card{background:#fff;border:2px solid var(--line);padding:15px 16px;box-shadow:5px 5px 0 var(--line)}
 .card .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;background:var(--ink);color:#fff;font-weight:900;font-size:15px;margin-bottom:10px}
 .card .num.red{background:var(--red)}
 .card h3{font-size:19px;font-weight:900;margin-bottom:8px;line-height:1.35}
-.card p,.card li{font-size:14.5px;line-height:1.7;color:#33302a}
+.card p,.card li{font-size:14.5px;line-height:1.62;color:#33302a}
 .card ul{list-style:none}
 .card li{padding-left:1em;text-indent:-1em}
 .card li::before{content:"— "}
@@ -46,7 +46,7 @@ th{background:var(--ink);color:#fff;font-size:13px;letter-spacing:.1em}
 td.t{font-weight:900;white-space:nowrap;width:118px}
 tr:last-child td{border-bottom:none}
 a.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:900;font-size:16px;padding:14px 22px;border:2px solid var(--line);box-shadow:5px 5px 0 var(--red);margin-top:24px}
-.note{margin-top:18px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.note{margin-top:14px;font-size:13.5px;color:var(--muted);line-height:1.7}
 textarea,input[type=text],input[type=date]{width:100%;border:2px solid var(--line);background:#fffdf6;padding:10px 12px;font:inherit;font-size:15px;line-height:1.6;border-radius:0}
 textarea{min-height:86px;resize:vertical}
 label{font-size:13px;font-weight:900;letter-spacing:.08em;display:block;margin-bottom:6px}
@@ -57,11 +57,11 @@ nav button{font:inherit;font-weight:900;font-size:14px;background:#fff;border:2p
 nav button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 #hint{font-size:12px;color:var(--muted);font-weight:700}
 @media(max-width:760px){
- .slide{padding:64px 20px 92px;justify-content:flex-start;overflow-y:auto}
- h1{font-size:9.4vw}h2{font-size:7.6vw}
+ .slide{padding:76px 20px 100px;justify-content:flex-start;overflow-y:auto}
+ h1{font-size:9vw}h2{font-size:6.7vw}
  .g2,.g3,.g4{grid-template-columns:1fr}
  .row3{grid-template-columns:40px 1fr}.row3 input[type=date]{grid-column:2}
- td.t{width:86px}th,td{font-size:13.5px;padding:9px 10px}
+ td.t{width:74px}th,td{font-size:13.5px;padding:9px 10px;word-break:break-word}th{width:auto!important}
  #hint{display:none}
 }
 </style>
