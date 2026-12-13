@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>発生日時の見せ方5案｜俺の玉</title>
+<link rel="icon" href="favicon.png">
+<meta property="og:title" content="発生日時の見せ方5案｜俺の玉">
+<meta property="og:description" content="カード右上に何日の何時何分に発生したタスクかを表示する見せ方5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tama-timestamp-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tama-timestamp-5/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffbe8;color:#1e3a8a}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+.logo{width:210px;display:block}
+h1{font-size:24px;margin:10px 0 4px}
+.lead{color:#5b6b82;font-size:14px;margin:0 0 20px}
+.plan{background:#fff;border:2px solid #1e3a8a;border-radius:16px;padding:16px;margin:0 0 18px;box-shadow:5px 5px 0 #ffe45c}
+.plan h2{font-size:17px;margin:0 0 2px}
+.plan .desc{font-size:13px;color:#5b6b82;margin:0 0 12px}
+.rec{display:inline-block;background:#2563eb;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;vertical-align:2px;margin-left:6px}
+.card{border:1.5px solid #dbe4f5;border-radius:14px;padding:14px 16px;background:#fff}
+.card+.card{margin-top:8px}
+.top{display:flex;align-items:flex-start;gap:12px}
+.num{flex:none;width:38px;height:38px;border-radius:10px;background:#2563eb;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px}
+.card h3{font-size:17px;margin:5px 0 0;line-height:1.35}
+.what{font-size:13.5px;color:#3c4c63;margin:10px 0 0;line-height:1.6}
+mark{background:#ffe45c;padding:0 2px}
+.right{margin-left:auto;text-align:right;white-space:nowrap;flex:none}
+/* 案1 二段スタック */
+.a1 .due{font-weight:900;color:#2563eb;font-size:15px}
+.a1 .due small{display:block;color:#7c8aa0;font-weight:700;font-size:11px}
+.a1 .born{margin-top:5px;font-size:11.5px;color:#8a97ab;font-weight:700;border-top:1px dashed #dbe4f5;padding-top:4px}
+/* 案2 相対チップ */
+.a2 .chip{display:inline-block;background:#ffe45c;color:#1e3a8a;font-weight:900;font-size:12.5px;border-radius:999px;padding:3px 11px}
+.a2 .abs{display:block;font-size:11px;color:#8a97ab;font-weight:700;margin-top:4px}
+.a2 .due{display:block;font-weight:900;color:#2563eb;font-size:13px;margin-top:5px}
+/* 案3 2カラム区切り */
+.a3 .cols{display:flex;gap:0}
+.a3 .col{padding:0 12px;text-align:right}
+.a3 .col+.col{border-left:1.5px solid #dbe4f5;padding-right:0}
+.a3 .lab{font-size:10px;font-weight:900;letter-spacing:.12em;color:#8a97ab}
+.a3 .val{font-weight:900;font-size:14.5px;color:#1e3a8a}
+.a3 .val.blue{color:#2563eb}
+.a3 .sub{font-size:11px;color:#7c8aa0;font-weight:700}
+/* 案4 鮮度ドット */
+.a4 .born{font-weight:900;font-size:14px;color:#1e3a8a}
+.a4 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px;vertical-align:1px}
+.a4 .dot.old{background:#f59e0b}
+.a4 .ago{display:block;font-size:11px;color:#7c8aa0;font-weight:700;margin-top:2px}
+.a4 .due{display:block;font-weight:900;color:#2563eb;font-size:13px;margin-top:5px}
+/* 案5 等幅マイクロ */
+.a5 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.06em;color:#8a97ab;font-weight:700}
+.a5 .born{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:15px;color:#1e3a8a;margin-top:1px}
+.a5 .due{display:inline-block;margin-top:6px;background:#2563eb;color:#fff;font-weight:900;font-size:12px;border-radius:999px;padding:3px 11px}
+.pick{margin-top:12px;width:100%;border:0;background:#2563eb;color:#fff;font-weight:900;font-size:15px;border-radius:999px;padding:11px;cursor:pointer}
+.pick:active{background:#1e3a8a}
+@media(max-width:560px){.card h3{font-size:15.5px}.a3 .col{padding:0 8px}.a3 .val{font-size:13px}}
+</style></head><body><div class="wrap">
+<img class="logo" src="logo.png" alt="俺の玉">
+<h1>発生日時の見せ方5案</h1>
+<p class="lead">カード右上に「何日の何時何分に発生したタスクか」を足す形。期限表示との並びで5案。</p>
+
+<section class="plan"><h2>1 二段スタック<span class="rec">推奨</span></h2>
+<p class="desc">今の期限表示はそのまま、下に破線で区切って発生日時を小さく。変更が一番小さい。</p>
+<div class="card a1"><div class="top"><div class="num">2</div><h3>ケンイチさん統合アーカイブを渡すか</h3>
+<div class="right"><div class="due">今日17時まで<small>会う前</small></div><div class="born">発生 12/13(日) 14:32</div></div></div>
+<p class="what">まとめと各回アーカイブを統合したページが完成した。<mark>今日会う前に送るか、対面で見せるか</mark>の話。</p></div>
+<div class="card a1"><div class="top"><div class="num">7</div><h3>楽天ブックス抽選10件に申し込むか</h3>
+<div class="right"><div class="due">12/14 9:59<small>締切</small></div><div class="born">発生 12/10(水) 21:05</div></div></div></div>
+<button class="pick" data-pick="発生日時 1 二段スタックで">1 これにする</button></section>
+
+<section class="plan"><h2>2 相対時間チップ</h2>
+<p class="desc">「3時間前」を黄チップで目立たせ、絶対日時はその下に小さく。古さが一目で分かる。</p>
+<div class="card a2"><div class="top"><div class="num">2</div><h3>ケンイチさん統合アーカイブを渡すか</h3>
+<div class="right"><span class="chip">3時間前</span><span class="abs">12/13(日) 14:32 発生</span><span class="due">今日17時まで</span></div></div>
+<p class="what">まとめと各回アーカイブを統合したページが完成した。<mark>今日会う前に送るか、対面で見せるか</mark>の話。</p></div>
+<div class="card a2"><div class="top"><div class="num">7</div><h3>楽天ブックス抽選10件に申し込むか</h3>
+<div class="right"><span class="chip">3日前</span><span class="abs">12/10(水) 21:05 発生</span><span class="due">12/14 9:59 締切</span></div></div></div>
+<button class="pick" data-pick="発生日時 2 相対時間チップで">2 これにする</button></section>
+
+<section class="plan"><h2>3 発生｜期限 2カラム</h2>
+<p class="desc">発生と期限を縦線で分けて並列に。ラベル付きで読み違いがない。</p>
+<div class="card a3"><div class="top"><div class="num">2</div><h3>ケンイチさん統合アーカイブを渡すか</h3>
+<div class="right cols"><div class="col"><div class="lab">発生</div><div class="val">12/13(日)</div><div class="sub">14:32</div></div>
+<div class="col"><div class="lab">期限</div><div class="val blue">今日17時</div><div class="sub">会う前</div></div></div></div>
+<p class="what">まとめと各回アーカイブを統合したページが完成した。<mark>今日会う前に送るか、対面で見せるか</mark>の話。</p></div>
+<div class="card a3"><div class="top"><div class="num">7</div><h3>楽天ブックス抽選10件に申し込むか</h3>
+<div class="right cols"><div class="col"><div class="lab">発生</div><div class="val">12/10(水)</div><div class="sub">21:05</div></div>
+<div class="col"><div class="lab">期限</div><div class="val blue">12/14</div><div class="sub">9:59 締切</div></div></div></div></div>
+<button class="pick" data-pick="発生日時 3 発生｜期限2カラムで">3 これにする</button></section>
+
+<section class="plan"><h2>4 鮮度ドット</h2>
+<p class="desc">発生日時を主役にして、緑＝今日・橙＝数日前のドットで鮮度を表示。期限は下に青字。</p>
+<div class="card a4"><div class="top"><div class="num">2</div><h3>ケンイチさん統合アーカイブを渡すか</h3>
+<div class="right"><span class="born"><span class="dot"></span>12/13(日) 14:32</span><span class="ago">3時間前に発生</span><span class="due">今日17時まで・会う前</span></div></div>
+<p class="what">まとめと各回アーカイブを統合したページが完成した。<mark>今日会う前に送るか、対面で見せるか</mark>の話。</p></div>
+<div class="card a4"><div class="top"><div class="num">7</div><h3>楽天ブックス抽選10件に申し込むか</h3>
+<div class="right"><span class="born"><span class="dot old"></span>12/10(水) 21:05</span><span class="ago">3日前に発生</span><span class="due">12/14 9:59 締切</span></div></div></div>
+<button class="pick" data-pick="発生日時 4 鮮度ドットで">4 これにする</button></section>
+
+<section class="plan"><h2>5 等幅マイクロラベル</h2>
+<p class="desc">OCCURRED の等幅ラベル＋等幅日時、期限は青ピル。数字が揃って一覧で読みやすい。</p>
+<div class="card a5"><div class="top"><div class="num">2</div><h3>ケンイチさん統合アーカイブを渡すか</h3>
+<div class="right"><div class="mono">OCCURRED</div><div class="born">12-13 SUN 14:32</div><span class="due">今日17時まで</span></div></div>
+<p class="what">まとめと各回アーカイブを統合したページが完成した。<mark>今日会う前に送るか、対面で見せるか</mark>の話。</p></div>
+<div class="card a5"><div class="top"><div class="num">7</div><h3>楽天ブックス抽選10件に申し込むか</h3>
+<div class="right"><div class="mono">OCCURRED</div><div class="born">12-10 WED 21:05</div><span class="due">12/14 9:59 締切</span></div></div></div>
+<button class="pick" data-pick="発生日時 5 等幅マイクロラベルで">5 これにする</button></section>
+
+</div>
+<script>
+document.querySelectorAll('.pick').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.pick);b.textContent='コピーしたやぁん';}catch(e){b.textContent=b.dataset.pick;}setTimeout(()=>location.reload(),1600);});
+</script></body></html>
