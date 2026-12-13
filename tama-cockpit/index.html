@@ -208,9 +208,34 @@ footer{border-color:#f0d860;background:#fffbe8}
 /* ロゴは左メニュー最上部（透過PNG）。スマホ/タブレットはヘッダー上部 */
 .brand-logo{display:block;width:100%;height:auto;margin:0}
 .side-logo{margin:0 0 6px;line-height:0}
-@media(min-width:1024px){.header-logo{display:none}}
-@media(max-width:1023px){.side-logo{display:none}.header-logo{margin:2px 0 6px}.header-logo .brand-logo{width:min(420px,92vw)}}
-@media(max-width:720px){.header-logo .brand-logo{width:min(340px,88vw)}}
+@media(max-width:1023px){.side-logo{display:none}}
+/* スマホ/タブレット上部バー: ロゴは左上に小さく、右上に再開・更新のアイコン1つずつ */
+.m-top{display:none}
+@media(max-width:1023px){
+ .m-top{position:sticky;top:0;z-index:26;display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;padding:0 14px;background:#ffe45cf2;border-bottom:1.5px solid #f5c400;backdrop-filter:blur(8px)}
+ .m-top .m-logo{height:42px;width:auto;display:block}
+ .m-top-btns{display:flex;gap:10px;flex:0 0 auto}
+ .m-icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:inherit;cursor:pointer;padding:0}
+ .m-icon .ico{display:block;line-height:1}
+ .m-resume{background:#fff;color:#2563eb;border:2px solid #2563eb}
+ .m-resume .ico{font-size:16px;margin-left:3px}
+ .m-refresh{background:#2563eb;color:#fff;border:2px solid #2563eb}
+ .m-refresh .ico{font-size:23px}
+ .m-icon:active{transform:translateY(1px)}
+ .m-icon:disabled{opacity:.55;cursor:wait}
+ .m-refresh.loading .ico{animation:spin .7s linear infinite}
+ .bar .side-resume,.bar .side-refresh{display:none}
+ .bar{top:60px}
+}
+/* スマホはスワイプカードをやめて縦スクロール一覧 */
+@media(max-width:720px){
+ #swipeApp{display:none!important}
+ body:not(.mode-list) #main{display:block}
+ body:not(.mode-list) .bar{display:flex}
+ .backSwipe{display:none!important}
+ main{padding:4px 12px 40px}
+}
+@media(max-width:1023px){.bar .side-resume,.bar .side-refresh{display:none!important}}
 .chip{gap:8px}
 .chip-count{margin-left:auto;flex:0 0 auto;background:#dbeafe;color:#1e3a8a;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;line-height:1.6}
 .chip.on .chip-count{background:#ffe45c;color:#3b2f04}
@@ -223,6 +248,7 @@ footer{border-color:#f0d860;background:#fffbe8}
  .bar .side-refresh{margin-top:0;width:100%}
 }
 </style></head><body>
+<div class="m-top"><img class="m-logo" src="logo-typo4-20261213.png" alt="俺の玉"><div class="m-top-btns"><button class="m-icon m-resume" id="mResumeBtn" type="button" aria-label="再開！！" title="再開！！（止まっている仕事を棚卸しして再開する）"><span class="ico" aria-hidden="true">▶</span></button><button class="m-icon m-refresh" id="mRefreshBtn" type="button" aria-label="最新状態に更新する" title="最新状態に更新する"><span class="ico" aria-hidden="true">↻</span></button></div></div>
 <div class="bar" id="bar"></div>
 <section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
@@ -470,14 +496,16 @@ txt.textContent=`${lines.length}件、対応を開始しました。30秒以内�
 setTimeout(renderAnswer,4000)};
 render();renderSwipe();
 /* 再開！！: 合言葉「再開！！」と同じ指示を受付へ送る。対応側が進行中タスクを棚卸しし、止まっているものを再開して報告する */
-async function doResume(btn,label){btn.disabled=true;if(label)label.textContent="送信中…";
+async function doResume(btn,label){btn.disabled=true;if(label)label.textContent="送信中…";const ico=label?null:btn.querySelector(".ico");
 let ok=false;
 try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
 const res=await fetch(TAMA_INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lines:["再開！！（俺の玉ページの再開ボタン。進行中のタスクを棚卸しして実状態を確認し、止まっている・失敗したままのものは文脈を引き継いで再開すること。送信・決済・提出など取り消せない操作は結果を確認してから判断し二重実行しない。最後に正常に動いていたもの／再開したもの／再開できないものと理由／ユウキの判断が要るものを短く報告すること）"]}),signal:ctl.signal});
 clearTimeout(timer);const data=await res.json().catch(()=>({}));ok=res.ok&&data.ok===true}catch(e){ok=false}
 const txt=document.getElementById("answerTxt");
-if(ok){if(label)label.textContent="再開を依頼しました";if(txt)txt.textContent="再開！！を受け付けました。棚卸しして止まっているものを動かし、結果はチャットに出します。"}
-else{if(label)label.textContent="届かんかった…";if(txt)txt.textContent="受付に届きませんでした。Tailscaleがつながっているか確認して、もう一度押してください。"}
-setTimeout(()=>{btn.disabled=false;if(label)label.textContent="再開！！"},6000)}
+if(ok){if(label)label.textContent="再開を依頼しました";if(ico){ico.textContent="✓";ico.style.marginLeft="0"};if(txt)txt.textContent="再開！！を受け付けました。棚卸しして止まっているものを動かし、結果はチャットに出します。"}
+else{if(label)label.textContent="届かんかった…";if(ico){ico.textContent="!";ico.style.marginLeft="0"};if(txt)txt.textContent="受付に届きませんでした。Tailscaleがつながっているか確認して、もう一度押してください。"}
+setTimeout(()=>{btn.disabled=false;if(label)label.textContent="再開！！";if(ico){ico.textContent="▶";ico.style.marginLeft="3px"}},6000)}
 function doRefresh(btn,label){btn.disabled=true;btn.classList.add("loading");if(label)label.textContent="最新版を開いている…";const url=new URL(location.href);url.searchParams.set("v",Date.now().toString());location.replace(url.toString())}
+document.getElementById("mResumeBtn").onclick=e=>doResume(e.currentTarget,null);
+document.getElementById("mRefreshBtn").onclick=e=>doRefresh(e.currentTarget,null);
 </script></body></html>
