@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>俺の玉</title>
 <meta property="og:title" content="俺の玉">
-<meta property="og:description" content="判断待ちを期限順に。何の話か・経緯・実物リンク・選択肢を1枚で。タップで選んで答えをコピー。">
+<meta property="og:description" content="判断待ちを期限順に。何の話か・経緯・実物リンク・選択肢を1枚で。選んでボタンを押せばその場で対応開始。">
 <meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tama-cockpit/og-20261213d.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tama-cockpit/">
 <link rel="icon" type="image/png" href="favicon-20261213.png">
@@ -205,13 +205,13 @@ footer{border-color:#f0d860;background:#fffbe8}
 @media(max-width:720px){.brand-logo{width:min(420px,92vw)}}
 </style></head><body>
 <header><div class="k">＼ 今日決める ／</div><h1><img class="brand-logo" src="logo-typo4-20261213.png" alt="俺の玉"></h1>
-<p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。PCは左サイドバー＋一覧、スマホはスワイプカードで1件ずつ決める。見た目と部品は両方で統一した。選んだ分は全部下に溜まり、右下ボタンでまとめてコピーしてチャットに貼るだけ。<mark>コピーした玉は対処済みとして「決まったもの」へ移る</mark>。終わった玉は「解決済」ボタンでも閉じられる。</p>
+<p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。PCは左サイドバー＋一覧、スマホはスワイプカードで1件ずつ決める。見た目と部品は両方で統一した。選んだ分は全部下に溜まり、右下の「対応開始」を押せばその場でYawnへ届いて対応が始まる。コピーも貼り付けもいらない。<mark>開始した玉は「決まったもの」へ移る</mark>。終わった玉は「解決済」ボタンでも閉じられる。</p>
 <div class="rule"></div><div class="stats" id="stats"></div>
-<p style="margin-top:10px;font-size:12px;color:#7c8aa0">最終更新 2026-12-13 16:58 JST ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<p style="margin-top:10px;font-size:12px;color:#7c8aa0">最終更新 2026-12-13 17:00 JST ・「対応開始」ボタンでその場で対応が始まる（コピー不要） ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
 <div class="bar" id="bar"></div>
 <section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
-<div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてやぁん</div><button id="pastedBtn" class="sub" disabled>貼り付け済み→済みへ</button><button id="copyBtn" disabled>全部コピー</button></div>
+<div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてやぁん</div><button id="startBtn" disabled>対応開始</button></div>
 <script>
 const LANES=[["today","今日決める"],["tomorrow","明日まで"],["week","今週中"],["any","いつでも"],["done","決まったもの"]];
 const ITEMS=[
@@ -337,9 +337,9 @@ function answerLines(){return ITEMS.filter(i=>i.lane!=="done"&&!isCopied(i)&&dec
 if(sel==="resolved")return `玉${i.id}「${i.title}」→ 解決済`;
 if(typeof sel==="string"&&sel.startsWith("other:"))return `玉${i.id}「${i.title}」→ その他：${sel.slice(6)}`;
 return `玉${i.id}「${i.title}」→ ${i.opts[sel][0]}`})}
-function renderAnswer(){const lines=answerLines(),btn=document.getElementById("copyBtn");
+function renderAnswer(){const lines=answerLines(),btn=document.getElementById("startBtn");
 document.getElementById("answerTxt").textContent=lines.length?`${lines.length}件選択済み\n`+lines.join("\n"):"選択肢をタップしてやぁん";
-btn.disabled=!lines.length;btn.textContent=lines.length?`全部コピー（${lines.length}件）`:"全部コピー";const pb=document.getElementById("pastedBtn");if(pb)pb.disabled=!lines.length}
+btn.disabled=!lines.length;btn.textContent=lines.length?`この${lines.length}件で対応開始`:"対応開始"}
 function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone));renderStats();renderAnswer();renderMain();renderSwipe()}
 function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");return{today:open.filter(i=>i.lane==="today").length,open:open.length,done:ITEMS.filter(i=>effLane(i)==="done").length,decided:answerLines().length}}
 function renderStats(){const c=counts();stats.innerHTML=`<div class="stat">今日 <b>${c.today}</b>件</div><div class="stat">判断待ち <b>${c.open}</b>件</div><div class="stat">この端末で選択済み <b>${c.decided}</b>件</div><div class="stat">決まったもの <b>${c.done}</b>件</div>`}
@@ -356,7 +356,7 @@ ${IMGS[i.id]?`<a class="shot" href="${IMGS[i.id][2]}" target="_blank" rel="noope
 <div class="hist">${i.hist.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join("")}</div>
 ${i.links.length?`<div class="links">${i.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}
 ${i.decision?`<div class="copied-note">✓ 決定：${i.decision}</div>`:""}
-${cp?`<div class="copied-note">✓ コピー済み・対処済みとして移動した<br>${cp.answer}</div><button type="button" class="undo" data-undo="${i.id}">未決に戻す</button>`:""}
+${cp?`<div class="copied-note">✓ 対応開始済みとして移動した<br>${cp.answer}</div><button type="button" class="undo" data-undo="${i.id}">未決に戻す</button>`:""}
 ${!cp&&i.lane!=="done"&&i.opts.length?`<div class="opts">${i.opts.map((o,idx)=>`<button class="opt ${o[2]?"rec":""} ${sel===idx?"sel":""}" data-id="${i.id}" data-idx="${idx}">${o[2]?'<span class="tag">推奨</span>':""}<b>${o[0]}</b>${o[1]||""}</button>`).join("")}</div>`:""}
 ${!cp&&i.lane!=="done"&&i.opts.length?`<div class="other ${typeof sel==="string"&&sel.startsWith("other:")?"sel":""}"><input id="other-${i.id}" type="text" placeholder="その他（自由入力）" value="${typeof sel==="string"&&sel.startsWith("other:")?sel.slice(6).replace(/"/g,"&quot;"):""}"><button type="button" data-other="${i.id}">これで答える</button></div>`:""}
 ${!cp&&i.lane!=="done"?`<div class="resolved-row"><button type="button" class="resolved ${sel==="resolved"?"on":""}" data-resolved="${i.id}">${sel==="resolved"?"✓ 解決済（タップで取り消し）":"解決済にする"}</button></div>`:""}
@@ -388,7 +388,7 @@ const settled=total-q.filter(i=>decided[i.id]===undefined).length;
 const remain=q.filter(i=>decided[i.id]===undefined).length;
 swipeIdx=Math.max(0,Math.min(swipeIdx,q.length-1));
 const nav=`<div class="sw-nav"><button type="button" class="on" data-sw="decide"><b>●</b>決める</button><button type="button" data-sw="list"><b>☰</b>一覧</button><button type="button" data-sw="done"><b>✓</b>済み ${counts().done}</button></div>`;
-if(!q.length){el.innerHTML=`<div class="sw-head"><b>俺の玉</b><span>判断待ち 0件</span></div><div class="sw-progress"><i style="width:100%"></i></div><div class="sw-done"><b>全部さばけたやぁん</b><p>コピーした玉は「決まったもの」へ移してある。<br>戻したいものは済み一覧から未決に戻せる。</p><button type="button" data-sw="done">済みを見る</button></div>${nav}`;bindSwipeNav(el);return}
+if(!q.length){el.innerHTML=`<div class="sw-head"><b>俺の玉</b><span>判断待ち 0件</span></div><div class="sw-progress"><i style="width:100%"></i></div><div class="sw-done"><b>全部さばけたやぁん</b><p>対応を開始した玉は「決まったもの」へ移してある。<br>戻したいものは済み一覧から未決に戻せる。</p><button type="button" data-sw="done">済みを見る</button></div>${nav}`;bindSwipeNav(el);return}
 const i=q[swipeIdx],sel=decided[i.id];
 el.innerHTML=`<div class="sw-head"><b>あと${remain}件</b><span>${LANES.find(l=>l[0]===i.lane)[1]} · ${swipeIdx+1}/${q.length}枚目</span></div>
 <div class="sw-progress"><i style="width:${total?settled/total*100:0}%"></i></div>
@@ -434,21 +434,24 @@ const answer=sel==="resolved"?`玉${i.id}「${i.title}」→ 解決済`
 :`玉${i.id}「${i.title}」→ ${i.opts[sel][0]}`;
 copiedDone[i.id]={answer,sel,at:now};delete decided[i.id];n++});
 swipeIdx=0;saveDecided();return n}
-document.getElementById("pastedBtn").onclick=()=>{const n=moveSelectedToDone();if(!n)return;
-document.getElementById("answerTxt").textContent=`貼り付け済みの${n}件を「決まったもの」へ移したやぁん。もう下には残らんやぁん。`;
-setTimeout(renderAnswer,2600)};
-document.getElementById("copyBtn").onclick=async()=>{const lines=answerLines();if(!lines.length)return;
-const text=lines.join("\n"),btn=document.getElementById("copyBtn");
+/* 対応開始: miniの受付（tailnet内HTTPS）へ決定を送る。Yawn側の監視が30秒以内に拾って即対応を始める。コピー・貼り付けは不要 */
+const TAMA_INBOX="https://yuukimac-mini.taila43dd0.ts.net:8896/decide";
+document.getElementById("startBtn").onclick=async()=>{const lines=answerLines();if(!lines.length)return;
+const btn=document.getElementById("startBtn"),txt=document.getElementById("answerTxt");
+btn.disabled=true;btn.textContent="送信中…";
 let ok=false;
-try{await navigator.clipboard.writeText(text);ok=true}
-catch(e){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
-document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){ok=false}ta.remove()}
-if(!ok){document.getElementById("answerTxt").textContent=text+"\n（長押しでコピーしてやぁん）";return}
-/* コピー成功＝対処済み。選んだ玉を全部「決まったもの」へ移し、下のバーから消す */
+try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
+const res=await fetch(TAMA_INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lines}),signal:ctl.signal});
+clearTimeout(timer);const data=await res.json().catch(()=>({}));ok=res.ok&&data.ok===true}catch(e){ok=false}
+if(!ok){/* 届かない時だけ最後の手段としてコピーする（Tailscaleが切れている可能性） */
+let copied=false;try{await navigator.clipboard.writeText(lines.join("\n"));copied=true}catch(e){}
+btn.disabled=false;btn.textContent=`この${lines.length}件で対応開始`;
+txt.textContent="受付に届かんかったやぁん。Tailscaleがつながっているか確認して、もう一度押してやぁん。"+(copied?"念のため決定文はコピーしておいたやぁん。":"");
+return}
 moveSelectedToDone();
-btn.disabled=true;btn.textContent=`${lines.length}件コピーして済みへ移した`;
-document.getElementById("answerTxt").textContent=`${lines.length}件コピーした。対処済みとして「決まったもの」へ移したやぁん。チャットに貼ってやぁん。`;
-setTimeout(renderAnswer,2600)};
+btn.disabled=true;btn.textContent=`${lines.length}件 対応開始`;
+txt.textContent=`${lines.length}件、対応を開始したやぁん。30秒以内に拾って動き出す。結果はチャットにリンク付きで出すやぁん。`;
+setTimeout(renderAnswer,4000)};
 render();renderSwipe();
 function doRefresh(btn,label){btn.disabled=true;btn.classList.add("loading");if(label)label.textContent="最新版を開いている…";const url=new URL(location.href);url.searchParams.set("v",Date.now().toString());location.replace(url.toString())}
 </script></body></html>
