@@ -211,11 +211,19 @@ footer{border-color:#f0d860;background:#fffbe8}
 .chip{gap:8px}
 .chip-count{margin-left:auto;flex:0 0 auto;background:#dbeafe;color:#1e3a8a;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;line-height:1.6}
 .chip.on .chip-count{background:#ffe45c;color:#3b2f04}
+/* 再開！！ボタン: 更新ボタンの上。押すと合言葉「再開！！」と同じ再開処理を頼める */
+.bar .side-resume{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:999px;padding:11px 18px;font-family:inherit;font-size:14px;font-weight:900;cursor:pointer;min-height:44px}
+.bar .side-resume:active{transform:translateY(1px)}.bar .side-resume:disabled{opacity:.65;cursor:wait}
+.bar .side-resume .ico{display:inline-block;font-size:16px;line-height:1}
+@media(min-width:1024px){
+ .bar .side-resume{margin-top:auto;width:100%;padding:13px 16px;font-size:15px;min-height:52px}
+ .bar .side-refresh{margin-top:8px}
+}
 </style></head><body>
 <header><div class="k">＼ 今日決める ／</div><div class="header-logo" aria-hidden="true"><img class="brand-logo" src="logo-typo4-20261213.png" alt=""></div>
 <p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。PCは左サイドバー＋一覧、スマホはスワイプカードで1件ずつ決める。見た目と部品は両方で統一した。選んだ分は全部下に溜まり、右下の「対応開始」を押せばその場でYawnへ届いて対応が始まる。コピーも貼り付けもいらない。<mark>開始した玉は「決まったもの」へ移る</mark>。終わった玉は「解決済」ボタンでも閉じられる。</p>
 <div class="rule"></div>
-<p style="margin-top:10px;font-size:12px;color:#7c8aa0">最終更新 2026-12-13 17:06 JST ・件数は左メニューの各ボタン右側に表示 ・ロゴは左メニュー最上部（透過）・「対応開始」ボタンでその場で対応が始まる（コピー不要） ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<p style="margin-top:10px;font-size:12px;color:#7c8aa0">最終更新 2026-12-13 17:10 JST ・左下「再開！！」で止まってる仕事の再開も頼める ・件数は左メニューの各ボタン右側に表示 ・ロゴは左メニュー最上部（透過）・「対応開始」ボタンでその場で対応が始まる（コピー不要） ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
 <div class="bar" id="bar"></div>
 <section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
@@ -351,10 +359,11 @@ btn.disabled=!lines.length;btn.textContent=lines.length?`この${lines.length}�
 function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone));renderStats();renderAnswer();renderMain();renderSwipe()}
 function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");const by={all:ITEMS.length};for(const [k] of LANES)by[k]=ITEMS.filter(i=>effLane(i)===k).length;return{...by,open:open.length,decided:answerLines().length}}
 function renderStats(){const c=counts();bar.querySelectorAll(".chip-count").forEach(el=>{el.textContent=c[el.dataset.countFor]??0})}
-function renderBar(){bar.innerHTML=`<h1 class="side-logo"><img class="brand-logo" src="logo-typo4-20261213.png" alt="俺の玉"></h1><button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}"><span>${v}</span><span class="chip-count" data-count-for="${k}">${counts()[k]??0}</span></button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`+`<button class="side-refresh" id="sideRefreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="sideRefreshLabel">最新状態に更新する</span></button>`;
+function renderBar(){bar.innerHTML=`<h1 class="side-logo"><img class="brand-logo" src="logo-typo4-20261213.png" alt="俺の玉"></h1><button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}"><span>${v}</span><span class="chip-count" data-count-for="${k}">${counts()[k]??0}</span></button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`+`<button class="side-resume" id="sideResumeBtn" type="button" title="止まっている仕事を棚卸しして再開する（合言葉「再開！！」と同じ）"><span class="ico" aria-hidden="true">▶</span><span id="sideResumeLabel">再開！！</span></button><button class="side-refresh" id="sideRefreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="sideRefreshLabel">最新状態に更新する</span></button>`;
 bar.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
 const bs=document.getElementById("backSwipe");if(bs)bs.onclick=()=>{document.body.classList.remove("mode-list");window.scrollTo({top:0,behavior:"smooth"})};
 const sr=document.getElementById("sideRefreshBtn");if(sr)sr.onclick=()=>doRefresh(sr,document.getElementById("sideRefreshLabel"));
+const rb=document.getElementById("sideResumeBtn");if(rb)rb.onclick=()=>doResume(rb,document.getElementById("sideResumeLabel"));
 const q=document.getElementById("q");q.oninput=()=>{query=q.value;renderMain();const nq=document.getElementById("q");nq.focus();nq.setSelectionRange(nq.value.length,nq.value.length)}}
 function card(i){const sel=decided[i.id];
 const cp=copiedDone[i.id];
@@ -461,5 +470,15 @@ btn.disabled=true;btn.textContent=`${lines.length}件 対応開始`;
 txt.textContent=`${lines.length}件、対応を開始したやぁん。30秒以内に拾って動き出す。結果はチャットにリンク付きで出すやぁん。`;
 setTimeout(renderAnswer,4000)};
 render();renderSwipe();
+/* 再開！！: 合言葉「再開！！」と同じ指示を受付へ送る。Yawn側が進行中タスクを棚卸しし、止まっているものを再開して報告する */
+async function doResume(btn,label){btn.disabled=true;if(label)label.textContent="送信中…";
+let ok=false;
+try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
+const res=await fetch(TAMA_INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lines:["再開！！（俺の玉ページの再開ボタン。進行中のタスクを棚卸しして実状態を確認し、止まっている・失敗したままのものは文脈を引き継いで再開すること。送信・決済・提出など取り消せない操作は結果を確認してから判断し二重実行しない。最後に正常に動いていたもの／再開したもの／再開できないものと理由／ユウキの判断が要るものを短く報告すること）"]}),signal:ctl.signal});
+clearTimeout(timer);const data=await res.json().catch(()=>({}));ok=res.ok&&data.ok===true}catch(e){ok=false}
+const txt=document.getElementById("answerTxt");
+if(ok){if(label)label.textContent="再開を頼んだやぁん";if(txt)txt.textContent="再開！！を受け付けたやぁん。棚卸しして止まってるものを動かし、結果はチャットに出すやぁん。"}
+else{if(label)label.textContent="届かんかった…";if(txt)txt.textContent="受付に届かんかったやぁん。Tailscaleがつながっているか確認して、もう一度押してやぁん。"}
+setTimeout(()=>{btn.disabled=false;if(label)label.textContent="再開！！"},6000)}
 function doRefresh(btn,label){btn.disabled=true;btn.classList.add("loading");if(label)label.textContent="最新版を開いている…";const url=new URL(location.href);url.searchParams.set("v",Date.now().toString());location.replace(url.toString())}
 </script></body></html>
