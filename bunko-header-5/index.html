@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bunko記事上部 配置5案</title>
+<meta name="description" content="bunko記事ページ上部のわちゃわちゃを整理する配置5案。ゲストプロフィール欄入り。">
+<meta property="og:title" content="bunko記事上部 配置5案">
+<meta property="og:description" content="主ボタンを1つに絞り、ゲストプロフィールを上部に入れた配置5案の見比べボード。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/bunko-header-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/bunko-header-5/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231db954'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3E5%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#1db954;--teal:#0f766e;--ink:#14181a;--sub:#6b7280;--line:#e5e7eb;--paper:#f4f4f2}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.board-head{background:#101214;color:#fff;padding:36px 20px 28px}
+.board-head .wrap{max-width:1180px;margin:0 auto}
+.board-head h1{font-size:clamp(24px,4.5vw,38px);line-height:1.25;letter-spacing:.01em}
+.board-head .red{width:56px;height:5px;background:#e63946;border-radius:3px;margin:14px 0 16px}
+.board-head p{color:#c9ced4;font-size:14px;line-height:1.8;max-width:760px}
+.diag{max-width:1180px;margin:22px auto 0;padding:0 20px}
+.diag-in{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 28px}
+.diag h2{grid-column:1/-1;font-size:14px;letter-spacing:.08em}
+.diag li{list-style:none;font-size:13px;line-height:1.7;color:#374151;padding-left:16px;position:relative}
+.diag li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:#e63946}
+.diag b{color:var(--ink)}
+.grid{max-width:1180px;margin:26px auto 60px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:34px 26px}
+.plan-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;transform:translateY(6px)}
+.num.rec{background:var(--green)}
+.plan-head h3{font-size:19px;line-height:1.35}
+.tag{flex:none;font-size:11px;font-weight:700;color:#0a7a38;background:#dcf5e5;border-radius:999px;padding:3px 9px;transform:translateY(-2px)}
+.why{font-size:13px;line-height:1.75;color:#4b5563;margin:8px 0 14px;min-height:44px}
+.phone{background:#fff;border:1px solid #d9dbde;border-radius:28px;overflow:hidden;box-shadow:0 14px 34px rgba(16,18,20,.10)}
+.screen{padding:18px 18px 20px}
+.nav{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--sub)}
+.nav .back{border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:#374151}
+.eyebrow{color:var(--teal);font-weight:700;font-size:12.5px;letter-spacing:.04em}
+.title{font-size:24px;line-height:1.42;font-weight:800;letter-spacing:.005em}
+.meta{font-size:12.5px;color:var(--sub);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tags{font-size:12px;color:var(--teal);display:flex;gap:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:#374151;background:#fff}
+.primary{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;font-weight:700;font-size:15px;border-radius:999px;height:50px;width:100%}
+.primary .plus{font-size:18px;line-height:1}
+.subrow{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.subrow a{flex:1;text-align:center;font-size:12.5px;font-weight:600;color:#374151;padding:11px 0}
+.subrow a+a{border-left:1px solid var(--line)}
+.take{border-left:3px solid var(--teal);padding:2px 0 2px 14px}
+.take h4{font-size:13.5px;color:var(--teal);margin-bottom:8px}
+.take li{list-style:none;font-size:13.5px;line-height:1.65;padding-left:15px;position:relative;margin-bottom:7px}
+.take li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.guest{display:flex;gap:12px;align-items:center}
+.guest img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.guest .glabel{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--sub)}
+.guest .gname{font-size:15px;font-weight:800;line-height:1.35}
+.guest .gdesc{font-size:12px;color:var(--sub);line-height:1.5}
+.guest .glink{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:var(--teal);border:1px solid #bfe3de;border-radius:999px;padding:7px 12px;background:#f0faf8}
+/* 案1 */
+.p1 .eyebrow{margin:16px 0 8px}.p1 .meta{margin-top:12px}.p1 .tags{margin-top:8px}
+.p1 .guest{margin:18px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.p1 .subrow{margin-top:12px}.p1 .take{margin-top:18px}
+/* 案2 */
+.p2 .card{background:#f3f7f5;border-radius:20px;padding:20px 18px 0;margin-top:16px;overflow:hidden}
+.p2 .eyebrow{margin-bottom:8px}.p2 .meta{margin-top:12px}
+.p2 .guest{margin-top:16px;background:#fff;border-radius:14px;padding:12px}
+.p2 .actbar{display:flex;margin:18px -18px 0;border-top:1px solid #dde7e1;background:#fff}
+.p2 .actbar a{flex:1;text-align:center;padding:13px 0 11px;font-size:11.5px;font-weight:700;color:#374151}
+.p2 .actbar a+a{border-left:1px solid var(--line)}
+.p2 .actbar .ic{display:block;font-size:17px;line-height:1.2;margin-bottom:3px}
+.p2 .actbar .main{color:#0a7a38}
+.p2 .take{margin-top:20px}
+/* 案3 */
+.p3 .screen{padding:22px 22px 20px}
+.p3 .rule{height:2px;background:var(--ink);margin:14px 0 18px}
+.p3 .title{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:25px;line-height:1.55;font-weight:700}
+.p3 .metarow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.p3 .guest{margin-top:18px;align-items:flex-start}
+.p3 .guest img{width:64px;height:64px;border-radius:12px}
+.p3 .guest .glink{margin-left:0;margin-top:8px;display:inline-block}
+.p3 .links{margin-top:18px;border-top:1px solid var(--line)}
+.p3 .links a{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;font-size:14px;font-weight:700;border-bottom:1px solid var(--line)}
+.p3 .links .arr{color:var(--sub);font-weight:400}
+.p3 .links .main{color:#0a7a38}
+.p3 .take{border-left:none;padding-left:0;margin-top:20px}
+.p3 .take h4{color:var(--ink)}
+.p3 .take li::before{background:var(--ink)}
+/* 案4 */
+.p4 .eyebrow{margin:16px 0 8px}.p4 .title{font-size:23px}
+.p4 .chiprow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.p4 .guest{margin-top:16px;background:#fafafa;border:1px solid var(--line);border-radius:16px;padding:12px}
+.p4 .actrow{display:flex;gap:10px;margin-top:16px;align-items:stretch}
+.p4 .primary{flex:1;width:auto;height:52px}
+.p4 .iconbtn{flex:none;width:52px;border:1.5px solid #bfe3de;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--teal);font-size:16px;line-height:1.1;background:#fff}
+.p4 .iconbtn small{font-size:8.5px;font-weight:700;margin-top:2px}
+.p4 .take{margin-top:20px;background:#f7fbfa;border-radius:16px;padding:16px;border-left:none}
+.p4 .take li{padding-left:15px}
+/* 案5 */
+.p5 .eyebrow{margin:16px 0 8px}.p5 .title{font-size:22px}
+.p5 .meta{margin-top:10px}
+.p5 .guest{margin-top:14px}
+.p5 .guest img{width:44px;height:44px}
+.p5 .take{margin-top:18px}
+.p5 .bottombar{margin:20px -18px -20px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:#101214;display:flex;gap:12px;align-items:center}
+.p5 .bottombar .primary{flex:1;width:auto;height:48px}
+.p5 .bottombar .more{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid #3a3f45;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;letter-spacing:2px}
+.p5 .bottombar .note{color:#9aa3ad;font-size:11px;line-height:1.5;flex:none;max-width:74px}
+.foot{max-width:1180px;margin:0 auto 54px;padding:0 20px;font-size:13px;line-height:1.8;color:#4b5563}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.why{min-height:0}}
+</style>
+</head>
+<body>
+<header class="board-head"><div class="wrap">
+<h1>bunko記事上部 配置5案</h1><div class="red"></div>
+<p>現状は「Spotifyでフォロー／高評価／プレイリストに追加／プレイリスト」の4ボタンが同格で並び、緑と枠が重なって主役が分からない。5案とも主ボタンを1つに絞り、残りは格下げ。ゲストYumaさんのプロフィール欄（写真・肩書き・Instagramリンク）を上部に入れた形で比べる。</p>
+</div></header>
+
+<section class="diag"><div class="diag-in">
+<h2>現状の診断</h2>
+<li><b>主ボタンが4つ同格</b>で、どれを押せばいいか分からない</li>
+<li>緑の塗り・緑の枠・緑の文字が混ざり、<b>色の意味が崩れている</b></li>
+<li>箱の中に箱（ボタン枠＋要点枠）で<b>余白が二重</b>に効いている</li>
+<li>ゲスト情報が無く、<b>誰の話か</b>がタイトル頼みになっている</li>
+</div></section>
+
+<main class="grid">
+
+<!-- 案1 -->
+<section>
+<div class="plan-head"><span class="num rec">1</span><h3>一本化</h3><span class="tag">推奨</span></div>
+<p class="why">主ボタンは「Spotifyで聴く」1本だけ。フォロー・高評価・プレイリストは下のテキスト行へ格下げ。ゲスト欄は罫線で挟んだ1行プロフィール。</p>
+<div class="phone p1"><div class="screen">
+<div class="nav"><a class="back" href="#">← 文庫トップ</a><span>書斎</span></div>
+<p class="eyebrow">ゼロからの体験ツアーガイドラジオ</p>
+<h2 class="title">大学生ガイドがインスタ8ヶ月でフォロワー3万人超｜京都ツアーを一人で回す集客術</h2>
+<p class="meta"><span>2026-12-17</span><span>・</span><span>再生25分</span><span>・</span><span>読了6分</span></p>
+<p class="tags"><span>#インバウンド・ツアー</span><span>#経営・マーケ</span></p>
+<div class="guest"><img src="img/yuma.jpg" alt="Yumaさん">
+<div><p class="glabel">GUEST</p><p class="gname">Yumaさん（足木悠真）</p><p class="gdesc">京都プライベートツアー「Japan with Me」代表</p></div>
+<a class="glink" href="https://www.instagram.com/japanwithmekyoto/">Instagram ↗</a></div>
+<a class="primary" href="#"><span class="plus">＋</span>Spotifyで聴く</a>
+<div class="subrow"><a href="#">フォロー</a><a href="#">★ 高評価</a><a href="#">プレイリストに追加</a></div>
+<div class="take"><h4>この回で得られること</h4><ul>
+<li>インスタ開始8ヶ月、投稿35本でフォロワー3万7000人</li>
+<li>ブレイクは「新幹線を使わない」動画の300万回</li>
+<li>顔出し発信で信頼が大きく変わる</li></ul></div>
+</div></div>
+</section>
+
+<!-- 案2 -->
+<section>
+<div class="plan-head"><span class="num">2</span><h3>カード統合</h3></div>
+<p class="why">上部全部を1枚のカードに収め、操作はカード下端のアクションバーへ集約。ゲスト欄は白い内カードで一段浮かせる。</p>
+<div class="phone p2"><div class="screen">
+<div class="nav"><a class="back" href="#">← 文庫トップ</a><span>書斎</span></div>
+<div class="card">
+<p class="eyebrow">ゼロからの体験ツアーガイドラジオ</p>
+<h2 class="title">大学生ガイドがインスタ8ヶ月でフォロワー3万人超｜京都ツアーを一人で回す集客術</h2>
+<p class="meta"><span>2026-12-17</span><span>・</span><span>再生25分</span><span>・</span><span>読了6分</span></p>
+<div class="guest"><img src="img/yuma.jpg" alt="Yumaさん">
+<div><p class="glabel">GUEST</p><p class="gname">Yumaさん（足木悠真）</p><p class="gdesc">京都「Japan with Me」代表</p></div>
+<a class="glink" href="https://www.instagram.com/japanwithmekyoto/">Instagram ↗</a></div>
+<div class="actbar">
+<a class="main" href="#"><span class="ic">▶</span>Spotifyで聴く</a>
+<a href="#"><span class="ic">＋</span>フォロー</a>
+<a href="#"><span class="ic">★</span>高評価</a>
+<a href="#"><span class="ic">☰</span>プレイリスト</a>
+</div></div>
+<div class="take"><h4>この回で得られること</h4><ul>
+<li>インスタ開始8ヶ月、投稿35本でフォロワー3万7000人</li>
+<li>ブレイクは「新幹線を使わない」動画の300万回</li>
+<li>顔出し発信で信頼が大きく変わる</li></ul></div>
+</div></div>
+</section>
+
+<!-- 案3 -->
+<section>
+<div class="plan-head"><span class="num">3</span><h3>エディトリアル</h3></div>
+<p class="why">雑誌の記事扉型。明朝タイトルと太い罫で格を作り、操作は矢印付きテキストリンクの目次型リストへ。ゲストは角丸写真＋紹介文。</p>
+<div class="phone p3"><div class="screen">
+<div class="nav"><span>← 文庫トップ</span><span>書斎</span></div>
+<div class="rule"></div>
+<p class="eyebrow">ゼロからの体験ツアーガイドラジオ</p>
+<h2 class="title" style="margin-top:10px">大学生ガイドがインスタ8ヶ月でフォロワー3万人超｜京都ツアーを一人で回す集客術</h2>
+<div class="metarow"><p class="meta"><span>2026-12-17</span><span>再生25分</span><span>読了6分</span></p><p class="tags"><span>#経営・マーケ</span></p></div>
+<div class="guest"><img src="img/yuma.jpg" alt="Yumaさん">
+<div><p class="glabel">GUEST</p><p class="gname">Yumaさん（足木悠真）</p>
+<p class="gdesc">京都プライベートツアー「Japan with Me」代表。インスタ集客で案内100回超。</p>
+<a class="glink" href="https://www.instagram.com/japanwithmekyoto/">@japanwithmekyoto ↗</a></div></div>
+<div class="links">
+<a class="main" href="#"><span>Spotifyで聴く</span><span class="arr">→</span></a>
+<a href="#"><span>フォロー・高評価・プレイリスト</span><span class="arr">→</span></a>
+</div>
+<div class="take"><h4>この回で得られること</h4><ul>
+<li>インスタ開始8ヶ月、投稿35本でフォロワー3万7000人</li>
+<li>ブレイクは「新幹線を使わない」動画の300万回</li></ul></div>
+</div></div>
+</section>
+
+<!-- 案4 -->
+<section>
+<div class="plan-head"><span class="num">4</span><h3>ピル集約</h3></div>
+<p class="why">今の見た目に一番近い最小変更。主ピル1本＋丸アイコン2個に圧縮し、メタ情報はチップ1行へ。ゲスト欄は薄い枠カード。</p>
+<div class="phone p4"><div class="screen">
+<div class="nav"><a class="back" href="#">← 文庫トップ</a><span>書斎</span></div>
+<p class="eyebrow">ゼロからの体験ツアーガイドラジオ</p>
+<h2 class="title">大学生ガイドがインスタ8ヶ月でフォロワー3万人超｜京都ツアーを一人で回す集客術</h2>
+<div class="chiprow"><span class="chip">2026-12-17</span><span class="chip">再生25分</span><span class="chip">読了6分</span><span class="chip">経営・マーケ</span></div>
+<div class="guest"><img src="img/yuma.jpg" alt="Yumaさん">
+<div><p class="glabel">GUEST</p><p class="gname">Yumaさん（足木悠真）</p><p class="gdesc">京都「Japan with Me」代表</p></div>
+<a class="glink" href="https://www.instagram.com/japanwithmekyoto/">Instagram ↗</a></div>
+<div class="actrow">
+<a class="primary" href="#"><span class="plus">＋</span>Spotifyで聴く</a>
+<a class="iconbtn" href="#">★<small>高評価</small></a>
+<a class="iconbtn" href="#">☰<small>リスト</small></a>
+</div>
+<div class="take"><h4>この回で得られること</h4><ul>
+<li>インスタ開始8ヶ月、投稿35本でフォロワー3万7000人</li>
+<li>ブレイクは「新幹線を使わない」動画の300万回</li>
+<li>顔出し発信で信頼が大きく変わる</li></ul></div>
+</div></div>
+</section>
+
+<!-- 案5 -->
+<section>
+<div class="plan-head"><span class="num">5</span><h3>要点先行・下固定バー</h3></div>
+<p class="why">読む人を先に通す形。要点をタイトル直下へ上げ、操作は画面下の固定バー1本に集約。副操作は「…」の中へ畳む。</p>
+<div class="phone p5"><div class="screen">
+<div class="nav"><a class="back" href="#">← 文庫トップ</a><span>書斎</span></div>
+<p class="eyebrow">ゼロからの体験ツアーガイドラジオ</p>
+<h2 class="title">大学生ガイドがインスタ8ヶ月でフォロワー3万人超｜京都ツアーを一人で回す集客術</h2>
+<p class="meta"><span>2026-12-17</span><span>・</span><span>再生25分</span><span>・</span><span>読了6分</span><span>・</span><span>#経営・マーケ</span></p>
+<div class="guest"><img src="img/yuma.jpg" alt="Yumaさん">
+<div><p class="glabel">GUEST</p><p class="gname">Yumaさん（足木悠真）</p><p class="gdesc">京都「Japan with Me」代表</p></div>
+<a class="glink" href="https://www.instagram.com/japanwithmekyoto/">Instagram ↗</a></div>
+<div class="take"><h4>この回で得られること</h4><ul>
+<li>インスタ開始8ヶ月、投稿35本でフォロワー3万7000人</li>
+<li>ブレイクは「新幹線を使わない」動画の300万回</li>
+<li>サムネイルの「〜するな」と流行キーワードが再生数を押す</li>
+<li>顔出し発信で信頼が大きく変わる</li></ul></div>
+<div class="bottombar"><span class="note">再生25分<br>前編</span><a class="primary" href="#">▶ Spotifyで聴く</a><a class="more" href="#">…</a></div>
+</div></div>
+</section>
+
+</main>
+<p class="foot">共通ルール：緑の塗りは主ボタン1つだけ／枠は1階層まで／ゲスト欄はタイトル直下（概要欄のゲスト情報一番上ルールと同順）／タグはチップかテキストのどちらかに統一。番号で選んでください。</p>
+</body>
+</html>
