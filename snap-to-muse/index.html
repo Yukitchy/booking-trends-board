@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>スクショ→丸→Muse</title>
-<meta name="description" content="iPhoneの画面を撮ってペンで丸を付け、写真フォルダに残さずMuseへ貼るためのショートカットと予備ツール">
+<meta name="description" content="iPhoneの画面を撮ってペンで丸を付け、写真フォルダに残さず共有シートでMuseへ送るためのショートカットと予備ツール">
 <meta property="og:title" content="スクショ→丸→Muse">
-<meta property="og:description" content="写真フォルダに残さない。撮る→丸→コピー→Museにペースト">
+<meta property="og:description" content="写真フォルダに残さない。撮る→丸→共有シート→Muse">
 <meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/snap-to-muse/og.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/snap-to-muse/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='%23e33' stroke-width='12'/></svg>">
@@ -35,19 +35,19 @@ code{background:#eee7d6;padding:1px 6px;border-radius:6px}
 <body>
 <main>
 <h1>スクショ→丸→Muse</h1>
-<p class="lead">写真フォルダに残さない形やぁん。形式は<strong>iOSショートカット＋このWeb受け口</strong>。撮った画面にそのままペンで丸を付けて、クリップボード経由でMuseの入力欄へ貼る。</p>
-<div class="flow"><span>撮る</span>→<span>ペンで丸</span>→<span>コピー</span>→<span>Museにペースト</span></div>
+<p class="lead">写真フォルダに残さない形やぁん。形式は<strong>iOSショートカット＋このWeb受け口</strong>。撮った画面にそのままペンで丸を付けて、共有シートからMuseへ送る。Museの入力欄は画像ペーストを受けなかったので、ペースト経路はやめた。</p>
+<div class="flow"><span>撮る</span>→<span>ペンで丸</span>→<span>共有シート</span>→<span>Muse</span></div>
 
 <section class="card">
 <h2>1. ショートカットを入れる</h2>
-<p><a class="btn" href="SnapToMuse2.shortcut" download>直した版（SnapToMuse2）をダウンロード</a></p>
+<p><a class="btn" href="SnapToMuse3.shortcut" download>共有シート版（SnapToMuse3）をダウンロード</a></p>
 <ol>
-<li>古いSnapToMuseはショートカットアプリで削除する（中身のアクションIDが間違っていて無反応だった）</li>
+<li>古いSnapToMuse／SnapToMuse2はショートカットアプリで削除する（2はコピー止まりで、Muse入力欄に画像ペーストが効かなかった）</li>
 <li>ダウンロードしたファイルを開いて「ショートカットを追加」</li>
-<li>ショートカットアプリでSnapToMuse2を1回タップして実行し、許可が出たら許可する（背面タップ前に必ず1回）</li>
-<li>設定→アクセシビリティ→タッチ→背面タップ→ダブルタップでSnapToMuse2を選び直す</li>
+<li>ショートカットアプリでSnapToMuse3を1回タップして実行し、許可が出たら許可する（背面タップ前に必ず1回）</li>
+<li>設定→アクセシビリティ→タッチ→背面タップ→ダブルタップでSnapToMuse3を選び直す</li>
 </ol>
-<p class="note">中身は4アクションだけ：スクリーンショットを撮る → マークアップ → クリップボードにコピー → 通知。写真アプリには保存しない。</p>
+<p class="note">中身は3アクションだけ：スクリーンショットを撮る → マークアップ → 共有。写真アプリには保存しない。</p>
 </section>
 
 <section class="card">
@@ -55,15 +55,15 @@ code{background:#eee7d6;padding:1px 6px;border-radius:6px}
 <ol>
 <li>見せたい画面でショートカットを実行</li>
 <li>マークアップが開くので、赤ペンで丸・矢印・文字を付けて右上のチェック</li>
-<li>Museを開いて入力欄を長押し→「ペースト」</li>
-<li>指示を書いて送信。写真フォルダには何も残らない</li>
+<li>共有シートが出るので、Museを選ぶ</li>
+<li>Muse側で画像が付いたら指示を書いて送信。写真フォルダには何も残らない</li>
 </ol>
-<p class="note">ショートカットを使わない手もある：普通にスクショ→サムネイルをタップ→丸を付ける→左上「完了」→「コピーして削除」→Museにペースト。これも写真に残らない。</p>
+<p class="note">共有シートにMuseが出ないときは、共有シートの「ファイルに保存」でいったん保存し、Museの「＋」→「ファイルを追加」から添付する。送ったらファイル側は消してよい。</p>
 </section>
 
 <section class="card">
 <h2>3. 予備の丸付け（このページ）</h2>
-<p>すでにコピー済みの画像があるとき用。貼り付けて丸を付け、もう一度コピーしてMuseへ。画像はどこにも送信・保存しない。</p>
+<p>すでにコピー済みの画像があるとき用。貼り付けて丸を付け、「共有する」からMuseへ。画像はどこにも送信・保存しない。</p>
 <div class="row">
 <button id="paste" class="primary">クリップボードから貼る</button>
 <label class="btn btn2" style="cursor:pointer">画像を選ぶ<input id="file" type="file" accept="image/*" hidden></label>
@@ -72,8 +72,8 @@ code{background:#eee7d6;padding:1px 6px;border-radius:6px}
 <div class="row">
 <button id="undo">1つ戻す</button>
 <button id="clear">丸を消す</button>
-<button id="copy" class="primary">丸付きをコピー</button>
-<button id="share">共有する</button>
+<button id="share" class="primary">共有する</button>
+<button id="copy">丸付きをコピー</button>
 </div>
 <p id="status"></p>
 </section>
@@ -82,8 +82,8 @@ code{background:#eee7d6;padding:1px 6px;border-radius:6px}
 <h2>仕組みと限界</h2>
 <ul>
 <li>WebページだけではiPhoneの画面を撮れない。撮影と純正マークアップはショートカット側が担当する。</li>
-<li>Museの入力欄へ直接流し込む公開APIは無いので、最後はペースト1回が残る。</li>
-<li>クリップボードは次のコピーで上書きされる。残したい画像は先にどこかへ貼っておく。</li>
+<li>Museの入力欄は画像ペーストを受けない（実機確認済み）。だから共有シート経由にした。共有シートにMuseが出るかは実機で最終確認が要る。</li>
+<li>共有シートで「画像を保存」を選ぶと写真フォルダに残る。残したくないときは選ばない。</li>
 </ul>
 </section>
 </main>
@@ -124,7 +124,7 @@ document.getElementById('copy').onclick=async()=>{
   if(!img){st.textContent='先に画像を入れて。';return;}
   try{const b=await new Promise(r=>cv.toBlob(r,'image/png'));
     await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);
-    st.textContent='コピーした。Museの入力欄にペーストして。';
+    st.textContent='コピーした。ただしMuse入力欄への画像ペーストは効かないので「共有する」が本命。';
   }catch(e){st.textContent='コピーできなかった。「共有する」を試して。';}
 };
 document.getElementById('share').onclick=async()=>{
