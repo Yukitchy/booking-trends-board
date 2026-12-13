@@ -221,7 +221,7 @@ footer{border-color:#f0d860;background:#fffbe8}
 <div class="bar" id="bar"></div>
 <section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
-<div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてやぁん</div><button id="startBtn" disabled>対応開始</button></div>
+<div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてください</div><button id="startBtn" disabled>対応開始</button></div>
 <script>
 const LANES=[["today","今日決める"],["tomorrow","明日まで"],["week","今週中"],["any","いつでも"],["done","決まったもの"]];
 const ITEMS=[
@@ -348,7 +348,7 @@ if(sel==="resolved")return `玉${i.id}「${i.title}」→ 解決済`;
 if(typeof sel==="string"&&sel.startsWith("other:"))return `玉${i.id}「${i.title}」→ その他：${sel.slice(6)}`;
 return `玉${i.id}「${i.title}」→ ${i.opts[sel][0]}`})}
 function renderAnswer(){const lines=answerLines(),btn=document.getElementById("startBtn");
-document.getElementById("answerTxt").textContent=lines.length?`${lines.length}件選択済み\n`+lines.join("\n"):"選択肢をタップしてやぁん";
+document.getElementById("answerTxt").textContent=lines.length?`${lines.length}件選択済み\n`+lines.join("\n"):"選択肢をタップしてください";
 btn.disabled=!lines.length;btn.textContent=lines.length?`この${lines.length}件で対応開始`:"対応開始"}
 function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone));renderStats();renderAnswer();renderMain();renderSwipe()}
 function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");const by={all:ITEMS.length};for(const [k] of LANES)by[k]=ITEMS.filter(i=>effLane(i)===k).length;return{...by,open:open.length,decided:answerLines().length}}
@@ -377,13 +377,13 @@ for(const [lane,label] of LANES){if(filter!=="all"&&filter!==lane)continue;
 const items=ITEMS.filter(i=>effLane(i)===lane&&(!query||JSON.stringify(i).includes(query)));
 if(!items.length)continue;shown+=items.length;
 html+=`<div class="lane">${label}<span>${items.length}件</span></div>`+items.map(card).join("")}
-main.innerHTML=shown?html+`<footer><b>出し方の約束</b><br>「俺の玉」と言われたら、まず一次情報で精査して済んだものを外し、このページを最新化してからリンクを出す。チャットでは最優先の1件だけを、経緯とリンクと選択肢つきで出す。番号だけ・記号だけの玉は出さない。メール送信など取り消せないものは事前確認する。決まった玉は「決まったもの」へ移し、決まるまで繰り返し出す。</footer><div class="marquee-bottom" aria-hidden="true"><span class="in">${"TAMA COCKPIT ✦ DECIDE TODAY ✦ 俺の玉 ✦ ".repeat(6)}</span></div>`:'<div class="empty">該当なしやぁん</div>';
+main.innerHTML=shown?html+`<footer><b>出し方の約束</b><br>「俺の玉」と言われたら、まず一次情報で精査して済んだものを外し、このページを最新化してからリンクを出す。チャットでは最優先の1件だけを、経緯とリンクと選択肢つきで出す。番号だけ・記号だけの玉は出さない。メール送信など取り消せないものは事前確認する。決まった玉は「決まったもの」へ移し、決まるまで繰り返し出す。</footer><div class="marquee-bottom" aria-hidden="true"><span class="in">${"TAMA COCKPIT ✦ DECIDE TODAY ✦ 俺の玉 ✦ ".repeat(6)}</span></div>`:'<div class="empty">該当なし</div>';
 main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.id),idx=+b.dataset.idx;
 decided[item.id]=idx;saveDecided();
 document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
 main.querySelectorAll("[data-other]").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.other);
 const input=document.getElementById("other-"+item.id),text=input.value.trim();
-if(!text){input.focus();input.placeholder="その他を書いてやぁん";return}
+if(!text){input.focus();input.placeholder="その他を書いてください";return}
 decided[item.id]="other:"+text;saveDecided();
 document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
 main.querySelectorAll("[data-resolved]").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.resolved);
@@ -399,7 +399,7 @@ const settled=total-q.filter(i=>decided[i.id]===undefined).length;
 const remain=q.filter(i=>decided[i.id]===undefined).length;
 swipeIdx=Math.max(0,Math.min(swipeIdx,q.length-1));
 const nav=`<div class="sw-nav"><button type="button" class="on" data-sw="decide"><b>●</b>決める</button><button type="button" data-sw="list"><b>☰</b>一覧</button><button type="button" data-sw="done"><b>✓</b>済み ${counts().done}</button></div>`;
-if(!q.length){el.innerHTML=`<div class="sw-head"><b>俺の玉</b><span>判断待ち 0件</span></div><div class="sw-progress"><i style="width:100%"></i></div><div class="sw-done"><b>全部さばけたやぁん</b><p>対応を開始した玉は「決まったもの」へ移してある。<br>戻したいものは済み一覧から未決に戻せる。</p><button type="button" data-sw="done">済みを見る</button></div>${nav}`;bindSwipeNav(el);return}
+if(!q.length){el.innerHTML=`<div class="sw-head"><b>俺の玉</b><span>判断待ち 0件</span></div><div class="sw-progress"><i style="width:100%"></i></div><div class="sw-done"><b>全部さばけました</b><p>対応を開始した玉は「決まったもの」へ移してある。<br>戻したいものは済み一覧から未決に戻せる。</p><button type="button" data-sw="done">済みを見る</button></div>${nav}`;bindSwipeNav(el);return}
 const i=q[swipeIdx],sel=decided[i.id];
 el.innerHTML=`<div class="sw-head"><b>あと${remain}件</b><span>${LANES.find(l=>l[0]===i.lane)[1]} · ${swipeIdx+1}/${q.length}枚目</span></div>
 <div class="sw-progress"><i style="width:${total?settled/total*100:0}%"></i></div>
@@ -419,7 +419,7 @@ el.querySelectorAll("[data-sw-opt]").forEach(b=>b.onclick=()=>{const idx=+b.data
 if(decided[i.id]===idx){delete decided[i.id];saveDecided()}else{decided[i.id]=idx;saveDecided();setTimeout(advance,300)}});
 const otherBtn=document.getElementById("swOtherBtn"),otherInput=document.getElementById("sw-other");
 otherBtn.onclick=()=>{const text=otherInput.value.trim();
-if(!text){otherInput.focus();otherInput.placeholder="その他を書いてやぁん";return}
+if(!text){otherInput.focus();otherInput.placeholder="その他を書いてください";return}
 decided[i.id]="other:"+text;saveDecided();setTimeout(advance,300)};
 /* 自由入力はEnterで確定しない。確定は黄色いボタンのクリックだけ */
 document.getElementById("swResolved").onclick=()=>{const was=decided[i.id]==="resolved";
@@ -445,7 +445,7 @@ const answer=sel==="resolved"?`玉${i.id}「${i.title}」→ 解決済`
 :`玉${i.id}「${i.title}」→ ${i.opts[sel][0]}`;
 copiedDone[i.id]={answer,sel,at:now};delete decided[i.id];n++});
 swipeIdx=0;saveDecided();return n}
-/* 対応開始: miniの受付（tailnet内HTTPS）へ決定を送る。Yawn側の監視が30秒以内に拾って即対応を始める。コピー・貼り付けは不要 */
+/* 対応開始: miniの受付（tailnet内HTTPS）へ決定を送る。対応側の監視が30秒以内に拾って即対応を始める。コピー・貼り付けは不要 */
 const TAMA_INBOX="https://yuukimac-mini.taila43dd0.ts.net:8896/decide";
 document.getElementById("startBtn").onclick=async()=>{const lines=answerLines();if(!lines.length)return;
 const btn=document.getElementById("startBtn"),txt=document.getElementById("answerTxt");
@@ -457,22 +457,22 @@ clearTimeout(timer);const data=await res.json().catch(()=>({}));ok=res.ok&&data.
 if(!ok){/* 届かない時だけ最後の手段としてコピーする（Tailscaleが切れている可能性） */
 let copied=false;try{await navigator.clipboard.writeText(lines.join("\n"));copied=true}catch(e){}
 btn.disabled=false;btn.textContent=`この${lines.length}件で対応開始`;
-txt.textContent="受付に届かんかったやぁん。Tailscaleがつながっているか確認して、もう一度押してやぁん。"+(copied?"念のため決定文はコピーしておいたやぁん。":"");
+txt.textContent="受付に届きませんでした。Tailscaleがつながっているか確認して、もう一度押してください。"+(copied?"念のため決定文はコピーしておきました。":"");
 return}
 moveSelectedToDone();
 btn.disabled=true;btn.textContent=`${lines.length}件 対応開始`;
-txt.textContent=`${lines.length}件、対応を開始したやぁん。30秒以内に拾って動き出す。結果はチャットにリンク付きで出すやぁん。`;
+txt.textContent=`${lines.length}件、対応を開始しました。30秒以内に拾って動き出します。結果はチャットにリンク付きで出します。`;
 setTimeout(renderAnswer,4000)};
 render();renderSwipe();
-/* 再開！！: 合言葉「再開！！」と同じ指示を受付へ送る。Yawn側が進行中タスクを棚卸しし、止まっているものを再開して報告する */
+/* 再開！！: 合言葉「再開！！」と同じ指示を受付へ送る。対応側が進行中タスクを棚卸しし、止まっているものを再開して報告する */
 async function doResume(btn,label){btn.disabled=true;if(label)label.textContent="送信中…";
 let ok=false;
 try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
 const res=await fetch(TAMA_INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lines:["再開！！（俺の玉ページの再開ボタン。進行中のタスクを棚卸しして実状態を確認し、止まっている・失敗したままのものは文脈を引き継いで再開すること。送信・決済・提出など取り消せない操作は結果を確認してから判断し二重実行しない。最後に正常に動いていたもの／再開したもの／再開できないものと理由／ユウキの判断が要るものを短く報告すること）"]}),signal:ctl.signal});
 clearTimeout(timer);const data=await res.json().catch(()=>({}));ok=res.ok&&data.ok===true}catch(e){ok=false}
 const txt=document.getElementById("answerTxt");
-if(ok){if(label)label.textContent="再開を頼んだやぁん";if(txt)txt.textContent="再開！！を受け付けたやぁん。棚卸しして止まってるものを動かし、結果はチャットに出すやぁん。"}
-else{if(label)label.textContent="届かんかった…";if(txt)txt.textContent="受付に届かんかったやぁん。Tailscaleがつながっているか確認して、もう一度押してやぁん。"}
+if(ok){if(label)label.textContent="再開を依頼しました";if(txt)txt.textContent="再開！！を受け付けました。棚卸しして止まっているものを動かし、結果はチャットに出します。"}
+else{if(label)label.textContent="届かんかった…";if(txt)txt.textContent="受付に届きませんでした。Tailscaleがつながっているか確認して、もう一度押してください。"}
 setTimeout(()=>{btn.disabled=false;if(label)label.textContent="再開！！"},6000)}
 function doRefresh(btn,label){btn.disabled=true;btn.classList.add("loading");if(label)label.textContent="最新版を開いている…";const url=new URL(location.href);url.searchParams.set("v",Date.now().toString());location.replace(url.toString())}
 </script></body></html>
