@@ -138,15 +138,18 @@ body.share-mode .share-ico{display:none}
   .share-ico:active{transform:translateY(-50%) scale(.94)}
   .share-toast{bottom:86px}
   .tabs{margin-top:14px}
-  /* 表は横スクロールさせず画面幅にはめる */
+  /* 表は診断カード型：1件1カード、列はラベル＋中身の縦積み（横スクロールなし） */
   .sec-head .tag{display:none}
   .tblwrap{overflow-x:visible}
-  table{table-layout:fixed;width:100%;font-size:12px;line-height:1.55}
-  th,td{padding:7px 6px;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
-  td:first-child{white-space:normal}
-  .ptbl{font-size:12px}
-  .ptbl th,.ptbl td{padding:7px 6px}
-  .ptbl .num{white-space:normal}
+  .tblwrap table,.tblwrap tbody{display:block;width:100%}
+  .tblwrap tr:first-child{display:none}
+  .tblwrap tr{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:13px 14px;margin-bottom:11px;box-shadow:0 4px 0 #eaf0ff}
+  .tblwrap td{display:block;border:none;padding:0;background:none!important;font-size:13.5px;line-height:1.6;white-space:normal;overflow-wrap:anywhere}
+  .tblwrap td:first-child{font-size:16px;font-weight:900;color:#0b2a7a;line-height:1.4;padding-bottom:7px}
+  .tblwrap td:first-child small{display:block;font-size:12px;font-weight:700;color:#52627a;margin-top:1px}
+  .tblwrap td[data-label]{position:relative;padding:6px 0 6px 96px;border-top:1px dashed #dbe6ff;min-height:32px}
+  .tblwrap td[data-label]::before{content:attr(data-label);position:absolute;left:0;top:8px;width:86px;font-size:11px;font-weight:900;color:#2563eb;line-height:1.45;letter-spacing:.02em}
+  .tblwrap td[data-label^="放置すると"]{color:#b91c1c;font-weight:800}
 }
 </style></head><body class="share-mode"><div class="layout">
 <aside>
@@ -183,12 +186,12 @@ body.share-mode .share-ico{display:none}
 <div class="sec" id="chihori-state"><div class="sec-head"><h2>現在地｜決まったことと待ち</h2></div>
 <div class="tblwrap"><table class="state-table">
 <tr><th>項目</th><th>状態</th><th>根拠・次の確認</th></tr>
-<tr><td>商品と掲載</td><td>酒蔵2軒＋利き酒＋自作ラベル。ViatorとbyFoodに掲載済み</td><td>2026.11.26相談記録。価格とプランは見直し余地あり</td></tr>
-<tr><td>予約管理</td><td>一元化の制作代行を提示済み。正式発注前</td><td>社内確認と開発ヒアリングの回答待ち</td></tr>
-<tr><td>自社入口</td><td>ツアーページを会社サイト配下へ移す方針</td><td>Googleビジネスプロフィール（地図と検索の店舗情報）との紐付けまでが一式</td></tr>
-<tr><td>口コミ</td><td>Tripadvisorの依頼リンクを確認済み</td><td>お礼・写真・レビューを1通にまとめる型を使う。Google側は紐付け後</td></tr>
-<tr><td>紹介</td><td>Shingo Travelへの紹介は実施済み</td><td>おてらステイへの紹介は未完</td></tr>
-<tr><td>進行時期</td><td>12月は免許・許可と他業務を優先</td><td>AI構築は、動けるようになった時点の連絡待ち</td></tr>
+<tr><td>商品と掲載</td><td data-label="状態">酒蔵2軒＋利き酒＋自作ラベル。ViatorとbyFoodに掲載済み</td><td data-label="根拠・次の確認">2026.11.26相談記録。価格とプランは見直し余地あり</td></tr>
+<tr><td>予約管理</td><td data-label="状態">一元化の制作代行を提示済み。正式発注前</td><td data-label="根拠・次の確認">社内確認と開発ヒアリングの回答待ち</td></tr>
+<tr><td>自社入口</td><td data-label="状態">ツアーページを会社サイト配下へ移す方針</td><td data-label="根拠・次の確認">Googleビジネスプロフィール（地図と検索の店舗情報）との紐付けまでが一式</td></tr>
+<tr><td>口コミ</td><td data-label="状態">Tripadvisorの依頼リンクを確認済み</td><td data-label="根拠・次の確認">お礼・写真・レビューを1通にまとめる型を使う。Google側は紐付け後</td></tr>
+<tr><td>紹介</td><td data-label="状態">Shingo Travelへの紹介は実施済み</td><td data-label="根拠・次の確認">おてらステイへの紹介は未完</td></tr>
+<tr><td>進行時期</td><td data-label="状態">12月は免許・許可と他業務を優先</td><td data-label="根拠・次の確認">AI構築は、動けるようになった時点の連絡待ち</td></tr>
 </table></div>
 <p class="note">状態は2026年11月26日の相談記録と12月10日時点の連絡をもとにしています。掲載状況や予約数は、再開時に実物で再確認します。</p></div>
 
@@ -217,12 +220,12 @@ body.share-mode .share-ico{display:none}
 <p class="note">根拠は2026年11月26日の相談記録と、その後の連絡です。掲載数字は再開時に実物で再確認します。</p>
 <div class="tblwrap"><table class="ptbl">
 <tr><th>問題</th><th>誰が困る</th><th>証拠（実物・記録）</th><th>放置すると</th></tr>
-<tr><td><b>予約に気づけない</b></td><td>ちほりさん、社内スタッフ、ゲスト</td><td>一番の不安として相談で明言。普段は携帯を見る余裕が少ない</td><td>見落とし、二重予約、当日の混乱</td></tr>
-<tr><td><b>予約導線が散らばる</b></td><td>予約するゲスト、管理する社内</td><td>Viator・byFood・自社が別々。byFoodは価格編集とプラン作り直し中</td><td>確認場所が増え、直販にも寄らない</td></tr>
-<tr><td><b>ツアーページが検索に載らない</b></td><td>見つけたいゲスト、ちほりさん</td><td>今のページは検索・計測に載らず、会社サイトにもツアー専用ページが見当たらない</td><td>掲載サイト任せで、自社の入口が育たない</td></tr>
-<tr><td><b>口コミの受け皿が弱い</b></td><td>比較するゲスト、ちほりさん</td><td>Tripadvisorの依頼方法は確認済み。Google側は会社サイトとの紐付け待ち</td><td>良い体験が次の予約へつながらない</td></tr>
-<tr><td><b>集客の物語と発信が途切れる</b></td><td>知らないゲスト、ちほりさん</td><td>Instagramは2026.11.26時点で630人。プロフィールのリンクは地図のみ、モニター募集告知は見当たらず</td><td>自作ラベルの面白さが届かず、入口が増えない</td></tr>
-<tr><td><b>進める余力と優先順位</b></td><td>ちほりさん、ユウキ</td><td>宿の開業準備に加え、酒販免許・古物商許可を優先。12月はAI構築を待つ連絡</td><td>全部を同時に進めて、どれも閉じない</td></tr>
+<tr><td><b>予約に気づけない</b></td><td data-label="誰が困る">ちほりさん、社内スタッフ、ゲスト</td><td data-label="証拠（実物・記録）">一番の不安として相談で明言。普段は携帯を見る余裕が少ない</td><td data-label="放置すると">見落とし、二重予約、当日の混乱</td></tr>
+<tr><td><b>予約導線が散らばる</b></td><td data-label="誰が困る">予約するゲスト、管理する社内</td><td data-label="証拠（実物・記録）">Viator・byFood・自社が別々。byFoodは価格編集とプラン作り直し中</td><td data-label="放置すると">確認場所が増え、直販にも寄らない</td></tr>
+<tr><td><b>ツアーページが検索に載らない</b></td><td data-label="誰が困る">見つけたいゲスト、ちほりさん</td><td data-label="証拠（実物・記録）">今のページは検索・計測に載らず、会社サイトにもツアー専用ページが見当たらない</td><td data-label="放置すると">掲載サイト任せで、自社の入口が育たない</td></tr>
+<tr><td><b>口コミの受け皿が弱い</b></td><td data-label="誰が困る">比較するゲスト、ちほりさん</td><td data-label="証拠（実物・記録）">Tripadvisorの依頼方法は確認済み。Google側は会社サイトとの紐付け待ち</td><td data-label="放置すると">良い体験が次の予約へつながらない</td></tr>
+<tr><td><b>集客の物語と発信が途切れる</b></td><td data-label="誰が困る">知らないゲスト、ちほりさん</td><td data-label="証拠（実物・記録）">Instagramは2026.11.26時点で630人。プロフィールのリンクは地図のみ、モニター募集告知は見当たらず</td><td data-label="放置すると">自作ラベルの面白さが届かず、入口が増えない</td></tr>
+<tr><td><b>進める余力と優先順位</b></td><td data-label="誰が困る">ちほりさん、ユウキ</td><td data-label="証拠（実物・記録）">宿の開業準備に加え、酒販免許・古物商許可を優先。12月はAI構築を待つ連絡</td><td data-label="放置すると">全部を同時に進めて、どれも閉じない</td></tr>
 </table></div>
 <p class="note" style="margin-top:14px">予約管理の受け皿は4つを同時に閉じるため、再開時の最初の一手です。根拠は<a href="../../../toaru-meetings/mtg-2026-11-26.html">第2回相談記録</a>と<a href="../../../toaru-meetings/booking-system-scope.html">予約管理の業務内容</a>。</p>
 </div>

@@ -138,15 +138,18 @@ body.share-mode .share-ico{display:none}
   .share-ico:active{transform:translateY(-50%) scale(.94)}
   .share-toast{bottom:86px}
   .tabs{margin-top:14px}
-  /* 表は横スクロールさせず画面幅にはめる */
+  /* 表は診断カード型：1件1カード、列はラベル＋中身の縦積み（横スクロールなし） */
   .sec-head .tag{display:none}
   .tblwrap{overflow-x:visible}
-  table{table-layout:fixed;width:100%;font-size:12px;line-height:1.55}
-  th,td{padding:7px 6px;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
-  td:first-child{white-space:normal}
-  .ptbl{font-size:12px}
-  .ptbl th,.ptbl td{padding:7px 6px}
-  .ptbl .num{white-space:normal}
+  .tblwrap table,.tblwrap tbody{display:block;width:100%}
+  .tblwrap tr:first-child{display:none}
+  .tblwrap tr{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:13px 14px;margin-bottom:11px;box-shadow:0 4px 0 #eaf0ff}
+  .tblwrap td{display:block;border:none;padding:0;background:none!important;font-size:13.5px;line-height:1.6;white-space:normal;overflow-wrap:anywhere}
+  .tblwrap td:first-child{font-size:16px;font-weight:900;color:#0b2a7a;line-height:1.4;padding-bottom:7px}
+  .tblwrap td:first-child small{display:block;font-size:12px;font-weight:700;color:#52627a;margin-top:1px}
+  .tblwrap td[data-label]{position:relative;padding:6px 0 6px 96px;border-top:1px dashed #dbe6ff;min-height:32px}
+  .tblwrap td[data-label]::before{content:attr(data-label);position:absolute;left:0;top:8px;width:86px;font-size:11px;font-weight:900;color:#2563eb;line-height:1.45;letter-spacing:.02em}
+  .tblwrap td[data-label^="放置すると"]{color:#b91c1c;font-weight:800}
 }
 </style></head><body class="share-mode"><div class="layout">
 <aside>
@@ -188,12 +191,12 @@ body.share-mode .share-ico{display:none}
 <div class="sec"><div class="sec-head"><h2>まず比べる｜5案の早見表</h2><span class="tag">COMPARE</span></div>
 <div class="tblwrap"><table>
 <tr><th>案</th><th>一言で</th><th>今夜の持ち帰り</th><th>向いている状態</th></tr>
-<tr><td>1 実演</td><td>動いている実物を見て盗む</td><td>真似する1つと手順メモ</td><td>何ができるか実感が欲しい</td></tr>
-<tr><td>2 抱えている問題</td><td>誰のどんな問題かを吸収して並べる</td><td>問題6件の診断カルテ</td><td>打ち手が的外れになる</td></tr>
-<tr><td>3 宿題確認</td><td>前回の3宿題を閉じる</td><td>終わった宿題か、止まった理由の特定</td><td>前回から手が止まっている</td></tr>
-<tr><td>4 自動化</td><td>返信下書きをその場で作る</td><td>実際に使える下書きの型1本</td><td>毎日の返信に時間を取られている</td></tr>
-<tr><td>5 集客</td><td>入口を1つ増やす</td><td>投稿かページの下書き1本</td><td>予約の入口が少ない自覚がある</td></tr>
-<tr><td>6 ロードマップ</td><td>90日の順番と期限を決める</td><td>やること3つ＋日付の期限</td><td>やることが多すぎて選べない</td></tr>
+<tr><td>1 実演</td><td data-label="一言で">動いている実物を見て盗む</td><td data-label="今夜の持ち帰り">真似する1つと手順メモ</td><td data-label="向いている状態">何ができるか実感が欲しい</td></tr>
+<tr><td>2 抱えている問題</td><td data-label="一言で">誰のどんな問題かを吸収して並べる</td><td data-label="今夜の持ち帰り">問題6件の診断カルテ</td><td data-label="向いている状態">打ち手が的外れになる</td></tr>
+<tr><td>3 宿題確認</td><td data-label="一言で">前回の3宿題を閉じる</td><td data-label="今夜の持ち帰り">終わった宿題か、止まった理由の特定</td><td data-label="向いている状態">前回から手が止まっている</td></tr>
+<tr><td>4 自動化</td><td data-label="一言で">返信下書きをその場で作る</td><td data-label="今夜の持ち帰り">実際に使える下書きの型1本</td><td data-label="向いている状態">毎日の返信に時間を取られている</td></tr>
+<tr><td>5 集客</td><td data-label="一言で">入口を1つ増やす</td><td data-label="今夜の持ち帰り">投稿かページの下書き1本</td><td data-label="向いている状態">予約の入口が少ない自覚がある</td></tr>
+<tr><td>6 ロードマップ</td><td data-label="一言で">90日の順番と期限を決める</td><td data-label="今夜の持ち帰り">やること3つ＋日付の期限</td><td data-label="向いている状態">やることが多すぎて選べない</td></tr>
 </table></div>
 <p class="note">前提の数字：未読と確認待ちは合計47件。順番は「時間を戻す → 仕組みにする → 集客に回す」が既定路線です。</p></div>
 
@@ -212,12 +215,12 @@ body.share-mode .share-ico{display:none}
 <p class="note">数字は2026.12.13に実物で確認したもの（<a href="../../../kenichi-listing-audit/">リスティング改善調査</a>）と、前回2026.11.15の宿題3つが根拠です。民泊候補は本人確認が前提で、断定はしていません。</p>
 <div class="tblwrap"><table class="ptbl">
 <tr><th>問題</th><th>誰が困る</th><th>証拠（実物）</th><th>放置すると</th></tr>
-<tr><td><b>数字と条件の食い違い</b></td><td>見比べるゲスト、更新する本人</td><td>レビュー31／27／24／20／16件、定員5・8名、年齢20・18歳</td><td>「この人大丈夫か」で予約が逃げる</td></tr>
-<tr><td><b>民泊と体験の未接続</b></td><td>宿泊客、ツアー客、本人</td><td>自社サイトに民泊の言及ゼロ、前回宿題2</td><td>宿泊中の夜と再訪・紹介を取りこぼす</td></tr>
-<tr><td><b>返信・確認待ち47件</b></td><td>本人、待たされるゲスト</td><td>メール・メッセージ20件、レビュー返信の滞留跡</td><td>入口を増やすほど詰まる</td></tr>
-<tr><td><b>自社入口の弱さ</b></td><td>検索するゲスト、名刺を渡す本人</td><td>独自ドメインなし、昼ツアー価格なし、SNSリンクなし</td><td>直販に寄らず手数料が残る</td></tr>
-<tr><td><b>Instagram停滞</b></td><td>見つけてもらえない本人</td><td>29人、投稿11.22・12.01、旧ハンドル残存</td><td>素材が眠ったまま集客が止まる</td></tr>
-<tr><td><b>バリアフリー表示のズレ疑い</b></td><td>予約したゲスト、本人</td><td>車椅子可表示と「階段あり」の同居</td><td>当日トラブルと低評価</td></tr>
+<tr><td><b>数字と条件の食い違い</b></td><td data-label="誰が困る">見比べるゲスト、更新する本人</td><td data-label="証拠（実物）">レビュー31／27／24／20／16件、定員5・8名、年齢20・18歳</td><td data-label="放置すると">「この人大丈夫か」で予約が逃げる</td></tr>
+<tr><td><b>民泊と体験の未接続</b></td><td data-label="誰が困る">宿泊客、ツアー客、本人</td><td data-label="証拠（実物）">自社サイトに民泊の言及ゼロ、前回宿題2</td><td data-label="放置すると">宿泊中の夜と再訪・紹介を取りこぼす</td></tr>
+<tr><td><b>返信・確認待ち47件</b></td><td data-label="誰が困る">本人、待たされるゲスト</td><td data-label="証拠（実物）">メール・メッセージ20件、レビュー返信の滞留跡</td><td data-label="放置すると">入口を増やすほど詰まる</td></tr>
+<tr><td><b>自社入口の弱さ</b></td><td data-label="誰が困る">検索するゲスト、名刺を渡す本人</td><td data-label="証拠（実物）">独自ドメインなし、昼ツアー価格なし、SNSリンクなし</td><td data-label="放置すると">直販に寄らず手数料が残る</td></tr>
+<tr><td><b>Instagram停滞</b></td><td data-label="誰が困る">見つけてもらえない本人</td><td data-label="証拠（実物）">29人、投稿11.22・12.01、旧ハンドル残存</td><td data-label="放置すると">素材が眠ったまま集客が止まる</td></tr>
+<tr><td><b>バリアフリー表示のズレ疑い</b></td><td data-label="誰が困る">予約したゲスト、本人</td><td data-label="証拠（実物）">車椅子可表示と「階段あり」の同居</td><td data-label="放置すると">当日トラブルと低評価</td></tr>
 </table></div>
 <p class="note" style="margin-top:14px">根拠は<a href="../../../kenichi-listing-audit/">リスティング改善調査</a>と<a href="../../../kenichi-archive/">統合アーカイブ</a>。</p>
 </div>
@@ -291,9 +294,9 @@ body.share-mode .share-ico{display:none}
 <p class="lead">宿題2「つなぐ」の参考です。3件とも、宿と体験を<b class="mark">同じ名前・同じ自社ページ</b>で見せています。違いは、どちらが入口で、予約までどう閉じているかです。</p>
 <div class="tblwrap"><table>
 <tr><th>参考</th><th>入口</th><th>つなぎ方</th><th>予約の閉じ方</th><th>けんいちさんが盗むところ</th></tr>
-<tr><td><b>1 <a href="https://satoyama-experience.com/magazine/category/events/" target="_blank" rel="noopener">SATOYAMA EXPERIENCE ↗</a></b><small>飛騨古川・高山</small></td><td>体験ツアー（2010年〜）</td><td>2020年に宿（SATOYAMA STAY）を足し、「泊まる場所と、やることが1か所」と明言。宿泊者だけの体験も用意</td><td>自社ページでツアーも宿も予約。宿泊を含む旅程だけ、オーダーメイド手配も受ける</td><td><b>一番近い完成形。</b>体験の実績を入口に、宿を「拠点」として足す順番と、宿泊者限定メニュー</td></tr>
-<tr><td><b>2 <a href="https://tokyosakeexperience.com/" target="_blank" rel="noopener">Tokyo Sake House ↗</a></b><small>東京・沢井</small></td><td>酒蔵ツアー（Airbnb体験★4.99・500件）</td><td>「泊まる。巡る。」の2枚看板を1ページに並べ、1日目のツアー→チェックイン→サウナとBBQ、というモデルプランで組み合わせを見せる</td><td>予約自体は宿もツアーもAirbnbで別々。自社ページは「組み合わせの提案」まで</td><td><b>見せ方の手本。</b>別々に売っているものでも、モデルプラン1本で「セットで買う理由」が作れる</td></tr>
-<tr><td><b>3 <a href="https://bp-shinagawashuku.com/" target="_blank" rel="noopener">品川宿ゲストハウス＆ツアーズ ↗</a></b><small>東京・品川宿</small></td><td>宿（ゲストハウス）</td><td>名前自体に「＆ツアーズ」。宿のページの中に、まち歩きツアー（1時間・3,000円）や朝の座禅（宿泊者価格1,500円）を並べる</td><td>宿の予約が中心で、ツアー開催日はInstagramで告知する形</td><td><b>宿側からの足し方。</b>宿泊者価格と、短い体験を宿の滞在に差し込む置き方。ただし日程告知がSNS頼みなのは弱点</td></tr>
+<tr><td><b>1 <a href="https://satoyama-experience.com/magazine/category/events/" target="_blank" rel="noopener">SATOYAMA EXPERIENCE ↗</a></b><small>飛騨古川・高山</small></td><td data-label="入口">体験ツアー（2010年〜）</td><td data-label="つなぎ方">2020年に宿（SATOYAMA STAY）を足し、「泊まる場所と、やることが1か所」と明言。宿泊者だけの体験も用意</td><td data-label="予約の閉じ方">自社ページでツアーも宿も予約。宿泊を含む旅程だけ、オーダーメイド手配も受ける</td><td data-label="けんいちさんが盗むところ"><b>一番近い完成形。</b>体験の実績を入口に、宿を「拠点」として足す順番と、宿泊者限定メニュー</td></tr>
+<tr><td><b>2 <a href="https://tokyosakeexperience.com/" target="_blank" rel="noopener">Tokyo Sake House ↗</a></b><small>東京・沢井</small></td><td data-label="入口">酒蔵ツアー（Airbnb体験★4.99・500件）</td><td data-label="つなぎ方">「泊まる。巡る。」の2枚看板を1ページに並べ、1日目のツアー→チェックイン→サウナとBBQ、というモデルプランで組み合わせを見せる</td><td data-label="予約の閉じ方">予約自体は宿もツアーもAirbnbで別々。自社ページは「組み合わせの提案」まで</td><td data-label="けんいちさんが盗むところ"><b>見せ方の手本。</b>別々に売っているものでも、モデルプラン1本で「セットで買う理由」が作れる</td></tr>
+<tr><td><b>3 <a href="https://bp-shinagawashuku.com/" target="_blank" rel="noopener">品川宿ゲストハウス＆ツアーズ ↗</a></b><small>東京・品川宿</small></td><td data-label="入口">宿（ゲストハウス）</td><td data-label="つなぎ方">名前自体に「＆ツアーズ」。宿のページの中に、まち歩きツアー（1時間・3,000円）や朝の座禅（宿泊者価格1,500円）を並べる</td><td data-label="予約の閉じ方">宿の予約が中心で、ツアー開催日はInstagramで告知する形</td><td data-label="けんいちさんが盗むところ"><b>宿側からの足し方。</b>宿泊者価格と、短い体験を宿の滞在に差し込む置き方。ただし日程告知がSNS頼みなのは弱点</td></tr>
 </table></div>
 <div class="grid">
 <div class="mini"><a href="https://satoyama-experience.com/magazine/category/events/" target="_blank" rel="noopener"><img class="ref-thumb" src="../../ref-satoyama-20261213.jpg" alt="SATOYAMA EXPERIENCE（飛騨古川の町並み）"></a><h3>1 体験→宿の完成形</h3><p>SATOYAMA EXPERIENCE。ツアーの信頼を入口に宿を拠点化し、宿泊者だけの体験で「泊まる理由」も作っています。</p><p><a href="https://satoyama-experience.com/magazine/category/events/" target="_blank" rel="noopener">公式ページを見る ↗</a></p></div>
