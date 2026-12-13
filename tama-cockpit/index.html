@@ -12,6 +12,13 @@
 header{background:#111;color:#fff;padding:26px 20px 20px}.k{color:#ff5a4e;font-weight:900;letter-spacing:.18em;font-size:12px}
 h1{margin:6px 0 4px;font-size:clamp(30px,7vw,46px);line-height:1.05;white-space:nowrap}header p{margin:0;color:#d8d8d8;font-size:14px;line-height:1.6}
 .rule{height:5px;background:#d92323;width:72px;margin:14px 0}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#222;border:1px solid #444;border-radius:10px;padding:8px 12px;font-size:13px}.stat b{font-size:19px;color:#fff}
+.hero-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.refresh{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#d92323;color:#fff;border:2px solid #fff;border-radius:999px;padding:13px 22px;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 0 0 2px #d92323;min-height:52px}
+.refresh:active{transform:translateY(1px)}.refresh:disabled{opacity:.65;cursor:wait}
+.refresh .ico{display:inline-block;font-size:21px;line-height:1}.refresh.loading .ico{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.refresh-note{font-size:12px;color:#aaa;line-height:1.55;max-width:430px}
+@media(max-width:640px){.refresh{width:100%}.refresh-note{width:100%}}
 .bar{position:sticky;top:0;z-index:20;background:#f1efea;border-bottom:2px solid #161616;padding:10px 14px;display:flex;gap:8px;overflow-x:auto;align-items:center}
 .chip{flex:0 0 auto;border:2px solid #161616;background:#fff;border-radius:999px;padding:7px 14px;font-weight:900;font-size:14px;cursor:pointer}
 .chip.on{background:#d92323;color:#fff;border-color:#d92323}.bar input{flex:1 0 130px;border:2px solid #161616;border-radius:999px;padding:8px 14px;font-size:14px;background:#fff}
@@ -40,7 +47,8 @@ footer b{color:#d92323}.empty{text-align:center;color:#666;padding:40px 0;font-w
 <header><div class="k">TAMA COCKPIT ・ 案2インボックス型</div><h1>俺の玉コックピット</h1>
 <p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。選択肢をタップすると答えが下に出るので、コピーしてチャットに貼るだけ。</p>
 <div class="rule"></div><div class="stats" id="stats"></div>
-<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 15:12 JST ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<div class="hero-actions"><button class="refresh" id="refreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="refreshLabel">最新状態に更新する</span></button><span class="refresh-note">公開済みの最新版を、キャッシュを切って開き直す。それでも古いときはチャットで「俺の玉」と送ってやぁん。</span></div>
+<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 15:16 JST ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
 <div class="bar" id="bar"></div>
 <main id="main"></main>
 <div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてやぁん</div><button id="copyBtn" disabled>答えをコピー</button></div>
@@ -162,4 +170,12 @@ try{await navigator.clipboard.writeText(selected);document.getElementById("copyB
 catch(e){document.getElementById("answerTxt").textContent=selected+"（長押しでコピーしてやぁん）"}
 setTimeout(()=>document.getElementById("copyBtn").textContent="答えをコピー",1800)};
 render();
+document.getElementById("refreshBtn").onclick=()=>{
+const btn=document.getElementById("refreshBtn");
+btn.disabled=true;btn.classList.add("loading");
+document.getElementById("refreshLabel").textContent="最新版を開いている…";
+const url=new URL(location.href);
+url.searchParams.set("v",Date.now().toString());
+location.replace(url.toString());
+};
 </script></body></html>
