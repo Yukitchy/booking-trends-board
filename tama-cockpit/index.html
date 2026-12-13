@@ -85,7 +85,7 @@ footer b{color:#d92323}.empty{text-align:center;color:#666;padding:40px 0;font-w
 .sw-card .opts{grid-template-columns:1fr}.sw-card .opt{padding:14px;font-size:15px;border-radius:14px}
 .sw-card .opt.sel{background:#137333;color:#fff;border-color:#137333;outline:none}
 .sw-card .opt.sel .tag{color:#ffe45c}
-.sw-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.sw-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 .sw-nav button{border:2px solid #161616;background:#fff;border-radius:14px;padding:10px 4px;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit;min-height:52px}
 .sw-nav button.on{background:#161616;color:#fff}.sw-nav b{display:block;font-size:17px;line-height:1.2}
 .sw-done{background:#fff;border:2px solid #137333;border-radius:18px;padding:28px 18px;text-align:center;box-shadow:4px 4px 0 #137333}
@@ -233,11 +233,11 @@ footer{border-color:#f0d860;background:#fffbe8}
  main{padding:4px 12px 40px}
 }
 @media(max-width:1023px){.bar .side-resume,.bar .side-refresh{display:none!important}}
-/* スマホ下固定メニュー: 今日/全部/今週/済み のタブ。対応開始バーは選択時だけその上に出る */
+/* スマホ下固定メニュー: 今日/全部/今週/実行中/済み のタブ。決定済みは全部に入れず実行中へ。対応開始バーは選択時だけその上に出る */
 .bnav{display:none}
 @media(max-width:720px){
  .bar{display:none!important}
- .bnav{position:fixed;left:0;right:0;bottom:0;z-index:31;display:grid;grid-template-columns:repeat(4,1fr);height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fffffff5;border-top:1.5px solid #f5c400;backdrop-filter:blur(8px)}
+ .bnav{position:fixed;left:0;right:0;bottom:0;z-index:31;display:grid;grid-template-columns:repeat(5,1fr);height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fffffff5;border-top:1.5px solid #f5c400;backdrop-filter:blur(8px)}
  .bnav button{border:0;background:transparent;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#52627a;font-size:11px;font-weight:900;padding:4px 0 2px}
  .bnav .bnav-ico{font-size:19px;line-height:1.15}
  .bnav .bnav-count{font-size:10px;font-weight:900;color:#7c8aa0;line-height:1}
@@ -289,10 +289,10 @@ input,textarea,select{font-size:16px!important}
 <div class="bar" id="bar"></div>
 <section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
-<nav class="bnav" aria-label="メニュー"><button type="button" data-bnav="today"><span class="bnav-ico" aria-hidden="true">●</span><span>今日</span><span class="bnav-count" data-count-for="today"></span></button><button type="button" data-bnav="all"><span class="bnav-ico" aria-hidden="true">☰</span><span>全部</span><span class="bnav-count" data-count-for="all"></span></button><button type="button" data-bnav="week"><span class="bnav-ico" aria-hidden="true">◷</span><span>今週</span><span class="bnav-count" data-count-for="week"></span></button><button type="button" data-bnav="done"><span class="bnav-ico" aria-hidden="true">✓</span><span>済み</span><span class="bnav-count" data-count-for="done"></span></button></nav>
+<nav class="bnav" aria-label="メニュー"><button type="button" data-bnav="today"><span class="bnav-ico" aria-hidden="true">●</span><span>今日</span><span class="bnav-count" data-count-for="today"></span></button><button type="button" data-bnav="all"><span class="bnav-ico" aria-hidden="true">☰</span><span>全部</span><span class="bnav-count" data-count-for="all"></span></button><button type="button" data-bnav="week"><span class="bnav-ico" aria-hidden="true">◷</span><span>今週</span><span class="bnav-count" data-count-for="week"></span></button><button type="button" data-bnav="running"><span class="bnav-ico" aria-hidden="true">▶</span><span>実行中</span><span class="bnav-count" data-count-for="running"></span></button><button type="button" data-bnav="done"><span class="bnav-ico" aria-hidden="true">✓</span><span>済み</span><span class="bnav-count" data-count-for="done"></span></button></nav>
 <div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてください</div><button id="startBtn" disabled>対応開始</button></div>
 <script>
-const LANES=[["today","今日決める"],["tomorrow","明日まで"],["week","今週中"],["any","いつでも"],["done","済み"]];
+const LANES=[["today","今日決める"],["tomorrow","明日まで"],["week","今週中"],["any","いつでも"],["running","実行中"],["done","済み"]];
 const ITEMS=[
 {id:1,lane:"done",due:"今日19:00",dueSub:"リベ新橋オフィス",title:"ケンイチさん今日の使い方",decision:"青黄案1・時間割なし・上部プロフィール欄で本番適用済み。19:00リベ新橋オフィス開始、終了後は新橋で夕飯（2026-12-13）",weight:"重さ 中",
 what:"第2回は<mark>19:00リベ新橋オフィス開始、終了後は新橋で夕飯</mark>に変更済み。だんどりーを目の前で使ってもらう流れで、実演セット・概要スライド・LP・リスティング改善調査まで準備済み。",
@@ -461,12 +461,13 @@ let filter="all",query="";
 let decided={},copiedDone={};
 try{decided=JSON.parse(localStorage.getItem("tama-decided")||"{}")}catch(e){decided={}}
 try{copiedDone=JSON.parse(localStorage.getItem("tama-copied-done")||"{}")}catch(e){copiedDone={}}
-ITEMS.forEach(i=>{if(i.lane==="done")delete decided[i.id]});localStorage.setItem("tama-decided",JSON.stringify(decided));
+ITEMS.forEach(i=>{if(i.lane==="done"||i.decision)delete decided[i.id]});localStorage.setItem("tama-decided",JSON.stringify(decided));
 let swipeIdx=0;
 const main=document.getElementById("main"),bar=document.getElementById("bar");
 function isCopied(i){return copiedDone[i.id]!==undefined}
-function effLane(i){return isCopied(i)?"done":i.lane}
-function answerLines(){return ITEMS.filter(i=>i.lane!=="done"&&!isCopied(i)&&decided[i.id]!==undefined).map(i=>{const sel=decided[i.id];
+/* 決定済み（decision付き）と対応開始済みは、判断待ちの全部/今日/今週には入れず「実行中」へ */
+function effLane(i){return isCopied(i)?"running":(i.decision&&i.lane!=="done"?"running":i.lane)}
+function answerLines(){return ITEMS.filter(i=>effLane(i)!=="done"&&effLane(i)!=="running"&&decided[i.id]!==undefined).map(i=>{const sel=decided[i.id];
 if(sel==="resolved")return `玉${i.id}「${i.title}」→ 解決済`;
 if(typeof sel==="string"&&sel.startsWith("other:"))return `玉${i.id}「${i.title}」→ その他：${sel.slice(6)}`;
 return `玉${i.id}「${i.title}」→ ${i.opts[sel][0]}`})}
@@ -474,7 +475,7 @@ function renderAnswer(){const lines=answerLines(),btn=document.getElementById("s
 document.getElementById("answerTxt").textContent=lines.length?`${lines.length}件選択済み\n`+lines.join("\n"):"選択肢をタップしてください";
 btn.disabled=!lines.length;btn.textContent=lines.length?`この${lines.length}件で対応開始`:"対応開始";document.body.classList.toggle("has-selection",lines.length>0)}
 function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone));renderStats();renderAnswer();renderMain();renderSwipe()}
-function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");const by={all:open.length};for(const [k] of LANES)by[k]=ITEMS.filter(i=>effLane(i)===k).length;return{...by,open:open.length,decided:answerLines().length}}
+function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done"&&effLane(i)!=="running");const by={all:open.length};for(const [k] of LANES)by[k]=ITEMS.filter(i=>effLane(i)===k).length;return{...by,open:open.length,decided:answerLines().length}}
 function renderStats(){const c=counts();bar.querySelectorAll(".chip-count").forEach(el=>{el.textContent=c[el.dataset.countFor]??0});document.querySelectorAll(".bnav-count").forEach(el=>{el.textContent=c[el.dataset.countFor]??0});document.querySelectorAll("[data-bnav]").forEach(b=>b.classList.toggle("on",b.dataset.bnav===filter))}
 function renderBar(){bar.innerHTML=`<h1 class="side-logo"><img class="brand-logo" src="logo-typo4-trim-20261213.png" alt="俺の玉"></h1><div class="side-actions"><button class="side-resume" id="sideResumeBtn" type="button" title="止まっている仕事を棚卸しして再開する（合言葉「再開！！」と同じ）"><span class="ico" aria-hidden="true">▶</span><span id="sideResumeLabel">再開！！</span></button><button class="side-refresh" id="sideRefreshBtn" type="button" title="最新状態に更新する" aria-label="最新状態に更新する"><span class="ico" aria-hidden="true">↻</span><span id="sideRefreshLabel">更新</span></button></div><input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}"><button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}"><span>${v}</span><span class="chip-count" data-count-for="${k}">${counts()[k]??0}</span></button>`).join("");
 bar.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
@@ -491,17 +492,17 @@ ${IMGS[i.id]?`<a class="shot" href="${IMGS[i.id][2]}" target="_blank" rel="noope
 <div class="hist">${i.hist.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join("")}</div>
 ${i.links.length?`<div class="links">${i.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}
 ${i.decision?`<div class="copied-note">✓ 決定：${i.decision}</div>`:""}
-${cp?`<div class="copied-note">✓ 対応開始済みとして移動した<br>${cp.answer}</div><button type="button" class="undo" data-undo="${i.id}">未決に戻す</button>`:""}
-${!cp&&i.lane!=="done"&&i.opts.length?`<div class="opts">${i.opts.map((o,idx)=>`<button class="opt ${o[2]?"rec":""} ${sel===idx?"sel":""}" data-id="${i.id}" data-idx="${idx}">${o[2]?'<span class="tag">推奨</span>':""}<b>${o[0]}</b>${o[1]||""}</button>`).join("")}</div>`:""}
-${!cp&&i.lane!=="done"&&i.opts.length?`<div class="other ${typeof sel==="string"&&sel.startsWith("other:")?"sel":""}"><input id="other-${i.id}" type="text" placeholder="その他（自由入力）" value="${typeof sel==="string"&&sel.startsWith("other:")?sel.slice(6).replace(/"/g,"&quot;"):""}"><button type="button" data-other="${i.id}">これで答える</button></div>`:""}
-${!cp&&i.lane!=="done"?`<div class="resolved-row"><button type="button" class="resolved ${sel==="resolved"?"on":""}" data-resolved="${i.id}">${sel==="resolved"?"✓ 解決済（タップで取り消し）":"解決済にする"}</button></div>`:""}
+${cp?`<div class="copied-note">✓ 対応開始済みとして「実行中」へ移動した<br>${cp.answer}</div><button type="button" class="undo" data-undo="${i.id}">未決に戻す</button>`:""}
+${!cp&&effLane(i)!=="done"&&effLane(i)!=="running"&&i.opts.length?`<div class="opts">${i.opts.map((o,idx)=>`<button class="opt ${o[2]?"rec":""} ${sel===idx?"sel":""}" data-id="${i.id}" data-idx="${idx}">${o[2]?'<span class="tag">推奨</span>':""}<b>${o[0]}</b>${o[1]||""}</button>`).join("")}</div>`:""}
+${!cp&&effLane(i)!=="done"&&effLane(i)!=="running"&&i.opts.length?`<div class="other ${typeof sel==="string"&&sel.startsWith("other:")?"sel":""}"><input id="other-${i.id}" type="text" placeholder="その他（自由入力）" value="${typeof sel==="string"&&sel.startsWith("other:")?sel.slice(6).replace(/"/g,"&quot;"):""}"><button type="button" data-other="${i.id}">これで答える</button></div>`:""}
+${!cp&&effLane(i)!=="done"&&effLane(i)!=="running"?`<div class="resolved-row"><button type="button" class="resolved ${sel==="resolved"?"on":""}" data-resolved="${i.id}">${sel==="resolved"?"✓ 解決済（タップで取り消し）":"解決済にする"}</button></div>`:""}
 ${i.weight?`<div class="weight">${i.weight}</div>`:""}</article>`}
 function renderMain(){let html="",shown=0;
-for(const [lane,label] of LANES){if(filter==="all"&&lane==="done")continue;if(filter!=="all"&&filter!==lane)continue;
+for(const [lane,label] of LANES){if(filter==="all"&&(lane==="done"||lane==="running"))continue;if(filter!=="all"&&filter!==lane)continue;
 const items=ITEMS.filter(i=>effLane(i)===lane&&(!query||JSON.stringify(i).includes(query)));
 if(!items.length)continue;shown+=items.length;
 html+=items.map(card).join("")}
-main.innerHTML=shown?html+`<footer><b>出し方の約束</b><br>「俺の玉」と言われたら、まず一次情報で精査して済んだものを外し、このページを最新化してからリンクを出す。チャットでは最優先の1件だけを、経緯とリンクと選択肢つきで出す。番号だけ・記号だけの玉は出さない。メール送信など取り消せないものは事前確認する。決まった玉は「済み」へ自動で移し、決まるまで繰り返し出す。</footer>`:(filter==="all"?'<div class="empty">判断待ちなし。済んだ玉は「済み」タブにあります。</div>':'<div class="empty">該当なし</div>');
+main.innerHTML=shown?html+`<footer><b>出し方の約束</b><br>「俺の玉」と言われたら、まず一次情報で精査して済んだものを外し、このページを最新化してからリンクを出す。チャットでは最優先の1件だけを、経緯とリンクと選択肢つきで出す。番号だけ・記号だけの玉は出さない。メール送信など取り消せないものは事前確認する。決まった玉は「実行中」へ自動で移し、終わったら「済み」へ。決まるまでは繰り返し出す。</footer>`:(filter==="all"?'<div class="empty">判断待ちなし。決まって動いている玉は「実行中」、済んだ玉は「済み」タブにあります。</div>':'<div class="empty">該当なし</div>');
 main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.id),idx=+b.dataset.idx;
 decided[item.id]=idx;saveDecided();
 document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
@@ -516,16 +517,16 @@ saveDecided();document.getElementById("card-"+item.id)?.scrollIntoView({block:"c
 main.querySelectorAll("[data-undo]").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.undo);const cp=copiedDone[item.id];delete copiedDone[item.id];if(cp&&cp.sel!==undefined)decided[item.id]=cp.sel;saveDecided()});
 /* 自由入力はEnterで確定しない（IME変換のEnterで誤確定するため）。確定は黄色い「これで答える」ボタンのクリックだけ */}
 function render(){renderStats();renderBar();renderMain();renderAnswer()}
-function swipeQueue(){return ITEMS.filter(i=>i.lane!=="done"&&!isCopied(i))}
+function swipeQueue(){return ITEMS.filter(i=>effLane(i)!=="done"&&effLane(i)!=="running")}
 function renderSwipe(){const el=document.getElementById("swipeApp");if(!el)return;
-const q=swipeQueue(),total=ITEMS.filter(i=>i.lane!=="done").length;
+const q=swipeQueue(),total=q.length;
 const settled=total-q.filter(i=>decided[i.id]===undefined).length;
 const remain=q.filter(i=>decided[i.id]===undefined).length;
 swipeIdx=Math.max(0,Math.min(swipeIdx,q.length-1));
-const nav=`<div class="sw-nav"><button type="button" class="on" data-sw="decide"><b>●</b>決める</button><button type="button" data-sw="list"><b>☰</b>一覧</button><button type="button" data-sw="done"><b>✓</b>済み ${counts().done}</button></div>`;
-if(!q.length){el.innerHTML=`<div class="sw-head"><b>俺の玉</b><span>判断待ち 0件</span></div><div class="sw-progress"><i style="width:100%"></i></div><div class="sw-done"><b>全部さばけました</b><p>対応を開始した玉は「済み」へ自動で移してある。<br>戻したいものは済み一覧から未決に戻せる。</p><button type="button" data-sw="done">済みを見る</button></div>${nav}`;bindSwipeNav(el);return}
+const nav=`<div class="sw-nav"><button type="button" class="on" data-sw="decide"><b>●</b>決める</button><button type="button" data-sw="list"><b>☰</b>一覧</button><button type="button" data-sw="running"><b>▶</b>実行中 ${counts().running}</button><button type="button" data-sw="done"><b>✓</b>済み ${counts().done}</button></div>`;
+if(!q.length){el.innerHTML=`<div class="sw-head"><b>俺の玉</b><span>判断待ち 0件</span></div><div class="sw-progress"><i style="width:100%"></i></div><div class="sw-done"><b>全部さばけました</b><p>決定して対応を開始した玉は「実行中」へ自動で移してある。<br>戻したいものは実行中一覧から未決に戻せる。</p><button type="button" data-sw="running">実行中を見る</button></div>${nav}`;bindSwipeNav(el);return}
 const i=q[swipeIdx],sel=decided[i.id];
-el.innerHTML=`<div class="sw-head"><b>あと${remain}件</b><span>${LANES.find(l=>l[0]===i.lane)[1]} · ${swipeIdx+1}/${q.length}枚目</span></div>
+el.innerHTML=`<div class="sw-head"><b>あと${remain}件</b><span>${LANES.find(l=>l[0]===effLane(i))[1]} · ${swipeIdx+1}/${q.length}枚目</span></div>
 <div class="sw-progress"><i style="width:${total?settled/total*100:0}%"></i></div>
 <div class="sw-pager"><button type="button" data-pg="-1" ${swipeIdx===0?"disabled":""}>‹ 前</button><span>選ぶと次へ進む · 左右スワイプでも送れる</span><button type="button" data-pg="1" ${swipeIdx>=q.length-1?"disabled":""}>あとで ›</button></div>
 <article class="sw-card" id="swCard"><div class="top"><div class="num">${i.id}</div><h2>${i.title}</h2>${dueCols(i)}</div>
@@ -559,10 +560,10 @@ cardEl.style.transform="";
 if(dx<-60&&swipeIdx<q.length-1){swipeIdx++;renderSwipe()}else if(dx>60&&swipeIdx>0){swipeIdx--;renderSwipe()}},{passive:true})}
 function bindSwipeNav(el){el.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{
 if(b.dataset.sw==="decide"){document.body.classList.remove("mode-list");renderSwipe()}
-else{document.body.classList.add("mode-list");filter=b.dataset.sw==="done"?"done":"all";render();
+else{document.body.classList.add("mode-list");filter=b.dataset.sw==="done"?"done":b.dataset.sw==="running"?"running":"all";render();
 window.scrollTo({top:0,behavior:"smooth"})}})}
-function moveSelectedToDone(){const now=new Date().toISOString();let n=0;
-ITEMS.filter(i=>i.lane!=="done"&&!isCopied(i)&&decided[i.id]!==undefined).forEach(i=>{
+function moveSelectedToRunning(){const now=new Date().toISOString();let n=0;
+ITEMS.filter(i=>effLane(i)!=="done"&&effLane(i)!=="running"&&decided[i.id]!==undefined).forEach(i=>{
 const sel=decided[i.id];
 const answer=sel==="resolved"?`玉${i.id}「${i.title}」→ 解決済`
 :typeof sel==="string"&&sel.startsWith("other:")?`玉${i.id}「${i.title}」→ その他：${sel.slice(6)}`
@@ -583,7 +584,7 @@ let copied=false;try{await navigator.clipboard.writeText(lines.join("\n"));copie
 btn.disabled=false;btn.textContent=`この${lines.length}件で対応開始`;
 txt.textContent="受付に届きませんでした。Tailscaleがつながっているか確認して、もう一度押してください。"+(copied?"念のため決定文はコピーしておきました。":"");document.body.classList.add("show-answer");
 return}
-moveSelectedToDone();
+moveSelectedToRunning();
 btn.disabled=true;btn.textContent=`${lines.length}件 対応開始`;
 txt.textContent=`${lines.length}件、対応を開始しました。30秒以内に拾って動き出します。結果はチャットにリンク付きで出します。`;document.body.classList.add("show-answer");
 setTimeout(()=>{document.body.classList.remove("show-answer");renderAnswer()},4000)};
