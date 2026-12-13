@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:type" content="article"><meta property="og:title" content="ユウキのAI相談室｜けんいちさん・ちほりさん">
-<meta property="og:description" content="相手をタブで切り替えて、現在地・抱えている問題・前回を見るページ。けんいちさんとちほりさん（toaru）。">
+<meta property="og:type" content="article"><meta property="og:title" content="ユウキのAI相談室">
+<meta property="og:description" content="現在地・抱えている問題・前回を見るページ。本人用リンクは相手ごとに分かれています。">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/kenichi-today-5/">
-<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/kenichi-today-5/og-yuuki-ai-consult-20261213.jpg">
-<title>ユウキのAI相談室｜けんいちさん・ちほりさん</title><style>
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/kenichi-today-5/og-neutral-20261213.jpg">
+<title>ユウキのAI相談室</title><style>
 *{box-sizing:border-box}body{margin:0;background:#eef6ff;color:#161616;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75}
 a{color:#2563eb}
 .layout{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1120px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 0 2px #bfdbfe}
@@ -481,7 +481,7 @@ body.share-mode .share-ico{display:none}
   function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toast.classList.remove('show');},2200); }
   document.querySelectorAll('.share-ico').forEach(function(shareBtn){ shareBtn.addEventListener('click',function(e){
     e.stopPropagation();
-    var url=location.origin+location.pathname+'?share='+currentPerson+'-'+shareTokens[currentPerson];
+    var base=location.pathname.replace(/index\.html$/,''); var url=location.origin+base+'share/'+currentPerson+'-'+shareTokens[currentPerson]+'/';
     function done(){ showToast(shareNames[currentPerson]+'の本人用リンクをコピーした'); }
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done,function(){ window.prompt('本人用リンク',url); });
     else window.prompt('本人用リンク',url);
@@ -489,8 +489,8 @@ body.share-mode .share-ico{display:none}
   var shareParam=new URLSearchParams(location.search).get('share')||'';
   var shareMatch=shareParam.match(/^(kenichi|chihori)-([0-9a-f]+)$/);
   if(shareMatch&&shareTokens[shareMatch[1]]===shareMatch[2]){
-    document.body.classList.add('share-mode');
-    showPerson(shareMatch[1],null,false);
+    var basePath=location.pathname.replace(/index\.html$/,'');
+    location.replace(basePath+'share/'+shareMatch[1]+'-'+shareMatch[2]+'/'+location.hash);
   }
   function routeFromHash(){
     var hash=location.hash;
