@@ -2,63 +2,52 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wi-Fiスポット安定順位 2026.12.13</title>
 <meta property="og:title" content="Wi-Fiスポット安定順位 2026.12.13">
-<meta property="og:description" content="m2とminiで全スポットを試した実測。miniはMLOで下り平均1,139Mbps。">
-<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/wifi-spots-20261213/og-20261213.jpg">
+<meta property="og:description" content="1スポット1枚のカードで比べる実測順位。本命はMLO下り平均1,139Mbps、2位ADDress2、3位CanalPalace2_6G。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/wifi-spots-20261213/og-20261213b.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/wifi-spots-20261213/">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f8fafc;color:#0f172a;line-height:1.65}
-main{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f6f8fb;color:#0f172a;line-height:1.65}
+main{max-width:980px;margin:0 auto;padding:28px 16px 60px}
 h1{font-size:clamp(26px,5vw,42px);line-height:1.2;margin:6px 0 10px;white-space:nowrap}
 @media(max-width:560px){h1{font-size:24px}}
 .eyebrow{color:#2563eb;font-weight:800;letter-spacing:.12em;font-size:13px}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 24px rgba(15,23,42,.05)}
-.alert{border-color:#fecaca;background:#fff7f7}.alert b{color:#dc2626}
+.lead{max-width:800px}
 mark{background:#fef08a;padding:0 4px;border-radius:4px}
-.bar{display:grid;grid-template-columns:170px 1fr 92px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
-.track{height:18px;background:#e2e8f0;border-radius:99px;overflow:hidden}.fill{height:100%;background:#2563eb;border-radius:99px}
-.fill.weak{background:#ef4444}.fill.mid{background:#f59e0b}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
-th{background:#eff6ff}.num{text-align:right;font-variant-numeric:tabular-nums}
-.rank{font-size:20px;font-weight:900;color:#2563eb}
+.alert{background:#fff7f7;border:1px solid #fecaca;border-radius:18px;padding:16px 20px;margin:16px 0}
+.alert b{color:#dc2626}
+h2{font-size:clamp(19px,3.4vw,26px);margin:26px 0 6px;white-space:nowrap}
+.why{color:#475569;font-size:14px;margin:0 0 16px}
+/* 案5 スポットカード */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.spot{border:1px solid #e2e8f0;border-radius:18px;padding:16px;background:linear-gradient(180deg,#fff,#f8fbff);box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.spot.first{border:2px solid #f59e0b}
+.spot.weak{opacity:.75}
+.spot .rk{font-size:12px;font-weight:900;color:#2563eb;letter-spacing:.1em}
+.spot.first .rk{color:#b45309}
+.spot .nm{font-weight:900;font-size:17px;word-break:break-all}
+.spot .big{font-size:42px;font-weight:900;line-height:1.1}
+.spot .big small{font-size:14px;color:#64748b}
+.spot .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#475569;border-top:1px dashed #e2e8f0;padding:5px 0}
+.spot .row b{color:#0f172a;text-align:right}
+.spot .detail{font-size:12px;color:#64748b;border-top:1px dashed #e2e8f0;padding:6px 0 0}
+.spot .verdict{font-size:13px;font-weight:800;margin-top:8px}
+.bars{display:inline-flex;align-items:flex-end;gap:2px;height:16px;vertical-align:-2px}
+.bars i{width:4px;background:#2563eb;border-radius:1px;display:block}
+.bars i.off{background:#e2e8f0}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 24px rgba(15,23,42,.05)}
 .small{color:#64748b;font-size:13px}code{background:#f1f5f9;padding:1px 6px;border-radius:6px}
 </style></head><body><main>
 <div class="eyebrow">WIFI SPOTS · 2026.12.13 16:00–16:48 実測</div>
 <h1>Wi-Fiスポット安定順位</h1>
-<p>結論は <mark>Canalpalace2_MLO が本命</mark>。miniは弱いCanalShare（-74dBm）に張り付いていたのをMLOへ移したら、ping平均 <b>23.0ms → 4.5ms</b>、networkQuality下り平均 <b>1,139Mbps</b> になった。保存済みになったADDress2・CanalPalace2_6G・CanalPalace2_1・CanalPalace2も各3回測り、<mark>2位はADDress2（下り平均856Mbps・ping平均2.9ms）、3位はCanalPalace2_6G（下り平均789Mbps・ping平均3.3ms）</mark>だった。</p>
+<p class="lead">結論は <mark>Canalpalace2_MLO が本命</mark>。miniは弱いCanalShare（-74dBm）に張り付いていたのをMLOへ移したら、ping平均 <b>23.0ms → 4.5ms</b>、networkQuality下り平均 <b>1,139Mbps</b> になった。保存済みになったADDress2・CanalPalace2_6G・CanalPalace2_1・CanalPalace2も各3回測り、<mark>2位はADDress2（下り平均856Mbps・ping平均2.9ms）、3位はCanalPalace2_6G（下り平均789Mbps・ping平均3.3ms）</mark>だった。カードの並びがそのまま有事の切替順やぁん。</p>
 
-<div class="card alert"><b>m2はADDress2へ手動接続済み（16:34画面確認）。</b> ただしSSH到達はまだ戻っていない。mini側は保存済みスポットを巡回測定してMLO接続へ復帰済み。巡回ログはm2内 <code>~/wifi-autoswitch/m2-cycle.log</code>、mini追加測定は <code>~/wifi-autoswitch/measure3.log</code> と <code>~/wifi-autoswitch/measure6g.log</code>。</div>
+<div class="alert"><b>m2はADDress2へ手動接続済み（16:34画面確認）。</b> ただしSSH到達はまだ戻っていない。mini側は保存済みスポットを巡回測定してMLO接続へ復帰済み。巡回ログはm2内 <code>~/wifi-autoswitch/m2-cycle.log</code>、mini追加測定は <code>~/wifi-autoswitch/measure3.log</code> と <code>~/wifi-autoswitch/measure6g.log</code>。</div>
 
-<div class="card"><h2>安定順位</h2>
-<table><tr><th>順位</th><th>スポット</th><th>根拠</th><th>判定</th></tr>
-<tr><td class="rank">1</td><td><b>Canalpalace2_MLO</b></td><td>mini実測 -46dBm、ping平均4.5ms、下り平均1,139Mbps・上り平均651Mbps（各3回）</td><td>本命。両機の最優先に固定</td></tr>
-<tr><td class="rank">2</td><td><b>ADDress2</b></td><td>mini接続 -46dBm・tx2401Mbps、ping平均2.9ms、下り平均856Mbps・上り平均708Mbps（各3回）</td><td>保存済み。有事の第2候補</td></tr>
-<tr><td class="rank">3</td><td><b>CanalPalace2_6G</b></td><td>mini接続 -40dBm・tx286Mbps、ping平均3.3ms、下り平均789Mbps・上り平均536Mbps（各3回）</td><td>保存済み。第3候補</td></tr>
-<tr><td class="rank">4</td><td><b>CanalPalace2_1</b></td><td>mini接続 -46dBm・tx1080Mbps、ping平均6.2ms、下り平均766Mbps・上り平均735Mbps（各3回）</td><td>保存済み。第4候補</td></tr>
-<tr><td class="rank">5</td><td><b>CanalPalace2</b></td><td>mini接続 -46dBm・tx286Mbps、ping平均8.6ms、下り平均682Mbps・上り平均730Mbps（各3回）</td><td>保存済み。第5候補</td></tr>
-<tr><td class="rank">6</td><td><b>CanalShare</b></td><td>mini接続可だが-74dBm、ping平均23.0ms・最大307ms、下り約122Mbps</td><td>弱い。優先順位から外す</td></tr>
-<tr><td class="rank">7</td><td><b>CanalPalace3系</b></td><td>-72〜-84dBmと弱く、保存パスワードも無し</td><td>使わない</td></tr></table></div>
+<h2>スポットカード（切替順）</h2>
+<p class="why">1スポット1枚、大きな数字＋電波バー。速度はmini・networkQuality各3回平均。スマホで縦に眺めるのに一番向く形（見せ方5案の案5を採用）。</p>
+<div class="cards" id="cards"></div>
 
-<div class="card"><h2>電波の強さ（miniスキャン）</h2>
-<div class="bar"><span>CanalPalace2_1</span><div class="track"><div class="fill" style="width:96%"></div></div><span class="num">-31 dBm</span></div>
-<div class="bar"><span>CanalPalace2</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="num">-37 dBm</span></div>
-<div class="bar"><span>Canalpalace2_MLO</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="num">-37 dBm</span></div>
-<div class="bar"><span>ADDress2</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="num">-37 dBm</span></div>
-<div class="bar"><span>CanalPalace2_6G</span><div class="track"><div class="fill" style="width:80%"></div></div><span class="num">-43 dBm</span></div>
-<div class="bar"><span>CanalShare</span><div class="track"><div class="fill weak" style="width:34%"></div></div><span class="num">-68 dBm</span></div>
-<div class="bar"><span>CanalPalace3</span><div class="track"><div class="fill weak" style="width:28%"></div></div><span class="num">-72 dBm</span></div>
-<p class="small">接続中の実測はMLO -46dBm（5GHz）。スキャン値は帯域ごとの最強値。</p></div>
-
-<div class="card"><h2>速度3回平均（networkQuality）</h2>
-<table><tr><th>機体・スポット</th><th class="num">下り平均</th><th class="num">上り平均</th><th>内訳</th></tr>
-<tr><td>mini · MLO</td><td class="num"><b>1,139 Mbps</b></td><td class="num"><b>651 Mbps</b></td><td>下り 1,208 / 1,194 / 1,014、上り 536 / 659 / 758</td></tr>
-<tr><td>mini · ADDress2</td><td class="num"><b>856 Mbps</b></td><td class="num"><b>708 Mbps</b></td><td>下り 880 / 836 / 852、上り 596 / 790 / 738</td></tr>
-<tr><td>mini · CanalPalace2_6G</td><td class="num"><b>789 Mbps</b></td><td class="num">536 Mbps</td><td>下り 940 / 598 / 828、上り 464 / 634 / 509</td></tr>
-<tr><td>mini · CanalPalace2_1</td><td class="num">766 Mbps</td><td class="num">735 Mbps</td><td>下り 749 / 802 / 746、上り 801 / 741 / 663</td></tr>
-<tr><td>mini · CanalPalace2</td><td class="num">682 Mbps</td><td class="num">730 Mbps</td><td>下り 604 / 603 / 839、上り 779 / 699 / 711</td></tr>
-<tr><td>m2 · 巡回前</td><td class="num">233 Mbps</td><td class="num">392 Mbps</td><td>1回のみ。2回目でSSH切断のため平均なし</td></tr>
-<tr><td>mini · CanalShare</td><td class="num">約122 Mbps</td><td class="num">—</td><td>curl 10MB×3回平均15.3MB/s。networkQualityは完走せず</td></tr></table></div>
-
-<div class="card"><h2>自動切替の仕様</h2>
+<div class="panel"><h2 style="margin-top:0">自動切替の仕様</h2>
 <p>macOSのCLIから直接つなぐ方法（<code>networksetup -setairportnetwork</code>、CoreWLAN associate）は、位置情報許可の壁で <code>-3900</code> エラーになり両機とも不可だった。効いたのは <mark>優先ネットワークリストを書き換えてWi-Fi電源を再投入し、自動接続に選ばせる</mark> 方法。</p>
 <ol>
 <li>5分ごとに電波（RSSI）とpingを測る</li>
@@ -68,5 +57,32 @@ th{background:#eff6ff}.num{text-align:right;font-variant-numeric:tabular-nums}
 <li>つながらなければ前のスポットへ戻し、ログを残す</li>
 </ol>
 <p class="small">前提は各スポットのパスワードがその機体に保存済みであること。miniはMLO・ADDress2・CanalPalace2_1・CanalPalace2・CanalPalace2_6Gまで保存済みになった。MLOはWPA3系のためWPA2指定で再登録するとつながらない（m2巡回事故の原因）。自動化は安全側（切替は1日1回まで、失敗時は即戻す）で組み直す。</p></div>
-<p class="small">測定ログ：mini <code>~/wifi-autoswitch/mini-cycle.log</code> / <code>nq.log</code>、m2 <code>~/wifi-autoswitch/m2-cycle.log</code>。スクリプト正本はVM側 <code>~/workspace/wifi-autoswitch/</code>。</p>
-</main></body></html>
+<p class="small">測定ログ：mini <code>~/wifi-autoswitch/mini-cycle.log</code> / <code>nq.log</code>、m2 <code>~/wifi-autoswitch/m2-cycle.log</code>。スクリプト正本はVM側 <code>~/workspace/wifi-autoswitch/</code>。m2巡回前は1回のみ下り233Mbps・上り392Mbps（2回目でSSH切断のため平均なし）。</p>
+</main>
+<script>
+var DATA=[
+ {nm:"Canalpalace2_MLO",down:1139,up:651,ping:4.5,dbm:-46,rank:1,verdict:"本命。両機の最優先に固定",detail:"下り 1,208 / 1,194 / 1,014、上り 536 / 659 / 758"},
+ {nm:"ADDress2",down:856,up:708,ping:2.9,dbm:-46,rank:2,verdict:"保存済み。有事の第2候補",detail:"下り 880 / 836 / 852、上り 596 / 790 / 738 · tx2401Mbps"},
+ {nm:"CanalPalace2_6G",down:789,up:536,ping:3.3,dbm:-40,rank:3,verdict:"保存済み。第3候補",detail:"下り 940 / 598 / 828、上り 464 / 634 / 509 · tx286Mbps"},
+ {nm:"CanalPalace2_1",down:766,up:735,ping:6.2,dbm:-46,rank:4,verdict:"保存済み。第4候補",detail:"下り 749 / 802 / 746、上り 801 / 741 / 663 · tx1080Mbps"},
+ {nm:"CanalPalace2",down:682,up:730,ping:8.6,dbm:-46,rank:5,verdict:"保存済み。第5候補",detail:"下り 604 / 603 / 839、上り 779 / 699 / 711 · tx286Mbps"},
+ {nm:"CanalShare",down:122,up:null,ping:23.0,dbm:-74,rank:6,verdict:"弱い。優先順位から外す",detail:"curl 10MB×3回平均15.3MB/s。ping最大307ms"},
+ {nm:"CanalPalace3系",down:null,up:null,ping:null,dbm:-72,rank:7,verdict:"使わない",detail:"-72〜-84dBmと弱く、保存パスワードも無し"}
+];
+function fmt(n){return n==null?"—":n.toLocaleString("ja-JP")}
+function bars(dbm){
+ var n=dbm>=-50?4:(dbm>=-60?3:(dbm>=-70?2:1)),h="";
+ for(var i=1;i<=4;i++)h+='<i class="'+(i<=n?"":"off")+'" style="height:'+(4+i*3)+'px"></i>';
+ return '<span class="bars">'+h+'</span>';
+}
+document.getElementById("cards").innerHTML=DATA.map(function(d){
+ return '<div class="spot'+(d.rank===1?" first":"")+(d.rank>=6?" weak":"")+'"><div class="rk">第'+d.rank+'候補'+(d.rank===1?" · 本命":"")+'</div>'
+ +'<div class="nm">'+d.nm+'</div>'
+ +'<div class="big">'+(d.down==null?"—":fmt(d.down))+' <small>Mbps 下り</small></div>'
+ +'<div class="row"><span>上り</span><b>'+(d.up==null?"未測定":fmt(d.up)+" Mbps")+'</b></div>'
+ +'<div class="row"><span>反応 ping</span><b>'+(d.ping==null?"未測定":d.ping+" ms")+'</b></div>'
+ +'<div class="row"><span>電波</span><b>'+bars(d.dbm)+' '+d.dbm+' dBm</b></div>'
+ +'<div class="detail">3回内訳：'+d.detail+'</div>'
+ +'<div class="verdict">'+d.verdict+'</div></div>';
+}).join("");
+</script></body></html>
