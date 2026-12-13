@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>玉コックピット PC配置リデザイン5案</title>
+<meta property="og:title" content="玉コックピット PC配置リデザイン5案">
+<meta property="og:description" content="PC版のもっさりを解消する配置5案。左サイドバー、2カラム、カンバン、テーブル、フォーカス。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tama-cockpit-pc-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tama-cockpit-pc-5/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23d92323'/></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f1efea;color:#161616}
+header{background:#111;color:#fff;padding:28px 24px}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.k{color:#ff5a4e;font-weight:900;letter-spacing:.18em;font-size:12px}h1{margin:6px 0;font-size:clamp(28px,5vw,44px);white-space:nowrap}
+header p{color:#ccc;line-height:1.7;margin:0}.rule{height:5px;background:#d92323;width:72px;margin:14px 0}
+section{padding:28px 0 8px}.plan{background:#fff;border:2px solid #161616;border-radius:18px;padding:20px;margin:0 0 26px;box-shadow:6px 6px 0 #161616}
+.plan h2{margin:0 0 6px;font-size:24px}.tag{display:inline-block;background:#d92323;color:#fff;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;vertical-align:3px;margin-left:8px}
+.desc{line-height:1.7;color:#333;margin:0 0 14px}.desc b{background:#ffe58a;padding:0 4px}
+.mock{border:2px solid #161616;border-radius:12px;overflow:hidden;background:#faf9f6;font-size:13px}
+.bar{background:#161616;color:#fff;padding:8px 12px;display:flex;gap:14px;align-items:center;font-weight:800}
+.bar .sp{flex:1}.pill{border:1.5px solid #161616;border-radius:999px;padding:3px 10px;background:#fff;font-weight:700;white-space:nowrap}
+.pill.on{background:#d92323;color:#fff;border-color:#d92323}.red{color:#d92323;font-weight:900}
+.row{display:flex}.side{width:230px;border-right:2px solid #161616;padding:10px;background:#f1efea}
+.item{padding:9px 10px;border-radius:10px;margin-bottom:6px;background:#fff;border:1.5px solid #ddd;line-height:1.45}
+.item.on{border-color:#161616;box-shadow:3px 3px 0 #161616}.item small{color:#777}
+.main{flex:1;padding:16px;min-width:0}.main h3{margin:0 0 6px;font-size:19px}
+.hist{background:#f7f3e8;border-left:4px solid #d92323;padding:10px 12px;line-height:1.7;margin:10px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.opt{border:2px solid #161616;border-radius:12px;padding:12px;background:#fff;cursor:pointer;text-align:left;font:inherit;line-height:1.5}
+.opt.rec{background:#161616;color:#fff}.opt.sel{outline:3px solid #d92323;outline-offset:2px}
+.other{display:flex;gap:8px;margin-top:10px}.other input{flex:1;border:2px dashed #999;border-radius:10px;padding:11px;font:inherit;background:#fffdf4;min-width:0}
+.other button,.done{border:2px solid #161616;border-radius:10px;padding:10px 16px;font:inherit;font-weight:900;cursor:pointer;background:#ffd84d}
+.done{background:#e7f6ec;margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}.card{border:2px solid #161616;border-radius:14px;padding:14px;background:#fff}
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px}.lane{background:#f1efea;border-radius:12px;padding:10px}.lane h4{margin:2px 0 10px}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+.focus{display:grid;grid-template-columns:1fr 250px}.queue{border-left:2px solid #161616;padding:12px;background:#f1efea}
+table.cmp{background:#fff;border:2px solid #161616;border-radius:14px;overflow:hidden}
+footer{padding:10px 0 60px;color:#555;line-height:1.7}
+@media(max-width:760px){.row,.focus{flex-direction:column;display:flex}.side,.queue{width:auto;border:0}.grid2,.kanban,.opts{grid-template-columns:1fr}h1{white-space:normal}}
+</style></head><body>
+<header><div class="wrap"><div class="k">TAMA COCKPIT · PC REDESIGN</div>
+<h1>PC配置リデザイン5案</h1><div class="rule"></div>
+<p>今のPC版はスマホ用の縦積みをそのまま広げた形で、余白が大きく一覧性が低い。PCの横幅を使う配置に組み替える5案。各案の選択肢と「その他（自由入力）」は実際に押せる。</p></div></header>
+<div class="wrap">
+
+<section><div class="plan"><h2>1 左サイドバー＋詳細<span class="tag">推奨</span></h2>
+<p class="desc">左に玉リストを常時表示し、右で1件を詳しく読む。<b>スクロールせず全体と詳細を同時に見られる</b>、メールアプリ型。件数が増えても崩れない。</p>
+<div class="mock"><div class="bar">俺の玉コックピット <span class="pill on">今日6</span><span class="pill">明日2</span><span class="pill">今週3</span><span class="sp"></span><span>最新状態に更新</span></div>
+<div class="row"><div class="side">
+<div class="item on"><b>1 ケンイチさん今日150分</b><br><small>今日18:00 · 重さ大</small></div>
+<div class="item"><b>3 Fabien返信</b><br><small>今日中 · 下書き済み</small></div>
+<div class="item"><b>4 Google広告未払い</b><br><small>25,116円 · 回答待ち</small></div>
+<div class="item"><b>7 楽天ブックス抽選10件</b><br><small class="red">12/14 9:59締切</small></div></div>
+<div class="main"><h3>1 ケンイチさん今日150分の使い方</h3>今日18:00〜20:30の第2回で、<b>何をやるか</b>を決める話。
+<div class="hist">依頼：彼のレベルに合わせて今日やることを5案<br>対応：5案ページとだんどりー実演セットを公開<br>今：実演中心で進めるか決めるだけ</div>
+<div class="opts"><button class="opt rec">推奨：だんどりー実演中心<br>必要なセットを渡して目の前で実演</button>
+<button class="opt">宿題確認から入る<br>前回3宿題の進み具合を先に見る</button></div>
+<div class="other"><input placeholder="その他（自由入力）"><button>これで答える</button></div>
+<button class="done">解決済にする</button></div></div></div></div>
+
+<div class="plan"><h2>2 コンパクトバー＋2カラムグリッド</h2>
+<p class="desc">ヘッダーを1行に圧縮し、カードを2列に並べる。<b>今の形に一番近く、移行が楽</b>。ただしカードが長いと左右の高さがずれる。</p>
+<div class="mock"><div class="bar">俺の玉 <span class="pill on">全部</span><span class="pill">今日</span><span class="pill">明日まで</span><span class="sp"></span><span>検索</span></div>
+<div class="grid2">
+<div class="card"><b>1 ケンイチさん今日150分</b> <span class="red">今日18:00</span><div class="hist">実演セット公開済み。進め方を決めるだけ。</div>
+<div class="opts"><button class="opt rec">実演中心</button><button class="opt">宿題確認から</button></div>
+<div class="other"><input placeholder="その他（自由入力）"><button>答える</button></div></div>
+<div class="card"><b>7 楽天ブックス抽選10件</b> <span class="red">12/14 9:59</span><div class="hist">申し込みはまだ。GOか見送りかだけ。</div>
+<div class="opts"><button class="opt rec">申し込む</button><button class="opt">見送る</button></div>
+<div class="other"><input placeholder="その他（自由入力）"><button>答える</button></div></div>
+</div></div></div>
+
+<div class="plan"><h2>3 期限カンバン横並び</h2>
+<p class="desc">今日・明日まで・今週中・いつでもを横レーンに。<b>期限の全体像が一目で分かる</b>。詳細はカードを押して開く前提。</p>
+<div class="mock"><div class="bar">俺の玉コックピット<span class="sp"></span><span>最新状態に更新</span></div>
+<div class="kanban">
+<div class="lane"><h4>今日決める 6</h4><div class="item on"><b>1 ケンイチ150分</b><br><small>18:00開始</small></div><div class="item"><b>3 Fabien返信</b></div><div class="item"><b>4 Google広告</b></div></div>
+<div class="lane"><h4>明日まで 2</h4><div class="item"><b>7 楽天抽選10件</b><br><small class="red">9:59締切</small></div><div class="item"><b>8 Meta制限再確認</b></div></div>
+<div class="lane"><h4>今週中 3</h4><div class="item"><b>9 Moonlight確認</b><br><small>12/18期限</small></div><div class="item"><b>10 つあろぐ重複</b></div></div>
+<div class="lane"><h4>いつでも 5</h4><div class="item"><b>13 SnapToMuse6</b></div><div class="item"><b>14 Echoケーブル</b></div></div>
+</div><div style="padding:0 12px 12px"><div class="other"><input placeholder="その他（自由入力）— 選択中カードへの答え"><button>これで答える</button></div></div></div></div>
+
+<div class="plan"><h2>4 テーブル一覧＋右詳細</h2>
+<p class="desc">全件を1行ずつの表にして、選んだ1件だけ右に詳細。<b>16件全部が1画面に収まる密度</b>。経緯は開くまで見えないのが弱点。</p>
+<div class="mock"><div class="bar">俺の玉 16件<span class="sp"></span><span>検索 · 最新状態に更新</span></div>
+<div class="row"><div class="main" style="padding:0"><table>
+<tr><th>#</th><th>玉</th><th>期限</th><th>重さ</th></tr>
+<tr><td>1</td><td><b>ケンイチさん今日150分</b></td><td class="red">今日18:00</td><td>大</td></tr>
+<tr><td>3</td><td>Fabien返信</td><td>今日中</td><td>小</td></tr>
+<tr><td>4</td><td>Google広告未払い25,116円</td><td>回答待ち</td><td>中</td></tr>
+<tr><td>7</td><td>楽天ブックス抽選10件</td><td class="red">12/14 9:59</td><td>小</td></tr>
+<tr><td>9</td><td>Moonlight実機確認</td><td>12/18</td><td>中</td></tr></table></div>
+<div class="side" style="border:0;border-left:2px solid #161616;width:300px"><b>1 ケンイチさん今日150分</b>
+<div class="hist">実演セット公開済み</div>
+<div class="opts" style="grid-template-columns:1fr"><button class="opt rec">実演中心</button><button class="opt">宿題確認から</button></div>
+<div class="other"><input placeholder="その他（自由入力）"><button>答える</button></div></div></div></div></div>
+
+<div class="plan"><h2>5 フォーカス1件＋右キュー</h2>
+<p class="desc">真ん中に最優先1件だけ大きく、右に次の順番。<b>決めることに集中できる</b>。一覧を眺めたいときは不向き。</p>
+<div class="mock"><div class="bar">今日決める 6件中 1件目<span class="sp"></span><span>最新状態に更新</span></div>
+<div class="focus"><div class="main"><h3>1 ケンイチさん今日150分の使い方</h3>
+今日18:00〜20:30。だんどりー実演セットと改善調査は公開済み。
+<div class="hist">依頼：今日やることを彼のレベルに合わせて<br>対応：5案・実演セット・LP・スライド公開<br>今：進め方を決めるだけ</div>
+<div class="opts"><button class="opt rec">推奨：実演中心<br>セットを渡して目の前で実演</button>
+<button class="opt">改善点レビュー中心<br>リスティングの数字の食い違いから</button></div>
+<div class="other"><input placeholder="その他（自由入力）"><button>これで答える</button></div>
+<button class="done">解決済にする</button></div>
+<div class="queue"><b>次に待っている玉</b><div class="item">3 Fabien返信</div><div class="item">4 Google広告未払い</div><div class="item">5 生徒カルテ実名公開</div><div class="item">7 楽天抽選 <span class="red">明日9:59</span></div></div>
+</div></div></div>
+
+<h2>比べ表</h2>
+<table class="cmp"><tr><th>案</th><th>一覧性</th><th>詳細の読みやすさ</th><th>向いている使い方</th></tr>
+<tr><td><b>1 左サイドバー＋詳細</b></td><td>高</td><td>高</td><td>普段の常用（推奨）</td></tr>
+<tr><td>2 2カラムグリッド</td><td>中</td><td>中</td><td>今の形から最小変更</td></tr>
+<tr><td>3 期限カンバン</td><td>高</td><td>低（開く前提）</td><td>期限の全体像把握</td></tr>
+<tr><td>4 テーブル＋右詳細</td><td>最高</td><td>中</td><td>件数が増えたとき</td></tr>
+<tr><td>5 フォーカス1件</td><td>低</td><td>最高</td><td>1件ずつ決め切る</td></tr></table>
+</section>
+<footer>推奨は案1。左リストで全体を見ながら右で決められ、スマホ版（下固定タブ＋1件集中）と役割分担もきれいに分かれる。番号で選んでもらったら、その配置で本番コックピットを組み替える。</footer>
+</div>
+<script>
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{b.closest('.mock').querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
+document.querySelectorAll('.other button').forEach(b=>b.onclick=()=>{const i=b.parentElement.querySelector('input');if(i.value.trim())b.textContent='答え：'+i.value.trim()});
+</script></body></html>
