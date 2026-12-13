@@ -270,17 +270,17 @@ links:[],opts:[["様子見","loadが低い間は触らない",1],["再起動す�
 {id:106,lane:"done",due:"終了",dueSub:"",title:"せばすちゃん候補A/Bは無視",what:"引用返信の対象が特定できず、ユウキ判断でこの玉は終了。",hist:[["決定","無視してよい"]],links:[],opts:[]}
 ];
 const IMGS={
-1:["../kenichi-today-5/og-20261213b.jpg","今日やること5案","https://yukitchy.github.io/booking-trends-board/kenichi-today-5/"],
-2:["../kenichi-archive/og-20261213b.jpg","ケンイチ統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],
+1:["../kenichi-today-5/og-20261213.jpg","今日やること5案","https://yukitchy.github.io/booking-trends-board/kenichi-today-5/"],
+2:["../kenichi-archive/og-20261213.jpg","ケンイチ統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],
 5:["../student-portal-karte/og.jpg","生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"],
 6:["../student-portal-weekfit-5/og.jpg","週カレンダー全体表示5案","https://yukitchy.github.io/booking-trends-board/student-portal-weekfit-5/"],
 9:["../moonlight-check-914/og.jpg","Moonlightチェックリスト","https://yukitchy.github.io/booking-trends-board/moonlight-check-914/"],
-11:["../why-hire-preview/og-20261213b.jpg","why-hireプレビュー","https://yukitchy.github.io/booking-trends-board/why-hire-preview/"],
+11:["../why-hire-preview/og-20261213.jpg","why-hireプレビュー","https://yukitchy.github.io/booking-trends-board/why-hire-preview/"],
 12:["../tsuarogu-guestbook/og-tourlog-s3.png","つあろぐ","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/"],
 13:["../snap-to-muse/og.jpg","SnapToMuse","https://yukitchy.github.io/booking-trends-board/snap-to-muse/"],
 15:["../mental-yowayowa-neta-5-v2/og-5-v2.jpg","メンタル ネタボード5案v2","https://yukitchy.github.io/booking-trends-board/mental-yowayowa-neta-5-v2/"],
 103:["../tsuarogu-guestbook/og-tourlog-s3.png","メンタル読み物版","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/mental-1212.html"],
-104:["../kenichi-archive/og-20261213b.jpg","ケンイチ統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],
+104:["../kenichi-archive/og-20261213.jpg","ケンイチ統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],
 105:["../student-portal-karte/og.jpg","生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]
 };
 let filter="all",query="";
@@ -310,7 +310,7 @@ function card(i){const sel=decided[i.id];
 const cp=copiedDone[i.id];
 return `<article class="card ${cp||sel==="resolved"?"resolved-card":sel!==undefined?"decided":""}" id="card-${i.id}"><div class="top"><div class="num">${effLane(i)==="done"?"✓":i.id}</div><h2>${i.title}</h2><div class="due">${i.due}<small>${i.dueSub||""}</small></div></div>
 <p class="what">${i.what}</p>
-${IMGS[i.id]?`<a class="shot" href="${IMGS[i.id][2]}" target="_blank" rel="noopener"><figure class="shot" style="margin:0;border:0;border-radius:0"><img src="${IMGS[i.id][0]}" alt="${IMGS[i.id][1]}の画面" loading="lazy"><figcaption><span>${IMGS[i.id][1]}</span><span>開く ↗</span></figcaption></figure></a>`:""}
+${IMGS[i.id]?`<a class="shot" href="${IMGS[i.id][2]}" target="_blank" rel="noopener"><figure class="shot" style="margin:0;border:0;border-radius:0"><img src="${IMGS[i.id][0]}" alt="${IMGS[i.id][1]}の画面" loading="lazy" onerror="this.closest('a.shot').style.display='none'"><figcaption><span>${IMGS[i.id][1]}</span><span>開く ↗</span></figcaption></figure></a>`:""}
 <div class="hist">${i.hist.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join("")}</div>
 ${i.links.length?`<div class="links">${i.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}
 ${i.decision?`<div class="copied-note">✓ 決定：${i.decision}</div>`:""}
@@ -353,7 +353,7 @@ el.innerHTML=`<div class="sw-head"><b>あと${remain}件</b><span>${LANES.find(l
 <div class="sw-pager"><button type="button" data-pg="-1" ${swipeIdx===0?"disabled":""}>‹ 前</button><span>選ぶと次へ進む · 左右スワイプでも送れる</span><button type="button" data-pg="1" ${swipeIdx>=q.length-1?"disabled":""}>あとで ›</button></div>
 <article class="sw-card" id="swCard"><div class="top"><div class="num">${i.id}</div><h2>${i.title}</h2><div class="due">${i.due}<small>${i.dueSub||""}</small></div></div>
 <p class="what">${i.what}</p>
-${IMGS[i.id]?`<a class="shot" href="${IMGS[i.id][2]}" target="_blank" rel="noopener"><figure class="shot" style="margin:0;border:0;border-radius:0"><img src="${IMGS[i.id][0]}" alt="${IMGS[i.id][1]}の画面" loading="lazy"><figcaption><span>${IMGS[i.id][1]}</span><span>開く ↗</span></figcaption></figure></a>`:""}
+${IMGS[i.id]?`<a class="shot" href="${IMGS[i.id][2]}" target="_blank" rel="noopener"><figure class="shot" style="margin:0;border:0;border-radius:0"><img src="${IMGS[i.id][0]}" alt="${IMGS[i.id][1]}の画面" loading="lazy" onerror="this.closest('a.shot').style.display='none'"><figcaption><span>${IMGS[i.id][1]}</span><span>開く ↗</span></figcaption></figure></a>`:""}
 <details class="hist"><summary>経緯を見る</summary>${i.hist.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join("")}</details>
 ${i.links.length?`<div class="links">${i.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}
 <div class="opts">${i.opts.map((o,idx)=>`<button class="opt ${o[2]?"rec":""} ${sel===idx?"sel":""}" data-sw-opt="${idx}">${o[2]?'<span class="tag">推奨</span>':""}<b>${o[0]}</b>${o[1]||""}</button>`).join("")}</div>
