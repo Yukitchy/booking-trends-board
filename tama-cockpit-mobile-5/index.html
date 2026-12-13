@@ -1,95 +1,242 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>玉コックピット スマホ配置5案</title>
 <meta property="og:title" content="玉コックピット スマホ配置5案">
-<meta property="og:description" content="スマホでスッキリ決められる配置を5案で見比べるボード">
+<meta property="og:description" content="スマホでスッキリ決められる配置を5案で見比べるボード。案1〜3は実際にいじれる試作">
 <meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tama-cockpit-mobile-5/og.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tama-cockpit-mobile-5/">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#f1efea;color:#161616}
 a{color:#c8102e}header{background:#111;color:#fff;padding:28px 20px 24px}.wrap{max-width:1180px;margin:auto}
 .kicker{color:#ff5a5a;font-weight:900;letter-spacing:.14em;font-size:12px}h1{margin:8px 0;font-size:clamp(28px,5vw,46px);line-height:1.15;white-space:nowrap}
-@media(max-width:480px){h1{font-size:26px}}header p{margin:0;color:#ddd;line-height:1.7;max-width:760px}
+@media(max-width:480px){h1{font-size:26px}}header p{margin:0;color:#ddd;line-height:1.7;max-width:780px}
 .rec{margin-top:18px;background:#fff;color:#111;border-radius:14px;padding:14px 16px;line-height:1.7}.rec b{color:#c8102e}mark{background:#ffe45c;padding:0 3px}
-main{padding:22px 16px 48px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+main{padding:22px 16px 110px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px}
 .card{background:#fff;border:2px solid #111;border-radius:18px;padding:18px;box-shadow:5px 5px 0 #111}
 .num{display:inline-grid;place-items:center;width:34px;height:34px;background:#111;color:#fff;border-radius:9px;font-weight:900;margin-right:8px;vertical-align:middle}
 h2{font-size:20px;margin:0 0 6px}.tag{display:inline-block;background:#c8102e;color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px;vertical-align:middle}
-.lead{color:#444;line-height:1.65;margin:8px 0 14px;font-size:14px}.points{margin:14px 0 0;padding-left:18px;line-height:1.75;font-size:14px}
-.phone{width:min(300px,100%);height:560px;margin:auto;background:#f7f5ef;border:3px solid #111;border-radius:34px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:inset 0 0 0 2px #fff}
-.notch{height:22px;display:grid;place-items:center}.notch i{display:block;width:86px;height:16px;background:#111;border-radius:0 0 10px 10px}
-.phead{padding:8px 14px 10px}.phead small{color:#c8102e;font-weight:900;letter-spacing:.1em}.phead h3{margin:2px 0;font-size:21px}.phead p{margin:0;color:#666;font-size:11px}
-.chips{display:flex;gap:6px;padding:0 12px 10px;overflow:hidden}.chip{flex:none;border:1.5px solid #111;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800;background:#fff}.chip.on{background:#c8102e;color:#fff;border-color:#c8102e}
-.body{flex:1;overflow:hidden;padding:0 12px 12px}
-.tama{background:#fff;border:2px solid #111;border-radius:15px;padding:12px;margin-bottom:10px}.tama .when{float:right;color:#c8102e;font-weight:900;font-size:11px;text-align:right}
-.tama h4{margin:0 52px 6px 0;font-size:15px;line-height:1.35}.tama p{margin:0;color:#444;font-size:11.5px;line-height:1.55}
+.tag.try{background:#0a7a42}.lead{color:#444;line-height:1.65;margin:8px 0 14px;font-size:14px}.points{margin:14px 0 0;padding-left:18px;line-height:1.75;font-size:14px}
+.phone{width:min(320px,100%);height:660px;margin:auto;background:#f7f5ef;border:3px solid #111;border-radius:34px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:inset 0 0 0 2px #fff}
+.notch{height:22px;flex:none;display:grid;place-items:center}.notch i{display:block;width:86px;height:16px;background:#111;border-radius:0 0 10px 10px}
+.phead{padding:6px 14px 8px;flex:none}.phead small{color:#c8102e;font-weight:900;letter-spacing:.1em}.phead h3{margin:2px 0;font-size:21px}.phead p{margin:0;color:#666;font-size:11px}
+.body{flex:1;overflow-y:auto;padding:0 12px 12px;-webkit-overflow-scrolling:touch}
+.tama{background:#fff;border:2px solid #111;border-radius:15px;padding:12px;margin-bottom:10px}.tama.decided{outline:3px solid #0a7a42;outline-offset:-1px}
+.tama .when{float:right;color:#c8102e;font-weight:900;font-size:11px;text-align:right;line-height:1.4}
+.tama h4{margin:0 58px 6px 0;font-size:15px;line-height:1.35}.tama p{margin:0;color:#444;font-size:11.5px;line-height:1.55}
 .hist{background:#f3efe4;border-left:4px solid #c8102e;border-radius:8px;padding:8px;margin-top:9px;font-size:11px;line-height:1.55}
-.choices{display:grid;gap:7px;margin-top:10px}.choice{border:1.5px solid #111;background:#fff;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:800;text-align:left}.choice.hot{background:#111;color:#fff}
-.bottom{border-top:2px solid #111;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px 12px;text-align:center;font-size:10px;font-weight:800}.bottom b{display:block;font-size:17px;line-height:1.1}.bottom .on{color:#c8102e}
-.copybar{margin:0 12px 10px;background:#111;color:#fff;border-radius:12px;padding:11px 12px;font-size:11px;display:flex;justify-content:space-between;align-items:center}.copybar span{background:#fff;color:#111;border-radius:8px;padding:5px 9px;font-weight:900}
-.progress{height:6px;background:#ddd;border-radius:99px;margin:2px 14px 12px}.progress i{display:block;height:100%;width:38%;background:#c8102e;border-radius:99px}
-.bigchoice{margin:0 12px 10px;display:grid;gap:8px}.bigchoice button{border:2px solid #111;border-radius:14px;padding:14px;font-weight:900;font-size:14px;background:#fff}.bigchoice button:first-child{background:#c8102e;color:#fff;border-color:#c8102e}
-.row{display:flex;gap:9px;align-items:center;background:#fff;border:1.5px solid #111;border-radius:13px;padding:10px;margin-bottom:8px}.row .n{flex:none;width:28px;height:28px;border-radius:8px;background:#111;color:#fff;display:grid;place-items:center;font-weight:900}.row h4{margin:0;font-size:13px}.row p{margin:2px 0 0;color:#666;font-size:11px}.row .d{margin-left:auto;color:#c8102e;font-weight:900;font-size:11px;white-space:nowrap}
+.hist summary{cursor:pointer;font-weight:900}.hist b{display:inline-block;background:#111;color:#fff;border-radius:4px;padding:0 5px;margin-right:5px;font-size:10px}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.links a{border:1.5px solid #2456c8;color:#2456c8;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;text-decoration:none;background:#fff}
+.choices{display:grid;gap:7px;margin-top:10px}
+.choice{border:1.5px solid #111;background:#fff;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:800;text-align:left;cursor:pointer;font-family:inherit;line-height:1.45}
+.choice small{display:block;font-weight:600;color:#666;font-size:11px;margin-top:2px}
+.choice.hot{background:#111;color:#fff}.choice.hot small{color:#ccc}
+.choice.sel{background:#0a7a42!important;border-color:#0a7a42;color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px #0a7a42}
+.choice.sel small{color:#d8f3e3}.choice .rectag{color:#ff5a5a;font-size:10px;font-weight:900;margin-right:5px}
+.choice.sel .rectag{color:#ffe45c}
+.other{display:flex;gap:6px;margin-top:8px}
+.other input{flex:1;min-width:0;border:1.5px dashed #888;border-radius:10px;padding:9px 10px;font-size:12px;font-family:inherit;background:#fffdf4}
+.other button{flex:none;border:1.5px solid #111;background:#ffe45c;border-radius:10px;padding:0 11px;font-size:11.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.other.sel input{border:2px solid #0a7a42;background:#eaf7ef;font-weight:800}
+.resolved-row{margin-top:8px}
+.resolved{width:100%;border:1.5px solid #0a7a42;background:#fff;color:#0a7a42;border-radius:10px;padding:8px;font-size:12px;font-weight:900;cursor:pointer;font-family:inherit}
+.resolved.on{background:#0a7a42;color:#fff}
+.bottom{border-top:2px solid #111;background:#fff;display:grid;padding:6px 2px 12px;text-align:center;font-size:10px;font-weight:800;flex:none}
+.bottom button{border:0;background:none;font:inherit;color:#555;cursor:pointer;padding:2px 0}.bottom b{display:block;font-size:16px;line-height:1.15}
+.bottom .on{color:#c8102e}
+.copybar{margin:0 12px 8px;background:#111;color:#fff;border-radius:12px;padding:9px 11px;font-size:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
+.copybar button{background:#fff;color:#111;border:0;border-radius:8px;padding:6px 10px;font-weight:900;cursor:pointer;font-family:inherit;white-space:nowrap}
+.copybar button:disabled{opacity:.45}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+.pager button{border:1.5px solid #111;background:#fff;border-radius:999px;padding:6px 13px;font-weight:900;font-size:12px;cursor:pointer;font-family:inherit}
+.pager button:disabled{opacity:.35}.pager span{font-size:11.5px;font-weight:800;color:#555}
+.progress{height:6px;background:#ddd;border-radius:99px;margin:2px 14px 10px;flex:none}.progress i{display:block;height:100%;background:#c8102e;border-radius:99px;transition:width .25s}
+.bigchoice{display:grid;gap:8px;margin-top:10px}.bigchoice .choice{border-width:2px;border-radius:14px;padding:13px;font-size:14px}
+.row{display:flex;gap:9px;align-items:center;background:#fff;border:1.5px solid #111;border-radius:13px;padding:10px;margin-bottom:8px;width:100%;text-align:left;cursor:pointer;font-family:inherit}
+.row.decided{outline:3px solid #0a7a42;outline-offset:-1px}
+.row .n{flex:none;width:28px;height:28px;border-radius:8px;background:#111;color:#fff;display:grid;place-items:center;font-weight:900}
+.row h4{margin:0;font-size:13px;line-height:1.35}.row p{margin:2px 0 0;color:#666;font-size:11px}.row .d{margin-left:auto;color:#c8102e;font-weight:900;font-size:11px;white-space:nowrap;text-align:right}
+.row .chev{color:#999;font-weight:900}
 .lane{font-weight:900;font-size:12px;margin:12px 2px 8px}.lane span{background:#c8102e;color:#fff;border-radius:99px;padding:2px 7px;margin-left:5px}
+.search{width:100%;border:1.5px solid #111;border-radius:999px;padding:9px 13px;font-size:12.5px;font-family:inherit;margin-bottom:4px;background:#fff}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.stat{background:#111;color:#fff;border-radius:13px;padding:11px}.stat b{font-size:22px;display:block}.stat span{font-size:11px;color:#ccc}
-.acc{background:#fff;border:1.5px solid #111;border-radius:13px;padding:12px;margin-bottom:8px}.acc h4{margin:0;font-size:13px;display:flex;justify-content:space-between}.acc p{font-size:11.5px;color:#555;line-height:1.55}
-.sheetwrap{flex:1;position:relative;background:#e9e4d8;padding:12px}.dim{opacity:.45}.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:3px solid #111;border-radius:24px 24px 0 0;padding:10px 14px 16px;box-shadow:0 -8px 24px #0002}.grab{width:44px;height:5px;background:#bbb;border-radius:99px;margin:0 auto 10px}
+.acc{background:#fff;border:1.5px solid #111;border-radius:13px;padding:12px;margin-bottom:8px}.acc h4{margin:0;font-size:13px;display:flex;justify-content:space-between;gap:8px}.acc p{font-size:11.5px;color:#555;line-height:1.55}
+.sheetwrap{flex:1;position:relative;background:#e9e4d8;padding:12px;overflow:hidden}.dim{opacity:.45}.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:3px solid #111;border-radius:24px 24px 0 0;padding:10px 14px 16px;box-shadow:0 -8px 24px #0002;max-height:78%;overflow-y:auto}
+.grab{width:44px;height:5px;background:#bbb;border-radius:99px;margin:0 auto 10px}
 table{width:100%;border-collapse:collapse;background:#fff;margin-top:24px;font-size:14px}th,td{border:1px solid #ccc;padding:10px;text-align:left;line-height:1.55}th{background:#111;color:#fff}
-@media(max-width:640px){table{font-size:12px}th,td{padding:7px}.grid{grid-template-columns:1fr}}
+@media(max-width:640px){table{font-size:12px}th,td{padding:7px}.grid{grid-template-columns:1fr}.card{padding:14px}}
 footer{color:#666;font-size:13px;line-height:1.7;margin-top:18px}
+.answerbar{position:fixed;left:0;right:0;bottom:0;background:#111;color:#fff;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.answerbar .txt{flex:1;min-width:0;font-size:12px;line-height:1.5;white-space:pre-wrap;max-height:84px;overflow-y:auto}
+.answerbar button{flex:none;border:0;border-radius:10px;padding:11px 14px;font-weight:900;cursor:pointer;font-family:inherit;background:#c8102e;color:#fff}
+.answerbar button.ghost{background:#333;color:#ddd}.answerbar button:disabled{opacity:.45}
 </style></head><body>
 <header><div class="wrap"><div class="kicker">TAMA COCKPIT · MOBILE LAYOUT</div><h1>スマホ配置5案</h1>
 <p>今のコックピットは情報量が多いぶん、スマホでは縦に長くて決める場所が遠い。配置だけを変えて、<mark>片手で・迷わず・答えをコピー</mark>まで行ける形を5案で見比べる。</p>
-<div class="rec"><b>推奨は案1＋案3の組み合わせ。</b> 普段は案1の下固定タブで今日の玉だけに集中し、一覧を見たいときは案3の期限レーン縦リストへ切り替える。現行ページは <a href="../tama-cockpit/">俺の玉コックピット</a> こちら。</div></div></header>
+<div class="rec"><b>案1・2・3は実際にいじれる試作にした。</b>実物の玉16件入りで、選択肢タップ・<mark>全カードの「その他（自由入力）」</mark>・解決済ボタンまで動く。選んだ分は全部下に溜まって、<b>まとめてコピー</b>できる。試作内の選択はこのボード内だけに保存し、本番コックピットとは別。現行ページは <a href="../tama-cockpit/">俺の玉コックピット</a> こちら。</div></div></header>
 <main class="wrap"><div class="grid">
 
-<section class="card"><h2><span class="num">1</span>下固定タブ＋1件集中 <span class="tag">推奨</span></h2><p class="lead">期限タブを親指の届く下に固定し、本文は今決める1件だけを大きく出す。</p>
-<div class="phone"><div class="notch"><i></i></div><div class="phead"><small>今日決める · 1/6</small><h3>俺の玉</h3><p>最終更新 15:12 · 最新状態</p></div>
-<div class="body"><div class="tama"><div class="when">今日18:00<br>開始</div><h4>1 ケンイチさん今日150分の使い方</h4><p>第2回で<mark>何をやるか</mark>を決める話。5案を用意済み。</p><div class="hist"><b>依頼</b> 彼のレベルに合わせた今日のアイデア<br><b>対応</b> 5案ページを公開済み</div><div class="choices"><button class="choice hot">推奨ミックスで進める</button><button class="choice">実演を中心にする</button><button class="choice">集客を中心にする</button></div></div></div>
-<div class="copybar">選択肢をタップしてやぁん <span>答えをコピー</span></div>
-<div class="bottom"><div class="on"><b>●</b>今日 6</div><div><b>○</b>明日 2</div><div><b>○</b>今週 3</div><div><b>✓</b>済み 6</div></div></div>
-<ul class="points"><li>決めるボタンが常に下半分にある</li><li>検索と絞り込みは上部へ畳める</li><li>今の作りから一番移しやすい</li></ul></section>
+<section class="card"><h2><span class="num">1</span>下固定タブ＋1件集中 <span class="tag">推奨</span> <span class="tag try">いじれる</span></h2><p class="lead">期限タブを親指の届く下に固定し、本文は今決める1件だけを大きく出す。下タブ切替・前後送り・選択・その他入力・解決済まで試せる。</p>
+<div class="phone" id="phone1"></div>
+<ul class="points"><li>決めるボタンが常に下半分にある</li><li>期限タブで今日・明日・今週・いつでも・済みを切替</li><li>今の作りから一番移しやすい</li></ul></section>
 
-<section class="card"><h2><span class="num">2</span>スワイプカード型</h2><p class="lead">玉を1枚ずつめくって決める。残り件数が進捗バーで見える。</p>
-<div class="phone"><div class="notch"><i></i></div><div class="phead"><small>今日決める</small><h3>あと6件</h3><p>左右スワイプで前後の玉へ</p></div><div class="progress"><i></i></div>
-<div class="body"><div class="tama"><div class="when">明日09:59<br>締切</div><h4>楽天ブックス抽選10件に申し込むか</h4><p>締切が近い順に並べた玉。申し込むなら今日中に決める。</p><div class="hist"><b>経緯</b> 抽選コクピットで10件が締切間近<br><b>推奨</b> 欲しい本だけ申し込む</div></div></div>
-<div class="bigchoice"><button>申し込む</button><button>見送る</button><button>あとで決める</button></div>
-<div class="bottom"><div class="on"><b>●</b>決める</div><div><b>☰</b>一覧</div><div><b>⌕</b>検索</div><div><b>✓</b>済み</div></div></div>
+<section class="card"><h2><span class="num">2</span>スワイプカード型 <span class="tag try">いじれる</span></h2><p class="lead">玉を1枚ずつめくって決める。選択すると次へ進み、左右スワイプや「あとで」でも送れる。残り件数が進捗バーで見える。</p>
+<div class="phone" id="phone2"></div>
 <ul class="points"><li>1件に集中できて一番速く捌ける</li><li>全体を俯瞰するには一覧が別途要る</li><li>選択肢が多い玉では縦に伸びる</li></ul></section>
 
-<section class="card"><h2><span class="num">3</span>期限レーン縦リスト型</h2><p class="lead">期限ごとに区切った短い行だけを並べ、タップでその場に開く。</p>
-<div class="phone"><div class="notch"><i></i></div><div class="phead"><small>TAMA COCKPIT</small><h3>俺の玉</h3><p>判断待ち16件 · 最終更新15:12</p></div>
-<div class="body"><div class="lane">今日決める<span>6件</span></div>
-<div class="row"><div class="n">1</div><div><h4>ケンイチさん今日150分</h4><p>何をやるか決める</p></div><div class="d">18:00</div></div>
-<div class="row"><div class="n">2</div><div><h4>Fabienさんへ返信</h4><p>再撮影の提案へ返事</p></div><div class="d">今日</div></div>
-<div class="row"><div class="n">3</div><div><h4>Google広告の未払い</h4><p>25,116円の扱い</p></div><div class="d">今日</div></div>
-<div class="lane">明日まで<span>2件</span></div>
-<div class="row"><div class="n">7</div><div><h4>楽天ブックス抽選10件</h4><p>申し込むか決める</p></div><div class="d">09:59</div></div>
-<div class="row"><div class="n">8</div><div><h4>Meta制限の再確認</h4><p>審査ボタンが出るか</p></div><div class="d">11:16</div></div></div>
-<div class="bottom"><div class="on"><b>☰</b>一覧</div><div><b>●</b>今日</div><div><b>⌕</b>検索</div><div><b>✓</b>済み</div></div></div>
+<section class="card"><h2><span class="num">3</span>期限レーン縦リスト型 <span class="tag try">いじれる</span></h2><p class="lead">期限ごとに区切った短い行だけを並べ、タップでその場に開く。検索・下タブ絞り込み・開いたカードでの選択とその他入力まで試せる。</p>
+<div class="phone" id="phone3"></div>
 <ul class="points"><li>全体が一目で分かりスクロールが短い</li><li>詳細は開いた行の中だけに出す</li><li>案1と切り替え式にできる</li></ul></section>
 
 <section class="card"><h2><span class="num">4</span>サマリー＋アコーディオン型</h2><p class="lead">冒頭に件数だけを大きく出し、玉は折りたたんで必要な分だけ開く。</p>
-<div class="phone"><div class="notch"><i></i></div><div class="phead"><small>TAMA COCKPIT</small><h3>俺の玉</h3><p>「俺の玉」で最新化して開く</p></div>
-<div class="body"><div class="stats"><div class="stat"><b>6件</b><span>今日決める</span></div><div class="stat"><b>16件</b><span>判断待ち全部</span></div></div>
-<div class="acc"><h4>1 ケンイチさん今日150分 <span>−</span></h4><p>18:00開始。推奨は宿題確認→実演→決める、のミックス。</p><div class="choices"><button class="choice hot">推奨ミックス</button><button class="choice">実演中心</button></div></div>
-<div class="acc"><h4>2 Fabienさんへ返信 <span>＋</span></h4></div>
-<div class="acc"><h4>3 Google広告の未払い <span>＋</span></h4></div>
-<div class="acc"><h4>7 楽天ブックス抽選 <span>＋</span></h4></div></div>
-<div class="copybar">答えをコピー <span>コピー</span></div></div>
+<div class="phone" id="phone4"></div>
 <ul class="points"><li>冒頭がスッキリして状態がすぐ分かる</li><li>開く操作が1回増える</li><li>PC版と見た目を揃えやすい</li></ul></section>
 
 <section class="card"><h2><span class="num">5</span>下シート詳細型</h2><p class="lead">一覧は背景に残し、選んだ玉だけが下からせり上がって決められる。</p>
-<div class="phone"><div class="notch"><i></i></div><div class="phead"><small>TAMA COCKPIT</small><h3>俺の玉</h3><p>判断待ち16件</p></div>
-<div class="sheetwrap"><div class="dim"><div class="row"><div class="n">1</div><div><h4>ケンイチさん今日150分</h4><p>18:00開始</p></div></div><div class="row"><div class="n">2</div><div><h4>Fabienさんへ返信</h4><p>下書き作成済み</p></div></div><div class="row"><div class="n">3</div><div><h4>Google広告の未払い</h4><p>25,116円</p></div></div></div>
-<div class="sheet"><div class="grab"></div><h4 style="margin:0 0 6px;font-size:16px">1 ケンイチさん今日150分</h4><p style="margin:0;color:#555;font-size:12px;line-height:1.6">宿題確認30分→実演75分→決める30分の推奨ミックス。</p><div class="choices"><button class="choice hot">推奨ミックスで進める</button><button class="choice">別の案にする</button></div></div></div></div>
+<div class="phone" id="phone5"></div>
 <ul class="points"><li>一覧の文脈を失わず詳細に入れる</li><li>アプリらしい操作感になる</li><li>実装は5案の中で一番重い</li></ul></section>
 </div>
 
 <table><tr><th>案</th><th>向いている場面</th><th>弱み</th><th>作りやすさ</th></tr>
-<tr><td>1 下固定タブ＋1件集中</td><td>移動中に今日分だけ決める</td><td>全体はタブ切替が要る</td><td>易しい</td></tr>
-<tr><td>2 スワイプカード</td><td>まとめて一気に捌く</td><td>俯瞰しにくい</td><td>中</td></tr>
-<tr><td>3 期限レーン縦リスト</td><td>全体を把握して選ぶ</td><td>詳細を開く操作が要る</td><td>易しい</td></tr>
+<tr><td>1 下固定タブ＋1件集中（いじれる）</td><td>移動中に今日分だけ決める</td><td>全体はタブ切替が要る</td><td>易しい</td></tr>
+<tr><td>2 スワイプカード（いじれる）</td><td>まとめて一気に捌く</td><td>俯瞰しにくい</td><td>中</td></tr>
+<tr><td>3 期限レーン縦リスト（いじれる）</td><td>全体を把握して選ぶ</td><td>詳細を開く操作が要る</td><td>易しい</td></tr>
 <tr><td>4 サマリー＋アコーディオン</td><td>状態確認が中心の日</td><td>決めるまで遠い</td><td>易しい</td></tr>
 <tr><td>5 下シート詳細</td><td>一覧と詳細を行き来する</td><td>実装が重い</td><td>重い</td></tr></table>
-<footer>番号で選んでもらったら、その配置で玉コックピットのスマホ版を実装する。組み合わせ指定も可（例：1＋3）。</footer>
-</main></body></html>
+<footer>案1〜3を実際に触って比べて、番号で選んでやぁん。組み合わせ指定も可（例：1＋3）。どの案でも、全カードに「その他（自由入力）」と「解決済にする」を入れ、選んだ答えは全部まとめてコピーできる形にする。</footer>
+</main>
+<div class="answerbar"><div class="txt" id="answerTxt">選択肢をタップしてやぁん（案1〜3で試せる）</div><button class="ghost" id="clearBtn" disabled>消す</button><button id="copyBtn" disabled>全部コピー</button></div>
+<script>
+const LANES=[["today","今日"],["tomorrow","明日"],["week","今週"],["any","いつでも"],["done","済み"]];
+const LANE_LABEL={today:"今日決める",tomorrow:"明日まで",week:"今週中",any:"いつでも",done:"決まったもの"};
+const ITEMS=[{"id":1,"lane":"today","due":"今日18:00","dueSub":"コンサル開始","title":"ケンイチさん今日150分の使い方","weight":"重さ 中 ・ 選べば今日の進行が決まる","what":"今日18:00〜20:30の第2回で、<mark>何をやるか</mark>を決める話。彼のレベルに合わせた5案を用意した。","hist":[["依頼","彼のレベルに合わせて今日やるべきことのアイデアを5案"],["対応","5案の紹介ページを作成し公開した"],["今","案を選べば、その進行でスライドと実演を組む"]],"links":[["今日やること5案","https://yukitchy.github.io/booking-trends-board/kenichi-today-5/"],["統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],["今日のスライド","https://yukitchy.github.io/booking-trends-board/kenichi-consult2/"]],"opts":[["1 実演","動いている実物を見て盗んでもらう"],["2 宿題確認","前回の3宿題を閉じる",1],["3 自動化","返信下書きをその場で1本作る"],["4 集客","入口を1つ増やす"],["5 ロードマップ","90日の順番と期限を決める"],["迷ったら 2→1→5","宿題確認から実演、最後に90日の順番"]]},{"id":2,"lane":"today","due":"今日17時まで","dueSub":"会う前","title":"ケンイチさん統合アーカイブを渡すか","weight":"重さ 小 ・ 送信はGOが出てから","what":"まとめと各回アーカイブを統合したページが完成した。<mark>今日会う前に送るか、対面で見せるか</mark>の話。","hist":[["依頼","まとめと議事録を統合し、各回アーカイブを見せられる形に"],["対応","案5増量版とつあろぐ議事録を統合し、第1回・第2回のタイムライン化まで公開した"],["今","ケンイチさんへの送信はまだしていない"]],"links":[["統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],["まとめ案5増量版","https://yukitchy.github.io/booking-trends-board/kenichi-summary/"],["第1回議事録","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/kenichi-1115.html"]],"opts":[["対面で見せる","今日の場で開いて、その場で説明する",1],["会う前にLINEで送る","先に読んでもらってから始める"],["今日は渡さない","内容をもう少し磨いてから"]]},{"id":3,"lane":"today","due":"今日中","dueSub":"返信待ち","title":"Fabienさんへ再撮影の返信を送るか","weight":"重さ 小 ・ メール送信は事前確認","what":"Airbnb無料フォトシュートの再提案への返信。<mark>下書きは作成済みで未送信</mark>。","hist":[["経緯","今日の撮影はゲスト役が集まらず、昨夜ユウキが謝罪メールを送信済み"],["新着","今日14:07にFabienさんから「2人だけでもできる」と再提案"],["下書き","日程を確認して候補日を連絡する、という内容でGmail下書きを作成済み"]],"links":[],"opts":[["このまま送る","候補日は後で送る形"],["候補日を入れて送る","日程を決めてから送る",1],["保留","今は返さない"]]},{"id":4,"lane":"today","due":"停止中","dueSub":"要支払い","title":"Google広告 未払い25,116円","weight":"重さ 中 ・ 本人のブラウザでしか払えない","what":"広告アカウント257-249-3972の未払い残高25,116円でサービス停止中。<mark>Google広告がAIエージェントのアクセスを拒否</mark>したため、こちらでは請求確認も支払いもできない。","hist":[["経緯","12/10にサービス停止の通知。カード2枚とも金融機関不承認"],["対応","ログインまで進んだが、請求ページでAIアクセス拒否の表示"],["今","支払いはしていない。ユウキ本人のブラウザかアプリで開く必要がある"]],"links":[],"opts":[["自分で支払う","自分のブラウザで請求ページを開いて払う",1],["サポート回答を待つ","ケース9-7946000041735の回答待ち"],["後回し","広告は止めたまま"]]},{"id":5,"lane":"today","due":"早めに","dueSub":"実名公開中","title":"生徒カルテ 実名公開の扱い","weight":"重さ 中 ・ 公開ページに生徒34名の実名と日時","what":"生徒カルテにitalkiと自社予約の実データ127件・34名を入れた。便利だが<mark>公開ページなので誰でも見える</mark>。","hist":[["依頼","実際はもっといるはず。italkiと自社サイト予約の両方を入れて"],["対応","カレンダー実データで34名全員を反映し公開した"],["今","メールやMeetリンクは入れていないが、実名とレッスン日時は見える"]],"links":[["生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]],"opts":[["非公開化へ移す","認証付きの場所へ移して本格運用",1],["名前を伏せる","イニシャル等にして公開のまま"],["このまま","気にしない"]]},{"id":6,"lane":"today","due":"今日中","dueSub":"選べば実装","title":"週カレンダー スマホ全体表示の配置","weight":"重さ 小 ・ 5案とも実際に押せる","what":"週カレンダーをスマホ1画面で全体表示する配置の話。<mark>5案の見比べボードが公開済み</mark>。","hist":[["依頼","スマホで見た時に全体が映るよう配置を工夫して5案"],["対応","圧縮・空き折りたたみ・週ストリップ・アジェンダ・ズーム切替の5案を公開した"],["今","番号を選べば、その配置で生徒カルテへ実装する"]],"links":[["全体表示5案","https://yukitchy.github.io/booking-trends-board/student-portal-weekfit-5/"],["生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]],"opts":[["1 全体フィット圧縮型","7〜23時全部が映る。文字は小さい"],["2 空き折りたたみ型","レッスン帯だけ拡大"],["3 週ストリップ＋日詳細型","週は件数、日を開くと詳細"],["4 アジェンダ7行型","7日全部＋名前まで"],["5 フィット⇔ズーム型","既定は全体、ズームで詳細"],["推奨 1＋5","案1を既定に案5のズーム切替を付ける",1]]},{"id":7,"lane":"tomorrow","due":"12/14 9:59","dueSub":"締切","title":"楽天ブックス抽選10件に申し込むか","weight":"重さ 小 ・ 締切を過ぎると消える","what":"抽選コクピットで楽天ブックス10件が明日9:59締切。<mark>申し込みはまだしていない</mark>。","hist":[["経緯","定期収集で締切24時間前として上がった"],["対応","候補を抽選コクピットに整理した。応募は送信に当たるためGO待ち"],["今","申し込むか見送るかだけ決めれば進める"]],"links":[["抽選コクピット","https://yukitchy.github.io/booking-trends-board/card-lottery-cockpit/"]],"opts":[["申し込む","GO一言で進める",1],["見送る","今回の10件は流す"]]},{"id":8,"lane":"tomorrow","due":"12/14 11:16頃","dueSub":"再確認","title":"Meta広告制限の再確認","weight":"重さ 小 ・ 審査ボタンが出るか見る","what":"2020年からの広告制限が続いている。<mark>SMS二段階認証を追加して24時間後</mark>に、審査ボタンが出るか再確認する話。","hist":[["経緯","制限理由は二段階認証未使用だが、実際はオンという食い違い"],["対応","LETページは非公開化済み。SMSをバックアップ方法に追加した"],["今","審査ボタンはまだ無く、課金は発生していない"]],"links":[],"opts":[["明日再確認して報告","ボタンが出たら審査へ進む準備をする",1],["放置","テスト広告は当面なし"]]},{"id":9,"lane":"week","due":"12/18 9:04","dueSub":"プロファイル期限","title":"Moonlightの全ボタン実機確認","weight":"重さ 小 ・ 5分で終わる","what":"miniへのMoonlight接続は直ったが、<mark>スティックだけでなく全ボタンの確認</mark>が残っている。今日はXでB挙動・無操作で荒ぶる症状も出た。","hist":[["経緯","コントローラー修正は全ボタン確認してから完了、が約束"],["対応","コード側のX/B割り当ては正常と確認。ターボやリマップの疑いが残る"],["今","実機で全ボタンを1回ずつ押して確認すれば閉じる"]],"links":[["チェックリスト","https://yukitchy.github.io/booking-trends-board/moonlight-check-914/"]],"opts":[["今使っている間に確認","全ボタンを押して結果を伝える",1],["期限切れ後に再発行","その場で直す"]]},{"id":10,"lane":"week","due":"期限なし","dueSub":"公開許可待ち","title":"tour-photos push方式 A1かA2か","weight":"重さ 中 ・ 履歴の扱いが変わる","what":"未push211件の中に秘密情報1点と100MB超の動画5本（約2.17GB）があり、そのままではpushできない。<mark>A1/A2の詳説ページは作成済みだが公開待ち</mark>。","hist":[["依頼","A1とA2でどういうことをするのか詳しく説明するページを作って"],["対応","詳説ページを作成した。公開先へのpush許可が出るまで止めている"],["今","公開許可と、A1かA2かの選択が要る"]],"links":[],"opts":[["詳説ページを公開して読む","公開許可が出たらリンクを出す",1],["A1 履歴書き換え","211件の粒度を残して秘密と大容量を除く"],["A2 squash","現在の完成状態を1件にまとめる"],["何もしない","ローカルのまま"]]},{"id":11,"lane":"week","due":"期限なし","dueSub":"公開判断","title":"why-hire記事の公開判断","weight":"重さ 小","what":"見せ方は案3に決定し、机で作業している宣材写真へ差し替え済み。マーカーと参照リンクも増量した。<mark>本番公開するか</mark>の話。","hist":[["経緯","見せ方5案から案3を選択。顔ズーム写真は使わない指示"],["対応","案3で実装し、マーカー17か所と参照リンクカードを入れてプレビュー公開した"],["今","公開判断だけ残っている"]],"links":[["why-hireプレビュー","https://yukitchy.github.io/booking-trends-board/why-hire-preview/"],["見せ方5案","https://yukitchy.github.io/booking-trends-board/why-hire-layout-5/"]],"opts":[["このまま公開","プレビューを本番にする",1],["プレビューのまま","もう少し磨く"]]},{"id":12,"lane":"any","due":"期限なし","dueSub":"","title":"つあろぐ重複を統合するか","weight":"重さ 小","what":"12/12ヨシくん宅の同じ集まりが、メンタル記事と「昼食会と相談」カードの2件になっている。","hist":[["経緯","メンタル収録と昼食会が同じ日にあり、記事が2本できた"],["対応","前半が重なり、後半の昼食会・相談はカード側だけにあることを確認した"],["今","統合するか分けたままか"]],"links":[["メンタル記事","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/mental-1212.html"],["つあろぐ一覧","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/"]],"opts":[["分けたまま","収録と昼食会で分ける",1],["統合する","メンタル記事を正に後半を付け足す"]]},{"id":13,"lane":"any","due":"期限なし","dueSub":"実機操作","title":"SnapToMuse6の再インストール","weight":"重さ 小 ・ iPhone側の操作","what":"背面タップ2回で画面をMuseのチャット欄に入れて指示する仕組み。<mark>共有シート版6が正解</mark>で、入れ直し待ち。","hist":[["経緯","スクショ添付で写真フォルダが溜まる問題から始まった"],["対応","メール自動送信版7は指示できないため不採用。版6で実機確認済み"],["今","6の再導入と背面タップ割り当て直しが残っている"]],"links":[["SnapToMuse入口","https://yukitchy.github.io/booking-trends-board/snap-to-muse/"]],"opts":[["入口から6を入れる","背面タップ2回へ割り当てる",1],["今のまま","スクショ添付で続ける"]]},{"id":14,"lane":"any","due":"期限なし","dueSub":"家で確認","title":"Echo用ケーブルの動作確認","weight":"重さ 小","what":"Echo Show 5用に12V・DC丸プラグ外径4.0mm内径1.7mmのType-C→DCケーブルが正解と確認済み。","hist":[["経緯","電源仕様を調べて、合うケーブルを特定した"],["対応","候補はあきばお〜の500円ケーブル"],["今","家で実際に電源が入るかの確認が残っている"]],"links":[],"opts":[["挿して起動確認","入らなければ電源側を疑う",1],["後回し",""]]},{"id":15,"lane":"any","due":"期限なし","dueSub":"","title":"メンタル ネタボード5案の選択","weight":"重さ 小","what":"メンタルよわよわのネタボード見た目5案v2が選択待ち。","hist":[["経緯","ネタ帳の見せ方を5案で作り直した"],["対応","v2ボードを公開した"],["今","番号を選べばその形で実装する"]],"links":[["ネタボード5案v2","https://yukitchy.github.io/booking-trends-board/mental-yowayowa-neta-5-v2/"]],"opts":[["ボードを見て番号で選ぶ","リンク先で比べて決める",1],["今のままでよい",""]]},{"id":16,"lane":"any","due":"期限なし","dueSub":"ログイン不可","title":"Instagram uenotourの閉鎖","weight":"重さ 小 ・ ログインできればすぐ","what":"投稿0件・フォロワー31人のuenotourを閉じたいが、ログインできず止まっている。","hist":[["経緯","LETページは非公開化済み。uenotourも閉じる流れ"],["対応","保存ログインでも接続できず、切替候補にも出なかった"],["今","時間をおくか、uenotourでログインした状態を用意してもらうか"]],"links":[["uenotour","https://www.instagram.com/uenotour/"]],"opts":[["ログイン状態を用意する","用意できたら閉鎖を再開",1],["放置","当面そのまま"]]},{"id":101,"lane":"done","due":"12/13 21:00","dueSub":"実行予定","title":"今夜21時 X投稿を走らせる","what":"体験#154 Yumaさん回。読み物版は正リンクep152。Spotify実URLが取れなければ投稿しない設計。","hist":[["決定","走らせる"]],"links":[["読み物版ep152","https://bunko.yuukipodcast.com/tourguide/ep152/"]],"opts":[]},{"id":102,"lane":"done","due":"12/14 0:00","dueSub":"開始","title":"Duet残額は0時から使い切る","what":"失効12/14 6:00。一回限りジョブ登録済みで、残額実測してから追加投入する。","hist":[["決定","0時から使い切り開始"]],"links":[],"opts":[]},{"id":103,"lane":"done","due":"12/16・12/23","dueSub":"予約変更済み","title":"メンタル前編12/16・後編12/23","what":"Spotify予約を変更し、一覧でScheduled表示まで確認済み。","hist":[["決定","前倒し"],["対応","前編#12を12/16、後編#13を12/23へ変更完了"]],"links":[["読み物版","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/mental-1212.html"]],"opts":[]},{"id":104,"lane":"done","due":"完了","dueSub":"","title":"ケンイチまとめ案5＋統合アーカイブ","what":"案5増量版と統合アーカイブを公開済み。渡し方は玉2で決める。","hist":[["決定","案5、図とリンク増量"],["対応","統合アーカイブまで公開完了"]],"links":[["統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"]],"opts":[]},{"id":105,"lane":"done","due":"完了","dueSub":"","title":"生徒ポータル案2 生徒カルテ型","what":"スマホ下固定メニュー5案から案2を選択。実際にいじれる形で公開し、実データも反映済み。","hist":[["決定","2 生徒カルテ型"],["対応","インタラクティブ版と週カレンダーを公開"]],"links":[["生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]],"opts":[]},{"id":106,"lane":"done","due":"終了","dueSub":"","title":"せばすちゃん候補A/Bは無視","what":"引用返信の対象が特定できず、ユウキ判断でこの玉は終了。","hist":[["決定","無視してよい"]],"links":[],"opts":[]}];
+const OPEN=ITEMS.filter(i=>i.lane!=="done");
+let decided={};
+try{decided=JSON.parse(localStorage.getItem("tama-mobile5-decided")||"{}")}catch(e){decided={}}
+const s1={lane:"today",idx:0};
+const s2={idx:0};
+const s3={lane:"all",openId:1,q:""};
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const byId=id=>ITEMS.find(i=>i.id==id);
+function answerLines(){return ITEMS.filter(i=>decided[i.id]!==undefined).map(i=>{const sel=decided[i.id];
+if(sel==="resolved")return `玉${i.id}「${i.title}」→ 解決済`;
+if(typeof sel==="string"&&sel.startsWith("other:"))return `玉${i.id}「${i.title}」→ その他：${sel.slice(6)}`;
+return `玉${i.id}「${i.title}」→ ${i.opts[sel][0]}`})}
+function save(){try{localStorage.setItem("tama-mobile5-decided",JSON.stringify(decided))}catch(e){}renderAll()}
+function otherHTML(prefix,i){const sel=decided[i.id];const val=(typeof sel==="string"&&sel.startsWith("other:"))?sel.slice(6):"";
+return `<div class="other ${val?"sel":""}"><input id="${prefix}-other-${i.id}" type="text" placeholder="その他（自由入力）" value="${esc(val)}" aria-label="その他（自由入力）"><button type="button" data-other="${i.id}" data-prefix="${prefix}">これで答える</button></div>`}
+function choicesHTML(i,big){if(!i.opts.length)return"";
+return `<div class="${big?"bigchoice":"choices"}">${i.opts.map((o,idx)=>`<button type="button" class="choice ${o[2]?"hot":""} ${decided[i.id]===idx?"sel":""}" data-opt="${i.id}" data-idx="${idx}">${o[2]?'<span class="rectag">推奨</span>':""}${esc(o[0])}${o[1]?`<small>${esc(o[1])}</small>`:""}</button>`).join("")}</div>`}
+function resolvedHTML(i){if(i.lane==="done")return"";
+return `<div class="resolved-row"><button type="button" class="resolved ${decided[i.id]==="resolved"?"on":""}" data-resolved="${i.id}">${decided[i.id]==="resolved"?"✓ 解決済（タップで取り消し）":"解決済にする"}</button></div>`}
+function detailHTML(prefix,i,big){return `<div class="tama ${decided[i.id]!==undefined?"decided":""}">
+<div class="when">${esc(i.due)}${i.dueSub?`<br>${esc(i.dueSub)}`:""}</div>
+<h4>${i.lane==="done"?"✓":i.id} ${esc(i.title)}</h4><p>${i.what}</p>
+<details class="hist"><summary>経緯を見る</summary>${i.hist.map(h=>`<div><b>${esc(h[0])}</b>${esc(h[1])}</div>`).join("")}</details>
+${i.links.length?`<div class="links">${i.links.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join("")}</div>`:""}
+${choicesHTML(i,big)}${otherHTML(prefix,i)}${resolvedHTML(i)}</div>`}
+function copyBarHTML(){const n=answerLines().length;
+return `<div class="copybar"><span>${n?n+"件選択済み":"選択肢をタップしてやぁん"}</span><button type="button" data-copy ${n?"":"disabled"}>全部コピー${n?"（"+n+"件）":""}</button></div>`}
+function bottomHTML(active,counts){return `<div class="bottom" style="grid-template-columns:repeat(${LANES.length},1fr)">${LANES.map(([k,v])=>`<button type="button" class="${active===k?"on":""}" data-lane="${k}"><b>${active===k?"●":"○"}</b>${v} ${counts[k]}</button>`).join("")}</div>`}
+function laneCounts(){const c={};LANES.forEach(([k])=>c[k]=ITEMS.filter(i=>i.lane===k).length);return c}
+
+function render1(){const items=ITEMS.filter(i=>i.lane===s1.lane);
+s1.idx=Math.max(0,Math.min(s1.idx,items.length-1));const i=items[s1.idx];
+document.getElementById("phone1").innerHTML=`
+<div class="notch"><i></i></div>
+<div class="phead"><small>${LANE_LABEL[s1.lane]} · ${s1.idx+1}/${items.length}</small><h3>俺の玉</h3><p>下タブで期限を切り替えて、1件ずつ決める</p></div>
+<div class="body"><div class="pager"><button type="button" data-p1="-1" ${s1.idx===0?"disabled":""}>‹ 前</button><span>${LANE_LABEL[s1.lane]} ${s1.idx+1} / ${items.length}件</span><button type="button" data-p1="1" ${s1.idx>=items.length-1?"disabled":""}>次 ›</button></div>
+${i?detailHTML("p1",i,false):'<div class="tama">該当なしやぁん</div>'}</div>
+${copyBarHTML()}${bottomHTML(s1.lane,laneCounts())}`;
+bind(document.getElementById("phone1"),"p1");
+document.querySelectorAll("#phone1 [data-lane]").forEach(b=>b.onclick=()=>{s1.lane=b.dataset.lane;s1.idx=0;render1()});
+document.querySelectorAll("#phone1 [data-p1]").forEach(b=>b.onclick=()=>{s1.idx+=+b.dataset.p1;render1()})}
+
+function render2(){s2.idx=Math.max(0,Math.min(s2.idx,OPEN.length-1));const i=OPEN[s2.idx];
+const doneCount=OPEN.filter(x=>decided[x.id]!==undefined).length;
+document.getElementById("phone2").innerHTML=`
+<div class="notch"><i></i></div>
+<div class="phead"><small>期限が近い順 · ${s2.idx+1}/${OPEN.length}</small><h3>あと${OPEN.length-doneCount}件</h3><p>選ぶと次へ進む。左右スワイプでも送れる</p></div>
+<div class="progress"><i style="width:${OPEN.length?doneCount/OPEN.length*100:0}%"></i></div>
+<div class="body" id="swipeBody"><div class="pager"><button type="button" data-p2="-1" ${s2.idx===0?"disabled":""}>‹ 前</button><span>${doneCount} / ${OPEN.length}件 選択済み</span><button type="button" data-p2="1" ${s2.idx>=OPEN.length-1?"disabled":""}>あとで ›</button></div>
+${detailHTML("p2",i,true)}</div>
+${copyBarHTML()}
+<div class="bottom" style="grid-template-columns:repeat(4,1fr)"><button type="button" class="on"><b>●</b>決める</button><button type="button" data-goto3><b>☰</b>一覧</button><button type="button" data-goto3><b>⌕</b>検索</button><button type="button" data-goto1><b>✓</b>済み</button></div>`;
+bind(document.getElementById("phone2"),"p2",()=>{if(s2.idx<OPEN.length-1){s2.idx++;render2()}});
+document.querySelectorAll("#phone2 [data-p2]").forEach(b=>b.onclick=()=>{s2.idx+=+b.dataset.p2;render2()});
+document.querySelectorAll("#phone2 [data-goto3]").forEach(b=>b.onclick=()=>document.getElementById("phone3").scrollIntoView({behavior:"smooth",block:"center"}));
+document.querySelectorAll("#phone2 [data-goto1]").forEach(b=>b.onclick=()=>{s1.lane="done";s1.idx=0;render1();document.getElementById("phone1").scrollIntoView({behavior:"smooth",block:"center"})});
+let tx=null;const sb=document.getElementById("swipeBody");
+sb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+sb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;
+if(dx<-55&&s2.idx<OPEN.length-1){s2.idx++;render2()}else if(dx>55&&s2.idx>0){s2.idx--;render2()}},{passive:true})}
+
+function render3(keepFocus){const counts=laneCounts();
+let html=`<div class="notch"><i></i></div>
+<div class="phead"><small>TAMA COCKPIT</small><h3>俺の玉</h3><p>判断待ち${OPEN.length}件 · 行をタップで開く</p></div>
+<div class="body"><input class="search" id="p3q" type="search" placeholder="検索（例：楽天、ケンイチ）" value="${esc(s3.q)}">`;
+let shown=0;
+for(const [lane] of LANES){if(s3.lane!=="all"&&s3.lane!==lane)continue;
+const items=ITEMS.filter(i=>i.lane===lane&&(!s3.q||JSON.stringify(i).includes(s3.q)));
+if(!items.length)continue;shown+=items.length;
+html+=`<div class="lane">${LANE_LABEL[lane]}<span>${items.length}件</span></div>`;
+for(const i of items){const open=s3.openId===i.id;
+html+=`<button type="button" class="row ${decided[i.id]!==undefined?"decided":""}" data-row="${i.id}"><span class="n">${i.lane==="done"?"✓":i.id}</span><span><h4>${esc(i.title)}</h4><p>${decided[i.id]!==undefined?"選択済み":esc(i.dueSub||LANE_LABEL[i.lane])}</p></span><span class="d">${esc(i.due)}</span><span class="chev">${open?"−":"＋"}</span></button>`;
+if(open)html+=detailHTML("p3",i,false)}}
+if(!shown)html+=`<div class="tama">該当なしやぁん</div>`;
+html+=`</div>${copyBarHTML()}
+<div class="bottom" style="grid-template-columns:repeat(6,1fr)"><button type="button" class="${s3.lane==="all"?"on":""}" data-lane3="all"><b>☰</b>全部</button>${LANES.map(([k,v])=>`<button type="button" class="${s3.lane===k?"on":""}" data-lane3="${k}"><b>${s3.lane===k?"●":"○"}</b>${v}</button>`).join("")}</div>`;
+document.getElementById("phone3").innerHTML=html;
+bind(document.getElementById("phone3"),"p3");
+document.querySelectorAll("#phone3 [data-row]").forEach(b=>b.onclick=()=>{const id=+b.dataset.row;s3.openId=s3.openId===id?null:id;render3()});
+document.querySelectorAll("#phone3 [data-lane3]").forEach(b=>b.onclick=()=>{s3.lane=b.dataset.lane3;render3()});
+const q=document.getElementById("p3q");
+q.oninput=()=>{s3.q=q.value;render3(true)};
+if(keepFocus){const nq=document.getElementById("p3q");nq.focus();nq.setSelectionRange(nq.value.length,nq.value.length)}}
+
+function render45(){const i1=byId(1);
+const accItems=[1,2,3,7].map(byId);
+document.getElementById("phone4").innerHTML=`
+<div class="notch"><i></i></div><div class="phead"><small>TAMA COCKPIT</small><h3>俺の玉</h3><p>「俺の玉」で最新化して開く</p></div>
+<div class="body"><div class="stats"><div class="stat"><b>${laneCounts().today}件</b><span>今日決める</span></div><div class="stat"><b>${OPEN.length}件</b><span>判断待ち全部</span></div></div>
+${accItems.map((i,ix)=>`<div class="acc"><h4>${i.id} ${esc(i.title)} <span>${ix===0?"−":"＋"}</span></h4>
+${ix===0?`<p>${esc(i.due)}開始。推奨は宿題確認→実演→決める、のミックス。</p>${choicesHTML(i,false)}`:""}
+${otherHTML("p4",i)}${resolvedHTML(i)}</div>`).join("")}</div>
+${copyBarHTML()}`;
+bind(document.getElementById("phone4"),"p4");
+document.getElementById("phone5").innerHTML=`
+<div class="notch"><i></i></div><div class="phead"><small>TAMA COCKPIT</small><h3>俺の玉</h3><p>判断待ち${OPEN.length}件</p></div>
+<div class="sheetwrap"><div class="dim">${[1,2,3].map(id=>{const i=byId(id);return `<div class="row"><span class="n">${i.id}</span><span><h4>${esc(i.title)}</h4><p>${esc(i.due)}</p></span></div>`}).join("")}</div>
+<div class="sheet"><div class="grab"></div><h4 style="margin:0 0 6px;font-size:16px">${i1.id} ${esc(i1.title)}</h4>
+<p style="margin:0;color:#555;font-size:12px;line-height:1.6">宿題確認30分→実演75分→決める30分の推奨ミックス。</p>
+${choicesHTML(i1,false)}${otherHTML("p5",i1)}${resolvedHTML(i1)}</div></div>`;
+bind(document.getElementById("phone5"),"p5")}
+
+function bind(root,prefix,afterSelect){
+root.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{const id=+b.dataset.opt,idx=+b.dataset.idx;
+const was=decided[id]===idx;
+if(was)delete decided[id];else decided[id]=idx;
+save();if(!was&&afterSelect)setTimeout(afterSelect,320)});
+root.querySelectorAll("[data-other]").forEach(b=>b.onclick=()=>{const id=+b.dataset.other;
+const input=document.getElementById(prefix+"-other-"+id),text=input.value.trim();
+if(!text){input.focus();input.placeholder="その他を書いてやぁん";return}
+decided[id]="other:"+text;save();if(afterSelect)setTimeout(afterSelect,320)});
+root.querySelectorAll(".other input").forEach(inp=>inp.onkeydown=e=>{if(e.key==="Enter")inp.nextElementSibling.click()});
+root.querySelectorAll("[data-resolved]").forEach(b=>b.onclick=()=>{const id=+b.dataset.resolved;
+const was=decided[id]==="resolved";
+if(was)delete decided[id];else decided[id]="resolved";
+save();if(!was&&afterSelect)setTimeout(afterSelect,320)});
+root.querySelectorAll("[data-copy]").forEach(b=>b.onclick=copyAll)}
+async function copyAll(){const lines=answerLines();if(!lines.length)return;
+const text=lines.join("\n");
+try{await navigator.clipboard.writeText(text)}
+catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}
+const btn=document.getElementById("copyBtn");btn.textContent=lines.length+"件コピーした";
+setTimeout(renderAnswer,1800)}
+function renderAnswer(){const lines=answerLines();
+document.getElementById("answerTxt").textContent=lines.length?lines.length+"件選択済み\n"+lines.join("\n"):"選択肢をタップしてやぁん（案1〜3で試せる）";
+const btn=document.getElementById("copyBtn");btn.disabled=!lines.length;btn.textContent=lines.length?"全部コピー（"+lines.length+"件）":"全部コピー";
+document.getElementById("clearBtn").disabled=!lines.length}
+function renderAll(){render1();render2();render3();render45();renderAnswer()}
+document.getElementById("copyBtn").onclick=copyAll;
+document.getElementById("clearBtn").onclick=()=>{decided={};save()};
+renderAll();
+</script></body></html>
