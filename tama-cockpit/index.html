@@ -201,13 +201,18 @@ footer{border-color:#f0d860;background:#fffbe8}
  .bar .side-refresh{background:#2563eb;color:#fff}
 }
 @media(max-width:720px){.card h2,.sw-card h2{font-size:23px}.num{min-width:46px;height:46px;font-size:20px}}
-.brand-logo{display:block;width:min(560px,94vw);height:auto;margin:2px 0 6px}
-@media(max-width:720px){.brand-logo{width:min(420px,92vw)}}
+/* ロゴは左メニュー最上部（透過PNG）。スマホ/タブレットはヘッダー上部 */
+.brand-logo{display:block;width:100%;height:auto;margin:0}
+.side-logo{margin:0 0 6px;line-height:0}
+.side-logo::after{content:"TAMA 01 — LANES";display:block;margin-top:10px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;font-weight:900;letter-spacing:.2em;color:#6b5200;line-height:1}
+@media(min-width:1024px){.bar::before{display:none}.header-logo{display:none}}
+@media(max-width:1023px){.side-logo{display:none}.header-logo{margin:2px 0 6px}.header-logo .brand-logo{width:min(420px,92vw)}}
+@media(max-width:720px){.header-logo .brand-logo{width:min(340px,88vw)}}
 </style></head><body>
-<header><div class="k">＼ 今日決める ／</div><h1><img class="brand-logo" src="logo-typo4-20261213.png" alt="俺の玉"></h1>
+<header><div class="k">＼ 今日決める ／</div><div class="header-logo" aria-hidden="true"><img class="brand-logo" src="logo-typo4-20261213.png" alt=""></div>
 <p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。PCは左サイドバー＋一覧、スマホはスワイプカードで1件ずつ決める。見た目と部品は両方で統一した。選んだ分は全部下に溜まり、右下の「対応開始」を押せばその場でYawnへ届いて対応が始まる。コピーも貼り付けもいらない。<mark>開始した玉は「決まったもの」へ移る</mark>。終わった玉は「解決済」ボタンでも閉じられる。</p>
 <div class="rule"></div><div class="stats" id="stats"></div>
-<p style="margin-top:10px;font-size:12px;color:#7c8aa0">最終更新 2026-12-13 17:00 JST ・「対応開始」ボタンでその場で対応が始まる（コピー不要） ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<p style="margin-top:10px;font-size:12px;color:#7c8aa0">最終更新 2026-12-13 17:05 JST ・ロゴは左メニュー最上部（透過）・「対応開始」ボタンでその場で対応が始まる（コピー不要） ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
 <div class="bar" id="bar"></div>
 <section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
@@ -343,7 +348,7 @@ btn.disabled=!lines.length;btn.textContent=lines.length?`この${lines.length}�
 function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone));renderStats();renderAnswer();renderMain();renderSwipe()}
 function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");return{today:open.filter(i=>i.lane==="today").length,open:open.length,done:ITEMS.filter(i=>effLane(i)==="done").length,decided:answerLines().length}}
 function renderStats(){const c=counts();stats.innerHTML=`<div class="stat">今日 <b>${c.today}</b>件</div><div class="stat">判断待ち <b>${c.open}</b>件</div><div class="stat">この端末で選択済み <b>${c.decided}</b>件</div><div class="stat">決まったもの <b>${c.done}</b>件</div>`}
-function renderBar(){bar.innerHTML=`<button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}">${v}</button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`+`<button class="side-refresh" id="sideRefreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="sideRefreshLabel">最新状態に更新する</span></button>`;
+function renderBar(){bar.innerHTML=`<h1 class="side-logo"><img class="brand-logo" src="logo-typo4-20261213.png" alt="俺の玉"></h1><button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}">${v}</button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`+`<button class="side-refresh" id="sideRefreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="sideRefreshLabel">最新状態に更新する</span></button>`;
 bar.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
 const bs=document.getElementById("backSwipe");if(bs)bs.onclick=()=>{document.body.classList.remove("mode-list");window.scrollTo({top:0,behavior:"smooth"})};
 const sr=document.getElementById("sideRefreshBtn");if(sr)sr.onclick=()=>doRefresh(sr,document.getElementById("sideRefreshLabel"));
