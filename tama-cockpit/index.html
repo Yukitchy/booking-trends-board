@@ -12,7 +12,6 @@
 header{background:#111;color:#fff;padding:26px 20px 20px}.k{color:#ff5a4e;font-weight:900;letter-spacing:.18em;font-size:12px}
 h1{margin:6px 0 4px;font-size:clamp(30px,7vw,46px);line-height:1.05;white-space:nowrap}header p{margin:0;color:#d8d8d8;font-size:14px;line-height:1.6}
 .rule{height:5px;background:#d92323;width:72px;margin:14px 0}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#222;border:1px solid #444;border-radius:10px;padding:8px 12px;font-size:13px}.stat b{font-size:19px;color:#fff}
-.hero-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .refresh{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#d92323;color:#fff;border:2px solid #fff;border-radius:999px;padding:13px 22px;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 0 0 2px #d92323;min-height:52px}
 .refresh:active{transform:translateY(1px)}.refresh:disabled{opacity:.65;cursor:wait}
 .refresh .ico{display:inline-block;font-size:21px;line-height:1}.refresh.loading .ico{animation:spin .7s linear infinite}
@@ -91,12 +90,8 @@ footer b{color:#d92323}.empty{text-align:center;color:#666;padding:40px 0;font-w
 .undo{margin-top:8px;width:100%;border:2px solid #161616;background:#fff;border-radius:12px;padding:10px 16px;font-size:13.5px;font-weight:900;font-family:inherit;cursor:pointer}
 details.hist summary{cursor:pointer;font-weight:900}
 
-/* ===== PC/スマホ統一デザイン 2026-12-13: 白×青 清潔コンサル + 黄マーキー/等幅ラベル ===== */
+/* ===== PC/スマホ統一デザイン 2026-12-13: 白×青 清潔コンサル + 等幅ラベル ===== */
 body{background:linear-gradient(180deg,#eef6ff,#fffbe8 520px,#fff);color:#243044}
-.marquee{overflow:hidden;background:#ffe45c;color:#3b2f04;border-bottom:1.5px solid #f5c400;white-space:nowrap}
-.marquee .in{display:inline-block;padding:7px 0;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:900;letter-spacing:.16em;font-size:12px;animation:mq 24s linear infinite}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.marquee .in{animation:none}}
 header{background:transparent;color:#243044;padding:30px 20px 18px;max-width:980px;margin:0 auto}
 .k{color:#2563eb;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.22em}
 h1{color:#1e3a8a}h1 .y{background:linear-gradient(transparent 55%,#ffe45c 55%);padding:0 4px}
@@ -151,7 +146,6 @@ footer{background:#fff;border:1.5px solid #dbeafe;color:#52627a;border-radius:18
 /* PC: 左サイドバー＋詳細（案1）の骨格、スマホと同一パレット */
 @media(min-width:1024px){
  body{padding-left:248px}
- .marquee{margin-left:-248px}
  .bar{position:fixed;left:0;top:0;bottom:0;width:248px;z-index:25;flex-direction:column;align-items:stretch;overflow-x:hidden;overflow-y:auto;padding:22px 16px;border-bottom:0;border-right:1.5px solid #bfdbfe}
  .bar::before{content:"TAMA 01 — LANES";font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;font-weight:900;letter-spacing:.2em;color:#2563eb;margin:2px 2px 10px}
  .bar .chip{width:100%;justify-content:flex-start;padding:11px 16px}
@@ -162,15 +156,14 @@ footer{background:#fff;border:1.5px solid #dbeafe;color:#52627a;border-radius:18
  header{padding-top:36px}
  .answer{left:248px}
 }
-.side-refresh{display:none}
+.bar .side-refresh{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#2563eb;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-family:inherit;font-size:14px;font-weight:900;cursor:pointer;min-height:44px;box-shadow:0 8px 20px #2563eb33}
+.bar .side-refresh .ico{display:inline-block;font-size:18px;line-height:1}.bar .side-refresh.loading .ico{animation:spin .7s linear infinite}.bar .side-refresh:disabled{opacity:.65;cursor:wait}
 @media(max-width:720px){header{padding:22px 16px 14px}.num{min-width:40px;height:40px}}
 </style></head><body>
-<div class="marquee" aria-hidden="true"><span class="in">TAMA COCKPIT ＼ 今日決める ／ 期限順 ＼ 選んでコピー ／ TAMA COCKPIT ＼ 今日決める ／ 期限順 ＼ 選んでコピー ／&nbsp;</span></div>
 <header><div class="k">TAMA COCKPIT ・ PC/スマホ統一デザイン</div><h1>俺の<span class="y">玉</span>コックピット</h1>
 <p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。PCは左サイドバー＋一覧、スマホはスワイプカードで1件ずつ決める。見た目と部品は両方で統一した。選んだ分は全部下に溜まり、右下ボタンでまとめてコピーしてチャットに貼るだけ。<mark>コピーした玉は対処済みとして「決まったもの」へ移る</mark>。終わった玉は「解決済」ボタンでも閉じられる。</p>
 <div class="rule"></div><div class="stats" id="stats"></div>
-<div class="hero-actions"><button class="refresh" id="refreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="refreshLabel">最新状態に更新する</span></button><span class="refresh-note">公開済みの最新版を、キャッシュを切って開き直す。それでも古いときはチャットで「俺の玉」と送ってやぁん。</span></div>
-<p style="margin-top:10px;font-size:12px;color:#7c8aa0">最終更新 2026-12-13 16:28 JST ・ PC/スマホの見た目を白×青＋黄マーキーで統一（PC左サイドバー／スマホスワイプ） ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<p style="margin-top:10px;font-size:12px;color:#7c8aa0">最終更新 2026-12-13 16:38 JST ・ 更新ボタンは左バーだけ／黄の動く帯は削除（PC左サイドバー／スマホスワイプ） ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
 <div class="bar" id="bar"></div>
 <section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
@@ -414,5 +407,4 @@ document.getElementById("answerTxt").textContent=`${lines.length}件コピーし
 setTimeout(renderAnswer,2600)};
 render();renderSwipe();
 function doRefresh(btn,label){btn.disabled=true;btn.classList.add("loading");if(label)label.textContent="最新版を開いている…";const url=new URL(location.href);url.searchParams.set("v",Date.now().toString());location.replace(url.toString())}
-document.getElementById("refreshBtn").onclick=()=>doRefresh(document.getElementById("refreshBtn"),document.getElementById("refreshLabel"));
 </script></body></html>
