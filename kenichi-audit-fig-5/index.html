@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="article"><meta property="og:title" content="けんいちさん改善調査｜図の入れ方5案">
+<meta property="og:description" content="参照リンクの画像と、Gemini生成の図をどこに入れると理解が進むか。実データのモック付き5案。">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/kenichi-audit-fig-5/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/kenichi-audit-fig-5/og-20261213.jpg">
+<title>けんいちさん改善調査｜図の入れ方5案</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf0;color:#2b2118;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75}
+.wrap{max-width:920px;margin:0 auto;padding:18px 16px 120px}a{color:#9a3412}
+.hero{border:1px solid #e8dcc3;border-bottom:3px solid #c2410c;border-radius:22px;padding:26px 24px;margin-top:14px;background:#fffdf8}
+.k{color:#c2410c;font-weight:900;letter-spacing:.2em;font-size:12px}
+h1{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:clamp(21px,5vw,38px);margin:8px 0;white-space:nowrap;line-height:1.3}
+b.mark{background:linear-gradient(transparent 54%,#fed7aa 54%,#fed7aa 94%,transparent 94%)}
+.card{background:#fffdf8;border:1px solid #e8dcc3;border-radius:18px;padding:20px;margin-top:20px;box-shadow:0 2px 10px rgba(154,52,18,.05)}
+.no{display:inline-block;background:#c2410c;color:#fff;border-radius:99px;padding:1px 14px;font-weight:900;font-size:14px}
+.no.rec{background:#9a3412}
+h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:23px;margin:8px 0 4px;line-height:1.4}
+.lead{margin:4px 0 12px}
+img.fig{width:100%;border-radius:14px;border:1px solid #e8dcc3;display:block}
+.cap{font-size:12px;color:#8a7a66;margin:6px 2px 0}
+.mock{border:1.5px dashed #d6c7a8;border-radius:14px;padding:14px;margin:14px 0;background:#fff}
+.mock .mt{font-size:11px;font-weight:900;letter-spacing:.15em;color:#c2410c;margin-bottom:8px}
+.bar{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bar .t{height:16px;background:#f3e8d2;border-radius:4px;overflow:hidden}.bar .f{height:100%;background:#c2410c;border-radius:4px}
+.bar .f.dim{background:#d9a05b}.bar b{text-align:right}
+.linkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lc{border:1.5px solid #e8dcc3;border-radius:12px;overflow:hidden;text-decoration:none;color:#2b2118;background:#fff}
+.lc img{width:100%;height:92px;object-fit:cover;display:block}
+.lc div{padding:8px 10px;font-size:13px;line-height:1.5}.lc small{color:#8a7a66;display:block}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+.flow .box{flex:1 1 110px;border:1.5px solid #e8dcc3;border-radius:10px;padding:10px;text-align:center;font-weight:800;font-size:14px;background:#fff}
+.flow .box small{display:block;color:#8a7a66;font-size:11px}
+.flow .hot{background:#fff1e6;border-color:#c2410c}.flow .arr{align-self:center;color:#c2410c;font-weight:900}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba>div{border-radius:12px;padding:12px;font-size:13px}
+.ba .before{background:#f5efe2;border:1px solid #e0d2b2}.ba .after{background:#fff1e6;border:1.5px solid #c2410c}
+.ba h4{margin:0 0 6px;font-size:14px}.ba ul{margin:0;padding-left:1.2em}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:12px}
+.tl>div{border-top:4px solid #d9a05b;padding-top:8px}.tl>div.hot{border-color:#c2410c}
+.tl b{display:block;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th,td{padding:9px;text-align:left;vertical-align:top}th{color:#9a3412;border-bottom:2px solid #c2410c}td{border-top:1px dotted #d6c7a8}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.meta span{background:#fff;border:1px solid #e8dcc3;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pick button{font:inherit;font-weight:800;border:1.5px solid #c2410c;background:#fff;color:#9a3412;border-radius:99px;padding:8px 18px;cursor:pointer}
+.pick button.on{background:#c2410c;color:#fff}
+.other{display:flex;gap:8px;margin-top:10px}.other input{flex:1;font:inherit;padding:9px 12px;border:1.5px dashed #d6c7a8;border-radius:10px;background:#fff;min-width:0}
+.other button{font:inherit;font-weight:800;border:none;background:#fbbf24;border-radius:10px;padding:9px 14px;cursor:pointer}
+#copybar{position:fixed;left:0;right:0;bottom:0;background:#2b2118;color:#fffaf0;padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+#copybar span{font-size:14px}#copybtn{font:inherit;font-weight:900;background:#c2410c;color:#fff;border:none;border-radius:10px;padding:10px 18px;cursor:pointer}
+.foot{color:#8a7a66;font-size:13px;margin-top:24px}
+@media(max-width:560px){.linkgrid,.ba{grid-template-columns:1fr}.tl{grid-template-columns:1fr 1fr}.bar{grid-template-columns:86px 1fr 40px}}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="k">KENICHI — AUDIT FIGURES</div>
+<h1>図で伝える、5つの入れ方。</h1>
+<p>対象は <a href="https://yukitchy.github.io/booking-trends-board/kenichi-listing-audit/">けんいちさん改善調査</a>（生成り×朱・和モダン版）。参照リンクに画像を付け、理解を助ける図を <b class="mark">Gemini（Neon）生成の挿絵＋実データの図</b> で入れる方法を5案にしました。各案の挿絵は実際に生成した実物で（案5はGemini、案1〜4はGeminiの生成枠上限のため画像生成で代替）、モックは実データ入りです。</p>
+<p><b>推奨は案1＋案3の併用。</b>数字の食い違いは横棒図で一瞬で伝わり、民泊接続はフロー図で「今日作るもの」が見えます。案2は全案共通の土台として入れるのが前提です。</p></div>
+
+<div class="card"><span class="no rec">案1・推奨</span><h2>数字バラバラ横棒図</h2>
+<p class="lead">改善1の表の前に、レビュー件数を横棒で並べる。表を読む前に「バラバラ」が目に入ります。</p>
+<img class="fig" src="img/fig1-20261213.jpg" alt="2台のスマホで違う表示を見比べる旅行者の挿絵">
+<p class="cap">生成挿絵：見比べるゲストの不安を絵にする。結論3行の直後か改善1の冒頭に置く。</p>
+<div class="mock"><div class="mt">モック｜改善1の冒頭に入る図（実データ）</div>
+<div class="bar"><span>自社トップ</span><div class="t"><div class="f" style="width:87%"></div></div><b>27件</b></div>
+<div class="bar"><span>直販ページ</span><div class="t"><div class="f" style="width:100%"></div></div><b>31件</b></div>
+<div class="bar"><span>Airbnb実物</span><div class="t"><div class="f dim" style="width:52%"></div></div><b>16件</b></div>
+<div class="bar"><span>Viator実物</span><div class="t"><div class="f dim" style="width:77%"></div></div><b>24件</b></div>
+<div class="bar"><span>Tripadvisor</span><div class="t"><div class="f dim" style="width:65%"></div></div><b>20件</b></div>
+<p class="cap">同じツアーのレビュー件数が、場所ごとに16〜31件。★は全部5.0。</p></div>
+<div class="meta"><span>入れる場所：改善1の表の前</span><span>効果：結論が3秒で伝わる</span><span>手間：小（数字は調査済み）</span></div>
+<div class="pick"><button data-pick="案1 数字バラバラ横棒図">案1を選ぶ</button></div>
+<div class="other"><input placeholder="その他（自由入力）"><button>これで答える</button></div></div>
+
+<div class="card"><span class="no">案2・土台</span><h2>参照リンク画像カード</h2>
+<p class="lead">「調べたもの全部」の文字リンクを、画像付きカードにする。開く前に何のページか分かります。</p>
+<img class="fig" src="img/fig2-20261213.jpg" alt="新橋の居酒屋街を案内するガイドの挿絵">
+<p class="cap">生成挿絵：実スクショが撮れない場所の代替サムネ。本来は各サイトの実画面スクショが第一候補で、権利・ログインの都合で撮れない分だけ生成挿絵で補う。</p>
+<div class="mock"><div class="mt">モック｜リンクカード化（画像は生成挿絵の例）</div>
+<div class="linkgrid">
+<a class="lc" href="https://tokyo-hidden-izakaya.pages.dev/"><img src="img/fig2-20261213.jpg" alt=""><div><b>自社予約ページ</b><small>直販¥15,000・Square決済</small></div></a>
+<a class="lc" href="https://www.airbnb.com/experiences/7095669"><img src="img/fig2-20261213.jpg" alt=""><div><b>Airbnb体験</b><small>★5.0・16件／最大5名</small></div></a>
+</div></div>
+<div class="meta"><span>入れる場所：調べたもの全部</span><span>効果：リンクを開く率が上がる</span><span>手間：中（スクショ7点）</span></div>
+<div class="pick"><button data-pick="案2 参照リンク画像カード">案2を選ぶ</button></div>
+<div class="other"><input placeholder="その他（自由入力）"><button>これで答える</button></div></div>
+
+<div class="card"><span class="no rec">案3・推奨</span><h2>民泊⇄ツアー接続図</h2>
+<p class="lead">改善3の「つながっていない」を、切れた道の図で見せ、接続1本でどうなるかまで一枚で示す。</p>
+<img class="fig" src="img/fig3-20261213.jpg" alt="民泊の部屋から居酒屋街へ点線の道がつながる挿絵">
+<p class="cap">生成挿絵：部屋の案内カードが橋になる絵。今日60分で作るものの完成イメージとして使える。</p>
+<div class="mock"><div class="mt">モック｜改善3に入るフロー図</div>
+<div class="flow"><div class="box hot">民泊ゲスト<small>夜が空いている</small></div><div class="arr">→</div><div class="box">案内カード＋QR<small>部屋に置く1枚</small></div><div class="arr">→</div><div class="box">直販ページ<small>¥15,000・即予約</small></div><div class="arr">→</div><div class="box hot">ツアー参加<small>手数料なし</small></div></div></div>
+<div class="meta"><span>入れる場所：改善3</span><span>効果：今日作るものが見える</span><span>手間：小</span></div>
+<div class="pick"><button data-pick="案3 民泊⇄ツアー接続図">案3を選ぶ</button></div>
+<div class="other"><input placeholder="その他（自由入力）"><button>これで答える</button></div></div>
+
+<div class="card"><span class="no">案4</span><h2>Before／After対比図</h2>
+<p class="lead">各改善を「今の表示／直した後」の2列で並べる。直す作業のゴールが具体物になります。</p>
+<img class="fig" src="img/fig4-20261213.jpg" alt="散らかった机が整った机に変わる挿絵">
+<p class="cap">生成挿絵：整える前後の対比。改善1〜5の各冒頭に小さく置くか、まとめに1枚。</p>
+<div class="mock"><div class="mt">モック｜改善1のBefore／After</div>
+<div class="ba"><div class="before"><h4>今</h4><ul><li>レビュー16〜31件が混在</li><li>定員5名と8名が同居</li><li>年齢20歳／18歳が混在</li></ul></div>
+<div class="after"><h4>直した後</h4><ul><li>正本1つ・月1回更新</li><li>全箇所5名で統一</li><li>20歳以上で統一</li></ul></div></div></div>
+<div class="meta"><span>入れる場所：各改善の冒頭</span><span>効果：作業のゴールが明確</span><span>手間：中（5改善分）</span></div>
+<div class="pick"><button data-pick="案4 Before／After対比図">案4を選ぶ</button></div>
+<div class="other"><input placeholder="その他（自由入力）"><button>これで答える</button></div></div>
+
+<div class="card"><span class="no">案5</span><h2>今日150分タイムライン図</h2>
+<p class="lead">「今日の使い方」の表を時刻の帯図にする。対面で見せながら進める進行表になります。</p>
+<img class="fig" src="img/fig5-20261213.jpg" alt="時計から朝日まで点線でつながる午後の旅の挿絵">
+<p class="cap">Gemini生成挿絵：150分の流れ。ページ末尾の進行表の上か、アーカイブ側にも流用できる。</p>
+<div class="mock"><div class="mt">モック｜18:00〜20:30の帯図</div>
+<div class="tl"><div class="hot"><b>冒頭15分</b>本人確認・数字の正本</div><div><b>実演</b>レビュー返信の型</div><div class="hot"><b>60分</b>民泊接続ページ作成</div><div><b>最後15分</b>期限を日付で決定</div></div></div>
+<div class="meta"><span>入れる場所：今日の使い方</span><span>効果：対面の進行表になる</span><span>手間：小</span></div>
+<div class="pick"><button data-pick="案5 今日150分タイムライン図">案5を選ぶ</button></div>
+<div class="other"><input placeholder="その他（自由入力）"><button>これで答える</button></div></div>
+
+<div class="card"><span class="no">比べ表</span><h2>どれを入れるか</h2>
+<table><tr><th>案</th><th>伝わること</th><th>手間</th><th>推奨</th></tr>
+<tr><td>1 横棒図</td><td>数字の食い違いの大きさ</td><td>小</td><td><b>入れる</b></td></tr>
+<tr><td>2 画像カード</td><td>リンク先の中身</td><td>中</td><td>土台として入れる</td></tr>
+<tr><td>3 接続図</td><td>今日作る完成形</td><td>小</td><td><b>入れる</b></td></tr>
+<tr><td>4 Before／After</td><td>直した後の姿</td><td>中</td><td>余裕があれば</td></tr>
+<tr><td>5 タイムライン</td><td>150分の進み方</td><td>小</td><td>対面用に入れる</td></tr></table>
+<p>組み合わせも選べます。その他欄に「1と3と5」のように書いても大丈夫です。挿絵は生成画像で、文字・数字は図側（HTML）で正確に載せる分担です。生成画像に数字を描かせると崩れるためです。</p>
+<div class="other"><input placeholder="その他（自由入力）例：1と3と5"><button>これで答える</button></div></div>
+
+<p class="foot">関連：<a href="https://yukitchy.github.io/booking-trends-board/kenichi-listing-audit/">改善調査 本体</a>／<a href="https://yukitchy.github.io/booking-trends-board/kenichi-archive/">アーカイブ</a>／<a href="https://yukitchy.github.io/booking-trends-board/kenichi-audit-design-5/">デザイン5案</a><br>挿絵は2026.12.13生成。案5のみGemini（Neon）生成、案1〜4はGemini側の生成枠上限（429・約115時間後リセット表示）のため画像生成で代替。数字は改善調査の実測値です。けんいちさんへの送信はしていません。</p>
+</div>
+<div id="copybar"><span id="ans">案を選んでやぁん</span><button id="copybtn">コピー</button></div>
+<script>
+let ans='';
+function setAns(t){ans='けんいち改善調査 図の入れ方 → '+t;document.getElementById('ans').textContent=ans;}
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-pick]').forEach(x=>x.classList.remove('on'));b.classList.add('on');setAns(b.dataset.pick);});
+document.querySelectorAll('.other').forEach(o=>{const i=o.querySelector('input'),b=o.querySelector('button');b.onclick=()=>{if(i.value.trim())setAns('その他：'+i.value.trim());};});
+document.getElementById('copybtn').onclick=async e=>{if(!ans)return;try{await navigator.clipboard.writeText(ans);e.target.textContent='コピー済み';}catch(_){e.target.textContent='コピー失敗';}setTimeout(()=>e.target.textContent='コピー',1600);};
+</script></body></html>
