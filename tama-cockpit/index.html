@@ -54,7 +54,7 @@ figure.shot{margin-left:0;margin-right:0}
 @media(max-width:640px){.other{flex-direction:column}.other button{width:100%}}
 .answer{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
 .answer .txt{flex:1;font-size:14px;line-height:1.45;min-width:0;white-space:pre-line;max-height:88px;overflow-y:auto}.answer button{background:#d92323;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:900;font-size:15px;cursor:pointer;flex:0 0 auto}
-.answer button:disabled{background:#555;cursor:default}
+.answer button:disabled{background:#555;cursor:default}.answer button.sub{background:#fff;color:#111;border:2px solid #fff}.answer button.sub:disabled{background:#333;color:#888;border-color:#333}
 footer{font-size:13px;color:#444;line-height:1.8;margin-top:30px;background:#fff;border:2px solid #161616;border-radius:14px;padding:16px}
 footer b{color:#d92323}.empty{text-align:center;color:#666;padding:40px 0;font-weight:700}
 
@@ -95,11 +95,11 @@ details.hist summary{cursor:pointer;font-weight:900}
 <p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。スマホは案2スワイプカード型で1件ずつ決める。選んだ分は全部下に溜まり、右下ボタンでまとめてコピーしてチャットに貼るだけ。<mark>コピーした玉は対処済みとして「決まったもの」へ移る</mark>。終わった玉は「解決済」ボタンでも閉じられる。</p>
 <div class="rule"></div><div class="stats" id="stats"></div>
 <div class="hero-actions"><button class="refresh" id="refreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="refreshLabel">最新状態に更新する</span></button><span class="refresh-note">公開済みの最新版を、キャッシュを切って開き直す。それでも古いときはチャットで「俺の玉」と送ってやぁん。</span></div>
-<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 15:36 JST ・ スマホ案2スワイプ本番化、コピーで済み移動 ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 15:45 JST ・ 貼付済み13件を済みへ移動、下バー残留を修正 ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
 <div class="bar" id="bar"></div>
 <section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
-<div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてやぁん</div><button id="copyBtn" disabled>全部コピー</button></div>
+<div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてやぁん</div><button id="pastedBtn" class="sub" disabled>貼り付け済み→済みへ</button><button id="copyBtn" disabled>全部コピー</button></div>
 <script>
 const LANES=[["today","今日決める"],["tomorrow","明日まで"],["week","今週中"],["any","いつでも"],["done","決まったもの"]];
 const ITEMS=[
@@ -108,16 +108,16 @@ what:"今日18:00〜20:30の第2回で、<mark>何をやるか</mark>を決め�
 hist:[["依頼","彼のレベルに合わせて今日やるべきことのアイデアを5案"],["対応","5案の紹介ページを作成し公開した"],["今","案を選べば、その進行でスライドと実演を組む"]],
 links:[["今日やること5案","https://yukitchy.github.io/booking-trends-board/kenichi-today-5/"],["統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],["今日のスライド","https://yukitchy.github.io/booking-trends-board/kenichi-consult2/"]],
 opts:[["1 実演","動いている実物を見て盗んでもらう"],["2 宿題確認","前回の3宿題を閉じる",1],["3 自動化","返信下書きをその場で1本作る"],["4 集客","入口を1つ増やす"],["5 ロードマップ","90日の順番と期限を決める"],["迷ったら 2→1→5","宿題確認から実演、最後に90日の順番"]]},
-{id:2,lane:"today",due:"今日17時まで",dueSub:"会う前",title:"ケンイチさん統合アーカイブを渡すか",weight:"重さ 小 ・ 送信はGOが出てから",
+{id:2,lane:"done",due:"今日17時まで",dueSub:"会う前",title:"ケンイチさん統合アーカイブを渡すか",decision:"対面で見せる（2026-12-13貼付済み）",weight:"重さ 小 ・ 送信はGOが出てから",
 what:"まとめと各回アーカイブを統合したページが完成した。<mark>今日会う前に送るか、対面で見せるか</mark>の話。",
 hist:[["依頼","まとめと議事録を統合し、各回アーカイブを見せられる形に"],["対応","案5増量版とつあろぐ議事録を統合し、第1回・第2回のタイムライン化まで公開した"],["今","ケンイチさんへの送信はまだしていない"]],
 links:[["統合アーカイブ","https://yukitchy.github.io/booking-trends-board/kenichi-archive/"],["まとめ案5増量版","https://yukitchy.github.io/booking-trends-board/kenichi-summary/"],["第1回議事録","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/kenichi-1115.html"]],
 opts:[["対面で見せる","今日の場で開いて、その場で説明する",1],["会う前にLINEで送る","先に読んでもらってから始める"],["今日は渡さない","内容をもう少し磨いてから"]]},
-{id:3,lane:"today",due:"今日中",dueSub:"返信待ち",title:"Fabienさんへ再撮影の返信を送るか",weight:"重さ 小 ・ メール送信は事前確認",
+{id:3,lane:"done",due:"今日中",dueSub:"返信待ち",title:"Fabienさんへ再撮影の返信を送るか",decision:"保留（2026-12-13貼付済み）",weight:"重さ 小 ・ メール送信は事前確認",
 what:"Airbnb無料フォトシュートの再提案への返信。<mark>下書きは作成済みで未送信</mark>。",
 hist:[["経緯","今日の撮影はゲスト役が集まらず、昨夜ユウキが謝罪メールを送信済み"],["新着","今日14:07にFabienさんから「2人だけでもできる」と再提案"],["下書き","日程を確認して候補日を連絡する、という内容でGmail下書きを作成済み"]],
 links:[],opts:[["このまま送る","候補日は後で送る形"],["候補日を入れて送る","日程を決めてから送る",1],["保留","今は返さない"]]},
-{id:4,lane:"today",due:"停止中",dueSub:"要支払い",title:"Google広告 未払い25,116円",weight:"重さ 中 ・ 本人のブラウザでしか払えない",
+{id:4,lane:"done",due:"停止中",dueSub:"要支払い",title:"Google広告 未払い25,116円",decision:"サポート回答を待つ（2026-12-13貼付済み）",weight:"重さ 中 ・ 本人のブラウザでしか払えない",
 what:"広告アカウント257-249-3972の未払い残高25,116円でサービス停止中。<mark>Google広告がAIエージェントのアクセスを拒否</mark>したため、こちらでは請求確認も支払いもできない。",
 hist:[["経緯","12/10にサービス停止の通知。カード2枚とも金融機関不承認"],["対応","ログインまで進んだが、請求ページでAIアクセス拒否の表示"],["今","支払いはしていない。ユウキ本人のブラウザかアプリで開く必要がある"]],
 links:[],opts:[["自分で支払う","自分のブラウザで請求ページを開いて払う",1],["サポート回答を待つ","ケース9-7946000041735の回答待ち"],["後回し","広告は止めたまま"]]},
@@ -126,45 +126,45 @@ what:"生徒カルテにitalkiと自社予約の実データ127件・34名を入
 hist:[["依頼","実際はもっといるはず。italkiと自社サイト予約の両方を入れて"],["対応","カレンダー実データで34名全員を反映し公開した"],["今","メールやMeetリンクは入れていないが、実名とレッスン日時は見える"]],
 links:[["生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]],
 opts:[["非公開化へ移す","認証付きの場所へ移して本格運用",1],["名前を伏せる","イニシャル等にして公開のまま"],["このまま","気にしない"]]},
-{id:6,lane:"today",due:"今日中",dueSub:"選べば実装",title:"週カレンダー スマホ全体表示の配置",weight:"重さ 小 ・ 5案とも実際に押せる",
+{id:6,lane:"done",due:"今日中",dueSub:"選べば実装",title:"週カレンダー スマホ全体表示の配置",decision:"1 全体フィット圧縮型（2026-12-13貼付済み）",weight:"重さ 小 ・ 5案とも実際に押せる",
 what:"週カレンダーをスマホ1画面で全体表示する配置の話。<mark>5案の見比べボードが公開済み</mark>。",
 hist:[["依頼","スマホで見た時に全体が映るよう配置を工夫して5案"],["対応","圧縮・空き折りたたみ・週ストリップ・アジェンダ・ズーム切替の5案を公開した"],["今","番号を選べば、その配置で生徒カルテへ実装する"]],
 links:[["全体表示5案","https://yukitchy.github.io/booking-trends-board/student-portal-weekfit-5/"],["生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]],
 opts:[["1 全体フィット圧縮型","7〜23時全部が映る。文字は小さい"],["2 空き折りたたみ型","レッスン帯だけ拡大"],["3 週ストリップ＋日詳細型","週は件数、日を開くと詳細"],["4 アジェンダ7行型","7日全部＋名前まで"],["5 フィット⇔ズーム型","既定は全体、ズームで詳細"],["推奨 1＋5","案1を既定に案5のズーム切替を付ける",1]]},
-{id:7,lane:"tomorrow",due:"12/14 9:59",dueSub:"締切",title:"楽天ブックス抽選10件に申し込むか",weight:"重さ 小 ・ 締切を過ぎると消える",
+{id:7,lane:"done",due:"12/14 9:59",dueSub:"締切",title:"楽天ブックス抽選10件に申し込むか",decision:"申し込む（2026-12-13貼付済み）",weight:"重さ 小 ・ 締切を過ぎると消える",
 what:"抽選コクピットで楽天ブックス10件が明日9:59締切。<mark>申し込みはまだしていない</mark>。",
 hist:[["経緯","定期収集で締切24時間前として上がった"],["対応","候補を抽選コクピットに整理した。応募は送信に当たるためGO待ち"],["今","申し込むか見送るかだけ決めれば進める"]],
 links:[["抽選コクピット","https://yukitchy.github.io/booking-trends-board/card-lottery-cockpit/"]],
 opts:[["申し込む","GO一言で進める",1],["見送る","今回の10件は流す"]]},
-{id:8,lane:"tomorrow",due:"12/14 11:16頃",dueSub:"再確認",title:"Meta広告制限の再確認",weight:"重さ 小 ・ 審査ボタンが出るか見る",
+{id:8,lane:"done",due:"12/14 11:16頃",dueSub:"再確認",title:"Meta広告制限の再確認",decision:"明日再確認して報告（2026-12-13貼付済み）",weight:"重さ 小 ・ 審査ボタンが出るか見る",
 what:"2020年からの広告制限が続いている。<mark>SMS二段階認証を追加して24時間後</mark>に、審査ボタンが出るか再確認する話。",
 hist:[["経緯","制限理由は二段階認証未使用だが、実際はオンという食い違い"],["対応","LETページは非公開化済み。SMSをバックアップ方法に追加した"],["今","審査ボタンはまだ無く、課金は発生していない"]],
 links:[],opts:[["明日再確認して報告","ボタンが出たら審査へ進む準備をする",1],["放置","テスト広告は当面なし"]]},
-{id:9,lane:"week",due:"12/18 9:04",dueSub:"プロファイル期限",title:"Moonlightの全ボタン実機確認",weight:"重さ 小 ・ 5分で終わる",
+{id:9,lane:"done",due:"12/18 9:04",dueSub:"プロファイル期限",title:"Moonlightの全ボタン実機確認",decision:"期限切れ後に再発行（2026-12-13貼付済み）",weight:"重さ 小 ・ 5分で終わる",
 what:"miniへのMoonlight接続は直ったが、<mark>スティックだけでなく全ボタンの確認</mark>が残っている。今日はXでB挙動・無操作で荒ぶる症状も出た。",
 hist:[["経緯","コントローラー修正は全ボタン確認してから完了、が約束"],["対応","コード側のX/B割り当ては正常と確認。ターボやリマップの疑いが残る"],["今","実機で全ボタンを1回ずつ押して確認すれば閉じる"]],
 links:[["チェックリスト","https://yukitchy.github.io/booking-trends-board/moonlight-check-914/"]],
 opts:[["今使っている間に確認","全ボタンを押して結果を伝える",1],["期限切れ後に再発行","その場で直す"]]},
-{id:10,lane:"week",due:"期限なし",dueSub:"公開許可待ち",title:"tour-photos push方式 A1かA2か",weight:"重さ 中 ・ 履歴の扱いが変わる",
+{id:10,lane:"done",due:"期限なし",dueSub:"公開許可待ち",title:"tour-photos push方式 A1かA2か",decision:"詳説ページを公開して読む（2026-12-13貼付済み）",weight:"重さ 中 ・ 履歴の扱いが変わる",
 what:"未push211件の中に秘密情報1点と100MB超の動画5本（約2.17GB）があり、そのままではpushできない。<mark>A1/A2の詳説ページは作成済みだが公開待ち</mark>。",
 hist:[["依頼","A1とA2でどういうことをするのか詳しく説明するページを作って"],["対応","詳説ページを作成した。公開先へのpush許可が出るまで止めている"],["今","公開許可と、A1かA2かの選択が要る"]],
 links:[],opts:[["詳説ページを公開して読む","公開許可が出たらリンクを出す",1],["A1 履歴書き換え","211件の粒度を残して秘密と大容量を除く"],["A2 squash","現在の完成状態を1件にまとめる"],["何もしない","ローカルのまま"]]},
-{id:11,lane:"week",due:"期限なし",dueSub:"公開判断",title:"why-hire記事の公開判断",weight:"重さ 小",
+{id:11,lane:"done",due:"期限なし",dueSub:"公開判断",title:"why-hire記事の公開判断",decision:"このまま公開（2026-12-13貼付済み）",weight:"重さ 小",
 what:"見せ方は案3に決定し、机で作業している宣材写真へ差し替え済み。マーカーと参照リンクも増量した。<mark>本番公開するか</mark>の話。",
 hist:[["経緯","見せ方5案から案3を選択。顔ズーム写真は使わない指示"],["対応","案3で実装し、マーカー17か所と参照リンクカードを入れてプレビュー公開した"],["今","公開判断だけ残っている"]],
 links:[["why-hireプレビュー","https://yukitchy.github.io/booking-trends-board/why-hire-preview/"],["見せ方5案","https://yukitchy.github.io/booking-trends-board/why-hire-layout-5/"]],
 opts:[["このまま公開","プレビューを本番にする",1],["プレビューのまま","もう少し磨く"]]},
-{id:12,lane:"any",due:"期限なし",dueSub:"",title:"つあろぐ重複を統合するか",weight:"重さ 小",
+{id:12,lane:"done",due:"期限なし",dueSub:"",title:"つあろぐ重複を統合するか",decision:"統合する（2026-12-13貼付済み）",weight:"重さ 小",
 what:"12/12ヨシくん宅の同じ集まりが、メンタル記事と「昼食会と相談」カードの2件になっている。",
 hist:[["経緯","メンタル収録と昼食会が同じ日にあり、記事が2本できた"],["対応","前半が重なり、後半の昼食会・相談はカード側だけにあることを確認した"],["今","統合するか分けたままか"]],
 links:[["メンタル記事","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/read/mental-1212.html"],["つあろぐ一覧","https://yukitchy.github.io/booking-trends-board/tsuarogu-guestbook/"]],
 opts:[["分けたまま","収録と昼食会で分ける",1],["統合する","メンタル記事を正に後半を付け足す"]]},
-{id:13,lane:"any",due:"期限なし",dueSub:"実機操作",title:"SnapToMuse6の再インストール",weight:"重さ 小 ・ iPhone側の操作",
+{id:13,lane:"done",due:"期限なし",dueSub:"実機操作",title:"SnapToMuse6の再インストール",decision:"入口から6を入れる（2026-12-13貼付済み）",weight:"重さ 小 ・ iPhone側の操作",
 what:"背面タップ2回で画面をMuseのチャット欄に入れて指示する仕組み。<mark>共有シート版6が正解</mark>で、入れ直し待ち。",
 hist:[["経緯","スクショ添付で写真フォルダが溜まる問題から始まった"],["対応","メール自動送信版7は指示できないため不採用。版6で実機確認済み"],["今","6の再導入と背面タップ割り当て直しが残っている"]],
 links:[["SnapToMuse入口","https://yukitchy.github.io/booking-trends-board/snap-to-muse/"]],
 opts:[["入口から6を入れる","背面タップ2回へ割り当てる",1],["今のまま","スクショ添付で続ける"]]},
-{id:14,lane:"any",due:"期限なし",dueSub:"家で確認",title:"Echo用ケーブルの動作確認",weight:"重さ 小",
+{id:14,lane:"done",due:"期限なし",dueSub:"家で確認",title:"Echo用ケーブルの動作確認",decision:"後回し（2026-12-13貼付済み）",weight:"重さ 小",
 what:"Echo Show 5用に12V・DC丸プラグ外径4.0mm内径1.7mmのType-C→DCケーブルが正解と確認済み。",
 hist:[["経緯","電源仕様を調べて、合うケーブルを特定した"],["対応","候補はあきばお〜の500円ケーブル"],["今","家で実際に電源が入るかの確認が残っている"]],
 links:[],opts:[["挿して起動確認","入らなければ電源側を疑う",1],["後回し",""]]},
@@ -173,7 +173,7 @@ what:"メンタルよわよわのネタボード見た目5案v2が選択待ち�
 hist:[["経緯","ネタ帳の見せ方を5案で作り直した"],["対応","v2ボードを公開した"],["今","番号を選べばその形で実装する"]],
 links:[["ネタボード5案v2","https://yukitchy.github.io/booking-trends-board/mental-yowayowa-neta-5-v2/"]],
 opts:[["ボードを見て番号で選ぶ","リンク先で比べて決める",1],["今のままでよい",""]]},
-{id:16,lane:"any",due:"期限なし",dueSub:"ログイン不可",title:"Instagram uenotourの閉鎖",weight:"重さ 小 ・ ログインできればすぐ",
+{id:16,lane:"done",due:"期限なし",dueSub:"ログイン不可",title:"Instagram uenotourの閉鎖",decision:"放置（2026-12-13貼付済み）",weight:"重さ 小 ・ ログインできればすぐ",
 what:"投稿0件・フォロワー31人のuenotourを閉じたいが、ログインできず止まっている。",
 hist:[["経緯","LETページは非公開化済み。uenotourも閉じる流れ"],["対応","保存ログインでも接続できず、切替候補にも出なかった"],["今","時間をおくか、uenotourでログインした状態を用意してもらうか"]],
 links:[["uenotour","https://www.instagram.com/uenotour/"]],
@@ -203,6 +203,7 @@ let filter="all",query="";
 let decided={},copiedDone={};
 try{decided=JSON.parse(localStorage.getItem("tama-decided")||"{}")}catch(e){decided={}}
 try{copiedDone=JSON.parse(localStorage.getItem("tama-copied-done")||"{}")}catch(e){copiedDone={}}
+ITEMS.forEach(i=>{if(i.lane==="done")delete decided[i.id]});localStorage.setItem("tama-decided",JSON.stringify(decided));
 let swipeIdx=0;
 const main=document.getElementById("main"),bar=document.getElementById("bar"),stats=document.getElementById("stats");
 function isCopied(i){return copiedDone[i.id]!==undefined}
@@ -213,7 +214,7 @@ if(typeof sel==="string"&&sel.startsWith("other:"))return `玉${i.id}「${i.titl
 return `玉${i.id}「${i.title}」→ ${i.opts[sel][0]}`})}
 function renderAnswer(){const lines=answerLines(),btn=document.getElementById("copyBtn");
 document.getElementById("answerTxt").textContent=lines.length?`${lines.length}件選択済み\n`+lines.join("\n"):"選択肢をタップしてやぁん";
-btn.disabled=!lines.length;btn.textContent=lines.length?`全部コピー（${lines.length}件）`:"全部コピー"}
+btn.disabled=!lines.length;btn.textContent=lines.length?`全部コピー（${lines.length}件）`:"全部コピー";const pb=document.getElementById("pastedBtn");if(pb)pb.disabled=!lines.length}
 function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone));renderStats();renderAnswer();renderMain();renderSwipe()}
 function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");return{today:open.filter(i=>i.lane==="today").length,open:open.length,done:ITEMS.filter(i=>effLane(i)==="done").length,decided:answerLines().length}}
 function renderStats(){const c=counts();stats.innerHTML=`<div class="stat">今日 <b>${c.today}</b>件</div><div class="stat">判断待ち <b>${c.open}</b>件</div><div class="stat">この端末で選択済み <b>${c.decided}</b>件</div><div class="stat">決まったもの <b>${c.done}</b>件</div>`}
@@ -228,9 +229,10 @@ return `<article class="card ${cp||sel==="resolved"?"resolved-card":sel!==undefi
 ${IMGS[i.id]?`<a class="shot" href="${IMGS[i.id][2]}" target="_blank" rel="noopener"><figure class="shot" style="margin:0;border:0;border-radius:0"><img src="${IMGS[i.id][0]}" alt="${IMGS[i.id][1]}の画面" loading="lazy"><figcaption><span>${IMGS[i.id][1]}</span><span>開く ↗</span></figcaption></figure></a>`:""}
 <div class="hist">${i.hist.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join("")}</div>
 ${i.links.length?`<div class="links">${i.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}
+${i.decision?`<div class="copied-note">✓ 決定：${i.decision}</div>`:""}
 ${cp?`<div class="copied-note">✓ コピー済み・対処済みとして移動した<br>${cp.answer}</div><button type="button" class="undo" data-undo="${i.id}">未決に戻す</button>`:""}
-${!cp&&i.opts.length?`<div class="opts">${i.opts.map((o,idx)=>`<button class="opt ${o[2]?"rec":""} ${sel===idx?"sel":""}" data-id="${i.id}" data-idx="${idx}">${o[2]?'<span class="tag">推奨</span>':""}<b>${o[0]}</b>${o[1]||""}</button>`).join("")}</div>`:""}
-${!cp&&i.opts.length?`<div class="other ${typeof sel==="string"&&sel.startsWith("other:")?"sel":""}"><input id="other-${i.id}" type="text" placeholder="その他（自由入力）" value="${typeof sel==="string"&&sel.startsWith("other:")?sel.slice(6).replace(/"/g,"&quot;"):""}"><button type="button" data-other="${i.id}">これで答える</button></div>`:""}
+${!cp&&i.lane!=="done"&&i.opts.length?`<div class="opts">${i.opts.map((o,idx)=>`<button class="opt ${o[2]?"rec":""} ${sel===idx?"sel":""}" data-id="${i.id}" data-idx="${idx}">${o[2]?'<span class="tag">推奨</span>':""}<b>${o[0]}</b>${o[1]||""}</button>`).join("")}</div>`:""}
+${!cp&&i.lane!=="done"&&i.opts.length?`<div class="other ${typeof sel==="string"&&sel.startsWith("other:")?"sel":""}"><input id="other-${i.id}" type="text" placeholder="その他（自由入力）" value="${typeof sel==="string"&&sel.startsWith("other:")?sel.slice(6).replace(/"/g,"&quot;"):""}"><button type="button" data-other="${i.id}">これで答える</button></div>`:""}
 ${!cp&&i.lane!=="done"?`<div class="resolved-row"><button type="button" class="resolved ${sel==="resolved"?"on":""}" data-resolved="${i.id}">${sel==="resolved"?"✓ 解決済（タップで取り消し）":"解決済にする"}</button></div>`:""}
 ${i.weight?`<div class="weight">${i.weight}</div>`:""}</article>`}
 function renderMain(){let html="",shown=0;
@@ -298,6 +300,17 @@ function bindSwipeNav(el){el.querySelectorAll("[data-sw]").forEach(b=>b.onclick=
 if(b.dataset.sw==="decide"){document.body.classList.remove("mode-list");renderSwipe()}
 else{document.body.classList.add("mode-list");filter=b.dataset.sw==="done"?"done":"all";render();
 window.scrollTo({top:0,behavior:"smooth"})}})}
+function moveSelectedToDone(){const now=new Date().toISOString();let n=0;
+ITEMS.filter(i=>i.lane!=="done"&&!isCopied(i)&&decided[i.id]!==undefined).forEach(i=>{
+const sel=decided[i.id];
+const answer=sel==="resolved"?`玉${i.id}「${i.title}」→ 解決済`
+:typeof sel==="string"&&sel.startsWith("other:")?`玉${i.id}「${i.title}」→ その他：${sel.slice(6)}`
+:`玉${i.id}「${i.title}」→ ${i.opts[sel][0]}`;
+copiedDone[i.id]={answer,sel,at:now};delete decided[i.id];n++});
+swipeIdx=0;saveDecided();return n}
+document.getElementById("pastedBtn").onclick=()=>{const n=moveSelectedToDone();if(!n)return;
+document.getElementById("answerTxt").textContent=`貼り付け済みの${n}件を「決まったもの」へ移したやぁん。もう下には残らんやぁん。`;
+setTimeout(renderAnswer,2600)};
 document.getElementById("copyBtn").onclick=async()=>{const lines=answerLines();if(!lines.length)return;
 const text=lines.join("\n"),btn=document.getElementById("copyBtn");
 let ok=false;
@@ -305,15 +318,8 @@ try{await navigator.clipboard.writeText(text);ok=true}
 catch(e){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
 document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){ok=false}ta.remove()}
 if(!ok){document.getElementById("answerTxt").textContent=text+"\n（長押しでコピーしてやぁん）";return}
-/* コピー成功＝対処済み。選んだ玉を全部「決まったもの」へ移す */
-const now=new Date().toISOString();
-ITEMS.filter(i=>i.lane!=="done"&&!isCopied(i)&&decided[i.id]!==undefined).forEach(i=>{
-const sel=decided[i.id];
-const answer=sel==="resolved"?`玉${i.id}「${i.title}」→ 解決済`
-:typeof sel==="string"&&sel.startsWith("other:")?`玉${i.id}「${i.title}」→ その他：${sel.slice(6)}`
-:`玉${i.id}「${i.title}」→ ${i.opts[sel][0]}`;
-copiedDone[i.id]={answer,sel,at:now};delete decided[i.id]});
-swipeIdx=0;saveDecided();
+/* コピー成功＝対処済み。選んだ玉を全部「決まったもの」へ移し、下のバーから消す */
+moveSelectedToDone();
 btn.disabled=true;btn.textContent=`${lines.length}件コピーして済みへ移した`;
 document.getElementById("answerTxt").textContent=`${lines.length}件コピーした。対処済みとして「決まったもの」へ移したやぁん。チャットに貼ってやぁん。`;
 setTimeout(renderAnswer,2600)};
