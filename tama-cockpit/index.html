@@ -163,7 +163,7 @@ footer{background:#fff;border:1.5px solid #dbeafe;color:#52627a;border-radius:18
 <header><div class="k">TAMA COCKPIT ・ PC/スマホ統一デザイン</div><h1>俺の<span class="y">玉</span>コックピット</h1>
 <p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。PCは左サイドバー＋一覧、スマホはスワイプカードで1件ずつ決める。見た目と部品は両方で統一した。選んだ分は全部下に溜まり、右下ボタンでまとめてコピーしてチャットに貼るだけ。<mark>コピーした玉は対処済みとして「決まったもの」へ移る</mark>。終わった玉は「解決済」ボタンでも閉じられる。</p>
 <div class="rule"></div><div class="stats" id="stats"></div>
-<p style="margin-top:10px;font-size:12px;color:#7c8aa0">最終更新 2026-12-13 16:38 JST ・ 更新ボタンは左バーだけ／黄の動く帯は削除（PC左サイドバー／スマホスワイプ） ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<p style="margin-top:10px;font-size:12px;color:#7c8aa0">最終更新 2026-12-13 16:43 JST ・ 自由入力はEnterで確定せず黄色いボタンでだけ確定（PC左サイドバー／スマホスワイプ） ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
 <div class="bar" id="bar"></div>
 <section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
@@ -335,7 +335,7 @@ main.querySelectorAll("[data-resolved]").forEach(b=>b.onclick=()=>{const item=IT
 if(decided[item.id]==="resolved")delete decided[item.id];else decided[item.id]="resolved";
 saveDecided();document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
 main.querySelectorAll("[data-undo]").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.undo);const cp=copiedDone[item.id];delete copiedDone[item.id];if(cp&&cp.sel!==undefined)decided[item.id]=cp.sel;saveDecided()});
-main.querySelectorAll(".other input").forEach(inp=>inp.onkeydown=e=>{if(e.key==="Enter")inp.nextElementSibling.click()})}
+/* 自由入力はEnterで確定しない（IME変換のEnterで誤確定するため）。確定は黄色い「これで答える」ボタンのクリックだけ */}
 function render(){renderStats();renderBar();renderMain();renderAnswer()}
 function swipeQueue(){return ITEMS.filter(i=>i.lane!=="done"&&!isCopied(i))}
 function renderSwipe(){const el=document.getElementById("swipeApp");if(!el)return;
@@ -366,7 +366,7 @@ const otherBtn=document.getElementById("swOtherBtn"),otherInput=document.getElem
 otherBtn.onclick=()=>{const text=otherInput.value.trim();
 if(!text){otherInput.focus();otherInput.placeholder="その他を書いてやぁん";return}
 decided[i.id]="other:"+text;saveDecided();setTimeout(advance,300)};
-otherInput.onkeydown=e=>{if(e.key==="Enter")otherBtn.click()};
+/* 自由入力はEnterで確定しない。確定は黄色いボタンのクリックだけ */
 document.getElementById("swResolved").onclick=()=>{const was=decided[i.id]==="resolved";
 if(was){delete decided[i.id];saveDecided()}else{decided[i.id]="resolved";saveDecided();setTimeout(advance,300)}};
 el.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{swipeIdx+=+b.dataset.pg;renderSwipe()});
