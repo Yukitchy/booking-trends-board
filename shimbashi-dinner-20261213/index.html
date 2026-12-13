@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Where to eat in Shimbashi">
 <meta property="og:description" content="新橋・日曜営業の夕飯6件をeatmapの形で。">
-<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shimbashi-dinner-20261213/og-eatmap-20261213.jpg">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shimbashi-dinner-20261213/og-photo-20261213.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shimbashi-dinner-20261213/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
@@ -23,7 +23,9 @@ h1 .area{color:var(--green);text-decoration:underline;text-decoration-thickness:
 .hero{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:118px 118px;gap:6px;margin-top:14px}
 .hero a{position:relative;display:block;color:#fff;text-decoration:none;overflow:hidden;border:3px solid var(--ink)}
 .hero a:first-child{grid-row:1/3}
-.hero .big{position:absolute;right:8px;bottom:-18px;font:900 110px/1 "Noto Sans JP";opacity:.28}
+.hero img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 38%,transparent 55%,rgba(0,0,0,.62))}
+.hero .hn,.hero .he{z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.65)}
 .hero .hn{position:absolute;left:12px;bottom:10px;font:900 19px/1.25 "Noto Sans JP"}
 .hero .he{position:absolute;left:12px;top:10px;font:800 11px Archivo;letter-spacing:.12em}
 .status{background:var(--ink);color:#fff;display:flex;justify-content:space-between;gap:10px;padding:9px 12px;font:800 13px Archivo,"Noto Sans JP";margin-top:6px}
@@ -45,9 +47,12 @@ h2{font:900 26px Archivo,"Noto Sans JP";margin:30px 0 10px;text-transform:upperc
 .sw.on{background:var(--green)}.sw.on i{left:24px;background:#fff}
 .card{background:#fff;border:3px solid var(--ink);margin-top:20px;box-shadow:6px 6px 0 rgba(18,18,18,.14)}
 .photo{position:relative;height:190px;color:#fff;overflow:hidden}
-.photo .big{position:absolute;right:14px;bottom:-34px;font:900 170px/1 "Noto Sans JP";opacity:.3}
+.photo img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(0,0,0,.58))}
+.photo .en{z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.65)}
+.pin img{width:34px;height:34px;object-fit:cover;display:block}
 .photo .en{position:absolute;left:16px;bottom:14px;font:900 26px Archivo;letter-spacing:.04em}
-.iconbtn{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center;border:2.5px solid #fff}
+.iconbtn{z-index:2;position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center;border:2.5px solid #fff}
 .iconbtn svg{width:24px;height:24px}
 .strip{background:var(--ink);color:#fff;display:flex;justify-content:space-between;gap:12px;padding:9px 14px;font:800 13.5px "Noto Sans JP"}
 .body{padding:14px 16px 16px}.cat{margin:0;color:var(--green);font:900 12px "Noto Sans JP";letter-spacing:.08em}
@@ -60,9 +65,9 @@ h2{font:900 26px Archivo,"Noto Sans JP";margin:30px 0 10px;text-transform:upperc
 <p class="tap">Tap to change area</p>
 <h1>Where to eat in <span class="area">Shimbashi</span></h1>
 <div class="hero">
-<a href="#s1" style="background:#14532d"><span class="he">SAKANAYA TETSU</span><span class="big">魚</span><span class="hn">さかなや 哲<br>魚と日本酒</span></a>
-<a href="#s2" style="background:#7c2d12"><span class="he">KAORIHIME</span><span class="big">話</span><span class="hn">かおりひめ</span></a>
-<a href="#s6" style="background:#713f12"><span class="he">MANTEI</span><span class="big">景</span><span class="hn">萬鉄・汐留46F</span></a>
+<a href="#s1"><img class="ph" src="img/sakanaya-tetsu-20261213.jpg" alt="さかなや哲の刺身盛り合わせ"><span class="he">SAKANAYA TETSU</span><span class="hn">さかなや 哲<br>魚と日本酒</span></a>
+<a href="#s2"><img class="ph" src="img/kaorihime-20261213.jpg" alt="かおりひめの店内"><span class="he">KAORIHIME</span><span class="hn">かおりひめ</span></a>
+<a href="#s6"><img class="ph" src="img/mantei-20261213.jpg" alt="萬鉄から見える夜景"><span class="he">MANTEI</span><span class="hn">萬鉄・汐留46F</span></a>
 </div>
 <div class="status"><span>SUN 2026.12.13</span><span>日曜営業 6件</span><span>19:00〜</span></div>
 
@@ -89,49 +94,49 @@ h2{font:900 26px Archivo,"Noto Sans JP";margin:30px 0 10px;text-transform:upperc
 <text x="500" y="112" font-size="13" font-weight="700" fill="#5D5A54" font-family="Noto Sans JP">汐留</text>
 <text x="296" y="24" font-size="12" font-weight="800" fill="#121212" font-family="Archivo">YAMANOTE</text>
 </svg>
-<a class="pin" style="left:58%;top:38%" href="#s1" data-cat="fish"><b>1</b><span>さかなや 哲</span></a>
-<a class="pin" style="left:66%;top:46%" href="#s2" data-cat="talk"><b>2</b><span>かおりひめ</span></a>
-<a class="pin" style="left:52%;top:56%" href="#s3" data-cat="fish"><b>3</b><span>海鮮居酒屋 浜焼き 団</span></a>
-<a class="pin" style="left:44%;top:44%" href="#s4" data-cat="talk fish"><b>4</b><span>一心 新橋店</span></a>
-<a class="pin" style="left:30%;top:66%" href="#s5" data-cat="charcoal"><b>5</b><span>炭の屋でてすけ</span></a>
-<a class="pin" style="left:86%;top:30%" href="#s6" data-cat="view"><b>6</b><span>鉄板和食とワイン 萬鉄</span></a>
+<a class="pin" style="left:64%;top:34%" href="#s1" data-cat="fish"><b>1</b><img src="img/sakanaya-tetsu-20261213.jpg" alt=""><span>さかなや 哲</span></a>
+<a class="pin" style="left:74%;top:50%" href="#s2" data-cat="talk"><b>2</b><img src="img/kaorihime-20261213.jpg" alt=""><span>かおりひめ</span></a>
+<a class="pin" style="left:55%;top:62%" href="#s3" data-cat="fish"><b>3</b><img src="img/hamayaki-dan-20261213.jpg" alt=""><span>海鮮居酒屋 浜焼き 団</span></a>
+<a class="pin" style="left:38%;top:42%" href="#s4" data-cat="talk fish"><b>4</b><img src="img/isshin-20261213.jpg" alt=""><span>一心 新橋店</span></a>
+<a class="pin" style="left:24%;top:70%" href="#s5" data-cat="charcoal"><b>5</b><img src="img/dedesuke-20261213.jpg" alt=""><span>炭の屋でですけ</span></a>
+<a class="pin" style="left:86%;top:30%" href="#s6" data-cat="view"><b>6</b><img src="img/mantei-20261213.jpg" alt=""><span>鉄板和食とワイン 萬鉄</span></a>
 
 </div>
 <p class="mapnote">ピンの位置はエリアの目安。正確な場所は各カード右上のマップボタンから。</p>
 
 <div class="nowrow"><button class="sw" id="nowSw" aria-label="営業中だけ表示"><i></i></button><span>OPEN NOW</span><span id="nowMsg" style="letter-spacing:0;font-family:'Noto Sans JP'"></span></div>
 <article class="card" id="s1" data-cat="fish" data-open="13" data-close="23">
-<div class="photo" style="background:#14532d"><span class="big">魚</span><span class="en">SAKANAYA TETSU</span>
+<div class="photo"><img class="ph" src="img/sakanaya-tetsu-20261213.jpg" alt="さかなや哲の刺身盛り合わせ"><span class="en">SAKANAYA TETSU</span>
 <a class="iconbtn" aria-label="Googleマップで開く" href="https://www.google.com/maps/search/?api=1&query=%E3%81%95%E3%81%8B%E3%81%AA%E3%82%84%E5%93%B2+%E6%96%B0%E6%A9%8B"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" fill="#fff"/><circle cx="12" cy="10" r="2.6" fill="#121212"/></svg></a></div>
 <div class="strip"><span>◷ 日曜 13:00–23:00</span><span>⌖ 新橋</span></div>
 <div class="body"><p class="cat">魚・日本酒</p><h3>1. さかなや 哲</h3><p>鮮魚と季節の日本酒。小箱で2人にちょうどいい。刺身・アジフライ・銀だら西京焼き。</p></div></article>
-<article class="card" id="s2" data-cat="talk" data-open="17" data-close="23">
-<div class="photo" style="background:#7c2d12"><span class="big">話</span><span class="en">KAORIHIME</span>
+<article class="card" id="s2" data-cat="talk" data-open="17" data-close="22">
+<div class="photo"><img class="ph" src="img/kaorihime-20261213.jpg" alt="かおりひめの店内"><span class="en">KAORIHIME</span>
 <a class="iconbtn" aria-label="Googleマップで開く" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%8A%E3%82%8A%E3%81%B2%E3%82%81+%E6%96%B0%E6%A9%8B2-19-10"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" fill="#fff"/><circle cx="12" cy="10" r="2.6" fill="#121212"/></svg></a></div>
-<div class="strip"><span>◷ 日曜 17:00–23:00</span><span>⌖ 新橋2-19-10・駅徒歩1分</span></div>
+<div class="strip"><span>◷ 日曜 17:00–22:00</span><span>⌖ 新橋2-19-10・駅徒歩1分</span></div>
 <div class="body"><p class="cat">個室・話しやすい</p><h3>2. かおりひめ</h3><p>新橋マリンビル2F。半個室あり。話しやすさ重視ならここ。</p></div></article>
 <article class="card" id="s3" data-cat="fish" data-open="15" data-close="23">
-<div class="photo" style="background:#0c4a6e"><span class="big">浜</span><span class="en">HAMAYAKI DAN</span>
+<div class="photo"><img class="ph" src="img/hamayaki-dan-20261213.jpg" alt="浜焼き団の海鮮鍋コース"><span class="en">HAMAYAKI DAN</span>
 <a class="iconbtn" aria-label="Googleマップで開く" href="https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E9%AE%AE%E5%B1%85%E9%85%92%E5%B1%8B+%E6%B5%9C%E7%84%BC%E3%81%8D+%E5%9B%A3+%E6%96%B0%E6%A9%8B"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" fill="#fff"/><circle cx="12" cy="10" r="2.6" fill="#121212"/></svg></a></div>
 <div class="strip"><span>◷ 日曜 15:00–23:00</span><span>⌖ 新橋</span></div>
 <div class="body"><p class="cat">魚・日本酒</p><h3>3. 海鮮居酒屋 浜焼き 団</h3><p>浜焼きと刺身、日本酒。カウンターもテーブルもあり、予算3,000〜4,000円目安。</p></div></article>
 <article class="card" id="s4" data-cat="talk fish" data-open="13" data-close="24">
-<div class="photo" style="background:#581c87"><span class="big">酒</span><span class="en">ISSHIN</span>
+<div class="photo"><img class="ph" src="img/isshin-20261213.jpg" alt="一心新橋店の焼き鳥"><span class="en">ISSHIN</span>
 <a class="iconbtn" aria-label="Googleマップで開く" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E5%BF%83+%E6%96%B0%E6%A9%8B%E5%BA%97"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" fill="#fff"/><circle cx="12" cy="10" r="2.6" fill="#121212"/></svg></a></div>
 <div class="strip"><span>◷ 日曜 13:00–24:00</span><span>⌖ 新橋</span></div>
 <div class="body"><p class="cat">個室・日本酒</p><h3>4. 一心 新橋店</h3><p>鮮魚・焼き鳥・47都道府県の日本酒。個室完備で、長く話す夜向き。</p></div></article>
-<article class="card" id="s5" data-cat="charcoal" data-open="12" data-close="23">
-<div class="photo" style="background:#292524"><span class="big">炭</span><span class="en">DETESUKE</span>
+<article class="card" id="s5" data-cat="charcoal" data-open="15" data-close="22">
+<div class="photo"><img class="ph" src="img/dedesuke-20261213.jpg" alt="炭の屋でですけの炭火焼き串"><span class="en">DEDESUKE</span>
 <a class="iconbtn" aria-label="Googleマップで開く" href="https://www.google.com/maps/search/?api=1&query=%E7%82%AD%E3%81%AE%E5%B1%8B%E3%81%A7%E3%81%A6%E3%81%99%E3%81%91+%E6%96%B0%E6%A9%8B3-16-4"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" fill="#fff"/><circle cx="12" cy="10" r="2.6" fill="#121212"/></svg></a></div>
-<div class="strip"><span>◷ 日曜 12:00–23:00</span><span>⌖ 新橋3-16-4・烏森側</span></div>
-<div class="body"><p class="cat">炭火</p><h3>5. 炭の屋でてすけ</h3><p>炭火系の居酒屋で、烏森側の夜らしい一軒。</p></div></article>
-<article class="card" id="s6" data-cat="view" data-open="0" data-close="24">
-<div class="photo" style="background:#713f12"><span class="big">景</span><span class="en">MANTEI</span>
+<div class="strip"><span>◷ 日曜 15:00–22:00</span><span>⌖ 新橋3-16-4・烏森側</span></div>
+<div class="body"><p class="cat">炭火</p><h3>5. 炭の屋でですけ</h3><p>炭火系の居酒屋で、烏森側の夜らしい一軒。</p></div></article>
+<article class="card" id="s6" data-cat="view" data-open="17" data-close="22">
+<div class="photo"><img class="ph" src="img/mantei-20261213.jpg" alt="萬鉄から見える夜景"><span class="en">MANTEI</span>
 <a class="iconbtn" aria-label="Googleマップで開く" href="https://www.google.com/maps/search/?api=1&query=%E8%90%AC%E9%89%84+%E3%82%AB%E3%83%AC%E3%83%83%E3%82%BF%E6%B1%90%E7%95%99+46F"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" fill="#fff"/><circle cx="12" cy="10" r="2.6" fill="#121212"/></svg></a></div>
-<div class="strip"><span>◷ 日曜 日曜営業</span><span>⌖ カレッタ汐留46F</span></div>
+<div class="strip"><span>◷ 日曜 17:00–22:00</span><span>⌖ カレッタ汐留46F</span></div>
 <div class="body"><p class="cat">夜景・特別</p><h3>6. 鉄板和食とワイン 萬鉄</h3><p>東新橋1-8-2 カレッタ汐留46F。夜景とハンバーグ。少し特別感を出すならここ。</p></div></article>
 
-<p class="note">外した店：まこちゃん本店は日曜・祝日休みのため除外。営業時間は2026-12-13確認時点の公開情報。入店前に空席だけ確認すると安心。</p>
+<p class="note">外した店：まこちゃん本店は日曜・祝日休みのため除外。営業時間は2026-12-13確認時点の公開情報。入店前に空席だけ確認すると安心。<br>写真出典：さかなや哲公式（Retty）／エンジョイ！東京／浜焼き団公式／ホットペッパーグルメ／ぐるなび／萬鉄公式。</p>
 </div>
 <script>
 var cur='all',nowOnly=false;
