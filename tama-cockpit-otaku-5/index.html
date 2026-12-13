@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>玉コックピット オタクリード要素 磨き5案</title>
+<meta property="og:title" content="玉コックピット オタクリード要素 磨き5案">
+<meta property="og:description" content="白×青の左サイドバー配置に、黄・マーキー・等幅マイクロラベル・番号・#タグを段階別に組み込んだ5案。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tama-cockpit-otaku-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tama-cockpit-otaku-5/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23f5c400'/></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#eef6ff,#fffbe8 55%,#fff);color:#243044}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+header{padding:34px 20px 8px}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.k{color:#2563eb;font-weight:900;letter-spacing:.18em;font-size:12px}
+h1{margin:6px 0;font-size:clamp(25px,4.4vw,42px);white-space:nowrap;line-height:1.15}
+h1 .y{background:linear-gradient(transparent 55%,#ffe45c 55%);padding:0 4px}
+header p{line-height:1.75;color:#52627a;max-width:900px}
+.rule{height:6px;border-radius:99px;background:linear-gradient(90deg,#2563eb,#f5c400);width:200px;margin:14px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{background:#fff;border:1.5px solid #dbeafe;border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px}
+.chip.y{background:#fff3b0;border-color:#f5c400}
+.src{font-size:13px;color:#52627a}.src a{color:#2563eb;font-weight:800}
+.plan{background:#ffffffd9;border:1.5px solid #e2e8f0;border-radius:22px;padding:22px;margin:26px 0;box-shadow:0 12px 32px #64748b1f}
+.plan h2{margin:0 0 6px;font-size:24px;line-height:1.3}.tag{display:inline-block;color:#1e3a8a;background:#ffe45c;font-size:12px;font-weight:900;padding:3px 11px;border-radius:999px;vertical-align:3px;margin-left:8px}
+.desc{line-height:1.75;color:#475569;margin:0 0 16px}.desc b{background:linear-gradient(transparent 58%,#fde68a 58%);padding:0 3px}
+/* mock common: white x blue, left sidebar + detail */
+.mock{border:1.5px solid #bfdbfe;border-radius:18px;overflow:hidden;background:#f5f9ff;font-size:13.5px;box-shadow:0 8px 24px #64748b1a}
+.bar{background:#dbeafe;padding:11px 14px;display:flex;gap:9px;align-items:center;font-weight:900;color:#1e3a8a;flex-wrap:wrap}
+.pill{border:1.5px solid #bfdbfe;border-radius:999px;padding:4px 11px;background:#fff;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;min-height:28px}
+.pill.on{background:#2563eb;color:#fff;border-color:#2563eb}.sp{flex:1}
+.upd{background:#fff;border:1.5px solid #2563eb;color:#2563eb;border-radius:999px;padding:5px 12px;font-weight:900;display:inline-flex;align-items:center;min-height:28px}
+.row{display:flex}.side{width:276px;flex:none;border-right:1.5px solid #bfdbfe;padding:12px;background:#eaf2ff}
+.item{display:flex;gap:10px;padding:9px;border-radius:14px;margin-bottom:8px;background:#fff;border:1.5px solid #e8edf5;line-height:1.45;align-items:center}
+.item img{width:52px;height:40px;object-fit:cover;border-radius:9px;flex:none}.item small{color:#7c8aa0}
+.item.on{border-color:#2563eb;box-shadow:0 0 0 3px #dbeafe}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.main{flex:1;padding:18px;min-width:0}.main h3{margin:0 0 6px;font-size:20px;line-height:1.4}
+.hero{width:100%;height:180px;object-fit:cover;border-radius:16px;border:1.5px solid #bfdbfe;display:block}
+.hist{background:#fff;border-left:5px solid #2563eb;border-radius:0 12px 12px 0;padding:11px 13px;line-height:1.75;margin:12px 0}
+.flow{display:flex;gap:6px;align-items:stretch;margin:12px 0;flex-wrap:wrap}
+.step{flex:1;min-width:108px;background:#dbeafe;border:1.5px solid #bfdbfe;border-radius:12px;padding:9px;text-align:center;font-weight:800;line-height:1.5}
+.arr{align-self:center;color:#2563eb;font-weight:900}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.lk{background:#fff;border:1.5px solid #e8edf5;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
+.lk img{width:100%;height:72px;object-fit:cover;display:block}.lk div{padding:8px 10px;font-weight:800;line-height:1.45}.lk small{color:#7c8aa0;font-weight:600}
+.chart{background:#fff;border:1.5px solid #e8edf5;border-radius:14px;padding:12px 14px;margin:12px 0}
+.crow{display:flex;align-items:center;gap:10px;margin:7px 0}.crow span{width:86px;font-weight:800}
+.track{flex:1;height:14px;background:#eef2f7;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:#2563eb}
+.tl{display:flex;margin:12px 0;border-radius:12px;overflow:hidden;border:1.5px solid #bfdbfe}
+.tl div{flex:1;padding:9px 4px;text-align:center;font-weight:900;background:#fff}.tl .hot{background:#dbeafe;color:#2563eb}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opt{border:2px solid #bfdbfe;border-radius:14px;padding:13px;background:#fff;cursor:pointer;text-align:left;font:inherit;line-height:1.55;color:inherit}
+.opt.rec{background:#2563eb;color:#fff;border-color:#2563eb}.opt.sel{outline:3px solid #f59e0b;outline-offset:2px}
+.other{display:flex;gap:8px;margin-top:10px}.other input{flex:1;border:2px dashed #b6c4d8;border-radius:12px;padding:11px;font:inherit;background:#fffef7;min-width:0}
+.other button,.done{border:0;border-radius:12px;padding:11px 17px;font:inherit;font-weight:900;cursor:pointer;background:#fbbf24;color:#3b2f04}
+.done{background:#d1fae5;color:#065f46;margin-top:10px}
+/* LEAD OTAKU elements */
+.marquee{overflow:hidden;background:#ffe45c;color:#3b2f04;border-bottom:1.5px solid #f5c400;white-space:nowrap}
+.marquee .in{display:inline-block;padding:6px 0;font-weight:900;letter-spacing:.14em;font-size:12px;animation:mq 22s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.micro{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.22em;font-weight:700;color:#2563eb;text-transform:uppercase}
+.hash{display:inline-block;background:#fff3b0;border:1.5px solid #f5c400;color:#6b5200;border-radius:999px;padding:2px 10px;font-weight:900;font-size:12px;margin:0 6px 6px 0}
+.bignum{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:900;color:#2563eb}
+.bracket{font-weight:900;color:#6b5200}
+/* v1 marquee only */
+.v1 .marquee{display:block}
+/* v2 number otaku */
+.v2 .item .bignum{font-size:22px;line-height:1}
+.v2 .step .bignum{display:block;font-size:18px}
+.v2 .main h3{font-size:22px}
+/* v3 yellow hero band */
+.yband{background:#ffe45c;border:1.5px solid #f5c400;border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.yband .bracket{font-size:13px}.yband h3{font-size:27px;margin:4px 0 2px;line-height:1.25}
+.yband h3 .q{color:#2563eb}.yband p{margin:0;font-weight:800;color:#5b4a00;line-height:1.6}
+/* v4 hashtag grouping */
+.v4 .side{background:#fdf6d8;border-right-color:#f0d860}
+.v4 .lk{border-color:#f0d860}.v4 .lk div::before{content:"#実物 ";color:#b58900}
+/* v5 full */
+.v5 .side{background:#ffe45c;border-right-color:#f5c400}
+.v5 .item{border-color:#f0d860}.v5 .bar{background:#2563eb;color:#fff}
+.v5 .pill{border-color:#93c5fd}.v5 .pill.on{background:#ffe45c;color:#1e3a8a;border-color:#ffe45c}
+.v5 .upd{border-color:#ffe45c;color:#ffe45c;background:transparent}
+.v5 .main h3{font-size:26px}.v5 .step{background:#fff3b0;border-color:#f0d860}
+.v5 .hist{border-left-color:#f5c400}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px #64748b1a}
+td,th{padding:12px;border-bottom:1px solid #e8edf5;text-align:left;line-height:1.6}
+footer{padding:8px 0 76px;color:#52627a;line-height:1.8}
+#copybar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:#fff;border:2px solid #2563eb;border-radius:999px;padding:10px 12px 10px 20px;display:none;gap:12px;align-items:center;box-shadow:0 14px 36px #2563eb33;font-weight:900;z-index:9;max-width:94vw}
+#copybar button{background:#2563eb;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:900;cursor:pointer;white-space:nowrap}
+@media(max-width:760px){.row{flex-direction:column}.side{width:auto;border:0}.opts,.links{grid-template-columns:1fr}h1{white-space:normal}.hero{height:150px}.plan{padding:16px}}
+</style></head><body>
+<header><div class="wrap"><div class="k mono">TAMA COCKPIT · PC PLAN 1 × LEAD OTAKU</div>
+<h1>白×青に<span class="y">オタクリード</span>を足す5案</h1><div class="rule"></div>
+<p>選ばれた案1「白×青 清潔コンサル」の左サイドバー＋詳細はそのままに、LEAD OTAKU（リードオタク）の文法を段階別に組み込んだ磨き5案。取り入れた要素は、黄の面、流れるマーキー帯、等幅のマイクロラベル、PROMISE式の大きな番号、＼見出し／の括弧、#タグ分類、FLOW式の経緯。黒い重さは戻さず、明るいまま勢いだけ足す形。</p>
+<div class="chips"><span class="chip">配置は案1固定</span><span class="chip y">黄マーキー</span><span class="chip y">等幅マイクロラベル</span><span class="chip y">TAMA 01 番号</span><span class="chip y">＼括弧見出し／</span><span class="chip y">#タグ</span><span class="chip">その他自由入力つき</span></div>
+<p class="src">参考の実物は <a href="https://wad-no-wad.com/otaku-x/" target="_blank" rel="noopener">LEAD OTAKU（wad-no-wad.com/otaku-x）↗</a>。文章・画像・キャラクターは流用せず、色と組み方だけを借りた。</p>
+</div></header>
+<div class="wrap" id="plans"></div>
+<div class="wrap"><h2>比べ表</h2>
+<table class="cmp"><tr><th>案</th><th>オタク濃度</th><th>読みやすさ</th><th>向いている使い方</th></tr>
+<tr><td><b>1 マーキーだけ</b></td><td>薄い</td><td>最高</td><td>普段の常用（推奨）</td></tr>
+<tr><td>2 番号オタク</td><td>中</td><td>高</td><td>玉の順番と経緯を一目で追う</td></tr>
+<tr><td>3 黄ヒーロー</td><td>中〜濃い</td><td>高</td><td>最優先1件に目を集める</td></tr>
+<tr><td>4 #タグ分類</td><td>中</td><td>高</td><td>期限と種類で仕分ける</td></tr>
+<tr><td>5 フルオタク</td><td>濃い</td><td>中〜高</td><td>決める勢いが欲しいとき</td></tr></table>
+<footer>推奨は案1＋案2の組み合わせ。マーキー帯と番号だけなら白×青の読みやすさを壊さず、開いた瞬間の勢いと順番の分かりやすさが足せる。番号で選んでもらったら、その濃度で本番コックピットのPC表示を組み替える。スマホのスワイプ型はそのまま残す。</footer></div>
+<div id="copybar"><span id="copytxt"></span><button id="copybtn">コピー</button></div>
+<script>
+const PLANS=[
+{n:1,t:'マーキーだけ',tag:'推奨',cls:'v1',desc:'白×青はそのまま、上端に<b>黄のマーキー帯</b>と等幅マイクロラベルだけ足す。一番安全で、開いた瞬間の勢いだけが増える。'},
+{n:2,t:'番号オタク',tag:'',cls:'v2',desc:'PROMISE 01式に<b>「TAMA 01」の大きな等幅番号</b>を左リストと経緯フローへ。順番と今どこかが一目で分かる。'},
+{n:3,t:'黄ヒーロー',tag:'',cls:'v3',desc:'詳細の冒頭だけ<b>黄の面＋＼今日決める／＋特大見出し</b>。最優先1件へ目が集まり、残りは白×青で読みやすい。'},
+{n:4,t:'#タグ分類',tag:'',cls:'v4',desc:'#ディレクター式に<b>#今日 #実演 #送信GO待ち</b>で玉を仕分ける。サイドバーは淡い黄で、分類が先に目に入る。'},
+{n:5,t:'フルオタク',tag:'',cls:'v5',desc:'黄サイドバー＋上下マーキー＋特大見出しの<b>全部入り</b>。勢いは最大だが、毎日開く道具としては少し賑やか。'}];
+const SIDE=[
+['../kenichi-today-5/og-20261213.jpg','1','ケンイチさん今日150分','今日18:00 · 重さ大','#ef4444',1,'#今日','#実演'],
+['../kenichi-listing-audit/og-20261213.jpg','3','Fabien返信','今日中 · 下書き済み','#f59e0b',0,'#今日','#送信GO待ち'],
+['../student-portal-karte/og.jpg','5','生徒カルテ実名公開','今日中 · 判断待ち','#f59e0b',0,'#今日','#公開判断'],
+['../tama-cockpit-mobile-5/og.jpg','7','楽天ブックス抽選10件','12/14 9:59締切','#ef4444',0,'#明日まで','#締切']];
+const LINKS=[
+['../kenichi-today-5/','../kenichi-today-5/og-20261213.jpg','今日150分の5案','推奨ミックス入り'],
+['../kenichi-dandori-demo/','../kenichi-dandori-demo/og-20261213.png','だんどりー実演セット','渡すセット5つ'],
+['../kenichi-listing-audit/','../kenichi-listing-audit/og-20261213.jpg','リスティング改善調査','数字の食い違い']];
+const MQ='TAMA COCKPIT ✦ DECIDE TODAY ✦ 俺の玉 ✦ TAMA COCKPIT ✦ DECIDE TODAY ✦ 俺の玉 ✦ ';
+function marquee(){return `<div class="marquee mono" aria-hidden="true"><span class="in">${MQ.repeat(2)}</span></div>`}
+function sideItem(p,s){
+ if(p.n===2)return `<div class="item ${s[5]?'on':''}"><div><span class="micro">TAMA</span><br><span class="bignum">${s[1].padStart(2,'0')}</span></div><div><b>${s[2]}</b><br><small>${s[3]}</small></div><span class="dot" style="background:${s[4]};margin-left:auto"></span></div>`;
+ if(p.n===4)return `<div class="item ${s[5]?'on':''}"><img src="${s[0]}" alt=""><div><span class="hash">${s[6]}</span><span class="hash">${s[7]}</span><br><b>${s[2]}</b><br><small>${s[3]}</small></div><span class="dot" style="background:${s[4]};margin-left:auto"></span></div>`;
+ return `<div class="item ${s[5]?'on':''}"><img src="${s[0]}" alt=""><div><b>${s[1]} ${s[2]}</b><br><small>${s[3]}</small></div><span class="dot" style="background:${s[4]};margin-left:auto"></span></div>`}
+function head(p){
+ if(p.n===3)return `<div class="yband"><div class="bracket">＼ 今日18:00までに決める ／</div><h3>まだ今日の150分、<span class="q">“実演”</span>に任せてないの？</h3><p>ケンイチさん第2回 · 18:00–20:30 · 実演セット公開済み</p></div>`;
+ if(p.n===5)return `<div class="micro">WHY TAMA · TODAY</div><h3>＼ 今日決める ／<br>ケンイチさん今日150分の使い方</h3>`;
+ if(p.n===2)return `<div class="micro">TAMA 01 · TODAY</div><h3>ケンイチさん今日150分の使い方</h3>`;
+ if(p.n===4)return `<div><span class="hash">#今日</span><span class="hash">#実演</span><span class="hash">#対面</span></div><h3>ケンイチさん今日150分の使い方</h3>`;
+ return `<div class="micro">TAMA COCKPIT · TODAY</div><h3>ケンイチさん今日150分の使い方</h3>`}
+function flow(p){
+ const steps=[['依頼','レベルに合わせて5案'],['対応','実演セット公開'],['今','進め方を決める'],['次','対面で見せる']];
+ return `<div class="flow">${steps.map((s,i)=>`${i?'<span class="arr">→</span>':''}<div class="step">${p.n===2||p.n===5?`<span class="bignum">0${i+1}</span>`:''}${s[0]}<br>${s[1]}</div>`).join('')}</div>`}
+function mock(p){return `<div class="mock ${p.cls}">
+${p.n===1||p.n===5?marquee():''}
+<div class="bar">● 俺の玉コックピット <span class="pill on">今日3</span><span class="pill">明日2</span><span class="pill">今週3</span><span class="pill">決まったもの13</span><span class="sp"></span><span class="upd">最新状態に更新</span></div>
+<div class="row"><div class="side"><div class="micro" style="margin:2px 2px 8px">WHO IS NEXT · 判断待ち</div>
+${SIDE.map(s=>sideItem(p,s)).join('')}
+<div class="chart" style="margin:4px 0 0"><b>期限の内訳</b>
+<div class="crow"><span>今日</span><div class="track"><div class="fill" style="width:38%"></div></div>3</div>
+<div class="crow"><span>明日まで</span><div class="track"><div class="fill" style="width:25%"></div></div>2</div>
+<div class="crow"><span>今週中</span><div class="track"><div class="fill" style="width:38%"></div></div>3</div></div></div>
+<div class="main">${head(p)}
+<img class="hero" src="../kenichi-archive/og-20261213.jpg" alt="ケンイチさん統合アーカイブ">
+<div class="tl"><div class="hot">18:00 宿題確認</div><div>18:30 実演</div><div>19:45 休憩</div><div>20:00 決める</div><div>20:30 終了</div></div>
+<div class="hist"><b>何の話：</b>今日18:00〜20:30の第2回で何をやるか決める話。実演セット・概要スライド・LP・改善調査は公開済み。</div>
+${flow(p)}
+<div class="links">${LINKS.map(l=>`<a class="lk" href="${l[0]}" target="_blank" rel="noopener"><img src="${l[1]}" alt=""><div>${l[2]}<br><small>${l[3]} ↗</small></div></a>`).join('')}</div>
+<div class="opts"><button class="opt rec" data-plan="${p.n}" data-ans="案${p.n} ${p.t}で本番へ">推奨：この濃度で本番へ<br>白×青＋オタクリード要素</button>
+<button class="opt" data-plan="${p.n}" data-ans="案${p.n} ${p.t}をもう少し薄く">もう少し薄く<br>黄と動きを一段落として再提示</button></div>
+<div class="other"><input placeholder="その他（自由入力）— 案${p.n}への注文"><button data-plan="${p.n}">これで答える</button></div>
+<button class="done" data-plan="${p.n}">解決済にする</button>
+</div></div>
+${p.n===5?marquee():''}
+</div>`}
+document.getElementById('plans').innerHTML=PLANS.map(p=>`<section class="plan"><h2>${p.n} ${p.t}${p.tag?`<span class="tag">${p.tag}</span>`:''}</h2><p class="desc">${p.desc}</p>${mock(p)}</section>`).join('');
+let answer='';
+function show(a){answer=a;const b=document.getElementById('copybar');b.style.display='flex';document.getElementById('copytxt').textContent=a;document.getElementById('copybtn').textContent='コピー'}
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');show('玉コックピット オタクリード磨き → '+b.dataset.ans)});
+document.querySelectorAll('.other button').forEach(b=>b.onclick=()=>{const v=b.parentElement.querySelector('input').value.trim();if(v)show('玉コックピット オタクリード磨き 案'+b.dataset.plan+' → その他：'+v)});
+document.querySelectorAll('.done').forEach(b=>b.onclick=()=>show('玉コックピット オタクリード磨き 案'+b.dataset.plan+' → 解決済'));
+document.getElementById('copybtn').onclick=async()=>{try{await navigator.clipboard.writeText(answer);document.getElementById('copybtn').textContent='コピー済み'}catch(e){document.getElementById('copybtn').textContent='長押しでコピー'}};
+</script></body></html>
