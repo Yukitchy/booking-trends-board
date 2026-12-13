@@ -262,6 +262,8 @@ footer{border-color:#f0d860;background:#fffbe8}
  .bar .side-resume{margin-top:2px;width:100%;padding:13px 16px;font-size:15px;min-height:52px}
  .bar .side-refresh{margin-top:0;width:100%}
 }
+/* 入力欄をタップした時のiPhone自動ズーム（グッと寄る）を防ぐ: 入力文字は16px以上にする */
+input,textarea,select{font-size:16px!important}
 </style></head><body>
 <div class="m-top"><img class="m-logo" src="logo-typo4-20261213.png" alt="俺の玉"><div class="m-top-btns"><button class="m-icon m-resume" id="mResumeBtn" type="button" aria-label="再開！！" title="再開！！（止まっている仕事を棚卸しして再開する）"><span class="ico" aria-hidden="true">▶</span></button><button class="m-icon m-refresh" id="mRefreshBtn" type="button" aria-label="最新状態に更新する" title="最新状態に更新する"><span class="ico" aria-hidden="true">↻</span></button></div></div>
 <div class="bar" id="bar"></div>
