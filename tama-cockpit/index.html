@@ -57,13 +57,47 @@ figure.shot{margin-left:0;margin-right:0}
 .answer button:disabled{background:#555;cursor:default}
 footer{font-size:13px;color:#444;line-height:1.8;margin-top:30px;background:#fff;border:2px solid #161616;border-radius:14px;padding:16px}
 footer b{color:#d92323}.empty{text-align:center;color:#666;padding:40px 0;font-weight:700}
+
+/* スマホ案2 スワイプカード型（本番） */
+#swipeApp{display:none}
+.backSwipe{display:none}
+@media(max-width:720px){
+ body:not(.mode-list) #main,body:not(.mode-list) .bar{display:none}
+ body.mode-list #swipeApp{display:none}
+ body:not(.mode-list) #swipeApp{display:block}
+ .backSwipe{display:inline-block;flex:0 0 auto;border:2px solid #161616;background:#ffe45c;border-radius:999px;padding:7px 14px;font-weight:900;font-size:14px;cursor:pointer;font-family:inherit}
+ header{padding:18px 16px 16px}h1{font-size:28px}.sw-pager span{font-size:11px;text-align:center}.sw-card{padding:14px}.due{font-size:12.5px}header p{font-size:13px}
+ .refresh{padding:11px 18px;font-size:15px;min-height:48px}
+}
+#swipeApp{max-width:640px;margin:0 auto;padding:12px 12px 24px}
+.sw-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 2px 8px}
+.sw-head b{font-size:22px}.sw-head span{font-size:12px;font-weight:800;color:#666;text-align:right}
+.sw-progress{height:8px;background:#ddd6c8;border-radius:99px;overflow:hidden;margin:0 2px 12px}
+.sw-progress i{display:block;height:100%;background:#d92323;border-radius:99px;transition:width .25s}
+.sw-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.sw-pager button{border:2px solid #161616;background:#fff;border-radius:999px;padding:8px 16px;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit;min-height:40px}
+.sw-pager button:disabled{opacity:.35}.sw-pager span{font-size:12px;font-weight:800;color:#555}
+.sw-card{background:#fff;border:2px solid #161616;border-radius:18px;padding:16px;box-shadow:4px 4px 0 #161616;touch-action:pan-y;transition:transform .18s ease,opacity .18s ease}
+.sw-card .opts{grid-template-columns:1fr}.sw-card .opt{padding:14px;font-size:15px;border-radius:14px}
+.sw-card .opt.sel{background:#137333;color:#fff;border-color:#137333;outline:none}
+.sw-card .opt.sel .tag{color:#ffe45c}
+.sw-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.sw-nav button{border:2px solid #161616;background:#fff;border-radius:14px;padding:10px 4px;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit;min-height:52px}
+.sw-nav button.on{background:#161616;color:#fff}.sw-nav b{display:block;font-size:17px;line-height:1.2}
+.sw-done{background:#fff;border:2px solid #137333;border-radius:18px;padding:28px 18px;text-align:center;box-shadow:4px 4px 0 #137333}
+.sw-done b{font-size:22px;display:block;margin-bottom:8px}.sw-done p{color:#555;line-height:1.7;margin:0 0 16px}
+.sw-done button{border:2px solid #161616;background:#ffe45c;border-radius:999px;padding:11px 20px;font-weight:900;font-size:14px;cursor:pointer;font-family:inherit}
+.copied-note{background:#e6f4ea;border:2px solid #137333;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:800;color:#0d5c28;line-height:1.6;margin-top:10px}
+.undo{margin-top:8px;width:100%;border:2px solid #161616;background:#fff;border-radius:12px;padding:10px 16px;font-size:13.5px;font-weight:900;font-family:inherit;cursor:pointer}
+details.hist summary{cursor:pointer;font-weight:900}
 </style></head><body>
 <header><div class="k">TAMA COCKPIT ・ 案2インボックス型</div><h1>俺の玉コックピット</h1>
-<p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。選択肢は複数選べる。選んだ分は全部下に溜まり、右下ボタンでまとめてコピーしてチャットに貼るだけ。終わった玉は「解決済」ボタンで閉じられる。</p>
+<p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。スマホは案2スワイプカード型で1件ずつ決める。選んだ分は全部下に溜まり、右下ボタンでまとめてコピーしてチャットに貼るだけ。<mark>コピーした玉は対処済みとして「決まったもの」へ移る</mark>。終わった玉は「解決済」ボタンでも閉じられる。</p>
 <div class="rule"></div><div class="stats" id="stats"></div>
 <div class="hero-actions"><button class="refresh" id="refreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="refreshLabel">最新状態に更新する</span></button><span class="refresh-note">公開済みの最新版を、キャッシュを切って開き直す。それでも古いときはチャットで「俺の玉」と送ってやぁん。</span></div>
-<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 15:25 JST ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<p style="margin-top:10px;font-size:12px;color:#999">最終更新 2026-12-13 15:36 JST ・ スマホ案2スワイプ本番化、コピーで済み移動 ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
 <div class="bar" id="bar"></div>
+<section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
 <div class="answer"><div class="txt" id="answerTxt">選択肢をタップしてやぁん</div><button id="copyBtn" disabled>全部コピー</button></div>
 <script>
@@ -166,34 +200,42 @@ const IMGS={
 105:["../student-portal-karte/og.jpg","生徒カルテ","https://yukitchy.github.io/booking-trends-board/student-portal-karte/"]
 };
 let filter="all",query="";
-const decided=JSON.parse(localStorage.getItem("tama-decided")||"{}");
+let decided={},copiedDone={};
+try{decided=JSON.parse(localStorage.getItem("tama-decided")||"{}")}catch(e){decided={}}
+try{copiedDone=JSON.parse(localStorage.getItem("tama-copied-done")||"{}")}catch(e){copiedDone={}}
+let swipeIdx=0;
 const main=document.getElementById("main"),bar=document.getElementById("bar"),stats=document.getElementById("stats");
-function answerLines(){return ITEMS.filter(i=>i.lane!=="done"&&decided[i.id]!==undefined).map(i=>{const sel=decided[i.id];
+function isCopied(i){return copiedDone[i.id]!==undefined}
+function effLane(i){return isCopied(i)?"done":i.lane}
+function answerLines(){return ITEMS.filter(i=>i.lane!=="done"&&!isCopied(i)&&decided[i.id]!==undefined).map(i=>{const sel=decided[i.id];
 if(sel==="resolved")return `玉${i.id}「${i.title}」→ 解決済`;
 if(typeof sel==="string"&&sel.startsWith("other:"))return `玉${i.id}「${i.title}」→ その他：${sel.slice(6)}`;
 return `玉${i.id}「${i.title}」→ ${i.opts[sel][0]}`})}
 function renderAnswer(){const lines=answerLines(),btn=document.getElementById("copyBtn");
 document.getElementById("answerTxt").textContent=lines.length?`${lines.length}件選択済み\n`+lines.join("\n"):"選択肢をタップしてやぁん";
 btn.disabled=!lines.length;btn.textContent=lines.length?`全部コピー（${lines.length}件）`:"全部コピー"}
-function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));renderStats();renderAnswer();renderMain()}
-function counts(){const open=ITEMS.filter(i=>i.lane!=="done");return{today:open.filter(i=>i.lane==="today").length,open:open.length,done:ITEMS.filter(i=>i.lane==="done").length,decided:answerLines().length}}
+function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone));renderStats();renderAnswer();renderMain();renderSwipe()}
+function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");return{today:open.filter(i=>i.lane==="today").length,open:open.length,done:ITEMS.filter(i=>effLane(i)==="done").length,decided:answerLines().length}}
 function renderStats(){const c=counts();stats.innerHTML=`<div class="stat">今日 <b>${c.today}</b>件</div><div class="stat">判断待ち <b>${c.open}</b>件</div><div class="stat">この端末で選択済み <b>${c.decided}</b>件</div><div class="stat">決まったもの <b>${c.done}</b>件</div>`}
-function renderBar(){bar.innerHTML=[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}">${v}</button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`;
+function renderBar(){bar.innerHTML=`<button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}">${v}</button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`;
 bar.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+const bs=document.getElementById("backSwipe");if(bs)bs.onclick=()=>{document.body.classList.remove("mode-list");window.scrollTo({top:0,behavior:"smooth"})};
 const q=document.getElementById("q");q.oninput=()=>{query=q.value;renderMain();const nq=document.getElementById("q");nq.focus();nq.setSelectionRange(nq.value.length,nq.value.length)}}
 function card(i){const sel=decided[i.id];
-return `<article class="card ${sel==="resolved"?"resolved-card":sel!==undefined?"decided":""}" id="card-${i.id}"><div class="top"><div class="num">${i.lane==="done"?"✓":i.id}</div><h2>${i.title}</h2><div class="due">${i.due}<small>${i.dueSub||""}</small></div></div>
+const cp=copiedDone[i.id];
+return `<article class="card ${cp||sel==="resolved"?"resolved-card":sel!==undefined?"decided":""}" id="card-${i.id}"><div class="top"><div class="num">${effLane(i)==="done"?"✓":i.id}</div><h2>${i.title}</h2><div class="due">${i.due}<small>${i.dueSub||""}</small></div></div>
 <p class="what">${i.what}</p>
 ${IMGS[i.id]?`<a class="shot" href="${IMGS[i.id][2]}" target="_blank" rel="noopener"><figure class="shot" style="margin:0;border:0;border-radius:0"><img src="${IMGS[i.id][0]}" alt="${IMGS[i.id][1]}の画面" loading="lazy"><figcaption><span>${IMGS[i.id][1]}</span><span>開く ↗</span></figcaption></figure></a>`:""}
 <div class="hist">${i.hist.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join("")}</div>
 ${i.links.length?`<div class="links">${i.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}
-${i.opts.length?`<div class="opts">${i.opts.map((o,idx)=>`<button class="opt ${o[2]?"rec":""} ${sel===idx?"sel":""}" data-id="${i.id}" data-idx="${idx}">${o[2]?'<span class="tag">推奨</span>':""}<b>${o[0]}</b>${o[1]||""}</button>`).join("")}</div>`:""}
-${i.opts.length?`<div class="other ${typeof sel==="string"&&sel.startsWith("other:")?"sel":""}"><input id="other-${i.id}" type="text" placeholder="その他（自由入力）" value="${typeof sel==="string"&&sel.startsWith("other:")?sel.slice(6).replace(/"/g,"&quot;"):""}"><button type="button" data-other="${i.id}">これで答える</button></div>`:""}
-${i.lane!=="done"?`<div class="resolved-row"><button type="button" class="resolved ${sel==="resolved"?"on":""}" data-resolved="${i.id}">${sel==="resolved"?"✓ 解決済（タップで取り消し）":"解決済にする"}</button></div>`:""}
+${cp?`<div class="copied-note">✓ コピー済み・対処済みとして移動した<br>${cp.answer}</div><button type="button" class="undo" data-undo="${i.id}">未決に戻す</button>`:""}
+${!cp&&i.opts.length?`<div class="opts">${i.opts.map((o,idx)=>`<button class="opt ${o[2]?"rec":""} ${sel===idx?"sel":""}" data-id="${i.id}" data-idx="${idx}">${o[2]?'<span class="tag">推奨</span>':""}<b>${o[0]}</b>${o[1]||""}</button>`).join("")}</div>`:""}
+${!cp&&i.opts.length?`<div class="other ${typeof sel==="string"&&sel.startsWith("other:")?"sel":""}"><input id="other-${i.id}" type="text" placeholder="その他（自由入力）" value="${typeof sel==="string"&&sel.startsWith("other:")?sel.slice(6).replace(/"/g,"&quot;"):""}"><button type="button" data-other="${i.id}">これで答える</button></div>`:""}
+${!cp&&i.lane!=="done"?`<div class="resolved-row"><button type="button" class="resolved ${sel==="resolved"?"on":""}" data-resolved="${i.id}">${sel==="resolved"?"✓ 解決済（タップで取り消し）":"解決済にする"}</button></div>`:""}
 ${i.weight?`<div class="weight">${i.weight}</div>`:""}</article>`}
 function renderMain(){let html="",shown=0;
 for(const [lane,label] of LANES){if(filter!=="all"&&filter!==lane)continue;
-const items=ITEMS.filter(i=>i.lane===lane&&(!query||JSON.stringify(i).includes(query)));
+const items=ITEMS.filter(i=>effLane(i)===lane&&(!query||JSON.stringify(i).includes(query)));
 if(!items.length)continue;shown+=items.length;
 html+=`<div class="lane">${label}<span>${items.length}件</span></div>`+items.map(card).join("")}
 main.innerHTML=shown?html+`<footer><b>出し方の約束</b><br>「俺の玉」と言われたら、まず一次情報で精査して済んだものを外し、このページを最新化してからリンクを出す。チャットでは最優先の1件だけを、経緯とリンクと選択肢つきで出す。番号だけ・記号だけの玉は出さない。メール送信など取り消せないものは事前確認する。決まった玉は「決まったもの」へ移し、決まるまで繰り返し出す。</footer>`:'<div class="empty">該当なしやぁん</div>';
@@ -208,14 +250,74 @@ document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavio
 main.querySelectorAll("[data-resolved]").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.resolved);
 if(decided[item.id]==="resolved")delete decided[item.id];else decided[item.id]="resolved";
 saveDecided();document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
+main.querySelectorAll("[data-undo]").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.undo);const cp=copiedDone[item.id];delete copiedDone[item.id];if(cp&&cp.sel!==undefined)decided[item.id]=cp.sel;saveDecided()});
 main.querySelectorAll(".other input").forEach(inp=>inp.onkeydown=e=>{if(e.key==="Enter")inp.nextElementSibling.click()})}
 function render(){renderStats();renderBar();renderMain();renderAnswer()}
+function swipeQueue(){return ITEMS.filter(i=>i.lane!=="done"&&!isCopied(i))}
+function renderSwipe(){const el=document.getElementById("swipeApp");if(!el)return;
+const q=swipeQueue(),total=ITEMS.filter(i=>i.lane!=="done").length;
+const settled=total-q.filter(i=>decided[i.id]===undefined).length;
+const remain=q.filter(i=>decided[i.id]===undefined).length;
+swipeIdx=Math.max(0,Math.min(swipeIdx,q.length-1));
+const nav=`<div class="sw-nav"><button type="button" class="on" data-sw="decide"><b>●</b>決める</button><button type="button" data-sw="list"><b>☰</b>一覧</button><button type="button" data-sw="done"><b>✓</b>済み ${counts().done}</button></div>`;
+if(!q.length){el.innerHTML=`<div class="sw-head"><b>俺の玉</b><span>判断待ち 0件</span></div><div class="sw-progress"><i style="width:100%"></i></div><div class="sw-done"><b>全部さばけたやぁん</b><p>コピーした玉は「決まったもの」へ移してある。<br>戻したいものは済み一覧から未決に戻せる。</p><button type="button" data-sw="done">済みを見る</button></div>${nav}`;bindSwipeNav(el);return}
+const i=q[swipeIdx],sel=decided[i.id];
+el.innerHTML=`<div class="sw-head"><b>あと${remain}件</b><span>${LANES.find(l=>l[0]===i.lane)[1]} · ${swipeIdx+1}/${q.length}枚目</span></div>
+<div class="sw-progress"><i style="width:${total?settled/total*100:0}%"></i></div>
+<div class="sw-pager"><button type="button" data-pg="-1" ${swipeIdx===0?"disabled":""}>‹ 前</button><span>選ぶと次へ進む · 左右スワイプでも送れる</span><button type="button" data-pg="1" ${swipeIdx>=q.length-1?"disabled":""}>あとで ›</button></div>
+<article class="sw-card" id="swCard"><div class="top"><div class="num">${i.id}</div><h2>${i.title}</h2><div class="due">${i.due}<small>${i.dueSub||""}</small></div></div>
+<p class="what">${i.what}</p>
+${IMGS[i.id]?`<a class="shot" href="${IMGS[i.id][2]}" target="_blank" rel="noopener"><figure class="shot" style="margin:0;border:0;border-radius:0"><img src="${IMGS[i.id][0]}" alt="${IMGS[i.id][1]}の画面" loading="lazy"><figcaption><span>${IMGS[i.id][1]}</span><span>開く ↗</span></figcaption></figure></a>`:""}
+<details class="hist"><summary>経緯を見る</summary>${i.hist.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join("")}</details>
+${i.links.length?`<div class="links">${i.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}
+<div class="opts">${i.opts.map((o,idx)=>`<button class="opt ${o[2]?"rec":""} ${sel===idx?"sel":""}" data-sw-opt="${idx}">${o[2]?'<span class="tag">推奨</span>':""}<b>${o[0]}</b>${o[1]||""}</button>`).join("")}</div>
+<div class="other ${typeof sel==="string"&&sel.startsWith("other:")?"sel":""}"><input id="sw-other" type="text" placeholder="その他（自由入力）" value="${typeof sel==="string"&&sel.startsWith("other:")?sel.slice(6).replace(/"/g,"&quot;"):""}"><button type="button" id="swOtherBtn">これで答える</button></div>
+<div class="resolved-row"><button type="button" class="resolved ${sel==="resolved"?"on":""}" id="swResolved">${sel==="resolved"?"✓ 解決済（タップで取り消し）":"解決済にする"}</button></div>
+${i.weight?`<div class="weight">${i.weight}</div>`:""}</article>${nav}`;
+const advance=()=>{const nq=swipeQueue();const next=nq.findIndex((x,ix)=>ix>swipeIdx&&decided[x.id]===undefined);
+if(next>=0)swipeIdx=next;else if(swipeIdx<nq.length-1)swipeIdx++;renderSwipe();window.scrollTo({top:0,behavior:"smooth"})};
+el.querySelectorAll("[data-sw-opt]").forEach(b=>b.onclick=()=>{const idx=+b.dataset.swOpt;
+if(decided[i.id]===idx){delete decided[i.id];saveDecided()}else{decided[i.id]=idx;saveDecided();setTimeout(advance,300)}});
+const otherBtn=document.getElementById("swOtherBtn"),otherInput=document.getElementById("sw-other");
+otherBtn.onclick=()=>{const text=otherInput.value.trim();
+if(!text){otherInput.focus();otherInput.placeholder="その他を書いてやぁん";return}
+decided[i.id]="other:"+text;saveDecided();setTimeout(advance,300)};
+otherInput.onkeydown=e=>{if(e.key==="Enter")otherBtn.click()};
+document.getElementById("swResolved").onclick=()=>{const was=decided[i.id]==="resolved";
+if(was){delete decided[i.id];saveDecided()}else{decided[i.id]="resolved";saveDecided();setTimeout(advance,300)}};
+el.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{swipeIdx+=+b.dataset.pg;renderSwipe()});
+bindSwipeNav(el);
+let tx=null,ty=null;const cardEl=document.getElementById("swCard");
+cardEl.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+cardEl.addEventListener("touchmove",e=>{if(tx===null)return;const dx=e.touches[0].clientX-tx,dy=e.touches[0].clientY-ty;
+if(Math.abs(dx)>Math.abs(dy))cardEl.style.transform=`translateX(${dx*0.55}px) rotate(${dx*0.02}deg)`},{passive:true});
+cardEl.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;ty=null;
+cardEl.style.transform="";
+if(dx<-60&&swipeIdx<q.length-1){swipeIdx++;renderSwipe()}else if(dx>60&&swipeIdx>0){swipeIdx--;renderSwipe()}},{passive:true})}
+function bindSwipeNav(el){el.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{
+if(b.dataset.sw==="decide"){document.body.classList.remove("mode-list");renderSwipe()}
+else{document.body.classList.add("mode-list");filter=b.dataset.sw==="done"?"done":"all";render();
+window.scrollTo({top:0,behavior:"smooth"})}})}
 document.getElementById("copyBtn").onclick=async()=>{const lines=answerLines();if(!lines.length)return;
 const text=lines.join("\n"),btn=document.getElementById("copyBtn");
-try{await navigator.clipboard.writeText(text);btn.textContent=`${lines.length}件コピーした`;}
-catch(e){document.getElementById("answerTxt").textContent=text+"\n（長押しでコピーしてやぁん）"}
-setTimeout(renderAnswer,1800)};
-render();
+let ok=false;
+try{await navigator.clipboard.writeText(text);ok=true}
+catch(e){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){ok=false}ta.remove()}
+if(!ok){document.getElementById("answerTxt").textContent=text+"\n（長押しでコピーしてやぁん）";return}
+/* コピー成功＝対処済み。選んだ玉を全部「決まったもの」へ移す */
+const now=new Date().toISOString();
+ITEMS.filter(i=>i.lane!=="done"&&!isCopied(i)&&decided[i.id]!==undefined).forEach(i=>{
+const sel=decided[i.id];
+const answer=sel==="resolved"?`玉${i.id}「${i.title}」→ 解決済`
+:typeof sel==="string"&&sel.startsWith("other:")?`玉${i.id}「${i.title}」→ その他：${sel.slice(6)}`
+:`玉${i.id}「${i.title}」→ ${i.opts[sel][0]}`;
+copiedDone[i.id]={answer,sel,at:now};delete decided[i.id]});
+swipeIdx=0;saveDecided();
+btn.disabled=true;btn.textContent=`${lines.length}件コピーして済みへ移した`;
+document.getElementById("answerTxt").textContent=`${lines.length}件コピーした。対処済みとして「決まったもの」へ移したやぁん。チャットに貼ってやぁん。`;
+setTimeout(renderAnswer,2600)};
+render();renderSwipe();
 document.getElementById("refreshBtn").onclick=()=>{
 const btn=document.getElementById("refreshBtn");
 btn.disabled=true;btn.classList.add("loading");
