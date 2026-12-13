@@ -7,9 +7,9 @@
 <style>
 *{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#d8d2c4;color:#171512}
 .phone{max-width:430px;margin:0 auto;height:100dvh;background:#f4f1e8;display:flex;flex-direction:column;position:relative;box-shadow:0 0 40px #0003}
-header{padding:18px 18px 10px;display:flex;justify-content:space-between;align-items:end;border-bottom:3px solid #171512}
-header small{letter-spacing:.18em;font-weight:800;color:#c8102e}h1{font-size:30px;line-height:1.1}.date{text-align:right;font-weight:700;font-size:13px;color:#666}
-main{flex:1;overflow-y:auto;padding:16px 16px 110px}.view{display:none}.view.on{display:block}
+header{padding:10px 14px 7px;display:flex;justify-content:space-between;align-items:end;border-bottom:2.5px solid #171512;flex:none}
+header small{letter-spacing:.14em;font-weight:800;color:#c8102e;font-size:10px}h1{font-size:22px;line-height:1.15}.date{text-align:right;font-weight:700;font-size:11px;color:#666;line-height:1.5}
+main{flex:1;overflow-y:auto;padding:12px 12px calc(72px + env(safe-area-inset-bottom));min-height:0}.view{display:none}.view.on{display:block}
 .search{display:flex;gap:8px;margin-bottom:12px}.search input{flex:1;padding:14px;border:2px solid #171512;border-radius:14px;font-size:16px;background:#fff;min-width:0}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}.chip{border:2px solid #171512;background:#fff;border-radius:999px;padding:7px 13px;font-weight:800;white-space:nowrap;cursor:pointer}.chip.on{background:#171512;color:#fff}
 .alert{background:#171512;color:#fff;border-radius:16px;padding:14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}.alert b{color:#ffd23f}
@@ -22,9 +22,9 @@ main{flex:1;overflow-y:auto;padding:16px 16px 110px}.view{display:none}.view.on{
 h2{font-size:22px;margin:6px 0 14px}.lesson{background:#fff;border:2px solid #171512;border-left:10px solid #c8102e;border-radius:14px;padding:14px;margin-bottom:10px}
 button.act{width:100%;padding:15px;border:2px solid #171512;border-radius:14px;background:#c8102e;color:#fff;font-size:16px;font-weight:900;cursor:pointer;margin-top:10px}
 button.ghost{background:#fff;color:#171512}
-nav{position:absolute;left:0;right:0;bottom:0;height:86px;background:#fff;border-top:3px solid #171512;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:5}
-nav button{border:0;background:none;font-weight:800;font-size:12px;cursor:pointer;color:#777;display:flex;flex-direction:column;align-items:center;gap:3px}nav button span{font-size:23px;line-height:1}nav button.on{color:#c8102e}
-.plus{width:64px;height:64px;border-radius:50%!important;background:#c8102e!important;color:#fff!important;font-size:38px!important;justify-self:center;transform:translateY(-24px);border:3px solid #171512!important;box-shadow:0 5px 0 #171512;align-items:center;justify-content:center}
+nav{position:absolute;left:0;right:0;bottom:0;height:calc(58px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid #171512;display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;font-weight:800;font-size:10px;cursor:pointer;color:#777;display:flex;flex-direction:column;align-items:center;gap:1px}nav button span{font-size:17px;line-height:1.35}nav button.on{color:#c8102e}
+.plus{width:52px;height:52px;border-radius:50%!important;background:#c8102e!important;color:#fff!important;font-size:32px!important;justify-self:center;transform:translateY(-20px);border:3px solid #171512!important;box-shadow:0 3px 0 #171512;align-items:center;justify-content:center}
 .sheet{position:absolute;inset:0;background:#0008;display:none;z-index:10;align-items:end}.sheet.on{display:flex}
 .panel{background:#f4f1e8;width:100%;max-height:92%;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 18px 34px;border-top:3px solid #171512}
 .close{float:right;border:2px solid #171512;background:#fff;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
@@ -34,29 +34,33 @@ nav button{border:0;background:none;font-weight:800;font-size:12px;cursor:pointe
 textarea,input.txt{width:100%;padding:13px;border:2px solid #171512;border-radius:13px;font-size:16px;background:#fff;margin-top:9px}
 .toast{position:absolute;left:18px;right:18px;bottom:100px;background:#171512;color:#fff;padding:14px;border-radius:14px;text-align:center;font-weight:800;display:none;z-index:20}.toast.on{display:block}
 .timer{font-size:52px;font-weight:900;text-align:center;margin:16px 0;font-variant-numeric:tabular-nums}
-.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.calhead b{font-size:20px}.calhead button{border:2px solid #171512;background:#fff;border-radius:10px;width:38px;height:38px;font-size:18px;font-weight:900;cursor:pointer}
-.seg{display:flex;border:2px solid #171512;border-radius:12px;overflow:hidden;margin-bottom:12px}.seg button{flex:1;padding:10px;border:0;background:#fff;font-weight:900;cursor:pointer}.seg button.on{background:#171512;color:#fff}
+.calbar{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex:none}.calbar b{flex:1;text-align:center;font-size:15px;white-space:nowrap}.calnav{border:2px solid #171512;background:#fff;border-radius:10px;width:32px;height:32px;font-size:18px;font-weight:900;cursor:pointer;flex:none}
+.seg{display:flex;border:2px solid #171512;border-radius:10px;overflow:hidden;width:104px;flex:none}.seg button{flex:1;padding:6px 0;line-height:1.2;border:0;background:#fff;font-weight:900;cursor:pointer;font-size:13px}.seg button.on{background:#171512;color:#fff}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dow{text-align:center;font-size:12px;font-weight:900;color:#777;padding:4px 0}.dow.sun{color:#c8102e}.dow.sat{color:#2456c8}
 .day{background:#fff;border:2px solid #171512;border-radius:12px;min-height:118px;padding:5px 4px;cursor:pointer;overflow:hidden}.day.out{opacity:.35}.day.today{outline:3px solid #c8102e;outline-offset:-3px}.day.sel{background:#fff3c4}
 .day .d{font-weight:900;font-size:15px;text-align:center;margin-bottom:4px}
 .ev{font-size:10px;font-weight:800;line-height:1.25;border-radius:6px;padding:3px 4px;margin-bottom:3px;color:#fff;word-break:break-all}
 .month .day{min-height:64px}.month .ev{font-size:9px;padding:2px 3px}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.legend span{font-size:11px;font-weight:800;color:#fff;border-radius:999px;padding:3px 8px}
-.gweek{border:2px solid #171512;border-radius:14px;overflow:hidden;background:#fff}
-.ghead{display:grid;grid-template-columns:34px repeat(7,1fr);border-bottom:2px solid #171512;background:#fff}
-.ghead div{text-align:center;padding:6px 0 5px;font-size:11px;font-weight:800;color:#777;cursor:pointer}
-.ghead b{display:block;font-size:17px;color:#171512;width:28px;height:28px;line-height:28px;margin:2px auto 0;border-radius:50%}
+.gweek{border:1.5px solid #171512;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;flex:1;min-height:0}
+#v-calendar.on.weekmode{display:flex;flex-direction:column;height:100%}
+#v-calendar.weekmode #cal{flex:1;min-height:0;display:flex}
+#v-calendar.weekmode .legend,#v-calendar.weekmode #day-title,#v-calendar.weekmode #day-list,#v-calendar.weekmode>button.act{display:none}
+.ghead{display:grid;grid-template-columns:26px repeat(7,1fr);border-bottom:1.5px solid #171512;background:#fff;flex:none}
+.ghead div{text-align:center;padding:3px 0 2px;font-size:10px;line-height:1.2;font-weight:800;color:#666;cursor:pointer}
+.ghead b{display:block;font-size:15px;color:#171512;width:24px;height:24px;line-height:24px;margin:1px auto 0;border-radius:50%}
 .ghead .sel b{background:#ffe45c}.ghead .today b{background:#c8102e;color:#fff}
-.gbody{display:grid;grid-template-columns:34px repeat(7,1fr);height:520px;overflow-y:auto;position:relative}
-.gutter{position:relative}.gutter span{position:absolute;right:4px;font-size:9px;color:#999;transform:translateY(-6px)}
-.gcol{position:relative;border-left:1px solid #e3ded0;background:repeating-linear-gradient(to bottom,#fff 0,#fff 47px,#e3ded0 47px,#e3ded0 48px);cursor:pointer}
+.gbody{display:grid;grid-template-columns:26px repeat(7,1fr);flex:1;min-height:0;overflow:hidden;position:relative}
+.gutter{position:relative;background:#faf8f2}.gutter span{position:absolute;right:3px;font-size:8.5px;color:#999;transform:translateY(-50%)}
+.gcol{position:relative;border-left:1px solid #e7e2d4;background-color:#fff;background-image:linear-gradient(to bottom,#efe9da 1px,transparent 1px);background-size:100% 5%;cursor:pointer}
 .gcol.today{background-color:#fff7f7}
-.gev{position:absolute;left:2px;right:2px;border-radius:6px;color:#fff;font-size:10px;font-weight:800;line-height:1.25;padding:3px 4px;overflow:hidden;box-shadow:0 1px 3px #0004}
-.gev small{display:block;font-weight:600;opacity:.9}
-.nowline{position:absolute;left:34px;right:0;height:2px;background:#c8102e;z-index:3}.nowline:before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#c8102e}
+.gev{position:absolute;left:1.5px;right:1.5px;border-radius:5px;color:#fff;font-size:8.5px;font-weight:700;line-height:1.25;padding:2px 3px;overflow:hidden;cursor:pointer}
+.gev .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gev small{display:block;font-size:7.5px;font-weight:400;opacity:.9}
+.nowline{position:absolute;left:26px;right:0;border-top:2px solid #e31e24;z-index:3;pointer-events:none}.nowline:before{content:"";position:absolute;left:-4px;top:-4px;width:7px;height:7px;border-radius:50%;background:#e31e24}
 .mat{display:flex;gap:12px;align-items:center}.icon{width:52px;height:52px;border-radius:14px;background:#ffe45c;border:2px solid #171512;display:grid;place-items:center;font-size:26px;flex:none}
 </style></head><body><div class="phone">
-<header><div><small>ANIME SENSEI LESSONS</small><h1 id="title">生徒カルテ</h1></div><div class="date">12月13日（日）<br>今日 1レッスン<br>実データ 12/13時点</div></header>
+<header><div><small>ANIME SENSEI LESSONS</small><h1 id="title">生徒カルテ</h1></div><div class="date">12月13日（日）<br>今日 1レッスン</div></header>
 <main>
 <section class="view on" id="v-students">
 <div class="alert"><div>生徒 <b>669名</b>・5,124レッスン<br><small>italki 479名／自社 207名（両方17名）・2020/01/11〜2027/03/31・過去全部入り</small></div><span style="font-size:26px">›</span></div>
@@ -65,8 +69,7 @@ textarea,input.txt{width:100%;padding:13px;border:2px solid #171512;border-radiu
 <div id="list"></div>
 </section>
 <section class="view" id="v-calendar">
-<div class="seg"><button id="seg-week" class="on" onclick="setCalMode('week')">週</button><button id="seg-month" onclick="setCalMode('month')">月</button></div>
-<div class="calhead"><button onclick="moveCal(-1)">‹</button><b id="cal-title"></b><button onclick="moveCal(1)">›</button></div>
+<div class="calbar"><button class="calnav" onclick="moveCal(-1)" aria-label="前へ">‹</button><b id="cal-title"></b><button class="calnav" onclick="moveCal(1)" aria-label="次へ">›</button><div class="seg"><button id="seg-week" class="on" onclick="setCalMode('week')">週</button><button id="seg-month" onclick="setCalMode('month')">月</button></div></div>
 <div id="cal"></div>
 <div class="legend" id="legend"></div>
 <h2 id="day-title" style="margin-top:4px"></h2>
@@ -147,7 +150,8 @@ function setCalMode(m){calMode=m;document.getElementById("seg-week").classList.t
 function moveCal(n){if(calMode=="week")anchor.setDate(anchor.getDate()+7*n);else anchor.setMonth(anchor.getMonth()+n);renderCal()}
 function pickDay(ds){sel=ds;renderCal()}
 function renderCal(){
- const H0=4,H1=24,HH=44;
+ const H0=4,H1=24;
+ document.getElementById("v-calendar").classList.toggle("weekmode",calMode=="week");
  document.getElementById("cal-title").textContent=calMode=="week"
   ? (()=>{const st=new Date(anchor);st.setDate(st.getDate()-st.getDay());const e=new Date(st);e.setDate(e.getDate()+6);return (st.getMonth()+1)+"/"+st.getDate()+" 〜 "+(e.getMonth()+1)+"/"+e.getDate()})()
   : anchor.getFullYear()+"年"+(anchor.getMonth()+1)+"月";
@@ -156,19 +160,18 @@ function renderCal(){
   let h='<div class="gweek"><div class="ghead"><div></div>';
   for(let i=0;i<7;i++){const d=new Date(st);d.setDate(d.getDate()+i);const ds=fmt(d);
    h+='<div class="'+(ds=="2026-12-13"?"today":"")+(ds==sel?" sel":"")+'" onclick="pickDay(\''+ds+'\')">'+"日月火水木金土"[i]+'<b>'+d.getDate()+'</b></div>';}
-  h+='</div><div class="gbody" id="gbody"><div class="gutter" style="height:'+((H1-H0)*HH)+'px">';
-  for(let hr=H0;hr<=H1;hr++)h+='<span style="top:'+((hr-H0)*HH)+'px">'+hr+':00</span>';
+  h+='</div><div class="gbody" id="gbody"><div class="gutter">';
+  for(let hr=H0;hr<=H1;hr+=2)h+='<span style="top:'+((hr-H0)/(H1-H0)*100)+'%'+(hr==H0?';transform:translateY(0)':hr==H1?';transform:translateY(-100%)':'')+'">'+hr+':00</span>';
   h+='</div>';
   for(let i=0;i<7;i++){const d=new Date(st);d.setDate(d.getDate()+i);const ds=fmt(d);
-   h+='<div class="gcol'+(ds=="2026-12-13"?" today":"")+'" style="height:'+((H1-H0)*HH)+'px" onclick="pickDay(\''+ds+'\')">';
+   h+='<div class="gcol'+(ds=="2026-12-13"?" today":"")+'" onclick="pickDay(\''+ds+'\')">';
    (BYDATE[ds]||[]).forEach(e=>{const [hh,mm]=e[1].split(":").map(Number);const dur=e[4]||60;
-    h+='<div class="gev" style="top:'+(((hh-H0)+mm/60)*HH)+'px;height:'+Math.max(dur/60*HH-3,26)+'px;background:'+COLORS[e[2]]+'"><small>'+e[1]+'</small>'+e[2]+'</div>';});
+    h+='<div class="gev" title="'+e[1]+' '+e[2]+'（'+e[3]+'）" onclick="event.stopPropagation();detail('+S.findIndex(s=>s.name==e[2])+')" style="top:'+(((hh-H0)+mm/60)/(H1-H0)*100)+'%;height:max('+(dur/60/(H1-H0)*100)+'%,22px);background:'+COLORS[e[2]]+'"><span class="nm">'+e[2]+'</span><small>'+e[1]+'</small></div>';});
    h+='</div>';}
   // now line 15:06 on 12/13 week
-  if(fmt(st)=="2026-12-13")h+='<div class="nowline" style="top:'+(((15.1-H0))*HH)+'px"></div>';
+  if(fmt(st)=="2026-12-13")h+='<div class="nowline" style="top:'+((15.1-H0)/(H1-H0)*100)+'%"></div>';
   h+='</div></div>';
   document.getElementById("cal").innerHTML=h;
-  const gb=document.getElementById("gbody");if(gb)gb.scrollTop=(15-H0)*HH-160;
  }else{
   const start=new Date(anchor.getFullYear(),anchor.getMonth(),1);start.setDate(start.getDate()-start.getDay());
   let h='<div class="week month">';
