@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>why-hire チェック代替5案</title>
+<meta name="description" content="60秒チェックの代わりに、読者が実際に触って得する要素5案の見比べボード">
+<meta property="og:title" content="why-hire チェック代替5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/why-hire-check-alt-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/why-hire-check-alt-5/">
+<link rel="canonical" href="https://yukitchy.github.io/booking-trends-board/why-hire-check-alt-5/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;background:#f4f7fb;color:#17202b;line-height:1.65}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 110px}
+.hero{margin:18px 0 14px;background:linear-gradient(120deg,#eaf3ff,#fff7e6);border:1px solid #d7e5f5;border-radius:20px;padding:26px 24px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(26px,5vw,40px);line-height:1.2;white-space:nowrap}
+.hero p{margin-top:10px;color:#445}
+.hero img{width:100%;height:190px;object-fit:cover;object-position:center 42%;border-radius:14px}
+.chip{display:inline-block;background:#c8102e;color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;padding:4px 11px;border-radius:99px}
+.lead{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:18px;border-left:6px solid #c8102e}
+mark{background:linear-gradient(transparent 55%,#ffe45c 55%);padding:0 2px}
+.card{background:#fff;border:1px solid #e1e8f0;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 4px 18px rgba(20,40,70,.06)}
+.card h2{font-size:24px;line-height:1.3}
+.num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#1463c3;color:#fff;align-items:center;justify-content:center;font-weight:900;margin-right:8px;vertical-align:middle}
+.rec{background:#e8f7ee;color:#137333;font-weight:800;font-size:12px;padding:3px 9px;border-radius:99px;margin-left:8px}
+.why{color:#445;margin:8px 0 14px}
+.mock{max-width:760px;margin:0 auto;border:2px solid #17202b;border-radius:16px;padding:18px;background:#fffdf7}
+.mock h3{font-size:20px;line-height:1.35;margin-bottom:8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.seg button,.tab{border:2px solid #17202b;background:#fff;border-radius:99px;padding:8px 16px;font-weight:800;cursor:pointer;font-size:14px}
+.seg button.on,.tab.on{background:#c8102e;border-color:#c8102e;color:#fff}
+.tl{display:grid;gap:8px;margin-top:12px}
+.tl div{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start}
+.tl b{background:#eaf3ff;border-radius:8px;text-align:center;padding:4px 2px;font-size:13px}
+.tl .bad b{background:#ffe1e1}.tl .good b{background:#d9f2e2}
+.verdict{margin-top:14px;background:#fff3cd;border-radius:12px;padding:12px 14px;font-weight:800}
+input[type=range]{width:100%;accent-color:#c8102e;height:36px}
+.big{font-size:34px;font-weight:900;line-height:1.2}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:#eef6ff;border-radius:12px;padding:14px}
+.box.red{background:#fff0f0}
+.label{background:#fff;border:2px solid #17202b;border-radius:12px;padding:16px;font-size:18px;line-height:2}
+.term{border:0;border-bottom:3px solid #ffd23f;background:#fff8d6;font:inherit;font-weight:800;cursor:pointer;padding:0 4px;border-radius:4px}
+.term.on{background:#ffd23f}
+select,input[type=text]{width:100%;padding:11px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;margin:4px 0 10px;background:#fff}
+label.f{font-size:13px;font-weight:800;color:#556}
+.out{background:#17202b;color:#fff;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:14px;margin-top:10px}
+.copybtn{background:#c8102e;color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:800;cursor:pointer;margin-top:10px}
+.pros{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;font-size:14px}
+.pros div{background:#f4f7fb;border-radius:12px;padding:12px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
+th,td{border-bottom:1px solid #e5ebf2;padding:10px 8px;text-align:left;vertical-align:top}
+.pick{margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pick label{font-weight:900;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#17202b;color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:9}
+.bar button{background:#c8102e;color:#fff;border:0;border-radius:99px;padding:11px 22px;font-weight:900;cursor:pointer}
+.bar input{flex:1;max-width:420px;padding:11px;border-radius:99px;border:0}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero h1{white-space:normal}.grid2,.pros{grid-template-columns:1fr}.tl div{grid-template-columns:76px 1fr}.card{padding:16px}}
+</style></head><body><div class="wrap">
+<header class="hero"><div><span class="chip">WHY-HIRE · REPLACE THE CHECKLIST</span><h1>チェックの代わり、5案</h1>
+<p>今の「60-SECOND CHECK」は、チェックを付けても<mark>読者が何も得しない</mark>のが弱いところ。代わりは全部「触ると、その場で得する」要素にした。モックは全部実際に動く。</p></div>
+<img src="img/hero.jpg" alt="オレンジのガチャ壁"></header>
+
+<div class="lead"><strong>選び方の軸：</strong> ①読者が保存・共有したくなるか ②ガイドの価値が体感できるか ③予約への一歩に近づくか。推奨は <strong>案1＋案2の併用</strong>（体感＋金額の納得）。1つだけなら案1。</div>
+
+<section class="card"><h2><span class="num">1</span>同じ午後、DIY vs ガイド<span class="rec">推奨</span></h2>
+<p class="why">チェックで自己申告させる代わりに、13:00〜17:00の同じ午後を2通りで見せる。価値が「時間の差」として目に見える。</p>
+<div class="mock"><h3>The same afternoon, two ways</h3>
+<div class="seg"><button id="bDiy" onclick="tlMode(0)">DIY</button><button id="bGuide" class="on" onclick="tlMode(1)">With a guide</button></div>
+<div class="tl" id="tl"></div><p class="verdict" id="tlV"></p></div>
+<div class="pros"><div><strong>強い：</strong>記事の主張そのもの。スクショ共有されやすい。</div><div><strong>注意：</strong>DIYを悪く描きすぎない。誠実さがこの記事の売り。</div></div>
+<div class="pick"><label><input type="radio" name="pick" value="1 同じ午後シミュレーター"> 案1を選ぶ</label></div></section>
+
+<section class="card"><h2><span class="num">2</span>人数で割る料金計算機</h2>
+<p class="why">「per group」が一番の誤解ポイント。人数スライダーで1人あたりが下がるのを見せると、家族・友達グループの判断が一瞬で終わる。</p>
+<div class="mock"><h3>What does it cost per person?</h3>
+<div class="seg"><button id="h4" class="on" onclick="hrs(4)">Private Tokyo Day 4h</button><button id="h6" onclick="hrs(6)">6h</button></div>
+<label class="f">Group size: <span id="gn">4</span> guests</label>
+<input type="range" min="1" max="6" value="4" id="gs" oninput="calc()">
+<div class="grid2"><div class="box"><small>GROUP TOTAL</small><div class="big" id="gt">¥45,000</div></div>
+<div class="box red"><small>PER PERSON</small><div class="big" id="gp">¥11,250</div></div></div>
+<p class="verdict" id="gv"></p></div>
+<div class="pros"><div><strong>強い：</strong>金額の納得＝予約直前の一歩。実料金と完全一致。</div><div><strong>注意：</strong>料金改定時に更新必須（1か所だけ）。</div></div>
+<div class="pick"><label><input type="radio" name="pick" value="2 料金計算機"> 案2を選ぶ</label></div></section>
+
+<section class="card"><h2><span class="num">3</span>タイプ別サンプルルート</h2>
+<p class="why">4タイプのタブを押すと、その人向けの午後の組み立てが出る。チェックの5項目を「自分の話」として読ませる形。</p>
+<div class="mock"><h3>Which afternoon sounds like yours?</h3>
+<div class="seg" id="tabs"></div><div class="tl" id="route"></div><p class="verdict" id="routeV"></p></div>
+<div class="pros"><div><strong>強い：</strong>既存の4小見出しと直結。読了率が上がる。</div><div><strong>注意：</strong>店名を固定しすぎると在庫・閉店で古くなる。</div></div>
+<div class="pick"><label><input type="radio" name="pick" value="3 タイプ別サンプルルート"> 案3を選ぶ</label></div></section>
+
+<section class="card"><h2><span class="num">4</span>状態ラベル解読器</h2>
+<p class="why">中古フィギュアの日本語ラベルをタップで解読。「ガイドと一緒に読む」価値を、読者がその場で体験できる。保存される実用コンテンツ。</p>
+<div class="mock"><h3>Tap a label. This is what I translate at the shelf.</h3>
+<div class="label">状態：<button class="term" onclick="term(this,'Box has wear — check corners before paying.')">箱イタミ</button> ／ <button class="term" onclick="term(this,'Unopened — but check the seal yourself.')">未開封</button> ／ <button class="term" onclick="term(this,'Figure only, no box. Cheaper, harder to resell.')">本体のみ</button><br>備考：<button class="term" onclick="term(this,'Sun fading. Price should reflect it.')">日焼けあり</button>・<button class="term" onclick="term(this,'Missing accessories — the classic trap.')">付属品欠品</button>・<button class="term" onclick="term(this,'As-is. No returns, no complaints.')">現状渡し</button></div>
+<p class="verdict" id="termOut">Tap any yellow term ↑</p></div>
+<div class="pros"><div><strong>強い：</strong>DIY勢にも役立つ＝被リンク・保存の種。専門性が伝わる。</div><div><strong>注意：</strong>用語は実店舗表記で裏取りしてから本番へ。</div></div>
+<div class="pick"><label><input type="radio" name="pick" value="4 状態ラベル解読器"> 案4を選ぶ</label></div></section>
+
+<section class="card"><h2><span class="num">5</span>欲しい物リスト→店の回る順ビルダー</h2>
+<p class="why">今のテンプレコピーを進化させ、選ぶだけで「回る順」と送れる文面が出る。入力がそのまま問い合わせ文になるので、予約への距離が最短。</p>
+<div class="mock"><h3>Build your list. Get the shop order.</h3>
+<label class="f">Main target</label><select id="w1"><option>Used figures</option><option>New figures / pre-orders</option><option>Gacha &amp; small goods</option><option>Manga &amp; doujin</option><option>Games &amp; retro</option></select>
+<label class="f">Box condition</label><select id="w2"><option>Box must be clean</option><option>Box wear OK</option><option>No box OK</option></select>
+<label class="f">Series / character</label><input type="text" id="w3" placeholder="e.g. Evangelion — Asuka" oninput="wish()">
+<div class="out" id="wishOut"></div>
+<button class="copybtn" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('wishOut').textContent);this.textContent='Copied!'">Copy this list</button></div>
+<div class="pros"><div><strong>強い：</strong>入力＝問い合わせ準備。コンバージョンに一番近い。</div><div><strong>注意：</strong>フォーム送信は付けない（コピーまで）。個人情報を持たない。</div></div>
+<div class="pick"><label><input type="radio" name="pick" value="5 リストビルダー"> 案5を選ぶ</label></div></section>
+
+<section class="card"><h2>比べ表</h2><div style="overflow-x:auto"><table>
+<tr><th>案</th><th>読者の得</th><th>予約への近さ</th><th>作る手間</th></tr>
+<tr><td>1 同じ午後</td><td>時間の差が分かる</td><td>中</td><td>小</td></tr>
+<tr><td>2 料金計算機</td><td>1人あたりが分かる</td><td>高</td><td>小</td></tr>
+<tr><td>3 タイプ別ルート</td><td>自分の午後が見える</td><td>中</td><td>中</td></tr>
+<tr><td>4 ラベル解読器</td><td>店で使える知識</td><td>低（保存・共有は高）</td><td>中</td></tr>
+<tr><td>5 リストビルダー</td><td>送れる文面ができる</td><td>最高</td><td>中</td></tr>
+</table></div>
+<p style="margin-top:12px">組み合わせも可。例：案1をチェックの位置に、案2を料金セクションに、案5は今のテンプレと差し替え。</p>
+<div class="pick"><label><input type="radio" name="pick" value="案1+案2併用（推奨）"> 推奨の案1＋案2併用</label></div></section>
+</div>
+<div class="bar"><span id="sel">案を選んでね</span><input id="other" placeholder="その他（自由入力）"><button onclick="copyPick()">コピー</button></div>
+<script>
+const TL=[
+[['13:00','Arrive Akihabara. Which building first? Google it.','bad'],['13:40','Wrong floors for your series. Back down, cross the street.','bad'],['14:30','Lunch rush. 25 min queue, or skip eating.','bad'],['15:30','Found the figure. Label says something. Translate app time.',''],['16:30','Gacha wall eats the last hour.',''],['17:00','Done — with one regret purchase.','']],
+[['13:00','Meet. Highest-value building first, top-down.','good'],['13:40','Your series floors only. Skip the rest on purpose.','good'],['14:30','Lunch before the rush, already decided.','good'],['15:30','Same figure. We read the label together in 20 seconds.','good'],['16:30','Gacha with a budget rule, not a trap.','good'],['17:00','Done — list checked, feet alive.','good']]];
+const TLV=['DIY: 4 hours, about 90 minutes lost to routing and queues.','With a guide: the same 4 hours, spent on your list instead of the map.'];
+function tlMode(m){document.getElementById('bDiy').classList.toggle('on',m===0);document.getElementById('bGuide').classList.toggle('on',m===1);
+document.getElementById('tl').innerHTML=TL[m].map(r=>'<div class="'+r[2]+'"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('');
+document.getElementById('tlV').textContent=TLV[m];}
+tlMode(1);
+let H=4;function hrs(h){H=h;document.getElementById('h4').classList.toggle('on',h===4);document.getElementById('h6').classList.toggle('on',h===6);calc();}
+function calc(){const n=+document.getElementById('gs').value;document.getElementById('gn').textContent=n;
+const total=H===4?45000:60000;document.getElementById('gt').textContent='¥'+total.toLocaleString();
+document.getElementById('gp').textContent='¥'+Math.round(total/n).toLocaleString();
+document.getElementById('gv').textContent=n===1?'Solo: you pay for the whole guide. Borderline — DIY may win.':n>=4?'Per-group pricing is doing the work here. This is where a guide gets cheap.':'Split '+n+' ways, the guide costs less than one figure each.';}
+calc();
+const ROUTES={
+'One afternoon':[[['13:00','Top-down in the one building that matches you'],['15:00','Back streets for your series'],['16:30','Gacha + tax-free, passport ready']],'Sequencing is the whole product.'],
+'Collector':[[['Before','Send the list: series, box, budget ceiling'],['13:00','Used shops in the right order'],['16:00','Condition check together before paying']],'I cannot promise stock. I can promise order and judgment.'],
+'Mixed group':[[['13:00','Fan stops, focused and fast'],['15:00','Food + shrine break for everyone'],['16:30','Regroup for gacha and souvenirs']],'Nobody gets dragged. That is the route design.'],
+'With kids':[[['13:00','Arcade first, energy out'],['14:30','Lunch + toilet break, planned'],['16:00','Gacha wall, adult floors avoided']],'Pacing is the itinerary.']};
+const tabs=document.getElementById('tabs');
+Object.keys(ROUTES).forEach((k,i)=>{const b=document.createElement('button');b.className='tab'+(i===0?' on':'');b.textContent=k;
+b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');showRoute(k);};tabs.appendChild(b);});
+function showRoute(k){const r=ROUTES[k];document.getElementById('route').innerHTML=r[0].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+document.getElementById('routeV').textContent=r[1];}
+showRoute('One afternoon');
+function term(el,txt){document.querySelectorAll('.term').forEach(t=>t.classList.remove('on'));el.classList.add('on');
+document.getElementById('termOut').textContent=el.textContent+' — '+txt;}
+const ORDER={'Used figures':'Used figure shops → Mandarake-type floors → gacha last','New figures / pre-orders':'Animate / new-release floors → reservation counters → gacha last','Gacha & small goods':'Gacha walls first (budget rule) → small-goods floors → cafe break','Manga & doujin':'Manga floors → doujin shops → used book corners','Games & retro':'Retro game shops → arcade break → modern game floors'};
+function wish(){const a=document.getElementById('w1').value,b=document.getElementById('w2').value,c=document.getElementById('w3').value||'(series / character)';
+document.getElementById('wishOut').textContent='Hi Yuuki! My list:\nTarget: '+a+'\nSeries: '+c+'\nBox: '+b+'\nSuggested shop order: '+ORDER[a];}
+['w1','w2'].forEach(id=>document.getElementById(id).addEventListener('change',wish));wish();
+document.querySelectorAll('input[name=pick]').forEach(r=>r.addEventListener('change',()=>{
+document.getElementById('sel').textContent='選択中：'+r.value;}));
+function copyPick(){const o=document.getElementById('other').value.trim();
+const p=document.querySelector('input[name=pick]:checked');
+const txt='why-hireチェック代替 → '+(o?('その他：'+o):(p?p.value:'未選択'));
+navigator.clipboard&&navigator.clipboard.writeText(txt);
+document.getElementById('sel').textContent='コピーした：'+txt;}
+</script></body></html>
