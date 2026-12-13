@@ -1,0 +1,108 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>生徒カルテ｜レッスン管理モック</title>
+<meta property="og:title" content="生徒カルテ｜レッスン管理モック">
+<meta property="og:description" content="生徒一覧が主役。検索・カルテ・板書・残回数・連絡履歴をスマホで。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/student-portal-karte/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/student-portal-karte/">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#d8d2c4;color:#171512}
+.phone{max-width:430px;margin:0 auto;height:100dvh;background:#f4f1e8;display:flex;flex-direction:column;position:relative;box-shadow:0 0 40px #0003}
+header{padding:18px 18px 10px;display:flex;justify-content:space-between;align-items:end;border-bottom:3px solid #171512}
+header small{letter-spacing:.18em;font-weight:800;color:#c8102e}h1{font-size:30px;line-height:1.1}.date{text-align:right;font-weight:700;font-size:13px;color:#666}
+main{flex:1;overflow-y:auto;padding:16px 16px 110px}.view{display:none}.view.on{display:block}
+.search{display:flex;gap:8px;margin-bottom:12px}.search input{flex:1;padding:14px;border:2px solid #171512;border-radius:14px;font-size:16px;background:#fff;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}.chip{border:2px solid #171512;background:#fff;border-radius:999px;padding:7px 13px;font-weight:800;white-space:nowrap;cursor:pointer}.chip.on{background:#171512;color:#fff}
+.alert{background:#171512;color:#fff;border-radius:16px;padding:14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}.alert b{color:#ffd23f}
+.card{background:#fff;border:2px solid #171512;border-radius:18px;padding:15px;margin-bottom:11px;box-shadow:4px 4px 0 #171512;cursor:pointer}
+.card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #171512}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.name{font-size:20px;font-weight:900}.sub{color:#666;font-size:13px;margin-top:3px;line-height:1.5}
+.badge{background:#ffe45c;border:1.5px solid #171512;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:900;white-space:nowrap}.badge.red{background:#c8102e;color:#fff}.badge.green{background:#b8e6c3}
+.meter{height:8px;background:#e7e1d2;border-radius:99px;margin-top:11px;overflow:hidden}.meter i{display:block;height:100%;background:#c8102e}
+.next{margin-top:10px;font-size:14px}.next b{color:#c8102e}
+h2{font-size:22px;margin:6px 0 14px}.lesson{background:#fff;border:2px solid #171512;border-left:10px solid #c8102e;border-radius:14px;padding:14px;margin-bottom:10px}
+button.act{width:100%;padding:15px;border:2px solid #171512;border-radius:14px;background:#c8102e;color:#fff;font-size:16px;font-weight:900;cursor:pointer;margin-top:10px}
+button.ghost{background:#fff;color:#171512}
+nav{position:absolute;left:0;right:0;bottom:0;height:86px;background:#fff;border-top:3px solid #171512;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;font-weight:800;font-size:12px;cursor:pointer;color:#777;display:flex;flex-direction:column;align-items:center;gap:3px}nav button span{font-size:23px;line-height:1}nav button.on{color:#c8102e}
+.plus{width:64px;height:64px;border-radius:50%!important;background:#c8102e!important;color:#fff!important;font-size:38px!important;justify-self:center;transform:translateY(-24px);border:3px solid #171512!important;box-shadow:0 5px 0 #171512;align-items:center;justify-content:center}
+.sheet{position:absolute;inset:0;background:#0008;display:none;z-index:10;align-items:end}.sheet.on{display:flex}
+.panel{background:#f4f1e8;width:100%;max-height:92%;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 18px 34px;border-top:3px solid #171512}
+.close{float:right;border:2px solid #171512;background:#fff;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
+.tabs{display:flex;gap:7px;margin:16px 0}.tabs button{flex:1;padding:10px 4px;border:2px solid #171512;border-radius:11px;background:#fff;font-weight:900;cursor:pointer}.tabs button.on{background:#171512;color:#fff}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:9px}.kv div{background:#fff;border:2px solid #171512;border-radius:13px;padding:12px}.kv small{color:#777;font-weight:700}.kv b{display:block;font-size:19px;margin-top:3px}
+.note{background:#fff;border:2px solid #171512;border-radius:14px;padding:14px;margin-top:11px;line-height:1.7}.note mark{background:#ffe45c;padding:0 3px}
+textarea,input.txt{width:100%;padding:13px;border:2px solid #171512;border-radius:13px;font-size:16px;background:#fff;margin-top:9px}
+.toast{position:absolute;left:18px;right:18px;bottom:100px;background:#171512;color:#fff;padding:14px;border-radius:14px;text-align:center;font-weight:800;display:none;z-index:20}.toast.on{display:block}
+.timer{font-size:52px;font-weight:900;text-align:center;margin:16px 0;font-variant-numeric:tabular-nums}
+.mat{display:flex;gap:12px;align-items:center}.icon{width:52px;height:52px;border-radius:14px;background:#ffe45c;border:2px solid #171512;display:grid;place-items:center;font-size:26px;flex:none}
+</style></head><body><div class="phone">
+<header><div><small>ANIME SENSEI LESSONS</small><h1 id="title">生徒カルテ</h1></div><div class="date">12月13日（日）<br>今日 2レッスン</div></header>
+<main>
+<section class="view on" id="v-students">
+<div class="alert"><div>次の一手 <b>3件</b><br><small>未返信・残り1回・板書未整理</small></div><span style="font-size:26px">›</span></div>
+<div class="search"><input id="q" placeholder="生徒を検索（名前・目標）" oninput="render()"></div>
+<div class="chips"><button class="chip on" onclick="filter(this,'all')">全員</button><button class="chip" onclick="filter(this,'alert')">要対応</button><button class="chip" onclick="filter(this,'low')">残り少なめ</button><button class="chip" onclick="filter(this,'today')">今日</button></div>
+<div id="list"></div>
+</section>
+<section class="view" id="v-calendar"><h2>今週のレッスン</h2>
+<div class="lesson"><b>今日 19:00</b>　そうた<div class="sub">英会話 30分・Meet</div></div>
+<div class="lesson"><b>明日 09:00</b>　Suzy<div class="sub">JLPT N3・60分・Meet</div></div>
+<div class="lesson"><b>水曜 20:00</b>　Darren<div class="sub">会話・型月トーク・60分</div></div>
+<button class="act" onclick="toast('空き枠を生徒へ送る画面（モック）')">空き枠を送る</button></section>
+<section class="view" id="v-materials"><h2>教材</h2>
+<div class="card mat"><div class="icon">🃏</div><div><b>復習カード</b><div class="sub">板書から自動生成・承認待ち 12枚</div></div></div>
+<div class="card mat"><div class="icon">📖</div><div><b>ふくしゅう文庫</b><div class="sub">生徒別に割り当て</div></div></div>
+<div class="card mat"><div class="icon">🎯</div><div><b>JLPTクイズ</b><div class="sub">N5 / N4 / N3</div></div></div>
+<button class="act" onclick="toast('板書からカードを生成しました（モック）')">板書からカードを作る</button></section>
+<section class="view" id="v-next"><h2>次の一手</h2>
+<div class="card"><span class="badge red">未返信</span><div class="next"><b>Robert</b>　文法の質問に返信案あり</div><button class="act ghost" onclick="toast('返信案を開きました（送信はしません）')">返信案を見る</button></div>
+<div class="card"><span class="badge">残り1回</span><div class="next"><b>Lance</b>　次パックの案内タイミング</div><button class="act ghost" onclick="toast('案内文の下書きを作りました')">案内文を作る</button></div>
+<div class="card"><span class="badge green">板書</span><div class="next"><b>Suzy</b>　単語8個を整理待ち</div><button class="act ghost" onclick="toast('Vocabularyへ寄せました（モック）')">整理する</button></div>
+</section>
+</main>
+<nav>
+<button onclick="go('calendar',this,'カレンダー')"><span>📅</span>カレンダー</button>
+<button class="on" onclick="go('students',this,'生徒カルテ')"><span>👥</span>生徒</button>
+<button class="plus" onclick="openSheet('start')" aria-label="レッスン開始">＋</button>
+<button onclick="go('materials',this,'教材')"><span>📚</span>教材</button>
+<button onclick="go('next',this,'次の一手')"><span>⚡</span>次の一手</button>
+</nav>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+const S=[
+{name:"そうた",goal:"英会話・毎週水曜19:00",left:3,total:5,next:"今日 19:00",tag:"今日",cls:"green",note:"運転免許テーマが刺さる。次回は <mark>仮免の単語</mark> から。",hist:"前回：道案内の表現を練習"},
+{name:"Suzy Roche",goal:"JLPT N3対策・シカゴ",left:2,total:5,next:"明日 09:00",tag:"板書未整理",cls:"",note:"<mark>〜わけではない</mark> の使い分けを復習。",hist:"前回：N3読解 2題"},
+{name:"Darren Jeong",goal:"会話・型月ファン",left:4,total:5,next:"水曜 20:00",tag:"順調",cls:"green",note:"映画の感想を日本語で話す回。",hist:"前回：敬語とタメ口の切替"},
+{name:"Robert Candia",goal:"会話・来日準備",left:1,total:5,next:"金曜 21:00",tag:"未返信",cls:"red",note:"文法質問への返信案が承認待ち。",hist:"前回：博物館の話題"},
+{name:"Lance Wilhite",goal:"会話・家族旅行準備",left:1,total:5,next:"土曜 10:00",tag:"残り1回",cls:"red",note:"次パック案内と旅行フレーズ集。",hist:"前回：レストラン注文"},
+{name:"Austin Jameson",goal:"italki・基礎会話",left:5,total:5,next:"月曜 08:30",tag:"順調",cls:"green",note:"単語リストを毎回最後に確認。",hist:"前回：自己紹介の拡張"}];
+let mode="all";
+function render(){const q=document.getElementById('q').value.toLowerCase();
+document.getElementById('list').innerHTML=S.filter(s=>(mode=='all'||(mode=='alert'&&s.cls=='red')||(mode=='low'&&s.left<=1)||(mode=='today'&&s.tag=='今日'))&&(s.name+s.goal).toLowerCase().includes(q))
+.map(s=>`<div class="card" onclick="detail('${s.name}')"><div class="row"><div><div class="name">${s.name}</div><div class="sub">${s.goal}</div></div><span class="badge ${s.cls}">${s.tag}</span></div><div class="next">次回 <b>${s.next}</b>　残り <b>${s.left}/${s.total}回</b></div><div class="meter"><i style="width:${s.left/s.total*100}%"></i></div></div>`).join('')||'<div class="card">該当なし</div>'}
+function filter(el,m){mode=m;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');render()}
+function go(id,el,t){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('v-'+id).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('title').textContent=t}
+function detail(name){const s=S.find(x=>x.name==name);openPanel(`<button class="close" onclick="closeSheet()">×</button><small style="letter-spacing:.15em;font-weight:800;color:#c8102e">STUDENT KARTE</small><h2 style="font-size:30px;margin-top:4px">${s.name}</h2><div class="sub">${s.goal}</div>
+<div class="kv" style="margin-top:14px"><div><small>次回</small><b>${s.next}</b></div><div><small>残り回数</small><b>${s.left} / ${s.total}回</b></div></div>
+<div class="tabs"><button class="on" onclick="tab(this)">板書</button><button onclick="tab(this)">履歴</button><button onclick="tab(this)">連絡</button></div>
+<div class="note" id="tabbody">${s.note}<br><br>${s.hist}</div>
+<button class="act" onclick="startLesson('${s.name}')">＋ この生徒でレッスン開始</button>
+<button class="act ghost" onclick="toast('板書ドキュメントを開きました（モック）')">板書ドキュメントを開く</button>
+<button class="act ghost" onclick="toast('生徒専用リンクをコピーしました（モック）')">生徒専用リンクをコピー</button>`)}
+function tab(el){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('tabbody').innerHTML=el.textContent=='板書'?'今日の単語と文法がここに積み上がる。':el.textContent=='履歴'?'レッスン履歴・支払い・回数券の推移。':'連絡履歴の原文と、返信案の下書き（送信は承認後）。'}
+let timer=null,sec=0;
+function openSheet(){openPanel(`<button class="close" onclick="closeSheet()">×</button><h2>レッスン開始</h2><div class="sub">生徒を選ぶと、板書とMeetが一緒に開く想定。</div>${S.map(s=>`<div class="card" style="margin-top:11px" onclick="startLesson('${s.name}')"><div class="row"><b>${s.name}</b><span class="badge ${s.cls}">${s.next}</span></div></div>`).join('')}`)}
+function startLesson(name){sec=0;openPanel(`<button class="close" onclick="closeSheet()">×</button><h2>${name} レッスン中</h2><div class="timer" id="timer">00:00</div>
+<input class="txt" id="vocab" placeholder="単語・メモを入れて追加"><button class="act ghost" onclick="addVocab()">板書に追加</button><div class="note" id="board">板書メモがここに溜まる。</div>
+<button class="act" onclick="finish()">レッスン終了・まとめを作る</button>`);
+clearInterval(timer);timer=setInterval(()=>{sec++;const t=document.getElementById('timer');if(t)t.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000)}
+function addVocab(){const v=document.getElementById('vocab');if(!v.value)return;document.getElementById('board').innerHTML+='<br>・<mark>'+v.value+'</mark>';v.value=''}
+function finish(){clearInterval(timer);openPanel(`<button class="close" onclick="closeSheet()">×</button><h2>おつかれさま</h2><div class="note">まとめ・復習カード・次回案内の下書きを作った想定。<br>送信は内容を確認してから。</div><button class="act" onclick="closeSheet();toast('下書きを保存しました')">下書きを保存</button>`)}
+function openPanel(h){document.getElementById('panel').innerHTML=h;document.getElementById('sheet').classList.add('on')}
+function closeSheet(){document.getElementById('sheet').classList.remove('on');clearInterval(timer)}
+document.getElementById('sheet').addEventListener('click',e=>{if(e.target.id=='sheet')closeSheet()});
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+render();
+</script></body></html>
