@@ -62,7 +62,7 @@ footer{margin-top:64px;color:#65718a;font-size:13px;border-top:1px solid #d8dfef
   <div class="logo">Ollama<small>運用ガイド</small></div>
   <nav>
     <a href="#overview">概要</a><a href="#difference">違い</a><a href="#usage">使い方</a>
-    <a href="#proscons">長所と短所</a><a href="#measured">実測</a><a href="#operation">今後の運用法</a>
+    <a href="#proscons">長所と短所</a><a href="#measured">実測</a><a href="#expansion">活用拡張</a><a href="#operation">今後の運用法</a>
   </nav>
   <p class="side-note">単純作業はローカルAIへ<br>判断は本隊AIへ<br>集計はプログラムへ</p>
 </aside>
@@ -127,7 +127,14 @@ printf '本文' | \
 printf '本文' | python3 ~/workspace/ollama-router/ollama_task.py tags
 printf '本文' | python3 ~/workspace/ollama-router/ollama_task.py translate --to en
 printf '長いログ' | python3 ~/workspace/ollama-router/ollama_task.py summarize
-printf '文1\n文2\n' | python3 ~/workspace/ollama-router/ollama_task.py sentiment</code></pre>
+printf '文1\n文2\n' | python3 ~/workspace/ollama-router/ollama_task.py sentiment
+
+# 2026-12-13 追加（実テストで採用した専用タスク）
+printf '質問文\n' | python3 ~/workspace/ollama-router/ollama_task.py guest-q
+printf 'レビュー文\n' | python3 ~/workspace/ollama-router/ollama_task.py review-topic
+printf '応募条件文\n' | python3 ~/workspace/ollama-router/ollama_task.py kensho
+printf '投稿文案\n' | python3 ~/workspace/ollama-router/ollama_task.py pii
+printf '文A ||| 文B\n' | python3 ~/workspace/ollama-router/ollama_task.py dup</code></pre>
     <div class="grid2">
       <div class="card good"><h3>回すもの</h3><ul>
         <li>レビューの言語判定など、件数が多い判定</li>
@@ -183,6 +190,36 @@ printf '文1\n文2\n' | python3 ~/workspace/ollama-router/ollama_task.py sentime
     <p>精度の本測定は2026-12-14朝に実施予定。正解ラベル付き100〜200件で、全体一致率、英語の再現率と適合率、英語割合の推定誤差、処理時間を測る。</p>
   </section>
 
+
+  <section id="expansion">
+    <h2>活用拡張の実テスト（2026-12-13夜）</h2>
+    <p>「Ollamaでできることもっと探して」への回答として、実ワークフローに即した候補を洗い出し、ダミーデータ各10件でminiのqwen3:4bを実際に測った。ゲスト個人情報や秘密情報は使っていない。精度と秒数は実測値そのまま。</p>
+    <h3>採用した5件（専用タスクとして追加済み）</h3>
+    <table>
+      <thead><tr><th>候補</th><th>入力→出力</th><th>実測</th><th>安全弁</th></tr></thead>
+      <tbody>
+        <tr><td data-label="候補"><strong>guest-q</strong><br>ゲスト質問の主題分類</td><td data-label="入出力">質問文→集合場所／料金支払い／日程変更／持ち物／内容相談／その他</td><td data-label="実測">9/10・14.9秒。雨天開催の可否を日程変更と誤判定</td><td data-label="安全弁">振り分けだけ。返信文と送信判断は本隊</td></tr>
+        <tr><td data-label="候補"><strong>review-topic</strong><br>レビュー主題分類</td><td data-label="入出力">レビュー文→料理／接客／価格／雰囲気／アクセス／混雑</td><td data-label="実測">先頭10件は全件正解だが11件返却・28.5秒</td><td data-label="安全弁">件数不一致を検知してok=falseで弾く検証を追加済み</td></tr>
+        <tr><td data-label="候補"><strong>kensho</strong><br>懸賞の自動化レベル分類</td><td data-label="入出力">応募条件文→完全自動／半自動／対象外</td><td data-label="実測">9/10・17.1秒。SNSフォロー＋リポストを半自動と誤判定</td><td data-label="安全弁">分類だけ。規約の最終確認と応募判断は本隊</td></tr>
+        <tr><td data-label="候補"><strong>pii</strong><br>投稿文案の個人情報チェック</td><td data-label="入出力">投稿文案→個人情報の有無＋種別（氏名／電話／メール／住所）</td><td data-label="実測">10/10・14.7秒</td><td data-label="安全弁">有りなら投稿停止して確認。無しでも最終確認は省略しない</td></tr>
+        <tr><td data-label="候補"><strong>dup</strong><br>重複ペア判定</td><td data-label="入出力">2文→同じ用件かどうか</td><td data-label="実測">10/10・12.4秒。時刻・人数違いも正しく区別</td><td data-label="安全弁">重複候補の提示まで。自動削除はしない</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>件数検証を追加した。</strong> レビュー主題分類で10件入力に11件返ってきたため、複数件タスク全般で結果件数とIDを検証し、合わなければ <code class="inline">ok=false</code> で本隊へ戻す形にした。追加後に既存の言語判定と言語判定3件の回帰（ja/en/ko全件正解・8.4秒）も確認済み。</div>
+    <h3>不採用にした2件</h3>
+    <div class="grid2">
+      <div class="card bad"><h3>食べメモのカロリー帯推定</h3><p>食事内容→カロリー帯は<strong>5/10・17.1秒</strong>。かけそば、サラダチキン、寿司8貫を過大評価するなど全体に高めへ寄った。健康記録の数字には使えないため不採用で、カロリー推定は本隊担当のまま。</p></div>
+      <div class="card bad"><h3>記事slug生成</h3><p>日本語タイトル→英語slugは<strong>5/10・14.8秒</strong>。秋葉原がaoyamagawa、池袋がibaraki、吉祥寺がyoshigamiになるなど固有名詞のローマ字化が崩れた。公開URLには危険なため不採用。</p></div>
+    </div>
+    <h3>未テスト候補（次に試す）</h3>
+    <ul>
+      <li><strong>レッスン板書の未知語候補抽出</strong>：会話ログ→単語候補リスト。候補提示までで、板書への自動追加はしない。</li>
+      <li><strong>秘書トリアージの要返信振り分け</strong>：件名と冒頭→要返信／情報のみ／宣伝。宣伝判定だけ間引き、残りは本隊が見る形にする。</li>
+      <li><strong>ポッドキャスト概要欄の必須要素チェック</strong>：概要欄→ゲスト情報やリンクの有無。不足は警告のみで、公開判断には使わない。</li>
+      <li><strong>音声書き起こしのフィラー除去</strong>：書き起こし→「えーと」等を除いた文。原文を残し、差分を本隊が確認してから使う。</li>
+    </ul>
+  </section>
+
   <section id="operation">
     <h2>今後の運用法</h2>
     <h3>振り分けの原則</h3>
@@ -210,7 +247,7 @@ printf '文1\n文2\n' | python3 ~/workspace/ollama-router/ollama_task.py sentime
     <div class="callout ok"><strong>目指す形。</strong> 本隊AIのトークンは判断と仕上げに使い、Ollamaは大量の下処理を引き受ける。プログラムは数えて弾く。この分担が回り始めると、同じ枠でできる仕事の量が増える。</div>
   </section>
 
-  <footer>2026-12-13 作成。実体はMac miniのOllama 0.40.22とqwen3:4b。運用ルールの正本は <code>~/workspace/ollama-router/README.md</code>。</footer>
+  <footer>2026-12-13 作成、同日夜に活用拡張の実テストを追記。実体はMac miniのOllama 0.40.22とqwen3:4b。運用ルールの正本は <code>~/workspace/ollama-router/README.md</code>。</footer>
 </main>
 </div>
 <script>
