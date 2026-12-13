@@ -1,0 +1,54 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生徒ポータル見せ方5案</title>
+<meta property="og:title" content="生徒ポータル見せ方5案">
+<meta property="og:description" content="retent模倣案2。次回レッスン・板書・残り回数・復習を1画面に束ねる生徒専用ページの5案。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/student-portal-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/student-portal-5/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f1ea;color:#171717}
+header{background:#111;color:#fff;padding:44px 20px 36px}header .wrap,main{max-width:1180px;margin:auto}
+.kicker{color:#ff5a4e;font-weight:800;letter-spacing:.14em;font-size:13px}h1{font-size:clamp(30px,5vw,54px);line-height:1.12;margin:10px 0}header p{color:#ddd;max-width:760px;line-height:1.8}
+mark{background:linear-gradient(transparent 55%,#ffe45c 55%);padding:0 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;padding:28px 20px 50px}
+.card{background:#fff;border:2px solid #171717;border-radius:22px;padding:20px;box-shadow:6px 6px 0 #171717}
+.num{display:inline-block;background:#e6392f;color:#fff;font-weight:900;border-radius:999px;padding:5px 12px}.rec{background:#ffe45c;color:#111}
+h2{font-size:24px;margin:12px 0 6px}.desc{line-height:1.75;color:#444}.meta{font-size:14px;line-height:1.8;background:#f4f1ea;border-radius:14px;padding:12px 14px}
+.phone{width:min(290px,100%);margin:18px auto;border:3px solid #111;border-radius:34px;padding:16px 14px 20px;background:#fff;min-height:470px;box-shadow:inset 0 0 0 5px #f1f1f1}
+.phone:before{content:"";display:block;width:86px;height:6px;background:#111;border-radius:99px;margin:0 auto 16px}
+.small{font-size:12px;color:#777}.big{font-size:28px;font-weight:900;line-height:1.25}.btn{display:block;text-align:center;background:#e6392f;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;margin:14px 0}
+.btn.sub{background:#111}.row{display:flex;gap:10px}.tile{flex:1;background:#f4f1ea;border-radius:16px;padding:14px;text-align:center}.tile b{font-size:24px;display:block}
+.list div{padding:12px 2px;border-bottom:1px solid #e5e0d5}.bar{height:12px;background:#eee;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#20a464}
+.dark{background:#151923;color:#fff}.dark .small{color:#aeb6c8}.dark .tile{background:#232a3d}.dark .list div{border-color:#333b52}
+.paper{background:#fffaf0}.paper .list div{border-bottom:1px dashed #cbbf9f}
+.quest{background:linear-gradient(160deg,#fff7cf,#ffe1ec)}.xp{background:#111;color:#ffe45c;border-radius:14px;padding:12px;font-weight:900;text-align:center}
+.minimal{text-align:left}.minimal a{display:block;color:#111;font-size:21px;font-weight:800;text-decoration:none;padding:17px 2px;border-bottom:2px solid #111}
+footer{padding:0 20px 46px;max-width:1180px;margin:auto;line-height:1.9}
+@media(max-width:390px){.grid{grid-template-columns:1fr;padding:20px 14px 40px}header{padding:34px 16px 28px}}
+</style></head><body>
+<header><div class="wrap"><div class="kicker">STUDENT PORTAL / 5 OPTIONS</div><h1>生徒ポータル見せ方5案</h1>
+<p>retent模倣の本命、案2「既存部品を束ねる生徒ポータル」の見た目比較。予約はCal.com、支払いはStripe、板書はGoogleドキュメントのまま。生徒には専用リンク1本だけ渡し、<mark>次回レッスン・Meet・板書・残り回数・再予約・復習</mark>を迷わず開ける形にする。</p></div></header>
+<main><section class="grid">
+
+<article class="card"><span class="num">1</span> <span class="num rec">推奨</span><h2>次回レッスン中心型</h2><p class="desc">開いた瞬間に「次はいつ、何を押すか」が分かる。レッスン当日の迷いを消す一番実用的な形。</p>
+<div class="phone"><div class="small">こんにちは、Alexさん</div><div class="big">次回レッスン<br>水曜 19:00</div><p class="small">60分 / Google Meet / 日本語レッスン</p><a class="btn" href="#">Meetに入る</a><div class="row"><div class="tile"><b>3回</b>残り回数</div><div class="tile"><b>12語</b>復習カード</div></div><div class="list"><div>板書ドキュメントを開く</div><div>次のレッスンを予約する</div><div>宿題：〜ておく の例文3つ</div></div></div>
+<p class="meta"><b>向いてる条件</b> 直接生徒全員<br><b>工数</b> 2〜4日<br><b>強み</b> 問い合わせ削減、再予約率</p></article>
+
+<article class="card"><span class="num">2</span><h2>学習ダッシュボード型</h2><p class="desc">継続が見える数字を前面に。レッスンを買う理由と続ける理由を同じ画面で見せる。</p>
+<div class="phone dark"><div class="small">YOUR PROGRESS</div><div class="big">42回<br>レッスン完了</div><p class="small">今月の単語 86語 / 目標100語</p><div class="bar"><i style="width:86%"></i></div><div class="row" style="margin-top:16px"><div class="tile"><b>N3</b>現在地</div><div class="tile"><b>3回</b>残り</div></div><a class="btn" href="#">復習クイズを始める</a><div class="list"><div>次回 水曜 19:00</div><div>板書と宿題</div></div></div>
+<p class="meta"><b>向いてる条件</b> 長期生徒、JLPT対策<br><b>工数</b> 4〜7日<br><b>強み</b> 継続意欲、更新の説得力</p></article>
+
+<article class="card"><span class="num">3</span><h2>ノートブック型</h2><p class="desc">板書の積み重ねを主役にする。レッスンの記録がそのまま自分の教科書になる。</p>
+<div class="phone paper"><div class="small">LESSON NOTEBOOK</div><div class="big">Alexさんの<br>日本語ノート</div><div class="list"><div><b>12/10</b> 〜ておく、〜てしまう</div><div><b>12/03</b> 条件の「たら」と「ば」</div><div><b>11/26</b> 旅行で使う敬語</div></div><p><mark>今日の宿題</mark> 例文を3つ作る</p><a class="btn sub" href="#">板書を開く</a><a class="btn" href="#">次回を予約</a></div>
+<p class="meta"><b>向いてる条件</b> 板書をよく見返す生徒<br><b>工数</b> 3〜5日<br><b>強み</b> ユウキ固有の資産が伝わる</p></article>
+
+<article class="card"><span class="num">4</span><h2>クエスト型</h2><p class="desc">復習カードとクイズをゲーム化。板書から自動生成する差別化案3への入口になる。</p>
+<div class="phone quest"><div class="small">TODAY'S QUEST</div><div class="big">単語カード<br>12枚に挑戦</div><div class="xp">XP 1,240 / レベル 7</div><div class="list"><div>かな・漢字クイズ</div><div>文法バトル「〜ておく」</div><div>宿題を提出する</div></div><a class="btn" href="#">クエスト開始</a><p class="small">次回レッスン 水曜 19:00 / 残り3回</p></div>
+<p class="meta"><b>向いてる条件</b> アニメ好き、若い生徒<br><b>工数</b> 1〜2週間<br><b>強み</b> 毎日開く理由、retentとの差</p></article>
+
+<article class="card"><span class="num">5</span><h2>ミニマルリンク型</h2><p class="desc">説明を全部削り、押すものだけ残す。最速で作れて、保守も一番軽い。</p>
+<div class="phone minimal"><div class="small">ALEX / STUDENT PAGE</div><div class="big">必要なものだけ。</div><a href="#">次回レッスン 水曜19:00</a><a href="#">Meetに入る</a><a href="#">板書を開く</a><a href="#">予約する</a><a href="#">復習する</a><p class="small">残り回数 3回</p></div>
+<p class="meta"><b>向いてる条件</b> まず試したい時<br><b>工数</b> 半日〜1日<br><b>強み</b> 速さ、壊れにくさ</p></article>
+
+</section></main>
+<footer><h2>選び方</h2><p>迷ったら1。生徒に毎日開いてほしいなら4を後から足す。2と3は1の中に部品として入れられるので、最初から全部作る必要はない。ログイン認証は作らず、生徒ごとの専用トークンURLで運用する想定。</p></footer>
+</body></html>
