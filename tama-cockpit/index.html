@@ -208,11 +208,14 @@ footer{border-color:#f0d860;background:#fffbe8}
 @media(min-width:1024px){.bar::before{display:none}.header-logo{display:none}}
 @media(max-width:1023px){.side-logo{display:none}.header-logo{margin:2px 0 6px}.header-logo .brand-logo{width:min(420px,92vw)}}
 @media(max-width:720px){.header-logo .brand-logo{width:min(340px,88vw)}}
+.chip{gap:8px}
+.chip-count{margin-left:auto;flex:0 0 auto;background:#dbeafe;color:#1e3a8a;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;line-height:1.6}
+.chip.on .chip-count{background:#ffe45c;color:#3b2f04}
 </style></head><body>
 <header><div class="k">＼ 今日決める ／</div><div class="header-logo" aria-hidden="true"><img class="brand-logo" src="logo-typo4-20261213.png" alt=""></div>
 <p>判断待ちはここに期限順。1件ごとに「何の話か・経緯・実物リンク・選択肢の中身・推奨・期限」を揃えた。PCは左サイドバー＋一覧、スマホはスワイプカードで1件ずつ決める。見た目と部品は両方で統一した。選んだ分は全部下に溜まり、右下の「対応開始」を押せばその場でYawnへ届いて対応が始まる。コピーも貼り付けもいらない。<mark>開始した玉は「決まったもの」へ移る</mark>。終わった玉は「解決済」ボタンでも閉じられる。</p>
-<div class="rule"></div><div class="stats" id="stats"></div>
-<p style="margin-top:10px;font-size:12px;color:#7c8aa0">最終更新 2026-12-13 17:05 JST ・ロゴは左メニュー最上部（透過）・「対応開始」ボタンでその場で対応が始まる（コピー不要） ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
+<div class="rule"></div>
+<p style="margin-top:10px;font-size:12px;color:#7c8aa0">最終更新 2026-12-13 17:06 JST ・件数は左メニューの各ボタン右側に表示 ・ロゴは左メニュー最上部（透過）・「対応開始」ボタンでその場で対応が始まる（コピー不要） ・「俺の玉」と言われたら、このページを最新化してリンクを出す</p></header>
 <div class="bar" id="bar"></div>
 <section id="swipeApp" aria-label="スワイプで決める"></section>
 <main id="main"></main>
@@ -335,7 +338,7 @@ try{decided=JSON.parse(localStorage.getItem("tama-decided")||"{}")}catch(e){deci
 try{copiedDone=JSON.parse(localStorage.getItem("tama-copied-done")||"{}")}catch(e){copiedDone={}}
 ITEMS.forEach(i=>{if(i.lane==="done")delete decided[i.id]});localStorage.setItem("tama-decided",JSON.stringify(decided));
 let swipeIdx=0;
-const main=document.getElementById("main"),bar=document.getElementById("bar"),stats=document.getElementById("stats");
+const main=document.getElementById("main"),bar=document.getElementById("bar");
 function isCopied(i){return copiedDone[i.id]!==undefined}
 function effLane(i){return isCopied(i)?"done":i.lane}
 function answerLines(){return ITEMS.filter(i=>i.lane!=="done"&&!isCopied(i)&&decided[i.id]!==undefined).map(i=>{const sel=decided[i.id];
@@ -346,9 +349,9 @@ function renderAnswer(){const lines=answerLines(),btn=document.getElementById("s
 document.getElementById("answerTxt").textContent=lines.length?`${lines.length}件選択済み\n`+lines.join("\n"):"選択肢をタップしてやぁん";
 btn.disabled=!lines.length;btn.textContent=lines.length?`この${lines.length}件で対応開始`:"対応開始"}
 function saveDecided(){localStorage.setItem("tama-decided",JSON.stringify(decided));localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone));renderStats();renderAnswer();renderMain();renderSwipe()}
-function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");return{today:open.filter(i=>i.lane==="today").length,open:open.length,done:ITEMS.filter(i=>effLane(i)==="done").length,decided:answerLines().length}}
-function renderStats(){const c=counts();stats.innerHTML=`<div class="stat">今日 <b>${c.today}</b>件</div><div class="stat">判断待ち <b>${c.open}</b>件</div><div class="stat">この端末で選択済み <b>${c.decided}</b>件</div><div class="stat">決まったもの <b>${c.done}</b>件</div>`}
-function renderBar(){bar.innerHTML=`<h1 class="side-logo"><img class="brand-logo" src="logo-typo4-20261213.png" alt="俺の玉"></h1><button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}">${v}</button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`+`<button class="side-refresh" id="sideRefreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="sideRefreshLabel">最新状態に更新する</span></button>`;
+function counts(){const open=ITEMS.filter(i=>effLane(i)!=="done");const by={all:ITEMS.length};for(const [k] of LANES)by[k]=ITEMS.filter(i=>effLane(i)===k).length;return{...by,open:open.length,decided:answerLines().length}}
+function renderStats(){const c=counts();bar.querySelectorAll(".chip-count").forEach(el=>{el.textContent=c[el.dataset.countFor]??0})}
+function renderBar(){bar.innerHTML=`<h1 class="side-logo"><img class="brand-logo" src="logo-typo4-20261213.png" alt="俺の玉"></h1><button class="backSwipe" id="backSwipe" type="button">◀ スワイプで決める</button>`+[["all","全部"],...LANES].map(([k,v])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}"><span>${v}</span><span class="chip-count" data-count-for="${k}">${counts()[k]??0}</span></button>`).join("")+`<input id="q" placeholder="検索（例：楽天、ケンイチ）" value="${query}">`+`<button class="side-refresh" id="sideRefreshBtn" type="button"><span class="ico" aria-hidden="true">↻</span><span id="sideRefreshLabel">最新状態に更新する</span></button>`;
 bar.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
 const bs=document.getElementById("backSwipe");if(bs)bs.onclick=()=>{document.body.classList.remove("mode-list");window.scrollTo({top:0,behavior:"smooth"})};
 const sr=document.getElementById("sideRefreshBtn");if(sr)sr.onclick=()=>doRefresh(sr,document.getElementById("sideRefreshLabel"));
