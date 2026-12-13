@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>図の入れ方、シンプル版5案 — ケンイチさん改善調査</title>
+<meta name="description" content="生成イラストを使わず、罫と文字と実データだけで図を入れる5案。">
+<meta property="og:title" content="図の入れ方、シンプル版5案">
+<meta property="og:description" content="生成イラストなし。罫と文字と実データだけ。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/kenichi-audit-simple-5/og-20261213.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/kenichi-audit-simple-5/">
+<link rel="canonical" href="https://yukitchy.github.io/booking-trends-board/kenichi-audit-simple-5/">
+<style>
+:root{--paper:#fffaf0;--ink:#22201c;--sub:#6f6a61;--line:#d8d0c2;--shu:#c2410c;--soft:#f3ecdd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:15px;line-height:1.75}
+main{max-width:760px;margin:0 auto;padding:40px 20px 120px}
+h1{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:26px;line-height:1.4;margin:0 0 8px;font-weight:600}
+.lede{color:var(--sub);margin:0 0 6px}
+.rule{border:0;border-top:2px solid var(--shu);margin:20px 0 0}
+.note{font-size:13px;color:var(--sub);margin:14px 0 0}
+section{border-top:1px solid var(--line);padding:28px 0 8px;margin-top:28px}
+.num{font-size:12px;letter-spacing:.18em;color:var(--shu);font-weight:700}
+h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:20px;margin:2px 0 6px;font-weight:600}
+.desc{margin:0 0 16px}
+.mock{background:#fff;border:1px solid var(--line);padding:20px}
+.mock .cap{font-size:12px;color:var(--sub);margin:0 0 12px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:16px 0 0;font-size:13.5px}
+.meta dt{color:var(--sub);font-size:12px}
+.meta dd{margin:0 0 8px}
+.pick{margin:18px 0 4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-size:14px;background:#fff;border:1px solid var(--ink);color:var(--ink);padding:7px 18px;cursor:pointer;border-radius:2px}
+button:hover{background:var(--soft)}
+button.on{background:var(--shu);border-color:var(--shu);color:#fff}
+.rec{font-size:12px;color:var(--shu);font-weight:700}
+/* 案1 横棒 */
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:10px;font-size:13.5px}
+.bar .track{height:14px;background:var(--soft);position:relative}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:#3d3a34}
+.bar b{text-align:right;font-weight:600}
+.bar .lab{color:var(--sub)}
+/* 案2 表 */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px dotted var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{font-weight:600;border-bottom:1px solid var(--ink)}
+td.n,th.n{text-align:right}
+.diff{color:var(--shu);font-weight:700}
+/* 案3 接続図 */
+.flow{display:flex;align-items:stretch;gap:0;text-align:center}
+.flow .box{flex:1;border:1px solid var(--ink);padding:14px 8px;background:#fff}
+.flow .box b{display:block;font-size:15px}
+.flow .box span{font-size:12px;color:var(--sub)}
+.flow .arrow{align-self:center;padding:0 10px;color:var(--shu);font-size:18px}
+.flow .mid{flex:1;border:1px dashed var(--shu);color:var(--shu);padding:14px 8px;background:#fff}
+.flow .mid b{display:block;font-size:15px}
+.flow .mid span{font-size:12px}
+/* 案4 対比 */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ba h3{font-size:13px;margin:0 0 8px;letter-spacing:.1em}
+.ba .before h3{color:var(--sub)}
+.ba .after h3{color:var(--shu)}
+.ba ul{margin:0;padding-left:18px;font-size:14px}
+.ba li{margin-bottom:4px}
+/* 案5 縦線 */
+.tl{border-left:1px solid var(--ink);margin-left:64px;padding-left:22px;display:grid;gap:18px}
+.tl .ev{position:relative}
+.tl .ev::before{content:"";position:absolute;left:-27px;top:9px;width:9px;height:9px;background:var(--paper);border:2px solid var(--shu);border-radius:50%}
+.tl time{position:absolute;left:-92px;top:0;width:56px;text-align:right;font-size:13px;color:var(--sub)}
+.tl b{display:block}
+.tl span{font-size:13px;color:var(--sub)}
+/* 比較表・その他・コピー */
+.cmp{margin-top:8px}
+input[type=text]{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);background:#fff;width:min(420px,100%);border-radius:2px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ink);padding:12px 20px;display:none;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap}
+#bar.show{display:flex}
+#answer{font-size:14px}
+@media(max-width:560px){.meta{grid-template-columns:1fr}.ba{grid-template-columns:1fr}.flow{flex-direction:column;gap:8px}.flow .arrow{transform:rotate(90deg)}.bar{grid-template-columns:84px 1fr 38px}}
+</style>
+</head>
+<body>
+<main>
+<h1>図の入れ方、シンプル版5案</h1>
+<p class="lede">ケンイチさん改善調査ページ用。前回の生成イラスト入りはAI感が強かったので、絵を全部やめて、罫と文字と実データだけで組む版。</p>
+<hr class="rule">
+<p class="note">共通の約束：生成イラストなし／グラデーションなし／角丸カードと影なし／色は生成り・墨・朱の3色だけ／数字は全部実データ。対象ページは <a href="../kenichi-listing-audit/">リスティング改善調査</a>。</p>
+
+<section id="a1">
+<p class="num">案 1</p>
+<h2>横棒だけ</h2>
+<p class="desc">レビュー件数の食い違いを、飾りのない横棒でそのまま見せる。図というより「長さの違う数字の並び」。</p>
+<div class="mock">
+<p class="cap">入れる場所：冒頭の結論の直下</p>
+<div class="bars">
+<div class="bar"><span class="lab">直販サイト</span><span class="track"><span class="fill" style="width:100%"></span></span><b>31件</b></div>
+<div class="bar"><span class="lab">自社サイト</span><span class="track"><span class="fill" style="width:87%"></span></span><b>27件</b></div>
+<div class="bar"><span class="lab">Viator</span><span class="track"><span class="fill" style="width:77%"></span></span><b>24件</b></div>
+<div class="bar"><span class="lab">Tripadvisor</span><span class="track"><span class="fill" style="width:65%"></span></span><b>20件</b></div>
+<div class="bar"><span class="lab">Airbnb</span><span class="track"><span class="fill" style="width:52%"></span></span><b>16件</b></div>
+</div>
+</div>
+<dl class="meta">
+<div><dt>効くところ</dt><dd>「バラバラ」が一目で伝わる。説明文が要らない</dd></div>
+<div><dt>手間</dt><dd>小。数字を差し替えるだけ</dd></div>
+</dl>
+<p class="pick"><button data-pick="1 横棒だけ">これにする</button><span class="rec">推奨</span></p>
+</section>
+
+<section id="a2">
+<p class="num">案 2</p>
+<h2>表のまま、食い違いだけ朱</h2>
+<p class="desc">図にしない案。今ある表の罫を整えて、食い違っている数字だけ朱色にする。一番「資料」らしくて一番AI感がない。</p>
+<div class="mock">
+<p class="cap">入れる場所：今の数字表を置き換え</p>
+<table>
+<tr><th>項目</th><th class="n">自社</th><th class="n">直販</th><th class="n">Airbnb</th><th class="n">Viator</th></tr>
+<tr><td>レビュー件数</td><td class="n diff">27</td><td class="n diff">31</td><td class="n diff">16</td><td class="n diff">24</td></tr>
+<tr><td>定員</td><td class="n">—</td><td class="n">8名</td><td class="n diff">5名</td><td class="n">8名</td></tr>
+<tr><td>年齢制限</td><td class="n">—</td><td class="n">—</td><td class="n diff">20歳以上</td><td class="n">—</td></tr>
+</table>
+</div>
+<dl class="meta">
+<div><dt>効くところ</dt><dd>対面で指差しながら話せる。印刷しても崩れない</dd></div>
+<div><dt>手間</dt><dd>最小。今の表の色指定だけ</dd></div>
+</dl>
+<p class="pick"><button data-pick="2 表のまま朱">これにする</button><span class="rec">推奨（案1と併用）</span></p>
+</section>
+
+<section id="a3">
+<p class="num">案 3</p>
+<h2>線と箱だけの接続図</h2>
+<p class="desc">民泊とツアーがつながっていないことを、箱3つと矢印だけで書く。アイコンも絵も入れない。</p>
+<div class="mock">
+<p class="cap">入れる場所：「民泊と体験が未接続」の節</p>
+<div class="flow">
+<div class="box"><b>民泊</b><span>泊まる人</span></div>
+<div class="arrow">→</div>
+<div class="mid"><b>案内なし</b><span>ここが空いている</span></div>
+<div class="arrow">→</div>
+<div class="box"><b>居酒屋ツアー</b><span>直販 ¥15,000</span></div>
+</div>
+</div>
+<dl class="meta">
+<div><dt>効くところ</dt><dd>「空いている場所」が図の真ん中に来るので、打ち手がそのまま見える</dd></div>
+<div><dt>手間</dt><dd>小。文言の差し替えだけ</dd></div>
+</dl>
+<p class="pick"><button data-pick="3 線と箱の接続図">これにする</button></p>
+</section>
+
+<section id="a4">
+<p class="num">案 4</p>
+<h2>いま／直すと の2列</h2>
+<p class="desc">Before／Afterを絵にせず、箇条書きの2列で対比する。左は薄く、右だけ朱の見出し。</p>
+<div class="mock">
+<p class="cap">入れる場所：改善点のまとめの前</p>
+<div class="ba">
+<div class="before"><h3>いま</h3>
+<ul><li>レビュー件数が5か所でバラバラ</li><li>定員が5名と8名で混在</li><li>民泊からツアーへの案内なし</li><li>Instagramは12/1から止まっている</li></ul></div>
+<div class="after"><h3>直すと</h3>
+<ul><li>どの入口から来ても同じ数字</li><li>予約の取りこぼしが減る</li><li>泊まった人がそのまま予約する</li><li>直販への入口が増える</li></ul></div>
+</div>
+</div>
+<dl class="meta">
+<div><dt>効くところ</dt><dd>やる理由が先に伝わる。宿題にしやすい</dd></div>
+<div><dt>手間</dt><dd>小。文面を決めるだけ</dd></div>
+</dl>
+<p class="pick"><button data-pick="4 いま／直すと2列">これにする</button></p>
+</section>
+
+<section id="a5">
+<p class="num">案 5</p>
+<h2>時刻の縦線</h2>
+<p class="desc">今日150分の流れを、縦線1本と時刻だけで書く。帯グラフにもカードにもしない。</p>
+<div class="mock">
+<p class="cap">入れる場所：今日の進め方の節</p>
+<div class="tl">
+<div class="ev"><time>18:00</time><b>宿題の確認</b><span>30分</span></div>
+<div class="ev"><time>18:30</time><b>だんどりー実演</b><span>75分。自分の予約を1件入れる</span></div>
+<div class="ev"><time>19:45</time><b>休憩</b><span>15分</span></div>
+<div class="ev"><time>20:00</time><b>90日を決める</b><span>30分。次の期限まで決め切る</span></div>
+</div>
+</div>
+<dl class="meta">
+<div><dt>効くところ</dt><dd>当日の段取りがそのまま目次になる</dd></div>
+<div><dt>手間</dt><dd>小。時刻の差し替えだけ</dd></div>
+</dl>
+<p class="pick"><button data-pick="5 時刻の縦線">これにする</button></p>
+</section>
+
+<section>
+<p class="num">比べ表</p>
+<h2>どれを入れるか</h2>
+<table class="cmp">
+<tr><th>案</th><th>伝わること</th><th>AI感</th><th>手間</th></tr>
+<tr><td>1 横棒だけ</td><td>数字のバラバラ</td><td>なし</td><td>小</td></tr>
+<tr><td>2 表のまま朱</td><td>食い違いの場所</td><td>なし</td><td>最小</td></tr>
+<tr><td>3 線と箱</td><td>空いている導線</td><td>ほぼなし</td><td>小</td></tr>
+<tr><td>4 いま／直すと</td><td>やる理由</td><td>なし</td><td>小</td></tr>
+<tr><td>5 時刻の縦線</td><td>当日の流れ</td><td>なし</td><td>小</td></tr>
+</table>
+<p class="note">推奨は案1＋案2。冒頭で横棒を見せて、詳細は表で指差す。案3は民泊の話をするときだけ足す。</p>
+<p class="pick"><button data-pick="1+2 横棒＋表">推奨の1+2にする</button></p>
+<p style="margin-top:22px"><label for="other" style="font-size:13px;color:var(--sub)">その他（自由入力）</label><br>
+<input type="text" id="other" placeholder="例：1と3、色はもっと落として">
+<button id="otherBtn" type="button">これで答える</button></p>
+</section>
+</main>
+
+<div id="bar"><span id="answer"></span><button id="copy" type="button">コピー</button></div>
+
+<script>
+var bar=document.getElementById('bar'),ans=document.getElementById('answer'),cur='';
+function choose(v){cur='ケンイチ図シンプル5案 → '+v;ans.textContent=cur;bar.classList.add('show');
+document.querySelectorAll('[data-pick]').forEach(function(b){b.classList.toggle('on',b.dataset.pick===v)});}
+document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){choose(b.dataset.pick)})});
+document.getElementById('otherBtn').addEventListener('click',function(){var v=document.getElementById('other').value.trim();if(v)choose('その他：'+v)});
+document.getElementById('copy').addEventListener('click',function(){if(!cur)return;
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(cur).then(function(){document.getElementById('copy').textContent='コピー済み'})}
+else{var t=document.createElement('textarea');t.value=cur;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();document.getElementById('copy').textContent='コピー済み'}});
+</script>
+</body>
+</html>
