@@ -65,6 +65,20 @@ td:first-child{white-space:nowrap;font-weight:900;color:#1e3a8a}
 .links a.main{background:#ffe45c;border-color:#161616}
 .foot{margin-top:48px;border-top:2px solid #bfdbfe;padding-top:14px;color:#64748b;font-size:13px}
 @media(max-width:720px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:3px solid #161616;display:flex;flex-wrap:wrap;gap:6px;align-items:center}aside .mono{width:100%}.lane{margin:0;padding:6px 11px}.lane small{display:none}main{padding:22px 16px 60px}h1{font-size:6.4vw}}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 0}
+.tabs button{border:2px solid #161616;border-bottom:none;border-radius:12px 12px 0 0;background:#fff;padding:9px 18px;font-weight:900;font-size:15px;color:#64748b;cursor:pointer;font-family:inherit}
+.tabs button.on{background:#2563eb;color:#fff}
+.tabpanel{border:2px solid #161616;border-radius:0 16px 16px 16px;padding:4px 20px 20px;box-shadow:6px 6px 0 #ffe45c;background:#fff}
+.tabpanel[hidden]{display:none}
+.prob-lead{max-width:46em;margin:16px 0 6px}
+.prob-lead b.mark{background:linear-gradient(transparent 58%,#ffe45c 58%,#ffe45c 94%,transparent 94%)}
+.ptbl{font-size:13.5px}
+.ptbl th,.ptbl td{border:1.5px solid #cbd5e1;padding:9px 10px}
+.ptbl tr:nth-child(even) td{background:#f8fafc}
+.ptbl td:first-child{white-space:normal}
+.ptbl .num{font-family:ui-monospace,Menlo,monospace;font-weight:900;color:#2563eb;white-space:nowrap}
+@media(max-width:560px){.tabpanel{padding:2px 12px 14px}.tabs button{padding:8px 12px;font-size:14px}.ptbl th,.ptbl td{padding:7px 8px}}
 </style></head><body><div class="layout">
 <aside><div class="mono">KENICHI 01 — LANES</div>
 <a class="lane" href="#p1">1 実演<small>実物を見て盗む</small></a>
@@ -72,6 +86,7 @@ td:first-child{white-space:nowrap;font-weight:900;color:#1e3a8a}
 <a class="lane" href="#p3">3 自動化<small>返信下書きの型</small></a>
 <a class="lane" href="#p4">4 集客<small>入口を1つ増やす</small></a>
 <a class="lane" href="#p5">5 ロードマップ<small>90日の順番</small></a>
+<a class="lane" href="#problems" data-tablink="problems">抱えている問題<small>診断カルテ</small></a>
 <a class="lane" href="#links">資料リンク<small>実演セット・調査</small></a>
 </aside>
 <main>
@@ -84,6 +99,8 @@ td:first-child{white-space:nowrap;font-weight:900;color:#1e3a8a}
 <p class="pdesc">昼は東京の会社員（大学の国際部門で15年以上）、夜は新橋でサラリーマンの夜を案内する国家資格ガイド。Airbnb・Viator・GetYourGuide・Tripadvisorの全チャネルで<b class="mark">★5.0</b>。民泊と体験ツアーの両方を回していて、今日のテーマはその2つをつなぐこと。</p>
 <div class="plinks"><a href="https://tokyo-private-guide.pages.dev/">自社サイト ↗</a><a href="https://tokyo-hidden-izakaya.pages.dev/">直販予約 ↗</a><a href="https://www.airbnb.com/experiences/7095669">Airbnb体験 ↗</a><a href="https://www.instagram.com/ken_tokyoguide/">Instagram @ken_tokyoguide ↗</a></div>
 </div></div>
+<div class="tabs" role="tablist"><button type="button" class="on" data-tab="today" role="tab" aria-selected="true">今日やること</button><button type="button" data-tab="problems" role="tab" aria-selected="false">抱えている問題</button></div>
+<div class="tabpanel" id="tab-today">
 <p class="lead0">けんいちさん第2回で何をやるか、進め方を5案に分けました。どれも「聞いて終わり」にはせず、<b class="mark">今夜のうちに実物か決定を1つ持ち帰る</b>形です。専門用語には（かっこ）で説明を付けました。</p>
 <div class="meta"><span class="hot">19:00 リベ新橋オフィス</span><span class="y">終了後は新橋で夕飯</span><span>民泊</span><span>体験ツアー</span><span>集客</span><span>事務</span><span>前回 2026.11.15</span></div>
 
@@ -164,4 +181,33 @@ td:first-child{white-space:nowrap;font-weight:900;color:#1e3a8a}
 </div></div>
 
 <p class="foot">けんいちさん第2回 今日やること5案 ／ ユウキ 2026.12.13（青×黄・左サイドバー型を適用）</p>
+</div>
+<div class="tabpanel" id="tab-problems" hidden>
+<p class="prob-lead">考え方は「いいアイデアは複数の問題を一気に解決する」。だから打ち手の前に、けんいちさんが<b class="mark">誰のどんな問題</b>を抱えているかを吸収して並べます。結論は、<b class="mark">商品は全チャネル★5.0で強い。弱いのは接続と運用</b>です。</p>
+<p class="note">数字は2026.12.13に実物で確認したもの（<a href="../kenichi-listing-audit/">リスティング改善調査</a>）と、前回2026.11.15の宿題3つが根拠です。民泊候補は本人確認が前提で、断定はしていません。</p>
+<div class="tblwrap"><table class="ptbl">
+<tr><th>問題</th><th>誰が困る</th><th>証拠（実物）</th><th>放置すると</th><th>一手で解ける数</th></tr>
+<tr><td><b>数字と条件の食い違い</b></td><td>見比べるゲスト、更新する本人</td><td>レビュー31／27／24／20／16件、定員5・8名、年齢20・18歳</td><td>「この人大丈夫か」で予約が逃げる</td><td class="num">3つ</td></tr>
+<tr><td><b>民泊と体験の未接続</b></td><td>宿泊客、ツアー客、本人</td><td>自社サイトに民泊の言及ゼロ、前回宿題2</td><td>宿泊中の夜と再訪・紹介を取りこぼす</td><td class="num">3つ</td></tr>
+<tr><td><b>返信・確認待ち47件</b></td><td>本人、待たされるゲスト</td><td>メール・メッセージ20件、レビュー返信の滞留跡</td><td>入口を増やすほど詰まる</td><td class="num">3つ</td></tr>
+<tr><td><b>自社入口の弱さ</b></td><td>検索するゲスト、名刺を渡す本人</td><td>独自ドメインなし、昼ツアー価格なし、SNSリンクなし</td><td>直販に寄らず手数料が残る</td><td class="num">3つ</td></tr>
+<tr><td><b>Instagram停滞</b></td><td>見つけてもらえない本人</td><td>29人、投稿11.22・12.01、旧ハンドル残存</td><td>素材が眠ったまま集客が止まる</td><td class="num">2つ</td></tr>
+<tr><td><b>バリアフリー表示のズレ疑い</b></td><td>予約したゲスト、本人</td><td>車椅子可表示と「階段あり」の同居</td><td>当日トラブルと低評価</td><td class="num">3つ</td></tr>
+</table></div>
+<p class="note" style="margin-top:14px">読み方：右端は「一手で何個の問題が同時に解けるか」。3つの行から先に触ると、今日の進め方（宿題確認→実演→決める）とそのままつながります。根拠は<a href="../kenichi-listing-audit/">リスティング改善調査</a>と<a href="../kenichi-archive/">統合アーカイブ</a>。</p>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.tabs button[data-tab]');
+  function show(name){
+    btns.forEach(function(b){var on=b.getAttribute('data-tab')===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+    document.getElementById('tab-today').hidden=name!=='today';
+    document.getElementById('tab-problems').hidden=name!=='problems';
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-tab'))})});
+  document.querySelectorAll('[data-tablink="problems"]').forEach(function(a){a.addEventListener('click',function(){show('problems')})});
+  document.querySelectorAll('aside .lane:not([data-tablink])').forEach(function(a){a.addEventListener('click',function(){show('today')})});
+  if(location.hash==='#problems')show('problems');
+})();
+</script>
 </main></div></body></html>
