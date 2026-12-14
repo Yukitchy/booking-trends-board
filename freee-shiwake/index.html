@@ -241,6 +241,7 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 .bigbtn.dark{background:#1c2438;color:#fff;border-color:#1c2438}
 .notebox{background:#fff8e1;border-radius:12px;padding:11px 14px;line-height:1.7;font-weight:700}
 .err{color:#b3261e;font-weight:900;min-height:1.5em}
+.countbox{display:flex;align-items:center;gap:10px;background:#11265C;color:#fff;border-radius:12px;padding:11px 14px;margin:12px 0;font-weight:900}.countbox b{font-size:24px;color:var(--yellow);white-space:nowrap;flex:0 0 auto}.countbox span{font-size:13px;line-height:1.5}
 @media(max-width:899px){
  .topbtns{gap:5px}.topbtn{min-height:30px;padding:5px 9px;font-size:11.5px}
  .sheet{padding:19px;border-radius:17px}.sheet h2{font-size:21px}
@@ -263,19 +264,21 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 <h2>自分の明細で始める</h2>
 <p>リンクを開いたら、ここからすぐ始められます。入れた明細はこの端末の中だけで扱い、どこかへ送りません。</p>
 <ol class="steps">
-<li><b>1</b>freeeで「会計帳簿」→「明細の一覧」を開き、口座を選んで表示を500件にします。</li>
-<li><b>2</b>表をコピーして、下の箱へ貼ります。銀行やカードのCSVファイルでも大丈夫です。</li>
-<li><b>3</b>「全部で始める」を押すと、400件でも全部の仕分けが始まります。</li>
+<li><b>1</b>freeeで「会計帳簿」→「明細の一覧」を開き、口座を選んで表示を500件にします。freeeの画面は一度に500件までです。</li>
+<li><b>2</b>表をコピーして下の箱へ貼り、「足す」を押します。500件を超える分は、口座ごと・期間ごとに分けて、何回でも貼って足せます。重なった明細は自動で除きます。</li>
+<li><b>3</b>全部入ったら「仕分けを始める」を押します。600件でも、もっと多くても全部入ります。</li>
 </ol>
-<textarea id="pasteBox" placeholder="ここへ明細を貼ってください"></textarea>
+<div class="countbox"><b id="importCount">0件</b><span id="importCountNote">今入っている自分の明細です。続きを貼るとここへ足されます。</span></div>
+<textarea id="pasteBox" placeholder="ここへ明細を貼ってください。続きもここへ貼れます"></textarea>
 <p class="err" id="importErr"></p>
 <div class="rowbtns">
-<label class="bigbtn" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">ファイルを選ぶ<input id="fileBox" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></label>
+<label class="bigbtn" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">ファイルを選ぶ<input id="fileBox" type="file" multiple accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></label>
 <button class="bigbtn" id="sampleBtn">見本で試す</button>
-<button class="bigbtn primary" id="startImport">全部で始める</button>
+<button class="bigbtn primary" id="addImport">貼った分を足す</button>
+<button class="bigbtn dark" id="startImport">仕分けを始める</button>
 </div>
-<div class="rowbtns"><button class="bigbtn" id="closeImport">閉じる</button><button class="bigbtn" id="backDefault">ユウキの明細に戻る</button></div>
-<p class="notebox">freeeの未処理明細はファイルで書き出せないため、表をコピーして貼る形にしています。分からない明細は「保留」で進めて大丈夫です。</p>
+<div class="rowbtns"><button class="bigbtn" id="closeImport">閉じる</button><button class="bigbtn" id="clearImport">入れた明細を消す</button><button class="bigbtn" id="backDefault">ユウキの明細に戻る</button></div>
+<p class="notebox">freeeの画面は一度に500件までですが、このページへは何回でも足せます。たとえば銀行500件とカード300件なら、2回に分けて貼れば800件全部入ります。期間が重なっても、同じ明細は二重に入りません。分からない明細は「保留」で進めて大丈夫です。</p>
 </div></div>
 <div class="modal" id="exporter" role="dialog" aria-modal="true" aria-label="結果を出す"><div class="sheet">
 <h2>結果を出す</h2>
@@ -404,19 +407,51 @@ function openExport(){
  $('exportBox').value=resultText();$('exportMsg').textContent='';
  $('exporter').classList.add('open');
 }
-$('openImport').onclick=()=>$('importer').classList.add('open');
+function ownCount(){return items===defaultItems?0:items.length}
+function updateImportCount(msg){
+ $('importCount').textContent=ownCount()+'件';
+ $('importCountNote').textContent=ownCount()?'今入っている自分の明細です。続きを貼るとここへ足されます。':'まだ自分の明細は入っていません。貼って「貼った分を足す」を押してください。';
+ if(msg)$('importErr').textContent=msg;
+}
+function addParsed(parsed,label){
+ if(!parsed.length){updateImportCount('明細が見つかりませんでした。日付・名前・金額が入った表を貼ってください。');return 0}
+ const base=items===defaultItems?[]:items.slice();
+ const have={};base.forEach(x=>{const k=x[0]+'|'+x[1]+'|'+x[2];have[k]=(have[k]||0)+1});
+ const seen={};let added=0,skipped=0;
+ parsed.forEach(x=>{const k=x[0]+'|'+x[1]+'|'+x[2];seen[k]=(seen[k]||0)+1;
+  if(seen[k]<=(have[k]||0)){skipped++}else{base.push(x);added++}});
+ const counts={};base.forEach(x=>counts[x[2]]=(counts[x[2]]||0)+1);
+ items=base.map(x=>{const [g,opts]=guessFor(x[2],x[1],counts[x[2]]);return [x[0],x[1],x[2],g,opts]});
+ ansKey='shiwake-mine-ans-v1';
+ try{ans=JSON.parse(localStorage.getItem(ansKey)||'{}')}catch(e){ans={}}
+ localStorage.setItem('shiwake-imported-items-v1',JSON.stringify(items));
+ if(i>=items.length)i=0;
+ render();
+ updateImportCount(label+' '+added+'件足しました。今全部で'+items.length+'件です。'+(skipped?'重なった'+skipped+'件は除きました。':'')+'続きがあれば次を貼ってください。全部入ったら「仕分けを始める」を押してください。');
+ return added;
+}
+$('openImport').onclick=()=>{updateImportCount('');$('importer').classList.add('open')};
 $('closeImport').onclick=()=>$('importer').classList.remove('open');
 $('openExport').onclick=openExport;
 $('closeExport').onclick=()=>$('exporter').classList.remove('open');
-$('sampleBtn').onclick=()=>{$('pasteBox').value=['日付\t摘要\t入出金\t金額','2026/12/01\tコメダ珈琲店\t出金\t600','2026/12/02\tOPENAI CHATGPT\t出金\t3000','2026/12/03\tコミュニティサイクル\t出金\t165','2026/12/04\t振込 ツアー売上\t入金\t45000','2026/12/05\tAMAZON\t出金\t2480','2026/12/06\tビューカード\t出金\t34000'].join('\n');$('importErr').textContent='見本を入れました。「全部で始める」を押してください。'};
-$('fileBox').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$('pasteBox').value=t;$('importErr').textContent=f.name+' を読みました。「全部で始める」を押してください。'})};
-$('startImport').onclick=()=>{
+$('sampleBtn').onclick=()=>{$('pasteBox').value=['日付\t摘要\t入出金\t金額','2026/12/01\tコメダ珈琲店\t出金\t600','2026/12/02\tOPENAI CHATGPT\t出金\t3000','2026/12/03\tコミュニティサイクル\t出金\t165','2026/12/04\t振込 ツアー売上\t入金\t45000','2026/12/05\tAMAZON\t出金\t2480','2026/12/06\tビューカード\t出金\t34000'].join('\n');updateImportCount('見本を入れました。「貼った分を足す」を押してください。')};
+$('fileBox').onchange=async e=>{
+ const files=[...e.target.files];e.target.value='';
+ if(!files.length)return;
+ let total=0;
+ for(const f of files){const t=await f.text();total+=addParsed(parseItems(t),f.name+' から');}
+ if(files.length>1)updateImportCount(files.length+'個のファイルから合計'+total+'件足しました。今全部で'+ownCount()+'件です。続きがあれば次を選んでください。');
+};
+$('addImport').onclick=()=>{
  const parsed=parseItems($('pasteBox').value);
- if(!parsed.length){$('importErr').textContent='明細が見つかりませんでした。日付・名前・金額が入った表を貼ってください。';return}
- localStorage.setItem('shiwake-imported-items-v1',JSON.stringify(parsed));
- items=parsed;ansKey='shiwake-mine-ans-v1';ans=JSON.parse(localStorage.getItem(ansKey)||'{}');i=0;
+ if(addParsed(parsed,'貼った分から'))$('pasteBox').value='';
+};
+$('startImport').onclick=()=>{
+ if($('pasteBox').value.trim()){const parsed=parseItems($('pasteBox').value);if(addParsed(parsed,'貼った分から'))$('pasteBox').value='';else return}
+ if(!ownCount()){updateImportCount('まだ明細が入っていません。先に貼って「貼った分を足す」を押してください。');return}
  $('importer').classList.remove('open');render();
 };
+$('clearImport').onclick=()=>{localStorage.removeItem('shiwake-imported-items-v1');localStorage.removeItem('shiwake-mine-ans-v1');items=defaultItems;ansKey='shiwake-v2';ans=JSON.parse(localStorage.getItem(ansKey)||'{}');i=0;$('pasteBox').value='';render();updateImportCount('入れた明細を消しました。最初から貼り直せます。')};
 $('backDefault').onclick=()=>{localStorage.removeItem('shiwake-imported-items-v1');items=defaultItems;ansKey='shiwake-v2';ans=JSON.parse(localStorage.getItem(ansKey)||'{}');i=0;$('importer').classList.remove('open');render()};
 $('copyExport').onclick=async()=>{try{await navigator.clipboard.writeText($('exportBox').value);$('exportMsg').textContent='コピーしました。自分のAIへ貼ってください。'}catch(e){$('exportBox').select();$('exportMsg').textContent='コピーできませんでした。文章を選んでコピーしてください。'}};
 $('downloadCsv').onclick=()=>{
@@ -424,6 +459,6 @@ $('downloadCsv').onclick=()=>{
  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='shiwake-result.csv';a.click();URL.revokeObjectURL(a.href);
 };
-if(new URLSearchParams(location.search).has('mine')&&items===defaultItems)$('importer').classList.add('open');
+if(new URLSearchParams(location.search).has('mine')&&items===defaultItems){updateImportCount('');$('importer').classList.add('open')}
 render();
 </script></body></html>
