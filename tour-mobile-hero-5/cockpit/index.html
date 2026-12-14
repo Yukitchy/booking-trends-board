@@ -4,6 +4,7 @@
   ・案1「全面写真12」の一画面目を実寸で再現し、写真の拡大率と左右・上下の位置をスマホで動かして見られる道具
   ・数値は object-position（左右%・上下%）と scale（拡大倍率）。transform-origin を同じ%にすると
     「拡大した写真をその位置に寄せる」と数学的に一致するので、出てきた数値をそのまま本番CSSに入れられる
+  ・2026-12-14修正：スマホも元写真の全体（hero-full）から選ぶ形に。以前は中央を縦に切り抜いた画像で、左のゲストが選べなかった
   ・設定はこの端末に保存し、URLの末尾（#m=…&d=…）にも入るので、そのURLを送れば同じ見え方を再現できる
 -->
 <html lang="ja">
@@ -184,7 +185,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
       <h3>結果（スマホ・PC 両方）</h3>
       <pre id="code"></pre>
       <div class="acts"><button class="cp" id="copy">数値とURLをコピー</button><button class="rs" id="reset">今の本番値に戻す</button></div>
-      <p class="note"><a href="../plan1/" style="color:#fff;font-weight:800">案1の触れるページを開く →</a><br>左右・上下の％は「写真のどの辺を見せるか」（0＝左端／上端、100＝右端／下端）。拡大1.00倍のときは写真の縦横比の関係で片方向にしか動かない（スマホは左右、PCは上下が効く）。拡大すると両方向に動かせる。設定はこの端末に自動保存され、URLの末尾にも入る。</p>
+      <p class="note"><a href="../plan1/" style="color:#fff;font-weight:800">案1の触れるページを開く →</a><br>写真はスマホ・PCとも元写真の全体（左のゲストまで入った横長1枚）から選べる。左右・上下の％は「写真のどの辺を見せるか」（0＝左端／上端、100＝右端／下端）。拡大1.00倍のときは写真の縦横比の関係で片方向にしか動かない（スマホは左右、PCは上下が効く）。拡大すると両方向に動かせる。設定はこの端末に自動保存され、URLの末尾にも入る。</p>
     </div>
   </section>
 </div>
@@ -192,12 +193,12 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 
 <script>
 (function(){
-  // 本番（案1）の現在値。写真ファイルと枠の寸法も本番と同じ
-  var DEF={m:{z:1,x:50,y:40},d:{z:1,x:50,y:45}};
-  var IMG={m:{src:'../plan1/img/hero-m-20261214.jpg',w:1140,h:1959},d:{src:'../plan1/img/hero-d-20261214.jpg',w:2000,h:1333}};
+  // 本番（案1）の現在値。スマホ・PCとも元写真の全体（切り抜きなし）を使う。スマホ43%は旧切り抜き版と同じ見え方
+  var DEF={m:{z:1,x:43,y:40},d:{z:1,x:50,y:45}};
+  var IMG={m:{src:'../plan1/img/hero-full-20261214.jpg',w:2940,h:1960},d:{src:'../plan1/img/hero-d-20261214.jpg',w:2000,h:1333}};
   var DEVS={m:[['SE',375,667],['iPhone 15',393,852],['Pro Max',430,932]],d:[['ノート',1280,720],['大画面',1440,820],['iPad横',1024,700]]};
   var st={mode:'m',dev:{m:1,d:0},v:JSON.parse(JSON.stringify(DEF)),ov:true,grid:false};
-  try{var sv=JSON.parse(localStorage.getItem('heroCockpit')||'null');if(sv&&sv.v&&sv.v.m&&sv.v.d)st=Object.assign(st,sv)}catch(e){}
+  try{var sv=JSON.parse(localStorage.getItem('heroCockpit2')||'null');if(sv&&sv.v&&sv.v.m&&sv.v.d)st=Object.assign(st,sv)}catch(e){}
   // URLの #m=倍率,左右,上下&d=… が来たらそれを優先（送ってもらったURLで同じ見え方を再現）
   location.hash.slice(1).split('&').forEach(function(kv){var p=kv.split('=');if(p[0]==='mode'&&(p[1]==='m'||p[1]==='d'))st.mode=p[1];if((p[0]==='m'||p[0]==='d')&&p[1]){var a=p[1].split(',').map(Number);if(a.length===3&&a.every(isFinite))st.v[p[0]]={z:a[0],x:a[1],y:a[2]}}});
 
@@ -232,7 +233,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
     document.querySelectorAll('#devs button').forEach(function(b,i){b.classList.toggle('on',i===st.dev[st.mode])});
     $('code').textContent=snippet();
     history.replaceState(null,'','#m='+tri(st.v.m)+'&d='+tri(st.v.d)+'&mode='+st.mode);
-    try{localStorage.setItem('heroCockpit',JSON.stringify(st))}catch(e){}
+    try{localStorage.setItem('heroCockpit2',JSON.stringify(st))}catch(e){}
   }
   function tri(v){return r2(v.z)+','+Math.round(v.x)+','+Math.round(v.y)}
   function line(v){var p=Math.round(v.x)+'% '+Math.round(v.y)+'%';return 'object-position:'+p+';transform-origin:'+p+';--z:'+r2(v.z)}

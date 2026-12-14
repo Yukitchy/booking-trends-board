@@ -1,0 +1,235 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ツアーページ案1 PC版 シュッと5案</title>
+<meta name="description" content="ツアーページ案1（全面写真12）のPC版を、ツアー一覧・レビュー・しめの組み方からシュッと組み直す5案。PC幅1440pxの実画面で見比べる。">
+<meta property="og:title" content="ツアーページ案1 PC版 シュッと5案">
+<meta property="og:description" content="4列そろえ・左見出し固定・主役1＋脇3・メニュー表・写真タイル。PC幅の実画面で見比べる。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tour-pc-shutto-5/og-20261214.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tour-pc-shutto-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>旅</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{max-width:100%;overflow-x:clip}
+.kicker{scroll-margin-top:34px}
+#now,#compare{scroll-margin-top:16px}
+.final{scroll-margin-top:16px}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px;white-space:nowrap}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;white-space:nowrap}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.try{display:block;margin-top:14px;text-align:center;background:#ffe45c;color:#12275e;font-weight:900;text-decoration:none;border:2px solid #12275e;border-radius:999px;padding:13px 14px;font-size:15px;line-height:1.4}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0;white-space:normal}.final p{font-size:15.5px;overflow-wrap:anywhere}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+
+
+.mock{display:block;padding:16px}
+.shot{height:620px;overflow:auto;border-radius:12px;background:#fff;box-shadow:0 4px 0 #dbe6ff;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.shot img{display:block;width:100%;height:auto}
+.shot-cap{font-size:12.5px;color:#5b6b93;margin-top:8px}
+.try{max-width:none}
+.mock .full{display:inline-block;margin-top:10px;font-weight:800;font-size:13.5px;color:#2563eb;text-decoration:none;border-bottom:2px solid #ffe45c}
+.flow{margin-top:12px}
+.flow .fl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px;scroll-margin-top:16px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{padding:10px}
+ .flow .fl{grid-template-columns:1fr}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 20%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+@media(max-width:820px){.shot{height:440px}}
+</style>
+<body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 4列そろえ</a><a href="#p2">2 左見出し固定</a><a href="#p3">3 主役1＋脇3</a><a href="#p4">4 メニュー表</a><a href="#p5">5 写真タイル</a>
+<div class="sp"></div>
+<a href="../tour-mobile-hero-5/plan1/" target="_blank" rel="noopener">今の案1 ↗</a>
+</aside>
+<main><div class="col">
+<div class="kicker">ツアーページ案1 ＼ PC版 ／</div>
+<h1>PC版を<span class="hl">シュッと</span>5案</h1>
+<p class="lead">案1のPC版は、スマホ用の2列カードをそのまま広げた形で、<b>カードの高さがそろわず空きが目立つ</b>（カスタムのカードの下が大きく空く）。レビューやしめも左に寄って右が余る。そこを、写真のヒーローはそのままに、<b>ツアー一覧・レビュー・しめの組み方</b>から5通りに組み直した。</p>
+<div class="alert"><b>前提。</b>写真12のヒーロー（一画面目）は5案とも今の案1と同じ。PC共通で、本文の幅を1060→1200pxに広げ（ヘッダー・写真の上の文字も同じ線にそろえる）、しめ（ほかのガイド／相談）を左右2列にしてある。文言・値段・リンクは今のページそのもので、変えたのは置き方だけ。スマホ表示は5案とも今の案1と同じ（PC幅1000px以上だけ切り替わる）。縦の長さは今が約3,160px。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">一目で比べやすい＝4つのツアーを並べて見比べやすいか。シュッと感＝線・余白・そろい方が整って見えるか。写真の生かし＝写真の大きさで惹きつけられるか。縦の長さ＝ツアー一覧〜しめの長さ（短いほどすぐ読み終わる）。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:17%"><col style="width:31%"><col style="width:11%"><col style="width:10%"><col style="width:10%"><col style="width:12%"><col style="width:9%"></colgroup>
+<tr><th>案</th><th>組み方</th><th>比べやすさ</th><th>シュッと感</th><th>写真の生かし</th><th>縦の長さ</th><th>総合</th></tr>
+<tr><td>1 4列そろえ</td><td>4ツアーを横一列に並べ、写真・名前・値段・ボタンの高さを全部そろえる</td><td>95</td><td>88</td><td>76</td><td>約2,045px</td><td><b>88</b></td></tr><tr><td>2 左見出し固定</td><td>左に見出しと目次を止め、右に横長カードを縦に流す。雑誌の目次の形</td><td>80</td><td>84</td><td>86</td><td>約2,915px</td><td><b>83</b></td></tr><tr><td>3 主役1＋脇3</td><td>いちばん売りたいプライベートを横いっぱいの主役にし、残り3つを下に3列</td><td>82</td><td>86</td><td>88</td><td>約2,819px</td><td><b>87</b></td></tr><tr><td>4 メニュー表<span class="rec">推奨</span></td><td>箱をやめ、細い線で区切った横1行ずつの一覧。値段とボタンは右端にそろう</td><td>92</td><td>94</td><td>70</td><td>約2,350px</td><td><b>89</b></td></tr><tr><td>5 写真タイル</td><td>写真を箱いっぱいに敷き、文字を写真の上に重ねる。大小を交互に組む</td><td>74</td><td>90</td><td>96</td><td>約2,623px</td><td><b>85</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア"><div class="sb"><span>4 メニュー表</span><span class="tr"><i style="width:89%"></i></span><span class="v">89</span></div><div class="sb"><span>1 4列そろえ</span><span class="tr"><i style="width:88%"></i></span><span class="v">88</span></div><div class="sb"><span>3 主役1＋脇3</span><span class="tr"><i style="width:87%"></i></span><span class="v">87</span></div><div class="sb"><span>5 写真タイル</span><span class="tr"><i style="width:85%"></i></span><span class="v">85</span></div><div class="sb"><span>2 左見出し固定</span><span class="tr"><i style="width:83%"></i></span><span class="v">83</span></div></div>
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>4列そろえ</h3><p class="tag">4ツアーを横一列に並べ、写真・名前・値段・ボタンの高さを全部そろえる</p></div></div>
+<div class="mock">
+<div class="shot"><img src="img/pc1-sections-20261214.jpg" alt="PC案1 4列そろえ：ツアー一覧からしめまで（PC幅1440pxの実画面）" loading="lazy"></div>
+<p class="shot-cap">PC幅1440pxの実画面（写真のヒーローより下、ツアー一覧〜しめ）。枠の中をスクロールして見られる。</p>
+<a class="try" href="p1/" target="_blank" rel="noopener">PC案1を触れる版で開く（PCで） ↗</a>
+<div class="flow"><span class="lbl">組み方</span><div class="fl"><div><i>1</i><span>写真は正方形、カード4枚を1200幅に横一列</span></div><div><i>2</i><span>名前・目安・説明・値段の行をカード同士で同じ高さにそろえる（subgrid）</span></div><div><i>3</i><span>レビューは「左に4.97、右に3つの声」の横一列</span></div><div><i>4</i><span>しめは「ほかのガイド｜相談」を左右2列に</span></div></div></div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>4つを左右に目を動かすだけで比べられる。比較のしやすさは5案で一番</li><li>ページが一番短い（今の約3,160px→約2,050px）</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>1枚が細く（約280px）、文字が小さめで詰まって見える</li><li>秋葉原カードのレビュー引用はPCでは隠す（レビュー欄にあるので重複を削った）</li></ul></div>
+</div>
+<div class="meter">一目で比べやすい<div class="bar"><i style="width:95%"></i></div>シュッと感<div class="bar"><i style="width:88%"></i></div></div>
+<button class="pick" data-pick="ツアーページ案1のPC版は 1 4列そろえ にして">1 これにする</button>
+</section><section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>左見出し固定</h3><p class="tag">左に見出しと目次を止め、右に横長カードを縦に流す。雑誌の目次の形</p></div></div>
+<div class="mock">
+<div class="shot"><img src="img/pc2-sections-20261214.jpg" alt="PC案2 左見出し固定：ツアー一覧からしめまで（PC幅1440pxの実画面）" loading="lazy"></div>
+<p class="shot-cap">PC幅1440pxの実画面（写真のヒーローより下、ツアー一覧〜しめ）。枠の中をスクロールして見られる。</p>
+<a class="try" href="p2/" target="_blank" rel="noopener">PC案2を触れる版で開く（PCで） ↗</a>
+<div class="flow"><span class="lbl">組み方</span><div class="fl"><div><i>1</i><span>左280pxに「FOUR TOURS. ONE GUIDE.」と01〜04の目次を縦に並べ、スクロールしても止まる</span></div><div><i>2</i><span>右は写真左・文字右の横長カード4枚</span></div><div><i>3</i><span>レビューも同じ型で、1つ目の声を大きく</span></div><div><i>4</i><span>しめは左右2列</span></div></div></div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>左の目次がずっと見えていて、迷わない。読み物として上品</li><li>写真を縦いっぱいに使えて、ツアーの雰囲気が伝わる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>縦に長い（約2,900px）。4つを一度に比べる形ではない</li><li>横幅のわりに文字の入る場所が狭い</li></ul></div>
+</div>
+<div class="meter">一目で比べやすい<div class="bar"><i style="width:80%"></i></div>シュッと感<div class="bar"><i style="width:84%"></i></div></div>
+<button class="pick" data-pick="ツアーページ案1のPC版は 2 左見出し固定 にして">2 これにする</button>
+</section><section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>主役1＋脇3</h3><p class="tag">いちばん売りたいプライベートを横いっぱいの主役にし、残り3つを下に3列</p></div></div>
+<div class="mock">
+<div class="shot"><img src="img/pc3-sections-20261214.jpg" alt="PC案3 主役1＋脇3：ツアー一覧からしめまで（PC幅1440pxの実画面）" loading="lazy"></div>
+<p class="shot-cap">PC幅1440pxの実画面（写真のヒーローより下、ツアー一覧〜しめ）。枠の中をスクロールして見られる。</p>
+<a class="try" href="p3/" target="_blank" rel="noopener">PC案3を触れる版で開く（PCで） ↗</a>
+<div class="flow"><span class="lbl">組み方</span><div class="fl"><div><i>1</i><span>「PRIVATE TOKYO TOUR」を先頭に出し、写真56%・文字44%の大きい横長カードに</span></div><div><i>2</i><span>残り3つは下に3列。名前・値段・ボタンの高さをそろえる</span></div><div><i>3</i><span>レビューは1つ目の声を左に大きく、2つを右に積む</span></div><div><i>4</i><span>しめは左右2列</span></div></div></div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>売りたいものがはっきりする。予約のボタンまでの距離が一番短い</li><li>写真の大きさに強弱が出て、カタログっぽい単調さが消える</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>並び順が01→02ではなく02が先頭になる（目次の番号と順番がずれる）</li><li>下の3つは脇役に見える。秋葉原の引用はPCでは隠す</li></ul></div>
+</div>
+<div class="meter">一目で比べやすい<div class="bar"><i style="width:82%"></i></div>シュッと感<div class="bar"><i style="width:86%"></i></div></div>
+<button class="pick" data-pick="ツアーページ案1のPC版は 3 主役1＋脇3 にして">3 これにする</button>
+</section><section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>メニュー表<span class="rec">推奨</span></h3><p class="tag">箱をやめ、細い線で区切った横1行ずつの一覧。値段とボタンは右端にそろう</p></div></div>
+<div class="mock">
+<div class="shot"><img src="img/pc4-sections-20261214.jpg" alt="PC案4 メニュー表：ツアー一覧からしめまで（PC幅1440pxの実画面）" loading="lazy"></div>
+<p class="shot-cap">PC幅1440pxの実画面（写真のヒーローより下、ツアー一覧〜しめ）。枠の中をスクロールして見られる。</p>
+<a class="try" href="p4/" target="_blank" rel="noopener">PC案4を触れる版で開く（PCで） ↗</a>
+<div class="flow"><span class="lbl">組み方</span><div class="fl"><div><i>1</i><span>カードの枠と影をやめ、黒の細線で始まり細線で区切る一覧に</span></div><div><i>2</i><span>1行＝写真（小）｜番号＋名前・目安・説明｜値段＋ボタン</span></div><div><i>3</i><span>値段とボタンは右端の1本の線にそろう</span></div><div><i>4</i><span>レビューも箱をやめ、縦線で区切った3列</span></div></div></div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>いちばん「シュッと」してる。高級店のメニューやホテルの料金表の品</li><li>値段とボタンが右にそろうので、比べて決めるまでが速い</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>写真が小さい（240px）。写真で惹きつける力は5案で一番弱い</li><li>楽しさより「きちんと感」寄り</li></ul></div>
+</div>
+<div class="meter">一目で比べやすい<div class="bar"><i style="width:92%"></i></div>シュッと感<div class="bar"><i style="width:94%"></i></div></div>
+<button class="pick" data-pick="ツアーページ案1のPC版は 4 メニュー表 にして">4 これにする</button>
+</section><section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>写真タイル</h3><p class="tag">写真を箱いっぱいに敷き、文字を写真の上に重ねる。大小を交互に組む</p></div></div>
+<div class="mock">
+<div class="shot"><img src="img/pc5-sections-20261214.jpg" alt="PC案5 写真タイル：ツアー一覧からしめまで（PC幅1440pxの実画面）" loading="lazy"></div>
+<p class="shot-cap">PC幅1440pxの実画面（写真のヒーローより下、ツアー一覧〜しめ）。枠の中をスクロールして見られる。</p>
+<a class="try" href="p5/" target="_blank" rel="noopener">PC案5を触れる版で開く（PCで） ↗</a>
+<div class="flow"><span class="lbl">組み方</span><div class="fl"><div><i>1</i><span>写真をタイルいっぱいに敷き、下半分を暗くして白文字を重ねる</span></div><div><i>2</i><span>上段は「小・大」、下段は「小・大」と大小を互い違いに</span></div><div><i>3</i><span>大きいタイルはボタンと「Ask a question」を横一列に</span></div><div><i>4</i><span>レビューは見出しの右に4.97</span></div></div></div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>写真が主役で一番派手。ヒーローの写真12と世界観がつながる</li><li>大きいタイルのプライベート・カスタムが目立つ</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>細いタイル（01・03）は文字が写真の半分以上を覆う</li><li>黒い箱が並ぶので、白いページの軽さは減る。秋葉原の引用はPCでは隠す</li></ul></div>
+</div>
+<div class="meter">一目で比べやすい<div class="bar"><i style="width:74%"></i></div>シュッと感<div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" data-pick="ツアーページ案1のPC版は 5 写真タイル にして">5 これにする</button>
+</section>
+<div class="final">
+<h2>推奨は案4「メニュー表」</h2>
+<p>「シュッと」に一番まっすぐ答えるのが案4。カードの箱と影をやめて細い線だけで区切るので、今のPC版の「高さがそろわない・下が空く」がそもそも起きない。値段とボタンが右端の1本の線にそろい、4つを上から読んで右で決める流れになる。写真で惹きつける役はヒーローの写真12に任せる考え方。比べやすさとページの短さを最優先するなら案1、プライベートを一番売りたいなら案3、写真で楽しさを出したいなら案5。選んだら、その組み方を案1の触れる試作（tour-mobile-hero-5/plan1）へ入れて、本番に入れる前にもう一度PCで見てもらう。番号を選んでコピーしてチャットに貼ってやぁん。</p>
+</div>
+<footer>ツアーページ案1 PC版 シュッと5案 ／ 2026-12-14 ／ 画像は各試作をPC幅1440pxで開いた実画面</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ">
+<button type="button" data-plan="p1" class="on"><img src="img/thumb-pc1-20261214.jpg" alt=""><span>14列そろえ</span></button><button type="button" data-plan="p2"><img src="img/thumb-pc2-20261214.jpg" alt=""><span>2左見出し固定</span></button><button type="button" data-plan="p3"><img src="img/thumb-pc3-20261214.jpg" alt=""><span>3主役1＋脇3</span></button><button type="button" data-plan="p4"><img src="img/thumb-pc4-20261214.jpg" alt=""><span>4メニュー表</span></button><button type="button" data-plan="p5"><img src="img/thumb-pc5-20261214.jpg" alt=""><span>5写真タイル</span></button>
+</nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
