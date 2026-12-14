@@ -1,0 +1,107 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仕分けナビ導入ガイド</title>
+<meta name="description" content="ゆりっぺも自分のfreeeで仕分けナビ式を使えるようにする導入方法">
+<meta property="og:title" content="仕分けナビ導入ガイド">
+<meta property="og:description" content="自分のfreeeで、推測文と選択肢の仕分けを始める方法">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/freee-shiwake/og-shiwake-navi-v4.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/freee-shiwake/guide/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yukitchy.github.io/booking-trends-board/freee-shiwake/og-shiwake-navi-v4.jpg">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#11265C">
+<style>
+:root{--navy:#11265C;--ink:#1c2438;--yellow:#FFC400;--line:#e6e8ee;--muted:rgba(28,36,56,.62);--soft:#fff8df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",-apple-system,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--navy);font-weight:800}.wrap{max-width:1040px;margin:0 auto;padding:26px 28px 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{width:220px;max-width:58vw;display:block}.back{border:1px solid var(--line);border-radius:999px;padding:9px 18px;text-decoration:none;white-space:nowrap;background:#fff}
+.hero{margin-top:30px;padding:34px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#fff,#fff8df)}
+.eyebrow{display:inline-block;background:var(--yellow);border-radius:999px;padding:3px 14px;font-weight:900;font-size:13px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.25;margin:16px 0 12px;letter-spacing:-.02em}h2{font-size:clamp(23px,3.4vw,34px);line-height:1.35;margin:0 0 16px}h3{font-size:18px;margin:0 0 8px}
+.lead{font-size:17px;max-width:760px;margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}.chip b{color:var(--navy)}
+section{margin-top:54px}.note{background:var(--soft);border-left:5px solid var(--yellow);border-radius:12px;padding:18px 20px}.warn{background:#fff4f4;border-left-color:#d8452b}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff}.card p{margin:0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:16px;overflow:hidden}th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#f6f7f9}tr:last-child td{border-bottom:0}.rec{background:#fff8df}.tag{display:inline-block;background:var(--yellow);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:900;margin-left:6px}
+.steps{display:grid;gap:14px}.step{display:grid;grid-template-columns:58px 1fr;gap:16px;border:1px solid var(--line);border-radius:18px;padding:20px}.num{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}.step p{margin:0}.who{display:inline-block;border-radius:999px;padding:1px 11px;font-size:12px;font-weight:900;margin-bottom:6px}.ai{background:#eef3ff;color:var(--navy)}.me{background:var(--yellow)}
+.prompt{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px}.prompt header{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#f6f7f9;padding:12px 16px}.prompt pre{margin:0;padding:18px;white-space:pre-wrap;font:inherit;line-height:1.75;background:#fff}
+button{font:inherit;font-weight:900;border:0;border-radius:999px;background:var(--yellow);color:var(--ink);padding:9px 18px;cursor:pointer;white-space:nowrap}button:active{transform:translateY(1px)}
+.check{display:grid;gap:10px}.check label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}.check input{width:22px;height:22px;accent-color:var(--navy);flex:0 0 auto;margin-top:4px}
+ul{padding-left:1.3em}.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted)}
+.bottom{display:none}
+@media(max-width:899px){.wrap{padding:18px 16px 108px}.logo{width:132px}.back{padding:8px 13px;font-size:14px}.hero{padding:24px 20px}.grid{grid-template-columns:1fr}.step{grid-template-columns:44px 1fr;padding:17px}.num{width:40px;height:40px}table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:10px 0}td{border:0;padding:5px 16px}td::before{content:attr(data-l);display:block;font-size:12px;font-weight:900;color:var(--muted)}
+.bottom{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;position:fixed;left:0;right:0;bottom:0;background:var(--navy);padding:10px 10px calc(10px + env(safe-area-inset-bottom));z-index:10}.bottom a{color:var(--navy);background:#fff;text-decoration:none;text-align:center;border-radius:999px;padding:11px 2px;font-size:13px;font-weight:900}.bottom a.primary{background:var(--yellow)}}
+</style></head><body><div class="wrap">
+<div class="top"><img class="logo" src="../logo-shiwake-navi.png" alt="仕分けナビ"><a class="back" href="../">仕分けナビへ戻る</a></div>
+<header class="hero"><span class="eyebrow">ゆりっぺも使える形</span><h1>自分のfreeeで<br>仕分けナビ式を始める</h1>
+<p class="lead">仕分けナビの本質は画面そのものではなく、AIが明細ごとに「多分これはこれ」と推測文と選択肢を出し、本人が合っているものだけタップする進め方です。ゆりっぺのfreeeでも、自分のAIに同じ手順をやらせれば今日から使えます。</p>
+<div class="chips"><span class="chip">未処理 <b>約400件</b>でも30件ずつ</span><span class="chip">ログインは <b>本人だけ</b></span><span class="chip">登録は <b>承認後だけ</b></span></div></header>
+
+<section id="now"><h2>今の仕分けナビは、まだユウキ専用</h2>
+<div class="grid">
+<div class="card"><h3>明細はページに埋め込み</h3><p>今の画面はユウキの明細をHTMLへ直接入れた試作です。ゆりっぺの明細へ差し替える入口はまだありません。</p></div>
+<div class="card"><h3>判断はこの端末だけ</h3><p>タップした結果はブラウザ内に保存されます。別の端末やAIへ自動では渡らず、freee登録もまだ手作業の橋渡しです。</p></div>
+<div class="card"><h3>公開ページに明細は置かない</h3><p>GitHub Pagesは誰でも開ける場所です。店名・金額・日付が並ぶ明細を、ゆりっぺ分まで公開ページへ置く形にはしません。</p></div>
+</div>
+<p class="note"><b>結論：</b>画面を共有するのではなく、やり方を共有します。明細は各自のfreeeと各自のAIの中だけに置き、判断の型だけをそろえます。</p></section>
+
+<section id="ways"><h2>使える形の比べ方</h2>
+<table><thead><tr><th>形</th><th>向いている場面</th><th>気をつける点</th></tr></thead><tbody>
+<tr class="rec"><td data-l="形"><b>自分のAIに同じ手順をやらせる</b><span class="tag">おすすめ</span></td><td data-l="向いている場面">今すぐ始める。開発なしで、ゆりっぺのfreeeとAIだけで完結する。</td><td data-l="気をつける点">AIごとに画面操作の得意不得意がある。登録前の確認を必ず入れる。</td></tr>
+<tr><td data-l="形"><b>明細を取り込む道具を作る</b></td><td data-l="向いている場面">毎年使う、人数が増える。ブラウザ内だけでCSVを読む形なら明細を外へ送らずに済む。</td><td data-l="気をつける点">freeeの未登録明細はそのまま書き出しにくい。明細一覧のコピーや銀行・カードCSVの形をそろえる開発が要る。</td></tr>
+<tr><td data-l="形"><b>freeeとAIを接続する</b></td><td data-l="向いている場面">読み取りから登録まで一番なめらか。件数が多い人向き。</td><td data-l="気をつける点">各自で接続承認が要る。最初は読み取り専用にし、書き込みは承認制にする。</td></tr>
+<tr><td data-l="形"><b>同じ公開ページを2人で分ける</b></td><td data-l="向いている場面">見た目をそろえるだけなら速い。</td><td data-l="気をつける点">明細が公開され、判断も混ざるため採用しない。</td></tr>
+</tbody></table></section>
+
+<section id="steps"><h2>導入手順</h2><div class="steps">
+<div class="step"><div class="num">1</div><div><span class="who me">本人</span><h3>freeeの未処理を数える</h3><p>freeeへ自分でログインし、「取引入力」→「自動で経理」で未処理件数を見る。銀行・カードの同期エラーや再連携ボタンが出ていたら、先に本人が再連携する。</p></div></div>
+<div class="step"><div class="num">2</div><div><span class="who ai">AI</span><h3>自動登録ルールで減らせる分を先に減らす</h3><p>同じ店名・同じ支払いが繰り返される明細は、推測させる前に自動登録ルール候補を出させる。ルール適用は本人が中身を見てから。</p></div></div>
+<div class="step"><div class="num">3</div><div><span class="who me">本人</span><h3>下のコピペ文を自分のAIへ渡す</h3><p>パスワードや認証コードは渡さない。ログイン画面が出たら本人が入力し、AIにはログイン後の画面だけ見せる。</p></div></div>
+<div class="step"><div class="num">4</div><div><span class="who ai">AI</span><h3>30件ずつ推測文と選択肢を出す</h3><p>日付・金額・名前の切れ端から「多分これはこれだと思われます」と2〜3行で推測し、選択肢を3つ出す。分からないものは無理に決めず保留にする。</p></div></div>
+<div class="step"><div class="num">5</div><div><span class="who me">本人</span><h3>合っているものを選ぶ</h3><p>番号で答えるか、音声で「1は自費、2は経費、3は保留」と読み上げる。違うものだけ自由に言う。</p></div></div>
+<div class="step"><div class="num">6</div><div><span class="who ai">AI</span><h3>承認した分だけfreeeへ登録する</h3><p>同じ名前はまとめて同じ仕分けにする。売上・振替・カード引き落としは二重計上になりやすいので、登録前に一覧で見せる。</p></div></div>
+<div class="step"><div class="num">7</div><div><span class="who ai">AI</span><h3>件数と合計を突き合わせる</h3><p>登録前後の未処理件数、判断済み・保留・経費合計を出す。数が合わないまま次へ進まない。</p></div></div>
+</div></section>
+
+<section id="prompts"><h2>そのまま使えるコピペ文</h2>
+<div class="prompt"><header><b>最初に渡す文</b><button data-copy="p1">コピー</button></header><pre id="p1">freeeの未処理明細を、仕分けナビ式で片付けたいです。
+私がログインするので、パスワードや認証コードは聞かないでください。
+まず未処理件数と、銀行・カードの同期エラーがないか確認してください。
+次に、同じ名前の繰り返しで自動登録ルールにできそうなものを先に出してください。
+残りは30件ずつ、日付・金額・名前から「多分これはこれだと思われます」という推測文を2〜3行付け、選択肢を3つ出してください。
+分からないものは保留にしてください。私が承認するまでfreeeへ登録しないでください。</pre></div>
+<div class="prompt"><header><b>30件ごとの文</b><button data-copy="p2">コピー</button></header><pre id="p2">次の30件を出してください。
+各明細に番号、日付、金額、名前、推測文、選択肢3つを付けてください。
+同じ名前は前回と同じ仕分けを候補の先頭にしてください。
+売上、振替、カード引き落としは二重計上の危険があるので、推測文でその旨を書いてください。</pre></div>
+<div class="prompt"><header><b>登録と確認の文</b><button data-copy="p3">コピー</button></header><pre id="p3">私が選んだ分だけfreeeへ登録してください。
+登録前に、番号・名前・金額・仕分け先の一覧を見せてください。
+登録後は、未処理件数が何件から何件へ減ったか、保留が何件か、経費合計がいくらか報告してください。
+数が合わない場合は止まって理由を教えてください。</pre></div></section>
+
+<section id="check"><h2>導入チェックリスト</h2><div class="check" id="checks">
+<label><input type="checkbox">freeeへ自分でログインできた</label>
+<label><input type="checkbox">未処理件数を数えた</label>
+<label><input type="checkbox">銀行・カードの同期エラーを直した</label>
+<label><input type="checkbox">自分のAIへ最初のコピペ文を渡した</label>
+<label><input type="checkbox">最初の30件に推測文と選択肢が出た</label>
+<label><input type="checkbox">承認した分だけ登録された</label>
+<label><input type="checkbox">登録前後の未処理件数が合った</label>
+</div></section>
+
+<section id="dont"><h2>やってはいけないこと</h2>
+<div class="note warn"><ul>
+<li>freeeのパスワード、認証コード、カード番号をチャットへ貼らない。</li>
+<li>明細の一覧を公開ページ、公開リポジトリ、誰でも開けるリンクへ置かない。</li>
+<li>AIの推測だけで売上・振替・カード引き落としを登録しない。</li>
+<li>件数が合わないまま「終わった」と言わない。未処理の減り数で確認する。</li>
+<li>ユウキの仕分け結果を、ゆりっぺの明細へそのまま当てはめない。店名が同じでも用途は人ごとに違う。</li>
+</ul></div></section>
+
+<section><h2>確定申告全体の進め方</h2><p>仕分け以外の準備、経費・控除・提出までの流れは <a href="https://yukitchy.github.io/booking-trends-board/ai-tax-guide/">AI確定申告ガイド</a> にまとめています。このページは仕分けナビの導入だけに絞っています。</p></section>
+<p class="foot">仕分けナビ導入ガイド。明細は各自のfreeeと各自のAIの中だけに置き、やり方だけを共有する形です。</p>
+</div>
+<nav class="bottom"><a href="#now">今の形</a><a href="#ways">比べ方</a><a href="#steps" class="primary">手順</a><a href="#prompts">コピペ</a><a href="#check">確認</a></nav>
+<script>
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='コピー済み'}catch(e){b.textContent='長押しでコピー'}setTimeout(()=>b.textContent='コピー',1800)});
+const boxes=[...document.querySelectorAll('#checks input')];const saved=JSON.parse(localStorage.getItem('shiwake-guide-check')||'[]');boxes.forEach((x,i)=>{x.checked=!!saved[i];x.onchange=()=>localStorage.setItem('shiwake-guide-check',JSON.stringify(boxes.map(y=>y.checked)))});
+</script></body></html>
