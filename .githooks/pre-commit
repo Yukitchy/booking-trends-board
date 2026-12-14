@@ -1,0 +1,14 @@
+#!/bin/sh
+# 俺の玉ガード（2026-12-15）: 決定ログ（正本）は追記のみ。行を消すコミットは止める。
+# カード本文に未反映の回答があれば警告する（止めない。関係ない作業のコミットを妨げないため）。
+LOG=tama-cockpit/decisions.jsonl
+if git diff --cached --name-only | grep -qx "$LOG"; then
+  if git diff --cached -U0 -- "$LOG" | grep -q '^-[^-]'; then
+    echo "pre-commit: $LOG から行が消えています。決定ログは追記のみです（取り消しは tools/tama_decisions.py reopen）。" >&2
+    exit 1
+  fi
+fi
+if git diff --cached --name-only | grep -q '^tama-cockpit/index.html$'; then
+  python3 tools/tama_decisions.py check >&2 || echo "pre-commit: ↑未反映の回答あり。カード本文を回答に合わせて直し tools/tama_decisions.py ack <id> を。" >&2
+fi
+exit 0
