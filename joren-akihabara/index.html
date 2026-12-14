@@ -1,14 +1,14 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JOREN 秋葉原 英語レビュー率カウント結果（2026-12-15）</title>
-<meta name="description" content="秋葉原周辺23店のGoogleレビュー英語率を数えた結果。基準は英語率20%以下・総数100件以上。23店すべて通過。">
+<title>JOREN 秋葉原 外国語レビュー率カウント結果（2026-12-15）</title>
+<meta name="description" content="秋葉原周辺23店のGoogleレビューを、日本語以外の外国語すべての率で判定し直した結果。基準は外国語率20%以下・総数100件以上。通過20・境界通過1・境界不通過1・不通過1。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="JOREN 秋葉原 英語レビュー率カウント結果">
-<meta property="og:description" content="23店のGoogleレビュー英語率を実測。基準は英語率20%以下・100件以上で、23店すべて通過。掲載前の未決3点つき。">
+<meta property="og:title" content="JOREN 秋葉原 外国語レビュー率カウント結果">
+<meta property="og:description" content="秋葉原周辺23店のGoogleレビューを、日本語以外の外国語すべての率で判定し直した結果。基準は外国語率20%以下・総数100件以上。通過20・境界通過1・境界不通過1・不通過1。">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/joren-akihabara/">
-<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/joren-akihabara/og.jpg">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/joren-akihabara/og-foreign-20261215.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://yukitchy.github.io/booking-trends-board/joren-akihabara/og.jpg">
+<meta name="twitter:image" content="https://yukitchy.github.io/booking-trends-board/joren-akihabara/og-foreign-20261215.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23ffe45c'/><text x='50' y='70' font-size='56' text-anchor='middle' font-weight='bold' fill='%2316233f'>J</text></svg>">
 <style>
 *{box-sizing:border-box}
@@ -18,24 +18,27 @@ h1{font-size:clamp(22px,5.6vw,30px);line-height:1.35;margin:0 0 8px}
 .sub{color:#4a5670;margin:0 0 18px;font-size:14px}
 h2{font-size:20px;margin:40px 0 12px;border-left:8px solid #ffe45c;padding-left:10px;line-height:1.4}
 .card{background:#fff;border:1px solid #e5dfc8;border-radius:14px;padding:14px 18px;margin:12px 0}
-.lead{background:#16233f;color:#fff;border-radius:14px;padding:16px 20px;font-size:17px}
-.lead b{background:#ffe45c;color:#16233f;padding:1px 6px;border-radius:4px}
+.lead{background:#16233f;color:#fff;border-radius:14px;padding:16px 20px;font-size:16px;line-height:2}
+.lead b{display:inline-block;min-width:1.7em;text-align:center;background:#ffe45c;color:#16233f;padding:0 6px;border-radius:4px;line-height:1.6}
 mark{background:#ffe45c;padding:0 3px}
 ul,ol{padding-left:1.3em;margin:6px 0} li{margin:6px 0}
-.tw{width:100%}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5dfc8;border-radius:14px;overflow:hidden;font-size:14px;table-layout:fixed}
 th,td{padding:9px 8px;border-bottom:1px solid #f0ead6;vertical-align:middle}
 th{background:#16233f;color:#fff;font-size:12px;font-weight:600;text-align:center;line-height:1.3}
 tr:last-child td{border-bottom:0}
-tbody tr:nth-child(even){background:#fffbea}
-col.c-no{width:34px} col.c-tot{width:74px} col.c-star{width:46px} col.c-rate{width:78px} col.c-ok{width:56px}
-td.no{text-align:center;color:#8a93a8;font-size:12px}
+col.c-tot{width:74px} col.c-rate{width:84px} col.c-v{width:96px}
 td.nm{font-weight:600;line-height:1.45;word-break:break-word}
+td.nm small{display:block;font-size:11.5px;color:#6b7590;font-weight:400;margin-top:2px}
 td.num{text-align:right;font-variant-numeric:tabular-nums}
 td.num small{display:block;font-size:11px;color:#6b7590;font-weight:400;line-height:1.3}
-td.ok{text-align:center}
-td.ok{color:#0d6b3a;font-weight:700}
-.tag{display:inline-block;font-size:10.5px;font-weight:600;line-height:1;padding:4px 6px;margin:3px 0 0 6px;border-radius:999px;background:#ffe45c;color:#16233f;vertical-align:middle}
+td.v{text-align:center}
+td.v span{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
+tr.ok td.v span{color:#0d6b3a;background:#e3f4ea}
+tr.bp td.v span{color:#7a5200;background:#ffe9a8}
+tr.bf td.v span{color:#9a3412;background:#ffd9c2}
+tr.ng td.v span{color:#fff;background:#b42318}
+tr.bp,tr.bf{background:#fffbea} tr.ng{background:#fff1ee}
+.tag{display:inline-flex;align-items:center;height:18px;font-size:10.5px;font-weight:600;line-height:1;padding:0 6px;margin:0 0 0 6px;border-radius:999px;background:#ffe45c;color:#16233f;vertical-align:2px}
 .note{font-size:13px;color:#4a5670}
 .q{counter-increment:q;position:relative;padding-left:52px}
 .q::before{content:counter(q);position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:50%;background:#ffe45c;color:#16233f;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
@@ -46,68 +49,72 @@ td.ok{color:#0d6b3a;font-weight:700}
  main{padding:22px 12px 56px}
  table{font-size:13px}
  th,td{padding:8px 5px}
- col.c-no{width:24px} col.c-tot{width:56px} col.c-star{width:34px} col.c-rate{width:62px} col.c-ok{width:40px}
- .tag{margin-left:0;margin-right:4px}
- .nm .tag:first-of-type{margin-top:4px}
- td.nm .tag{display:inline-block}
+ col.c-tot{width:52px} col.c-rate{width:62px} col.c-v{width:78px}
+ td.v span{padding:0 6px;font-size:11px}
+ .tag{margin:2px 4px 0 0}
 }
 </style></head><body><main>
-<h1>JOREN 秋葉原<br>英語レビュー率カウント結果</h1>
-<p class="sub">2026-12-15 計測（00:52〜01:05 JST）／対象23店</p>
-<p class="lead">結果：<b>23店すべて通過</b>　不通過0・境界0</p>
+<h1>JOREN 秋葉原<br>外国語レビュー率カウント結果</h1>
+<p class="sub">2026-12-15 計測・基準訂正後に再計算／対象23店</p>
+<p class="lead">通過 <b>20</b>　境界通過 <b>1</b>　境界不通過 <b>1</b>　不通過 <b>1</b></p>
 
 <h2>基準</h2>
 <div class="card"><ul>
-<li>Googleレビューの<mark>英語率20%以下</mark></li>
+<li>Googleレビューの<mark>外国語率20%以下</mark>（＝8割以上が日本語のレビュー）</li>
 <li>かつ<mark>総レビュー数100件以上</mark></li>
-</ul><p class="note">ユウキ決定（2026-12-13）。中国語・韓国語・欧州語など英語以外の外国語は基準外なので英語に数えていない。</p></div>
+</ul><p class="note">外国語は日本語以外すべて（英語・中国語・韓国語・スペイン語・ロシア語など）。ユウキ訂正（2026-12-15）：英語だけの率ではなく外国語全体の率で判定する。JORENの掲載基準はこれで固定。</p></div>
 
 <h2>23店の結果</h2>
-<div class="tw"><table>
-<colgroup><col class="c-no"><col><col class="c-tot"><col class="c-star"><col class="c-rate"><col class="c-ok"></colgroup>
-<thead><tr><th>#</th><th>店名</th><th>総数</th><th>星</th><th>英語率</th><th>判定</th></tr></thead>
+<table>
+<colgroup><col><col class="c-tot"><col class="c-rate"><col class="c-v"></colgroup>
+<thead><tr><th>店名・外国語の内訳</th><th>総数</th><th>外国語率</th><th>判定</th></tr></thead>
 <tbody>
-<tr><td class="no">1</td><td class="nm">神田まつや 本店</td><td class="num">3,947</td><td class="num">4.3</td><td class="num"><b>10.0%</b><small>2/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">2</td><td class="nm">ボンディ 神保町本店</td><td class="num">5,568</td><td class="num">4.3</td><td class="num"><b>15.0%</b><small>4/20→6/40</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">3</td><td class="nm">岩一食堂 こし庵</td><td class="num">229</td><td class="num">4.2</td><td class="num"><b>5.0%</b><small>1/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">4</td><td class="nm">とんかつ やまいち</td><td class="num">576</td><td class="num">4.2</td><td class="num"><b>0%</b><small>0/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">5</td><td class="nm">定食屋いち</td><td class="num">149</td><td class="num">3.8</td><td class="num"><b>5.0%</b><small>1/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">6</td><td class="nm">かんだやぶそば</td><td class="num">3,767</td><td class="num">4.1</td><td class="num"><b>5.0%</b><small>1/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">7</td><td class="nm">松月庵（外神田3-7-13）</td><td class="num">193</td><td class="num">3.7</td><td class="num"><b>10.0%</b><small>2/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">8</td><td class="nm">みのがさ 神田和泉町店<span class="tag">支店</span></td><td class="num">814</td><td class="num">3.9</td><td class="num"><b>0%</b><small>0/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">9</td><td class="nm">青島食堂 秋葉原店<span class="tag">支店</span></td><td class="num">4,120</td><td class="num">4.3</td><td class="num"><b>0%</b><small>0/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">10</td><td class="nm">ラーメン大至</td><td class="num">962</td><td class="num">4.0</td><td class="num"><b>0%</b><small>0/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">11</td><td class="nm">神田ラーメン わいず</td><td class="num">3,378</td><td class="num">4.0</td><td class="num"><b>5.0%</b><small>1/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">12</td><td class="nm">中華料理 福すい</td><td class="num">168</td><td class="num">4.4</td><td class="num"><b>0%</b><small>0/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">13</td><td class="nm">中華料理 雁川</td><td class="num">1,557</td><td class="num">3.8</td><td class="num"><b>0%</b><small>0/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">14</td><td class="nm">神田味坊</td><td class="num">1,306</td><td class="num">4.1</td><td class="num"><b>5.0%</b><small>1/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">15</td><td class="nm">Spice Curry カリカリ</td><td class="num">320</td><td class="num">4.2</td><td class="num"><b>0%</b><small>0/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">16</td><td class="nm">エチオピア 本店</td><td class="num">3,357</td><td class="num">4.1</td><td class="num"><b>0%</b><small>0/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">17</td><td class="nm">さぼうる2</td><td class="num">2,059</td><td class="num">4.1</td><td class="num"><b>5.0%</b><small>1/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">18</td><td class="nm">喫茶（珈琲）穂高</td><td class="num">391</td><td class="num">4.2</td><td class="num"><b>0%</b><small>0/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">19</td><td class="nm">赤津加</td><td class="num">600</td><td class="num">4.1</td><td class="num"><b>12.5%</b><small>3/20→5/40</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">20</td><td class="nm">みますや</td><td class="num">1,332</td><td class="num">4.0</td><td class="num"><b>0%</b><small>0/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">21</td><td class="nm">『』無銘</td><td class="num">1,041</td><td class="num">4.1</td><td class="num"><b>0%</b><small>0/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">22</td><td class="nm">珈琲ショパン<span class="tag">営業確認</span></td><td class="num">332</td><td class="num">4.1</td><td class="num"><b>10.0%</b><small>2/20</small></td><td class="ok">通過</td></tr>
-<tr><td class="no">23</td><td class="nm">日本橋かぶき 北口店<span class="tag">支店</span><span class="tag">別掲載あり</span></td><td class="num">253</td><td class="num">3.9</td><td class="num"><b>0%</b><small>0/20</small></td><td class="ok">通過</td></tr>
-</tbody></table></div>
-<p class="note">英語率の下の小さい数字は「英語の件数／数えた件数」。20件で3〜7件だった店は40件まで数え直している（ボンディ・赤津加）。総数（Googleの総レビュー数）と星は取得時のGoogleマップ表示の値。黄色いタグは下の「掲載前の未決」に関係する店。</p>
+<tr class="ng"><td class="nm">ボンディ 神保町本店<small>英6　韓2　他3</small></td><td class="num">5,568</td><td class="num"><b>27.5%</b><small>11/40</small></td><td class="v"><span>不通過</span></td></tr>
+<tr class="bf"><td class="nm">松月庵（外神田3-7-13）<small>英5　韓3　他1</small></td><td class="num">193</td><td class="num"><b>22.5%</b><small>9/40</small></td><td class="v"><span>境界不通過</span></td></tr>
+<tr class="bp"><td class="nm">とんかつ やまいち<small>英2　中2　韓3　他1</small></td><td class="num">576</td><td class="num"><b>20.0%</b><small>8/40</small></td><td class="v"><span>境界通過</span></td></tr>
+<tr class="ok"><td class="nm">神田まつや 本店<small>英4　他2</small></td><td class="num">3,947</td><td class="num"><b>15.0%</b><small>6/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">赤津加<small>英5　中1</small></td><td class="num">600</td><td class="num"><b>15.0%</b><small>6/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">エチオピア 本店<small>英2　中2　韓1</small></td><td class="num">3,357</td><td class="num"><b>12.5%</b><small>5/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">『』無銘<small>英2　中1　他2</small></td><td class="num">1,041</td><td class="num"><b>12.5%</b><small>5/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">珈琲ショパン<span class="tag">営業確認</span><small>英3　韓1　他1</small></td><td class="num">332</td><td class="num"><b>12.5%</b><small>5/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">かんだやぶそば<small>英2　中1　韓1</small></td><td class="num">3,767</td><td class="num"><b>10.0%</b><small>4/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">青島食堂 秋葉原店<span class="tag">支店</span><small>英1　中1　韓1</small></td><td class="num">4,120</td><td class="num"><b>7.5%</b><small>3/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">神田ラーメン わいず<small>英1　中1　他1</small></td><td class="num">3,378</td><td class="num"><b>7.5%</b><small>3/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">さぼうる2<small>英1　中1　韓1</small></td><td class="num">2,059</td><td class="num"><b>7.5%</b><small>3/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">みますや<small>中2　韓1</small></td><td class="num">1,332</td><td class="num"><b>7.5%</b><small>3/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">神田味坊<small>英1　中2</small></td><td class="num">1,306</td><td class="num"><b>7.5%</b><small>3/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">Spice Curry カリカリ<small>中2　他1</small></td><td class="num">320</td><td class="num"><b>7.5%</b><small>3/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">定食屋いち<small>英1　中1　他1</small></td><td class="num">149</td><td class="num"><b>7.5%</b><small>3/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">岩一食堂 こし庵<small>英1　中1</small></td><td class="num">229</td><td class="num"><b>5.0%</b><small>2/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">中華料理 雁川<small>中1</small></td><td class="num">1,557</td><td class="num"><b>2.5%</b><small>1/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">ラーメン大至<small>英1</small></td><td class="num">962</td><td class="num"><b>2.5%</b><small>1/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">喫茶（珈琲）穂高<small>韓1</small></td><td class="num">391</td><td class="num"><b>2.5%</b><small>1/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">日本橋かぶき 北口店<span class="tag">支店</span><span class="tag">別掲載あり</span><small>英1</small></td><td class="num">253</td><td class="num"><b>2.5%</b><small>1/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">みのがさ 神田和泉町店<span class="tag">支店</span><small>外国語なし</small></td><td class="num">814</td><td class="num"><b>0%</b><small>0/40</small></td><td class="v"><span>通過</span></td></tr>
+<tr class="ok"><td class="nm">中華料理 福すい<small>外国語なし</small></td><td class="num">168</td><td class="num"><b>0%</b><small>0/40</small></td><td class="v"><span>通過</span></td></tr>
+</tbody></table>
+<p class="note">新しい順の本文つきレビュー40件で判定（外国語6件以下＝通過、7〜8件＝境界通過、9〜10件＝境界不通過、11件以上＝不通過）。外国語率の下の小さい数字は「外国語の件数／40件」。店名の下は内訳（英＝英語、中＝中国語、韓＝韓国語、他＝その他の言語）。総数は取得時のGoogleマップ表示の値。黄色いタグは下の「掲載前の未決」に関係する店。</p>
 
-<h2>数え方の要点</h2>
-<div class="card"><ol>
-<li>Googleマップを<b>「新しい順」</b>にして、本文つきレビューを<b>20件</b>数える。</li>
-<li>英語が<b>0〜2件なら通過</b>、<b>8件以上なら不通過</b>。</li>
-<li><b>3〜7件なら40件まで</b>数える。40件で6件以下＝通過、7〜8件＝境界通過、9〜10件＝境界不通過、11件以上＝不通過。</li>
-<li>言語の見分け方：Googleの翻訳マーク「原文を見る（○○語）」→ 文字種（かな・ハングル・漢字のみ）→ 残ったラテン文字だけ mini の Ollama で判定。英語判定はほぼ全件が翻訳マーク由来で、Ollamaが英語にしたのは赤津加の1件だけ（外しても通過は同じ）。</li>
-<li>取得は mini の Chrome から。レビュー本文の生データは計測後に削除済み。</li>
-</ol>
-<p class="note">人気店（まつや・青島・わいず・エチオピア）は新しい順20件が1〜3週間分しかない。季節で観光客比率が動くので、3か月後に同じ方法で見直すとよい。</p></div>
-
-<h2>掲載前の未決3点</h2>
+<h2>境界・不通過の店</h2>
 <div class="qs">
-<div class="card q"><h3>支店3店を入れるか</h3><p>青島食堂 秋葉原店／みのがさ 神田和泉町店／日本橋かぶき 北口店。数え方はどれも通過済みで、入れるかどうかはユウキの判断待ち。</p></div>
+<div class="card q"><h3>ボンディ 神保町本店：不通過（27.5%）</h3><p>新しい順20件の時点で外国語8件（英4・韓2・その他2）、40件で11件。どちらで数えても基準を超える。</p></div>
+<div class="card q"><h3>松月庵：境界不通過（22.5%）</h3><p>新しい順20件では外国語2件で通過圏だが、40件まで見ると9件（英5・韓3・その他1）。レビューがまばらで、40件目は約2年前。直近だけ見るか、2年分で見るかで結論が変わる店。</p></div>
+<div class="card q"><h3>とんかつ やまいち：境界通過（20.0%）</h3><p>20件では外国語2件だが、40件でちょうど8件（韓3・中2・英2・その他1）。45件まで見ると10件で22%になり、基準線の上に乗っている。</p></div>
+</div>
+
+<h2>数え方</h2>
+<div class="card"><ol>
+<li>Googleマップを<b>「新しい順」</b>にして、本文つきレビューを各店45件取得（mini の Chrome、2026-12-15 00:52〜01:05 JST）。判定には先頭40件を使う。</li>
+<li>言語の見分け方：Googleの翻訳マーク「原文を見る（○○語）」→ 文字種（かな＝日本語、ハングル＝韓国語、漢字のみ＝中国語）→ 残ったラテン文字だけ mini の Ollama で判定。</li>
+<li>基準訂正にあたって取り直しはしていない。最初の計測で全レビューの言語ラベルを保存していたので、それを外国語率で数え直した。</li>
+</ol>
+<p class="note">翻訳マークなしで「漢字のみ＝中国語」に数えたものが3件ある（わいず・雁川・みますや各1件）。漢字だけの短い日本語レビューの可能性もあるが、本文は削除済みで確かめられない。3店とも外せば下がる側なので、判定は変わらない。人気店は40件が1か月前後しかない（まつや・ボンディ・青島など）ため、季節で観光客比率が動く。3か月後に同じ方法で見直すとよい。</p></div>
+
+<h2>掲載前の未決（数え方の外の話）</h2>
+<div class="qs">
+<div class="card q"><h3>支店3店を入れるか</h3><p>青島食堂 秋葉原店／みのがさ 神田和泉町店／日本橋かぶき 北口店。外国語率ではどれも通過で、入れるかどうかはユウキの判断待ち。</p></div>
 <div class="card q"><h3>珈琲ショパンの営業確認</h3><p>最新レビューが5か月前。前回の試行で食べログに「臨時休業中」の表示あり。Googleの画面には閉業・休業表示なし。営業しているか確認が要る。</p></div>
-<div class="card q"><h3>日本橋かぶき：同じ住所の別掲載</h3><p>同住所に「日本料理居酒屋かぶき 神田駅北口店」という別掲載がある（前回106件表示）。今回は主掲載（253件）で判定した。別掲載は検索が一覧止まりで数えられていない。どちらを店の掲載として扱うか決める必要がある。</p></div>
+<div class="card q"><h3>日本橋かぶき：同じ住所の別掲載</h3><p>同住所に「日本料理居酒屋かぶき 神田駅北口店」という別掲載がある（前回106件表示）。今回は主掲載（253件）で判定した。どちらを店の掲載として扱うか決める必要がある。</p></div>
 </div>
 <p class="note">補足：『』無銘も前回は食べログ掲載保留で営業未確認だった。Googleでは3週間前のレビューがあり、閉業表示はない。</p>
 </main></body></html>
