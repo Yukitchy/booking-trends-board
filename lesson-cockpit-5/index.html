@@ -11,8 +11,10 @@
 *{box-sizing:border-box;margin:0}
 html,body{max-width:100%;overflow-x:clip}
 /* スクロール吸着 案1「きっちり吸着」（2026-12-14ユウキ選択・標準）
-   案カードが画面より大きいためCSSのscroll-snapだけでは吸着しない（実測済み）。
-   吸着は末尾スクリプトのマグネット方式で行う。 */
+   弾くようにスライドした時だけ次（前）の案の頭で止まる。
+   ゆっくりスクロールして途中を読んでいるときは一切介入しない。
+   案カードが画面より大きいためCSSのscroll-snapだけでは吸着せず、
+   末尾スクリプトで弾きの速さを見て判定する。 */
 html{scroll-behavior:smooth}
 .kicker{scroll-margin-top:34px}
 #compare{scroll-margin-top:16px}
@@ -358,10 +360,14 @@ const planObserver=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
 },{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
-/* きっちり吸着マグネット: スクロールが止まったとき、案の頭が近ければ吸い付く */
+/* きっちり吸着（弾いた時だけ）: 指を弾くようにスライドした時だけ、
+   次（前）の案の頭までスッと送って止める。1回の弾きで1案だけ進む。
+   ゆっくりスクロールしてカードの途中を読んでいるときは一切介入せず、
+   止まった場所にそのまま留まる（勝手に戻さない・吸い付けない）。 */
 (function(){
-  let timer=null,animating=false,lastY=scrollY,dir=0;
-  let gestureStartY=null,releaseVel=0,touchPts=[],touching=false,yAtTouchEnd=null;
+  const FLICK_V=0.4; /* px/ms。これ未満の離し方は「読んでいる」として無介入 */
+  let animating=false,raf=null;
+  let startScroll=0,pts=[];
   function targets(){
     const els=[document.querySelector('.kicker'),document.getElementById('compare'),...document.querySelectorAll('.plan'),document.querySelector('.final')];
     return els.filter(Boolean).map(el=>{
@@ -369,68 +375,61 @@ document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
       return Math.max(0,Math.round(el.getBoundingClientRect().top+scrollY-m));
     });
   }
-  function snap(){
-    if(animating)return;
-    const y=scrollY,vh=innerHeight,reach=vh*0.45;
-    /* 勢いよく弾いたら、次（前）の案の頭まで一気に吸い付く。1回の弾きで1案だけ進む */
-    if((releaseVel>0.7||(yAtTouchEnd!==null&&Math.abs(y-yAtTouchEnd)>180))&&gestureStartY!==null&&Math.abs(y-gestureStartY)>120){
-      const ts=targets();
-      const dest=dir>0?ts.find(t=>t>gestureStartY+40):[...ts].reverse().find(t=>t<gestureStartY-40);
-      releaseVel=0;gestureStartY=null;
-      if(dest!==undefined&&Math.abs(dest-y)>=8){
-        animating=true;scrollTo({top:dest,behavior:'smooth'});
-        setTimeout(()=>{animating=false;},650);
-      }
-      return;
+  function animateTo(dest){
+    cancelAnimationFrame(raf);
+    const from=scrollY,dist=dest-from;
+    if(Math.abs(dist)<4)return;
+    animating=true;
+    scrollTo({top:from,behavior:'instant'}); /* 慣性スクロールを止めてから送る */
+    const t0=performance.now(),dur=Math.min(560,Math.max(300,Math.abs(dist)*0.38));
+    function step(now){
+      const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+      scrollTo({top:from+dist*e,behavior:'instant'});
+      /* 到着後も少しの間その場に留める。弾きの慣性が残っていると
+         アニメーション終了後に行き過ぎてしまうため（実測で+200px超） */
+      if(now-t0<1150)raf=requestAnimationFrame(step);else animating=false;
     }
-    releaseVel=0;gestureStartY=null;
-    let best=null,bestD=1e9;
-    for(const t of targets()){
-      const d=t-y;
-      if(Math.abs(d)<8)return; /* 既に頭にいる */
-      /* 進んだ向きの頭を少し優先する */
-      const score=Math.abs(d)-((dir>0&&d>0)||(dir<0&&d<0)?vh*0.08:0);
-      if(score<bestD){bestD=score;best=t;}
-    }
-    if(best!==null&&Math.abs(best-y)<=reach){
-      animating=true;
-      scrollTo({top:best,behavior:'smooth'});
-      setTimeout(()=>{animating=false;},650);
-    }
+    raf=requestAnimationFrame(step);
   }
-  function scheduleSnap(){
-    clearTimeout(timer);
-    const y0=scrollY;
-    timer=setTimeout(()=>{
-      if(touching||animating)return;
-      if(Math.abs(scrollY-y0)>2){scheduleSnap();return;} /* まだ動いている */
-      snap();
-    },130);
+  function flickTo(dir,fromScroll){
+    const ts=targets();
+    const dest=dir>0?ts.find(t=>t>fromScroll+40):[...ts].reverse().find(t=>t<fromScroll-40);
+    if(dest!==undefined)animateTo(dest);
   }
-  addEventListener('scroll',()=>{
-    dir=Math.sign(scrollY-lastY)||dir;lastY=scrollY;
-    if(animating||touching)return;
-    scheduleSnap();
-  },{passive:true});
-  addEventListener('scrollend',()=>{if(!animating&&!touching)scheduleSnap();});
-  /* 指が触れたら吸着アニメーションを止める */
   addEventListener('touchstart',event=>{
-    if(animating){animating=false;scrollTo({top:scrollY,behavior:'instant'});}
-    clearTimeout(timer);touching=true;gestureStartY=scrollY;releaseVel=0;touchPts=[{y:event.touches[0].clientY,t:performance.now()}];
+    if(animating){cancelAnimationFrame(raf);animating=false;}
+    startScroll=scrollY;
+    pts=[{y:event.touches[0].clientY,t:performance.now()}];
   },{passive:true});
   addEventListener('touchmove',event=>{
-    touchPts.push({y:event.touches[0].clientY,t:performance.now()});
-    if(touchPts.length>20)touchPts.shift();
+    const now=performance.now();
+    pts.push({y:event.touches[0].clientY,t:now});
+    pts=pts.filter(p=>now-p.t<140);
   },{passive:true});
   addEventListener('touchend',()=>{
-    touching=false;yAtTouchEnd=scrollY;
-    const now=performance.now(),pts=touchPts.filter(p=>now-p.t<120);
-    if(pts.length>1){
-      const a=pts[0],b=pts[pts.length-1];
-      if(b.t>a.t)releaseVel=Math.abs(b.y-a.y)/(b.t-a.t);
-    }
-    scheduleSnap();
+    const now=performance.now(),recent=pts.filter(p=>now-p.t<120);
+    pts=[];
+    if(recent.length<2)return;
+    const a=recent[0],b=recent[recent.length-1];
+    if(b.t<=a.t)return;
+    const fingerVel=(b.y-a.y)/(b.t-a.t); /* 指の速さ px/ms */
+    const scrollVel=-fingerVel;           /* 画面が進む向きの速さ */
+    if(Math.abs(scrollVel)<FLICK_V)return; /* ゆっくり＝読んでいる。何もしない */
+    flickTo(Math.sign(scrollVel),startScroll);
   },{passive:true});
+  /* トラックパッド等: 勢いよく滑らせた時だけ同じ扱い。ゆっくり回す分には無介入 */
+  let wheelPts=[],wheelLockUntil=0;
+  addEventListener('wheel',event=>{
+    const now=performance.now();
+    if(now<wheelLockUntil){event.preventDefault();return;} /* 送り中の慣性を食う */
+    wheelPts.push({d:event.deltaY,t:now});
+    wheelPts=wheelPts.filter(p=>now-p.t<90);
+    const sum=wheelPts.reduce((acc,p)=>acc+p.d,0);
+    if(Math.abs(sum)>520){
+      wheelPts=[];wheelLockUntil=now+700;
+      flickTo(Math.sign(sum),scrollY-Math.sign(sum)*1);
+    }
+  },{passive:false});
 })();
 document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
   const t=b.dataset.pick;
