@@ -16,34 +16,29 @@ aside .logo{width:100%;display:block;margin:2px 0 6px}
 aside .sub{font-size:12px;font-weight:800;color:#756f64;text-align:center;margin:0 0 18px}
 aside a{display:block;background:#fffdf8;color:#23201b;text-decoration:none;font-weight:800;font-size:14px;padding:11px 16px;border:2px solid #23201b;border-radius:999px;margin:0 0 10px;box-shadow:0 3px 0 #23201b}
 aside a:first-of-type{background:#d8452b;color:#fffdf8}
-aside .sidechar{width:118px;display:block;margin:16px auto 0}
 main{flex:1;min-width:0;padding:30px 32px 90px;max-width:1080px}
-.hero{background:#23201b;color:#fffdf8;border-radius:26px;padding:30px 32px 24px;display:grid;grid-template-columns:1.35fr .65fr;gap:18px;align-items:center;overflow:hidden}
-.hero .logo{width:min(340px,80%);display:block;background:#fffdf8;border-radius:18px;padding:10px 14px}
-.hero h1{font-size:clamp(26px,4.4vw,44px);font-weight:900;line-height:1.2;margin:16px 0 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#fff8e6 0%,#ffedbe 100%);color:#23201b;border:2px solid #23201b;box-shadow:0 6px 0 #ece6d6;border-radius:26px;padding:34px 36px 30px;display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(30px,4.6vw,48px);font-weight:900;line-height:1.2;margin:0 0 12px;white-space:nowrap}
 .hero h1 .m{background:linear-gradient(transparent 56%,#d8452b 56%,#d8452b 94%,transparent 94%)}
-.hero .lead{line-height:1.85;font-size:15.5px;color:#e8e2d4;margin:0}
+.hero .lead{line-height:1.85;font-size:15.5px;color:#4a4438;margin:0}
 .hero .lead .m{background:linear-gradient(transparent 56%,#ffef6b 56%,#ffef6b 94%,transparent 94%);color:#23201b;font-weight:800;padding:0 2px}
-.herochars{display:flex;align-items:flex-end;justify-content:center;gap:2px}
-.herochars img{width:31%;max-width:120px}
-.herochars img:first-child{width:42%;max-width:160px}
+.herochars{display:flex;align-items:flex-end;justify-content:center}
+.herochars img{width:min(230px,72%)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
 .stat{background:#fffdf8;border:2px solid #23201b;border-radius:16px;box-shadow:0 4px 0 #23201b;padding:14px}
 .stat small{color:#c8553d;font-weight:900}.stat b{display:block;font-size:20px;margin-top:4px}
 h2{font-size:24px;font-weight:900;margin:42px 0 14px;display:flex;align-items:center;gap:10px}
-h2 img{height:44px;width:auto}
 h2 .k{color:#d8452b}
 .card{background:#fffdf8;border:2px solid #23201b;border-radius:22px;box-shadow:0 6px 0 #ece6d6;padding:22px 24px;margin:16px 0;line-height:1.8}
 table{width:100%;border-collapse:collapse;background:#fffdf8;border:2px solid #23201b;border-radius:16px;overflow:hidden}
-th{background:#23201b;color:#fffdf8;text-align:left;padding:12px}td{padding:12px;border-top:1.5px solid #e4e0d6;line-height:1.7;vertical-align:top}
+th{background:#d8452b;color:#fffdf8;text-align:left;padding:12px}td{padding:12px;border-top:1.5px solid #e4e0d6;line-height:1.7;vertical-align:top}
 td:first-child{font-weight:900;white-space:nowrap}
 ol,ul{line-height:1.9;padding-left:1.4em;margin:8px 0}
 .alert{background:#fff3ee;border:2px solid #d8452b;border-left:10px solid #d8452b;border-radius:16px;padding:18px 22px;line-height:1.85;margin:18px 0}
 .alert b:first-child{color:#b91c1c}
 .weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .week{background:#fffdf8;border:2px solid #23201b;border-radius:18px;box-shadow:0 4px 0 #ece6d6;padding:16px;line-height:1.7;position:relative}
-.week img{height:64px;display:block;margin:0 auto 8px}
-.week .w{font-family:ui-monospace,monospace;font-weight:900;color:#d8452b;font-size:15px;text-align:center}
+.week .w{font-family:ui-monospace,monospace;font-weight:900;color:#d8452b;font-size:22px;text-align:center;margin-top:2px}
 .week h3{margin:4px 0 6px;font-size:18px;text-align:center}
 .plan{background:#fffdf8;border:2px solid #23201b;border-radius:22px;box-shadow:0 6px 0 #ece6d6;padding:24px;margin:26px 0}
 .num{font-family:ui-monospace,monospace;font-size:54px;font-weight:900;color:#d8452b;line-height:1}
@@ -51,15 +46,16 @@ ol,ul{line-height:1.9;padding-left:1.4em;margin:8px 0}
 .plan img{width:100%;border-radius:14px;border:1.5px solid #d8d2c2;display:block;margin-top:14px}
 .cells{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.cell{background:#f7f2e4;border-radius:14px;padding:14px;line-height:1.7}
 .meter{height:12px;background:#ece6d6;border-radius:999px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#d8452b,#ff7a5c)}
-.pick{display:block;width:100%;text-align:center;background:#23201b;color:#fffdf8;font-weight:800;border:0;cursor:pointer;font-size:16px;padding:15px;border-radius:999px;margin-top:16px}
+.pick{display:block;width:100%;text-align:center;background:#d8452b;color:#fffdf8;font-weight:800;border:0;cursor:pointer;font-size:16px;padding:15px;border-radius:999px;margin-top:16px}
 .pick.on{background:#ffef6b;color:#23201b}
 .rec{background:#ffef6b;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900;vertical-align:middle}
-.final{background:#23201b;color:#fffdf8;border-radius:26px;padding:28px;line-height:1.85;margin-top:36px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
-.final h2{color:#ffef6b;margin:0 0 8px}.final p{margin:0;color:#e8e2d4}
+.final{background:#fff0d6;color:#23201b;border:2px solid #23201b;box-shadow:0 6px 0 #ece6d6;border-radius:26px;padding:28px;line-height:1.85;margin-top:36px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.final h2{color:#d8452b;margin:0 0 8px}.final p{margin:0;color:#4a4438}
 .final img{height:150px}
 .rail{display:none}
-@media(max-width:820px){aside{display:none}main{padding:18px 14px 120px}.cells{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.weeks{grid-template-columns:1fr 1fr}
-.hero{grid-template-columns:1fr;padding:24px 20px 18px}.hero h1{font-size:27px}.herochars img{max-width:86px}.herochars img:first-child{max-width:118px}
+.mobilelogo{display:none}
+@media(max-width:820px){aside{display:none}.mobilelogo{display:block;width:176px;margin:2px 0 14px}main{padding:18px 14px 120px}.cells{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.weeks{grid-template-columns:1fr 1fr}
+.hero{grid-template-columns:1fr;padding:24px 20px 18px}.hero h1{font-size:27px}.herochars img{width:min(170px,52%)}
 .final{grid-template-columns:1fr}.final img{height:110px;margin:0 auto}
 .rail{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;background:#f4f1ea;border-top:2px solid #23201b;padding:10px 12px calc(10px + env(safe-area-inset-bottom));overflow-x:auto;z-index:10}
 .rail a{flex:0 0 auto;background:#fffdf8;color:#23201b;text-decoration:none;font-weight:800;font-size:13px;padding:10px 14px;border:2px solid #23201b;border-radius:999px}
@@ -75,19 +71,13 @@ ol,ul{line-height:1.9;padding-left:1.4em;margin:8px 0}
 <a href="#phase0">Phase 0計画</a>
 <a href="#decide">判断が要るもの</a>
 <a href="#ogp">OGP 5案</a>
-<img class="sidechar" src="dan-parent.png" alt="だんどりーのキャラクター（旗を持つ親分）">
 </aside>
 <main id="top">
+<img class="mobilelogo" src="logo-dandori.png" alt="だんどりー Dandori ロゴ">
 <section class="hero"><div>
-<img class="logo" src="logo-dandori.png" alt="だんどりー Dandori ロゴ">
 <h1>商品化<span class="m">キックオフ</span></h1>
 <p class="lead">だんどりーをユウキ以外のガイドも使える形にするプロジェクトの開始掲示やぁん。最初は<span class="m">Phase 0あきこさん最小版</span>から入り、テナント分離（利用者ごとにデータを分けること）を最初の一手にする。2026-12-14開始、2027-01-15テスト開始が期限案やぁん。</p>
-</div><div class="herochars">
-<img src="dan-parent.png" alt="旗を持つ親分キャラ">
-<img src="dan-red.png" alt="赤い丸キャラ">
-<img src="dan-orange.png" alt="オレンジの丸キャラ">
-<img src="dan-yellow.png" alt="黄色い丸キャラ">
-</div></section>
+</div><div class="herochars"><img src="dan-parent.png" alt="旗を持つ親分キャラ"></div></section>
 <div class="stats">
 <div class="stat"><small>開始</small><b>2026-12-14</b></div>
 <div class="stat"><small>ヒアリング</small><b>2026-12-20</b></div>
@@ -95,7 +85,7 @@ ol,ul{line-height:1.9;padding-left:1.4em;margin:8px 0}
 <div class="stat"><small>有料目安</small><b>月3,000円</b></div>
 </div>
 
-<h2 id="roles"><img src="dan-red.png" alt="赤キャラ"><span class="k">＼</span> 分担 <span class="k">／</span></h2>
+<h2 id="roles"><span class="k">＼</span> 分担 <span class="k">／</span></h2>
 <table>
 <tr><th>担当</th><th>役割</th></tr>
 <tr><td>Claude Code</td><td>実装中心。テナント分離、取り込み、UI（カエデ部屋）</td></tr>
@@ -105,7 +95,7 @@ ol,ul{line-height:1.9;padding-left:1.4em;margin:8px 0}
 <tr><td>Ollama</td><td>単純判定のみ</td></tr>
 </table>
 
-<h2 id="now"><img src="dan-orange.png" alt="オレンジキャラ"><span class="k">＼</span> 現状棚卸し <span class="k">／</span></h2>
+<h2 id="now"><span class="k">＼</span> 現状棚卸し <span class="k">／</span></h2>
 <div class="card"><ul>
 <li><b>本番</b>：mini 8795、ユウキ専用。ゲストカルテ／メッセージ履歴／レビュー／写真／請求導線あり、200稼働</li>
 <li><b>試用</b>：dandori-import（入れ方5方式、ワークスペース分離見本）公開済み</li>
@@ -114,7 +104,7 @@ ol,ul{line-height:1.9;padding-left:1.4em;margin:8px 0}
 <li><b>未完</b>：本番テナント分離、ログイン、iCal定期取得、バックアップ／復元手順の製品化、オンボーディング</li>
 </ul></div>
 
-<h2 id="issues"><img src="dan-yellow.png" alt="黄キャラ"><span class="k">＼</span> 商品化課題（優先順） <span class="k">／</span></h2>
+<h2 id="issues"><span class="k">＼</span> 商品化課題（優先順） <span class="k">／</span></h2>
 <div class="card"><ol>
 <li><b>テナント分離と権限</b>（個人情報を預かる前提）</li>
 <li><b>予約取り込み</b>（iCal定期取得、メール、CSV、手入力）</li>
@@ -124,15 +114,15 @@ ol,ul{line-height:1.9;padding-left:1.4em;margin:8px 0}
 <li><b>規約／プライバシー／サポート窓口</b>（有料化時）</li>
 </ol></div>
 
-<h2 id="phase0"><img src="dan-parent.png" alt="親分キャラ"><span class="k">＼</span> 最初の実装計画 Phase 0最小版 <span class="k">／</span></h2>
+<h2 id="phase0"><span class="k">＼</span> 最初の実装計画 Phase 0最小版 <span class="k">／</span></h2>
 <div class="weeks">
-<div class="week"><img src="dan-parent.png" alt="Week 1のキャラ"><div class="w">Week 1</div><h3>テナント分離</h3>テナント設計確定、data/&lt;tenant&gt;/分離、合言葉ログイン、バックアップ取得</div>
-<div class="week"><img src="dan-red.png" alt="Week 2のキャラ"><div class="w">Week 2</div><h3>取り込み</h3>iCal定期取得（mini側）、取り込み確認画面を本番へ</div>
-<div class="week"><img src="dan-orange.png" alt="Week 3のキャラ"><div class="w">Week 3</div><h3>初期投入</h3>あきこさん用初期データ投入、ゲスト一覧／カルテ確認</div>
-<div class="week"><img src="dan-yellow.png" alt="Week 4のキャラ"><div class="w">Week 4</div><h3>実利用テスト</h3>実利用テスト、フィードバック収集、修正</div>
+<div class="week"><div class="w">Week 1</div><h3>テナント分離</h3>テナント設計確定、data/&lt;tenant&gt;/分離、合言葉ログイン、バックアップ取得</div>
+<div class="week"><div class="w">Week 2</div><h3>取り込み</h3>iCal定期取得（mini側）、取り込み確認画面を本番へ</div>
+<div class="week"><div class="w">Week 3</div><h3>初期投入</h3>あきこさん用初期データ投入、ゲスト一覧／カルテ確認</div>
+<div class="week"><div class="w">Week 4</div><h3>実利用テスト</h3>実利用テスト、フィードバック収集、修正</div>
 </div>
 
-<h2 id="decide"><img src="dan-red.png" alt="赤キャラ"><span class="k">＼</span> ユウキ判断が要るもの <span class="k">／</span></h2>
+<h2 id="decide"><span class="k">＼</span> ユウキ判断が要るもの <span class="k">／</span></h2>
 <div class="alert"><b>送信と本番着手はGO後。</b>
 <ul>
 <li>あきこさんへ連絡してよいか（送信はGO後）</li>
@@ -140,7 +130,7 @@ ol,ul{line-height:1.9;padding-left:1.4em;margin:8px 0}
 <li>価格と無料範囲の最終確認</li>
 </ul></div>
 
-<h2 id="ogp"><img src="dan-orange.png" alt="オレンジキャラ"><span class="k">＼</span> OGP 5案 <span class="k">／</span></h2>
+<h2 id="ogp"><span class="k">＼</span> OGP 5案 <span class="k">／</span></h2>
 <p class="lead">半分ロゴ・半分画面型で5案やぁん。04白コックピットを本番OGPに適用済みやぁん。</p>
 
 <section class="plan"><div class="num">01</div><h3>生成り標準 <span class="rec">推奨</span></h3><div class="tag">キックオフの顔として一番素直</div>
