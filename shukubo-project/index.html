@@ -122,6 +122,31 @@ a.ref::after{content:"↗";font-size:.72em;margin-left:1px;vertical-align:2px}
 .fbox a.ref{color:inherit}
 .pcard .links{display:block;margin-top:6px;line-height:1.9}
 .rail{display:none}
+.venn{position:relative;height:238px;max-width:340px;margin:18px auto 0}
+.venn .circ{position:absolute;width:168px;height:168px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:26px;text-align:center}
+.venn .circ b{font-size:16px;color:#0b2a7a;line-height:1.3}
+.venn .circ b a.ref{color:inherit}
+.venn .circ span{font-size:11px;color:#3d4f85}
+.venn .a{left:0;top:0;background:rgba(255,228,92,.75)}
+.venn .b{right:0;top:0;background:rgba(147,197,253,.65)}
+.venn .c{left:50%;transform:translateX(-50%);bottom:0;background:rgba(255,243,166,.8);justify-content:flex-end;padding:0 0 24px}
+.venn .core{position:absolute;left:50%;top:118px;transform:translate(-50%,-50%);background:#0b2a7a;color:#ffe45c;font-weight:900;font-size:14px;border-radius:999px;padding:7px 16px;white-space:nowrap;z-index:2}
+.venn-guest{max-width:340px;margin:10px auto 8px;text-align:center}
+.venn-guest .arr{color:#2563eb;font-weight:900;font-size:18px;line-height:1}
+.gband{margin-top:6px;background:#0b2a7a;border-radius:14px;padding:10px 4px}
+.gband b{display:block;color:#fff;font-size:15px;line-height:1.3}
+.gband span{display:block;color:#ffe45c;font-size:10.5px;line-height:1.35;margin-top:2px}
+.refs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rcard{background:#fff;border:2px solid #dbe6ff;border-radius:18px;overflow:hidden;box-shadow:0 5px 0 #eaf0ff;display:flex;flex-direction:column;min-width:0}
+.rcard .th{display:block;position:relative}
+.rcard .th img{width:100%;height:170px;object-fit:cover;display:block}
+.rcard .th span{position:absolute;left:10px;top:10px;background:#ffe45c;color:#0b2a7a;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px}
+.rcard .bd{padding:12px 14px 14px;font-size:13.5px;color:#3c4a73;display:flex;flex-direction:column;gap:6px;flex:1}
+.rcard h3{font-size:16px;color:#0b2a7a;line-height:1.35}
+.rcard h3 small{display:block;font-size:12px;color:#8a6d00;font-weight:800}
+.rcard .take{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:12px;padding:8px 11px;font-size:13px;color:#12275e}
+.rcard .take b{color:#8a6d00}
+.rcard .go{margin-top:auto;font-weight:800;font-size:13px}
 @media(max-width:820px){
  aside{display:none}main{padding:20px 14px 110px}
  .mag{grid-template-columns:1fr}.mag .cover img{height:230px}
@@ -132,6 +157,7 @@ a.ref::after{content:"↗";font-size:.72em;margin-left:1px;vertical-align:2px}
  .hero img{height:220px}
  .planbody{grid-template-columns:1fr}.planbody .ph img{height:190px;min-height:0}
  .grid{grid-template-columns:1fr}
+ .refs{grid-template-columns:1fr}.rcard .th img{height:180px}
  .planhead .num{font-size:42px}
  .schedule{padding:12px 13px}.schedule h2{font-size:17px}.schedule .meta span{font-size:11px;padding:3px 8px}.schedule a.cta{width:100%;text-align:center;padding:10px}.schedule .note{font-size:11px;margin-top:6px}
  .pins{flex-wrap:nowrap;gap:4px;font-size:12.5px;line-height:1.25}
@@ -150,6 +176,7 @@ a.ref::after{content:"↗";font-size:.72em;margin-left:1px;vertical-align:2px}
 <a href="#place">場所の写真</a>
 <a href="#problems">抱えている問題</a>
 <a href="#noda">野田さんのこと</a>
+<a href="#refs">参考例</a>
 <a href="#plans">できそうなこと5案</a>
 <a href="#next">次の一手</a>
 <div class="sp"></div>
@@ -185,12 +212,13 @@ a.ref::after{content:"↗";font-size:.72em;margin-left:1px;vertical-align:2px}
 <div class="pcard"><img src="img/kato-face-20261214.jpg" alt="加藤明仁さん"><b>加藤明仁さん</b><span>OTERA STAY代表</span><small>全国10か所の宿坊をまとめて発信する受け皿</small><a href="https://oterastay.com/">OTERA STAY ↗</a><span class="links"><a class="ref" href="https://sharewing.jp/about/" target="_blank" rel="noopener">シェアウィング</a></span></div>
 <div class="pcard"><img src="img/yoshi-face-20261214.jpg" alt="ヨシくん"><b>ヨシくん</b><span>紹介者</span><small>観光ツアーガイドの文脈で、野田さんとユウキをつないでくれた方です</small></div>
 </div>
-<div class="flow">
-<div class="fbox y"><a class="ref" href="https://youtrust.jp/users/yudainoda" target="_blank" rel="noopener">野田さん</a><small>お寺・地域・技術</small></div><div class="arr">＋</div>
-<div class="fbox b"><a class="ref" href="https://animesenseijp.com/tours/" target="_blank" rel="noopener">ユウキ</a><small>ガイド・英語・発信</small></div><div class="arr">＋</div>
-<div class="fbox y"><a class="ref" href="https://sharewing.jp/about/" target="_blank" rel="noopener">加藤さん</a><small>宿坊10軒・予約の受け皿</small></div><div class="arr">→</div>
-<div class="fbox n">海外ゲスト<small>泊まる・体験する</small></div>
+<div class="venn">
+<div class="circ a"><b><a class="ref" href="https://youtrust.jp/users/yudainoda" target="_blank" rel="noopener">野田さん</a></b><span>お寺・地域・技術</span></div>
+<div class="circ b"><b><a class="ref" href="https://animesenseijp.com/tours/" target="_blank" rel="noopener">ユウキ</a></b><span>ガイド・英語・発信</span></div>
+<div class="circ c"><b><a class="ref" href="https://sharewing.jp/about/" target="_blank" rel="noopener">加藤さん</a></b><span>宿坊10軒・受け皿</span></div>
+<div class="core">宿坊体験</div>
 </div>
+<div class="venn-guest"><div class="arr">↓</div><div class="gband"><b>海外ゲスト</b><span>泊まる・体験する</span></div></div>
 <p class="cap">ヨシくんの紹介で野田さんとユウキがつながり、加藤さんの宿坊網へ広がる関係図です。</p>
 
 <h2 class="sec" id="place"><span class="bk">＼</span> 場所の写真 <span class="bk">／</span></h2>
@@ -243,6 +271,27 @@ a.ref::after{content:"↗";font-size:.72em;margin-left:1px;vertical-align:2px}
 <tr><td><a class="ref" href="https://sharewing.jp/about/" target="_blank" rel="noopener">加藤さん</a></td><td>全国10か所の宿坊と発信の仕組み</td><td>宿坊と体験の中身を増やしたいはず</td><td>新しいお寺と体験が加わる</td></tr>
 <tr><td>海外のお客さん</td><td>日本らしい体験への興味</td><td>宿坊の探し方と予約の仕方が分からない</td><td>英語で見つけて、そのまま申し込める</td></tr>
 </table></div>
+
+<h2 class="sec" id="refs"><span class="bk">＼</span> 参考例 <span class="bk">／</span></h2>
+<p class="sub">ユウキのツアー予約ページと、体験と宿泊をセットで見せている3社です。3社は12月13日のけんいちさんのコンサル資料で調べたものです。押すと公式ページが開きます。</p>
+<div class="refs">
+<article class="rcard"><a class="th" href="https://animesenseijp.com/tours/" target="_blank" rel="noopener"><img src="img/ref-tours-20261214.jpg" alt="Anime Sensei Tours（秋葉原アニメツアー）" loading="lazy"><span>ユウキのツアー</span></a>
+<div class="bd"><h3><a class="ref" href="https://animesenseijp.com/tours/" target="_blank" rel="noopener">Anime Sensei Tours</a><small>東京・ユウキのツアー予約ページ</small></h3>
+<p>海外のお客さんが英語で見て、そのまま申し込めるページです。宿坊ツアーもこの並びに載せられます。</p>
+<p class="take"><b>使うところ：</b>英語の案内と予約の入口がすでにある</p></div></article>
+<article class="rcard"><a class="th" href="https://tokyosakeexperience.com/" target="_blank" rel="noopener"><img src="img/ref-sakehouse-20261214.jpg" alt="Tokyo Sake House（古民家の室内）" loading="lazy"><span>トップが左右2枚扉</span></a>
+<div class="bd"><h3><a class="ref" href="https://tokyosakeexperience.com/" target="_blank" rel="noopener">Tokyo Sake House</a><small>東京・沢井　古民家宿＋酒蔵ツアー</small></h3>
+<p>トップページが左右2つの入口に分かれていて、左が「泊まる」古民家宿、右が「酒蔵を巡る」ツアーです。下にはツアーから宿泊へ続く1泊2日のモデルプランがあります。</p>
+<p class="take"><b>使うところ：</b>宿坊と体験を2枚の扉で並べるトップの作り</p></div></article>
+<article class="rcard"><a class="th" href="https://satoyama-experience.com/" target="_blank" rel="noopener"><img src="img/ref-satoyama-20261214.jpg" alt="SATOYAMA EXPERIENCE（飛騨古川の町並み）" loading="lazy"><span>体験から宿へ</span></a>
+<div class="bd"><h3><a class="ref" href="https://satoyama-experience.com/" target="_blank" rel="noopener">SATOYAMA EXPERIENCE</a><small>岐阜・飛騨古川　里山ツアー＋SATOYAMA STAY</small></h3>
+<p>2010年から続く里山サイクリングなどの体験ツアーが入口で、あとから宿を足して「泊まる場所とやることが1か所」にしています。</p>
+<p class="take"><b>使うところ：</b>体験を先に作り、泊まる人だけの体験を足す順番</p></div></article>
+<article class="rcard"><a class="th" href="https://bp-shinagawashuku.com/" target="_blank" rel="noopener"><img src="img/ref-shinagawa-20261214.jpg" alt="品川宿ゲストハウス＆ツアーズ（入口）" loading="lazy"><span>宿から体験へ</span></a>
+<div class="bd"><h3><a class="ref" href="https://bp-shinagawashuku.com/" target="_blank" rel="noopener">品川宿ゲストハウス＆ツアーズ</a><small>東京・品川宿　ゲストハウス＋まち歩き</small></h3>
+<p>宿の名前に「＆ツアーズ」が入っていて、宿のページの中にウォーキングツアーや座禅体験をオプションとして並べています。</p>
+<p class="take"><b>使うところ：</b>泊まる人に短い体験を差し込む置き方</p></div></article>
+</div>
 
 <h2 class="sec" id="plans"><span class="bk">＼</span> できそうなこと5案 <span class="bk">／</span></h2>
 <p class="sub">総合は、始めやすさと広がりの目安です。写真は<a class="ref" href="https://oterastay.com/" target="_blank" rel="noopener">OTERA STAY公式</a>の実写真です。</p>
