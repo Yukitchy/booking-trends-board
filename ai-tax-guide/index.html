@@ -1,0 +1,91 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI確定申告 はじめ方ガイド</title><meta name="description" content="AIに任せる部分と本人操作を分けて、freee連携から提出まで順番に進める確定申告ガイド">
+<meta property="og:title" content="AI確定申告 はじめ方ガイド"><meta property="og:description" content="AIに任せる・本人は最小限。freee連携から提出まで順番に。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/ai-tax-guide/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/ai-tax-guide/">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23ffe45c'/><text x='50' y='66' font-size='48' text-anchor='middle'>税</text></svg>">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fff8e7;color:#17365d;line-height:1.7;overflow-x:hidden}
+a{color:#1464d2}.wrap{max-width:1080px;margin:auto;padding:20px 18px 110px}
+.hero{background:#fff;border-radius:32px;padding:34px 28px;box-shadow:0 12px 36px #17365d14;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:#ffe45c}
+.hero>*{position:relative}.chip{display:inline-block;background:#e8f2ff;color:#1464d2;font-weight:800;border-radius:999px;padding:6px 14px;font-size:13px}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.15;margin:16px 0 10px;letter-spacing:-.03em}
+.lead{font-size:18px;color:#4a6486;max-width:680px}.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{background:#17365d;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 20px}.btn.alt{background:#ffe45c;color:#17365d}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:#fff;border-radius:24px;padding:18px;text-align:center;box-shadow:0 8px 24px #17365d10}.stat b{font-size:30px;display:block}.stat span{color:#6b82a0;font-size:13px;font-weight:700}
+h2{font-size:clamp(26px,5vw,38px);margin:44px 0 14px;line-height:1.3}h3{margin:0 0 8px;font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:#fff;border-radius:26px;padding:22px;box-shadow:0 8px 24px #17365d10}
+.ai{border-top:8px solid #4da3ff}.you{border-top:8px solid #ffcf3f}ul{padding-left:1.2em;margin:8px 0}
+.step{display:grid;grid-template-columns:64px 1fr;gap:16px;background:#fff;border-radius:28px;padding:22px;margin:14px 0;box-shadow:0 8px 24px #17365d10}
+.num{width:56px;height:56px;border-radius:50%;background:#ffe45c;display:grid;place-items:center;font-weight:900;font-size:22px}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;margin-right:6px}.tag.ai2{background:#e8f2ff;color:#1464d2}.tag.you2{background:#fff3bf;color:#8a6500}.tag.warn{background:#ffe3e3;color:#b42318}
+.prompt{background:#17365d;color:#fff;border-radius:22px;padding:18px;margin-top:12px;white-space:pre-wrap;font-size:14px}
+.copy{margin-top:10px;border:0;background:#ffe45c;color:#17365d;font-weight:900;border-radius:999px;padding:10px 16px;cursor:pointer}
+.check label{display:flex;gap:10px;background:#fff;border-radius:18px;padding:14px 16px;margin:8px 0;box-shadow:0 6px 18px #17365d0d;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#1464d2;flex:none}.progress{height:14px;background:#e9eef5;border-radius:999px;overflow:hidden}.bar{height:100%;width:0;background:#37c978;transition:.3s}
+.note{background:#e8f2ff;border-radius:24px;padding:20px}.danger{background:#fff0f0}
+nav{position:fixed;left:12px;right:12px;bottom:12px;max-width:760px;margin:auto;background:#17365df2;border-radius:999px;display:flex;justify-content:space-around;padding:10px;z-index:9;box-shadow:0 12px 30px #0003}
+nav a{color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:6px 8px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:12px 6px}.stat b{font-size:22px}.step{grid-template-columns:48px 1fr;padding:18px 16px}.num{width:44px;height:44px}.hero{padding:26px 20px}nav a{font-size:12px;padding:6px 4px}}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="chip">ゆりっぺ向け・保存版</span><h1>AI確定申告<br>はじめ方ガイド</h1>
+<p class="lead">やることは大きく3つだけ。AIに資料を集めさせて、数字を突き合わせさせて、最後に本人が確認して提出する。順番どおりに進めれば大丈夫。</p>
+<div class="btns"><a class="btn" href="#steps">手順を見る</a><a class="btn alt" href="#prompts">コピペ文を使う</a></div></header>
+
+<div class="stats"><div class="stat"><b>7</b><span>ステップ</span></div><div class="stat"><b>AI</b><span>集計・突合・下書き</span></div><div class="stat"><b>本人</b><span>承認・連携・提出</span></div></div>
+
+<h2>まず役割分担</h2><div class="grid">
+<section class="card ai"><h3>🤖 AIに任せる</h3><ul><li>メール・ファイル・会計ソフトの棚卸し</li><li>売上を経路別に集計し、漏れを探す</li><li>経費・控除候補を洗い出す</li><li>月別件数を見て取込不足を見つける</li><li>申告書の下書きと不足リストを作る</li></ul></section>
+<section class="card you"><h3>🙋 本人がやる</h3><ul><li>会計ソフトやカードの連携承認</li><li>パスワード・認証コードの入力</li><li>家賃・按分割合など実態の確認</li><li>証明書・領収書の用意</li><li>最終確認と提出・支払い</li></ul></section></div>
+<p class="note"><b>大事な約束：</b>金額は実資料にあるものだけ使う。推測で埋めない。AIは下書きまでで、提出・送信・支払いは本人の承認後。パスワード類はAIに渡さない。</p>
+
+<h2 id="steps">順番に進める7ステップ</h2>
+
+<article class="step"><div class="num">1</div><div><span class="tag you2">本人</span><h3>自分の情報を1枚にまとめる</h3><p>事業内容、収入の経路、使っている会計ソフト、青色か白色か、家賃、主な経費を書く。分からない所は空欄でよい。AIは空欄を質問リストに変えてくれる。</p></div></article>
+
+<article class="step"><div class="num">2</div><div><span class="tag you2">本人</span><span class="tag ai2">AI</span><h3>freeeなど会計ソフトを連携する</h3><p>銀行・クレジットカード・PayPalを口座として登録する。連携承認とログインは本人の操作。AIには読み取り結果だけ渡す。</p><p><b>目印：</b>freeeホーム左の「口座一覧」→エラーや「再連携」ボタン→押して再ログイン。無いカードは「口座を登録」から検索。</p></div></article>
+
+<article class="step"><div class="num">3</div><div><span class="tag ai2">AI</span><h3>売上を経路別に数え直す</h3><p>プラットフォーム、直接請求、決済サービス、現金などを分けて件数と合計を出す。通知が途切れている経路、入金済みなのに未請求に見えるもの、返金済みテスト決済を除外する。</p><p class="note">教訓：領収書だけ見ると返金を見落とす。不明な取引は領収書・決済ステータス・会話履歴・カード明細を全部当たる。</p></div></article>
+
+<article class="step"><div class="num">4</div><div><span class="tag ai2">AI</span><span class="tag warn">最重要</span><h3>取込が止まっていないか月別に見る</h3><p>月ごとの明細件数を並べる。ある月から急に減っていたら、カード連携切れか未処理明細の滞留を疑う。収入だけ続いて支出だけ止まる形が典型。</p><p><b>本人操作：</b>口座一覧のオレンジ色の未処理件数を押して「自動で経理」を開き、止まった月から登録する。科目に迷う明細はスクショをAIへ送って判定させる。</p></div></article>
+
+<article class="step"><div class="num">5</div><div><span class="tag ai2">AI</span><h3>経費と控除候補を全部拾う</h3><ul><li><b>仕事用パソコン等：</b>事業用割合と金額を確認。青色で40万円未満なら少額減価償却資産の特例で全額経費化できる場合がある</li><li><b>医療費：</b>年間合計から10万円を引いた分が控除候補。保険金補填があれば差し引く</li><li><b>社会保険料：</b>事業主貸に混ざった年金・国保の定額支払いを探し、証明書の額で確定</li><li><b>家賃の家事按分：</b>月額×12か月×事業割合。面積・時間で盛らない割合にし、根拠メモを残す</li></ul></div></article>
+
+<article class="step"><div class="num">6</div><div><span class="tag ai2">AI</span><span class="tag you2">本人</span><h3>ふるさと納税と不足リストを確定する</h3><p>上限は売上ではなく、経費を引いた利益が基準。利益が固まる前に上限いっぱい入れず、安全圏から始めて12月下旬に再計算する。寄付は12月31日までの決済完了が原則で、確定申告する人は申告で寄付金控除を入れる。</p></div></article>
+
+<article class="step"><div class="num">7</div><div><span class="tag you2">本人</span><h3>下書きを確認して提出する</h3><p>源泉徴収票、年金・国保の証明書、医療費通知、家賃の支払い記録が揃ったら、AIの下書きと実資料を突き合わせて本人が提出する。提出前に「不足ゼロ」を確認する。</p></div></article>
+
+<h2 id="prompts">そのまま使えるコピペ文</h2>
+<section class="card"><h3>最初に貼る文</h3><div class="prompt" id="p1">確定申告の準備を全部手伝って。まず現在の準備状況を棚卸しして。
+メール・ファイル・会計ソフトで確認できるものは全部自分で確認し、
+金額は実資料にあるものだけを使うこと。推測で埋めないこと。
+提出・送信はしないこと。最後に「私本人しかできないこと」を最小リストで出して。</div><button class="copy" data-copy="p1">コピーする</button></section>
+<section class="card" style="margin-top:14px"><h3>取込不足チェック</h3><div class="prompt" id="p2">会計ソフトの明細を月別に数えて、取込が止まっている月がないか確認して。
+収入と支出を分けて見て、急減した月があれば原因候補と、
+私が画面で押す場所を目印付きで教えて。書き込みはしないで。</div><button class="copy" data-copy="p2">コピーする</button></section>
+<section class="card" style="margin-top:14px"><h3>節税チェック</h3><div class="prompt" id="p3">税金を減らすために今できることを全部洗い出して。
+経費漏れ、医療費控除、社会保険料控除、家事按分、ふるさと納税を含めて、
+効果の大きい順に金額と期限付きで出して。
+購入・契約・送信・提出は勝手にしないで。</div><button class="copy" data-copy="p3">コピーする</button></section>
+
+<h2 id="check">導入チェックリスト</h2><p>押すと進み具合が保存される。</p>
+<div class="progress"><div class="bar" id="bar"></div></div><p id="pct"><b>0%</b> 完了</p>
+<div class="check" id="checks">
+<label><input type="checkbox">自分の情報を1枚にまとめた</label>
+<label><input type="checkbox">会計ソフトに銀行・カードを連携した</label>
+<label><input type="checkbox">売上を経路別に集計した</label>
+<label><input type="checkbox">月別件数で取込不足を確認した</label>
+<label><input type="checkbox">経費・医療費・社会保険料・家賃按分を拾った</label>
+<label><input type="checkbox">ふるさと納税の上限を利益から計算した</label>
+<label><input type="checkbox">証明書と不足リストを確認した</label>
+<label><input type="checkbox">下書きを本人が確認して提出した</label></div>
+
+<p class="note danger"><b>困ったら：</b>画面のスクショをAIへ送って「次にどこを押すか目印で教えて」と聞く。パスワードや認証コードが写る画面は送らない。</p>
+</div>
+<nav><a href="#steps">手順</a><a href="#prompts">コピペ文</a><a href="#check">チェック</a><a href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">上へ</a></nav>
+<script>
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).innerText);b.textContent='コピーした！';setTimeout(()=>b.textContent='コピーする',1600)});
+const boxes=[...document.querySelectorAll('#checks input')];const saved=JSON.parse(localStorage.getItem('ai-tax-check')||'[]');
+boxes.forEach((x,i)=>{x.checked=!!saved[i];x.onchange=update});function update(){const done=boxes.filter(x=>x.checked).length;const p=Math.round(done/boxes.length*100);document.getElementById('bar').style.width=p+'%';document.getElementById('pct').innerHTML='<b>'+p+'%</b> 完了（'+done+'/'+boxes.length+'）';localStorage.setItem('ai-tax-check',JSON.stringify(boxes.map(x=>x.checked)))}update();
+</script></body></html>
