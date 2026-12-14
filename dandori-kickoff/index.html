@@ -1,0 +1,156 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>だんどりー商品化キックオフ</title>
+<meta name="description" content="だんどりーを他のガイドも使える形にする商品化キックオフ。分担・現状・課題・Phase 0計画とOGP5案。">
+<meta property="og:title" content="だんどりー商品化キックオフ">
+<meta property="og:description" content="Phase 0あきこさん最小版から。テナント分離が最初の一手、2027-01-15テスト開始。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/dandori-kickoff/ogp1.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/dandori-kickoff/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e}
+.wrap{display:flex;max-width:1280px;margin:0 auto}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:28px 18px;position:sticky;top:0;height:100vh}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;font-size:14px;padding:11px 16px;border-radius:999px;margin:0 0 10px}
+aside a:first-child{background:#2563eb;color:#fff}
+main{flex:1;min-width:0;padding:36px 32px 90px;max-width:1080px}
+h1{font-size:clamp(26px,4.6vw,48px);font-weight:900;color:#0b2a7a;line-height:1.15;margin:0 0 12px;white-space:nowrap}
+h1 .m,.lead .m{background:linear-gradient(transparent 58%,#ffe45c 58%)}
+.lead{line-height:1.85;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.stat{background:#fff8d6;border:1px solid #f2d24b;border-radius:14px;padding:14px}.stat small{color:#8a6d00;font-weight:800}.stat b{display:block;font-size:20px;color:#0b2a7a;margin-top:4px}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:40px 0 14px}h2 .k{color:#d9a400}
+.card{background:#fff;border:2px solid #dbe6ff;border-radius:22px;box-shadow:0 6px 0 #eaf0ff;padding:22px 24px;margin:16px 0;line-height:1.8}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dbe6ff;border-radius:16px;overflow:hidden}
+th{background:#2563eb;color:#fff;text-align:left;padding:12px}td{padding:12px;border-top:1px solid #e6edff;line-height:1.7;vertical-align:top}
+td:first-child{font-weight:900;color:#0b2a7a;white-space:nowrap}
+ol,ul{line-height:1.9;padding-left:1.4em;margin:8px 0}
+.alert{background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:18px 22px;line-height:1.85;margin:18px 0}
+.alert b:first-child{color:#b91c1c}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.week{background:#fff;border:2px solid #dbe6ff;border-radius:18px;padding:18px;line-height:1.75}
+.week .w{font-family:ui-monospace,monospace;font-weight:900;color:#2563eb;font-size:15px}
+.week h3{margin:6px 0;color:#0b2a7a;font-size:18px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;box-shadow:0 6px 0 #eaf0ff;padding:24px;margin:26px 0}
+.num{font-family:ui-monospace,monospace;font-size:54px;font-weight:900;color:#2563eb;line-height:1}
+.plan h3{margin:6px 0;color:#0b2a7a;font-size:22px}.tag{color:#8a6d00;font-weight:700}
+.plan img{width:100%;border-radius:14px;border:1px solid #dbe6ff;display:block;margin-top:14px}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.cell{background:#fff8d6;border-radius:14px;padding:14px;line-height:1.7}
+.meter{height:12px;background:#eaf0ff;border-radius:999px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.pick{display:block;width:100%;text-align:center;background:#2563eb;color:#fff;font-weight:800;border:0;cursor:pointer;font-size:16px;padding:15px;border-radius:999px;margin-top:16px}
+.pick.on{background:#ffe45c;color:#12275e}
+.rec{background:#ffe45c;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900;vertical-align:middle}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:28px;line-height:1.85;margin-top:36px}.final h2{color:#ffe45c;margin-top:0}
+.rail{display:none}
+@media(max-width:820px){aside{display:none}main{padding:24px 16px 120px}.cells{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.weeks{grid-template-columns:1fr 1fr}h1{font-size:25px}
+.rail{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;background:#ffe45c;padding:10px 12px calc(10px + env(safe-area-inset-bottom));overflow-x:auto;z-index:10}
+.rail a{flex:0 0 auto;background:#fff;color:#12275e;text-decoration:none;font-weight:800;font-size:13px;padding:10px 14px;border-radius:999px}
+.rail a:first-child{background:#2563eb;color:#fff}}
+</style></head><body><div class="wrap">
+<aside>
+<a href="#top">キックオフ掲示</a>
+<a href="#roles">分担</a>
+<a href="#now">現状棚卸し</a>
+<a href="#issues">商品化課題</a>
+<a href="#phase0">Phase 0計画</a>
+<a href="#decide">判断が要るもの</a>
+<a href="#ogp">OGP 5案</a>
+</aside>
+<main id="top">
+<h1>だんどりー<span class="m">商品化キックオフ</span></h1>
+<p class="lead">だんどりーをユウキ以外のガイドも使える形にするプロジェクトの開始掲示やぁん。最初は<span class="m">Phase 0あきこさん最小版</span>から入り、テナント分離（利用者ごとにデータを分けること）を最初の一手にする。2026-12-14開始、2027-01-15テスト開始が期限案やぁん。</p>
+<div class="stats">
+<div class="stat"><small>開始</small><b>2026-12-14</b></div>
+<div class="stat"><small>ヒアリング</small><b>2026-12-20</b></div>
+<div class="stat"><small>テスト開始</small><b>2027-01-15</b></div>
+<div class="stat"><small>有料目安</small><b>月3,000円</b></div>
+</div>
+
+<h2 id="roles"><span class="k">＼</span> 分担 <span class="k">／</span></h2>
+<table>
+<tr><th>担当</th><th>役割</th></tr>
+<tr><td>Claude Code</td><td>実装中心。テナント分離、取り込み、UI（カエデ部屋）</td></tr>
+<tr><td>Muse</td><td>窓口、検証、報告、台帳、判断材料</td></tr>
+<tr><td>Gemini / Neon</td><td>大量読み、競合調査、画像（枠上限時は保留）</td></tr>
+<tr><td>Duet / Dots</td><td>監視、第二意見、未決管理</td></tr>
+<tr><td>Ollama</td><td>単純判定のみ</td></tr>
+</table>
+
+<h2 id="now"><span class="k">＼</span> 現状棚卸し <span class="k">／</span></h2>
+<div class="card"><ul>
+<li><b>本番</b>：mini 8795、ユウキ専用。ゲストカルテ／メッセージ履歴／レビュー／写真／請求導線あり、200稼働</li>
+<li><b>試用</b>：dandori-import（入れ方5方式、ワークスペース分離見本）公開済み</li>
+<li><b>シェア</b>：dandori-share（単一HTML、再現テスト済み）公開済み</li>
+<li><b>事業計画</b>：Phase 0あきこさん → Phase 1モニター30人 → Phase 2有料月3,000円目安</li>
+<li><b>未完</b>：本番テナント分離、ログイン、iCal定期取得、バックアップ／復元手順の製品化、オンボーディング</li>
+</ul></div>
+
+<h2 id="issues"><span class="k">＼</span> 商品化課題（優先順） <span class="k">／</span></h2>
+<div class="card"><ol>
+<li><b>テナント分離と権限</b>（個人情報を預かる前提）</li>
+<li><b>予約取り込み</b>（iCal定期取得、メール、CSV、手入力）</li>
+<li><b>バックアップ／復元</b>、落ちた時の明示</li>
+<li><b>あきこさん固有</b>：紹介クーポン、Bokun置換（自社予約＋Stripe）</li>
+<li><b>写真容量</b>上限と期限</li>
+<li><b>規約／プライバシー／サポート窓口</b>（有料化時）</li>
+</ol></div>
+
+<h2 id="phase0"><span class="k">＼</span> 最初の実装計画 Phase 0最小版 <span class="k">／</span></h2>
+<div class="weeks">
+<div class="week"><div class="w">Week 1</div><h3>テナント分離</h3>テナント設計確定、data/&lt;tenant&gt;/分離、合言葉ログイン、バックアップ取得</div>
+<div class="week"><div class="w">Week 2</div><h3>取り込み</h3>iCal定期取得（mini側）、取り込み確認画面を本番へ</div>
+<div class="week"><div class="w">Week 3</div><h3>初期投入</h3>あきこさん用初期データ投入、ゲスト一覧／カルテ確認</div>
+<div class="week"><div class="w">Week 4</div><h3>実利用テスト</h3>実利用テスト、フィードバック収集、修正</div>
+</div>
+
+<h2 id="decide"><span class="k">＼</span> ユウキ判断が要るもの <span class="k">／</span></h2>
+<div class="alert"><b>送信と本番着手はGO後。</b>
+<ul>
+<li>あきこさんへ連絡してよいか（送信はGO後）</li>
+<li>本番テナント分離の着手GO（バックアップ後）</li>
+<li>価格と無料範囲の最終確認</li>
+</ul></div>
+
+<h2 id="ogp"><span class="k">＼</span> OGP 5案 <span class="k">／</span></h2>
+<p class="lead">半分ロゴ・半分画面型で5案やぁん。番号で選んでもらえたら本番OGPへ差し替える。今の本番は01やぁん。</p>
+
+<section class="plan"><div class="num">01</div><h3>生成り標準 <span class="rec">推奨</span></h3><div class="tag">キックオフの顔として一番素直</div>
+<img src="ogp1.jpg" alt="OGP案01 生成り標準">
+<div class="cells"><div class="cell"><b>いいところ</b><br>生成り地でサイトの色と一致。文字が大きくサムネでも読める</div><div class="cell"><b>気をつける点</b><br>無難で、攻めた印象は薄い</div></div>
+<div class="meter"><div class="bar" style="width:94%"></div></div>
+<button class="pick" onclick="pick(this,'01 生成り標準')">01 これにする</button></section>
+
+<section class="plan"><div class="num">02</div><h3>濃紺</h3><div class="tag">夜でも目立つ濃紺地</div>
+<img src="ogp2.jpg" alt="OGP案02 濃紺">
+<div class="cells"><div class="cell"><b>いいところ</b><br>フィードで一番目立つ。黄の差し色が効く</div><div class="cell"><b>気をつける点</b><br>重い印象。生成りのサイトと温度が違う</div></div>
+<div class="meter"><div class="bar" style="width:90%"></div></div>
+<button class="pick" onclick="pick(this,'02 濃紺')">02 これにする</button></section>
+
+<section class="plan"><div class="num">03</div><h3>黄</h3><div class="tag">サイドバーの黄を全面に</div>
+<img src="ogp3.jpg" alt="OGP案03 黄">
+<div class="cells"><div class="cell"><b>いいところ</b><br>明るくて覚えやすい。だんどりーの黄と一致</div><div class="cell"><b>気をつける点</b><br>眩しく、長く見ると疲れる</div></div>
+<div class="meter"><div class="bar" style="width:86%"></div></div>
+<button class="pick" onclick="pick(this,'03 黄')">03 これにする</button></section>
+
+<section class="plan"><div class="num">04</div><h3>白コックピット</h3><div class="tag">「ガイドの段取り、コックピットで。」</div>
+<img src="ogp4.jpg" alt="OGP案04 白コックピット">
+<div class="cells"><div class="cell"><b>いいところ</b><br>白地で清潔。キャッチコピーが前に出る</div><div class="cell"><b>気をつける点</b><br>白背景のフィードでは埋もれやすい</div></div>
+<div class="meter"><div class="bar" style="width:84%"></div></div>
+<button class="pick" onclick="pick(this,'04 白コックピット')">04 これにする</button></section>
+
+<section class="plan"><div class="num">05</div><h3>タグライン</h3><div class="tag">「分ける、預かる、進む。」</div>
+<img src="ogp5.jpg" alt="OGP案05 タグライン">
+<div class="cells"><div class="cell"><b>いいところ</b><br>商品化の芯（分離・個人情報・前進）が一言で伝わる</div><div class="cell"><b>気をつける点</b><br>初見では何のサービスか分かりにくい</div></div>
+<div class="meter"><div class="bar" style="width:82%"></div></div>
+<button class="pick" onclick="pick(this,'05 タグライン')">05 これにする</button></section>
+
+<div class="final"><h2>次の一手</h2>
+<p>推奨OGPは01生成り標準やぁん。実装はWeek 1テナント分離からで、着手はバックアップ取得とユウキGO後。あきこさん連絡もGO後やぁん。</p></div>
+</main></div>
+<nav class="rail">
+<a href="#top">掲示</a><a href="#roles">分担</a><a href="#now">現状</a><a href="#issues">課題</a><a href="#phase0">Phase 0</a><a href="#decide">判断</a><a href="#ogp">OGP 5案</a>
+</nav>
+<script>
+function pick(btn,name){document.querySelectorAll('.pick').forEach(b=>b.classList.remove('on'));btn.classList.add('on');btn.textContent=name+' を選択中（チャットで番号を教えて）';}
+</script>
+</body></html>
