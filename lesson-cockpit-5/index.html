@@ -45,9 +45,11 @@ td:first-child{font-weight:900;color:#0b2a7a}
 .rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
 .scorebars{display:none}
 .plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
-.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
-.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
-.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
 .mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:16px;min-width:0}
 .screen{background:#fff;border:2px solid #12275e;border-radius:16px;overflow:hidden;box-shadow:0 5px 0 #dbe6ff}
 .scr-top{background:#12275e;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:900;font-size:14px}
@@ -175,9 +177,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 </div>
 
 <section class="plan active" id="p1">
-<div class="num">01</div>
-<h3>司令塔型<span class="rec">推奨</span></h3>
-<p class="tag">朝に開けば、今日の全部が決まる</p>
+<div class="hd"><div class="num">01</div><div class="tx"><h3>司令塔型<span class="rec">推奨</span></h3><p class="tag">朝に開けば、今日の全部が決まる</p></div></div>
 <div class="mock" data-shot="1"><div class="screen">
 <div class="scr-top"><span>今日のコックピット</span><span class="pill">見本データ</span></div>
 <div class="scr-body"><div class="cols3">
@@ -211,9 +211,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 </section>
 
 <section class="plan" id="p2">
-<div class="num">02</div>
-<h3>生徒カルテ型</h3>
-<p class="tag">生徒ひとりを開けば、その人の全部が分かる</p>
+<div class="hd"><div class="num">02</div><div class="tx"><h3>生徒カルテ型</h3><p class="tag">生徒ひとりを開けば、その人の全部が分かる</p></div></div>
 <div class="mock" data-shot="2"><div class="screen">
 <div class="scr-top"><span>生徒カルテ</span><span class="pill">見本データ</span></div>
 <div class="scr-body"><div class="cols2">
@@ -245,9 +243,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 </section>
 
 <section class="plan" id="p3">
-<div class="num">03</div>
-<h3>成長グラフ型</h3>
-<p class="tag">伸びが見える。教える側のモチベーション画面</p>
+<div class="hd"><div class="num">03</div><div class="tx"><h3>成長グラフ型</h3><p class="tag">伸びが見える。教える側のモチベーション画面</p></div></div>
 <div class="mock" data-shot="3"><div class="screen">
 <div class="scr-top"><span>成長グラフ</span><span class="pill">見本データ</span></div>
 <div class="scr-body"><div class="cols3">
@@ -279,9 +275,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 </section>
 
 <section class="plan" id="p4">
-<div class="num">04</div>
-<h3>復習工場型</h3>
-<p class="tag">メモがそのままクイズと単語リストに変わる</p>
+<div class="hd"><div class="num">04</div><div class="tx"><h3>復習工場型</h3><p class="tag">メモがそのままクイズと単語リストに変わる</p></div></div>
 <div class="mock" data-shot="4"><div class="screen">
 <div class="scr-top"><span>復習工場</span><span class="pill">見本データ</span></div>
 <div class="scr-body">
@@ -311,9 +305,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 </section>
 
 <section class="plan" id="p5">
-<div class="num">05</div>
-<h3>アニメ図鑑型</h3>
-<p class="tag">作品から入る。開くたびにテンションが上がる</p>
+<div class="hd"><div class="num">05</div><div class="tx"><h3>アニメ図鑑型</h3><p class="tag">作品から入る。開くたびにテンションが上がる</p></div></div>
 <div class="mock" data-shot="5"><div class="screen">
 <div class="scr-top"><span>アニメ図鑑</span><span class="pill">見本データ</span></div>
 <div class="scr-body">
