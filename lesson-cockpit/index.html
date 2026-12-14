@@ -1,0 +1,212 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>レッスンDBコックピット</title>
+<meta name="description" content="Geminiメモで貯まるレッスン記録の成長グラフと、生徒カードからその人専用の復習クイズを量産するコックピット。仮名・見本データのみ。">
+<meta property="og:title" content="レッスンDBコックピット">
+<meta property="og:description" content="全体の伸びと間違い傾向が主役。生徒カードを開くと、その人専用の復習クイズが出る。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/lesson-cockpit/og-20261214.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/lesson-cockpit/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>授</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside.sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+h1{font-size:clamp(21px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px;white-space:nowrap}
+h1.hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0.08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:42px 0 6px;white-space:nowrap;scroll-margin-top:18px}
+h2.bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.panel{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:20px;box-shadow:0 6px 0 #eaf0ff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 52px;align-items:center;gap:10px;font-size:13.5px;font-weight:700}
+.bar-track{background:#eef3ff;border-radius:999px;height:16px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#2563eb,#5b8cff)}
+.bar-fill.y{background:linear-gradient(90deg,#d9a400,#ffe45c)}
+.bar-num{text-align:right;font-variant-numeric:tabular-nums;color:#0b2a7a}
+.chart{width:100%;height:auto;display:block}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:linear-gradient(150deg,#2563eb,#0b2a7a);color:#fff;border-radius:18px;padding:16px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.tile:nth-child(2n){background:linear-gradient(150deg,#d9a400,#b8860b)}
+.tile b{font-size:17px;line-height:1.35}
+.tile span{font-size:12.5px;opacity:.92}
+.students{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.scard{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:18px;box-shadow:0 6px 0 #eaf0ff;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer}
+.scard:hover{border-color:#2563eb}
+.scard.open{border-color:#2563eb;background:#fffef8}
+.shead{display:flex;align-items:center;gap:12px}
+.avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#ffe45c;color:#0b2a7a;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+.sname{font-weight:900;font-size:18px;color:#0b2a7a;line-height:1.3}
+.smeta{font-size:12.5px;color:#5b6b93}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.chip.blue{background:#eaf0ff;border-color:#b9cdf7}
+.detail{display:none;margin-top:16px;border-top:2px dashed #dbe6ff;padding-top:16px}
+.scard.open.detail{display:block}
+.detail h3{font-size:15px;font-weight:900;color:#0b2a7a;margin:16px 0 6px}
+.detail h3:first-child{margin-top:0}
+.detail ul{padding-left:1.2em;font-size:14px}
+.quiz{background:#f4f7ff;border:1.5px solid #b9cdf7;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:14px}
+.quiz.kind{font-size:11px;font-weight:900;color:#b8860b;letter-spacing:.08em}
+.quiz.ans{display:none;margin-top:6px;color:#0b2a7a;font-weight:700}
+.quiz.show.ans{display:block}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{background:#2563eb;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+.btn.sub2{background:#ffe45c;color:#0b2a7a}
+.btn.ghost{background:#fff;color:#2563eb;border:2px solid #2563eb}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.final{background:#2563eb;border-radius:22px;padding:24px;margin-top:44px;color:#fff}
+.final h2{color:#ffe45c;margin-top:0}
+.final a{color:#ffe45c;font-weight:800}
+.rail{display:none}
+@media(max-width:820px){
+aside{display:none}
+.grid2,.students{grid-template-columns:1fr}
+.tiles{grid-template-columns:repeat(2,1fr)}
+.bar-row{grid-template-columns:112px 1fr 44px;font-size:12.5px}
+main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,253,244,.96);border-top:2px solid #dbe6ff;overflow-x:auto}
+.rail a{flex:0 0 auto;background:#fff;border:2px solid #dbe6ff;color:#12275e;text-decoration:none;font-weight:800;font-size:13px;border-radius:999px;padding:9px 14px}
+.rail a:first-child{background:#2563eb;color:#fff;border-color:#2563eb}
+}
+</style></head><body>
+<div class="wrap">
+<aside>
+<a href="#growth">成長グラフ</a>
+<a href="#mistakes">間違い傾向</a>
+<a href="#works">作品人気</a>
+<a href="#goals">目的別</a>
+<a href="#students">生徒カード</a>
+<a href="#how">復習の作り方</a>
+<div class="sp"></div>
+<a href="https://lessons.animesenseijp.com/">今のダッシュボード ↗</a>
+</aside>
+<main><div class="col">
+<h1>レッスンの<span class="hl">伸び</span>を、一画面に</h1>
+<p class="lead">メインは<b>成長グラフ</b>。全体の伸び、よく出る間違い、作品の人気、目的ごとの進み方が見える。生徒カードを開くと、その人の目的・好きな作品・最近の間違いに合わせた<b>専用の復習クイズ</b>が出る。</p>
+<div class="alert"><b>見本データ。</b>名前と数字は全部仮名・見本。実名の本体はじゅぎょうログ側のmini限定に置き、Geminiメモの収集データから生成した実データは公開ページへ出さない。</div>
+
+<h2 id="growth"><span class="bk">＼</span> 成長グラフ <span class="bk">／</span></h2>
+<p class="sub">月ごとのレッスン数と、全生徒の平均スピーキング到達度（見本）。メモが貯まるほど線が本物になる。</p>
+<div class="panel">
+<svg class="chart" viewBox="0 0 720 260" role="img" aria-label="成長グラフ（見本）">
+<line x1="50" y1="220" x2="700" y2="220" stroke="#dbe6ff" stroke-width="2"/>
+<g fill="#b9cdf7">
+<rect x="80" y="150" width="44" height="70" rx="6"/><rect x="160" y="132" width="44" height="88" rx="6"/>
+<rect x="240" y="140" width="44" height="80" rx="6"/><rect x="320" y="112" width="44" height="108" rx="6"/>
+<rect x="400" y="98" width="44" height="122" rx="6"/><rect x="480" y="86" width="44" height="134" rx="6"/>
+<rect x="560" y="72" width="44" height="148" rx="6"/><rect x="640" y="58" width="44" height="162" rx="6"/>
+</g>
+<polyline points="102,168 182,150 262,142 342,122 422,108 502,92 582,78 662,60" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+<g fill="#ffe45c" stroke="#0b2a7a" stroke-width="3">
+<circle cx="102" cy="168" r="7"/><circle cx="262" cy="142" r="7"/><circle cx="422" cy="108" r="7"/><circle cx="662" cy="60" r="7"/>
+</g>
+<g font-size="13" fill="#5b6b93" font-weight="700" text-anchor="middle">
+<text x="102" y="244">5月</text><text x="262" y="244">7月</text><text x="422" y="244">9月</text><text x="582" y="244">11月</text><text x="662" y="244">12月</text>
+</g>
+<text x="560" y="40" font-size="15" font-weight="900" fill="#0b2a7a">スピーキング到達度 ↗</text>
+</svg>
+<div class="bars" style="margin-top:14px" id="growthBars"></div>
+</div>
+
+<h2 id="mistakes"><span class="bk">＼</span> よく出る間違い <span class="bk">／</span></h2>
+<p class="sub">Geminiメモから拾った間違いの傾向（見本）。ここが次の教材と復習クイズの材料になる。</p>
+<div class="panel"><div class="bars" id="mistakeBars"></div></div>
+
+<h2 id="works"><span class="bk">＼</span> 作品人気 <span class="bk">／</span></h2>
+<p class="sub">生徒が好きな作品の分布（見本）。会話の入口とクイズの題材はここから選ぶ。</p>
+<div class="tiles" id="workTiles"></div>
+
+<h2 id="goals"><span class="bk">＼</span> 目的別 <span class="bk">／</span></h2>
+<p class="sub">目的ごとの人数と進み方（見本）。目的が違うと、聞く質問も復習も変わる。</p>
+<div class="panel"><div class="bars" id="goalBars"></div></div>
+
+<h2 id="students"><span class="bk">＼</span> 生徒カード <span class="bk">／</span></h2>
+<p class="sub">カードを開くと、その人専用の復習が出る。何を聞いたら面白いか、何を復習したらいいか、クイズと単語まで一式。</p>
+<div class="students" id="studentGrid"></div>
+
+<h2 id="how"><span class="bk">＼</span> 復習の作り方 <span class="bk">／</span></h2>
+<p class="sub">メモが少ない生徒でも出せる形にしてある。</p>
+<div class="panel">
+<div class="bars">
+<div class="bar-row"><span>材料</span><span>Geminiメモの見出し・次のステップ、板書、目的と好きな作品</span><span class="bar-num">1</span></div>
+<div class="bar-row"><span>聞く質問</span><span>好きな作品と最近の出来事から、答えたくなる質問を3つ</span><span class="bar-num">2</span></div>
+<div class="bar-row"><span>復習テーマ</span><span>最近の間違いと宿題から、今やると効くものを選ぶ</span><span class="bar-num">3</span></div>
+<div class="bar-row"><span>クイズ量産</span><span>作品トーク・間違い直し・宿題チェック・目的別フレーズを組み替えて何度でも</span><span class="bar-num">4</span></div>
+<div class="bar-row"><span>そのまま使う</span><span>文面をコピーして板書やチャットへ貼れる形で出す</span><span class="bar-num">5</span></div>
+</div>
+</div>
+
+<div class="final">
+<h2>次の一手</h2>
+<p>メモ収集は1時間ごとに回っている。生徒名と板書ドキュメントの対応表が揃ったら、実データ版はmini限定でこの画面に載せる。土台は <a href="https://lessons.animesenseijp.com/">今のダッシュボード</a> の統計と検索。</p>
+</div>
+</div></main></div>
+<nav class="rail">
+<a href="#growth">成長</a><a href="#mistakes">間違い</a><a href="#works">作品</a><a href="#goals">目的</a><a href="#students">生徒カード</a><a href="#how">作り方</a>
+</nav>
+<script>
+const STUDENTS=[
+{name:"Aさん",meta:"初級・体験から継続中",goal:"旅行で話せる",level:"初級",works:["FF6","転生貴族"],mistakes:["カタカナ読み","ひらがな読み書き"],recent:"自己紹介と数字・時刻",homework:"ひらがな・カタカナ習得と教材入手",words:["旅行","再訪","現地","趣味","毎シーズン"]},
+{name:"Bさん",meta:"中級・週1回",goal:"字幕なしでアニメ",level:"中級",works:["ブルーアーカイブ","フリーレン"],mistakes:["動詞の活用","語彙不足で言い換え"],recent:"ライブ参加と鑑賞予定",homework:"好きな場面を日本語で説明",words:["印象的","鑑賞","予定","実績","傾向"]},
+{name:"Cさん",meta:"中級・JLPT対策",goal:"JLPT N3",level:"中級",works:["鬼滅の刃","薬屋のひとりごと"],mistakes:["助詞（は/が）","長音・促音"],recent:"読解と聴解の模試",homework:"模試の復習と単語50個",words:["対策","模試","聴解","読解","復習"]},
+{name:"Dさん",meta:"上級・会話中心",goal:"仕事で使える",level:"上級",works:["進撃の巨人","チェンソーマン"],mistakes:["敬語・丁寧さ","文の組み立て"],recent:"職場の報告と相談",homework:"会議の報告文を書く",words:["報告","相談","確認","対応","期限"]},
+{name:"Eさん",meta:"初級・旅行前",goal:"旅行で話せる",level:"初級",works:["スパイファミリー","推しの子"],mistakes:["助詞（を/に）","カタカナ読み"],recent:"駅と店での注文",homework:"旅行フレーズ10個を覚える",words:["駅","切符","おすすめ","予約","写真"]},
+{name:"Fさん",meta:"中級・ゲーム好き",goal:"字幕なしでアニメ",level:"中級",works:["FF6","ブルーアーカイブ"],mistakes:["動詞の活用","語彙不足で言い換え"],recent:"ゲームの進捗と推しキャラ",homework:"推しキャラ紹介文",words:["進捗","推し","攻略","装備","育成"]},
+];
+const GROWTH=[["スピーキング到達度",72],["語彙の広がり",64],["聞き取り",58],["読み書き",47]];
+const MISTAKES=[["助詞（は/が/を/に）",86],["動詞の活用",74],["語彙不足で言い換え",68],["敬語・丁寧さ",52],["カタカナ読み",44],["長音・促音",38]];
+const WORKS=[["鬼滅の刃","9人"],["フリーレン","8人"],["FF6","6人"],["ブルーアーカイブ","6人"],["薬屋のひとりごと","5人"],["スパイファミリー","5人"],["進撃の巨人","4人"],["推しの子","4人"]];
+const GOALS=[["旅行で話せる",78],["字幕なしでアニメ",66],["JLPT",54],["仕事で使える",42]];
+function bars(id,rows,yellow){document.getElementById(id).innerHTML=rows.map(r=>`<div class="bar-row"><span>${r[0]}</span><span class="bar-track"><span class="bar-fill ${yellow?'y':''}" style="display:block;width:${r[1]}%"></span></span><span class="bar-num">${r[1]}</span></div>`).join("")}
+bars("growthBars",GROWTH);bars("mistakeBars",MISTAKES,true);bars("goalBars",GOALS);
+document.getElementById("workTiles").innerHTML=WORKS.map(w=>`<div class="tile"><b>${w[0]}</b><span>好きな生徒 ${w[1]}</span></div>`).join("");
+let seed=1;
+function pick(a,n){const r=[];let s=seed*997+13;const c=[...a];while(r.length<Math.min(n,c.length)){s=(s*1103515245+12345)%2147483648;r.push(c.splice(s%c.length,1)[0])}return r}
+function quizFor(st){
+const w=st.works[seed%st.works.length],m=st.mistakes[seed%st.mistakes.length];
+const pool=[
+{kind:"作品トーク",q:`『${w}』で一番好きな場面はどこですか。日本語で説明してみましょう。`,a:"答え方: 〜の場面が印象的でした。なぜなら〜からです。"},
+{kind:"間違い直し",q:`「${m}」に気をつけて、昨日の出来事を3文で言ってみましょう。`,a:"前回の形を思い出して、ゆっくり組み立てるのがコツ。"},
+{kind:"宿題チェック",q:`宿題「${st.homework}」はどこまで進みましたか。`,a:"答え方: 〜まで終わりました。〜が難しかったです。"},
+{kind:"目的フレーズ",q:`目的「${st.goal}」のために、今週使いたい文を1つ作ってみましょう。`,a:"実際に使う場面を思い浮かべて作ると定着する。"},
+{kind:"最近トーク",q:`最近のテーマ「${st.recent}」について、進展はありましたか。`,a:"答え方: 先週は〜でした。今は〜です。"},
+{kind:"単語クイズ",q:`単語「${st.words[seed%st.words.length]}」を使って文を作ってみましょう。`,a:"自分の生活に寄せた文にすると覚えやすい。"},
+];
+return pick(pool,5);
+}
+function detailHTML(st){
+const qs=quizFor(st);
+const ask=[`『${st.works[0]}』のどこが一番好きですか`,`最近「${st.recent}」で面白かったことは何ですか`,`目的「${st.goal}」で、できるようになったら一番嬉しいことは何ですか`];
+return `<div class="detail">
+<h3>聞くと面白い質問</h3><ul>${ask.map(q=>`<li>${q}</li>`).join("")}</ul>
+<h3>今復習すると効くもの</h3><ul><li>${st.mistakes.join("と")}（最近の間違い）</li><li>宿題: ${st.homework}</li><li>最近のテーマ: ${st.recent}</li></ul>
+<h3>専用クイズ（タップで答え方）</h3>
+${qs.map(q=>`<div class="quiz" onclick="event.stopPropagation();this.classList.toggle('show')"><span class="kind">${q.kind}</span><div>${q.q}</div><div class="ans">${q.a}</div></div>`).join("")}
+<h3>単語リスト</h3><div class="words">${st.words.map(w=>`<span class="chip blue">${w}</span>`).join("")}</div>
+<div class="btnrow">
+<button class="btn sub2" onclick="event.stopPropagation();regen(this)">クイズを量産し直す</button>
+<button class="btn ghost" onclick="event.stopPropagation();copyQuiz(this)">文面をコピー</button>
+</div></div>`;
+}
+const grid=document.getElementById("studentGrid");
+grid.innerHTML=STUDENTS.map((st,i)=>`<article class="scard" data-i="${i}" onclick="this.classList.toggle('open')">
+<div class="shead"><div class="avatar">${st.name[0]}</div><div><div class="sname">${st.name}</div><div class="smeta">${st.meta}・${st.level}</div></div></div>
+<div class="chips"><span class="chip">${st.goal}</span>${st.works.map(w=>`<span class="chip blue">${w}</span>`).join("")}</div>
+${detailHTML(st)}</article>`).join("");
+function regen(btn){seed++;const card=btn.closest(".scard");const st=STUDENTS[+card.dataset.i];card.querySelector(".detail").outerHTML=detailHTML(st);card.classList.add("open")}
+function copyQuiz(btn){const card=btn.closest(".scard");const st=STUDENTS[+card.dataset.i];
+const text=`\n`+quizFor(st).map((q,i)=>`${i+1}. (${q.kind}) ${q.q}`).join("\n")+`\n単語: ${st.words.join("、")}`;
+navigator.clipboard&&navigator.clipboard.writeText(text);btn.textContent="コピーした";setTimeout(()=>btn.textContent="文面をコピー",1600)}
+</script></body></html>
