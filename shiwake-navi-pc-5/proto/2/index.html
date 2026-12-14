@@ -1,0 +1,110 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仕分けナビ プロトタイプ02 表＋詳細ペイン型</title>
+<meta property="og:title" content="仕分けナビ プロトタイプ02 表＋詳細ペイン型">
+<meta property="og:description" content="PC版配置02 表＋詳細ペイン型の実プロトタイプ">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-pc-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-pc-5/proto/2/">
+<link rel="icon" type="image/png" href="../../../freee-shiwake/favicon.png">
+<style>
+:root{--navy:#11265C;--yellow:#FFC400;--kinari:#F7F3E7;--paper:#FFFDF8;--soft:#FFF1CC}
+*{box-sizing:border-box}html,body{overflow-x:hidden}
+body{margin:0;background:var(--kinari);color:var(--navy);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Noto Sans JP",-apple-system,sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:20px 20px 96px}
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{width:min(330px,80vw);height:auto;display:block}
+.badge{background:var(--yellow);border:2px solid var(--navy);border-radius:999px;padding:6px 16px;font-weight:900}
+.back{margin-left:auto;font-weight:900;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:999px;padding:9px 18px;text-decoration:none}
+.panel{background:var(--paper);border:2px solid var(--navy);border-radius:20px;box-shadow:0 7px 0 rgba(255,196,0,.55);padding:18px;min-width:0}
+.panel h2{margin:0 0 12px;font-size:16px;letter-spacing:.06em}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-bottom:1px solid rgba(17,38,92,.14);cursor:pointer;border-radius:8px;font-size:14px}
+.row:hover{background:#FFF8E1}.row.sel{background:var(--soft);box-shadow:inset 6px 0 0 var(--yellow);font-weight:900}
+.row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .a{font-weight:900;font-style:italic;white-space:nowrap}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;border:2px solid rgba(17,38,92,.3);font-size:12px;font-weight:900;background:#fff;white-space:nowrap}
+.chip.done{background:var(--navy);color:#fff}.chip.hold{background:var(--yellow)}
+.date{font-weight:900;font-style:italic}.amt{float:right;font-size:30px;font-weight:900;font-style:italic}
+.name{clear:both;font-size:23px;font-weight:900;margin:12px 0}
+.guess{background:var(--soft);border-left:8px solid var(--yellow);border-radius:12px;padding:13px 14px;line-height:1.7;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.opt{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:13px 6px;font:inherit;font-weight:900;cursor:pointer}
+.opt.sel{background:var(--navy);color:#fff;box-shadow:inset 0 -5px 0 var(--yellow)}
+input{width:100%;padding:13px;border:2px solid rgba(17,38,92,.35);border-radius:14px;font:inherit;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--paper);border:2px solid var(--navy);border-radius:16px;padding:10px;text-align:center;box-shadow:0 4px 0 var(--yellow)}
+.stat b{display:block;font-size:25px;font-weight:900;font-style:italic}
+.bottom{position:fixed;left:0;right:0;bottom:0;max-width:1360px;margin:0 auto;background:var(--navy);padding:10px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;border-radius:18px 18px 0 0;z-index:5}
+.bottom button{border:0;background:#fff;border-radius:999px;padding:13px 4px;font:inherit;font-weight:900;color:var(--navy);cursor:pointer}
+.bottom button.primary{background:var(--yellow);font-style:italic}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{position:sticky;top:0;background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-size:12px;z-index:1}
+tbody td{padding:11px 12px;border-bottom:1px solid rgba(17,38,92,.14)}
+tbody tr{cursor:pointer}tbody tr:hover{background:#FFF8E1}tbody tr.sel{background:var(--soft);box-shadow:inset 6px 0 0 var(--yellow);font-weight:900}
+.scroll{max-height:calc(100vh - 300px);min-height:380px;overflow:auto}
+.kcard{background:#fff;border:2px solid rgba(17,38,92,.25);border-radius:14px;padding:11px;margin:0 0 10px;cursor:pointer;font-size:14px}
+.kcard.sel{border-color:var(--navy);box-shadow:0 4px 0 var(--yellow)}
+.kcard b{display:block;margin:3px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.meter{height:14px;background:#fff;border:2px solid var(--navy);border-radius:999px;overflow:hidden}.bar{height:100%;background:var(--yellow)}
+kbd{background:var(--navy);color:#fff;border-radius:6px;padding:2px 9px;font-family:inherit;font-weight:900}
+@media(max-width:899px){.wrap{padding:16px 12px 96px}.opts{grid-template-columns:1fr}.back{margin-left:0}.amt{font-size:25px}}
+.lay{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(380px,.85fr);gap:18px;margin-top:16px;align-items:start}@media(max-width:899px){.lay{display:block}.lay>*{margin:0 0 14px}}</style></head><body><div class="wrap">
+<div class="top"><img class="logo" src="../../../freee-shiwake/logo-shiwake-navi.png" alt="仕分けナビ">
+<span class="badge">プロトタイプ02 表＋詳細ペイン型</span>
+<a class="back" href="../../">← 5案ボードへ戻る</a></div>
+<div class="stats" style="max-width:560px;margin:16px 0 0 auto"><div class="stat">進捗<b id="prog"></b></div><div class="stat">判断済み<b id="done"></b></div><div class="stat">保留<b id="hold"></b></div></div>
+<div class="lay"><section class="panel" style="padding:0;overflow:hidden"><div class="scroll"><table><thead><tr><th>日付</th><th>名前</th><th style="text-align:right">金額</th><th style="text-align:center">状態</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel" id="card"></section></div>
+</div>
+<nav class="bottom"><button id="bProg">進捗</button><button id="bPrev">前へ</button><button id="bNext" class="primary">次へ</button><button id="bHold">保留</button><button id="bDone">完了</button></nav>
+<script>const items=[
+["12/10",-2484,"PAYPAL","多分PayPal経由の小さい支払いだと思われます。店名が残らないため、内容は保留寄りです。",["自費","事業経費","保留"]],
+["12/08",-15640,"アップルジャパン","多分Mac miniのAppleCare+だと思われます。12/08の15,640円は注文時のAppleCare+と金額が一致します。事業用Macの保証なら経費です。",["事業経費（保証）","自費","保留"]],
+["12/07",-1230,"ジェントルベーグル","多分軽食の購入だと思われます。金額と店名からカフェ・ベーカリー系です。",["自費","会議費","保留"]],
+["12/04",-34000,"ビューカード","多分カード支払いの振替だと思われます。経費にすると二重計上になるため、振替扱いが安全です。",["振替","自費","保留"]],
+["12/01",-1320,"コーヒーサカン","多分カフェ作業だと思われます。有楽町周辺の喫茶で作業した形です。",["会議費","自費","保留"]],
+["11/30",-2700,"LINK HIROSHIMABARU","多分広島のバー飲食だと思われます。広島滞在中の夜の飲食です。",["自費","交際費","保留"]],
+["11/30",45000,"トキ","多分ツアー売上だと思われます。45,000円はプライベートツアー料金と一致します。",["売上高","雑収入","保留"]],
+["11/29",-1300,"スタンダードベイカーズ広島","多分広島での軽食だと思われます。",["自費","会議費","保留"]],
+["11/29",-1100,"エキエ","多分広島駅での買い物・飲食だと思われます。",["自費","旅費交通費","保留"]],
+["11/29",-600,"コメダ広島","多分カフェ作業だと思われます。",["会議費","自費","保留"]],
+["11/28",-4152,"バクダンヤ","多分広島での飲食だと思われます。",["自費","交際費","保留"]],
+["11/28",-3600,"イベントゴリヨウブン","多分イベント利用料だと思われます。",["事業経費","自費","保留"]],
+["11/28",-4705,"ピッツエリア パルコ","多分飲食だと思われます。",["自費","交際費","保留"]],
+["11/27",-3800,"ガウディ広島","多分飲食だと思われます。",["自費","交際費","保留"]],
+["11/27",-1400,"グランドサウナ広島","多分サウナ利用だと思われます。趣味寄りです。",["自費","事業経費","保留"]],
+["11/27",-1420,"アバンセ広島","多分食品・雑貨の買い物だと思われます。",["自費","消耗品費","保留"]],
+["11/27",-99,"コミュニティサイクル","多分移動費だと思われます。",["旅費交通費","自費","保留"]],
+["11/27",-198,"コミュニティサイクル","多分移動費だと思われます。",["旅費交通費","自費","保留"]],
+["11/27",-99,"コミュニティサイクル","多分移動費だと思われます。",["旅費交通費","自費","保留"]],
+["11/27",-1058,"マックスバリュ広島","多分食品の買い物だと思われます。",["自費","消耗品費","保留"]],
+["11/27",-5870,"エキエ","多分広島駅での買い物・飲食だと思われます。",["自費","旅費交通費","保留"]],
+["11/27",-1776,"イオンモール広島府中","多分買い物だと思われます。",["自費","消耗品費","保留"]],
+["11/27",-980,"AMAZON","多分小さい買い物だと思われます。内容不明です。",["自費","消耗品費","保留"]],
+["11/26",-500,"ハビコロガング","多分小さい支払いだと思われます。店名だけでは不明です。",["自費","事業経費","保留"]],
+["11/26",-1240,"一源","多分飲食だと思われます。",["自費","会議費","保留"]],
+["11/26",-440,"ケイブックス秋葉原","多分秋葉原での買い物だと思われます。ゲスト向けの可能性もあります。",["自費","交際費","保留"]],
+["11/25",-660,"キーズカフェ秋葉原","多分カフェ作業か打ち合わせだと思われます。",["会議費","自費","保留"]],
+["11/24",-1280,"GOOGLE PLAY","多分アプリ・サブスクだと思われます。",["通信費","自費","保留"]],
+["11/23",222,"AGODA CASHBACK","多分キャッシュバック収入だと思われます。",["雑収入","売上高","保留"]],
+["11/22",-1000,"ブックオフ秋葉原","多分書籍購入だと思われます。",["新聞図書費","自費","保留"]]
+];
+const KEYHINT=false;
+
+let i=0;const KEY='shiwake-proto-2';const ans=JSON.parse(localStorage.getItem(KEY)||'{}');
+const $=id=>document.getElementById(id);
+const chip=a=>a?(a==='保留'?'<span class="chip hold">保留</span>':'<span class="chip done">'+a+'</span>'):'<span class="chip">未判断</span>';
+function save(){localStorage.setItem(KEY,JSON.stringify(ans))}
+function counts(){return[Object.keys(ans).filter(k=>ans[k]!=='保留').length,Object.values(ans).filter(v=>v==='保留').length]}
+function detailHTML(){const it=items[i];return `<div><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${it[2]}</div><div class="guess"><b>推測：</b>${it[3]}</div><div class="opts">${it[4].map((o,j)=>`<button class="opt ${ans[i]===o?'sel':''}" data-o="${o}">${KEYHINT?'<kbd>'+(j+1)+'</kbd> ':''}${o}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[i]&&!it[4].includes(ans[i])?ans[i]:''}">`}
+function bindDetail(advance){document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=b.dataset.o;save();if(advance&&i<29)i++;render()});
+ const f=$('free');if(f)f.onchange=e=>{if(e.target.value){ans[i]=e.target.value;save();render()}}}
+function bindBottom(){$('bPrev').onclick=()=>{i=Math.max(0,i-1);render()};$('bNext').onclick=()=>{i=Math.min(29,i+1);render()};
+ $('bHold').onclick=()=>{ans[i]='保留';save();i=Math.min(29,i+1);render()};
+ $('bProg').onclick=()=>alert('進捗 '+(i+1)+'/30 判断済み '+Object.keys(ans).length+'件');
+ $('bDone').onclick=()=>alert('完了：判断済み '+Object.keys(ans).length+'/30件\n'+items.map((it,j)=>(j+1)+'. '+it[2]+' → '+(ans[j]||'未判断')).join('\n'))}
+
+function render(){const[d,h]=counts();$('prog').textContent=(i+1)+'/30';$('done').textContent=d;$('hold').textContent=h;
+ $('rows').innerHTML=items.map((x,j)=>`<tr data-j="${j}" class="${j===i?'sel':''}"><td>${x[0]}</td><td>${x[2]}</td><td style="text-align:right;font-weight:900;font-style:italic">${x[1].toLocaleString()}円</td><td style="text-align:center">${chip(ans[j])}</td></tr>`).join('');
+ document.querySelectorAll('#rows tr').forEach(r=>r.onclick=()=>{i=+r.dataset.j;render()});
+ $('card').innerHTML=detailHTML();bindDetail(false)}
+bindBottom();render();
+</script></body></html>
