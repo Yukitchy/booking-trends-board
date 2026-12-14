@@ -261,33 +261,4 @@ td:first-child{font-weight:900;color:#0b2a7a;white-space:nowrap}
 <a href="#p4"><b>4</b>縦</a>
 <a href="#p5"><b>5</b>囲み</a>
 </nav>
-<script>
-// JSマグネット吸着（カードが画面より大きいボード用）
-(function(){
-  var plans=[].slice.call(document.querySelectorAll('.plan'));
-  var timer=null,lastY=window.scrollY,vel=0,anim=false;
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY; vel=y-lastY; lastY=y;
-    if(anim)return;
-    clearTimeout(timer);
-    timer=setTimeout(settle,140);
-  },{passive:true});
-  function tops(){return plans.map(function(p){return p.getBoundingClientRect().top+window.scrollY-14;});}
-  function settle(){
-    var y=window.scrollY,ts=tops(),vh=window.innerHeight;
-    if(Math.abs(vel)>28){ // 弾いたら1案だけ進む
-      var target=null;
-      if(vel>0){for(var i=0;i<ts.length;i++){if(ts[i]>y+40){target=ts[i];break;}}}
-      else{for(var j=ts.length-1;j>=0;j--){if(ts[j]<y-40){target=ts[j];break;}}}
-      if(target!==null)go(target);
-      return;
-    }
-    var best=null,bd=1e9;
-    ts.forEach(function(t){var d=Math.abs(t-y);if(d<bd){bd=d;best=t;}});
-    if(best!==null&&bd<vh*0.45&&bd>2)go(best);
-  }
-  function go(t){anim=true;window.scrollTo({top:t,behavior:'smooth'});
-    setTimeout(function(){anim=false;lastY=window.scrollY;vel=0;},650);}
-})();
-</script>
 </body></html>

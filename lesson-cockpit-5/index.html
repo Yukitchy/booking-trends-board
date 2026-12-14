@@ -10,11 +10,6 @@
 <style>
 *{box-sizing:border-box;margin:0}
 html,body{max-width:100%;overflow-x:clip}
-/* スクロール吸着 案1「きっちり吸着」（2026-12-14ユウキ選択・標準）
-   弾くようにスライドした時だけ次（前）の案の頭で止まる。
-   ゆっくりスクロールして途中を読んでいるときは一切介入しない。
-   案カードが画面より大きいためCSSのscroll-snapだけでは吸着せず、
-   末尾スクリプトで弾きの速さを見て判定する。 */
 .kicker{scroll-margin-top:34px}
 #compare{scroll-margin-top:16px}
 .final{scroll-margin-top:16px}
@@ -359,108 +354,6 @@ const planObserver=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
 },{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
-/* きっちり吸着（弾いた時だけ）: 指を弾くようにスライドした時だけ、
-   次（前）の案の頭までスッと送って止める。1回の弾きで1案だけ進む。
-   ゆっくりスクロールしてカードの途中を読んでいるときは一切介入せず、
-   止まった場所にそのまま留まる（勝手に戻さない・吸い付けない）。
-   微振動の修正（2026-12-14）: 以前は弾きの慣性スクロールが走ったまま
-   毎フレーム scrollTo で位置を押さえつけていたため、ブラウザの慣性と
-   取り合いになって細かく震えていた。今は送る間だけページのスクロールを
-   止めて慣性そのものを消し、取り合いを起こさない。
-   また普通の読みスクロール（指を長めに動かして離す）を弾きと誤判定して
-   いたので、「短く速い」動きだけを弾きとみなす。 */
-(function(){
-  const FLICK_V=0.8;     /* px/ms。離す直前の速さがこれ以上で */
-  const FLICK_MS=300;    /* かつ指が触れていた時間がこれ以下なら「弾き」 */
-  const root=document.documentElement,body=document.body;
-  let raf=null,animating=false,locked=false;
-  let startT=0,pts=[];
-  function maxScroll(){return Math.max(0,root.scrollHeight-innerHeight);}
-  function targets(){
-    const els=[document.querySelector('.kicker'),document.getElementById('compare'),...document.querySelectorAll('.plan'),document.querySelector('.final')];
-    const mx=maxScroll();
-    /* 最後の方の頭はページ末尾より下にあって届かないので末尾に丸める */
-    const ts=els.filter(Boolean).map(el=>{
-      const m=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
-      return Math.min(mx,Math.max(0,Math.round(el.getBoundingClientRect().top+scrollY-m)));
-    });
-    return [...new Set(ts)].sort((x,y)=>x-y);
-  }
-  function lock(on){
-    /* 送っている間だけページのスクロールを止め、弾きの慣性を消す */
-    if(on===locked)return;locked=on;
-    root.style.overflow=body.style.overflow=on?'hidden':'';
-  }
-  function stop(){cancelAnimationFrame(raf);raf=null;animating=false;lock(false);}
-  function animateTo(dest,useLock){
-    cancelAnimationFrame(raf);
-    animating=true;
-    if(useLock)lock(true);
-    /* 開始位置は次のフレームで読む。指を離した瞬間の scrollY は画面の実位置より
-       少し遅れていることがあり、そこから始めると一瞬戻って見えるため */
-    let from=null,dist=0,t0=0,dur=0;
-    function step(now){
-      if(from===null){
-        from=scrollY;dist=dest-from;
-        if(Math.abs(dist)<2){scrollTo(0,dest);stop();return;}
-        t0=now;dur=Math.min(520,Math.max(280,Math.abs(dist)*0.35));
-      }
-      const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
-      scrollTo(0,from+dist*e);
-      if(p<1)raf=requestAnimationFrame(step);
-      else{scrollTo(0,dest);stop();}
-    }
-    raf=requestAnimationFrame(step);
-  }
-  function flickTo(dir,useLock){
-    const y=scrollY,ts=targets();
-    const dest=dir>0?ts.find(t=>t>y+24):[...ts].reverse().find(t=>t<y-24);
-    if(dest!==undefined)animateTo(dest,useLock);
-  }
-  addEventListener('touchstart',event=>{
-    if(animating)stop(); /* 送り中に触れたら即やめて指に任せる */
-    startT=performance.now();
-    pts=[{y:event.touches[0].clientY,t:startT}];
-  },{passive:true});
-  addEventListener('touchmove',event=>{
-    const now=performance.now();
-    pts.push({y:event.touches[0].clientY,t:now});
-    pts=pts.filter(p=>now-p.t<200);
-  },{passive:true});
-  addEventListener('touchend',event=>{
-    if(event.touches.length)return;
-    const now=performance.now(),all=pts;
-    pts=[];
-    if(now-startT>FLICK_MS)return;     /* 長く触れていた＝読んでいる。何もしない */
-    if(all.length<2)return;
-    const b=all[all.length-1];
-    if(now-b.t>60)return;               /* 指を止めてから離した。何もしない */
-    const win=all.filter(p=>b.t-p.t<=100),a=win[0];
-    if(b.t<=a.t)return;
-    const scrollVel=-(b.y-a.y)/(b.t-a.t); /* 画面が進む向きの速さ px/ms */
-    if(Math.abs(scrollVel)<FLICK_V)return; /* ゆっくり＝読んでいる。何もしない */
-    flickTo(Math.sign(scrollVel),true);
-  },{passive:true});
-  addEventListener('touchcancel',()=>{pts=[];},{passive:true});
-  /* トラックパッド等: 勢いよく滑らせた時だけ同じ扱い。ゆっくり回す分には無介入。
-     送り中と、その後に続く慣性の残り（途切れず届くホイール）は食べて取り合いを防ぐ */
-  let wheelPts=[],wheelEatUntil=0,wheelLast=0;
-  addEventListener('wheel',event=>{
-    const now=performance.now();
-    if(animating||(now<wheelEatUntil&&now-wheelLast<120)){
-      event.preventDefault();wheelLast=now;return;
-    }
-    wheelLast=now;
-    wheelPts.push({d:event.deltaY,t:now});
-    wheelPts=wheelPts.filter(p=>now-p.t<90);
-    const sum=wheelPts.reduce((acc,p)=>acc+p.d,0);
-    if(Math.abs(sum)>520){
-      event.preventDefault();
-      wheelPts=[];wheelEatUntil=now+1500;
-      flickTo(Math.sign(sum),false);
-    }
-  },{passive:false});
-})();
 document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
   const t=b.dataset.pick;
   try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
