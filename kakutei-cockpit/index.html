@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>確定申告コックピット</title>
+<meta name="description" content="確定申告の全体の流れ、今やること、仕分けの手順、仕分けナビ、困った時の報告まで、ここ1つでたどれるページです。">
+<meta property="og:title" content="確定申告コックピット">
+<meta property="og:description" content="今やることから順番に。仕分けも、困った時の報告も、ここから。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/kakutei-cockpit/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/freee-shiwake/og-shiwake-navi-v4.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../freee-shiwake/favicon.png">
+<link rel="apple-touch-icon" href="../freee-shiwake/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#11265c;--yellow:#ffc400;--bg:#f7f3e7;--ink:#1d2433;--muted:#5b6474;--line:#e3ddcb;--card:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7}
+a{color:var(--navy)}
+.wrap{max-width:880px;margin:0 auto;padding:24px 18px 110px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{width:210px;max-width:62vw;height:auto}
+.tag{background:var(--yellow);color:var(--navy);font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px}
+h1{font-size:clamp(23px,6vw,40px);line-height:1.25;margin:18px 0 6px;color:var(--navy);white-space:nowrap}
+.lead{color:var(--muted);margin:0 0 20px}
+.now{background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px;margin:0 0 18px}
+.now .label{color:var(--yellow);font-weight:800;font-size:14px}
+.now h2{margin:4px 0 6px;font-size:24px;line-height:1.35}
+.now p{margin:0 0 14px;color:#dbe2f2}
+.btn{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;text-decoration:none;border-radius:999px;padding:12px 22px}
+.btn.sub{background:#fff;border:2px solid var(--navy)}
+.progress{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-weight:800;color:var(--navy)}
+.bar{flex:1;height:12px;background:#e8e1cd;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .3s}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+li.done .num{background:var(--yellow);color:var(--navy)}
+li.done h3{text-decoration:line-through;color:var(--muted)}
+.steps h3{margin:2px 0 4px;font-size:18px;line-height:1.4}
+.steps p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.steps .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.go{font-weight:800;text-decoration:none;background:var(--bg);border:2px solid var(--navy);border-radius:999px;padding:7px 16px}
+label.check{display:inline-flex;gap:7px;align-items:center;font-weight:700;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+label.check input{width:18px;height:18px;accent-color:var(--navy)}
+section{margin-top:30px}
+section>h2{color:var(--navy);font-size:22px;margin:0 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.note{background:#fff7d6;border:1px solid #f0d97a;border-radius:16px;padding:16px 18px}
+.note p{margin:0}
+footer{color:var(--muted);font-size:14px;margin-top:34px}
+nav.bottom{display:none}
+@media(max-width:899px){
+  .wrap{padding-bottom:104px}
+  nav.bottom{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--navy);padding:10px 10px calc(10px + env(safe-area-inset-bottom));gap:8px;z-index:10}
+  nav.bottom a{flex:1;text-align:center;color:#fff;text-decoration:none;font-weight:800;font-size:14px;background:rgba(255,255,255,.14);border-radius:999px;padding:11px 4px}
+  nav.bottom a.main{background:var(--yellow);color:var(--navy)}
+  ol.steps li{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="../freee-shiwake/logo-shiwake-navi.png" alt="仕分けナビ">
+  <span class="tag">確定申告コックピット</span>
+</header>
+<h1>今やることから、順番に</h1>
+<p class="lead">確定申告の全体の流れも、仕分けも、困った時の報告も、ここ1つからたどれます。終わったものに印を付けていってください。印はこの端末に残ります。</p>
+
+<div class="now" id="nowBox">
+  <div class="label">今やること</div>
+  <h2 id="nowTitle">読み込み中</h2>
+  <p id="nowText"></p>
+  <a class="btn" id="nowLink" href="../ai-tax-guide/#steps">開く</a>
+</div>
+
+<div class="progress"><span id="pct">0/6</span><div class="bar"><i id="barFill"></i></div><span>終わった分</span></div>
+
+<ol class="steps" id="steps"></ol>
+
+<section>
+  <h2>困ったら</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>エラーが出た、分からない</h3>
+      <p>画面のスクショを撮って、仕分けナビの「困ったら報告」から入れて送ってください。報告文は自動で作られます。</p>
+      <a class="go" href="../freee-shiwake/guide/#report">報告のやり方を見る</a>
+    </div>
+    <div class="card">
+      <h3>AIにそのまま頼む文</h3>
+      <p>自分のAIへ貼るだけの文を用意してあります。考えなくて大丈夫です。</p>
+      <a class="go" href="../ai-tax-guide/#prompts">コピペ文を開く</a>
+    </div>
+    <div class="card">
+      <h3>やってはいけないこと</h3>
+      <p>明細を公開ページへ置くなど、危ない進め方をまとめています。始める前に一度見てください。</p>
+      <a class="go" href="../freee-shiwake/guide/#dont">先に見る</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>全体の流れ</h2>
+  <div class="note">
+    <p>やることは大きく3つです。お金の出入りを全部集める、分ける、申告書にして出す。詳しい進め方は <a href="../ai-tax-guide/">確定申告全体の進め方</a> に、仕分けの画面手順は <a href="../freee-shiwake/guide/#screens">実画面＋赤枠の手順</a> にまとめてあります。このページから順番にたどれば大丈夫です。</p>
+  </div>
+</section>
+
+<footer>明細は端末の中だけで扱います。公開ページへ送る形にはしていません。</footer>
+</div>
+
+<nav class="bottom">
+  <a href="#steps">手順</a>
+  <a class="main" href="../freee-shiwake/start/">仕分けナビ</a>
+  <a href="../freee-shiwake/guide/#report">困ったら</a>
+</nav>
+
+<script>
+const STEPS=[
+ {t:"freeeにお金の出入りを集める",d:"銀行とカードをfreeeにつなぎます。つながっていないものがあると、その分が漏れます。",href:"../ai-tax-guide/#steps",go:"進め方を見る"},
+ {t:"明細の表をコピーする",d:"ログイン直後の画面から、赤枠の順番どおりに進めます。表示は500件までです。",href:"../freee-shiwake/guide/#screens",go:"実画面の手順を見る"},
+ {t:"仕分けナビで分ける",d:"コピーした表を貼って、推測と選択肢を見てタップしていきます。500件を超える分は何回でも貼って足せます。",href:"../freee-shiwake/start/",go:"仕分けナビを開く"},
+ {t:"結果をAIへ渡してfreeeへ入れる",d:"仕分けが終わったら結果を出して、自分のAIへ渡します。freeeへの登録はAIと一緒に進めます。",href:"../freee-shiwake/guide/#prompts",go:"渡す文を見る"},
+ {t:"漏れがないか確かめる",d:"経費、医療費、社会保険料など、引けるものが漏れていないか一覧で確かめます。",href:"../ai-tax-guide/#check",go:"確かめる一覧を見る"},
+ {t:"申告書を作って出す",d:"数字がそろったら申告書を作って出します。出す前の最後の確認もここから。",href:"../ai-tax-guide/#steps",go:"進め方を見る"}
+];
+const KEY="kakutei-cockpit-done-v1";
+let done=[];
+try{done=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){done=[]}
+const ol=document.getElementById("steps");
+STEPS.forEach((s,i)=>{
+  const li=document.createElement("li");
+  li.innerHTML=`<div class="num">${i+1}</div><div style="flex:1;min-width:0">
+    <h3>${s.t}</h3><p>${s.d}</p>
+    <div class="row"><a class="go" href="${s.href}">${s.go}</a>
+    <label class="check"><input type="checkbox" data-i="${i}" ${done.includes(i)?"checked":""}>終わった</label></div></div>`;
+  if(done.includes(i))li.classList.add("done");
+  ol.appendChild(li);
+});
+function refresh(){
+  const n=done.length;
+  document.getElementById("pct").textContent=n+"/"+STEPS.length;
+  document.getElementById("barFill").style.width=(n/STEPS.length*100)+"%";
+  const next=STEPS.findIndex((s,i)=>!done.includes(i));
+  const title=document.getElementById("nowTitle"),text=document.getElementById("nowText"),link=document.getElementById("nowLink");
+  if(next===-1){
+    title.textContent="全部終わりました";
+    text.textContent="おつかれさまでした。出す前の最後の確認だけ、もう一度見てください。";
+    link.textContent="最後の確認を見る";link.href="../ai-tax-guide/#check";
+  }else{
+    title.textContent=(next+1)+". "+STEPS[next].t;
+    text.textContent=STEPS[next].d;
+    link.textContent=STEPS[next].go;link.href=STEPS[next].href;
+  }
+  document.querySelectorAll("#steps li").forEach((li,i)=>li.classList.toggle("done",done.includes(i)));
+}
+ol.addEventListener("change",e=>{
+  const i=Number(e.target.dataset.i);
+  if(e.target.checked){if(!done.includes(i))done.push(i)}else{done=done.filter(x=>x!==i)}
+  try{localStorage.setItem(KEY,JSON.stringify(done))}catch(err){}
+  refresh();
+});
+refresh();
+</script>
+</body>
+</html>
