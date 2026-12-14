@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スクロール吸着5案 | 案から案へ、ひたと止まる</title>
+<meta name="description" content="5案比較ボードを1ページ縦スクロールにしたとき、案から案へ移る吸着アニメーションのパターン5案。枠の中で実際にスクロールして試せます。">
+<link rel="canonical" href="https://yukitchy.github.io/booking-trends-board/scroll-snap-5/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="スクロール吸着5案">
+<meta property="og:description" content="案から案へ、ひたと止まる。実際にスクロールして試せる5パターン。">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/scroll-snap-5/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/scroll-snap-5/og-20261214.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffe45c'/%3E%3Crect x='14' y='10' width='36' height='18' rx='5' fill='%232563eb'/%3E%3Crect x='14' y='36' width='36' height='18' rx='5' fill='%2312275e'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:#2563eb}
+.wrap{display:flex;max-width:1280px;margin:0 auto}
+.side{width:230px;flex:0 0 230px;background:#ffe45c;position:sticky;top:0;height:100dvh;padding:28px 18px;display:flex;flex-direction:column;gap:10px}
+.side .ttl{font-weight:900;font-size:19px;color:#0b2a7a;line-height:1.4;margin-bottom:8px}
+.side a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px}
+.side a:first-of-type{background:#2563eb;color:#fff}
+.side a.on{outline:3px solid #0b2a7a;outline-offset:-3px}
+.side .sp{flex:1}
+main{flex:1;min-width:0;max-width:1080px;padding:40px 36px 90px}
+h1{font-weight:900;font-size:clamp(28px,5vw,50px);line-height:1.15;color:#0b2a7a;white-space:nowrap}
+h1 .mk{background:linear-gradient(transparent 58%,#ffe45c 58%)}
+.lead{margin-top:16px;font-size:16px;max-width:44em}
+.lead .mk{background:linear-gradient(transparent 62%,#ffe45c 62%);font-weight:800}
+.alert{margin-top:22px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 20px;font-size:15px}
+.alert b:first-child{color:#b91c1c}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:44px 0 14px}
+h2 .br{color:#d9a400}
+table{width:100%;border-collapse:collapse;background:#fff;border:2px solid #dbe6ff;border-radius:16px;overflow:hidden;font-size:14px}
+th{background:#2563eb;color:#fff;text-align:left;padding:10px 14px;font-weight:800}
+td{padding:10px 14px;border-top:1px solid #e6edff;vertical-align:top}
+td:first-child{font-weight:900;color:#0b2a7a;white-space:nowrap}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px}
+.pat{background:#fff;border:2px solid #dbe6ff;border-radius:22px;box-shadow:0 6px 0 #eaf0ff;padding:26px;margin-top:30px;scroll-margin-top:16px}
+.pat .head{display:flex;gap:18px;align-items:flex-start}
+.pat .num{font-family:ui-monospace,Menlo,monospace;font-weight:900;font-size:54px;line-height:1;color:#2563eb}
+.pat h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.3}
+.pat .tag{color:#8a6d00;font-weight:800;font-size:14px}
+.try{margin-top:8px;font-size:13px;font-weight:800;color:#2563eb}
+.demo{margin-top:16px;border:3px solid #12275e;border-radius:24px;overflow:hidden;background:#f4f7ff;position:relative}
+.demo .bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#12275e;color:#fff;font-size:12px;font-weight:800;transition:background .35s}
+.demo .bar .dots{margin-left:auto;display:flex;gap:6px}
+.demo .bar .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);display:block;transition:background .25s,transform .25s}
+.demo .bar .dots i.on{background:#ffe45c;transform:scale(1.35)}
+.demo .prog{height:6px;background:#dbe6ff}
+.demo .prog i{display:block;height:100%;width:20%;background:#2563eb;transition:width .3s ease}
+.scroller{height:min(62dvh,520px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.mini{scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:26px;gap:8px}
+.mini .mnum{font-family:ui-monospace,Menlo,monospace;font-weight:900;font-size:44px;line-height:1;color:#2563eb}
+.mini h4{font-size:22px;font-weight:900;color:#0b2a7a}
+.mini p{font-size:14px;max-width:30em}
+.mini .chip{align-self:flex-start;background:#ffe45c;font-weight:900;font-size:12px;border-radius:999px;padding:3px 12px}
+.mini:nth-child(odd){background:#fff}
+.mini:nth-child(even){background:#fff8d6}
+/* 1 strong */
+.p1 .scroller{scroll-snap-type:y mandatory}
+.p1 .mini{height:100%;scroll-snap-stop:always;border-bottom:6px solid #12275e}
+/* 2 soft */
+.p2 .scroller{scroll-snap-type:y proximity;padding:14px}
+.p2 .mini{height:84%;border:2px solid #dbe6ff;border-radius:18px;margin-bottom:14px;box-shadow:0 4px 0 #eaf0ff}
+/* 3 band */
+.p3 .scroller{scroll-snap-type:y mandatory}
+.p3 .mini{height:100%;scroll-snap-stop:always;border-top:10px solid #ffe45c}
+.p3 .mini:first-child{border-top:none}
+/* 4 progress */
+.p4 .scroller{scroll-snap-type:y mandatory}
+.p4 .mini{height:100%;scroll-snap-stop:always}
+.p4 .big{font-family:ui-monospace,Menlo,monospace;font-weight:900;font-size:64px;color:#0b2a7a;line-height:1}
+.p4 .big small{font-size:22px;color:#2563eb}
+/* 5 float */
+.p5 .scroller{scroll-snap-type:y proximity;padding:16px;perspective:900px}
+.p5 .mini{height:86%;border:2px solid #dbe6ff;border-radius:20px;margin-bottom:16px;will-change:transform,opacity;transform-origin:center}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.cell{background:#fffbe8;border-radius:14px;padding:14px 16px;font-size:14px}
+.cell b{display:block;color:#0b2a7a;margin-bottom:4px}
+.meter{margin-top:16px;font-size:13px;font-weight:800;color:#0b2a7a}
+.meter .bar2{height:10px;background:#e6edff;border-radius:999px;margin-top:6px;overflow:hidden}
+.meter .bar2 i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#0b2a7a);border-radius:999px}
+.pick{display:block;width:100%;margin-top:18px;background:#2563eb;color:#fff;border:none;border-radius:999px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+.pick:active,.pick.sel{background:#ffe45c;color:#12275e}
+.final{margin-top:44px;background:#2563eb;color:#fff;border-radius:22px;padding:28px}
+.final h2{color:#ffe45c;margin-top:0}
+.final p{font-size:15px}
+.rail{display:none}
+@media(max-width:820px){
+  .side{display:none}
+  main{padding:26px 16px 130px}
+  h1{font-size:clamp(21px,6.6vw,34px)}
+  .cells{grid-template-columns:1fr}
+  .pat{padding:20px 16px}
+  .pat .num{font-size:42px}
+  table .hide{display:none}
+  table{font-size:13px}
+  th,td{padding:9px 10px}
+  td:first-child{white-space:normal}
+  .rail a{font-size:11px}
+  .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,253,244,.94);border-top:2px solid #dbe6ff;backdrop-filter:blur(6px)}
+  .rail a{flex:1;text-align:center;text-decoration:none;background:#fff;border:2px solid #dbe6ff;border-radius:14px;padding:8px 2px;font-size:12px;font-weight:900;color:#12275e;line-height:1.3}
+  .rail a.on{border-color:#2563eb;background:#ffe45c}
+  .rail a span{display:block;font-family:ui-monospace,Menlo,monospace;font-size:16px;color:#2563eb}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .demo .prog i,.demo .bar{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="side">
+  <div class="ttl">スクロール<br>吸着5案</div>
+  <a href="#compare">まず比べる</a>
+  <a href="#p1">1 きっちり吸着</a>
+  <a href="#p2">2 やわらか吸着</a>
+  <a href="#p3">3 区切り帯</a>
+  <a href="#p4">4 進み具合連動</a>
+  <a href="#p5">5 浮き上がり</a>
+  <div class="sp"></div>
+  <a href="https://yukitchy.github.io/booking-trends-board/lesson-cockpit-5/">レッスンDBボード ↗</a>
+</nav>
+<main>
+  <h1>案から案へ、<span class="mk">ひたと止まる</span></h1>
+  <p class="lead">5案比較ボードを1ページ縦スクロールにしたとき、<span class="mk">案の区切りで気持ちよく止まる</span>動きの5パターンです。下の枠の中で実際に指でスクロールして、吸いつき方の違いを試してください。</p>
+  <div class="alert"><b>試し方。</b> 各パターンの青い枠の中を上下にスクロールしてください。枠の中には見本の案カードが5枚入っています。強く弾く、ゆっくり引く、途中で指を離す、の3つで違いが出ます。</div>
+
+  <h2 id="compare"><span class="br">＼</span> まず比べる <span class="br">／</span></h2>
+  <table>
+    <tr><th>パターン</th><th>止まり方</th><th class="hide">向く場面</th><th>総合</th></tr>
+    <tr><td>1 きっちり吸着<span class="rec">推奨</span></td><td>必ず案の頭で止まる</td><td class="hide">1案ずつじっくり見る</td><td>92</td></tr>
+    <tr><td>2 やわらか吸着</td><td>近づいたら寄る</td><td class="hide">流し読みもしたい</td><td>86</td></tr>
+    <tr><td>3 区切り帯</td><td>止まる＋帯の色が変わる</td><td class="hide">区切りを目で追いたい</td><td>84</td></tr>
+    <tr><td>4 進み具合連動</td><td>止まる＋バーと番号が動く</td><td class="hide">今どこか分かる</td><td>88</td></tr>
+    <tr><td>5 浮き上がり</td><td>中央の案が浮いて大きくなる</td><td class="hide">見た目の楽しさ優先</td><td>80</td></tr>
+  </table>
+
+  <section class="pat p1" id="p1">
+    <div class="head"><div class="num">01</div><div>
+      <h3>きっちり吸着</h3>
+      <div class="tag">必ず案の頭で止まる、一番「ひた」っとする形</div>
+      <div class="try">▼ 枠の中を弾いてスクロール</div>
+    </div></div>
+    <div class="demo"><div class="bar">案カード見本<span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="scroller" data-dots></div></div>
+    <div class="cells">
+      <div class="cell"><b>いいところ</b>どこで止まっても案の頭に揃うので、区切りが一番分かりやすい。勢いよく弾いても1案ずつ進む。</div>
+      <div class="cell"><b>気をつける点</b>案カードが画面より長いと、途中で止まれず読みにくい。カードを1画面に収める設計が前提。</div>
+    </div>
+    <div class="meter">吸いつきの気持ちよさ 92<div class="bar2"><i style="width:92%"></i></div></div>
+    <button class="pick" type="button">1 これにする</button>
+  </section>
+
+  <section class="pat p2" id="p2">
+    <div class="head"><div class="num">02</div><div>
+      <h3>やわらか吸着</h3>
+      <div class="tag">次の案が少し見えて、近づいたらそっと寄る</div>
+      <div class="try">▼ 枠の中をゆっくり引いて、途中で離す</div>
+    </div></div>
+    <div class="demo"><div class="bar">案カード見本<span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="scroller" data-dots></div></div>
+    <div class="cells">
+      <div class="cell"><b>いいところ</b>次の案の頭が見えるので「下に続く」ことが伝わる。長いカードでも途中で止まれる。</div>
+      <div class="cell"><b>気をつける点</b>止まる位置が少し曖昧で、区切りの分かりやすさは案1に劣る。</div>
+    </div>
+    <div class="meter">吸いつきの気持ちよさ 86<div class="bar2"><i style="width:86%"></i></div></div>
+    <button class="pick" type="button">2 これにする</button>
+  </section>
+
+  <section class="pat p3" id="p3">
+    <div class="head"><div class="num">03</div><div>
+      <h3>区切り帯</h3>
+      <div class="tag">案が切り替わると上の帯の色と番号が変わる</div>
+      <div class="try">▼ 枠の中をスクロールして上の帯を見る</div>
+    </div></div>
+    <div class="demo"><div class="bar" data-band>案 1 / 5<span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="scroller" data-dots data-band-target></div></div>
+    <div class="cells">
+      <div class="cell"><b>いいところ</b>色が変わるので、目を離していても「次の案に入った」ことが分かる。区切りの黄色い太線も目印になる。</div>
+      <div class="cell"><b>気をつける点</b>色の変化が派手すぎると本文の邪魔になる。青と黄の範囲で抑えるのが前提。</div>
+    </div>
+    <div class="meter">吸いつきの気持ちよさ 84<div class="bar2"><i style="width:84%"></i></div></div>
+    <button class="pick" type="button">3 これにする</button>
+  </section>
+
+  <section class="pat p4" id="p4">
+    <div class="head"><div class="num">04</div><div>
+      <h3>進み具合連動</h3>
+      <div class="tag">止まるたびにバーが伸びて大きな番号が切り替わる</div>
+      <div class="try">▼ 枠の中をスクロールしてバーと番号を見る</div>
+    </div></div>
+    <div class="demo" id="p4demo"><div class="bar">案カード見本<span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="prog"><i data-prog></i></div>
+    <div class="scroller" data-dots data-prog-target></div></div>
+    <div class="cells">
+      <div class="cell"><b>いいところ</b>「5案のうち今3つ目」が一目で分かる。最後まで見た感覚が残る。</div>
+      <div class="cell"><b>気をつける点</b>バーや番号の置き場所が増えるので、画面が少し賑やかになる。</div>
+    </div>
+    <div class="meter">吸いつきの気持ちよさ 88<div class="bar2"><i style="width:88%"></i></div></div>
+    <button class="pick" type="button">4 これにする</button>
+  </section>
+
+  <section class="pat p5" id="p5">
+    <div class="head"><div class="num">05</div><div>
+      <h3>浮き上がり</h3>
+      <div class="tag">中央に来た案が浮いて大きくなり、次が下から来る</div>
+      <div class="try">▼ 枠の中をゆっくりスクロール</div>
+    </div></div>
+    <div class="demo"><div class="bar">案カード見本<span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="scroller" data-dots data-float></div></div>
+    <div class="cells">
+      <div class="cell"><b>いいところ</b>一番楽しい動き。中央の案に自然と目が行くので、主役がはっきりする。</div>
+      <div class="cell"><b>気をつける点</b>文字が動くので、読みながらスクロールすると少し疲れる。弱めの効かせ方が前提。</div>
+    </div>
+    <div class="meter">吸いつきの気持ちよさ 80<div class="bar2"><i style="width:80%"></i></div></div>
+    <button class="pick" type="button">5 これにする</button>
+  </section>
+
+  <div class="final">
+    <h2>推奨は案1、次点で案4</h2>
+    <p>区切りの分かりやすさは案1「きっちり吸着」が一番です。案カードが1画面に収まる作りならこれで決まりです。長いカードが混ざる場合は、案2「やわらか吸着」か、案1に案4の進み具合バーを足す組み合わせが安全です。番号で選んでください。</p>
+  </div>
+</main>
+</div>
+
+<nav class="rail">
+  <a href="#p1"><span>1</span>きっちり</a>
+  <a href="#p2"><span>2</span>やわらか</a>
+  <a href="#p3"><span>3</span>区切り帯</a>
+  <a href="#p4demo"><span>4</span>進み具合</a>
+  <a href="#p5"><span>5</span>浮き上がり</a>
+</nav>
+
+<script>
+var plans=[
+ ["01","司令塔型","今日のレッスンと要対応を一画面に。朝に開いて段取りが決まる形。","推奨"],
+ ["02","生徒カルテ型","生徒中心に目的と宿題と次回を並べる形。",""],
+ ["03","成長グラフ型","伸びと間違いの傾向を集計で見せる形。",""],
+ ["04","復習工場型","メモからクイズと単語リストを作る形。",""],
+ ["05","アニメ図鑑型","作品タイル別に生徒とレッスンが並ぶ形。",""]
+];
+document.querySelectorAll(".scroller").forEach(function(sc){
+  var big=sc.hasAttribute("data-prog-target");
+  plans.forEach(function(p,i){
+    var d=document.createElement("div");
+    d.className="mini";
+    d.innerHTML=(big?'<div class="big">'+(i+1)+'<small> / 5</small></div>':'<div class="mnum">'+p[0]+'</div>')
+      +"<h4>"+p[1]+"</h4><p>"+p[2]+"</p>"
+      +(p[3]?'<span class="chip">'+p[3]+"</span>":"")
+      +'<p style="color:#2563eb;font-weight:800;font-size:12px">'+(i<4?"↓ 次の案へスクロール":"最後の案です")+"</p>";
+    sc.appendChild(d);
+  });
+});
+var bandColors=["#12275e","#2563eb","#8a6d00","#0b2a7a","#b8860b"];
+document.querySelectorAll(".scroller").forEach(function(sc){
+  var demo=sc.closest(".demo");
+  var dots=demo.querySelectorAll(".dots i");
+  var band=demo.querySelector("[data-band]");
+  var prog=demo.querySelector("[data-prog]");
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var cards=sc.children, center=sc.scrollTop+sc.clientHeight/2, best=0, bestDist=1e9;
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i].offsetTop+cards[i].offsetHeight/2;
+      var dist=Math.abs(c-center);
+      if(dist<bestDist){bestDist=dist;best=i;}
+      if(sc.hasAttribute("data-float")){
+        var t=Math.min(1,dist/sc.clientHeight);
+        var s=1-t*0.09, y=t*14;
+        cards[i].style.transform="scale("+s+") translateY("+y+"px)";
+        cards[i].style.opacity=String(1-t*0.45);
+        cards[i].style.boxShadow="0 "+(14-t*10)+"px 0 #eaf0ff";
+      }
+    }
+    dots.forEach(function(d,i){d.classList.toggle("on",i===best);});
+    if(band){band.firstChild.textContent="案 "+(best+1)+" / 5";band.style.background=bandColors[best];}
+    if(prog){prog.style.width=((best+1)/5*100)+"%";}
+  }
+  sc.addEventListener("scroll",function(){
+    if(!ticking){ticking=true;requestAnimationFrame(update);}
+  },{passive:true});
+  update();
+});
+document.querySelectorAll(".pick").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".pick").forEach(function(x){x.classList.remove("sel");});
+    b.classList.add("sel");
+  });
+});
+var railLinks=document.querySelectorAll(".rail a,.side a[href^='#p']");
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      railLinks.forEach(function(a){
+        a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id||(e.target.id==="p4demo"&&a.getAttribute("href")==="#p4demo"));
+      });
+    }
+  });
+},{rootMargin:"-40% 0px -50% 0px"});
+["p1","p2","p3","p4demo","p5"].forEach(function(id){
+  var el=document.getElementById(id); if(el) io.observe(el);
+});
+</script>
+</body>
+</html>
