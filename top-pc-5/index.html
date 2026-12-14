@@ -1,0 +1,237 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>トップページ PC版 5案</title>
+<meta name="description" content="animesenseijp.com トップページのPC版を5通りに組み直した見比べボード。スマホは今のまま、PC幅だけ切り替わる触れる試作つき。">
+<meta property="og:title" content="トップページ PC版 5案">
+<meta property="og:description" content="予約カード追従・先生の顔で始める・授業ノート3枚並べ・2列に詰めて短く・左見出し＋目次バー。PC幅の実画面で見比べる。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/top-pc-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/top-pc-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>頂</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{max-width:100%;overflow-x:clip}
+.kicker{scroll-margin-top:34px}
+#now,#compare{scroll-margin-top:16px}
+.final{scroll-margin-top:16px}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px;white-space:nowrap}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;white-space:nowrap}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.try{display:block;margin-top:14px;text-align:center;background:#ffe45c;color:#12275e;font-weight:900;text-decoration:none;border:2px solid #12275e;border-radius:999px;padding:13px 14px;font-size:15px;line-height:1.4}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0;white-space:normal}.final p{font-size:15.5px;overflow-wrap:anywhere}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+
+
+.mock{display:block;padding:16px}
+.shot{height:620px;overflow:auto;border-radius:12px;background:#fff;box-shadow:0 4px 0 #dbe6ff;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.shot img{display:block;width:100%;height:auto}
+.shot-cap{font-size:12.5px;color:#5b6b93;margin-top:8px}
+.try{max-width:none}
+.mock .full{display:inline-block;margin-top:10px;font-weight:800;font-size:13.5px;color:#2563eb;text-decoration:none;border-bottom:2px solid #ffe45c}
+.flow{margin-top:12px}
+.flow .fl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px;scroll-margin-top:16px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{padding:10px}
+ .flow .fl{grid-template-columns:1fr}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 20%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+@media(max-width:820px){.shot{height:440px}}
+.shot.mid{height:auto;margin-top:14px}.now .shot{height:420px}</style>
+<body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 予約カード追従</a><a href="#p2">2 先生の顔で始める</a><a href="#p3">3 授業ノート3枚並べ</a><a href="#p4">4 2列に詰めて短く</a><a href="#p5">5 左見出し＋目次バー</a>
+<div class="sp"></div>
+<a href="https://www.animesenseijp.com/" target="_blank" rel="noopener">今のトップ ↗</a>
+</aside>
+<main><div class="col">
+<div class="kicker">トップページ ＼ PC版 ／</div>
+<h1>トップのPC版を<span class="hl">5案</span></h1>
+<p class="lead">animesenseijp.com のトップは、スマホ用の1列をそのまま広げた形で、PCだと<b>本文が980pxの細い帯に収まって左右が大きく空く</b>。一画面目の背景も「Akiba Online Tour」の文字入り横長写真を白で薄めたもので、PCの大画面だと粗く見える。そこを、文言・値段・リンクは今のまま、<b>置き方だけ</b>5通りに組み直した。</p>
+<div class="alert"><b>前提。</b>5案ともPC幅1000px以上だけ切り替わり、スマホ表示は今の本番と同じ（スマホは満足とのことなので触っていない）。PC共通で本文の幅を980→1200pxに広げてある。唯一の例外として、本番は320px幅でヘッダーとフッターの公式リンク列が33pxはみ出していたので、試作では359px以下だけ文字間を詰めて、はみ出しゼロにしてある（390pxは本番のまま）。今の縦の長さは約5,370px。</div>
+<div class="plan now"><div class="hd"><div class="num">00</div><div class="tx"><h3>今のPC版</h3><p class="tag">比べる基準。PC幅1440pxの本番そのまま</p></div></div>
+<div class="mock"><div class="shot"><img src="img/p0-full-20261215.jpg" alt="今のトップページ（PC幅1440pxの実画面）" loading="lazy"></div><p class="shot-cap">枠の中をスクロールして見られる。</p></div></div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">予約しやすさ＝読んでいる途中で体験レッスンを予約するまでの近さ。シュッと感＝線・余白・そろい方が整って見えるか。中身の見せ方＝授業ノートや先生など売りが伝わるか。縦の長さ＝PC幅1440pxでのページ全体の長さ。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:19%"><col style="width:33%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:8%"></colgroup>
+<tr><th>案</th><th>組み方</th><th>予約しやすさ</th><th>シュッと感</th><th>中身の見せ方</th><th>縦の長さ</th><th>総合</th></tr>
+<tr><td>1 予約カード追従<span class="rec">推奨</span></td><td>予約カードを右に止め、どこまで読んでもその場で予約できる</td><td>90</td><td>84</td><td>80</td><td>約5,560px</td><td><b>88</b></td></tr><tr><td>2 先生の顔で始める</td><td>粗い横長写真の背景をやめ、白地に先生の顔と大見出し。数字は見出しの下に1行</td><td>76</td><td>92</td><td>90</td><td>約5,580px</td><td><b>86</b></td></tr><tr><td>3 授業ノート3枚並べ</td><td>レベル切り替えをやめ、初級・中級・上級のノートを横に3枚並べて一目で見せる</td><td>80</td><td>86</td><td>78</td><td>約5,560px</td><td><b>84</b></td></tr><tr><td>4 2列に詰めて短く</td><td>横の空きを使い、先生×質問・最後の予約×ツアーを左右に並べてページを短く</td><td>84</td><td>82</td><td>74</td><td>約4,650px</td><td><b>85</b></td></tr><tr><td>5 左見出し＋目次バー</td><td>見出しを左の列に、中身を右の列に。上に目次バーを止めて、どこへでも一発で飛べる</td><td>86</td><td>90</td><td>76</td><td>約5,220px</td><td><b>87</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア"><div class="sb"><span>1 予約カード追従</span><span class="tr"><i style="width:88%"></i></span><span class="v">88</span></div><div class="sb"><span>5 左見出し＋目次バー</span><span class="tr"><i style="width:87%"></i></span><span class="v">87</span></div><div class="sb"><span>2 先生の顔で始める</span><span class="tr"><i style="width:86%"></i></span><span class="v">86</span></div><div class="sb"><span>4 2列に詰めて短く</span><span class="tr"><i style="width:85%"></i></span><span class="v">85</span></div><div class="sb"><span>3 授業ノート3枚並べ</span><span class="tr"><i style="width:84%"></i></span><span class="v">84</span></div></div>
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>予約カード追従<span class="rec">推奨</span></h3><p class="tag">予約カードを右に止め、どこまで読んでもその場で予約できる</p></div></div>
+<div class="mock">
+<div class="shot"><img src="img/p1-full-20261215.jpg" alt="PC案1 予約カード追従：トップページ全体（PC幅1440pxの実画面）" loading="lazy"></div>
+<p class="shot-cap">PC幅1440pxの実画面（ページ全体）。枠の中をスクロールして見られる。</p>
+<div class="shot mid"><img src="img/p1-mid-20261215.jpg" alt="PC案1 予約カード追従：スクロール途中の画面（レビューを読んでいる時も右に予約カード）" loading="lazy"></div><p class="shot-cap">スクロール途中の画面（レビューを読んでいる時も右に予約カード）</p><a class="try" href="p1/" target="_blank" rel="noopener">PC案1を触れる版で開く（PCで） ↗</a>
+<div class="flow"><span class="lbl">組み方</span><div class="fl"><div><i>1</i><span>本文を左の列に寄せ、右380pxに「Book a lesson」のカードを止める（スクロールしても動かない）</span></div><div><i>2</i><span>ヒーローは文字だけの1列に。見出しを1行目「Study Japanese with」まで広げる</span></div><div><i>3</i><span>下に出てくる予約バー（Trial lesson · Book →）はPCでは出さない（カードが常に見えるので重複）</span></div><div><i>4</i><span>フッターまで来たらカードを消し、フッターに重ならない</span></div></div></div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>読みながら「よし、試してみよう」と思った瞬間に、時間帯と値段とボタンが目の前にある。予約に一番近い</li><li>PCの右側の大きな空きを、いちばん大事な予約に使える</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>本文の幅が約710pxになり、レビューや先生紹介は少し縦に伸びる</li><li>授業ノートのサンプルが左の列に収まる分、小さめになる</li></ul></div>
+</div>
+<div class="meter">予約しやすさ<div class="bar"><i style="width:90%"></i></div>シュッと感<div class="bar"><i style="width:84%"></i></div></div>
+<button class="pick" data-pick="トップページのPC版は 1 予約カード追従 にして">1 これにする</button>
+</section><section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>先生の顔で始める</h3><p class="tag">粗い横長写真の背景をやめ、白地に先生の顔と大見出し。数字は見出しの下に1行</p></div></div>
+<div class="mock">
+<div class="shot"><img src="img/p2-full-20261215.jpg" alt="PC案2 先生の顔で始める：トップページ全体（PC幅1440pxの実画面）" loading="lazy"></div>
+<p class="shot-cap">PC幅1440pxの実画面（ページ全体）。枠の中をスクロールして見られる。</p>
+<a class="try" href="p2/" target="_blank" rel="noopener">PC案2を触れる版で開く（PCで） ↗</a>
+<div class="flow"><span class="lbl">組み方</span><div class="fl"><div><i>1</i><span>今の背景（Akiba Online Tour の文字入り横長写真を白で薄めたもの）を外して白地に</span></div><div><i>2</i><span>見出しの上に先生の丸い顔写真＋「Yuuki · Tokyo / Native Japanese teacher · 1,500+ anime watched」</span></div><div><i>3</i><span>見出しを68pxに大きく、数字の4つの箱は線で区切った1行に</span></div><div><i>4</i><span>各セクションの見出しも38pxに上げ、上下の余白を広く</span></div></div></div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>一画面目で「誰に習うか」が顔でわかる。PCで粗く見えていた背景写真がなくなり、いちばん垢抜ける</li><li>数字の箱がなくなり、ヒーローがすっきり</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>予約しやすさは今と同じ（カードはヒーローの右だけ）</li><li>本番に入れるなら、もっと大きい先生の写真（今は460px角）を1枚用意したい</li></ul></div>
+</div>
+<div class="meter">予約しやすさ<div class="bar"><i style="width:76%"></i></div>シュッと感<div class="bar"><i style="width:92%"></i></div></div>
+<button class="pick" data-pick="トップページのPC版は 2 先生の顔で始める にして">2 これにする</button>
+</section><section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>授業ノート3枚並べ</h3><p class="tag">レベル切り替えをやめ、初級・中級・上級のノートを横に3枚並べて一目で見せる</p></div></div>
+<div class="mock">
+<div class="shot"><img src="img/p3-full-20261215.jpg" alt="PC案3 授業ノート3枚並べ：トップページ全体（PC幅1440pxの実画面）" loading="lazy"></div>
+<p class="shot-cap">PC幅1440pxの実画面（ページ全体）。枠の中をスクロールして見られる。</p>
+<a class="try" href="p3/" target="_blank" rel="noopener">PC案3を触れる版で開く（PCで） ↗</a>
+<div class="flow"><span class="lbl">組み方</span><div class="fl"><div><i>1</i><span>「You leave with notes」の見出しを左、説明文を右の横並びに</span></div><div><i>2</i><span>下に授業ノートを横いっぱいに置き、Emma（N5）・Alex（N4–N3）・Daniel（N2+）の3人分を3列で同時に見せる</span></div><div><i>3</i><span>各列の頭に赤のレベル帯（濃さで初級→上級）を付け、帯はノート内のスクロールでも止まる</span></div><div><i>4</i><span>レベルの切り替えボタンはPCでは出さない</span></div></div></div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>このページいちばんの売り（毎回もらえるノート）が、押さなくても3人分見える。「自分のレベルでもいける」が伝わる</li><li>横の空きを一番中身の濃いところに使える</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>ノート1枚の幅が約370pxで、文字はやや詰まる</li><li>ヒーローや他の部分は今とほぼ同じ（幅1200pxに広がるだけ）</li></ul></div>
+</div>
+<div class="meter">予約しやすさ<div class="bar"><i style="width:80%"></i></div>シュッと感<div class="bar"><i style="width:86%"></i></div></div>
+<button class="pick" data-pick="トップページのPC版は 3 授業ノート3枚並べ にして">3 これにする</button>
+</section><section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>2列に詰めて短く</h3><p class="tag">横の空きを使い、先生×質問・最後の予約×ツアーを左右に並べてページを短く</p></div></div>
+<div class="mock">
+<div class="shot"><img src="img/p4-full-20261215.jpg" alt="PC案4 2列に詰めて短く：トップページ全体（PC幅1440pxの実画面）" loading="lazy"></div>
+<p class="shot-cap">PC幅1440pxの実画面（ページ全体）。枠の中をスクロールして見られる。</p>
+<a class="try" href="p4/" target="_blank" rel="noopener">PC案4を触れる版で開く（PCで） ↗</a>
+<div class="flow"><span class="lbl">組み方</span><div class="fl"><div><i>1</i><span>「先生紹介」と「よくある質問」を左右に並べる</span></div><div><i>2</i><span>「Ready when you are（予約）」を赤の箱にして、右に「Coming to Tokyo?（ツアー）」を並べる</span></div><div><i>3</i><span>読みものの本棚（N5〜N1の表紙）を説明文の右に</span></div><div><i>4</i><span>レビュー4つを横一列に</span></div></div></div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>5案でいちばん短い（今の約5,370px→約4,650px）。スクロールが少なく最後の予約まで早く着く</li><li>最後の予約ボタンが赤い箱で目立つ</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>左右に並ぶぶん、1か所あたりの文字は小さく詰まって見える</li><li>先生紹介が長く、右の質問の下が空く</li></ul></div>
+</div>
+<div class="meter">予約しやすさ<div class="bar"><i style="width:84%"></i></div>シュッと感<div class="bar"><i style="width:82%"></i></div></div>
+<button class="pick" data-pick="トップページのPC版は 4 2列に詰めて短く にして">4 これにする</button>
+</section><section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>左見出し＋目次バー</h3><p class="tag">見出しを左の列に、中身を右の列に。上に目次バーを止めて、どこへでも一発で飛べる</p></div></div>
+<div class="mock">
+<div class="shot"><img src="img/p5-full-20261215.jpg" alt="PC案5 左見出し＋目次バー：トップページ全体（PC幅1440pxの実画面）" loading="lazy"></div>
+<p class="shot-cap">PC幅1440pxの実画面（ページ全体）。枠の中をスクロールして見られる。</p>
+<div class="shot mid"><img src="img/p5-mid-20261215.jpg" alt="PC案5 左見出し＋目次バー：スクロール途中の画面（目次バーと左の見出しが止まっている）" loading="lazy"></div><p class="shot-cap">スクロール途中の画面（目次バーと左の見出しが止まっている）</p><a class="try" href="p5/" target="_blank" rel="noopener">PC案5を触れる版で開く（PCで） ↗</a>
+<div class="flow"><span class="lbl">組み方</span><div class="fl"><div><i>1</i><span>ヘッダーの下に目次バー（Lessons / Notes / Stories / Reviews / Teacher / FAQ ＋ 右端に赤の「Book a trial · $13」）を止める</span></div><div><i>2</i><span>各セクションは見出しと説明を左330pxに、中身を右に。左の見出しはスクロールしても止まる</span></div><div><i>3</i><span>授業の3つの特長は横長の1行カードに</span></div><div><i>4</i><span>先生の写真を大きく（230px）</span></div></div></div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>見出しの線が左にそろい、雑誌のようにシュッと整う。目次で迷わない</li><li>目次バーの右端に予約ボタンがずっと見えている</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>ヘッダーと目次バーで上が2段になる</li><li>見出しが細い列に入るので、長い見出しは2〜3行に折れる</li></ul></div>
+</div>
+<div class="meter">予約しやすさ<div class="bar"><i style="width:86%"></i></div>シュッと感<div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" data-pick="トップページのPC版は 5 左見出し＋目次バー にして">5 これにする</button>
+</section>
+<div class="final">
+<h2>推奨は案1「予約カード追従」</h2>
+<p>トップの役目は体験レッスン（$13）の予約。案1は、PCで大きく余っている右側に予約カードを止めるので、レビューを読んでいる時も、ノートを見ている時も、時間帯・値段・ボタンがずっと目の前にある。いま下から出てくる予約バーも要らなくなる。見た目の垢抜けを一番に取るなら案2（一画面目は案2、下は案1、という組み合わせもできる）、授業ノートを売りにしたいなら案3、短さなら案4、整った雑誌っぽさなら案5。選んだら、その組み方を本番のトップ（Astro）へ入れる前に、もう一度PCで見てもらう。番号を選んでコピーしてチャットに貼ってやぁん。</p>
+</div>
+<footer>トップページ PC版 5案 ／ 2026-12-15 ／ 画像は各試作をPC幅1440pxで開いた実画面 ／ 試作の生成：tools/top_pc_5.py</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ">
+<button type="button" data-plan="p1" class="on"><img src="img/thumb-p1-20261215.jpg" alt=""><span>1予約カード追従</span></button><button type="button" data-plan="p2"><img src="img/thumb-p2-20261215.jpg" alt=""><span>2先生の顔で始める</span></button><button type="button" data-plan="p3"><img src="img/thumb-p3-20261215.jpg" alt=""><span>3授業ノート3枚並べ</span></button><button type="button" data-plan="p4"><img src="img/thumb-p4-20261215.jpg" alt=""><span>42列に詰めて短く</span></button><button type="button" data-plan="p5"><img src="img/thumb-p5-20261215.jpg" alt=""><span>5左見出し＋目次バー</span></button>
+</nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
