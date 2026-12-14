@@ -2,12 +2,14 @@
 <title>仕分けナビ</title>
 <meta property="og:title" content="仕分けナビ">
 <meta property="og:description" content="推測文と選択肢で30件ずつ仕分ける">
-<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/freee-shiwake/og-shiwake-navi.jpg">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/freee-shiwake/og-shiwake-navi-v2.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/freee-shiwake/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:#fffdf4;color:#12275e}
 .wrap{max-width:960px;margin:0 auto;padding:20px 16px 110px}
-h1{font-size:clamp(26px,5vw,44px);font-weight:900;color:#0b2a7a;margin:8px 0;white-space:nowrap}
+h1{margin:8px 0}.logo{display:block;width:min(430px,86vw);height:auto}
 h1 mark{background:linear-gradient(transparent 58%,#ffe45c 58%)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .stat{background:#fff8d6;border:1px solid #f2d24b;border-radius:14px;padding:10px;text-align:center}
@@ -25,7 +27,7 @@ input{width:100%;padding:14px;border:1px solid #dbe6ff;border-radius:14px;font-s
 .bottom button.primary{background:#2563eb;color:#fff}
 @media(max-width:820px){.opts{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}h1{font-size:24px}}
 </style></head><body><div class="wrap">
-<h1><mark>仕分け</mark>ナビ</h1>
+<h1><img class="logo" src="logo-shiwake-navi.png" alt="仕分けナビ"></h1>
 <p>推測文を読んで、合っていればタップ。違えば自由入力・音声入力で教えてください。</p>
 <div class="stats"><div class="stat"><span>進捗</span><b id="prog">1/30</b></div><div class="stat"><span>判断済み</span><b id="done">0</b></div><div class="stat"><span>保留</span><b id="hold">0</b></div></div>
 <div class="card" id="card"></div>
