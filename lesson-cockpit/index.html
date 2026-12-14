@@ -19,7 +19,12 @@ aside{width:232px;flex:0 0 232px;background:var(--yellow);padding:24px 16px;posi
 .logo{font-weight:900;color:var(--deep);font-size:19px;line-height:1.35;padding:2px 6px 10px}
 .logo small{display:block;font-size:12px;color:#8a6d00;font-weight:800;margin-top:3px}
 aside .navbtn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;color:var(--navy);border:0;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14.5px;text-align:left}
-aside .navbtn i{font-style:normal;font-size:17px;line-height:1;width:20px;text-align:center;flex:0 0 20px}
+/* 手描きSVGアイコン（線＝文字色、.a＝アクセント面。選択中だけ黄色が入る） */
+.ico{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ico .a{fill:#fff}
+.on .ico .a{fill:var(--yellow)}
+aside .navbtn .ico{width:22px;height:22px;flex:0 0 22px}
+aside .navbtn.on .ico .a{stroke:#fff}
 aside .navbtn.on{background:var(--blue);color:#fff}
 aside .sp{flex:1}
 aside a.ext{display:block;background:#fff;color:var(--navy);text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:13.5px;text-align:center}
@@ -163,7 +168,7 @@ tr:nth-child(even) td{background:#f8faff}
 @media(max-width:860px){
 :root{--hh:33px;--midh:30px;--gutter:34px}
 aside{display:none}
-main{padding:0 14px calc(104px + env(safe-area-inset-bottom))}
+main{padding:0 14px calc(96px + env(safe-area-inset-bottom))}
 .appbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;margin:0 -14px 18px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:15}
 .appbar b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appbar span{background:var(--yellow);color:var(--navy);font-size:11px;font-weight:900;border-radius:999px;padding:2px 10px;flex:0 0 auto}
@@ -190,19 +195,21 @@ table{font-size:12px}
 th,td{padding:8px 6px}
 .note-date{flex-basis:44px}
 .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:2px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-.tabbar .tab{flex:1 1 0;min-width:0;border:0;background:none;color:var(--mut);font-weight:800;font-size:11px;padding:6px 0 4px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.tabbar .tab i{font-style:normal;font-size:19px;line-height:1}
+.tabbar .tab{flex:1 1 0;min-width:0;border:0;background:none;color:#7d8bb0;height:52px;margin:0 3px;border-radius:16px;display:flex;align-items:center;justify-content:center;transition:background .18s,color .18s}
+.tabbar .tab .ico{width:30px;height:30px;transition:transform .18s}
 .tabbar .tab.on{color:var(--blue);background:#eaf0ff}
+.tabbar .tab.on .ico{transform:translateY(-1px) scale(1.06);stroke-width:2.1}
+.tabbar .tab:active .ico{transform:scale(.92)}
 }
 </style></head><body>
 <div class="wrap">
 <aside>
 <div class="logo">レッスンDB<br>コックピット<small>王道タブ型ウェブアプリ</small></div>
-<button class="navbtn on" data-tab="home"><i>⌂</i>ホーム</button>
-<button class="navbtn" data-tab="calendar"><i>▦</i>カレンダー</button>
-<button class="navbtn" data-tab="students"><i>◎</i>生徒</button>
-<button class="navbtn" data-tab="notes"><i>✎</i>ノート</button>
-<button class="navbtn" data-tab="db"><i>▤</i>DB</button>
+<button class="navbtn on" data-tab="home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.6 12 4l9 7.6"/><path d="M15.6 6.9V4.6h2.4v4.3"/><path d="M5.6 9.9V20h12.8V9.9"/><path class="a" d="M10 20v-5.2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20"/></svg>ホーム</button>
+<button class="navbtn" data-tab="calendar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2.6"/><path d="M3.4 9.8h17.2M8 2.9v4.2M16 2.9v4.2"/><g fill="currentColor" stroke="none"><circle cx="7.9" cy="13.4" r="1.15"/><circle cx="12" cy="13.4" r="1.15"/><circle cx="16.1" cy="13.4" r="1.15"/><circle cx="7.9" cy="17.2" r="1.15"/><circle cx="12" cy="17.2" r="1.15"/></g><rect class="a" x="14.2" y="15.3" width="3.8" height="3.8" rx=".9" stroke-width="1.6"/></svg>カレンダー</button>
+<button class="navbtn" data-tab="students"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 2.9 20.6 6.2 12 9.5 3.4 6.2Z"/><path d="M19.4 6.7v4.1"/><circle cx="19.4" cy="11.6" r=".6" fill="currentColor"/><path d="M8.3 8.3v1.1a3.7 3.7 0 0 0 7.4 0V8.3"/><path d="M5.4 21.2c0-3.6 2.9-5.6 6.6-5.6s6.6 2 6.6 5.6"/></svg>生徒</button>
+<button class="navbtn" data-tab="notes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.2" width="12.6" height="17.6" rx="2"/><path d="M3.4 7.4h3.4M3.4 12h3.4M3.4 16.6h3.4M9.4 7.8h5.2M9.4 11.2h3.6"/><path class="a" d="M19.3 9.6a1.4 1.4 0 0 1 2 2l-7.4 7.4-3 .9.9-3Z"/><path d="M17.8 11.1l2 2"/></svg>ノート</button>
+<button class="navbtn" data-tab="db"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse class="a" cx="12" cy="5.9" rx="7.5" ry="2.8"/><path d="M4.5 5.9v12.2c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V5.9"/><path d="M4.5 10c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8M4.5 14.1c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></svg>DB</button>
 <div class="sp"></div>
 <p class="sample-note">名前と数字は仮名・見本データ。実名の本体はmini限定側に置く。</p>
 <a class="ext" href="https://lessons.animesenseijp.com/">今のダッシュボード ↗</a>
@@ -365,11 +372,11 @@ th,td{padding:8px 6px}
 </div></main></div>
 
 <nav class="tabbar" aria-label="画面切り替え">
-<button class="tab on" data-tab="home"><i>⌂</i>ホーム</button>
-<button class="tab" data-tab="calendar"><i>▦</i>カレンダー</button>
-<button class="tab" data-tab="students"><i>◎</i>生徒</button>
-<button class="tab" data-tab="notes"><i>✎</i>ノート</button>
-<button class="tab" data-tab="db"><i>▤</i>DB</button>
+<button class="tab on" data-tab="home" aria-label="ホーム" title="ホーム"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.6 12 4l9 7.6"/><path d="M15.6 6.9V4.6h2.4v4.3"/><path d="M5.6 9.9V20h12.8V9.9"/><path class="a" d="M10 20v-5.2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20"/></svg></button>
+<button class="tab" data-tab="calendar" aria-label="カレンダー" title="カレンダー"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2.6"/><path d="M3.4 9.8h17.2M8 2.9v4.2M16 2.9v4.2"/><g fill="currentColor" stroke="none"><circle cx="7.9" cy="13.4" r="1.15"/><circle cx="12" cy="13.4" r="1.15"/><circle cx="16.1" cy="13.4" r="1.15"/><circle cx="7.9" cy="17.2" r="1.15"/><circle cx="12" cy="17.2" r="1.15"/></g><rect class="a" x="14.2" y="15.3" width="3.8" height="3.8" rx=".9" stroke-width="1.6"/></svg></button>
+<button class="tab" data-tab="students" aria-label="生徒" title="生徒"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 2.9 20.6 6.2 12 9.5 3.4 6.2Z"/><path d="M19.4 6.7v4.1"/><circle cx="19.4" cy="11.6" r=".6" fill="currentColor"/><path d="M8.3 8.3v1.1a3.7 3.7 0 0 0 7.4 0V8.3"/><path d="M5.4 21.2c0-3.6 2.9-5.6 6.6-5.6s6.6 2 6.6 5.6"/></svg></button>
+<button class="tab" data-tab="notes" aria-label="ノート" title="ノート"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.2" width="12.6" height="17.6" rx="2"/><path d="M3.4 7.4h3.4M3.4 12h3.4M3.4 16.6h3.4M9.4 7.8h5.2M9.4 11.2h3.6"/><path class="a" d="M19.3 9.6a1.4 1.4 0 0 1 2 2l-7.4 7.4-3 .9.9-3Z"/><path d="M17.8 11.1l2 2"/></svg></button>
+<button class="tab" data-tab="db" aria-label="DB" title="DB"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse class="a" cx="12" cy="5.9" rx="7.5" ry="2.8"/><path d="M4.5 5.9v12.2c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V5.9"/><path d="M4.5 10c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8M4.5 14.1c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></svg></button>
 </nav>
 <script>
 /* ===== タブ切り替え（PCサイドバー／スマホ下固定タブ共通） ===== */
