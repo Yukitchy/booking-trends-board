@@ -112,8 +112,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
  .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
  .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
  .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
- .plan{display:none;padding:18px 14px}
- .plan.active{display:block}
+ .plan{padding:18px 14px;scroll-margin-top:16px}
  .grid{grid-template-columns:1fr}
  .cols3,.cols2{grid-template-columns:1fr}
  .tiles{grid-template-columns:1fr 1fr}
@@ -147,12 +146,6 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 <div class="kicker">LESSON DB ＼ コックピット ／</div>
 <h1>レッスンの全部を、<span class="hl">一画面</span>に</h1>
 <p class="lead">Geminiメモで貯まるレッスン記録を、今のダッシュボード（生徒・レッスン・未完アクションの統計と検索）と、じゅぎょうログ（週カレンダーと生徒カルテ）に束ねる。決めるのは<b>開いた瞬間に何が主役か</b>の5案。名前と数字は全部仮名・見本。</p>
-<div class="stats">
-<div class="stat">束ねるもの<b>3つ</b></div>
-<div class="stat">見本の今日<b>4レッスン</b></div>
-<div class="stat">メモ到着<b>見本 3件</b></div>
-<div class="stat">推奨<b>案1</b></div>
-</div>
 <div class="alert"><b>前提。</b>実名と個人の数字は本番（鍵付き・mini限定）の中だけ。このボードは見た目を決めるための見本で、どの案も中身の置き場所は変えずに載せ替えられる。</div>
 
 <h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
@@ -348,7 +341,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 <footer>レッスンDBコックピット5案 ／ 2026-12-14 ／ 名前と数字は仮名・見本のみ</footer>
 </div></main></div>
 
-<nav class="rail" aria-label="案の切り替え">
+<nav class="rail" aria-label="案へのジャンプ">
 <button type="button" data-plan="p1" class="on"><img src="img/plan1.jpg" alt=""><span>1司令塔</span></button>
 <button type="button" data-plan="p2"><img src="img/plan2.jpg" alt=""><span>2カルテ</span></button>
 <button type="button" data-plan="p3"><img src="img/plan3.jpg" alt=""><span>3グラフ</span></button>
@@ -356,14 +349,15 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 <button type="button" data-plan="p5"><img src="img/plan5.jpg" alt=""><span>5図鑑</span></button>
 </nav>
 <script>
-const mq=window.matchMedia('(max-width:820px)');
-function showPlan(id,scroll){
-  document.querySelectorAll('.plan').forEach(p=>p.classList.toggle('active',p.id===id));
+function jumpPlan(id){
   document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
-  if(scroll&&mq.matches){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
 }
-document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>showPlan(b.dataset.plan,true)));
-document.querySelectorAll('aside a[href^="#p"]').forEach(a=>a.addEventListener('click',()=>showPlan(a.getAttribute('href').slice(1),false)));
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
 document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
   const t=b.dataset.pick;
   try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
