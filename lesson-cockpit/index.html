@@ -36,11 +36,6 @@ main{flex:1 1 auto;min-width:0;padding:30px clamp(16px,3.5vw,46px) 70px}
 .appbar{display:none}
 .screen{display:none;min-width:0}
 .screen.on{display:block}
-.hd{display:flex;align-items:center;gap:16px;margin:2px 0 14px;min-width:0}
-.num{font-family:ui-monospace,SFMono-Regular,monospace;font-weight:900;font-size:54px;color:var(--blue);flex:0 0 auto;line-height:1}
-.hd h2{font-size:clamp(21px,4.6vw,30px);font-weight:900;color:var(--deep);line-height:1.25;white-space:nowrap}
-.hd h2 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 .08em}
-.hd p{margin-top:2px;color:#8a6d00;font-weight:700;font-size:14.5px;line-height:1.4}
 .alert{background:#fff;border:2px solid var(--blue);border-left:10px solid var(--blue);border-radius:16px;padding:12px 16px;font-size:14px;margin-bottom:16px;min-width:0}
 .alert b{color:var(--deep)}
 .alert .today-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -207,10 +202,6 @@ main{padding:0 12px calc(100px + env(safe-area-inset-bottom))}
 .appbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;margin:0 -12px 14px;padding:calc(11px + env(safe-area-inset-top)) 16px 11px;position:sticky;top:0;z-index:15}
 .appbar b{font-size:18px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
 .appbar span{background:var(--yellow);color:var(--navy);font-size:11px;font-weight:900;border-radius:999px;padding:2px 10px;flex:0 0 auto}
-.num{font-size:40px}
-.hd{gap:12px;margin-bottom:12px}
-.hd h2{font-size:min(21px,5.6vw)}
-.hd p{font-size:13px}
 .grid2,.students,.mats{grid-template-columns:1fr}
 .tiles{grid-template-columns:repeat(2,1fr)}
 .bar-row{grid-template-columns:104px minmax(0,1fr) 38px;font-size:12.5px;gap:8px}
@@ -273,7 +264,6 @@ th,td{padding:8px 6px}
 
 <!-- 01 カレンダー（トップ） -->
 <section class="screen on" id="screen-calendar">
-<div class="hd"><div class="num">01</div><div><h2>カレンダー<span class="hl">週表示</span></h2><p>予定をタップでカルテを開く</p></div></div>
 <div class="alert" id="todayAlert"></div>
 <div class="panel calpanel">
 <div class="calbar">
@@ -293,7 +283,6 @@ th,td{padding:8px 6px}
 
 <!-- 02 生徒カルテ -->
 <section class="screen" id="screen-students">
-<div class="hd"><div class="num">02</div><div><h2>生徒<span class="hl">カルテ</span></h2><p>検索と絞り込み、タップでカルテ</p></div></div>
 <div class="alert" id="stuSummary"></div>
 <div class="searchbox"><input id="q" type="search" placeholder="生徒を検索（名前・目的・作品）" aria-label="生徒を検索"></div>
 <div class="filters" id="stuFilters"></div>
@@ -303,7 +292,6 @@ th,td{padding:8px 6px}
 
 <!-- 03 ノートと教材 -->
 <section class="screen" id="screen-notes">
-<div class="hd"><div class="num">03</div><div><h2>ノート<span class="hl">と教材</span></h2><p>Geminiメモの到着と板書反映を追う</p></div></div>
 <div class="panel">
 <h3>Geminiメモ</h3>
 <p class="sub">レッスン後に届くメモの一覧。到着済みでも板書へ未反映のものが残っていないか、ここで見張る。</p>
@@ -339,7 +327,6 @@ th,td{padding:8px 6px}
 
 <!-- 04 成長と集計 -->
 <section class="screen" id="screen-growth">
-<div class="hd"><div class="num">04</div><div><h2>成長<span class="hl">と集計</span></h2><p>全体の伸びと、目的・作品の傾向</p></div></div>
 <div class="panel">
 <h3>月別レッスン数とスピーキング到達度</h3>
 <p class="sub">棒が月ごとのレッスン数、線が全生徒の平均スピーキング到達度（見本）。メモが貯まるほど線が本物になる。</p>
