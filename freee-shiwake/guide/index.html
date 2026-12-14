@@ -34,7 +34,7 @@ ul{padding-left:1.3em}.foot{margin-top:56px;border-top:1px solid var(--line);pad
 <div class="top"><img class="logo" src="../logo-shiwake-navi.png" alt="仕分けナビ"><a class="back" href="../">仕分けナビへ戻る</a></div>
 <header class="hero"><span class="eyebrow">ゆりっぺも使える形</span><h1>自分のfreeeで<br>仕分けナビ式を始める</h1>
 <p class="lead">仕分けナビの本質は画面そのものではなく、AIが明細ごとに「多分これはこれ」と推測文と選択肢を出し、本人が合っているものだけタップする進め方です。ゆりっぺのfreeeでも、自分のAIに同じ手順をやらせれば今日から使えます。</p>
-<div class="chips"><span class="chip">未処理 <b>約400件</b>でも30件ずつ</span><span class="chip">ログインは <b>本人だけ</b></span><span class="chip">登録は <b>承認後だけ</b></span></div></header>
+<div class="chips"><span class="chip">未処理 <b>約400件</b>なら全部400件</span><span class="chip">ログインは <b>本人だけ</b></span><span class="chip">登録は <b>承認後だけ</b></span></div></header>
 
 <section id="now"><h2>今の仕分けナビは、まだユウキ専用</h2>
 <div class="grid">
@@ -56,7 +56,7 @@ ul{padding-left:1.3em}.foot{margin-top:56px;border-top:1px solid var(--line);pad
 <div class="step"><div class="num">1</div><div><span class="who me">本人</span><h3>freeeの未処理を数える</h3><p>freeeへ自分でログインし、「取引入力」→「自動で経理」で未処理件数を見る。銀行・カードの同期エラーや再連携ボタンが出ていたら、先に本人が再連携する。</p></div></div>
 <div class="step"><div class="num">2</div><div><span class="who ai">AI</span><h3>自動登録ルールで減らせる分を先に減らす</h3><p>同じ店名・同じ支払いが繰り返される明細は、推測させる前に自動登録ルール候補を出させる。ルール適用は本人が中身を見てから。</p></div></div>
 <div class="step"><div class="num">3</div><div><span class="who me">本人</span><h3>下のコピペ文を自分のAIへ渡す</h3><p>パスワードや認証コードは渡さない。ログイン画面が出たら本人が入力し、AIにはログイン後の画面だけ見せる。</p></div></div>
-<div class="step"><div class="num">4</div><div><span class="who ai">AI</span><h3>30件ずつ推測文と選択肢を出す</h3><p>日付・金額・名前の切れ端から「多分これはこれだと思われます」と2〜3行で推測し、選択肢を3つ出す。分からないものは無理に決めず保留にする。</p></div></div>
+<div class="step"><div class="num">4</div><div><span class="who ai">AI</span><h3>未処理を全部出して推測文と選択肢を付ける</h3><p>400件あるなら400件全部を一度に出し、日付・金額・名前の切れ端から「多分これはこれだと思われます」と2〜3行で推測し、選択肢を3つ出す。分からないものは無理に決めず保留にする。</p></div></div>
 <div class="step"><div class="num">5</div><div><span class="who me">本人</span><h3>合っているものを選ぶ</h3><p>番号で答えるか、音声で「1は自費、2は経費、3は保留」と読み上げる。違うものだけ自由に言う。</p></div></div>
 <div class="step"><div class="num">6</div><div><span class="who ai">AI</span><h3>承認した分だけfreeeへ登録する</h3><p>同じ名前はまとめて同じ仕分けにする。売上・振替・カード引き落としは二重計上になりやすいので、登録前に一覧で見せる。</p></div></div>
 <div class="step"><div class="num">7</div><div><span class="who ai">AI</span><h3>件数と合計を突き合わせる</h3><p>登録前後の未処理件数、判断済み・保留・経費合計を出す。数が合わないまま次へ進まない。</p></div></div>
@@ -67,9 +67,9 @@ ul{padding-left:1.3em}.foot{margin-top:56px;border-top:1px solid var(--line);pad
 私がログインするので、パスワードや認証コードは聞かないでください。
 まず未処理件数と、銀行・カードの同期エラーがないか確認してください。
 次に、同じ名前の繰り返しで自動登録ルールにできそうなものを先に出してください。
-残りは30件ずつ、日付・金額・名前から「多分これはこれだと思われます」という推測文を2〜3行付け、選択肢を3つ出してください。
+残りは全部出してください。400件あるなら400件全部です。日付・金額・名前から「多分これはこれだと思われます」という推測文を2〜3行付け、選択肢を3つ出してください。
 分からないものは保留にしてください。私が承認するまでfreeeへ登録しないでください。</pre></div>
-<div class="prompt"><header><b>30件ごとの文</b><button data-copy="p2">コピー</button></header><pre id="p2">次の30件を出してください。
+<div class="prompt"><header><b>全部出す文</b><button data-copy="p2">コピー</button></header><pre id="p2">未処理を全部出してください。400件あるなら400件全部です。
 各明細に番号、日付、金額、名前、推測文、選択肢3つを付けてください。
 同じ名前は前回と同じ仕分けを候補の先頭にしてください。
 売上、振替、カード引き落としは二重計上の危険があるので、推測文でその旨を書いてください。</pre></div>
@@ -83,7 +83,7 @@ ul{padding-left:1.3em}.foot{margin-top:56px;border-top:1px solid var(--line);pad
 <label><input type="checkbox">未処理件数を数えた</label>
 <label><input type="checkbox">銀行・カードの同期エラーを直した</label>
 <label><input type="checkbox">自分のAIへ最初のコピペ文を渡した</label>
-<label><input type="checkbox">最初の30件に推測文と選択肢が出た</label>
+<label><input type="checkbox">未処理全部に推測文と選択肢が出た</label>
 <label><input type="checkbox">承認した分だけ登録された</label>
 <label><input type="checkbox">登録前後の未処理件数が合った</label>
 </div></section>
