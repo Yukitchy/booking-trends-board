@@ -1,31 +1,33 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>レッスンDBコックピット 王道タブ型</title>
-<meta name="description" content="ホーム／カレンダー／生徒／ノート／DBの下タブで切り替える王道タブ型レッスンDBコックピット。カレンダー週表示、成長グラフ、生徒専用クイズ入り。仮名・見本データのみ。">
-<meta property="og:title" content="レッスンDBコックピット">
-<meta property="og:description" content="王道タブ型ウェブアプリ。カレンダー週表示と成長グラフ、生徒カードの専用クイズを下タブで切り替え。">
+<title>じゅぎょうログ｜レッスン管理</title>
+<meta name="description" content="じゅぎょうログ。週カレンダーを入口に、生徒カルテ・レッスン開始・Geminiメモ・成長グラフをまとめたレッスン管理。公開ページは仮名・見本データのみ。">
+<meta property="og:title" content="じゅぎょうログ">
+<meta property="og:description" content="週カレンダーが入口のレッスン管理。予定をタップすると生徒カルテ、＋でレッスン開始。仮名・見本データ。">
 <meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/lesson-cockpit/og-20261214.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/lesson-cockpit/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314265e'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>授</text></svg>">
 <style>
-:root{--navy:#14265e;--deep:#0b2a7a;--blue:#2563eb;--yellow:#ffe45c;--gold:#d9a400;--bg:#fffdf4;--line:#dbe6ff;--mut:#5b6b93;--hh:40px;--midh:36px;--gutter:46px}
+:root{--navy:#14265e;--deep:#0b2a7a;--blue:#2563eb;--yellow:#ffe45c;--gold:#d9a400;--bg:#fffdf4;--line:#dbe6ff;--mut:#5b6b93;--gutter:40px}
 *{box-sizing:border-box;margin:0}
 html,body{max-width:100%;overflow-x:hidden}
 body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--navy);line-height:1.65}
+body.lock{overflow:hidden}
 button{font-family:inherit;cursor:pointer}
 .wrap{display:flex;min-height:100dvh;align-items:flex-start;max-width:100%}
-/* PC: サイドバー */
 aside{width:232px;flex:0 0 232px;background:var(--yellow);padding:24px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
-.logo{font-weight:900;color:var(--deep);font-size:19px;line-height:1.35;padding:2px 6px 10px}
-.logo small{display:block;font-size:12px;color:#8a6d00;font-weight:800;margin-top:3px}
+.logo{font-weight:900;color:var(--deep);font-size:23px;line-height:1.3;padding:2px 6px 10px;letter-spacing:.01em}
+.logo small{display:block;font-size:12px;color:#8a6d00;font-weight:800;margin-top:3px;letter-spacing:0}
 aside .navbtn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;color:var(--navy);border:0;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14.5px;text-align:left}
+aside .navbtn.on{background:var(--blue);color:#fff}
+aside .startbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--navy);color:#fff;border:0;font-weight:900;padding:13px 16px;border-radius:999px;font-size:14.5px;margin-top:6px}
+aside .startbtn .ico{width:20px;height:20px}
 /* 手描きSVGアイコン（線＝文字色、.a＝アクセント面。選択中だけ黄色が入る） */
 .ico{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .ico .a{fill:#fff}
 .on .ico .a{fill:var(--yellow)}
 aside .navbtn .ico{width:22px;height:22px;flex:0 0 22px}
 aside .navbtn.on .ico .a{stroke:#fff}
-aside .navbtn.on{background:var(--blue);color:#fff}
 aside .sp{flex:1}
 aside a.ext{display:block;background:#fff;color:var(--navy);text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:13.5px;text-align:center}
 .sample-note{font-size:11.5px;color:#8a6d00;font-weight:700;padding:0 6px;line-height:1.55}
@@ -34,27 +36,21 @@ main{flex:1 1 auto;min-width:0;padding:30px clamp(16px,3.5vw,46px) 70px}
 .appbar{display:none}
 .screen{display:none;min-width:0}
 .screen.on{display:block}
-/* 見出し: 大きな番号の横に2行 */
-.hd{display:flex;align-items:center;gap:16px;margin:2px 0 8px;min-width:0}
+.hd{display:flex;align-items:center;gap:16px;margin:2px 0 14px;min-width:0}
 .num{font-family:ui-monospace,SFMono-Regular,monospace;font-weight:900;font-size:54px;color:var(--blue);flex:0 0 auto;line-height:1}
 .hd h2{font-size:clamp(21px,4.6vw,30px);font-weight:900;color:var(--deep);line-height:1.25;white-space:nowrap}
 .hd h2 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 .08em}
 .hd p{margin-top:2px;color:#8a6d00;font-weight:700;font-size:14.5px;line-height:1.4}
-.lead{font-size:15.5px;max-width:860px;margin-bottom:18px}
-.lead b{background:linear-gradient(transparent 62%,var(--yellow) 62%)}
-.alert{background:#fff;border:2px solid var(--blue);border-left:10px solid var(--blue);border-radius:16px;padding:13px 16px;font-size:14px;margin-bottom:18px}
-.alert b{color:#b91c1c}
+.alert{background:#fff;border:2px solid var(--blue);border-left:10px solid var(--blue);border-radius:16px;padding:12px 16px;font-size:14px;margin-bottom:16px;min-width:0}
+.alert b{color:var(--deep)}
+.alert .today-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.alert .today-list button{background:#eaf0ff;border:0;border-radius:999px;padding:4px 11px;font-weight:800;font-size:12.5px;color:var(--deep);display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 10px}
 .panel{background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 6px 0 #eaf0ff;margin-bottom:18px;min-width:0}
 .panel h3{font-size:17px;font-weight:900;color:var(--deep);margin-bottom:4px}
 .panel .sub{color:var(--mut);font-size:13.5px;margin-bottom:14px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .grid2>*{min-width:0}
-.hero{background:linear-gradient(140deg,var(--blue),var(--navy));color:#fff;border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 6px 0 #dbe6ff}
-.hero h3{color:var(--yellow);font-size:19px;font-weight:900;margin-bottom:8px}
-.hero .today-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.hero .today-list span{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 13px;font-weight:800;font-size:13.5px}
-.hero p{font-size:14px;color:#dbe6ff}
-.hero .btn{margin-top:12px}
 .bars{display:grid;gap:10px}
 .bar-row{display:grid;grid-template-columns:150px minmax(0,1fr) 46px;align-items:center;gap:10px;font-size:13.5px;font-weight:700;min-width:0}
 .bar-track{background:#eef3ff;border-radius:999px;height:16px;overflow:hidden;min-width:0}
@@ -70,162 +66,280 @@ main{flex:1 1 auto;min-width:0;padding:30px clamp(16px,3.5vw,46px) 70px}
 .btn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:800;font-size:14px}
 .btn.sub2{background:var(--yellow);color:var(--deep)}
 .btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.btn.wide{display:block;width:100%;padding:14px;font-size:15px;margin-top:12px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-/* カレンダー週表示 */
-.cal-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.cal-tools .range{font-weight:900;color:var(--deep);font-size:16px;margin-right:auto;white-space:nowrap}
-.cal-tools button{background:#fff;border:2px solid var(--line);color:var(--navy);border-radius:999px;padding:8px 15px;font-weight:800;font-size:13.5px}
-.cal-tools button.this{background:var(--yellow);border-color:var(--gold);color:var(--deep)}
-.cal{border:2px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;max-width:100%}
-.cal-head{display:grid;grid-template-columns:var(--gutter) repeat(7,minmax(0,1fr));background:#f4f7ff;border-bottom:2px solid var(--line)}
-.cal-head .corner{font-size:10.5px;color:var(--mut);font-weight:800;display:flex;align-items:center;justify-content:center}
-.dhead{text-align:center;padding:8px 1px 7px;border-left:1px solid var(--line);min-width:0}
-.dhead .dow{display:block;font-size:12px;font-weight:800;color:var(--mut);line-height:1.3}
-.dhead .dnum{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:16px;font-weight:900;color:var(--deep);line-height:1}
-.dhead.sun .dow{color:#c2410c}.dhead.sat .dow{color:var(--blue)}
-.dhead.today{background:#fff8d6}
-.dhead.today .dnum{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--gold)}
-.dhead.today .dow{color:#8a6d00}
-.cal-allday{display:grid;grid-template-columns:var(--gutter) repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line);background:#fffef8;min-height:26px}
-.cal-allday .corner{font-size:10px;color:var(--mut);font-weight:800;display:flex;align-items:center;justify-content:center}
-.allday-cell{border-left:1px solid var(--line);padding:3px 2px;min-width:0}
-.allday-chip{display:block;background:#eaf0ff;color:var(--deep);border-radius:6px;font-size:10.5px;font-weight:800;padding:2px 4px;line-height:1.35;overflow-wrap:anywhere}
-.cal-body{display:grid;grid-template-columns:var(--gutter) repeat(7,minmax(0,1fr));height:calc(var(--hh)*11 + var(--midh));position:relative}
-.time-gutter{position:relative;border-right:1px solid var(--line)}
-.time-gutter span{position:absolute;right:5px;transform:translateY(-50%);font-size:10.5px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
-.daycol{position:relative;border-left:1px solid var(--line);min-width:0}
-.daycol.today{background:#fffbe6}
-.hourline{position:absolute;left:0;right:0;border-top:1px solid #e6edff;pointer-events:none}
-.midband{position:absolute;left:var(--gutter);right:0;top:calc(var(--hh)*5);height:var(--midh);z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;background:repeating-linear-gradient(45deg,#fff8d6 0 10px,#fff3b8 10px 20px);border-top:2px dashed var(--gold);border-bottom:2px dashed var(--gold);color:#8a6d00;font-size:12.5px;font-weight:900;pointer-events:none;text-align:center;padding:0 6px}
-.midband small{font-size:11px;font-weight:800;color:#a16207;white-space:nowrap}
-.ev{position:absolute;left:2px;right:2px;border:0;border-radius:8px;padding:4px 5px;text-align:left;color:#fff;overflow:hidden;line-height:1.3;box-shadow:0 1px 3px rgba(20,38,94,.25)}
-.ev b{display:block;font-size:12px;font-weight:900;overflow-wrap:anywhere}
-.ev span{display:block;font-size:10.5px;font-weight:700;opacity:.92;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ev.lesson{background:linear-gradient(160deg,var(--blue),#1d4ed8)}
-.ev.trial{background:linear-gradient(160deg,var(--yellow),#f2d24b);color:var(--deep)}
-.ev.tour{background:linear-gradient(160deg,#0e9f6e,#047857)}
-.ev.work{background:linear-gradient(160deg,#64748b,#475569)}
+/* ===== カレンダー（じゅぎょうログの仕組み：週/月切替・日曜始まり・1日を画面に収める・生徒別の色） ===== */
+.calbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-width:0}
+.calbar .range{flex:1 1 auto;min-width:0;font-weight:900;color:var(--deep);font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calnav{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--line);color:var(--navy);font-size:19px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 2px}
+.todaybtn{flex:0 0 auto;background:var(--yellow);border:2px solid var(--gold);color:var(--deep);border-radius:999px;padding:6px 13px;font-weight:900;font-size:13px}
+.seg{flex:0 0 auto;display:flex;background:#eef3ff;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:5px 13px;font-weight:900;font-size:13px;color:var(--mut)}
+.seg button.on{background:var(--blue);color:#fff}
+.gweek{border:2px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;max-width:100%}
+.ghead{display:grid;grid-template-columns:var(--gutter) repeat(7,minmax(0,1fr));background:#f4f7ff;border-bottom:2px solid var(--line)}
+.ghead .corner{display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--mut);font-weight:800}
+.ghead button{border:0;border-left:1px solid var(--line);background:none;text-align:center;padding:6px 0 5px;min-width:0;color:var(--mut);font-size:12px;font-weight:800;line-height:1.25}
+.ghead button b{display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:2px auto 0;border-radius:50%;font-size:16px;font-weight:900;color:var(--deep);line-height:1}
+.ghead .sun{color:#c2410c}.ghead .sat{color:var(--blue)}
+.ghead .sel{background:#fff8d6}
+.ghead .sel b{box-shadow:inset 0 0 0 2px var(--gold)}
+.ghead .today b{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--gold)}
+.gbody{display:grid;grid-template-columns:var(--gutter) repeat(7,minmax(0,1fr));position:relative;height:var(--gh,640px)}
+.gutter{position:relative;background:#fafcff;border-right:1px solid var(--line)}
+.gutter span{position:absolute;right:5px;transform:translateY(-50%);font-size:10px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gcol{position:relative;border-left:1px solid #e6edff;min-width:0;cursor:pointer;background-image:linear-gradient(to bottom,#edf2ff 1px,transparent 1px);background-size:100% var(--hstep)}
+.gcol.today{background-color:#fffbe6}
+.gcol.sel{background-color:#fffdf0}
+.gev{position:absolute;border:0;border-radius:7px;padding:3px 4px;text-align:left;color:#fff;overflow:hidden;line-height:1.25;box-shadow:0 1px 3px rgba(20,38,94,.25)}
+.gev b{display:block;font-size:11.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gev small{display:block;font-size:10px;font-weight:700;opacity:.92;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
 .nowline{position:absolute;left:0;right:0;height:0;border-top:2.5px solid #dc2626;z-index:3;pointer-events:none}
 .nowline::before{content:"";position:absolute;left:-1px;top:-5px;width:8px;height:8px;border-radius:50%;background:#dc2626}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--mut)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
-.cal-detail{margin-top:12px;background:#f4f7ff;border:1.5px solid #b9cdf7;border-radius:14px;padding:12px 15px;font-size:14px}
-.cal-detail b{color:var(--deep)}
-/* 生徒 */
-.students{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.gmonth{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:100%}
+.gmonth .dow{text-align:center;font-size:12px;font-weight:900;color:var(--mut);padding:2px 0}
+.gmonth .dow.sun{color:#c2410c}.gmonth .dow.sat{color:var(--blue)}
+.mday{background:#fff;border:2px solid var(--line);border-radius:12px;min-height:84px;padding:4px 3px;text-align:left;min-width:0;overflow:hidden;display:block;width:100%;color:inherit}
+.mday.out{opacity:.4}
+.mday.today{border-color:var(--gold);background:#fffbe6}
+.mday.sel{border-color:var(--blue);background:#f4f7ff}
+.mday .d{display:block;text-align:center;font-weight:900;font-size:14px;color:var(--deep);line-height:1.4;margin-bottom:2px}
+.mday .mev{display:block;font-size:10px;font-weight:800;line-height:1.25;border-radius:5px;padding:2px 3px;margin-bottom:2px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mday .more{display:block;font-size:10px;font-weight:800;color:var(--mut);text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--mut);align-items:center}
+.legend .sw{display:inline-flex;gap:2px;vertical-align:-1px;margin-right:4px}
+.legend .sw i{width:9px;height:12px;border-radius:3px;display:block}
+.daytitle{font-size:17px;font-weight:900;color:var(--deep);margin:18px 0 8px}
+.lesson{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:2px solid var(--line);border-left:10px solid var(--blue);border-radius:14px;padding:11px 14px;margin-bottom:8px;text-align:left;color:inherit;min-width:0}
+.lesson .t{flex:0 0 auto;font-weight:900;font-size:16px;color:var(--deep);font-variant-numeric:tabular-nums}
+.lesson .m{flex:1 1 auto;min-width:0}
+.lesson .m b{display:block;font-size:15px;color:var(--navy)}
+.lesson .m span{display:block;font-size:12.5px;color:var(--mut);overflow-wrap:anywhere}
+.lesson .go{flex:0 0 auto;color:var(--blue);font-weight:900;font-size:18px}
+.empty{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:14px;color:var(--mut);font-weight:700;font-size:14px;text-align:center}
+/* ===== 生徒 ===== */
+.searchbox{display:flex;gap:8px;margin-bottom:12px;min-width:0}
+.searchbox input{flex:1 1 auto;min-width:0;border:2px solid var(--line);border-radius:999px;padding:11px 17px;font-size:16px;font-family:inherit;color:var(--navy);background:#fff}
+.searchbox input:focus{outline:3px solid #b9cdf7;border-color:var(--blue)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters button{background:#fff;border:2px solid var(--line);color:var(--navy);border-radius:999px;padding:7px 14px;font-weight:800;font-size:13.5px}
+.filters button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.students{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .students>*{min-width:0}
-.scard{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 0 #eaf0ff;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.scard{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 18px;box-shadow:0 6px 0 #eaf0ff;text-align:left;width:100%;font:inherit;color:inherit;min-width:0;display:block}
 .scard:hover{border-color:var(--blue)}
-.scard.open{border-color:var(--blue);background:#fffef8}
 .shead{display:flex;align-items:center;gap:12px;min-width:0}
-.avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:var(--yellow);color:var(--deep);font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
-.sname{font-weight:900;font-size:18px;color:var(--deep);line-height:1.3}
-.smeta{font-size:12.5px;color:var(--mut);overflow-wrap:anywhere}
-.schev{margin-left:auto;color:var(--blue);font-weight:900;font-size:18px;flex:0 0 auto}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+.shead .who{min-width:0;flex:1 1 auto}
+.sname{display:block;font-weight:900;font-size:18px;color:var(--deep);line-height:1.3}
+.smeta{display:block;font-size:12.5px;color:var(--mut);overflow-wrap:anywhere}
+.badge{flex:0 0 auto;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.badge.next{background:#dcfce7;color:#166534}
+.badge.none{background:#eef3ff;color:var(--mut)}
+.badge.done{background:#dcfce7;color:#166534}
+.badge.pending{background:var(--yellow);color:#713f12}
+.badge.missing{background:#fee2e2;color:#991b1b}
+.snext{display:block;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--navy);overflow-wrap:anywhere}
+.snext b{color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chip{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
 .chip.blue{background:#eaf0ff;border-color:#b9cdf7}
-.detail{display:none;margin-top:16px;border-top:2px dashed var(--line);padding-top:16px;cursor:default}
-.scard.open .detail{display:block}
-.detail h4{font-size:15px;font-weight:900;color:var(--deep);margin:16px 0 6px}
-.detail h4:first-child{margin-top:0}
-.detail ul{padding-left:1.2em;font-size:14px}
-.quiz{background:#f4f7ff;border:1.5px solid #b9cdf7;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:14px;cursor:pointer}
-.quiz .kind{font-size:11px;font-weight:900;color:#b8860b;letter-spacing:.08em}
-.quiz .ans{display:none;margin-top:6px;color:var(--deep);font-weight:700}
-.quiz.show .ans{display:block}
-.quiz .tap{font-size:11px;color:var(--mut);font-weight:700}
-.words{display:flex;flex-wrap:wrap;gap:6px}
-/* ノート */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.filters button{background:#fff;border:2px solid var(--line);color:var(--navy);border-radius:999px;padding:8px 16px;font-weight:800;font-size:13.5px}
-.filters button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.count-line{font-size:13px;color:var(--mut);font-weight:700;margin-top:10px}
+/* ===== ノート ===== */
 .note-row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-top:1px solid #e6edff;min-width:0}
 .note-row:first-of-type{border-top:0}
 .note-date{flex:0 0 52px;font-weight:900;color:var(--deep);font-size:13.5px;line-height:1.35}
 .note-main{flex:1 1 auto;min-width:0}
 .note-main b{display:block;font-size:14.5px;color:var(--navy);overflow-wrap:anywhere}
 .note-main span{font-size:12.5px;color:var(--mut);overflow-wrap:anywhere}
-.badge{flex:0 0 auto;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:900;white-space:nowrap}
-.badge.done{background:#dcfce7;color:#166534}
-.badge.pending{background:var(--yellow);color:#713f12}
-.badge.missing{background:#fee2e2;color:#991b1b}
-/* DB */
-.searchbox{display:flex;gap:8px;margin-bottom:14px;min-width:0}
-.searchbox input{flex:1 1 auto;min-width:0;border:2px solid var(--line);border-radius:999px;padding:11px 17px;font-size:15px;font-family:inherit;color:var(--navy);background:#fff}
-.searchbox input:focus{outline:3px solid #b9cdf7;border-color:var(--blue)}
+.mats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mat{display:flex;gap:12px;align-items:center;background:#f4f7ff;border:1.5px solid #b9cdf7;border-radius:16px;padding:13px;min-width:0;text-align:left;color:inherit;font:inherit}
+.mat .mi{flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:var(--yellow);color:var(--deep);display:flex;align-items:center;justify-content:center}
+.mat .mi .ico{width:26px;height:26px}
+.mat b{display:block;font-size:14.5px;color:var(--deep)}
+.mat span span{display:block;font-size:12px;color:var(--mut)}
 table{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;font-size:13.5px}
 th{background:var(--blue);color:#fff;text-align:left;padding:10px 9px;font-size:12.5px;overflow-wrap:anywhere}
 td{padding:10px 9px;border-top:1px solid #e6edff;font-weight:700;overflow-wrap:anywhere;vertical-align:top}
 tr:nth-child(even) td{background:#f8faff}
 .table-wrap{border:2px solid var(--line);border-radius:16px;overflow:hidden;max-width:100%}
-.count-line{font-size:13px;color:var(--mut);font-weight:700;margin-top:10px}
 .final{background:var(--blue);border-radius:22px;padding:24px;margin-top:8px;color:#fff}
 .final h3{color:var(--yellow);font-size:19px;font-weight:900;margin-bottom:6px}
 .final a{color:var(--yellow);font-weight:800}
-/* スマホ: 下固定タブ */
+/* ===== シート（カルテ・レッスン開始） ===== */
+.sheet{position:fixed;inset:0;background:rgba(11,22,60,.5);display:none;z-index:40;align-items:center;justify-content:center;padding:20px}
+.sheet.on{display:flex}
+.spanel{background:var(--bg);width:min(620px,100%);max-height:88dvh;overflow-y:auto;overflow-x:hidden;border-radius:24px;padding:22px 20px 26px;border:2px solid var(--line);box-shadow:0 10px 0 rgba(20,38,94,.18);position:relative}
+.close{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--navy);font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.khead{display:flex;align-items:center;gap:14px;padding-right:44px;min-width:0}
+.khead .avatar{width:56px;height:56px;flex-basis:56px;font-size:23px}
+.khead h3{font-size:26px;font-weight:900;color:var(--deep);line-height:1.2}
+.khead p{font-size:13px;color:#8a6d00;font-weight:700;overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.kv div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 13px;min-width:0}
+.kv small{display:block;color:var(--mut);font-weight:800;font-size:12px}
+.kv b{display:block;font-size:18px;color:var(--deep);margin-top:1px;overflow-wrap:anywhere}
+.ktabs{display:flex;gap:6px;margin:16px 0 10px;background:#eef3ff;border-radius:999px;padding:4px}
+.ktabs button{flex:1 1 0;min-width:0;border:0;background:none;border-radius:999px;padding:8px 2px;font-weight:900;font-size:13.5px;color:var(--mut)}
+.ktabs button.on{background:var(--blue);color:#fff}
+.kbody{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;font-size:14px;line-height:1.75;min-width:0;overflow-wrap:anywhere}
+.kbody .hist{font-variant-numeric:tabular-nums}
+.kbody .hist div{padding:3px 0;border-top:1px solid #eef3ff}
+.kbody .hist div:first-child{border-top:0}
+.kbody .hist .up{color:var(--blue);font-weight:800}
+.quiz{background:#f4f7ff;border:1.5px solid #b9cdf7;border-radius:14px;padding:11px 13px;margin:0 0 8px;font-size:14px;cursor:pointer}
+.quiz .kind{font-size:11px;font-weight:900;color:#b8860b;letter-spacing:.08em}
+.quiz .ans{display:none;margin-top:6px;color:var(--deep);font-weight:700}
+.quiz.show .ans{display:block}
+.quiz .tap{font-size:11px;color:var(--mut);font-weight:700}
+.timer{font-size:56px;font-weight:900;text-align:center;margin:14px 0;font-variant-numeric:tabular-nums;color:var(--deep);font-family:ui-monospace,SFMono-Regular,monospace}
+.txt{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;color:var(--navy);background:#fff;margin-top:6px}
+.board mark{background:linear-gradient(transparent 55%,var(--yellow) 55%);color:inherit;padding:0 2px}
+.pickrow{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 13px;margin-top:8px;text-align:left;color:inherit;font:inherit;min-width:0}
+.pickrow b{flex:1 1 auto;min-width:0;font-size:15px;color:var(--deep)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;font-size:14px;display:none;z-index:60;width:max-content;max-width:calc(100% - 32px);text-align:center}
+.toast.on{display:block}
 .tabbar{display:none}
 @media(max-width:860px){
-:root{--hh:33px;--midh:30px;--gutter:34px}
+:root{--gutter:30px}
 aside{display:none}
-main{padding:0 14px calc(96px + env(safe-area-inset-bottom))}
-.appbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;margin:0 -14px 18px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:15}
-.appbar b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{padding:0 12px calc(100px + env(safe-area-inset-bottom))}
+.appbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;margin:0 -12px 14px;padding:calc(11px + env(safe-area-inset-top)) 16px 11px;position:sticky;top:0;z-index:15}
+.appbar b{font-size:18px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
 .appbar span{background:var(--yellow);color:var(--navy);font-size:11px;font-weight:900;border-radius:999px;padding:2px 10px;flex:0 0 auto}
-.num{font-size:42px}
-.hd{gap:12px}
+.num{font-size:40px}
+.hd{gap:12px;margin-bottom:12px}
 .hd h2{font-size:min(21px,5.6vw)}
 .hd p{font-size:13px}
-.grid2,.students{grid-template-columns:1fr}
+.grid2,.students,.mats{grid-template-columns:1fr}
 .tiles{grid-template-columns:repeat(2,1fr)}
 .bar-row{grid-template-columns:104px minmax(0,1fr) 38px;font-size:12.5px;gap:8px}
-.panel{padding:16px}
-.time-gutter span{font-size:9.5px;right:3px}
-.dhead .dnum{width:26px;height:26px;font-size:14px}
-.dhead .dow{font-size:11px;white-space:nowrap}
-.dhead .today-tag{display:none}
-.ev{left:1px;right:1px;padding:2px 2px;border-radius:6px;line-height:1.25}
-.ev b{font-size:10.5px}
-.ev span{font-size:8.5px;letter-spacing:-.05em}
-.allday-chip{font-size:9.5px}
-.cal-tools{gap:6px;margin-bottom:10px}
-.cal-tools .range{font-size:13.5px}
-.cal-tools button{padding:7px 11px;font-size:12.5px}
+.panel{padding:14px}
+.panel.calpanel{padding:10px 8px 14px}
+.alert{padding:10px 12px;font-size:13px}
+.calbar{gap:5px}
+.calbar .range{font-size:14.5px}
+.calnav{width:32px;height:32px;font-size:17px}
+.todaybtn{padding:5px 10px;font-size:12px}
+.seg button{padding:4px 10px;font-size:12px}
+.ghead button{font-size:10.5px;padding:4px 0 3px}
+.ghead button b{width:25px;height:25px;font-size:14px}
+.gutter span{font-size:9px;right:3px}
+.gev{padding:2px 2px;border-radius:5px}
+.gev b{font-size:10px}
+.gev small{font-size:8.5px;letter-spacing:-.04em}
+.gmonth{gap:3px}
+.mday{min-height:62px;padding:3px 2px;border-radius:9px;border-width:1.5px}
+.mday .d{font-size:12.5px}
+.mday .mev{font-size:8.5px;padding:1px 2px;letter-spacing:-.03em}
+.lesson{padding:10px 12px;gap:10px}
+.sheet{align-items:flex-end;padding:0}
+.spanel{width:100%;max-height:92dvh;border-radius:24px 24px 0 0;border-width:2px 0 0;padding:20px 16px calc(26px + env(safe-area-inset-bottom))}
+.khead h3{font-size:22px}
+.kv b{font-size:16px}
 table{font-size:12px}
 th,td{padding:8px 6px}
 .note-date{flex-basis:44px}
-.tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:2px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-.tabbar .tab{flex:1 1 0;min-width:0;border:0;background:none;color:#7d8bb0;height:52px;margin:0 3px;border-radius:16px;display:flex;align-items:center;justify-content:center;transition:background .18s,color .18s}
+.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:2px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar .tab{min-width:0;border:0;background:none;color:#7d8bb0;height:52px;margin:0 3px;border-radius:16px;display:flex;align-items:center;justify-content:center;transition:background .18s,color .18s}
 .tabbar .tab .ico{width:30px;height:30px;transition:transform .18s}
 .tabbar .tab.on{color:var(--blue);background:#eaf0ff}
 .tabbar .tab.on .ico{transform:translateY(-1px) scale(1.06);stroke-width:2.1}
 .tabbar .tab:active .ico{transform:scale(.92)}
+.tabbar .plus{justify-self:center;width:58px;height:58px;border-radius:50%;border:4px solid #fff;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;transform:translateY(-16px);box-shadow:0 5px 0 var(--navy)}
+.tabbar .plus .ico{width:28px;height:28px;stroke-width:2.6}
+.tabbar .plus:active{transform:translateY(-13px);box-shadow:0 2px 0 var(--navy)}
+}
+@media(max-width:360px){
+.calbar .range{font-size:13px}
+.seg button{padding:4px 8px}
+.todaybtn{padding:5px 8px}
 }
 </style></head><body>
 <div class="wrap">
 <aside>
-<div class="logo">レッスンDB<br>コックピット<small>王道タブ型ウェブアプリ</small></div>
-<button class="navbtn on" data-tab="home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.6 12 4l9 7.6"/><path d="M15.6 6.9V4.6h2.4v4.3"/><path d="M5.6 9.9V20h12.8V9.9"/><path class="a" d="M10 20v-5.2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20"/></svg>ホーム</button>
-<button class="navbtn" data-tab="calendar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2.6"/><path d="M3.4 9.8h17.2M8 2.9v4.2M16 2.9v4.2"/><g fill="currentColor" stroke="none"><circle cx="7.9" cy="13.4" r="1.15"/><circle cx="12" cy="13.4" r="1.15"/><circle cx="16.1" cy="13.4" r="1.15"/><circle cx="7.9" cy="17.2" r="1.15"/><circle cx="12" cy="17.2" r="1.15"/></g><rect class="a" x="14.2" y="15.3" width="3.8" height="3.8" rx=".9" stroke-width="1.6"/></svg>カレンダー</button>
-<button class="navbtn" data-tab="students"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 2.9 20.6 6.2 12 9.5 3.4 6.2Z"/><path d="M19.4 6.7v4.1"/><circle cx="19.4" cy="11.6" r=".6" fill="currentColor"/><path d="M8.3 8.3v1.1a3.7 3.7 0 0 0 7.4 0V8.3"/><path d="M5.4 21.2c0-3.6 2.9-5.6 6.6-5.6s6.6 2 6.6 5.6"/></svg>生徒</button>
-<button class="navbtn" data-tab="notes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.2" width="12.6" height="17.6" rx="2"/><path d="M3.4 7.4h3.4M3.4 12h3.4M3.4 16.6h3.4M9.4 7.8h5.2M9.4 11.2h3.6"/><path class="a" d="M19.3 9.6a1.4 1.4 0 0 1 2 2l-7.4 7.4-3 .9.9-3Z"/><path d="M17.8 11.1l2 2"/></svg>ノート</button>
-<button class="navbtn" data-tab="db"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse class="a" cx="12" cy="5.9" rx="7.5" ry="2.8"/><path d="M4.5 5.9v12.2c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V5.9"/><path d="M4.5 10c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8M4.5 14.1c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></svg>DB</button>
+<div class="logo">じゅぎょうログ<small>レッスン管理</small></div>
+<button class="navbtn on" data-tab="calendar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2.6"/><path d="M3.4 9.8h17.2M8 2.9v4.2M16 2.9v4.2"/><g fill="currentColor" stroke="none"><circle cx="7.9" cy="13.4" r="1.15"/><circle cx="12" cy="13.4" r="1.15"/><circle cx="16.1" cy="13.4" r="1.15"/><circle cx="7.9" cy="17.2" r="1.15"/><circle cx="12" cy="17.2" r="1.15"/></g><rect class="a" x="14.2" y="15.3" width="3.8" height="3.8" rx=".9" stroke-width="1.6"/></svg> カレンダー</button>
+<button class="navbtn" data-tab="students"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 2.9 20.6 6.2 12 9.5 3.4 6.2Z"/><path d="M19.4 6.7v4.1"/><circle cx="19.4" cy="11.6" r=".6" fill="currentColor"/><path d="M8.3 8.3v1.1a3.7 3.7 0 0 0 7.4 0V8.3"/><path d="M5.4 21.2c0-3.6 2.9-5.6 6.6-5.6s6.6 2 6.6 5.6"/></svg> 生徒カルテ</button>
+<button class="navbtn" data-tab="notes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.2" width="12.6" height="17.6" rx="2"/><path d="M3.4 7.4h3.4M3.4 12h3.4M3.4 16.6h3.4M9.4 7.8h5.2M9.4 11.2h3.6"/><path class="a" d="M19.3 9.6a1.4 1.4 0 0 1 2 2l-7.4 7.4-3 .9.9-3Z"/><path d="M17.8 11.1l2 2"/></svg> ノートと教材</button>
+<button class="navbtn" data-tab="growth"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 3.8v16.6h16.8"/><path d="M6.8 16.2l4-4.6 3.2 2.6 5.2-6.4"/><circle class="a" cx="19.2" cy="7.8" r="2"/></svg> 成長と集計</button>
+<button class="startbtn" data-start><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> レッスン開始</button>
 <div class="sp"></div>
-<p class="sample-note">名前と数字は仮名・見本データ。実名の本体はmini限定側に置く。</p>
+<p class="sample-note">公開ページの名前と数字は仮名・見本データ。実名入りの本体はmini限定。</p>
 <a class="ext" href="https://lessons.animesenseijp.com/">今のダッシュボード ↗</a>
 </aside>
 <main><div class="col">
-<div class="appbar"><b>レッスンDBコックピット</b><span>見本</span></div>
-<!-- 01 ホーム -->
-<section class="screen on" id="screen-home">
-<div class="hd"><div class="num">01</div><div><h2>ホーム<span class="hl">成長グラフ</span></h2><p>全体の伸びと今日の段取り</p></div></div>
-<p class="lead">王道タブ型のホーム。月ごとのレッスン数、伸び、よく出る間違い、作品の人気、目的ごとの進み方を一画面に集めた。</p>
-<div class="hero">
-<h3>今日のレッスン 3件・12/14(月)</h3>
-<div class="today-list"><span>08:00 Aさん</span><span>10:00 Bさん</span><span>19:00 Eさん</span></div>
-<p>Geminiメモ到着 2件、板書への未反映 1件。次のレッスン前にノートで確認できる。</p>
-<button class="btn sub2" data-goto="calendar">カレンダーで見る</button>
+<div class="appbar"><b>じゅぎょうログ</b><span>見本</span></div>
+
+<!-- 01 カレンダー（トップ） -->
+<section class="screen on" id="screen-calendar">
+<div class="hd"><div class="num">01</div><div><h2>カレンダー<span class="hl">週表示</span></h2><p>予定をタップでカルテを開く</p></div></div>
+<div class="alert" id="todayAlert"></div>
+<div class="panel calpanel">
+<div class="calbar">
+<button class="calnav" id="calPrev" type="button" aria-label="前へ">‹</button>
+<span class="range" id="calTitle"></span>
+<button class="calnav" id="calNext" type="button" aria-label="次へ">›</button>
+<button class="todaybtn" id="calToday" type="button">今日</button>
+<div class="seg" aria-label="表示の切り替え"><button type="button" id="segWeek" class="on">週</button><button type="button" id="segMonth">月</button></div>
 </div>
+<div id="cal" aria-label="レッスンカレンダー（見本予定）"></div>
+<div class="legend"><span><span class="sw"><i style="background:#2563eb"></i><i style="background:#0e9f6e"></i><i style="background:#b8860b"></i><i style="background:#7c3aed"></i></span>色＝生徒別</span><span>italki＋自社予約（見本）</span><span><i style="display:inline-block;width:14px;border-top:2.5px solid #dc2626;vertical-align:3px;margin-right:4px"></i>現在時刻</span></div>
+<h3 class="daytitle" id="dayTitle"></h3>
+<div id="dayList"></div>
+<button class="btn ghost wide" type="button" data-toast="空き枠送信は未接続（送る前に文面を確認する形にする）">空き枠を送る</button>
+</div>
+</section>
+
+<!-- 02 生徒カルテ -->
+<section class="screen" id="screen-students">
+<div class="hd"><div class="num">02</div><div><h2>生徒<span class="hl">カルテ</span></h2><p>検索と絞り込み、タップでカルテ</p></div></div>
+<div class="alert" id="stuSummary"></div>
+<div class="searchbox"><input id="q" type="search" placeholder="生徒を検索（名前・目的・作品）" aria-label="生徒を検索"></div>
+<div class="filters" id="stuFilters"></div>
+<div class="students" id="studentGrid"></div>
+<p class="count-line" id="stuCount"></p>
+</section>
+
+<!-- 03 ノートと教材 -->
+<section class="screen" id="screen-notes">
+<div class="hd"><div class="num">03</div><div><h2>ノート<span class="hl">と教材</span></h2><p>Geminiメモの到着と板書反映を追う</p></div></div>
+<div class="panel">
+<h3>Geminiメモ</h3>
+<p class="sub">レッスン後に届くメモの一覧。到着済みでも板書へ未反映のものが残っていないか、ここで見張る。</p>
+<div class="filters" id="noteFilters">
+<button type="button" class="on" data-filter="all">全部</button>
+<button type="button" data-filter="pending">未反映</button>
+<button type="button" data-filter="done">反映済み</button>
+<button type="button" data-filter="missing">未到着</button>
+</div>
+<div id="noteList"></div>
+<p class="count-line" id="noteCount"></p>
+</div>
+<div class="panel">
+<h3>教材</h3>
+<p class="sub">板書から作る復習カード、生徒別の文庫、JLPTクイズ（見本）。</p>
+<div class="mats">
+<button type="button" class="mat" data-toast="承認待ちの復習カード12枚（見本）"><span class="mi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="12.5" height="14" rx="2" transform="rotate(-8 9.7 13.5)"/><rect class="a" x="8" y="4" width="12.5" height="14" rx="2"/><path d="M11 9h6.5M11 12.2h4.5"/></svg></span><span><b>復習カード</b><span>板書から自動生成・承認待ち 12枚</span></span></button>
+<button type="button" class="mat" data-toast="ふくしゅう文庫は生徒別に割り当て（見本）"><span class="mi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.4C9.8 4.9 6.6 4.5 3.6 5v13.6c3-.5 6.2-.1 8.4 1.4 2.2-1.5 5.4-1.9 8.4-1.4V5c-3-.5-6.2-.1-8.4 1.4Z"/><path d="M12 6.4V20"/><path class="a" d="M15.4 4.6v5.2l1.5-1.1 1.5 1.1V4.3"/></svg></span><span><b>ふくしゅう文庫</b><span>生徒別に割り当て</span></span></button>
+<button type="button" class="mat" data-toast="JLPTクイズ N5 / N4 / N3（見本）"><span class="mi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle class="a" cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span><span><b>JLPTクイズ</b><span>N5 / N4 / N3</span></span></button>
+</div>
+<button class="btn sub2 wide" type="button" data-toast="板書からカードを生成した想定（未接続）">板書からカードを作る</button>
+</div>
+<div class="panel">
+<h3>メモの流れ</h3>
+<p class="sub">材料はGeminiメモの見出しと次のステップ、板書、目的と好きな作品。メモが少ない生徒でも、目的と作品から復習クイズを出せる形にしてある。</p>
+<div class="bars">
+<div class="bar-row"><span>メモ到着</span><span class="bar-track"><span class="bar-fill" style="width:86%"></span></span><span class="bar-num">86</span></div>
+<div class="bar-row"><span>板書反映</span><span class="bar-track"><span class="bar-fill" style="width:72%"></span></span><span class="bar-num">72</span></div>
+<div class="bar-row"><span>クイズ生成</span><span class="bar-track"><span class="bar-fill y" style="width:64%"></span></span><span class="bar-num">64</span></div>
+</div>
+</div>
+</section>
+
+<!-- 04 成長と集計 -->
+<section class="screen" id="screen-growth">
+<div class="hd"><div class="num">04</div><div><h2>成長<span class="hl">と集計</span></h2><p>全体の伸びと、目的・作品の傾向</p></div></div>
 <div class="panel">
 <h3>月別レッスン数とスピーキング到達度</h3>
 <p class="sub">棒が月ごとのレッスン数、線が全生徒の平均スピーキング到達度（見本）。メモが貯まるほど線が本物になる。</p>
@@ -259,9 +373,11 @@ th,td{padding:8px 6px}
 <div class="bars" id="mistakeBars"></div>
 </div>
 <div class="panel">
-<h3>目的別</h3>
-<p class="sub">目的ごとの人数と進み方（見本）。目的が違うと、聞く質問も復習も変わる。</p>
-<div class="bars" id="goalBars"></div>
+<h3>予約経路と目的</h3>
+<p class="sub">見本データの集計。本体は同じ形で実データを数える。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>区分</th><th>人数</th><th>レッスン</th></tr></thead>
+<tbody id="aggRows"></tbody></table></div>
 </div>
 </div>
 <div class="panel">
@@ -269,290 +385,278 @@ th,td{padding:8px 6px}
 <p class="sub">生徒が好きな作品の分布（見本）。会話の入口とクイズの題材はここから選ぶ。</p>
 <div class="tiles" id="workTiles"></div>
 </div>
-</section>
-
-<!-- 02 カレンダー -->
-<section class="screen" id="screen-calendar">
-<div class="hd"><div class="num">02</div><div><h2>カレンダー<span class="hl">週表示</span></h2><p>時間軸で見る今週のレッスン</p></div></div>
-<p class="lead">朝6:00〜11:00と夜17:00〜23:00は通常表示、日中11:00〜17:00は「日中は空き」帯に圧縮した週表示。ブロックをタップすると中身が出る。</p>
-<div class="panel">
-<div class="cal-tools">
-<span class="range" id="calRange">2026年12月14日〜20日</span>
-<button id="calPrev" type="button">‹ 前週</button>
-<button id="calThis" type="button" class="this">今週</button>
-<button id="calNext" type="button">次週 ›</button>
-</div>
-<div class="cal" id="calBox" aria-label="カレンダー週表示（見本予定）"></div>
-<div class="legend">
-<span><i style="background:#2563eb"></i>レッスン</span>
-<span><i style="background:#ffe45c;border:1px solid #d9a400"></i>体験</span>
-<span><i style="background:#0e9f6e"></i>ツアー</span>
-<span><i style="background:#64748b"></i>作業</span>
-<span><i style="background:#dc2626;height:3px;border-radius:2px"></i>現在時刻</span>
-<span><i style="background:#fff3b8;border:1.5px dashed #d9a400"></i>日中は空き（圧縮）</span>
-</div>
-<div class="cal-detail" id="calDetail"><b>予定ブロックをタップ</b>すると、生徒・時刻・メモの状態がここに出る。今週は2026年12月14日（月）始まりの見本予定。</div>
-</div>
-</section>
-
-<!-- 03 生徒 -->
-<section class="screen" id="screen-students">
-<div class="hd"><div class="num">03</div><div><h2>生徒カードと<span class="hl">専用クイズ</span></h2><p>その人の目的と作品に合わせた復習</p></div></div>
-<p class="lead">カードを開くと、聞くと面白い質問、今復習すると効くもの、専用クイズと単語リストが出る。クイズはタップで答え方表示、量産し直しと文面コピーができる。</p>
-<div class="students" id="studentGrid"></div>
-</section>
-
-<!-- 04 ノート -->
-<section class="screen" id="screen-notes">
-<div class="hd"><div class="num">04</div><div><h2>ノート<span class="hl">Geminiメモ</span></h2><p>到着と板書反映の状態を追う</p></div></div>
-<p class="lead">レッスン後に届くGeminiメモの一覧。到着済みでも板書へ未反映のものが残っていないか、ここで見張る。</p>
-<div class="panel">
-<div class="filters" id="noteFilters">
-<button type="button" class="on" data-filter="all">全部</button>
-<button type="button" data-filter="pending">未反映</button>
-<button type="button" data-filter="done">反映済み</button>
-<button type="button" data-filter="missing">未到着</button>
-</div>
-<div id="noteList"></div>
-<p class="count-line" id="noteCount"></p>
-</div>
-<div class="panel">
-<h3>メモの流れ</h3>
-<p class="sub">材料はGeminiメモの見出しと次のステップ、板書、目的と好きな作品。メモが少ない生徒でも、目的と作品から復習クイズを出せる形にしてある。</p>
-<div class="bars">
-<div class="bar-row"><span>メモ到着</span><span class="bar-track"><span class="bar-fill" style="width:86%"></span></span><span class="bar-num">86</span></div>
-<div class="bar-row"><span>板書反映</span><span class="bar-track"><span class="bar-fill" style="width:72%"></span></span><span class="bar-num">72</span></div>
-<div class="bar-row"><span>クイズ生成</span><span class="bar-track"><span class="bar-fill y" style="width:64%"></span></span><span class="bar-num">64</span></div>
-</div>
-</div>
-</section>
-
-<!-- 05 DB -->
-<section class="screen" id="screen-db">
-<div class="hd"><div class="num">05</div><div><h2>DB<span class="hl">集計と検索</span></h2><p>生徒・目的・作品で引ける台帳</p></div></div>
-<p class="lead">集計テーブルと検索。生徒名（仮名）、目的、好きな作品、間違いのキーワードで絞り込める。</p>
-<div class="panel">
-<h3>生徒を検索</h3>
-<p class="sub">例: 旅行、FF6、助詞、JLPT。入力すると下の表がその場で絞られる。</p>
-<div class="searchbox"><input id="dbSearch" type="search" placeholder="生徒・目的・作品・間違いで検索" aria-label="生徒を検索"></div>
-<div class="table-wrap"><table>
-<thead><tr><th style="width:16%">生徒</th><th style="width:24%">目的</th><th style="width:26%">好きな作品</th><th style="width:14%">メモ</th><th style="width:20%">最終レッスン</th></tr></thead>
-<tbody id="dbRows"></tbody>
-</table></div>
-<p class="count-line" id="dbCount"></p>
-</div>
-<div class="grid2">
-<div class="panel">
-<h3>目的別の集計</h3>
-<p class="sub">目的ごとの人数と月レッスン数（見本）。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>目的</th><th>人数</th><th>月レッスン</th></tr></thead>
-<tbody>
-<tr><td>旅行で話せる</td><td>14人</td><td>34件</td></tr>
-<tr><td>字幕なしでアニメ</td><td>11人</td><td>27件</td></tr>
-<tr><td>JLPT</td><td>8人</td><td>16件</td></tr>
-<tr><td>仕事で使える</td><td>5人</td><td>11件</td></tr>
-</tbody></table></div>
-</div>
-<div class="panel">
-<h3>蓄積の状態</h3>
-<p class="sub">メモ収集は1時間ごとに回る想定。対応表が揃ったら実データ版はmini限定でこの画面に載せる。</p>
-<div class="bars">
-<div class="bar-row"><span>メモ保存</span><span class="bar-track"><span class="bar-fill" style="width:86%"></span></span><span class="bar-num">86</span></div>
-<div class="bar-row"><span>板書反映</span><span class="bar-track"><span class="bar-fill" style="width:72%"></span></span><span class="bar-num">72</span></div>
-<div class="bar-row"><span>クイズ生成</span><span class="bar-track"><span class="bar-fill y" style="width:64%"></span></span><span class="bar-num">64</span></div>
-</div>
-</div>
-</div>
 <div class="final">
 <h3>次の一手</h3>
-<p>土台は <a href="https://lessons.animesenseijp.com/">今のダッシュボード</a> の統計と検索。生徒名と板書ドキュメントの対応表が揃ったら、実データは公開ページへ出さずmini限定で載せる。</p>
+<p>実名入りの本体はmini限定のじゅぎょうログ側に置き、この公開ページは仮名・見本だけで形を決める。土台の統計は <a href="https://lessons.animesenseijp.com/">今のダッシュボード</a> と同じ考え方。</p>
 </div>
 </section>
 </div></main></div>
 
 <nav class="tabbar" aria-label="画面切り替え">
-<button class="tab on" data-tab="home" aria-label="ホーム" title="ホーム"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.6 12 4l9 7.6"/><path d="M15.6 6.9V4.6h2.4v4.3"/><path d="M5.6 9.9V20h12.8V9.9"/><path class="a" d="M10 20v-5.2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20"/></svg></button>
-<button class="tab" data-tab="calendar" aria-label="カレンダー" title="カレンダー"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2.6"/><path d="M3.4 9.8h17.2M8 2.9v4.2M16 2.9v4.2"/><g fill="currentColor" stroke="none"><circle cx="7.9" cy="13.4" r="1.15"/><circle cx="12" cy="13.4" r="1.15"/><circle cx="16.1" cy="13.4" r="1.15"/><circle cx="7.9" cy="17.2" r="1.15"/><circle cx="12" cy="17.2" r="1.15"/></g><rect class="a" x="14.2" y="15.3" width="3.8" height="3.8" rx=".9" stroke-width="1.6"/></svg></button>
-<button class="tab" data-tab="students" aria-label="生徒" title="生徒"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 2.9 20.6 6.2 12 9.5 3.4 6.2Z"/><path d="M19.4 6.7v4.1"/><circle cx="19.4" cy="11.6" r=".6" fill="currentColor"/><path d="M8.3 8.3v1.1a3.7 3.7 0 0 0 7.4 0V8.3"/><path d="M5.4 21.2c0-3.6 2.9-5.6 6.6-5.6s6.6 2 6.6 5.6"/></svg></button>
-<button class="tab" data-tab="notes" aria-label="ノート" title="ノート"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.2" width="12.6" height="17.6" rx="2"/><path d="M3.4 7.4h3.4M3.4 12h3.4M3.4 16.6h3.4M9.4 7.8h5.2M9.4 11.2h3.6"/><path class="a" d="M19.3 9.6a1.4 1.4 0 0 1 2 2l-7.4 7.4-3 .9.9-3Z"/><path d="M17.8 11.1l2 2"/></svg></button>
-<button class="tab" data-tab="db" aria-label="DB" title="DB"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse class="a" cx="12" cy="5.9" rx="7.5" ry="2.8"/><path d="M4.5 5.9v12.2c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V5.9"/><path d="M4.5 10c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8M4.5 14.1c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></svg></button>
+<button class="tab on" data-tab="calendar" aria-label="カレンダー" title="カレンダー"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2.6"/><path d="M3.4 9.8h17.2M8 2.9v4.2M16 2.9v4.2"/><g fill="currentColor" stroke="none"><circle cx="7.9" cy="13.4" r="1.15"/><circle cx="12" cy="13.4" r="1.15"/><circle cx="16.1" cy="13.4" r="1.15"/><circle cx="7.9" cy="17.2" r="1.15"/><circle cx="12" cy="17.2" r="1.15"/></g><rect class="a" x="14.2" y="15.3" width="3.8" height="3.8" rx=".9" stroke-width="1.6"/></svg></button>
+<button class="tab" data-tab="students" aria-label="生徒カルテ" title="生徒カルテ"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 2.9 20.6 6.2 12 9.5 3.4 6.2Z"/><path d="M19.4 6.7v4.1"/><circle cx="19.4" cy="11.6" r=".6" fill="currentColor"/><path d="M8.3 8.3v1.1a3.7 3.7 0 0 0 7.4 0V8.3"/><path d="M5.4 21.2c0-3.6 2.9-5.6 6.6-5.6s6.6 2 6.6 5.6"/></svg></button>
+<button class="plus" data-start aria-label="レッスン開始" title="レッスン開始"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button class="tab" data-tab="notes" aria-label="ノートと教材" title="ノートと教材"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.2" width="12.6" height="17.6" rx="2"/><path d="M3.4 7.4h3.4M3.4 12h3.4M3.4 16.6h3.4M9.4 7.8h5.2M9.4 11.2h3.6"/><path class="a" d="M19.3 9.6a1.4 1.4 0 0 1 2 2l-7.4 7.4-3 .9.9-3Z"/><path d="M17.8 11.1l2 2"/></svg></button>
+<button class="tab" data-tab="growth" aria-label="成長と集計" title="成長と集計"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 3.8v16.6h16.8"/><path d="M6.8 16.2l4-4.6 3.2 2.6 5.2-6.4"/><circle class="a" cx="19.2" cy="7.8" r="2"/></svg></button>
 </nav>
+<div class="sheet" id="sheet"><div class="spanel" id="spanel" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
 <script>
+/* ===== 共通 ===== */
+const $=id=>document.getElementById(id);
+const DOWJ="日月火水木金土";
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const hm=min=>Math.floor(min/60)+":"+pad(min%60);
+const md=s=>(+s.slice(5,7))+"/"+(+s.slice(8,10));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2300)}
+document.querySelectorAll("[data-toast]").forEach(b=>b.addEventListener("click",()=>toast(b.dataset.toast)));
+
+/* ===== 見本データ（仮名のみ。実名は公開ページに出さない） ===== */
+const NOW=new Date();
+const TODAY=iso(NOW);
+const nowMin=NOW.getHours()*60+NOW.getMinutes();
+const KINDS=["日本語","体験","英会話","グループ"];
+/* slots: [曜日0=日, 開始分, 分数] */
+const STUDENTS=[
+{name:"Aさん",color:"#2563eb",srcs:["italki"],goal:"旅行で話せる",level:"初級",works:["FF6","転生貴族"],mistakes:["カタカナ読み","ひらがな読み書き"],recent:"自己紹介と数字・時刻",homework:"ひらがな・カタカナ習得と教材入手",words:["旅行","再訪","現地","趣味","毎シーズン"],slots:[[1,480,60],[5,600,60]],from:"2025-05-12"},
+{name:"Bさん",color:"#0e9f6e",srcs:["自社"],goal:"字幕なしでアニメ",level:"中級",works:["ブルーアーカイブ","フリーレン"],mistakes:["動詞の活用","語彙不足で言い換え"],recent:"ライブ参加と鑑賞予定",homework:"好きな場面を日本語で説明",words:["印象的","鑑賞","予定","実績","傾向"],slots:[[1,600,60],[3,1140,60]],from:"2024-11-04"},
+{name:"Cさん",color:"#b8860b",srcs:["italki"],goal:"JLPT N3",level:"中級",works:["鬼滅の刃","薬屋のひとりごと"],mistakes:["助詞（は/が）","長音・促音"],recent:"読解と聴解の模試",homework:"模試の復習と単語50個",words:["対策","模試","聴解","読解","復習"],slots:[[2,540,60],[4,540,60]],from:"2025-02-03"},
+{name:"Dさん",color:"#7c3aed",srcs:["italki"],goal:"仕事で使える",level:"上級",works:["進撃の巨人","チェンソーマン"],mistakes:["敬語・丁寧さ","文の組み立て"],recent:"職場の報告と相談",homework:"会議の報告文を書く",words:["報告","相談","確認","対応","期限"],slots:[[3,450,60],[5,480,60]],from:"2024-06-05"},
+{name:"Eさん",color:"#0b2a7a",srcs:["自社"],goal:"旅行で話せる",level:"初級",works:["スパイファミリー","推しの子"],mistakes:["助詞（を/に）","カタカナ読み"],recent:"駅と店での注文",homework:"旅行フレーズ10個を覚える",words:["駅","切符","おすすめ","予約","写真"],slots:[[1,1140,60],[6,1020,60]],from:"2025-09-01"},
+{name:"Fさん",color:"#0284c7",srcs:["italki","自社"],goal:"字幕なしでアニメ",level:"中級",works:["FF6","ブルーアーカイブ"],mistakes:["動詞の活用","語彙不足で言い換え"],recent:"ゲームの進捗と推しキャラ",homework:"推しキャラ紹介文",words:["進捗","推し","攻略","装備","育成"],slots:[[2,1200,60],[4,1260,60],[0,1020,60]],from:"2025-03-02"},
+{name:"Gさん",color:"#c2410c",srcs:["自社"],goal:"旅行で話せる",level:"入門",works:["ジブリ"],mistakes:["ひらがな読み書き"],recent:"体験レッスン（目的と好きな作品）",homework:"ひらがな あ〜こ",words:["こんにちは","ありがとう","すみません"],slots:[[4,1050,30]],trial:true},
+{name:"Hさん",color:"#be185d",srcs:["italki"],goal:"JLPT N4",level:"初級",works:["ワンピース","ハイキュー!!"],mistakes:["て形","数え方"],recent:"て形の練習",homework:"て形プリント",words:["食べて","見て","行って","数","枚"],slots:[[6,540,45]],from:"2025-07-05"},
+{name:"Iさん",color:"#4d7c0f",srcs:["自社"],goal:"日本の友達と話す",level:"中級",works:["呪術廻戦"],mistakes:["くだけた言い方","語尾"],recent:"友達との雑談",homework:"週末の予定を話す",words:["マジで","やばい","めっちゃ","週末","予定"],slots:[[0,1260,60]],from:"2024-09-01",until:"2025-10-26"},
+{name:"Jさん",color:"#334155",srcs:["italki"],goal:"字幕なしでアニメ",level:"上級",works:["攻殻機動隊","エヴァンゲリオン"],mistakes:["専門語彙","聞き取り速度"],recent:"アニメの台詞の聞き取り",homework:"1話分のシャドーイング",words:["台詞","演出","作画","伏線","考察"],slots:[[3,1260,60]],from:"2023-10-04",until:"2025-12-03"},
+{name:"Kさん",color:"#0f766e",srcs:["italki"],goal:"仕事で使える",level:"中級",works:["サラリーマン金太郎"],mistakes:["敬語・丁寧さ"],recent:"メールの書き方",homework:"お礼メールを書く",words:["拝見","承知","恐縮","念のため"],slots:[[2,420,60]],from:"2025-11-04"},
+{name:"Lさん",color:"#9333ea",srcs:["自社"],goal:"JLPT N2",level:"上級",works:["君の名は。","葬送のフリーレン"],mistakes:["文法の使い分け","読解速度"],recent:"N2文法の総まとめ",homework:"文法問題30問",words:["ものの","にしては","わりに","次第"],slots:[[5,1200,60]],from:"2025-04-04"}
+];
+STUDENTS.forEach((s,i)=>{s.idx=i;s.srcLabel=s.srcs.join("＋")});
+/* 予定の生成：開始日から今日+8週まで毎週。お休みとずれを少し混ぜる */
+const EVENTS=[];
+(function(){
+  const end=new Date(NOW);end.setDate(end.getDate()+56);
+  STUDENTS.forEach(s=>{
+    if(s.trial){const d=new Date(NOW);d.setDate(d.getDate()-d.getDay()+s.slots[0][0]);
+      EVENTS.push({date:iso(d),start:s.slots[0][1],dur:s.slots[0][2],st:s.idx,kind:1,src:s.srcs[0]});return}
+    const from=new Date(s.from+"T00:00:00"),until=s.until?new Date(s.until+"T00:00:00"):end;
+    s.slots.forEach(([dow,start,dur],k)=>{
+      const d=new Date(from);d.setDate(d.getDate()+((dow-d.getDay()+7)%7));
+      for(let n=0;d<=until&&d<=end;d.setDate(d.getDate()+7),n++){
+        if((n*7+s.idx*3+k*5)%11===4)continue;
+        const shift=((n+s.idx)%9===0)?30:0;
+        EVENTS.push({date:iso(d),start:start+shift,dur,st:s.idx,kind:s.goal.startsWith("日本")?3:0,src:s.srcs[(n+k)%s.srcs.length]});
+      }
+    });
+  });
+  EVENTS.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.start-b.start);
+})();
+const BYDATE={};EVENTS.forEach(e=>(BYDATE[e.date]=BYDATE[e.date]||[]).push(e));
+const isPast=e=>e.date<TODAY||(e.date===TODAY&&e.start<=nowMin);
+const evKey=e=>e.date+String(e.start).padStart(4,"0");
+STUDENTS.forEach(s=>{
+  const ev=EVENTS.filter(e=>e.st===s.idx),past=ev.filter(isPast),fut=ev.filter(e=>!isPast(e));
+  s.count=ev.length;s.past=past.length;
+  s.lastE=past[past.length-1]||null;s.nextE=fut[0]||null;
+  s.last=s.lastE?md(s.lastE.date):"—";
+  s.next=s.nextE?md(s.nextE.date)+" "+hm(s.nextE.start):"未定";
+  s.hist=fut.slice(0,3).reverse().concat(past.slice().reverse());
+});
+const evLabel=e=>e.src+"・"+KINDS[e.kind]+" "+e.dur+"分";
+
 /* ===== タブ切り替え（PCサイドバー／スマホ下固定タブ共通） ===== */
-const TABS=["home","calendar","students","notes","db"];
+const TABS=["calendar","students","notes","growth"];
 function switchTab(name){
-  if(!TABS.includes(name))name="home";
+  if(!TABS.includes(name))name="calendar";
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id==="screen-"+name));
   document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
   if(location.hash!=="#"+name)history.replaceState(null,"","#"+name);
   window.scrollTo({top:0});
+  if(name==="calendar")renderCal();
 }
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
-document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.goto)));
+document.querySelectorAll("[data-start]").forEach(b=>b.addEventListener("click",openStart));
 
-/* ===== ホームのグラフ・バー・タイル（見本データ） ===== */
-const GROWTH=[["スピーキング到達度",72],["語彙の広がり",64],["聞き取り",58],["読み書き",47]];
-const MISTAKES=[["助詞（は/が/を/に）",86],["動詞の活用",74],["語彙不足で言い換え",68],["敬語・丁寧さ",52],["カタカナ読み",44],["長音・促音",38]];
-const GOALS=[["旅行で話せる",78],["字幕なしでアニメ",66],["JLPT",54],["仕事で使える",42]];
-const WORKS=[["鬼滅の刃","9人"],["フリーレン","8人"],["FF6","6人"],["ブルーアーカイブ","6人"],["薬屋のひとりごと","5人"],["スパイファミリー","5人"],["進撃の巨人","4人"],["推しの子","4人"]];
-function bars(id,rows,yellow){
-  document.getElementById(id).innerHTML=rows.map(r=>
-    `<div class="bar-row"><span>${r[0]}</span><span class="bar-track"><span class="bar-fill ${yellow?"y":""}" style="width:${r[1]}%"></span></span><span class="bar-num">${r[1]}</span></div>`).join("");
+/* ===== カレンダー（じゅぎょうログ方式：日曜始まり・5〜24時を1画面に収める・週/月切替） ===== */
+const H0=5,H1=24;
+let calMode="week",anchor=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()),sel=TODAY;
+function weekStart(d){const s=new Date(d);s.setDate(s.getDate()-s.getDay());return s}
+function gridHeight(){
+  if(window.innerWidth>860)return Math.max(560,Math.min(760,window.innerHeight-250));
+  return Math.max(430,window.innerHeight-300);
 }
-bars("growthBars",GROWTH);bars("mistakeBars",MISTAKES,true);bars("goalBars",GOALS);
-document.getElementById("workTiles").innerHTML=WORKS.map(w=>`<div class="tile"><b>${w[0]}</b><span>好きな生徒 ${w[1]}</span></div>`).join("");
+/* 同じ時間に重なった予定は横に並べる */
+function layout(evs){
+  const ov=(a,b)=>a.start<b.start+b.dur&&b.start<a.start+a.dur;
+  const out=evs.map(e=>({e,col:0,cols:1}));
+  out.forEach((o,i)=>{const used=out.slice(0,i).filter(p=>ov(p.e,o.e)).map(p=>p.col);while(used.includes(o.col))o.col++});
+  out.forEach(o=>{o.cols=1+Math.max(...out.filter(p=>ov(p.e,o.e)).map(p=>p.col))});
+  return out;
+}
+function renderCal(){
+  const narrow=window.innerWidth<500,tiny=window.innerWidth<360;
+  $("segWeek").classList.toggle("on",calMode==="week");$("segMonth").classList.toggle("on",calMode==="month");
+  let h="";
+  if(calMode==="week"){
+    const st=weekStart(anchor),en=new Date(st);en.setDate(en.getDate()+6);
+    $("calTitle").textContent=(narrow?"":st.getFullYear()+"年 ")+(st.getMonth()+1)+"/"+st.getDate()+" 〜 "+(en.getMonth()+1)+"/"+en.getDate();
+    const gh=gridHeight(),y=min=>(min-H0*60)/((H1-H0)*60)*gh;
+    const days=[...Array(7)].map((_,i)=>{const d=new Date(st);d.setDate(d.getDate()+i);return d});
+    h=`<div class="gweek"><div class="ghead"><div class="corner"></div>`+days.map((d,i)=>{const ds=iso(d);
+      return `<button type="button" data-day="${ds}" class="${i===0?"sun":i===6?"sat":""}${ds===TODAY?" today":""}${ds===sel?" sel":""}">${DOWJ[i]}<b>${d.getDate()}</b></button>`}).join("");
+    h+=`</div><div class="gbody" style="--gh:${gh}px;--hstep:${gh/(H1-H0)}px"><div class="gutter">`;
+    for(let hr=H0+1;hr<H1;hr+=(narrow?2:1))h+=`<span style="top:${y(hr*60)}px">${hr}:00</span>`;
+    h+=`</div>`;
+    days.forEach(d=>{const ds=iso(d);
+      h+=`<div class="gcol${ds===TODAY?" today":""}${ds===sel?" sel":""}" data-day="${ds}">`;
+      layout(BYDATE[ds]||[]).forEach(({e,col,cols})=>{const s=STUDENTS[e.st];
+        const top=y(e.start),ht=Math.max(narrow?24:28,y(e.start+e.dur)-top-2);
+        h+=`<button type="button" class="gev" data-st="${e.st}" title="${hm(e.start)} ${esc(s.name)}（${evLabel(e)}）" style="top:${top+1}px;height:${ht}px;left:calc(${col/cols*100}% + 1.5px);width:calc(${100/cols}% - 3px);background:${s.color}"><b>${esc(tiny?s.name.replace("さん",""):s.name)}</b><small>${hm(e.start)}</small></button>`});
+      if(ds===TODAY&&nowMin>=H0*60)h+=`<div class="nowline" style="top:${y(nowMin)}px" title="現在時刻 ${hm(nowMin)}"></div>`;
+      h+=`</div>`});
+    h+=`</div></div>`;
+  }else{
+    $("calTitle").textContent=anchor.getFullYear()+"年"+(anchor.getMonth()+1)+"月";
+    const start=new Date(anchor.getFullYear(),anchor.getMonth(),1);start.setDate(start.getDate()-start.getDay());
+    const maxEv=narrow?2:3;
+    h=`<div class="gmonth">`+[...DOWJ].map((w,i)=>`<div class="dow${i===0?" sun":i===6?" sat":""}">${w}</div>`).join("");
+    for(let i=0;i<42;i++){const d=new Date(start);d.setDate(d.getDate()+i);const ds=iso(d),evs=BYDATE[ds]||[];
+      h+=`<button type="button" class="mday${d.getMonth()!==anchor.getMonth()?" out":""}${ds===TODAY?" today":""}${ds===sel?" sel":""}" data-day="${ds}"><span class="d">${d.getDate()}</span>`+
+        evs.slice(0,maxEv).map(e=>`<span class="mev" style="background:${STUDENTS[e.st].color}">${narrow?"":hm(e.start)+" "}${esc(STUDENTS[e.st].name)}</span>`).join("")+
+        (evs.length>maxEv?`<span class="more">+${evs.length-maxEv}</span>`:"")+`</button>`}
+    h+=`</div>`;
+  }
+  $("cal").innerHTML=h;
+  $("cal").querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{sel=b.dataset.day;renderCal();renderDay()}));
+  $("cal").querySelectorAll(".gev").forEach(b=>b.addEventListener("click",ev=>{ev.stopPropagation();openKarte(+b.dataset.st)}));
+}
+function renderDay(){
+  const sd=new Date(sel+"T00:00:00"),list=BYDATE[sel]||[];
+  $("dayTitle").textContent=(sd.getMonth()+1)+"月"+sd.getDate()+"日（"+DOWJ[sd.getDay()]+"）のレッスン"+(sel===TODAY?"・今日":"");
+  $("dayList").innerHTML=list.length?list.map(e=>{const s=STUDENTS[e.st];
+    return `<button type="button" class="lesson" data-st="${e.st}" style="border-left-color:${s.color}"><span class="t">${hm(e.start)}</span><span class="m"><b>${esc(s.name)}</b><span>${evLabel(e)}・${esc(s.goal)}</span></span><span class="go">›</span></button>`}).join("")
+    :`<div class="empty">この日はレッスンなし</div>`;
+  $("dayList").querySelectorAll(".lesson").forEach(b=>b.addEventListener("click",()=>openKarte(+b.dataset.st)));
+}
+function renderTodayAlert(){
+  const list=BYDATE[TODAY]||[];
+  $("todayAlert").innerHTML=`<b>今日 ${NOW.getMonth()+1}/${NOW.getDate()}（${DOWJ[NOW.getDay()]}） ${list.length}レッスン</b>（見本）`+
+    (list.length?`<div class="today-list">${list.map(e=>`<button type="button" data-st="${e.st}"><span class="dot" style="background:${STUDENTS[e.st].color}"></span>${hm(e.start)} ${esc(STUDENTS[e.st].name)}</button>`).join("")}</div>`:"");
+  $("todayAlert").querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>openKarte(+b.dataset.st)));
+}
+$("calPrev").addEventListener("click",()=>{calMode==="week"?anchor.setDate(anchor.getDate()-7):anchor.setMonth(anchor.getMonth()-1,1);renderCal()});
+$("calNext").addEventListener("click",()=>{calMode==="week"?anchor.setDate(anchor.getDate()+7):anchor.setMonth(anchor.getMonth()+1,1);renderCal()});
+$("calToday").addEventListener("click",()=>{anchor=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate());sel=TODAY;renderCal();renderDay()});
+$("segWeek").addEventListener("click",()=>{calMode="week";anchor=new Date(sel+"T00:00:00");renderCal()});
+$("segMonth").addEventListener("click",()=>{calMode="month";anchor=new Date(sel+"T00:00:00");renderCal()});
+let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(renderCal,150)});
 
-/* ===== カレンダー週表示（朝・夜は通常、日中11:00〜17:00は圧縮帯） ===== */
-const DOW=["月","火","水","木","金","土","日"];
-const BASE_MONDAY=new Date(2026,11,14); /* 2026-12-14 月曜 */
-const TYPE_LABEL={lesson:"レッスン",trial:"体験レッスン",tour:"ツアー",work:"作業"};
-/* day:0=月..6=日, start/end: 0時からの分。予定は朝(6-11時)と夜(17-23時)に置く見本 */
-const BASE_EVENTS=[
- {day:0,start:480,end:540,title:"Aさん",type:"lesson"},
- {day:0,start:600,end:660,title:"Bさん",type:"lesson"},
- {day:0,start:1140,end:1200,title:"Eさん",type:"lesson"},
- {day:1,start:540,end:600,title:"Cさん",type:"lesson"},
- {day:1,start:1200,end:1260,title:"Fさん",type:"lesson"},
- {day:2,start:450,end:510,title:"Dさん",type:"lesson"},
- {day:2,start:1140,end:1200,title:"Bさん",type:"lesson"},
- {day:3,start:540,end:600,title:"Cさん",type:"lesson"},
- {day:3,start:1050,end:1110,title:"Gさん体験",type:"trial"},
- {day:3,start:1260,end:1320,title:"Fさん",type:"lesson"},
- {day:4,start:480,end:540,title:"Dさん",type:"lesson"},
- {day:4,start:600,end:660,title:"Aさん",type:"lesson"},
- {day:5,start:540,end:660,title:"ツアー下見",type:"tour"},
- {day:5,start:1020,end:1080,title:"Eさん",type:"lesson"},
- {day:5,start:1200,end:1260,title:"Bさん",type:"lesson"},
- {day:6,start:540,end:630,title:"クイズ作成",type:"work"},
- {day:6,start:1020,end:1080,title:"Fさん",type:"lesson"}
-];
-const ALLDAY=[{day:4,label:"メモ締め"}];
-let weekOffset=0;
-const LETTERS=["A","B","C","D","E","F"];
-function eventsForWeek(off){
-  if(off===0)return BASE_EVENTS;
-  return BASE_EVENTS.map((e,i)=>{
-    let title=e.title;
-    const m=title.match(/^([A-F])さん$/);
-    if(m)title=LETTERS[(LETTERS.indexOf(m[1])+off*2+7)%6]+"さん";
-    const dur=e.end-e.start;
-    let start=e.start+(((off+i)%3)-1)*30;
-    if(e.start<660)start=Math.max(360,Math.min(start,660-dur));       /* 朝の帯の中に収める */
-    else start=Math.max(1020,Math.min(start,1380-dur));               /* 夜の帯の中に収める */
-    return {...e,title,start,end:start+dur};
-  });
-}
-function fmt(min){return Math.floor(min/60)+":"+String(min%60).padStart(2,"0")}
-function calVars(){
-  const cs=getComputedStyle(document.documentElement);
-  return {hh:parseFloat(cs.getPropertyValue("--hh"))||40,midh:parseFloat(cs.getPropertyValue("--midh"))||36};
-}
-/* 分 -> 縦位置px。朝6-11時=通常、日中11-17時=圧縮帯、夜17-23時=通常 */
-function yOf(min,hh,midh){
-  if(min<=660)return (min-360)/60*hh;
-  if(min<=1020)return 5*hh+(min-660)/360*midh;
-  return 5*hh+midh+(min-1020)/60*hh;
-}
-function renderCalendar(){
-  const {hh,midh}=calVars();
-  const monday=new Date(BASE_MONDAY);monday.setDate(monday.getDate()+weekOffset*7);
-  const sunday=new Date(monday);sunday.setDate(sunday.getDate()+6);
-  const sameMonth=monday.getMonth()===sunday.getMonth();
-  document.getElementById("calRange").textContent=
-    `${window.innerWidth<500?"":monday.getFullYear()+"年"}${monday.getMonth()+1}月${monday.getDate()}日〜${sameMonth?"":(sunday.getMonth()+1)+"月"}${sunday.getDate()}日`;
-  const days=[...Array(7)].map((_,i)=>{const d=new Date(monday);d.setDate(d.getDate()+i);return d});
-  const isTodayCol=i=>weekOffset===0&&i===0; /* 見本の今日=12月14日(月) */
-  let html=`<div class="cal-head"><div class="corner">時刻</div>`+days.map((d,i)=>
-    `<div class="dhead ${i===5?"sat":""} ${i===6?"sun":""} ${isTodayCol(i)?"today":""}"><span class="dow">${DOW[i]}${isTodayCol(i)?'<span class="today-tag">・今日</span>':""}</span><span class="dnum">${d.getDate()}</span></div>`).join("")+`</div>`;
-  const allday=ALLDAY.map(a=>({...a,day:(a.day+weekOffset*2+14)%7}));
-  html+=`<div class="cal-allday"><div class="corner">終日</div>`+days.map((d,i)=>{
-    const chips=allday.filter(a=>a.day===i).map(a=>`<span class="allday-chip">${a.label}</span>`).join("");
-    return `<div class="allday-cell">${chips}</div>`}).join("")+`</div>`;
-  /* 時刻ラベルと時間線: 朝6-11時、夜17-23時。日中は圧縮帯で省略 */
-  const labelHours=[6,7,8,9,10,11,17,18,19,20,21,22,23];
-  html+=`<div class="cal-body"><div class="time-gutter">`+labelHours.map(h=>
-    `<span style="top:${yOf(h*60,hh,midh)}px">${h}:00</span>`).join("")+`</div>`;
-  const events=eventsForWeek(weekOffset);
-  html+=days.map((d,i)=>{
-    let col=`<div class="daycol ${isTodayCol(i)?"today":""}">`;
-    col+=labelHours.map(h=>`<div class="hourline" style="top:${yOf(h*60,hh,midh)}px"></div>`).join("");
-    col+=events.filter(e=>e.day===i).map(e=>{
-      const top=yOf(e.start,hh,midh),height=Math.max(20,yOf(e.end,hh,midh)-top-2);
-      return `<button type="button" class="ev ${e.type}" style="top:${top+1}px;height:${height}px" data-ev="${e.title}|${e.start}|${e.end}|${e.type}|${i}"><b>${e.title}</b><span>${fmt(e.start)}-${fmt(e.end)}</span></button>`;
-    }).join("");
-    if(isTodayCol(i)){
-      const now=new Date();const nowMin=now.getHours()*60+now.getMinutes();
-      if(nowMin>=360&&nowMin<=1380)col+=`<div class="nowline" style="top:${yOf(nowMin,hh,midh)}px" title="現在時刻 ${fmt(nowMin)}"></div>`;
-    }
-    return col+`</div>`;
-  }).join("");
-  html+=`<div class="midband">日中は空き<small>11:00〜17:00 圧縮表示</small></div></div>`;
-  document.getElementById("calBox").innerHTML=html;
-  document.querySelectorAll(".ev").forEach(btn=>btn.addEventListener("click",()=>{
-    const [title,start,end,type,day]=btn.dataset.ev.split("|");
-    const d=days[+day];
-    const memo=type==="lesson"?"Geminiメモはレッスン後に到着し、ノート画面で反映状態を追う。":
-               type==="trial"?"体験後は目的と好きな作品を聞いて生徒カードを作る。":
-               type==="tour"?"ツアー側の予定。レッスンの空き判定にも使う。":"クイズ量産と板書整理の作業枠。";
-    document.getElementById("calDetail").innerHTML=
-      `<b>${d.getMonth()+1}月${d.getDate()}日(${DOW[+day]}) ${fmt(+start)}-${fmt(+end)} ${title}</b>（${TYPE_LABEL[type]}・見本予定）<br>${memo}`;
-  }));
-}
-document.getElementById("calPrev").addEventListener("click",()=>{weekOffset--;renderCalendar()});
-document.getElementById("calNext").addEventListener("click",()=>{weekOffset++;renderCalendar()});
-document.getElementById("calThis").addEventListener("click",()=>{weekOffset=0;renderCalendar()});
-let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(renderCalendar,150)});
-renderCalendar();
+/* ===== シート ===== */
+let timer=null,sec=0;
+function openPanel(html){const p=$("spanel");p.innerHTML=`<button class="close" type="button" aria-label="閉じる">×</button>`+html;p.scrollTop=0;$("sheet").classList.add("on");document.body.classList.add("lock");p.querySelector(".close").addEventListener("click",closeSheet)}
+function closeSheet(){$("sheet").classList.remove("on");document.body.classList.remove("lock");clearInterval(timer)}
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 
-/* ===== 生徒カードと専用クイズ（見本データ） ===== */
-const STUDENTS=[
-{name:"Aさん",meta:"初級・体験から継続中",goal:"旅行で話せる",level:"初級",works:["FF6","転生貴族"],mistakes:["カタカナ読み","ひらがな読み書き"],recent:"自己紹介と数字・時刻",homework:"ひらがな・カタカナ習得と教材入手",words:["旅行","再訪","現地","趣味","毎シーズン"],memos:42,last:"12月14日"},
-{name:"Bさん",meta:"中級・週1回",goal:"字幕なしでアニメ",level:"中級",works:["ブルーアーカイブ","フリーレン"],mistakes:["動詞の活用","語彙不足で言い換え"],recent:"ライブ参加と鑑賞予定",homework:"好きな場面を日本語で説明",words:["印象的","鑑賞","予定","実績","傾向"],memos:38,last:"12月14日"},
-{name:"Cさん",meta:"中級・JLPT対策",goal:"JLPT N3",level:"中級",works:["鬼滅の刃","薬屋のひとりごと"],mistakes:["助詞（は/が）","長音・促音"],recent:"読解と聴解の模試",homework:"模試の復習と単語50個",words:["対策","模試","聴解","読解","復習"],memos:35,last:"12月13日"},
-{name:"Dさん",meta:"上級・会話中心",goal:"仕事で使える",level:"上級",works:["進撃の巨人","チェンソーマン"],mistakes:["敬語・丁寧さ","文の組み立て"],recent:"職場の報告と相談",homework:"会議の報告文を書く",words:["報告","相談","確認","対応","期限"],memos:29,last:"12月12日"},
-{name:"Eさん",meta:"初級・旅行前",goal:"旅行で話せる",level:"初級",works:["スパイファミリー","推しの子"],mistakes:["助詞（を/に）","カタカナ読み"],recent:"駅と店での注文",homework:"旅行フレーズ10個を覚える",words:["駅","切符","おすすめ","予約","写真"],memos:18,last:"12月11日"},
-{name:"Fさん",meta:"中級・ゲーム好き",goal:"字幕なしでアニメ",level:"中級",works:["FF6","ブルーアーカイブ"],mistakes:["動詞の活用","語彙不足で言い換え"],recent:"ゲームの進捗と推しキャラ",homework:"推しキャラ紹介文",words:["進捗","推し","攻略","装備","育成"],memos:31,last:"12月13日"}
-];
+/* ===== 生徒カルテ（シート） ===== */
 let seed=1;
 function pick(a,n){const r=[];let s=seed*997+13;const c=[...a];while(r.length<Math.min(n,c.length)){s=(s*1103515245+12345)%2147483648;r.push(c.splice(s%c.length,1)[0])}return r}
 function quizFor(st){
   const w=st.works[seed%st.works.length],m=st.mistakes[seed%st.mistakes.length];
-  const pool=[
+  return pick([
     {kind:"作品トーク",q:`『${w}』で一番好きな場面はどこですか。日本語で説明してみましょう。`,a:"答え方: 〜の場面が印象的でした。なぜなら〜からです。"},
     {kind:"間違い直し",q:`「${m}」に気をつけて、昨日の出来事を3文で言ってみましょう。`,a:"前回の形を思い出して、ゆっくり組み立てるのがコツ。"},
     {kind:"宿題チェック",q:`宿題「${st.homework}」はどこまで進みましたか。`,a:"答え方: 〜まで終わりました。〜が難しかったです。"},
     {kind:"目的フレーズ",q:`目的「${st.goal}」のために、今週使いたい文を1つ作ってみましょう。`,a:"実際に使う場面を思い浮かべて作ると定着する。"},
     {kind:"最近トーク",q:`最近のテーマ「${st.recent}」について、進展はありましたか。`,a:"答え方: 先週は〜でした。今は〜です。"},
     {kind:"単語クイズ",q:`単語「${st.words[seed%st.words.length]}」を使って文を作ってみましょう。`,a:"自分の生活に寄せた文にすると覚えやすい。"}
-  ];
-  return pick(pool,5);
+  ],4);
 }
-function detailHTML(st){
-  const qs=quizFor(st);
-  const ask=[`『${st.works[0]}』のどこが一番好きですか`,`最近「${st.recent}」で面白かったことは何ですか`,`目的「${st.goal}」で、できるようになったら一番嬉しいことは何ですか`];
-  return `<div class="detail">
-  <h4>聞くと面白い質問</h4><ul>${ask.map(q=>`<li>${q}</li>`).join("")}</ul>
-  <h4>今復習すると効くもの</h4><ul><li>${st.mistakes.join("と")}（最近の間違い）</li><li>宿題: ${st.homework}</li><li>最近のテーマ: ${st.recent}</li></ul>
-  <h4>専用クイズ</h4>
-  ${qs.map(q=>`<div class="quiz" onclick="event.stopPropagation();this.classList.toggle('show')"><span class="kind">${q.kind}</span><div>${q.q}</div><div class="ans">${q.a}</div><div class="tap">タップで答え方を表示</div></div>`).join("")}
-  <h4>単語リスト</h4><div class="words">${st.words.map(w=>`<span class="chip blue">${w}</span>`).join("")}</div>
-  <div class="btnrow">
-  <button type="button" class="btn sub2" onclick="event.stopPropagation();regen(this)">クイズを量産し直す</button>
-  <button type="button" class="btn ghost" onclick="event.stopPropagation();copyQuiz(this)">文面をコピー</button>
-  </div></div>`;
+function karteTab(s,name){
+  if(name==="hist"){
+    const rows=s.hist.slice(0,40).map(e=>{const fut=!isPast(e);
+      return `<div class="${fut?"up":""}">${e.date.replace(/-/g,"/")} ${hm(e.start)}　${evLabel(e)}${fut?"（予定）":""}</div>`}).join("");
+    return `<div class="hist">${rows}</div>`+(s.hist.length>40?`<p class="count-line">直近の予定3件と過去を新しい順に40件（全${s.count}件・見本）</p>`:"");
+  }
+  if(name==="quiz")return quizFor(s).map(q=>`<div class="quiz"><span class="kind">${q.kind}</span><div>${esc(q.q)}</div><div class="ans">${esc(q.a)}</div><div class="tap">タップで答え方を表示</div></div>`).join("")+
+    `<div class="btnrow"><button type="button" class="btn sub2" data-act="regen">クイズを量産し直す</button><button type="button" class="btn ghost" data-act="copy">文面をコピー</button></div>`;
+  if(name==="board")return `<b>今復習すると効くもの</b><ul style="padding-left:1.2em"><li>${esc(s.mistakes.join("と"))}（最近の間違い）</li><li>宿題: ${esc(s.homework)}</li><li>最近のテーマ: ${esc(s.recent)}</li></ul><b style="display:block;margin-top:8px">単語リスト</b><div class="chips" style="margin-top:4px">${s.words.map(w=>`<span class="chip blue">${esc(w)}</span>`).join("")}</div><p class="count-line">板書ドキュメント連携は本体側でつなぐ（見本）。</p>`;
+  return `連絡履歴の連携は未接続。italki・自社とも、送信は文面を確認してから。<b style="display:block;margin-top:8px">聞くと面白い質問</b><ul style="padding-left:1.2em"><li>『${esc(s.works[0])}』のどこが一番好きですか</li><li>目的「${esc(s.goal)}」で、できるようになったら一番嬉しいことは何ですか</li></ul>`;
 }
-document.getElementById("studentGrid").innerHTML=STUDENTS.map((st,i)=>`<article class="scard" data-i="${i}" onclick="this.classList.toggle('open')">
-<div class="shead"><div class="avatar">${st.name[0]}</div><div><div class="sname">${st.name}</div><div class="smeta">${st.meta}・${st.level}</div></div><span class="schev">›</span></div>
-<div class="chips"><span class="chip">${st.goal}</span>${st.works.map(w=>`<span class="chip blue">${w}</span>`).join("")}</div>
-${detailHTML(st)}</article>`).join("");
-function regen(btn){seed++;const card=btn.closest(".scard");const st=STUDENTS[+card.dataset.i];card.querySelector(".detail").outerHTML=detailHTML(st);card.classList.add("open")}
-function copyQuiz(btn){
-  const card=btn.closest(".scard");const st=STUDENTS[+card.dataset.i];
-  const text=`${st.name} 復習クイズ\n`+quizFor(st).map((q,i)=>`${i+1}. (${q.kind}) ${q.q}`).join("\n")+`\n単語: ${st.words.join("、")}`;
-  if(navigator.clipboard)navigator.clipboard.writeText(text);
-  btn.textContent="コピーした";setTimeout(()=>btn.textContent="文面をコピー",1600);
+function openKarte(i){
+  const s=STUDENTS[i];
+  openPanel(`<div class="khead"><div class="avatar" style="background:${s.color}">${esc(s.name[0])}</div><div style="min-width:0"><h3>${esc(s.name)}</h3><p>${esc(s.srcLabel)}予約・${esc(s.level)}・${esc(s.goal)}</p></div></div>
+  <div class="chips">${s.works.map(w=>`<span class="chip blue">${esc(w)}</span>`).join("")}</div>
+  <div class="kv"><div><small>次回</small><b>${s.next}</b></div><div><small>全期間レッスン</small><b>${s.count}回</b></div><div><small>前回</small><b>${s.last}</b></div><div><small>予約経路</small><b>${esc(s.srcLabel)}</b></div></div>
+  <div class="ktabs"><button type="button" class="on" data-k="hist">履歴</button><button type="button" data-k="quiz">クイズ</button><button type="button" data-k="board">板書</button><button type="button" data-k="contact">連絡</button></div>
+  <div class="kbody" id="kbody">${karteTab(s,"hist")}</div>
+  <button class="btn wide" type="button" id="kStart">＋ この生徒でレッスン開始</button>`);
+  const p=$("spanel");
+  const bind=()=>{
+    p.querySelectorAll(".quiz").forEach(q=>q.addEventListener("click",()=>q.classList.toggle("show")));
+    const r=p.querySelector('[data-act="regen"]');if(r)r.addEventListener("click",()=>{seed++;$("kbody").innerHTML=karteTab(s,"quiz");bind()});
+    const c=p.querySelector('[data-act="copy"]');if(c)c.addEventListener("click",()=>{
+      const text=`${s.name} 復習クイズ\n`+quizFor(s).map((q,i)=>`${i+1}. (${q.kind}) ${q.q}`).join("\n")+`\n単語: ${s.words.join("、")}`;
+      if(navigator.clipboard)navigator.clipboard.writeText(text).catch(()=>{});toast("クイズの文面をコピーした")});
+  };
+  p.querySelectorAll(".ktabs button").forEach(b=>b.addEventListener("click",()=>{
+    p.querySelectorAll(".ktabs button").forEach(x=>x.classList.toggle("on",x===b));$("kbody").innerHTML=karteTab(s,b.dataset.k);bind()}));
+  $("kStart").addEventListener("click",()=>startLesson(i));
+  bind();
 }
+
+/* ===== レッスン開始（＋ボタン） ===== */
+function openStart(){
+  const up=STUDENTS.filter(s=>s.nextE).sort((a,b)=>evKey(a.nextE)<evKey(b.nextE)?-1:1);
+  openPanel(`<div class="khead"><div><h3>レッスン開始</h3><p>生徒を選ぶと、板書とMeetが一緒に開く想定</p></div></div>`+
+    up.map(s=>`<button type="button" class="pickrow" data-st="${s.idx}"><span class="dot" style="background:${s.color}"></span><b>${esc(s.name)}</b><span class="badge next">${s.next}</span></button>`).join(""));
+  $("spanel").querySelectorAll(".pickrow").forEach(b=>b.addEventListener("click",()=>startLesson(+b.dataset.st)));
+}
+function startLesson(i){
+  const s=STUDENTS[i];sec=0;
+  openPanel(`<div class="khead"><div class="avatar" style="background:${s.color}">${esc(s.name[0])}</div><div><h3>${esc(s.name)} レッスン中</h3><p>${esc(s.goal)}・前回 ${s.last}</p></div></div>
+  <div class="timer" id="timer">00:00</div>
+  <input class="txt" id="vocab" placeholder="単語・メモを入れて追加" enterkeyhint="done">
+  <button class="btn ghost wide" type="button" id="addV">板書に追加</button>
+  <div class="kbody board" id="board" style="margin-top:12px">板書メモがここに溜まる。</div>
+  <button class="btn wide" type="button" id="finish">レッスン終了・まとめを作る</button>`);
+  const items=[];
+  const add=()=>{const v=$("vocab");if(!v.value.trim())return;items.push(v.value.trim());$("board").innerHTML=items.map(x=>"・<mark>"+esc(x)+"</mark>").join("<br>");v.value=""};
+  $("addV").addEventListener("click",add);
+  $("vocab").addEventListener("keydown",e=>{if(e.key==="Enter")add()});
+  $("finish").addEventListener("click",()=>{clearInterval(timer);
+    openPanel(`<div class="khead"><div><h3>おつかれさま</h3><p>${esc(s.name)}・${Math.max(1,Math.round(sec/60))}分・板書 ${items.length}件</p></div></div><div class="kbody" style="margin-top:14px">まとめ・復習カード・次回案内の下書きを作った想定。<br>送信は内容を確認してから。</div><button class="btn wide" type="button" id="saveD">下書きを保存</button>`);
+    $("saveD").addEventListener("click",()=>{closeSheet();toast("下書きを保存した（見本）")})});
+  clearInterval(timer);timer=setInterval(()=>{sec++;const t=$("timer");if(t)t.textContent=pad(Math.floor(sec/60))+":"+pad(sec%60)},1000);
+}
+
+/* ===== 生徒一覧（検索＋絞り込み。次回が近い順、未定は前回が新しい順） ===== */
+let stuMode="all";
+const FILTERS=[["all","全員"],["italki","italki"],["自社","自社予約"],["next","次回あり"],["nonext","次回未定"]];
+const ORDER=STUDENTS.slice().sort((a,b)=>{
+  if(a.nextE&&b.nextE)return evKey(a.nextE)<evKey(b.nextE)?-1:1;
+  if(a.nextE)return -1;if(b.nextE)return 1;
+  return (a.lastE?evKey(a.lastE):"")>(b.lastE?evKey(b.lastE):"")?-1:1});
+function renderStudents(){
+  const q=$("q").value.trim().toLowerCase();
+  const hits=ORDER.filter(s=>(stuMode==="all"||s.srcs.includes(stuMode)||(stuMode==="next"&&s.nextE)||(stuMode==="nonext"&&!s.nextE))&&
+    (!q||q.split(/\s+/).every(w=>[s.name,s.goal,s.level,s.srcLabel,...s.works,...s.mistakes].join(" ").toLowerCase().includes(w))));
+  $("studentGrid").innerHTML=hits.map(s=>`<button type="button" class="scard" data-st="${s.idx}">
+<span class="shead"><span class="avatar" style="background:${s.color}">${esc(s.name[0])}</span><span class="who"><span class="sname">${esc(s.name)}</span><span class="smeta">${esc(s.srcLabel)}予約・${esc(s.level)}・${esc(s.goal)}</span></span><span class="badge ${s.nextE?"next":"none"}">${s.nextE?"次回あり":"次回未定"}</span></span>
+<span class="snext">次回 <b>${s.next}</b>　前回 ${s.last}　全期間 <b>${s.count}回</b>（過去${s.past}回）</span>
+<span class="chips">${s.works.map(w=>`<span class="chip blue">${esc(w)}</span>`).join("")}</span></button>`).join("")||`<div class="empty">該当なし。別のキーワードで試す。</div>`;
+  $("studentGrid").querySelectorAll(".scard").forEach(b=>b.addEventListener("click",()=>openKarte(+b.dataset.st)));
+  $("stuCount").textContent=`${hits.length}人を表示中（全${STUDENTS.length}人・仮名の見本）`;
+}
+$("stuFilters").innerHTML=FILTERS.map(([k,l])=>`<button type="button" data-m="${k}" class="${k==="all"?"on":""}">${l}${k==="all"?" "+STUDENTS.length:""}</button>`).join("");
+$("stuFilters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{stuMode=b.dataset.m;$("stuFilters").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));renderStudents()}));
+$("q").addEventListener("input",renderStudents);
+(function(){
+  const it=STUDENTS.filter(s=>s.srcs.includes("italki")).length,own=STUDENTS.filter(s=>s.srcs.includes("自社")).length,both=STUDENTS.filter(s=>s.srcs.length>1).length;
+  $("stuSummary").innerHTML=`<b>見本 ${STUDENTS.length}名・${EVENTS.length}レッスン</b><br><span style="font-size:12.5px;color:var(--mut)">italki ${it}名／自社 ${own}名（両方${both}名）・${EVENTS[0].date.replace(/-/g,"/")}〜${EVENTS[EVENTS.length-1].date.replace(/-/g,"/")}。実名入りの本体はmini限定で、ここには出さない。</span>`;
+})();
 
 /* ===== ノート（Geminiメモ一覧・見本） ===== */
 const NOTES=[
@@ -563,38 +667,32 @@ const NOTES=[
 {date:"12/12",name:"Dさん",status:"done",text:"Geminiメモ到着・宿題チェック済み／職場の報告と相談"},
 {date:"12/11",name:"Eさん",status:"missing",text:"Geminiメモ未到着／駅と店での注文"},
 {date:"12/11",name:"Cさん",status:"done",text:"Geminiメモ到着・板書反映済み／助詞（は/が）の復習"},
-{date:"12/10",name:"Gさん体験",status:"pending",text:"Geminiメモ到着・生徒カード未作成／目的と好きな作品の聞き取り"}
+{date:"12/10",name:"Gさん",status:"pending",text:"体験のメモ到着・生徒カード未作成／目的と好きな作品の聞き取り"}
 ];
 const STATUS_LABEL={done:"反映済み",pending:"未反映",missing:"未到着"};
 function renderNotes(filter){
   const rows=NOTES.filter(n=>filter==="all"||n.status===filter);
-  document.getElementById("noteList").innerHTML=rows.map(n=>
-    `<div class="note-row"><div class="note-date">${n.date}</div><div class="note-main"><b>${n.name}</b><span>${n.text}</span></div><span class="badge ${n.status}">${STATUS_LABEL[n.status]}</span></div>`).join("")
-    ||`<p class="count-line">この状態のメモはない。</p>`;
-  document.getElementById("noteCount").textContent=`${rows.length}件を表示中（全${NOTES.length}件・見本）。未反映 ${NOTES.filter(n=>n.status==="pending").length}件、未到着 ${NOTES.filter(n=>n.status==="missing").length}件。`;
+  $("noteList").innerHTML=rows.map(n=>`<div class="note-row"><div class="note-date">${n.date}</div><div class="note-main"><b>${n.name}</b><span>${n.text}</span></div><span class="badge ${n.status}">${STATUS_LABEL[n.status]}</span></div>`).join("")||`<p class="count-line">この状態のメモはない。</p>`;
+  $("noteCount").textContent=`${rows.length}件を表示中（全${NOTES.length}件・見本）。未反映 ${NOTES.filter(n=>n.status==="pending").length}件、未到着 ${NOTES.filter(n=>n.status==="missing").length}件。`;
 }
-document.querySelectorAll("#noteFilters button").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("#noteFilters button").forEach(x=>x.classList.toggle("on",x===b));
-  renderNotes(b.dataset.filter);
-}));
+document.querySelectorAll("#noteFilters button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#noteFilters button").forEach(x=>x.classList.toggle("on",x===b));renderNotes(b.dataset.filter)}));
 renderNotes("all");
 
-/* ===== DB（集計テーブルと検索・見本） ===== */
-function renderDB(query){
-  const q=(query||"").trim().toLowerCase();
-  const rows=STUDENTS.filter(st=>{
-    if(!q)return true;
-    const hay=[st.name,st.goal,st.level,...st.works,...st.mistakes,st.recent].join(" ").toLowerCase();
-    return q.split(/\s+/).every(w=>hay.includes(w));
-  });
-  document.getElementById("dbRows").innerHTML=rows.map(st=>
-    `<tr><td>${st.name}<br><small>${st.level}</small></td><td>${st.goal}</td><td>${st.works.join("／")}</td><td>${st.memos}件</td><td>${st.last}</td></tr>`).join("")
-    ||`<tr><td colspan="5">見つからない。別のキーワードで試す。</td></tr>`;
-  document.getElementById("dbCount").textContent=`${rows.length}人を表示中（全${STUDENTS.length}人・仮名の見本）。`;
-}
-document.getElementById("dbSearch").addEventListener("input",e=>renderDB(e.target.value));
-renderDB("");
+/* ===== 成長と集計（見本） ===== */
+const GROWTH=[["スピーキング到達度",72],["語彙の広がり",64],["聞き取り",58],["読み書き",47]];
+const MISTAKES=[["助詞（は/が/を/に）",86],["動詞の活用",74],["語彙不足で言い換え",68],["敬語・丁寧さ",52],["カタカナ読み",44],["長音・促音",38]];
+const WORKS=[["鬼滅の刃","9人"],["フリーレン","8人"],["FF6","6人"],["ブルーアーカイブ","6人"],["薬屋のひとりごと","5人"],["スパイファミリー","5人"],["進撃の巨人","4人"],["推しの子","4人"]];
+function bars(id,rows,yellow){$(id).innerHTML=rows.map(r=>`<div class="bar-row"><span>${r[0]}</span><span class="bar-track"><span class="bar-fill ${yellow?"y":""}" style="width:${r[1]}%"></span></span><span class="bar-num">${r[1]}</span></div>`).join("")}
+bars("growthBars",GROWTH);bars("mistakeBars",MISTAKES,true);
+$("workTiles").innerHTML=WORKS.map(w=>`<div class="tile"><b>${w[0]}</b><span>好きな生徒 ${w[1]}</span></div>`).join("");
+(function(){
+  const grp={},add=(k,n,l)=>{grp[k]=grp[k]||{n:0,l:0};grp[k].n+=n;grp[k].l+=l};
+  STUDENTS.forEach(s=>s.srcs.forEach(x=>add(x==="自社"?"自社予約":x,1,EVENTS.filter(e=>e.st===s.idx&&e.src===x).length)));
+  STUDENTS.forEach(s=>add(s.goal.replace(/ N\d/,""),1,s.count));
+  $("aggRows").innerHTML=Object.entries(grp).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}人</td><td>${v.l}件</td></tr>`).join("");
+})();
 
-/* 初期タブ（URLの #calendar などに対応） */
-switchTab(location.hash.replace("#","")||"home");
+/* ===== 初期表示（トップは週カレンダー。#students などにも対応） ===== */
+renderTodayAlert();renderDay();renderStudents();
+switchTab(location.hash.replace("#","")||"calendar");
 </script></body></html>
