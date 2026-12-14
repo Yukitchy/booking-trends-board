@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muse ABS — トークン使いすぎ防止の安全装置</title>
+<meta name="description" content="Museの利用枠が少なくなったら黄信号・赤信号を出し、実装はClaudeへ回してMuseは判断と報告に絞る運用ルール">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muse ABS — 使いすぎ防止の信号ルール">
+<meta property="og:description" content="青・黄・赤の3段階。黄で減速、赤ではMuseは判断と報告だけにして実装はClaudeへ">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/muse-abs/og.png">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/muse-abs/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314213d'/><circle cx='20' cy='32' r='8' fill='%2334c27a'/><circle cx='32' cy='32' r='8' fill='%23ffd23f'/><circle cx='44' cy='32' r='8' fill='%23ef4b4b'/></svg>">
+<style>
+:root{--ink:#14213d;--sub:#5b6478;--bg:#faf7f0;--card:#fff;--line:#e7e2d6;--g:#2fb36f;--y:#f2b705;--r:#e24343}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:28px;line-height:1.35;margin:0 0 8px;letter-spacing:.01em}
+.lead{color:var(--sub);margin:0 0 32px}
+h2{font-size:20px;margin:48px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.now{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.lamp{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff}
+.lamp.g{background:var(--g)}.lamp.y{background:var(--y);color:var(--ink)}.lamp.r{background:var(--r)}
+.now p{margin:0}.now small{color:var(--sub)}
+.sig{display:grid;gap:14px}
+.s{background:var(--card);border:1px solid var(--line);border-left:8px solid;border-radius:14px;padding:16px 20px}
+.s.g{border-left-color:var(--g)}.s.y{border-left-color:var(--y)}.s.r{border-left-color:var(--r)}
+.s h3{margin:0 0 4px;font-size:18px}
+.s .when{color:var(--sub);font-size:14px;margin:0 0 8px}
+.s ul{margin:0;padding-left:1.2em}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f1ede2}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.box ul,.box ol{margin:0;padding-left:1.3em}
+code{background:#f1ede2;padding:1px 6px;border-radius:6px;font-size:.9em;word-break:break-all}
+.foot{color:var(--sub);font-size:14px;margin-top:48px}
+</style>
+</head>
+<body>
+<main>
+<h1>Muse ABS<br><span style="display:inline-block">トークン使いすぎ防止の</span><span style="display:inline-block">安全装置</span></h1>
+<p class="lead">Museの利用枠が少なくなってきたら黄・赤の信号を出して減速します。信号が出たら実装はClaudeへ回し、Museは判断と報告だけにします。</p>
+
+<div class="now">
+  <div class="lamp g">青</div>
+  <div>
+    <p><b>いまの信号：青（通常運転）</b></p>
+    <small>2026-12-14 20:56時点。委任は直近1時間17回・24時間275回（黄の基準は1時間30回／24時間300回）。残り％の実測はまだ未記録</small>
+  </div>
+</div>
+
+<h2>利用量はどこで分かるか</h2>
+<div class="box">
+<ul>
+<li><b>正確な残量はMuse本体の「subscription_status」確認だけで分かります。</b>ユウキの画面では Muse の設定 → General の利用量メーターでも見られます。</li>
+<li>委任先のClaudeやスクリプトからは残量を読めません（自動で読む経路がない）。</li>
+<li>なので2段構えにしました。①Museが残量を確認できたら<b>残り％で判定</b>、②確認がない・6時間より古いときは<b>委任回数を目安に判定</b>。両方あるときは悪い方の色を採ります。</li>
+</ul>
+</div>
+
+<h2>信号の基準と動き方</h2>
+<div class="sig">
+  <div class="s g">
+    <h3>🟢 青：通常運転</h3>
+    <p class="when">残り40%以上／委任 1時間30回未満・24時間300回未満</p>
+    <ul><li>いつもどおり。Museは窓口・判断・検品・小さな修正、重い実装はClaudeへ</li></ul>
+  </div>
+  <div class="s y">
+    <h3>🟡 黄：減速</h3>
+    <p class="when">残り15〜40%／委任 1時間30回以上 または 24時間300回以上</p>
+    <ul>
+      <li>新しい委任は1時間20回まで。似た仕事は1本にまとめて投げる</li>
+      <li>実装・制作・大量読みは全部Claude側へ（VMのClaude Code、mini gui-runner、Claude Duet）</li>
+      <li>確認は要点だけ（本番が開くか、該当箇所、スクショ1枚）</li>
+      <li>急がない定期ジョブは夜に回す</li>
+    </ul>
+  </div>
+  <div class="s r">
+    <h3>🔴 赤：Museは判断と報告だけ</h3>
+    <p class="when">残り15%未満／委任 1時間45回以上 または 24時間400回以上</p>
+    <ul>
+      <li>実装・制作・調査はClaudeへ全部任せる。Museは「決める→渡す→短く確認→報告」だけ</li>
+      <li>新しい委任は1時間10回まで。今日中に要らないものは「ABS赤で保留」として翌日・リセット後へ</li>
+      <li>急がない定期ジョブは止める候補を出して、止めるかはユウキに確認</li>
+      <li>Museが止まりそうならDuet／Dotsへの切り替え手順に入る</li>
+    </ul>
+  </div>
+</div>
+
+<h2>どの信号でも止めないもの</h2>
+<div class="box">
+<ul>
+<li>レッスン・ツアー当日の対応、カレンダーの予約とバッファ確認、ゲストからの急ぎ連絡の下書き</li>
+<li>障害報告と解決報告</li>
+<li>送信・公開・決済はもともとユウキのGO後。信号でここを緩めたり勝手に進めたりはしない</li>
+</ul>
+</div>
+
+<h2>Museがいつ信号を見るか</h2>
+<div class="box">
+<ol>
+<li>朝の最初の報告の前と、「進捗！」の前</li>
+<li>委任を5本以上まとめて投げる前、Duet／Claudeの大量波を出す前</li>
+<li>長い作業が2時間を超えたとき</li>
+</ol>
+<p style="margin:10px 0 0">色が変わったらユウキへ1行で報告します（例：「ABS 黄：残り32%。実装はClaudeへ回します」）。青に戻ったときも「戻った」と報告します。</p>
+</div>
+
+<h2>委任回数の基準の根拠</h2>
+<table>
+<tr><th>期間</th><th>実績</th></tr>
+<tr><td>12/5〜12/9</td><td>1日150〜169回</td></tr>
+<tr><td>12/10〜12/12</td><td>1日201〜268回</td></tr>
+<tr><td>12/13（最多）</td><td>1日356回、1時間の最大は12/12の41回</td></tr>
+</table>
+<p style="color:var(--sub);font-size:14px">ふだんの日は青、12/13のような大量の日は黄になる線にしています。残り％の実測と合わないことが分かったら基準を直します。</p>
+
+<p class="foot">置き場所：判定スクリプト <code>~/workspace/ai-ops/abs/abs-signal.py</code>、いまの信号 <code>SIGNAL.md</code>、運用ルール全文 <code>RULES.md</code>（同じフォルダ）</p>
+</main>
+</body>
+</html>
