@@ -1,0 +1,133 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仕分けナビ シュッと版5案</title>
+<meta property="og:title" content="仕分けナビ シュッと版5案">
+<meta property="og:description" content="太い枠と影を抜いてシュッとさせる仕分けナビ5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-slim-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-slim-5/">
+<style>
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:#fffdf4;color:#12275e}
+.layout{display:flex;align-items:stretch;max-width:100%}
+.side{width:230px;flex:0 0 230px;background:#ffe45c;padding:20px 16px;position:sticky;top:0;height:100vh}
+.side a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;font-size:14px;border-radius:999px;padding:12px 16px;margin:0 0 10px;white-space:nowrap;overflow:hidden}
+.side a.first{background:#2563eb;color:#fff}
+main{flex:1;min-width:0;max-width:960px;margin:0 auto;padding:28px 28px 90px}
+h1{font-size:clamp(28px,4.5vw,52px);font-weight:900;color:#0b2a7a;line-height:1.12;margin:6px 0;white-space:nowrap}
+h1 mark,.lead mark{background:linear-gradient(transparent 58%,#ffe45c 58%)}
+.lead{line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stat{background:#fff8d6;border:1px solid #f2d24b;border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a}h2 span{color:#d9a400}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dbe6ff;border-radius:16px;overflow:hidden;table-layout:fixed}
+th{background:#2563eb;color:#fff;padding:12px;text-align:left}td{padding:12px;border-top:1px solid #e6edff;vertical-align:top;word-break:break-word}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{background:#ffe45c;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:22px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.num{font-family:ui-monospace,monospace;font-weight:900;font-size:54px;color:#2563eb;line-height:1}
+.plan h3{font-size:26px;font-weight:900;color:#0b2a7a;margin:6px 0}
+.tag{color:#8a6d00;font-weight:800}
+.thumb{width:100%;height:220px;object-fit:cover;border-radius:16px;border:1px solid #dbe6ff;margin:14px 0}
+.mock{background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:14px;margin:14px 0;overflow:hidden}
+.pc{display:grid;gap:10px}.pc>div{background:#fff;border:1px solid #dbe6ff;border-radius:12px;padding:12px;min-width:0;font-size:13px;line-height:1.6}
+.pc b{color:#0b2a7a}.guess{background:#fff8d6;border-left:5px solid #f2d24b;border-radius:8px;padding:8px;margin:8px 0}
+.pill{display:inline-block;border:2px solid #2563eb;border-radius:999px;padding:5px 12px;font-weight:800;margin:3px 2px;background:#fff}
+.pill.on{background:#2563eb;color:#fff}
+.row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e6edff;padding:6px 0}.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cell{background:#fff8d6;border-radius:14px;padding:14px;line-height:1.7}
+.meter{height:12px;background:#e6edff;border-radius:999px;overflow:hidden;margin:8px 0 16px}.bar{height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.pick{display:block;text-align:center;text-decoration:none;width:100%;border:0;background:#2563eb;color:#fff;border-radius:999px;padding:16px;font-weight:800;font-size:16px;cursor:pointer}
+.pick.sel{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:24px;line-height:1.8}.final b{color:#ffe45c}
+.rail{display:none}
+.thumbwrap{display:block;position:relative;text-decoration:none}
+.thumbwrap .thumb{display:block;margin:14px 0}
+.thumbcta{position:absolute;right:14px;bottom:28px;background:#11265C;color:#FFC400;font-weight:900;border-radius:999px;padding:10px 18px;font-size:14px;box-shadow:0 4px 0 rgba(17,38,92,.35)}
+.plan{cursor:default}.plan:hover{border-color:#2563eb}
+.scorebar{display:none}
+@media(max-width:820px){
+.side{display:none}main{padding:18px 14px 120px}h1{font-size:25px}
+.stats{grid-template-columns:repeat(2,1fr)}.cells{grid-template-columns:1fr}.thumb{height:170px}
+table{display:none}.scorebar{display:block;background:#fff;border:1px solid #dbe6ff;border-radius:16px;padding:14px}
+.scorebar .srow{display:grid;grid-template-columns:118px 1fr 36px;gap:8px;align-items:center;padding:7px 0;font-weight:800;font-size:13px}
+.plan{display:none}.plan.active{display:block}
+.rail{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;background:#ffe45c;padding:10px 10px calc(10px + env(safe-area-inset-bottom));overflow-x:auto;z-index:10}
+.rail button{flex:0 0 92px;border:3px solid transparent;background:#fff;border-radius:14px;padding:6px;font-weight:900;color:#12275e}
+.rail button.on{border-color:#2563eb}.rail img{width:100%;height:44px;object-fit:cover;border-radius:8px;display:block}
+.pc{grid-template-columns:1fr!important}
+}
+</style></head><body><div class="layout">
+<aside class="side">
+<a class="first" href="#compare">まず比べる</a>
+<a href="#p1">01 線だけ型</a><a href="#p2">02 余白型</a><a href="#p3">03 濃紺バー型</a><a href="#p4">04 一枚シート型</a><a href="#p5">05 黄一点型</a>
+<a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/">今の仕分けナビ ↗</a>
+</aside>
+<main>
+<h1>仕分けナビ <mark>シュッと版</mark>5案</h1>
+<p class="lead">各案をクリックすると実プロトタイプが開くやぁん。今の太い枠・強い影・大きな角丸を抜いて、<strong><mark>線と余白だけで整える</mark></strong>方向を5つ比べるやぁん。機能は今と同じ30件仕分けやぁん。</p>
+<div class="stats"><div class="stat">対象<b>30件ずつ</b></div><div class="stat">推奨<b>01</b></div><div class="stat">現状<b>太枠＋影</b></div><div class="stat">狙い<b>線と余白</b></div></div>
+
+<h2 id="compare"><span>＼</span> まず比べる <span>／</span></h2>
+<table><tr><th style="width:24%">案</th><th style="width:52%">狙い</th><th style="width:24%">総合</th></tr>
+<tr><td>01 線だけ型 <span class="rec">推奨</span></td><td>枠2pxと影を消し、1px罫線と小さい角丸だけ。今の形のまま一番シュッとする</td><td>94</td></tr>
+<tr><td>02 余白型</td><td>パネル自体をやめ、余白と文字の強弱で分ける。最も軽く、読み物に近い</td><td>90</td></tr>
+<tr><td>03 濃紺バー型</td><td>上部を細い濃紺バーにし、本体は白と罫線。仕事道具らしい締まり</td><td>88</td></tr>
+<tr><td>04 一枚シート型</td><td>全体を一枚の表にし、区切りは縦罫だけ。経理シートの安心感</td><td>86</td></tr>
+<tr><td>05 黄一点型</td><td>色を抜き、黄は次へと進捗だけ。静かで大人っぽい</td><td>84</td></tr></table>
+<div class="scorebar">
+<div class="srow"><span>01 線だけ</span><div class="meter"><div class="bar" style="width:94%"></div></div><span>94</span></div>
+<div class="srow"><span>02 余白</span><div class="meter"><div class="bar" style="width:90%"></div></div><span>90</span></div>
+<div class="srow"><span>03 濃紺バー</span><div class="meter"><div class="bar" style="width:88%"></div></div><span>88</span></div>
+<div class="srow"><span>04 一枚シート</span><div class="meter"><div class="bar" style="width:86%"></div></div><span>86</span></div>
+<div class="srow"><span>05 黄一点</span><div class="meter"><div class="bar" style="width:84%"></div></div><span>84</span></div>
+</div>
+<div class="srow"><span>02 表＋詳細</span><div class="meter"><div class="bar" style="width:89%"></div></div><span>89</span></div>
+<div class="srow"><span>03 カンバン</span><div class="meter"><div class="bar" style="width:86%"></div></div><span>86</span></div>
+<div class="srow"><span>04 キーボード</span><div class="meter"><div class="bar" style="width:84%"></div></div><span>84</span></div>
+<div class="srow"><span>05 俯瞰</span><div class="meter"><div class="bar" style="width:81%"></div></div><span>81</span></div>
+</div>
+
+
+<section class="plan active" id="p1"><div class="num">01</div><h3>線だけ型型 <span class="rec">推奨</span></h3><div class="tag">枠と影を消して、罫線だけで分ける</div>
+<a class="thumbwrap" href="proto/1/"><img class="thumb" src="img/thumb01.png" alt="01 線だけ型 サムネイル"><span class="thumbcta">クリックでプロトタイプを開く →</span></a>
+<div class="cells"><div class="cell"><b>いいところ</b><br>今の3カラムのまま一番印象が変わる。ボタンも46pxに締まる。</div><div class="cell"><b>気をつける点</b><br>派手さは減る。ロゴの元気さとの差は出る。</div></div>
+<p><b>評価 94</b></p><div class="meter"><div class="bar" style="width:94%"></div></div>
+<a class="pick" href="proto/1/">01 プロトタイプを開いて触る →</a></section>
+
+<section class="plan" id="p2"><div class="num">02</div><h3>余白型型</h3><div class="tag">パネルをやめて、余白と文字の強弱で読ませる</div>
+<a class="thumbwrap" href="proto/2/"><img class="thumb" src="img/thumb02.png" alt="02 余白型 サムネイル"><span class="thumbcta">クリックでプロトタイプを開く →</span></a>
+<div class="cells"><div class="cell"><b>いいところ</b><br>最もシュッとして、プロの道具感が出る。</div><div class="cell"><b>気をつける点</b><br>区切りが弱く、初見では構造が掴みにくい。</div></div>
+<p><b>評価 90</b></p><div class="meter"><div class="bar" style="width:90%"></div></div>
+<a class="pick" href="proto/2/">02 プロトタイプを開いて触る →</a></section>
+
+<section class="plan" id="p3"><div class="num">03</div><h3>濃紺バー型型</h3><div class="tag">上部を細い濃紺バーにして、画面を仕事面に寄せる</div>
+<a class="thumbwrap" href="proto/3/"><img class="thumb" src="img/thumb03.png" alt="03 濃紺バー型 サムネイル"><span class="thumbcta">クリックでプロトタイプを開く →</span></a>
+<div class="cells"><div class="cell"><b>いいところ</b><br>ヘッダーが締まり、本体が軽く見える。</div><div class="cell"><b>気をつける点</b><br>ロゴが白抜きになり、色の楽しさは減る。</div></div>
+<p><b>評価 88</b></p><div class="meter"><div class="bar" style="width:88%"></div></div>
+<a class="pick" href="proto/3/">03 プロトタイプを開いて触る →</a></section>
+
+<section class="plan" id="p4"><div class="num">04</div><h3>一枚シート型型</h3><div class="tag">全体を一枚の表にして、区切りは縦罫だけ</div>
+<a class="thumbwrap" href="proto/4/"><img class="thumb" src="img/thumb04.png" alt="04 一枚シート型 サムネイル"><span class="thumbcta">クリックでプロトタイプを開く →</span></a>
+<div class="cells"><div class="cell"><b>いいところ</b><br>freeeの表に近く、経理作業として安心。</div><div class="cell"><b>気をつける点</b><br>カード感が消え、少し事務的になる。</div></div>
+<p><b>評価 86</b></p><div class="meter"><div class="bar" style="width:86%"></div></div>
+<a class="pick" href="proto/4/">04 プロトタイプを開いて触る →</a></section>
+
+<section class="plan" id="p5"><div class="num">05</div><h3>黄一点型型</h3><div class="tag">色を抜いて、黄は次へと進捗だけに使う</div>
+<a class="thumbwrap" href="proto/5/"><img class="thumb" src="img/thumb05.png" alt="05 黄一点型 サムネイル"><span class="thumbcta">クリックでプロトタイプを開く →</span></a>
+<div class="cells"><div class="cell"><b>いいところ</b><br>静かで大人っぽく、長時間見ても疲れない。</div><div class="cell"><b>気をつける点</b><br>仕分けナビらしい黄の元気さは弱まる。</div></div>
+<p><b>評価 84</b></p><div class="meter"><div class="bar" style="width:84%"></div></div>
+<a class="pick" href="proto/5/">05 プロトタイプを開いて触る →</a></section>
+
+<div class="final"><b>推奨は01 線だけ型型</b><br>PCの幅を一番素直に使えて、一覧・判断・集計が同時に見えるやぁん。各案のサムネイルかボタンをクリックすると、実際に触れるプロトタイプが開くやぁん。02は採用済みで本体へ反映済みやぁん。</div>
+</main></div>
+<nav class="rail" id="rail"></nav>
+<script>
+const plans=[...document.querySelectorAll('.plan')];
+const names=['01 線だけ','02 余白','03 濃紺バー','04 一枚シート','05 黄一点'];
+const rail=document.getElementById('rail');
+plans.forEach((p,i)=>{
+ const b=document.createElement('button');b.innerHTML=`<img src="img/thumb0${i+1}.png" alt="">${names[i]}`;
+ if(i===0)b.classList.add('on');
+ b.onclick=()=>{plans.forEach(x=>x.classList.remove('active'));p.classList.add('active');[...rail.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');window.scrollTo({top:0,behavior:'smooth'})};
+ rail.appendChild(b);
+});
+</script></body></html>

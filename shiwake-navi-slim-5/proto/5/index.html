@@ -1,0 +1,90 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仕分けナビ プロトタイプ05 黄一点型</title>
+<meta property="og:title" content="仕分けナビ プロトタイプ05 黄一点型">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-slim-5/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-slim-5/proto/5/">
+<style>
+:root{--navy:#11265C;--yellow:#FFC400;--kinari:#F7F3E7;--paper:#FFFDF8;--soft:#FFF3D6;--muted:rgba(17,38,92,.62)}
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;background:var(--kinari);color:var(--navy);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}button{cursor:pointer}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 32px 32px}.top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+h1{margin:0;line-height:0}.logo{width:min(320px,80vw);display:block}.lead{margin:0 0 6px;max-width:430px;text-align:right;font-size:15px;font-weight:700;line-height:1.75;color:var(--muted)}
+.proto-tag{display:inline-flex;margin-top:10px;background:var(--yellow);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:900}
+.back{font-weight:900;color:var(--navy)}
+.lay{display:grid;grid-template-columns:324px minmax(0,1fr) 232px;gap:20px;margin-top:26px;height:calc(100dvh - 190px);min-height:520px}.lay>*{min-height:0}
+.panel{background:var(--paper);border:2px solid var(--navy);border-radius:24px;padding:22px;min-width:0}
+.panel h2{margin:0;font-size:15px;font-weight:900;letter-spacing:.08em;display:flex;justify-content:space-between}.panel h2 span{font-size:12px;color:var(--muted)}
+.listpane{display:flex;flex-direction:column;height:100%;overflow:hidden}.scroll{flex:1;min-height:0;overflow:auto;margin:14px -6px -6px;padding:2px 6px 6px;scrollbar-width:thin}
+.row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"date name chip" "date amt chip";column-gap:10px;align-items:center;padding:9px 12px;border-radius:14px;cursor:pointer;font-size:14px}
+.row:hover{background:#FFF8E1}.row.sel{background:var(--soft);box-shadow:inset 5px 0 0 var(--yellow)}
+.row .d{grid-area:date;font-size:12px;font-weight:800;color:var(--muted)}.row .n{grid-area:name;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.row .a{grid-area:amt;font-size:13px;font-weight:900;color:var(--muted)}.row .chip{grid-area:chip;justify-self:end}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:2px 11px;border-radius:999px;border:1.5px solid rgba(17,38,92,.28);font-size:12px;font-weight:900;background:#fff;white-space:nowrap;color:var(--muted)}
+.chip.done{background:var(--navy);border-color:var(--navy);color:#fff}.chip.hold{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.center{min-width:0;display:flex;flex-direction:column;height:100%}#card{flex:1;display:flex;flex-direction:column}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.date{display:inline-flex;align-items:center;min-height:30px;padding:3px 13px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;font-weight:900}
+.amt{font-size:34px;font-weight:900;font-style:italic;line-height:1;white-space:nowrap}.name{font-size:26px;font-weight:900;line-height:1.35;margin:16px 0 14px}
+.guess{background:var(--soft);border-left:8px solid var(--yellow);border-radius:16px;padding:16px 18px;line-height:1.8;font-size:15px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:auto 0 14px;padding-top:18px}
+.opt{display:flex;align-items:center;justify-content:center;min-height:54px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:10px 8px;font-weight:900;text-align:center}
+.opt.sel{background:var(--navy);color:#fff}
+input{width:100%;height:54px;padding:0 18px;border:2px solid rgba(17,38,92,.32);border-radius:16px;font-size:16px;background:#fff;color:var(--navy)}
+.pcbar{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;gap:10px;margin-top:16px}
+.pcbar button{display:flex;align-items:center;justify-content:center;min-height:54px;border:2px solid var(--navy);background:var(--paper);border-radius:999px;font-weight:900;color:var(--navy)}
+.pcbar button.primary{background:var(--yellow)}.pcbar button.finish{background:var(--navy);color:#fff}
+aside{display:flex;min-height:0}.stats{flex:1;display:grid;grid-template-rows:repeat(4,auto) minmax(0,1fr);gap:12px;height:100%}
+.stat{display:flex;flex-direction:column;justify-content:center;background:var(--paper);border:2px solid var(--navy);border-radius:18px;padding:14px 16px;text-align:center;font-size:13px;font-weight:800;color:var(--muted)}
+.stat b{display:block;font-size:27px;font-weight:900;font-style:italic;color:var(--navy)}
+.bar{display:block;height:8px;margin-top:9px;border-radius:999px;background:rgba(17,38,92,.12);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--yellow)}
+.break{background:var(--navy);border-radius:18px;padding:16px;color:#fff;display:flex;flex-direction:column}
+.break h3{margin:0 0 10px;font-size:13px;color:var(--yellow)}.break ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13px;font-weight:700}
+.break li{display:flex;justify-content:space-between}.break .empty{font-size:13px;line-height:1.7;color:rgba(255,255,255,.72)}
+.break .note{margin:auto 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);font-size:12px;line-height:1.7;color:rgba(255,255,255,.72)}
+.bottom{display:none;position:fixed;left:0;right:0;bottom:0;background:var(--navy);padding:12px 12px calc(12px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,1fr);gap:8px;z-index:5}
+.bottom button{min-height:52px;border:0;background:#fff;border-radius:999px;font-size:15px;font-weight:900;color:var(--navy)}.bottom button.primary{background:var(--yellow)}
+@media(max-width:899px){.wrap{padding:20px 14px 118px}.top{display:block}.lead{text-align:left;margin-top:10px}.lay{display:block;height:auto;min-height:0;margin-top:16px}.listpane{display:none}.break{display:none}.pcbar{display:none}.bottom{display:grid}.opts{grid-template-columns:1fr}.stats{grid-template-columns:repeat(4,1fr);grid-template-rows:none;margin-top:14px}.stat b{font-size:16px}.bar{display:none}.amt{font-size:27px}.name{font-size:22px}}
+
+ body{background:#fff;color:#1c2438}.wrap{max-width:1220px;padding:24px 28px}.logo{width:220px;filter:grayscale(.25)}
+ .panel{border:1px solid #e6e8ee;border-radius:12px;box-shadow:none;padding:18px}
+ .lay{grid-template-columns:296px 1fr 196px;gap:14px;height:calc(100dvh - 152px)}
+ .stat{border:1px solid #e6e8ee;box-shadow:none;border-radius:12px}.stat b{color:#1c2438;font-style:normal}
+ .break{background:#1c2438;border-color:#1c2438;box-shadow:none;border-radius:12px}.break h3{color:#fff}
+ .opt{border:1px solid #d4d8e2;border-radius:999px;min-height:46px;color:#1c2438}.opt.sel{background:#1c2438;box-shadow:none}
+ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
+ .pcbar button{border:1px solid #d4d8e2;border-radius:999px;min-height:46px;box-shadow:none;color:#1c2438}
+ .guess{background:#f6f7f9;border-left:3px solid #1c2438;border-radius:8px}.row.sel{background:#f6f7f9;box-shadow:inset 3px 0 0 var(--yellow)}
+ .amt{font-style:normal}.date{background:#1c2438}
+ </style></head>
+<body data-proto="5"><div class="wrap">
+<div class="top"><div><h1><img class="logo" src="logo.png" alt="仕分けナビ"></h1><span class="proto-tag">プロトタイプ05 黄一点型</span></div>
+<div><p class="lead">色を抜いて、黄は次へと進捗だけに使う。推測文を読んで、合っていればタップ。</p><p><a class="back" href="../../">← 5案ボードへ戻る</a></p></div></div>
+<div class="lay">
+<section class="panel listpane"><h2>30件一覧<span id="remain"></span></h2><div class="scroll" id="list"></div></section>
+<div class="center"><section class="panel" id="card"></section>
+<nav class="pcbar"><button data-act="prev">前へ</button><button data-act="next" class="primary">次へ</button><button data-act="hold">保留して次へ</button><button data-act="done" class="finish">完了</button></nav></div>
+<aside><div class="stats"><div class="stat">進捗<b id="prog"></b><span class="bar"><i id="bar"></i></span></div><div class="stat">判断済み<b id="done"></b></div><div class="stat">保留<b id="hold"></b></div><div class="stat">経費合計<b id="sum"></b></div><section class="break"><h3>判断の内訳</h3><div id="break"></div><p class="note">同じ名前の明細は、次回から前回と同じ仕分けを候補に出します。</p></section></div></aside>
+</div></div>
+<nav class="bottom"><button data-act="prog">進捗</button><button data-act="prev">前へ</button><button data-act="next" class="primary">次へ</button><button data-act="hold">保留</button><button data-act="done">完了</button></nav>
+<script>
+const items=[["12/10", -2484, "PAYPAL", "多分PayPal経由の小さい支払いだと思われます。店名が残らないため、内容は保留寄りです。", ["自費", "事業経費", "保留"]], ["12/08", -15640, "アップルジャパン", "多分Mac miniのAppleCare+だと思われます。金額が注文時のAppleCare+と一致します。", ["事業経費（保証）", "自費", "保留"]], ["12/07", -1230, "ジェントルベーグル", "多分軽食の購入だと思われます。", ["自費", "会議費", "保留"]], ["12/04", -34000, "ビューカード", "多分カード支払いの振替だと思われます。二重計上を避ける形が安全です。", ["振替", "自費", "保留"]], ["12/01", -1320, "コーヒーサカン", "多分カフェ作業だと思われます。", ["会議費", "自費", "保留"]], ["11/30", -2700, "LINK HIROSHIMABARU", "多分広島のバー飲食だと思われます。", ["自費", "交際費", "保留"]], ["11/30", 45000, "トキ", "多分ツアー売上だと思われます。45,000円は料金と一致します。", ["売上高", "雑収入", "保留"]], ["11/29", -1300, "スタンダードベイカーズ広島", "多分広島での軽食だと思われます。", ["自費", "会議費", "保留"]], ["11/27", -99, "コミュニティサイクル", "多分移動費だと思われます。", ["旅費交通費", "自費", "保留"]], ["11/27", -5870, "エキエ", "多分広島駅での買い物・飲食だと思われます。", ["自費", "旅費交通費", "保留"]], ["11/26", -440, "ケイブックス秋葉原", "多分秋葉原での買い物だと思われます。", ["自費", "交際費", "保留"]], ["11/25", -660, "キーズカフェ秋葉原", "多分カフェ作業か打ち合わせだと思われます。", ["会議費", "自費", "保留"]], ["12/10", -2484, "PAYPAL", "多分PayPal経由の小さい支払いだと思われます。店名が残らないため、内容は保留寄りです。", ["自費", "事業経費", "保留"]], ["12/08", -15640, "アップルジャパン", "多分Mac miniのAppleCare+だと思われます。金額が注文時のAppleCare+と一致します。", ["事業経費（保証）", "自費", "保留"]], ["12/07", -1230, "ジェントルベーグル", "多分軽食の購入だと思われます。", ["自費", "会議費", "保留"]], ["12/04", -34000, "ビューカード", "多分カード支払いの振替だと思われます。二重計上を避ける形が安全です。", ["振替", "自費", "保留"]], ["12/01", -1320, "コーヒーサカン", "多分カフェ作業だと思われます。", ["会議費", "自費", "保留"]], ["11/30", -2700, "LINK HIROSHIMABARU", "多分広島のバー飲食だと思われます。", ["自費", "交際費", "保留"]], ["11/30", 45000, "トキ", "多分ツアー売上だと思われます。45,000円は料金と一致します。", ["売上高", "雑収入", "保留"]], ["11/29", -1300, "スタンダードベイカーズ広島", "多分広島での軽食だと思われます。", ["自費", "会議費", "保留"]], ["11/27", -99, "コミュニティサイクル", "多分移動費だと思われます。", ["旅費交通費", "自費", "保留"]], ["11/27", -5870, "エキエ", "多分広島駅での買い物・飲食だと思われます。", ["自費", "旅費交通費", "保留"]], ["11/26", -440, "ケイブックス秋葉原", "多分秋葉原での買い物だと思われます。", ["自費", "交際費", "保留"]], ["11/25", -660, "キーズカフェ秋葉原", "多分カフェ作業か打ち合わせだと思われます。", ["会議費", "自費", "保留"]], ["12/10", -2484, "PAYPAL", "多分PayPal経由の小さい支払いだと思われます。店名が残らないため、内容は保留寄りです。", ["自費", "事業経費", "保留"]], ["12/08", -15640, "アップルジャパン", "多分Mac miniのAppleCare+だと思われます。金額が注文時のAppleCare+と一致します。", ["事業経費（保証）", "自費", "保留"]], ["12/07", -1230, "ジェントルベーグル", "多分軽食の購入だと思われます。", ["自費", "会議費", "保留"]], ["12/04", -34000, "ビューカード", "多分カード支払いの振替だと思われます。二重計上を避ける形が安全です。", ["振替", "自費", "保留"]], ["12/01", -1320, "コーヒーサカン", "多分カフェ作業だと思われます。", ["会議費", "自費", "保留"]], ["11/30", -2700, "LINK HIROSHIMABARU", "多分広島のバー飲食だと思われます。", ["自費", "交際費", "保留"]]];
+let i=0;const KEY='shiwake-slim-'+document.body.dataset.proto;const ans=JSON.parse(localStorage.getItem(KEY)||'{}');
+const $=id=>document.getElementById(id);
+const chip=a=>a?(a==='保留'?'<span class="chip hold">保留</span>':'<span class="chip done">'+a+'</span>'):'<span class="chip">未判断</span>';
+function save(){localStorage.setItem(KEY,JSON.stringify(ans))}
+function render(){const it=items[i];
+ $('prog').textContent=(i+1)+'/30';$('bar').style.width=((i+1)/30*100)+'%';$('remain').textContent='未判断 '+(30-Object.keys(ans).length)+'件';
+ $('done').textContent=Object.keys(ans).filter(k=>ans[k]!=='保留').length;
+ $('hold').textContent=Object.values(ans).filter(v=>v==='保留').length;
+ $('sum').textContent=items.reduce((s,x,j)=>s+(ans[j]&&ans[j]!=='保留'&&x[1]<0?-x[1]:0),0).toLocaleString()+'円';
+ const bc={};Object.values(ans).forEach(v=>bc[v]=(bc[v]||0)+1);
+ $('break').innerHTML=Object.keys(bc).length?'<ul>'+Object.entries(bc).map(([k,v])=>'<li><span>'+k+'</span><b>'+v+'件</b></li>').join('')+'</ul>':'<p class="empty">まだ判断がありません。</p>';
+ $('list').innerHTML=items.map((x,j)=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${x[2]}</span><span class="a">${x[1].toLocaleString()}円</span>${chip(ans[j])}</div>`).join('');
+ document.querySelectorAll('#list .row').forEach(r=>r.onclick=()=>{i=+r.dataset.j;render()});
+ $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${it[2]}</div><div class="guess"><b>推測：</b>${it[3]}</div><div class="opts">${it[4].map(o=>`<button class="opt ${ans[i]===o?'sel':''}" data-o="${o}">${o}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力">`;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=b.dataset.o;save();if(i<29)i++;render()});
+ $('free').onchange=e=>{if(e.target.value){ans[i]=e.target.value;save();render()}};
+}
+const acts={prev:()=>{i=Math.max(0,i-1);render()},next:()=>{i=Math.min(29,i+1);render()},hold:()=>{ans[i]='保留';save();i=Math.min(29,i+1);render()},prog:()=>alert('進捗 '+(i+1)+'/30'),done:()=>alert('完了：判断済み '+Object.keys(ans).length+'/30件')};
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=acts[b.dataset.act]);render();
+</script></body></html>
