@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ツアーページOGP 写真10案</title>
+<meta name="description" content="ツアーページのOGP画像の候補写真10案。Immichのツアー当日写真から、ユウキが案内してゲストが楽しんでいる横長の写真を選びました。">
+<meta property="og:title" content="ツアーページOGP 写真10案">
+<meta property="og:description" content="ツアー当日の写真から、案内していて楽しそうな横長10枚。番号で選べます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tour-ogp-photos-10/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tour-ogp-photos-10/og-20261214.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ffe45c'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' font-weight='900' fill='%230b2a7a'%3E写%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{max-width:100%;overflow-x:clip}
+/* スクロール吸着 案1「きっちり吸着」（2026-12-14ユウキ選択・標準）
+   弾くようにスライドした時だけ次（前）の案の頭で止まる。
+   ゆっくりスクロールして途中を読んでいるときは一切介入しない。
+   案カードが画面より大きいためCSSのscroll-snapだけでは吸着せず、
+   末尾スクリプトで弾きの速さを見て判定する。 */
+.kicker{scroll-margin-top:34px}
+#compare{scroll-margin-top:16px}
+.final{scroll-margin-top:16px}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px;white-space:nowrap}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:11px 14px;font-size:13px;font-weight:700;text-align:center}
+.stat b{display:block;font-size:20px;color:#0b2a7a;line-height:1.35}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;white-space:nowrap}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:16px;min-width:0}
+.screen{background:#fff;border:2px solid #12275e;border-radius:16px;overflow:hidden;box-shadow:0 5px 0 #dbe6ff}
+.scr-top{background:#12275e;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:900;font-size:14px}
+.scr-top .pill{background:#ffe45c;color:#12275e;border-radius:999px;padding:2px 10px;font-size:11px;white-space:nowrap}
+.scr-body{padding:14px;display:grid;gap:12px}
+.cols3{display:grid;grid-template-columns:1.15fr 1fr .9fr;gap:12px}
+.cols2{display:grid;grid-template-columns:.85fr 1.6fr;gap:12px}
+.box{background:#fffdf4;border:1.5px solid #e6edff;border-radius:12px;padding:12px;min-width:0}
+.box h5{font-size:12px;letter-spacing:.08em;color:#8a6d00;margin-bottom:8px}
+.box .big{font:900 30px ui-monospace,monospace;color:#0b2a7a;line-height:1.1}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #eef2ff;font-size:13px}
+.row:last-child{border-bottom:0}
+.row b{color:#0b2a7a;white-space:nowrap}
+.badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:900;white-space:nowrap}
+.badge.y{background:#ffe45c;color:#12275e}.badge.b{background:#2563eb;color:#fff}.badge.o{background:#fff;border:1.5px solid #2563eb;color:#2563eb}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#eaf0ff;color:#0b2a7a;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:800}
+.chip.y{background:#ffe45c;color:#12275e}
+.avatar{width:52px;height:52px;border-radius:50%;background:#2563eb;color:#ffe45c;font-weight:900;font-size:24px;font-family:inherit;display:grid;place-items:center;flex:none}
+.person{display:flex;gap:12px;align-items:center}
+.person b{font-size:17px;color:#0b2a7a}
+.person span{display:block;font-size:12.5px;color:#5b6b93}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;padding-top:8px}
+.bars i{flex:1;background:linear-gradient(180deg,#38bdf8,#2563eb);border-radius:8px 8px 0 0;position:relative}
+.bars i.hot{background:linear-gradient(180deg,#ffe45c,#f2d24b)}
+.hbar{display:grid;grid-template-columns:86px 1fr 34px;gap:8px;align-items:center;font-size:12.5px;font-weight:700;padding:4px 0}
+.hbar .tr{height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.hbar .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.quiz-q{font-size:19px;font-weight:900;color:#0b2a7a;line-height:1.45}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:2px solid #c9d6f5;background:#fff;border-radius:12px;padding:10px 12px;font-weight:800;font-size:14px;text-align:center}
+.opt.ok{background:#ffe45c;border-color:#f2d24b;color:#12275e}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border-radius:14px;padding:14px 12px;color:#fff;min-height:104px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.tile b{font-size:16px;line-height:1.3}
+.tile span{font-size:11.5px;opacity:.92;font-weight:700}
+.tile.n1{background:linear-gradient(150deg,#0b2a7a,#2563eb)}
+.tile.n2{background:linear-gradient(150deg,#2563eb,#38bdf8)}
+.tile.n3{background:linear-gradient(150deg,#12275e,#0b2a7a)}
+.tile.n4{background:linear-gradient(150deg,#38bdf8,#2563eb)}
+.tile.n5{background:#ffe45c;color:#12275e}
+.tile.n6{background:linear-gradient(150deg,#0b2a7a,#38bdf8)}
+.flow{font-size:14px;margin-top:4px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font-weight:800;font-size:16px;font-family:inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0;white-space:normal}.final p{font-size:15.5px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .stats{grid-template-columns:1fr 1fr}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px;scroll-margin-top:16px}
+ .grid{grid-template-columns:1fr}
+ .cols3,.cols2{grid-template-columns:1fr}
+ .tiles{grid-template-columns:1fr 1fr}
+ .mock{padding:10px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font-weight:800;font-size:10.5px;font-family:inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ .plan h3{font-size:20px}.plan .tag{font-size:13.5px}.plan .num{font-size:46px}
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .opts{grid-template-columns:1fr}
+ .rail button{font-size:9.5px}
+}
+
+aside{gap:7px}
+aside a{padding:9px 14px;font-size:13px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.photo{display:block;border-radius:14px;overflow:hidden;border:2px solid #12275e;box-shadow:0 5px 0 #dbe6ff;background:#eaf0ff}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.share{display:flex;gap:14px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.lc{width:300px;max-width:100%;background:#fff;border:1.5px solid #c9d6f5;border-radius:14px;overflow:hidden;flex:none}
+.lc img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}
+.lc .lt{padding:8px 11px}
+.lc small{display:block;font-size:11px;color:#5b6b93}
+.lc b{display:block;font-size:13.5px;color:#12275e;line-height:1.35}
+.share .cap{flex:1;min-width:180px;font-size:13px;color:#5b6b93}
+@media(max-width:820px){
+ .rail{gap:4px}
+ .rail button{padding:9px 0;font:900 14px ui-monospace,monospace}
+ .lc{display:none}
+ .share{margin-top:8px}
+ .sb{grid-template-columns:minmax(0,1fr) 72px 26px}
+}
+@media(max-width:360px){.rail{gap:3px;padding-left:5px;padding-right:5px}.rail button{font-size:12.5px;border-radius:9px}}
+</style></head><body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 広場で「こっち！」</a><a href="#p2">2 快晴のラジオ会館前</a><a href="#p3">3 居酒屋でビール乾杯</a><a href="#p4">4 中央通りで3人と大笑い</a><a href="#p5">5 青空とビル街</a><a href="#p6">6 神楽坂で家族と乾杯</a><a href="#p7">7 日本酒の試飲で乾杯</a><a href="#p8">8 夜の秋葉原で大家族</a><a href="#p9">9 買い物袋を掲げて</a><a href="#p10">10 店の前で家族4人</a>
+<div class="sp"></div>
+<a href="https://animesenseijp.com/tours/" target="_blank" rel="noopener">今のツアーページ ↗</a>
+</aside>
+<main><div class="col">
+<div class="kicker">ツアーページ ＼ OGP写真 ／</div>
+<h1>案内の<span class="hl">楽しさ</span>が伝わる1枚</h1>
+<p class="lead">ツアーページ（animesenseijp.com/tours/）をリンクで貼った時に出る画像の候補です。Immichに入っているツアー当日の写真から、<b>ユウキが案内していてゲストが楽しんでいる横長の写真</b>を10枚選び、OGPの大きさ（1200×630）に切り抜きました。文字は入れていません。</p>
+<div class="alert"><b>選び方。</b>Immichの人物「ユウキ」が写っている写真を、ギャラリーのあるツアー当日に絞って探し、横長の138枚から10枚にしました。ゲストの名前はこのページに出していません。写真の位置情報も外してあります。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">案内している感＝ユウキが案内役として写っているか。楽しさ＝ゲストの笑顔とにぎやかさ。総合は小さなカードでの見やすさも足した目安です。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:30%"><col style="width:30%"><col style="width:13%"><col style="width:13%"><col style="width:14%"></colgroup>
+<tr><th>写真</th><th>場面</th><th>案内している感</th><th>楽しさ</th><th>総合</th></tr>
+<tr><td>1 広場で「こっち！」<span class="rec">推奨</span></td><td>秋葉原UDX前の広場・昼・曇り</td><td>98</td><td>92</td><td><b>93</b></td></tr><tr><td>2 快晴のラジオ会館前<span class="rec">推奨</span></td><td>秋葉原・ラジオ会館前・昼・快晴</td><td>84</td><td>95</td><td><b>90</b></td></tr><tr><td>3 居酒屋でビール乾杯</td><td>居酒屋の席・夜・屋内</td><td>70</td><td>96</td><td><b>83</b></td></tr><tr><td>4 中央通りで3人と大笑い</td><td>秋葉原・中央通り・昼・曇り</td><td>80</td><td>94</td><td><b>86</b></td></tr><tr><td>5 青空とビル街</td><td>高層ビルが並ぶ川沿い・昼・快晴</td><td>76</td><td>90</td><td><b>84</b></td></tr><tr><td>6 神楽坂で家族と乾杯</td><td>神楽坂の居酒屋・夜・屋内</td><td>72</td><td>93</td><td><b>81</b></td></tr><tr><td>7 日本酒の試飲で乾杯</td><td>日本酒の試飲カウンター・昼・屋内</td><td>68</td><td>86</td><td><b>79</b></td></tr><tr><td>8 夜の秋葉原で大家族</td><td>夜の秋葉原・夜・屋外</td><td>78</td><td>92</td><td><b>83</b></td></tr><tr><td>9 買い物袋を掲げて</td><td>スニーカーショップの店内・昼・屋内</td><td>74</td><td>90</td><td><b>82</b></td></tr><tr><td>10 店の前で家族4人</td><td>ベーカリーの店先・昼・屋外</td><td>66</td><td>84</td><td><b>77</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア"><div class="sb"><span>1 広場で「こっち！」</span><span class="tr"><i style="width:93%"></i></span><span class="v">93</span></div><div class="sb"><span>2 快晴のラジオ会館前</span><span class="tr"><i style="width:90%"></i></span><span class="v">90</span></div><div class="sb"><span>4 中央通りで3人と大笑い</span><span class="tr"><i style="width:86%"></i></span><span class="v">86</span></div><div class="sb"><span>5 青空とビル街</span><span class="tr"><i style="width:84%"></i></span><span class="v">84</span></div><div class="sb"><span>3 居酒屋でビール乾杯</span><span class="tr"><i style="width:83%"></i></span><span class="v">83</span></div><div class="sb"><span>8 夜の秋葉原で大家族</span><span class="tr"><i style="width:83%"></i></span><span class="v">83</span></div><div class="sb"><span>9 買い物袋を掲げて</span><span class="tr"><i style="width:82%"></i></span><span class="v">82</span></div><div class="sb"><span>6 神楽坂で家族と乾杯</span><span class="tr"><i style="width:81%"></i></span><span class="v">81</span></div><div class="sb"><span>7 日本酒の試飲で乾杯</span><span class="tr"><i style="width:79%"></i></span><span class="v">79</span></div><div class="sb"><span>10 店の前で家族4人</span><span class="tr"><i style="width:77%"></i></span><span class="v">77</span></div></div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>広場で「こっち！」<span class="rec">推奨</span></h3><p class="tag">ユウキが手を広げて案内し、2人が応えている</p></div></div>
+<div class="mock">
+<a class="photo" href="img/ogp-01.jpg" target="_blank" rel="noopener"><img src="img/ogp-01.jpg" alt="候補1：秋葉原UDX前の広場" loading="lazy" width="1200" height="630"></a>
+<div class="share">
+<div class="lc"><img src="img/ogp-01.jpg" alt="" loading="lazy"><div class="lt"><small>animesenseijp.com</small><b>Tours in Tokyo — Anime Sensei</b></div></div>
+<p class="cap">リンクを貼った時のカードの見え方（縮小）。場面：秋葉原UDX前の広場・昼・曇り</p>
+</div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>ユウキが行き先を指して案内している動きがはっきり写っている</li><li>ゲスト2人も手を広げて笑っていて、一緒に歩くツアーだと一目で分かる</li><li>後ろに電車と駅前の広場が入り、街歩きの空気がある</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>空が白っぽく、青空の写真よりは色が地味</li><li>ゲストが少し遠く、顔は小さめ</li></ul></div>
+</div>
+<div class="meter">案内している感<div class="bar"><i style="width:98%"></i></div>楽しさ<div class="bar"><i style="width:92%"></i></div></div>
+<button class="pick" data-pick="ツアーページのOGPは 写真1 で">1 これにする</button>
+</section>
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>快晴のラジオ会館前<span class="rec">推奨</span></h3><p class="tag">青空と秋葉原の看板の下で、親子とピース</p></div></div>
+<div class="mock">
+<a class="photo" href="img/ogp-02.jpg" target="_blank" rel="noopener"><img src="img/ogp-02.jpg" alt="候補2：秋葉原・ラジオ会館前" loading="lazy" width="1200" height="630"></a>
+<div class="share">
+<div class="lc"><img src="img/ogp-02.jpg" alt="" loading="lazy"><div class="lt"><small>animesenseijp.com</small><b>Tours in Tokyo — Anime Sensei</b></div></div>
+<p class="cap">リンクを貼った時のカードの見え方（縮小）。場面：秋葉原・ラジオ会館前・昼・快晴</p>
+</div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>青空と看板がそろい、秋葉原だと一瞬で分かる</li><li>ユウキも親子も大きく笑っていて明るい</li><li>色が鮮やかで、小さなカードでも目を引く</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>ユウキの顔が大きく、ゲストは右側に小さめ</li><li>案内というより記念の自撮りに見える</li></ul></div>
+</div>
+<div class="meter">案内している感<div class="bar"><i style="width:84%"></i></div>楽しさ<div class="bar"><i style="width:95%"></i></div></div>
+<button class="pick" data-pick="ツアーページのOGPは 写真2 で">2 これにする</button>
+</section>
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>居酒屋でビール乾杯</h3><p class="tag">4人でジョッキを合わせる夜の締め</p></div></div>
+<div class="mock">
+<a class="photo" href="img/ogp-03.jpg" target="_blank" rel="noopener"><img src="img/ogp-03.jpg" alt="候補3：居酒屋の席" loading="lazy" width="1200" height="630"></a>
+<div class="share">
+<div class="lc"><img src="img/ogp-03.jpg" alt="" loading="lazy"><div class="lt"><small>animesenseijp.com</small><b>Tours in Tokyo — Anime Sensei</b></div></div>
+<p class="cap">リンクを貼った時のカードの見え方（縮小）。場面：居酒屋の席・夜・屋内</p>
+</div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>乾杯の瞬間で、楽しさが一番まっすぐ伝わる</li><li>ゲストの3人が全員笑顔</li><li>食べ歩き・飲み歩きの雰囲気が出る</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>秋葉原らしさや観光の要素は写っていない</li><li>お酒が主役なので、家族向けの印象は弱い</li></ul></div>
+</div>
+<div class="meter">案内している感<div class="bar"><i style="width:70%"></i></div>楽しさ<div class="bar"><i style="width:96%"></i></div></div>
+<button class="pick" data-pick="ツアーページのOGPは 写真3 で">3 これにする</button>
+</section>
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>中央通りで3人と大笑い</h3><p class="tag">ゲスト3人と肩を寄せた、にぎやかな一枚</p></div></div>
+<div class="mock">
+<a class="photo" href="img/ogp-04.jpg" target="_blank" rel="noopener"><img src="img/ogp-04.jpg" alt="候補4：秋葉原・中央通り" loading="lazy" width="1200" height="630"></a>
+<div class="share">
+<div class="lc"><img src="img/ogp-04.jpg" alt="" loading="lazy"><div class="lt"><small>animesenseijp.com</small><b>Tours in Tokyo — Anime Sensei</b></div></div>
+<p class="cap">リンクを貼った時のカードの見え方（縮小）。場面：秋葉原・中央通り・昼・曇り</p>
+</div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>全員が口を開けて笑っていて、仲の良さが伝わる</li><li>後ろに秋葉原の看板が並ぶ</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>空が白く、色はやや落ち着いている</li><li>ユウキが左端で斜めに入っている</li></ul></div>
+</div>
+<div class="meter">案内している感<div class="bar"><i style="width:80%"></i></div>楽しさ<div class="bar"><i style="width:94%"></i></div></div>
+<button class="pick" data-pick="ツアーページのOGPは 写真4 で">4 これにする</button>
+</section>
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>青空とビル街</h3><p class="tag">晴れた川沿いで2人とサムズアップ</p></div></div>
+<div class="mock">
+<a class="photo" href="img/ogp-05.jpg" target="_blank" rel="noopener"><img src="img/ogp-05.jpg" alt="候補5：高層ビルが並ぶ川沿い" loading="lazy" width="1200" height="630"></a>
+<div class="share">
+<div class="lc"><img src="img/ogp-05.jpg" alt="" loading="lazy"><div class="lt"><small>animesenseijp.com</small><b>Tours in Tokyo — Anime Sensei</b></div></div>
+<p class="cap">リンクを貼った時のカードの見え方（縮小）。場面：高層ビルが並ぶ川沿い・昼・快晴</p>
+</div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>青空と高層ビルで、東京らしい開放感がある</li><li>3人とも笑顔で、明るく爽やか</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>秋葉原・アニメの要素は写っていない</li><li>ユウキの顔がかなり手前で大きい</li></ul></div>
+</div>
+<div class="meter">案内している感<div class="bar"><i style="width:76%"></i></div>楽しさ<div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" data-pick="ツアーページのOGPは 写真5 で">5 これにする</button>
+</section>
+<section class="plan" id="p6">
+<div class="hd"><div class="num">06</div><div class="tx"><h3>神楽坂で家族と乾杯</h3><p class="tag">家族4人とビールとジュースで乾杯</p></div></div>
+<div class="mock">
+<a class="photo" href="img/ogp-06.jpg" target="_blank" rel="noopener"><img src="img/ogp-06.jpg" alt="候補6：神楽坂の居酒屋" loading="lazy" width="1200" height="630"></a>
+<div class="share">
+<div class="lc"><img src="img/ogp-06.jpg" alt="" loading="lazy"><div class="lt"><small>animesenseijp.com</small><b>Tours in Tokyo — Anime Sensei</b></div></div>
+<p class="cap">リンクを貼った時のカードの見え方（縮小）。場面：神楽坂の居酒屋・夜・屋内</p>
+</div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>家族そろっての乾杯で、子どもも一緒に楽しめると伝わる</li><li>ご両親の表情がやわらかく温かい</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>右下の子どもの顔が切れている</li><li>店内が暗めで、小さく見ると細部がつぶれる</li></ul></div>
+</div>
+<div class="meter">案内している感<div class="bar"><i style="width:72%"></i></div>楽しさ<div class="bar"><i style="width:93%"></i></div></div>
+<button class="pick" data-pick="ツアーページのOGPは 写真6 で">6 これにする</button>
+</section>
+<section class="plan" id="p7">
+<div class="hd"><div class="num">07</div><div class="tx"><h3>日本酒の試飲で乾杯</h3><p class="tag">落ち着いたカウンターで大人のツアー</p></div></div>
+<div class="mock">
+<a class="photo" href="img/ogp-07.jpg" target="_blank" rel="noopener"><img src="img/ogp-07.jpg" alt="候補7：日本酒の試飲カウンター" loading="lazy" width="1200" height="630"></a>
+<div class="share">
+<div class="lc"><img src="img/ogp-07.jpg" alt="" loading="lazy"><div class="lt"><small>animesenseijp.com</small><b>Tours in Tokyo — Anime Sensei</b></div></div>
+<p class="cap">リンクを貼った時のカードの見え方（縮小）。場面：日本酒の試飲カウンター・昼・屋内</p>
+</div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>3人が正面を向いた整った構図で、写りがきれい</li><li>落ち着いた大人の旅の雰囲気が出る</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>自撮りではないので、案内している感じは弱い</li><li>にぎやかさや街歩きの要素は少ない</li></ul></div>
+</div>
+<div class="meter">案内している感<div class="bar"><i style="width:68%"></i></div>楽しさ<div class="bar"><i style="width:86%"></i></div></div>
+<button class="pick" data-pick="ツアーページのOGPは 写真7 で">7 これにする</button>
+</section>
+<section class="plan" id="p8">
+<div class="hd"><div class="num">08</div><div class="tx"><h3>夜の秋葉原で大家族</h3><p class="tag">7人のゲストと夜のネオンの下で自撮り</p></div></div>
+<div class="mock">
+<a class="photo" href="img/ogp-08.jpg" target="_blank" rel="noopener"><img src="img/ogp-08.jpg" alt="候補8：夜の秋葉原" loading="lazy" width="1200" height="630"></a>
+<div class="share">
+<div class="lc"><img src="img/ogp-08.jpg" alt="" loading="lazy"><div class="lt"><small>animesenseijp.com</small><b>Tours in Tokyo — Anime Sensei</b></div></div>
+<p class="cap">リンクを貼った時のカードの見え方（縮小）。場面：夜の秋葉原・夜・屋外</p>
+</div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>大人数でも全員笑顔で、グループでも楽しめると伝わる</li><li>夜の秋葉原の看板と空が入る</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>人が多く、小さなカードだと一人ひとりの顔は見えにくい</li><li>夜なので全体がやや暗い</li></ul></div>
+</div>
+<div class="meter">案内している感<div class="bar"><i style="width:78%"></i></div>楽しさ<div class="bar"><i style="width:92%"></i></div></div>
+<button class="pick" data-pick="ツアーページのOGPは 写真8 で">8 これにする</button>
+</section>
+<section class="plan" id="p9">
+<div class="hd"><div class="num">09</div><div class="tx"><h3>買い物袋を掲げて</h3><p class="tag">ショップの紙袋を持ってご夫婦と笑う</p></div></div>
+<div class="mock">
+<a class="photo" href="img/ogp-09.jpg" target="_blank" rel="noopener"><img src="img/ogp-09.jpg" alt="候補9：スニーカーショップの店内" loading="lazy" width="1200" height="630"></a>
+<div class="share">
+<div class="lc"><img src="img/ogp-09.jpg" alt="" loading="lazy"><div class="lt"><small>animesenseijp.com</small><b>Tours in Tokyo — Anime Sensei</b></div></div>
+<p class="cap">リンクを貼った時のカードの見え方（縮小）。場面：スニーカーショップの店内・昼・屋内</p>
+</div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>買い物も一緒に回るツアーだと伝わる</li><li>ご主人の笑顔が大きく明るい</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>店のロゴが目立ち、ブランドの宣伝に見える</li><li>ユウキの顔が左端で大きく、少し傾いている</li></ul></div>
+</div>
+<div class="meter">案内している感<div class="bar"><i style="width:74%"></i></div>楽しさ<div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" data-pick="ツアーページのOGPは 写真9 で">9 これにする</button>
+</section>
+<section class="plan" id="p10">
+<div class="hd"><div class="num">10</div><div class="tx"><h3>店の前で家族4人</h3><p class="tag">ベーカリー前で家族がそろって笑顔</p></div></div>
+<div class="mock">
+<a class="photo" href="img/ogp-10.jpg" target="_blank" rel="noopener"><img src="img/ogp-10.jpg" alt="候補10：ベーカリーの店先" loading="lazy" width="1200" height="630"></a>
+<div class="share">
+<div class="lc"><img src="img/ogp-10.jpg" alt="" loading="lazy"><div class="lt"><small>animesenseijp.com</small><b>Tours in Tokyo — Anime Sensei</b></div></div>
+<p class="cap">リンクを貼った時のカードの見え方（縮小）。場面：ベーカリーの店先・昼・屋外</p>
+</div>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>家族4人が全員そろって写っている</li><li>色が明るく、すっきりした構図</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>ユウキが左上の端で顔が半分しか入っていない</li><li>店の看板が上で切れていて、場所の手がかりが少ない</li></ul></div>
+</div>
+<div class="meter">案内している感<div class="bar"><i style="width:66%"></i></div>楽しさ<div class="bar"><i style="width:84%"></i></div></div>
+<button class="pick" data-pick="ツアーページのOGPは 写真10 で">10 これにする</button>
+</section>
+<div class="final">
+<h2>推奨は写真1、色で選ぶなら写真2</h2>
+<p>「ユウキが案内していて、ゲストが楽しんでいる」が一番そのまま写っているのは写真1。手を広げて行き先を示すユウキに、ゲスト2人が同じポーズで応えていて、一緒に街を歩くツアーだと一目で伝わります。小さなカードで目を引く鮮やかさを優先するなら、快晴のラジオ会館前の写真2。番号を選んでコピーし、チャットに貼ってください。選んだ写真をツアーページの og:image に差し替えます。</p>
+</div>
+<footer>ツアーページOGP 写真10案 ／ 2026-12-14 ／ Immich（mini本番）のツアー当日写真から</footer>
+</div></main></div>
+<nav class="rail" aria-label="写真へのジャンプ"><button type="button" data-plan="p1" class="on"><span>1</span></button><button type="button" data-plan="p2"><span>2</span></button><button type="button" data-plan="p3"><span>3</span></button><button type="button" data-plan="p4"><span>4</span></button><button type="button" data-plan="p5"><span>5</span></button><button type="button" data-plan="p6"><span>6</span></button><button type="button" data-plan="p7"><span>7</span></button><button type="button" data-plan="p8"><span>8</span></button><button type="button" data-plan="p9"><span>9</span></button><button type="button" data-plan="p10"><span>10</span></button></nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+/* きっちり吸着（弾いた時だけ）: 指を弾くようにスライドした時だけ、
+   次（前）の案の頭までスッと送って止める。1回の弾きで1案だけ進む。
+   ゆっくりスクロールしてカードの途中を読んでいるときは一切介入せず、
+   止まった場所にそのまま留まる（勝手に戻さない・吸い付けない）。
+   微振動の修正（2026-12-14）: 以前は弾きの慣性スクロールが走ったまま
+   毎フレーム scrollTo で位置を押さえつけていたため、ブラウザの慣性と
+   取り合いになって細かく震えていた。今は送る間だけページのスクロールを
+   止めて慣性そのものを消し、取り合いを起こさない。
+   また普通の読みスクロール（指を長めに動かして離す）を弾きと誤判定して
+   いたので、「短く速い」動きだけを弾きとみなす。 */
+(function(){
+  const FLICK_V=0.8;     /* px/ms。離す直前の速さがこれ以上で */
+  const FLICK_MS=300;    /* かつ指が触れていた時間がこれ以下なら「弾き」 */
+  const root=document.documentElement,body=document.body;
+  let raf=null,animating=false,locked=false;
+  let startT=0,pts=[];
+  function maxScroll(){return Math.max(0,root.scrollHeight-innerHeight);}
+  function targets(){
+    const els=[document.querySelector('.kicker'),document.getElementById('compare'),...document.querySelectorAll('.plan'),document.querySelector('.final')];
+    const mx=maxScroll();
+    /* 最後の方の頭はページ末尾より下にあって届かないので末尾に丸める */
+    const ts=els.filter(Boolean).map(el=>{
+      const m=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
+      return Math.min(mx,Math.max(0,Math.round(el.getBoundingClientRect().top+scrollY-m)));
+    });
+    return [...new Set(ts)].sort((x,y)=>x-y);
+  }
+  function lock(on){
+    /* 送っている間だけページのスクロールを止め、弾きの慣性を消す */
+    if(on===locked)return;locked=on;
+    root.style.overflow=body.style.overflow=on?'hidden':'';
+  }
+  function stop(){cancelAnimationFrame(raf);raf=null;animating=false;lock(false);}
+  function animateTo(dest,useLock){
+    cancelAnimationFrame(raf);
+    const from=scrollY,dist=dest-from;
+    if(Math.abs(dist)<2){stop();return;}
+    animating=true;
+    if(useLock)lock(true);
+    scrollTo(0,from);
+    const t0=performance.now(),dur=Math.min(520,Math.max(280,Math.abs(dist)*0.35));
+    function step(now){
+      const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+      scrollTo(0,Math.round(from+dist*e));
+      if(p<1)raf=requestAnimationFrame(step);
+      else{scrollTo(0,dest);stop();}
+    }
+    raf=requestAnimationFrame(step);
+  }
+  function flickTo(dir,useLock){
+    const y=scrollY,ts=targets();
+    const dest=dir>0?ts.find(t=>t>y+24):[...ts].reverse().find(t=>t<y-24);
+    if(dest!==undefined)animateTo(dest,useLock);
+  }
+  addEventListener('touchstart',event=>{
+    if(animating)stop(); /* 送り中に触れたら即やめて指に任せる */
+    startT=performance.now();
+    pts=[{y:event.touches[0].clientY,t:startT}];
+  },{passive:true});
+  addEventListener('touchmove',event=>{
+    const now=performance.now();
+    pts.push({y:event.touches[0].clientY,t:now});
+    pts=pts.filter(p=>now-p.t<120);
+  },{passive:true});
+  addEventListener('touchend',event=>{
+    if(event.touches.length)return;
+    const now=performance.now(),recent=pts.filter(p=>now-p.t<80);
+    pts=[];
+    if(now-startT>FLICK_MS)return;   /* 長く触れていた＝読んでいる。何もしない */
+    if(recent.length<2)return;        /* 指を止めてから離した。何もしない */
+    const a=recent[0],b=recent[recent.length-1];
+    if(b.t<=a.t)return;
+    const scrollVel=-(b.y-a.y)/(b.t-a.t); /* 画面が進む向きの速さ px/ms */
+    if(Math.abs(scrollVel)<FLICK_V)return; /* ゆっくり＝読んでいる。何もしない */
+    flickTo(Math.sign(scrollVel),true);
+  },{passive:true});
+  addEventListener('touchcancel',()=>{pts=[];},{passive:true});
+  /* トラックパッド等: 勢いよく滑らせた時だけ同じ扱い。ゆっくり回す分には無介入。
+     送り中と、その後に続く慣性の残り（途切れず届くホイール）は食べて取り合いを防ぐ */
+  let wheelPts=[],wheelEatUntil=0,wheelLast=0;
+  addEventListener('wheel',event=>{
+    const now=performance.now();
+    if(animating||(now<wheelEatUntil&&now-wheelLast<120)){
+      event.preventDefault();wheelLast=now;return;
+    }
+    wheelLast=now;
+    wheelPts.push({d:event.deltaY,t:now});
+    wheelPts=wheelPts.filter(p=>now-p.t<90);
+    const sum=wheelPts.reduce((acc,p)=>acc+p.d,0);
+    if(Math.abs(sum)>520){
+      event.preventDefault();
+      wheelPts=[];wheelEatUntil=now+1500;
+      flickTo(Math.sign(sum),false);
+    }
+  },{passive:false});
+})();
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
