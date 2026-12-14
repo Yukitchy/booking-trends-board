@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>朝の判断コックピット 12/14</title>
+<meta property="og:title" content="朝の判断コックピット">
+<meta property="og:description" content="判断待ち案件の経緯・選択肢・推奨を1枚にまとめたページ">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/decision-cockpit/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/decision-cockpit/">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='72' font-size='58' font-weight='900' fill='%23ffe45c' text-anchor='middle'%3E%E5%88%A4%3C/text%3E%3C/svg%3E">
+<style>
+/* 5案比較ボード標準（~/workspace/design-standards/five-option-board.css）を土台にした判断コックピット */
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif;background:#fffdf4;color:#12275e;line-height:1.7;-webkit-font-smoothing:antialiased}
+body,p,li,td,th,div,span,b,small,summary,button,a,h1,h2,h3,h4,dt,dd{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
+h1,h2,h3,h4,.tag,.decide{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.nw{white-space:nowrap}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;line-height:1.35}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside a .hot{margin-left:6px;vertical-align:1px}
+aside .sp{flex:1}
+
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}
+.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.4;text-decoration:none;color:#12275e;display:block}
+.stat b{display:block;font-size:20px;color:#0b2a7a;font-variant-numeric:tabular-nums;margin-top:2px}
+.stat small{display:block;font-size:13px;color:#8a6d00;font-weight:800;margin-top:2px}
+
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px;font-size:15px}
+.alert b{color:#b91c1c}
+.alert p+p{margin-top:8px}
+
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;line-height:1.35}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a;min-width:190px}
+td:first-child a{color:inherit;text-decoration:none}
+td:first-child a:hover{text-decoration:underline}
+td.nw{white-space:nowrap}
+th:nth-child(1){width:21%}th:nth-child(2){width:30%}th:nth-child(3){width:29%}
+td .rec{margin:0 6px 0 0}
+td .hot,td .okc{margin-top:4px}
+
+.rec,.hot,.okc{display:inline-block;font-size:12px;font-weight:900;border-radius:999px;padding:2px 9px;line-height:1.5;white-space:nowrap;vertical-align:2px}
+.rec{background:#ffe45c;color:#12275e;margin-left:6px}
+.hot{background:#b91c1c;color:#fff}
+.okc{background:#fff;color:#2563eb;box-shadow:inset 0 0 0 1.5px #2563eb}
+
+/* 案件カード（標準の案カード） */
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:14px}
+.numrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.plan .num{font:900 54px ui-monospace,SFMono-Regular,Menlo,monospace;color:#2563eb;line-height:1}
+.cd{font-size:13px;font-weight:900;color:#b91c1c;font-variant-numeric:tabular-nums}
+.cd.past{color:#5b6b93}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.3;margin:8px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.decide{margin-top:10px;font-size:15px;font-weight:700}
+.decide b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.lbl{font-size:13px;font-weight:900;letter-spacing:.1em;color:#8a6d00;margin:20px 0 6px}
+
+.tl{display:grid;grid-template-columns:max-content 1fr;gap:7px 14px;font-size:14px}
+.tl dt{font:800 13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#2563eb;white-space:nowrap;padding-top:1px}
+.tl dd{margin:0}
+
+.mock{background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.opt{background:#fff;border-radius:14px;padding:14px 16px;font-size:14px}
+.opt h4{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:900;color:#0b2a7a;line-height:1.35;margin-bottom:6px}
+.opt h4 .ab{flex:none;width:28px;height:28px;border-radius:50%;background:#ffe45c;color:#12275e;font:900 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+/* 番号の丸・角：フォントに左右されず数字の高さ（キャップハイト）で上下中央にそろえる */
+.opt h4 .ab,.flow .fi,.qs .qn,.mrail .th,.qlist .qn{display:grid;place-items:center;text-box:trim-both cap alphabetic}
+.opt h4 .rec{margin-left:0}
+.opt .osub{font-size:13px;font-weight:700;color:#5b6b93;margin:-2px 0 6px}
+.opt ul{padding-left:18px}
+.opt li+li{margin-top:3px}
+.flow{font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow .fi{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;color:#12275e;font:900 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px}
+
+.verdict{margin-top:14px;background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:13px 16px;font-size:15px}
+.verdict .vh{font-size:17px;font-weight:900;color:#0b2a7a}
+.verdict .vh .rec{margin:0 8px 0 0}
+.verdict .vh+p{margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:13px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.cell li+li{margin-top:3px}
+
+.cards3{display:grid;gap:8px;font-size:14px}
+.cards3 div{background:#fff;border-radius:12px;padding:10px 14px}
+.cards3 b{color:#0b2a7a}
+
+details{margin-top:12px;border:1.5px solid #dbe6ff;border-radius:14px;background:#fbfcff}
+summary{cursor:pointer;list-style:none;padding:11px 16px;font-weight:800;font-size:14px;color:#2563eb}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶";display:inline-block;margin-right:8px;font-size:12px;transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details .in{padding:0 16px 14px;font-size:14px}
+details .in p+p,details .in p+pre,details .in pre+p{margin-top:8px}
+details ol,details ul{padding-left:20px}
+details li+li{margin-top:4px}
+pre.draft{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border:1.5px dashed #b9cdf7;border-radius:12px;padding:12px 14px;color:#12275e}
+.pv{display:inline-block;font:900 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#ffe45c;border-radius:6px;padding:0 6px;margin-right:4px}
+
+.src{margin-top:14px;font-size:13px;color:#5b6b93;line-height:1.75}
+.src code{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;background:#f4f7ff;border-radius:6px;padding:1px 6px;color:#12275e;word-break:normal;overflow-wrap:anywhere}
+.lk{color:#2563eb;font-weight:800}
+
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.meter .ml{white-space:nowrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+
+.qh{font-size:15px;font-weight:900;color:#0b2a7a;margin-top:18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.pick{display:block;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:inherit;font-weight:800;font-size:16px;line-height:1.4;border-radius:999px;padding:14px 16px;text-align:center;transition:transform .1s ease,background .12s ease}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.pick.done::before,.mpick.done::before{content:"✓ "}
+.pick .rec{vertical-align:1px}
+.pick.done .rec{background:#12275e;color:#ffe45c}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+
+.qs{list-style:none;padding:0;margin:6px 0 0}
+.qs>li{border-top:1.5px solid #e6edff;padding:15px 0}
+.qs>li:first-child{border-top:0;padding-top:6px}
+.qs .qt{display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:center}
+.qs .qtt{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.qs .qn{flex:none;width:28px;height:28px;border-radius:50%;background:#ffe45c;color:#12275e;font:900 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+.qs .qt b{font-size:16px;color:#0b2a7a;line-height:1.35}
+.qs .dl{font-size:13px;font-weight:800;color:#8a6d00}
+.qs p{font-size:14px;margin-top:5px}
+.qs p.rcm .rec{margin:0 6px 0 0}
+.minis{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.mpick{border:2px solid #2563eb;background:#fff;color:#2563eb;font:inherit;font-weight:800;font-size:14px;line-height:1.3;border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .12s ease}
+.mpick.done{background:#ffe45c;border-color:#ffe45c;color:#12275e}
+.mpick .rec{vertical-align:1px}
+.mpick.done .rec{background:#12275e;color:#ffe45c}
+
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}
+.final p{font-size:15.5px}
+.final p+p{margin-top:8px}
+.final textarea{display:block;width:100%;min-height:230px;margin-top:14px;border:0;border-radius:14px;padding:14px;font:inherit;font-size:16px;line-height:1.6;color:#12275e;background:#fff;resize:vertical}
+.final textarea::placeholder{color:#8b98b8}
+.fbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.fbtn{border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;font-size:15px;line-height:1.35;cursor:pointer;background:#ffe45c;color:#12275e}
+.fbtn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.fcnt{font-size:14px;font-weight:800;color:#ffe45c;margin-top:10px}
+
+footer{color:#5b6b93;font-size:13px;margin-top:26px;line-height:1.75}
+footer h3{font-size:15px;color:#0b2a7a;margin:18px 0 6px}
+footer ul{padding-left:18px}
+footer code{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:#12275e;word-break:normal;overflow-wrap:anywhere}
+
+/* スマホ用の一覧（表の代わり）と下固定レール */
+.qlist{display:none}
+.mrail{display:none}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:20px 16px calc(124px + env(safe-area-inset-bottom))}
+ h1{white-space:nowrap}
+ .stats{grid-template-columns:1fr 1fr;gap:8px}
+ .stat{text-align:center;padding:10px 8px}
+ .grid{grid-template-columns:1fr}
+ .tblwrap{display:none}
+ .qlist{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:4px 12px}
+ .qlist a{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e6edff;text-decoration:none;color:#12275e}
+ .qlist a:first-child{border-top:0}
+ .qlist .qn{width:34px;height:34px;border-radius:10px;background:#eaf0ff;color:#2563eb;font:900 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+ .qlist .qn.hotn{background:#ffe45c;color:#12275e}
+ .qlist .qt{font-weight:900;font-size:14px;line-height:1.35;color:#0b2a7a}
+ .qlist .qr{display:block;font-size:13px;color:#5b6b93;font-weight:700;line-height:1.4;margin-top:1px}
+ .qlist .qd{font-size:13px;font-weight:800;color:#8a6d00;text-align:right;white-space:nowrap;line-height:1.35}
+ .plan{padding:20px 18px}
+ .plan .num{font-size:46px}
+ .mock{padding:12px}
+ .tl{grid-template-columns:1fr;gap:0}
+ .tl dt{margin-top:8px}
+ .tl dt:first-child{margin-top:0}
+ .final{padding:22px 18px}
+ body.rail-on .plan{display:none}
+ body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:6px;overflow-x:auto;padding:2px 10px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:1 0 54px;min-width:54px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 2px 5px;cursor:pointer;font:inherit;font-weight:800;font-size:12px;line-height:1.25;color:#5b6b93;text-align:center}
+ .mrail .th{width:32px;height:32px;margin:0 auto 3px;border-radius:9px;background:#eaf0ff;color:#2563eb;font:900 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+ .mrail .th.hotn{background:#ffe45c;color:#12275e}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+@media(max-width:350px){h1{font-size:26px}}
+
+/* 文字の上下中央を、フォントの差（iPhone=SF・ヒラギノ／PC=各OSのフォント）に左右されない
+   「キャップハイト基準」でそろえる。対応ブラウザだけに効き、非対応では上の指定のまま。高さは従来と同じ */
+@supports (text-box: trim-both cap alphabetic){
+ .rec,.hot,.okc,.pick,.mpick,.fbtn,aside a,.opt h4 .ab,.flow .fi,.qs .qn,.mrail .th,.qlist .qn{text-box:trim-both cap alphabetic}
+ .rec,.hot,.okc{line-height:1;padding:calc((22px - 1cap)/2) 9px}
+ .pick{padding:calc((50px - 1cap)/2) 16px}
+ .mpick{padding:calc((34px - 1cap)/2) 14px}
+ .fbtn{padding:calc((44px - 1cap)/2) 18px}
+ aside a{padding:calc((43px - 1cap)/2) 16px}
+ .opt h4 .ab,.qs .qn{display:block;text-align:center;padding-top:calc((28px - 1cap)/2)}
+ .flow .fi{display:block;text-align:center;padding-top:calc((24px - 1cap)/2)}
+ .mrail .th{display:block;text-align:center;padding-top:calc((32px - 1cap)/2)}
+ .qlist .qn{display:block;text-align:center;padding-top:calc((34px - 1cap)/2)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+<a href="#list">まず一覧</a>
+<a href="#c1">1 楽天抽選<span class="hot">急ぎ</span></a>
+<a href="#c2">2 Duet（確認だけ）</a>
+<a href="#c3">3 ゲスト料金</a>
+<a href="#c4">4 JOREN 2判断</a>
+<a href="#c5">5 サイト点検</a>
+<a href="#c6">6 台帳の玉 8件</a>
+<div class="sp"></div>
+<a href="#reply">返事をまとめる ↓</a>
+<a href="#files">根拠ファイル ↓</a>
+</aside>
+
+<main>
+<div class="kicker">12/14 朝 ＼ 昨夜の成果から ／</div>
+<h1>朝の<span class="hl">判断コックピット</span></h1>
+<p class="lead">昨夜のレーン1〜5の結果から、朝に決めることだけを並べました。<b>急ぎは楽天抽選だけ（9:59締切）</b>。Duetは対応済みで確認だけです。残りは各カードの推奨どおりでよければ、ボタンを押して返事1通にまとめられます。</p>
+
+<div class="stats">
+<a class="stat" href="#c1">楽天抽選の締切<b>9:59</b><small class="cd" data-deadline="2026-12-14T09:59:00+09:00" data-past="締切を過ぎました">12/14（月）</small></a>
+<a class="stat" href="#c2">Duetの失効<b>6:00</b><small data-deadline="2026-12-14T06:00:00+09:00" data-keep data-past="失効済み・回収だけ">対応済み・残$9.24</small></a>
+<a class="stat" href="#c3">ゲスト料金<b>2択</b><small>推奨 ¥18,000</small></a>
+<a class="stat" href="#c4">JORENの英語率<b>0/21店</b><small>判断2つで着手</small></a>
+<a class="stat" href="#c5">切れた画像<b>8件</b><small>1,099件中・新規0</small></a>
+<a class="stat" href="#c6">台帳の玉<b>17→8</b><small>既定案つき</small></a>
+</div>
+
+<div class="alert">
+<p><b>朝いちばんは楽天抽選（9:59締切）。</b>スマホから自分で10件申し込むのが確実です（推奨B）。そのあとゲストさんの料金を決めれば、返信文はすぐ仕上げられます。</p>
+<p>miniのChromeにログインし直して拡張（Claude in Chrome）をつなぐと、止まっている494（Viator・GYGの枠クローズ）・496（リベシティ調査）・912（Airbnb 12/30枠）とViatorのレビュー収集がまとめて動きます。締切のない時間に1回で済みます。</p>
+</div>
+
+<h2 id="list"><span class="bk">＼</span> まず一覧 <span class="bk">／</span></h2>
+<p class="sub">上から急ぐ順。番号を押すとカードへ飛びます。送信・申込・支払いはまだ何もしていません。</p>
+<div class="tblwrap"><table>
+<tr><th>案件</th><th>決めること</th><th>推奨</th><th>期限</th><th>手間</th></tr>
+<tr><td><a href="#c1">1 楽天ブックス抽選10件</a><br><span class="hot">急ぎ</span></td><td>miniでMuseに申し込ませるか、スマホで自分で申し込むか</td><td><span class="rec">推奨</span>B スマホで自分で</td><td class="nw">12/14 9:59</td><td class="nw">10〜15分</td></tr>
+<tr><td><a href="#c2">2 Duetの残りクレジット</a><br><span class="okc">対応済み</span></td><td>なし（22:13に最後の3件を投入、残り$9.24）</td><td>このままでOK</td><td class="nw">12/14 6:00失効</td><td class="nw">0分</td></tr>
+<tr><td><a href="#c3">3 ゲストさんの料金</a></td><td>¥45,000（Private Tokyo Day 4h）か ¥18,000（1名料金）か</td><td><span class="rec">推奨</span>B ¥18,000・13:00終了</td><td class="nw">早いほど<br>（返事待ち）</td><td class="nw">返事1つ</td></tr>
+<tr><td><a href="#c4">4 JOREN秋葉原21店</a></td><td>①支店6店を外すか ②レビューの目視を誰がどこでやるか</td><td><span class="rec">推奨</span>①外す ②Museがminiで</td><td class="nw">なし</td><td class="nw">返事2つ</td></tr>
+<tr><td><a href="#c5">5 公開サイトの切れた画像8件</a></td><td>①eatmap 3カードの直し方 ②patrickページを点検から外すか</td><td><span class="rec">推奨</span>①公式写真で直す ②外す</td><td class="nw">なし<br>（ゲストに見えている）</td><td class="nw">返事2つ</td></tr>
+<tr><td><a href="#c6">6 台帳の判断待ち 8件</a></td><td>8件に1問ずつ</td><td>既定案あり<br>（楽天証券だけ要回答）</td><td class="nw">Riverside<br>12/16頃</td><td class="nw">返事8つ</td></tr>
+</table></div>
+<nav class="qlist" aria-label="案件の一覧">
+<a href="#c1"><span class="qn hotn">01</span><span><span class="qt">楽天ブックス抽選10件</span><span class="qr">推奨 B：スマホで自分で</span></span><span class="qd">9:59<br>締切</span></a>
+<a href="#c2"><span class="qn">02</span><span><span class="qt">Duetの残りクレジット</span><span class="qr">判断なし・朝は回収だけ</span></span><span class="qd">6:00<br>失効</span></a>
+<a href="#c3"><span class="qn">03</span><span><span class="qt">ゲストさんの料金</span><span class="qr">推奨 B：¥18,000・13:00終了</span></span><span class="qd">早いほど</span></a>
+<a href="#c4"><span class="qn">04</span><span><span class="qt">JOREN 次の2判断</span><span class="qr">推奨 ①支店は外す ②Museがmini</span></span><span class="qd">なし</span></a>
+<a href="#c5"><span class="qn">05</span><span><span class="qt">切れた画像8件</span><span class="qr">推奨 ①公式写真 ②点検から外す</span></span><span class="qd">今週中</span></a>
+<a href="#c6"><span class="qn">06</span><span><span class="qt">台帳の判断待ち 8件</span><span class="qr">7件は既定案・楽天証券は要回答</span></span><span class="qd">12/16頃</span></a>
+</nav>
+
+<!-- 1 楽天抽選 -->
+<section class="plan" id="c1">
+<div class="numrow"><div class="num">01</div><span class="hot">急ぎ</span><span class="cd" data-deadline="2026-12-14T09:59:00+09:00" data-past="締切を過ぎました（9:59）">12/14（月）9:59締切</span></div>
+<h3>楽天ブックス抽選10件、だれが申し込む？</h3>
+<p class="tag"><span class="nw">締切 12/14（月）9:59</span> ／ <span class="nw">ポケカ6件・ワンピ4件</span> ／ <span class="nw">申込はまだ0件</span></p>
+<p class="decide">決めること：<b>miniのChromeでMuseに申し込ませるか、スマホで自分で申し込むか</b></p>
+
+<div class="lbl">経緯</div>
+<dl class="tl">
+<dt>12/13 12:49</dt><dd>抽選コクピットが「楽天ブックス10件（ポケカ6・ワンピ4）、12/14 9:59締切」の24時間前通知を出した</dd>
+<dt>12/13 15:32</dt><dd>玉の一括回答（13件）の玉7で、ユウキが「申し込む」と決めた</dd>
+<dt>12/13 17:55</dt><dd>セイ受付の493番として委任</dd>
+<dt>12/13 18:19</dt><dd>申込0件で止まった。Museが操作するminiのChromeが楽天に未ログインで、パスワード入力はMuseがしない決まり</dd>
+<dt>12/13 19:08</dt><dd>再確認（951番）でも未完。miniのChromeに拡張（Claude in Chrome）がつながっていない</dd>
+</dl>
+
+<div class="lbl">選択肢の中身</div>
+<div class="mock">
+<div class="opt"><h4><span class="ab">A</span>miniでMuseが申込</h4><p class="osub">先にユウキがminiのChromeで楽天にログイン</p><ul>
+<li>ユウキの手間：miniの画面で楽天に1回ログイン</li>
+<li>Museが10件申し込み、申込画面と確認メールを証拠に残す</li>
+<li>拡張も未接続なので、ログインだけでは動かない恐れがある</li></ul></div>
+<div class="opt"><h4><span class="ab">B</span>スマホで自分で申込<span class="rec">推奨</span></h4><p class="osub">楽天アプリから10件</p><ul>
+<li>ユウキの手間：10〜15分（1件1分前後の見込み）</li>
+<li>締切に確実に間に合う。楽天の申込確認メールがそのまま証拠になる</li>
+<li>対象10件の一覧は <a class="lk" href="https://yukitchy.github.io/booking-trends-board/card-lottery-cockpit/" target="_blank" rel="noopener noreferrer">抽選コクピット ↗</a> にある</li></ul></div>
+</div>
+
+<div class="verdict"><p class="vh"><span class="rec">推奨</span>B：スマホで自分で申込</p></div>
+<div class="grid">
+<div class="cell"><h4>推奨の理由</h4><ul>
+<li>締切は今朝9:59。Aは「ログイン」と「拡張の接続」が両方そろわないと動かず、12/13は2回とも止まった</li>
+<li>Bなら自分の手で確実に終わる</li>
+<li>miniのChrome再ログインは締切のない時間にやれば、ほかの4件もまとめて動く（上の注意）</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul>
+<li>12:49の収集では楽天ブックスの抽選ページが404だった。リンクが開かなければアプリ内で探す</li>
+<li>申し込んだら「申込済み」とひとこと返せば、Museが台帳の493を閉じる</li></ul></div>
+</div>
+<p class="src">根拠：<code>~/<wbr>workspace/<wbr>task-ledger/<wbr>LEDGER.md</code> 166・179行 ／ <code>~/<wbr>memory/<wbr>2026-12-13.md</code> 178・336・372・493行 ／ <code>lane4-decision-materials.md</code>（3）493 ／ <code>lane1-ledger-tama-audit.md</code> 3章の補足</p>
+<div class="meter"><span class="ml">急ぎ度</span><div class="bar"><i style="width:100%"></i></div><span class="ml">今朝9:59まで</span></div>
+<div class="opts">
+<button type="button" class="pick" data-g="rakuten" data-v="A" data-pick="「楽天ブックス抽選10件（493）」→ A：miniのChromeで楽天にログインする。済んだら申込と証拠集めをお願い">A miniでログインする</button>
+<button type="button" class="pick" data-g="rakuten" data-v="B" data-rec data-pick="「楽天ブックス抽選10件（493）」→ B：自分でスマホから10件申し込む">B 自分でスマホから<span class="rec">推奨</span></button>
+</div>
+</section>
+
+<!-- 2 Duet -->
+<section class="plan" id="c2">
+<div class="numrow"><div class="num">02</div><span class="okc">対応済み</span><span class="cd" data-deadline="2026-12-14T06:00:00+09:00" data-past="失効済み（6:00）・回収だけ">12/14（月）6:00失効</span></div>
+<h3>Duetの残りクレジット、判断は不要・朝は回収だけ</h3>
+<p class="tag"><span class="nw">失効 12/14（月）6:00</span> ／ 22:13に最後の3件を投入済み（残り$9.24）</p>
+<p class="decide">決めること：<b>なし</b>。台帳に残っている「21時に測って3件追加か放置か」の玉は、22:13の投入で片付きました。</p>
+
+<div class="lbl">経緯</div>
+<dl class="tl">
+<dt>12/12</dt><dd>毎週$500のDuet専用クレジット（繰り越しなし）を有効化。「ガンガン使って」の指示で第1〜3波30件を投入</dd>
+<dt>12/13 朝〜夕</dt><dd>第4〜7波で90件まで投入し、80番まで回収（results/ 183ファイル）</dd>
+<dt>12/13 18:01</dt><dd>残り$41.73。台帳に「21時に測って$15以上なら3件追加（A）か放置（B）か」の玉が残った</dd>
+<dt>12/13 19:08</dt><dd>第7波（81〜90）は10件とも完了、残り$19.82</dd>
+<dt>12/13 21:55</dt><dd>ユウキ「Duet枠も任せる」</dd>
+<dt>12/13 22:13</dt><dd>22:07に残り$17.05を実測し、最後の第8波3件（91〜93）を投入。残り$9.24で、これ以上は足さない</dd>
+</dl>
+
+<div class="lbl">このあと起きること</div>
+<div class="mock"><div class="flow">
+<div><span class="fi">1</span><span>6:00に残りが失効（$9.24は3件の作業でほぼ使い切る見込み）</span></div>
+<div><span class="fi">2</span><span>朝、Museが81〜93の13件を回収してファイル化（手順はminiの report8.md）</span></div>
+<div><span class="fi">3</span><span>91番「Duet成果の要確認と未決事項の集約」が上がったら、判断が要るものだけユウキに出す</span></div>
+</div></div>
+
+<div class="verdict"><p class="vh"><span class="rec">推奨</span>このままでOK</p><p>返事は「了解」だけで十分です。</p></div>
+<div class="grid">
+<div class="cell"><h4>推奨の理由</h4><ul>
+<li>21:55に任されて、22:13に使い切りの最終投入まで済んでいる</li>
+<li>追加で投入するほどの残額がない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul>
+<li>メモには「12/14 0:00から使い切りを始める一回限りジョブ作成済み（二重投入防止つき）」の記録もある。22:13の最終投入と重なっていないか、朝に実行記録を確かめる</li>
+<li>台帳948行のA/Bの玉は古いまま。回収のときに書き換える</li></ul></div>
+</div>
+<p class="src">根拠：<code>~/<wbr>workspace/<wbr>claude-duet-credit/<wbr>blitz-20261212.md</code>（22:13の節）／ <code>LEDGER.md</code> 11行 ／ <code>~/<wbr>memory/<wbr>2026-12-13.md</code> 14・15・268・493・536行 ／ <code>lane4-decision-materials.md</code>（3）948</p>
+<div class="meter"><span class="ml">急ぎ度</span><div class="bar"><i style="width:10%"></i></div><span class="ml">判断なし</span></div>
+<div class="opts">
+<button type="button" class="pick" data-g="duet" data-v="ok" data-rec data-pick="「Duetの残りクレジット」→ 了解。朝に81〜93を回収して、91番の未決事項だけ見せて">了解・朝に回収して<span class="rec">推奨</span></button>
+</div>
+</section>
+
+<!-- 3 ゲスト -->
+<section class="plan" id="c3">
+<div class="numrow"><div class="num">03</div><span class="okc">返事待たせ中</span></div>
+<h3>ゲストさんの料金、¥45,000か¥18,000か</h3>
+<p class="tag">12/23（水）9:00〜13:00・1名・プライベート ／ 料金は「確認して連絡する」と返したまま</p>
+<p class="decide">決めること：<b>料金（AかB）</b>と、<b>終了を13:00で固定するか</b></p>
+
+<div class="lbl">経緯</div>
+<dl class="tl">
+<dt>12/12 21:22</dt><dd>自社サイトのFirst Dayページから問い合わせ（ChatGPT経由・バンコクから閲覧）。12/21〜1/1滞在、宿は蔵前のホステル（変わるかも）、予算は「Not sure」</dd>
+<dt>12/12 23:02</dt><dd>ユウキ返信：12/22正午まで先約あり。内容と人数を質問</dd>
+<dt>12/13 05:54</dt><dd>追加送信：12/23 9:00開始・13:00終了（遅くとも14:00）を提案</dd>
+<dt>12/13 16:57</dt><dd>ゲスト：12/23朝でOK。1人旅で、既存の少人数グループに入りたい。観光より日常体験（街歩き・コーヒー注文・自販機・電車・基本フレーズ・エチケット）。所要時間と料金を知りたい</dd>
+<dt>12/13 17:02</dt><dd>ユウキ返信：12/23朝の既存グループは無い。プライベートなら可。所要時間と料金は確認して連絡する</dd>
+</dl>
+
+<div class="lbl">選択肢の中身</div>
+<div class="mock">
+<div class="opt"><h4><span class="ab">A</span>¥45,000</h4><p class="osub">Private Tokyo Day 4時間の料金</p><ul>
+<li>料金ルールでは、秋葉原以外の東京プライベート4時間はこの額（1〜6名のグループ単位なので1名でも同じ）</li>
+<li>いいところ：区分どおりで説明しやすい。/tours/private の表示額と一致</li>
+<li>気をつける点：1人旅・相乗り希望・予算未定なので、高く感じて断られるかもしれない（推測）</li></ul></div>
+<div class="opt"><h4><span class="ab">B</span>¥18,000<span class="rec">推奨</span></h4><p class="osub">1名の半日料金（Luisさんと同じ）</p><ul>
+<li>「秋葉原半日・1〜2名は1名¥18,000」の1名枠を使う</li>
+<li>いいところ：Luisさん（12/1・秋葉原4時間・1名）が¥18,000で支払い済みの先例。相乗り希望の金額感に近い</li>
+<li>気をつける点：秋葉原以外の日常体験に1名料金を広げる初めての判断になる。差額は¥27,000</li></ul></div>
+</div>
+
+<div class="verdict"><p class="vh"><span class="rec">推奨</span>B ¥18,000・13:00終了</p></div>
+<div class="grid">
+<div class="cell"><h4>推奨の理由</h4><ul>
+<li>ゲストさんはもともと既存グループへの相乗り（安い枠）を探していた</li>
+<li>同じ「1名・4時間」のLuisさんが¥18,000で成約している</li>
+<li>ChatGPT経由・First Dayページ経由の初めての問い合わせで、1件目を成約させる価値が大きい</li>
+<li>13:00終了なら、ツアー後1時間のバッファで14:00まで空ければ済む（14:00終了だと15:00まで）</li></ul></div>
+<div class="cell"><h4>気をつける点（先に確認）</h4><ul>
+<li>Cal.comの「Tokyo First Day Tour」に定価があるなら、それがいちばん素直（昨夜のローカル資料では金額が見つからない）</li>
+<li>12/23のカレンダー空き（8:00〜14:00）は昨夜未確認</li>
+<li>集合場所は未決（文案は「確定後に連絡」の書き方）。Stripeリンクは決まってから作り、文中に埋め込む</li>
+<li>返信はGmailの同じスレッドへ。送る前に文面を見せてからGO</li></ul></div>
+</div>
+
+<details><summary>返信文案を見る（英語・未送信）</summary><div class="in">
+<p>AとBで違うのは Price の行だけです。</p>
+<p><span class="pv">A</span>Price: 45,000 yen for the session (private, flat rate)<br><span class="pv">B</span>Price: 18,000 yen (solo traveler rate)</p>
+<pre class="draft">Hi ゲスト-san,
+
+Thank you for waiting. Here are the details for a private session on December 23.
+
+Format: a private, relaxed half-day around everyday life in Tokyo, just for you. We would walk around a local neighborhood together, order coffee, use vending machines and the trains, and practice basic Japanese phrases and etiquette as we go, with plenty of time for your questions about customs and daily life.
+
+Time: 9:00 AM to 1:00 PM (4 hours)
+Price: （AかBの行）
+Not included: your own food, drinks, train fares, and any entrance fees, paid as we go
+Meeting point: [集合場所], I will send the exact spot once we confirm
+
+Booking is confirmed once payment is completed through a secure Stripe payment link, which I will send if this works for you. Cancellation: full refund 7 or more days before, 50% refund 3 to 6 days before, and no refund within 2 days.
+
+Please let me know if you would like to go ahead.
+
+Best,
+Yuuki</pre>
+<p>和訳の要点：12/23 9:00〜13:00（4時間）、ダニーさんだけのプライベート。街歩き・コーヒー注文・自販機・電車・基本フレーズとエチケットをその場で練習。飲食・電車賃・入場料は別。集合場所は確定後に連絡。Stripeでの支払い完了で予約確定。キャンセルは7日以上前なら全額、3〜6日前は50%、2日以内は返金なし（直接予約の統一ルール）。</p>
+</div></details>
+
+<p class="src">根拠：<code>lane4-decision-materials.md</code>（1）比較表・文案 ／ <code>~/<wbr>MEMORY.md</code> 14行（料金ルール）／ <code>~/<wbr>memory/<wbr>people/<wbr>danny-wohlner.md</code> ／ <code>~/<wbr>memory/<wbr>people/<wbr>luis.md</code>（¥18,000の先例）／ Gmailスレッド</p>
+<div class="meter"><span class="ml">急ぎ度</span><div class="bar"><i style="width:70%"></i></div><span class="ml">今日中（返事を待たせている）</span></div>
+<p class="qh">料金</p>
+<div class="opts">
+<button type="button" class="pick" data-g="danny" data-v="A" data-pick="「ゲスト料金（玉20）」→ A：¥45,000（Private Tokyo Day 4h）で返信文を仕上げて。送る前に見せて">A ¥45,000で返信</button>
+<button type="button" class="pick" data-g="danny" data-v="B" data-rec data-pick="「ゲスト料金（玉20）」→ B：¥18,000（1名料金）で返信文を仕上げて。送る前に見せて">B ¥18,000で返信<span class="rec">推奨</span></button>
+</div>
+<p class="qh">終了時刻</p>
+<div class="opts">
+<button type="button" class="pick" data-g="dannyEnd" data-v="13" data-rec data-pick="「ゲスト終了時刻」→ 13:00終了で固定（文案のまま）">13:00で固定<span class="rec">推奨</span></button>
+<button type="button" class="pick" data-g="dannyEnd" data-v="14" data-pick="「ゲスト終了時刻」→ 14:00まで延びてもよい（追加料金なし）と書き足して">14:00まで延長OK</button>
+</div>
+</section>
+
+<!-- 4 JOREN -->
+<section class="plan" id="c4">
+<div class="numrow"><div class="num">04</div><span class="okc">締切なし</span></div>
+<h3>JOREN秋葉原21店、作業に入るための2つの判断</h3>
+<p class="tag"><span class="nw">21店とも総数100件以上はクリア</span> ／ <span class="nw">英語率は0/21店で未計測</span></p>
+<p class="decide">決めること：<b>①支店6店を外すか</b> と <b>②レビューの目視を誰がどこでやるか</b></p>
+
+<div class="lbl">経緯</div>
+<dl class="tl">
+<dt>基準</dt><dd>ユウキ決定：Googleレビューの英語が20%以下、かつ総数100件以上</dd>
+<dt>試行</dt><dd>25店を候補化。十八番（64件）とカリガリ（FC）は不通過、『』無銘と珈琲ショパンは営業未確認で対象外。残る21店（未確認19＋参考通過2）が対象</dd>
+<dt>止まり</dt><dd>サブエージェントはGoogleマップを操作できず、直近レビューの言語は21店とも未計測</dd>
+<dt>12/13夜</dt><dd>レーン3が数え方（20件→決まらなければ40件）・足切り4条件・並べ方の点数・ユウキへの7問を整理。そのうち次の2問が決まれば作業に入れる</dd>
+</dl>
+
+<div class="lbl">判断① 支店6店の線引き</div>
+<div class="mock">
+<div class="opt"><h4><span class="ab">a</span>支店は外す<span class="rec">推奨</span></h4><p class="osub">前夜の企画書（1-4）どおり</p><ul>
+<li>かぶき北口店・みのがさ和泉町店・青島食堂秋葉原店を外す</li>
+<li>わいず・神田味坊・さぼうる2は、本店かどうか確かめてから決める</li>
+<li>対象は最大18店に減る</li></ul></div>
+<div class="opt"><h4><span class="ab">b</span>支店も入れる</h4><p class="osub">小規模な支店ならOKにする</p><ul>
+<li>21店のまま進める</li>
+<li>線引きがゆるくなり、あとで「地元の店」の説明がしにくくなる</li></ul></div>
+</div>
+<div class="verdict"><p class="vh"><span class="rec">推奨</span>(a) 支店は外す</p><p>前夜の企画書（1-4）で決めた区分そのままなので判断がぶれない。青島食堂は新潟・長岡系の有名店の支店で「地元の店」と見せにくい。数える店も減る。</p></div>
+
+<div class="lbl">判断② 目視を誰がどこでやるか（1店5〜10分、21店で約2〜3時間）</div>
+<div class="mock">
+<div class="opt"><h4><span class="ab">1</span>Museがminiのブラウザで<span class="rec">推奨</span></h4><ul>
+<li>ユウキの手間はゼロ</li>
+<li>前提：miniのChromeへのGoogleログインと拡張の接続（楽天・Viatorと同じ根っこ）</li>
+<li>Museの操作は「人の目視」ではなく自動操作になる。Googleの規約に照らした確認を着手前にやる（昨夜は未確認）</li></ul></div>
+<div class="opt"><h4><span class="ab">2</span>ユウキがiPhoneで</h4><ul>
+<li>Googleマップアプリで数えて、件数だけ送る</li>
+<li>2〜3時間。何日かに分けてよい</li>
+<li>規約の面ではいちばんすっきり</li></ul></div>
+<div class="opt"><h4><span class="ab">3</span>半分ずつ</h4><ul>
+<li>境界になりそうな店や土地勘が効く店をユウキ、残りをMuse</li>
+<li>手間とすっきりさの中間</li></ul></div>
+</div>
+<div class="verdict"><p class="vh"><span class="rec">推奨</span>Museがminiで</p><p>規約で引っかかったらiPhoneに切り替える。ユウキの時間がいちばん貴重。miniのChrome再ログインはほかの4件のためにもやるので、追加の手間がほぼない。</p></div>
+
+<details><summary>あとでよい残りの5問を見る</summary><div class="in"><ol>
+<li>英語率の分母は「絵文字・短文を除いた本文つきレビュー」でよいか</li>
+<li>段階式（20件で決まらない店だけ40件）でよいか</li>
+<li>神保町・御茶ノ水・湯島寄りの5店（ボンディ・エチオピア・さぼうる2・穂高・大至）を秋葉原枠に入れるか</li>
+<li>『』無銘・珈琲ショパン・雁川・神田味坊・穂高が今も営業しているか（知っていれば）</li>
+<li>掲載は12〜15店・同じジャンルは最大3店でよいか</li>
+</ol></div></details>
+
+<p class="src">根拠：<code>lane3-joren-prep.md</code>（1章・3章・4章）／ <code>~/<wbr>workspace/<wbr>joren-akihabara-trial/<wbr>report.md</code>・<code>judgment-log.csv</code> ／ <code>~/<wbr>workspace/<wbr>night-20261212/<wbr>lane1-local-review-map.md</code>（1-4）</p>
+<div class="meter"><span class="ml">急ぎ度</span><div class="bar"><i style="width:25%"></i></div><span class="ml">急がない</span></div>
+<p class="qh">判断① 支店6店</p>
+<div class="opts">
+<button type="button" class="pick" data-g="joren1" data-v="a" data-rec data-pick="「JOREN①支店6店」→ (a) 企画書どおり支店は外す（かぶき北口・みのがさ和泉町・青島食堂を除外、わいず・神田味坊・さぼうる2は本店か確認）">(a) 支店は外す<span class="rec">推奨</span></button>
+<button type="button" class="pick" data-g="joren1" data-v="b" data-pick="「JOREN①支店6店」→ (b) 小規模なら支店も入れてよい（21店のまま）">(b) 支店も入れる</button>
+</div>
+<p class="qh">判断② 目視</p>
+<div class="opts">
+<button type="button" class="pick" data-g="joren2" data-v="mini" data-rec data-pick="「JOREN②目視」→ Museがminiのブラウザで数える（着手前にGoogleの規約を確認して）">Museがminiで<span class="rec">推奨</span></button>
+<button type="button" class="pick" data-g="joren2" data-v="iphone" data-pick="「JOREN②目視」→ 自分がiPhoneで数えて件数だけ送る">自分がiPhoneで</button>
+<button type="button" class="pick" data-g="joren2" data-v="half" data-pick="「JOREN②目視」→ 半分ずつ（境界の店は自分、残りはMuse）">半分ずつ</button>
+</div>
+</section>
+
+<!-- 5 サイト点検 -->
+<section class="plan" id="c5">
+<div class="numrow"><div class="num">05</div><span class="okc">新しい切れは0件</span></div>
+<h3>公開サイト点検、切れた画像8件の片付け方</h3>
+<p class="tag">12/13 22:08点検（mini経由）／ 39ページ全部200、画像1,099件中8件が出ない</p>
+<p class="decide">決めること：<b>①eatmap 3カードの直し方</b> と <b>②patrickページを点検から外すか</b></p>
+
+<div class="lbl">経緯と中身</div>
+<dl class="tl">
+<dt>14:06→22:08</dt><dd>切れた画像は9件→8件（秋葉原の ootoya.jpg は一時障害で直った）。本当に新しく切れたものは0件</dd>
+<dt>5件</dt><dd>eatmap（Where to eat）のGoogle写真が期限切れで表示を拒否（403）。カードにすると3枚分</dd>
+<dt>3件</dt><dd>patrick-tokyo-dayのWikimedia写真が「アクセスが多すぎ」で一時的に断られる（429）。どの写真が断られるかは回ごとに入れ替わる</dd>
+</dl>
+<div class="lbl">写真が出ないeatmapの3カード</div>
+<div class="mock"><div class="cards3">
+<div><b>新宿 #55 DRAGON MEN</b>（ラーメン）写真3枚とも出ず、カードに写真が1枚も無い。いちばん目立つ</div>
+<div><b>新宿 #60 SAMURAI RESTAURANT</b>（和食）写真1枚</div>
+<div><b>渋谷 #32 AOYAMA TUNNEL</b>（バー）写真1枚。日本語名の欄も空</div>
+</div></div>
+<p class="note">実物：<a class="lk" href="https://yukitchy.github.io/where-to-eat/shinjuku/" target="_blank" rel="noopener noreferrer">新宿のページ ↗</a>　<a class="lk" href="https://yukitchy.github.io/where-to-eat/shibuya/" target="_blank" rel="noopener noreferrer">渋谷のページ ↗</a></p>
+
+<div class="lbl">判断① eatmap 3カード</div>
+<div class="mock">
+<div class="opt"><h4><span class="ab">1</span>公式写真で直す<span class="rec">推奨</span></h4><ul>
+<li>店の公式サイト・公式SNSから実店舗の写真を取り、リポの中に置いて差し替える（他のカードと同じ img/&lt;店のID&gt;.jpg の形）</li>
+<li>取りに行く前に接続先ドメインの一覧を出して、まとめて許可をもらう</li>
+<li>被写体がその店かを目で確かめてから差し替える</li></ul></div>
+<div class="opt"><h4><span class="ab">2</span>写真枠を外す</h4><p class="osub">応急の手当て</p><ul>
+<li>外への接続なしで、すぐ壊れた表示が消える</li>
+<li>写真なしの文字カードになり、ほかのカードと見た目がそろわない</li>
+<li>昨夜レーン8が足した案（レーン2の提案には無い）</li></ul></div>
+</div>
+<div class="verdict"><p class="vh"><span class="rec">推奨</span>公式写真で直す</p><p>DRAGON MENは写真ゼロで、ゲストにいちばん目立つ。直せば他のカードと同じ形にそろい、今後は期限切れが起きない。</p></div>
+
+<div class="lbl">判断② patrick-tokyo-day</div>
+<div class="mock">
+<div class="opt"><h4><span class="ab">1</span>点検から外す<span class="rec">推奨</span></h4><ul>
+<li>Patrick Dolanさん夫妻向け（2027-03-25の夕方案）のページ。夫妻は別ツアーを確保して話は終了、お礼返信も済み</li>
+<li>ページは消さずにそのまま残す</li></ul></div>
+<div class="opt"><h4><span class="ab">2</span>画像を取り込んで残す</h4><ul>
+<li>Wikimediaの4種（ページ内8か所）をリポに保存して差し替え、CCのクレジットは残す</li>
+<li>外部の画像に頼らなくなるが、見てもらう相手はもういない</li></ul></div>
+</div>
+<div class="verdict"><p class="vh"><span class="rec">推奨</span>点検から外す</p><p>429はWikimedia側の制限で、普通のブラウザでも切れて見えているとは限らない。外せば毎朝の点検が eatmap の5件だけになる。</p></div>
+
+<div class="lbl">Museがやること（返事は不要）</div>
+<div class="mock"><div class="flow">
+<div><span class="fi">1</span><span>点検ツールで429を「切れ」と別枠で数え、入れ替わりを新しい切れと誤報しないようにする</span></div>
+<div><span class="fi">2</span><span>昨夜200を確認した8ページ（bunko ep152・153、kenichi系4ページ、joren-akihabara、snap-to-muse）を点検対象に足す</span></div>
+</div></div>
+<details><summary>別件：リンク画像（OGP）が無いページ5つ</summary><div class="in">
+<p>抽選コクピット、Yulia・Stefan用の秋葉原ページ、bunko ep152・ep153、Kenichiさん相談の連絡先ページ。OGPは5案から選ぶルールなので、材料（タイトル・説明文・配色の手がかり）だけ整理済みです。bunkoの2話はテンプレートを1か所直せばまとめて直る見込み。Kenichiさんのページは、OGPを付けるかどうか自体を先に決める必要があります。</p>
+</div></details>
+
+<p class="src">根拠：<code>lane2-site-e2e.md</code> ／ <code>lane2/<wbr>now-2208.json</code>（レーン8で再集計：39ページ・画像1,099・切れ8件で一致）／ <code>~/<wbr>memory/<wbr>2026-12-13.md</code> 95行（Patrick件は終了）／ <code>~/<wbr>memory/<wbr>2026-12-02.md</code> 2858行（ページの中身）</p>
+<div class="meter"><span class="ml">急ぎ度</span><div class="bar"><i style="width:40%"></i></div><span class="ml">今週中（ゲストに見えている）</span></div>
+<p class="qh">判断① eatmap 3カード</p>
+<div class="opts">
+<button type="button" class="pick" data-g="e2e1" data-v="photo" data-rec data-pick="「サイト点検①eatmap 3カード」→ 公式写真で直す。取りに行く前に接続先ドメインの一覧を見せて">公式写真で直す<span class="rec">推奨</span></button>
+<button type="button" class="pick" data-g="e2e1" data-v="text" data-pick="「サイト点検①eatmap 3カード」→ ひとまず写真枠を外して文字カードにする">写真枠を外す・応急</button>
+</div>
+<p class="qh">判断② patrick-tokyo-day</p>
+<div class="opts">
+<button type="button" class="pick" data-g="e2e2" data-v="drop" data-rec data-pick="「サイト点検②patrick-tokyo-day」→ 点検から外す（ページはそのまま）">点検から外す<span class="rec">推奨</span></button>
+<button type="button" class="pick" data-g="e2e2" data-v="keep" data-pick="「サイト点検②patrick-tokyo-day」→ Wikimedia画像を取り込んで残す">画像を取り込んで残す</button>
+</div>
+</section>
+
+<!-- 6 台帳 -->
+<section class="plan" id="c6">
+<div class="numrow"><div class="num">06</div><span class="okc">17件→8件</span></div>
+<h3>台帳の「判断待ち」17件→8件、残りは1問ずつ</h3>
+<p class="tag">レーン1が監査、レーン5が裏取りして台帳に反映（22:23・控えあり）</p>
+<p class="decide">決めること：<b>残った8件に1問ずつ</b>（7件は既定案あり。楽天証券だけは事実の確認なので自分で選ぶ）</p>
+
+<div class="lbl">経緯</div>
+<dl class="tl">
+<dt>レーン1</dt><dd>玉の表17行を一次記録と照合：解決済み9・まだ玉5・本人作業だけ1・作業で進む1・情報不足1</dd>
+<dt>レーン5</dt><dd>9行を自分でも1件ずつ裏取りしてから表から外し、3行を今の状況に合わせて書き換えた。編集前の控えは LEDGER.md.bak-20261213-night</dd>
+</dl>
+<details><summary>外した9件と証拠を見る</summary><div class="in"><ul>
+<li>816 tour-photos push：A1（履歴書き換え）で決定→495で完了、リモートとローカルが一致</li>
+<li>831 Fabienチラシ：案14（赤）で確定、最終版を公開済み</li>
+<li>#154・#155：Spotify予約 12/13・12/24で確定。#154は公開とX投稿まで完了</li>
+<li>#161・#162：ピークを抑えた版へ差し替え、12/18・12/25で予約確定</li>
+<li>786 アキバなう#37：12/11 6:00の公開予約で確定</li>
+<li>762 GYG 12/19：12/11の監査で全10枠が閉鎖済みと確認</li>
+<li>MINI-MIG：残り4点（Immich切替・再起動テスト・ディスク見守り・残骸整理）すべて完了</li>
+<li>KAGURA-1P・M2-OFFLOAD：完成・完走の報告だけで判断事項なし</li>
+</ul></div></details>
+
+<div class="lbl">残り8件（締切の近い順）</div>
+<ol class="qs">
+<li>
+<div class="qt"><span class="qn">1</span><span class="qtt"><b>Riverside</b><span class="dl">12/16頃にアカウントごと削除</span></span></div>
+<p>問：Riversideに残したい録音はある？</p>
+<p class="rcm"><span class="rec">推奨</span>迷うなら月$4で1か月だけ上げて保全 → 中身を退避 → 解約。削除は取り消せないので$4で保険をかける。何が残っているかの一覧づくりは、ユウキのログインが要る。</p>
+<div class="minis">
+<button type="button" class="mpick" data-g="riverside" data-v="keep" data-rec data-pick="「Riverside」→ 月$4で1か月だけ上げて保全する。中身の退避を手伝って">$4で1か月残す<span class="rec">推奨</span></button>
+<button type="button" class="mpick" data-g="riverside" data-v="drop" data-pick="「Riverside」→ 残すものは無いので放置（削除でよい）">放置で消えてOK</button>
+</div>
+</li>
+<li>
+<div class="qt"><span class="qn">2</span><span class="qtt"><b>楽天証券</b><span class="dl">ログインの心当たり</span></span></div>
+<p>問：ログインの心当たりに心当たりはある？</p>
+<p class="rcm"><span class="rec">推奨</span>どちらの答えでも、今日パスワード変更とパスキー化。楽天証券から「KARTE」関連の漏えい通知も届いている（12/11）。</p>
+<div class="minis">
+<button type="button" class="mpick" data-g="rsec" data-v="no" data-pick="「楽天証券」→ そのログインに心当たりはない。今日パスワード変更とパスキー化をやる">心当たりなし</button>
+<button type="button" class="mpick" data-g="rsec" data-v="yes" data-pick="「楽天証券」→ そのログインは自分。念のためパスワード変更はやる">自分だった</button>
+</div>
+</li>
+<li>
+<div class="qt"><span class="qn">3</span><span class="qtt"><b>Viator</b><span class="dl">miniのChromeで再ログイン</span></span></div>
+<p>問：miniのChromeでViatorに1回ログインしてくれる？（Gmailに届く認証リンクを踏む）</p>
+<p class="rcm"><span class="rec">推奨</span>miniのChromeに再ログインする日にまとめて。レビュー収集が11/21から止まっていて、494の枠クローズ（12/21に予約あり）の前提にもなっている。</p>
+<div class="minis">
+<button type="button" class="mpick" data-g="viator" data-v="today" data-rec data-pick="「Viator再ログイン」→ miniのChromeで今日やる（Chromeの再ログインとまとめて）">今日まとめてやる<span class="rec">推奨</span></button>
+<button type="button" class="mpick" data-g="viator" data-v="later" data-pick="「Viator再ログイン」→ 今日は無理。日を決めて声をかけて">今日は無理</button>
+</div>
+</li>
+<li>
+<div class="qt"><span class="qn">4</span><span class="qtt"><b>824 GBPの名前</b><span class="dl">締切なし</span></span></div>
+<p>問：Googleのお店情報（GBP）の名前をどうする？ 12/07の記録では「Anime Sensei」→「Akihabara Anime Tour by Anime Sensei」の件が要判断とされていた。</p>
+<p class="rcm"><span class="rec">推奨</span>屋号どおり「Anime Sensei」。地名やサービス名を名前に足すとGoogleのルール違反で停止・再審査になりうる（昨夜は条文を再確認していない）。表示回数は写真・投稿・サービス欄で上げる。</p>
+<div class="minis">
+<button type="button" class="mpick" data-g="gbp" data-v="short" data-rec data-pick="「824 GBPの名前」→ 屋号どおりAnime Senseiにする。表示回数は写真・投稿・サービス欄で上げて">Anime Sensei<span class="rec">推奨</span></button>
+<button type="button" class="mpick" data-g="gbp" data-v="long" data-pick="「824 GBPの名前」→ Akihabara Anime Tour by Anime Sensei にする">長い名前にする</button>
+</div>
+</li>
+<li>
+<div class="qt"><span class="qn">5</span><span class="qtt"><b>833 ハイライトOP</b><span class="dl">締切なし</span></span></div>
+<p>問：今後の回にハイライトOP（op11〜15）を付ける？</p>
+<p class="rcm"><span class="rec">推奨</span>次の前後編回を作るときに聴いて決める。#154は公開済みで、当初の判断対象はもう終わっている。</p>
+<div class="minis">
+<button type="button" class="mpick" data-g="op" data-v="next" data-rec data-pick="「833 ハイライトOP」→ 次の前後編回を作るときに決める（今は保留）">次の回で決める<span class="rec">推奨</span></button>
+<button type="button" class="mpick" data-g="op" data-v="yes" data-pick="「833 ハイライトOP」→ 今後の回に付ける（番号は聴いて決める）">付ける</button>
+<button type="button" class="mpick" data-g="op" data-v="no" data-pick="「833 ハイライトOP」→ 付けない">付けない</button>
+</div>
+</li>
+<li>
+<div class="qt"><span class="qn">6</span><span class="qtt"><b>825 よみききの表示</b><span class="dl">締切なし・軽い</span></span></div>
+<p>問：番号や日付が無いとき「番号未定」「日付未定」と出すように直してよい？</p>
+<p class="rcm"><span class="rec">推奨</span>直す。文言だけの修正で害がない。</p>
+<div class="minis">
+<button type="button" class="mpick" data-g="yomi" data-v="fix" data-rec data-pick="「825 よみきき表示」→ 「番号未定／日付未定」と出すように直して">直す<span class="rec">推奨</span></button>
+<button type="button" class="mpick" data-g="yomi" data-v="keep" data-pick="「825 よみきき表示」→ 今のままでよい">今のまま</button>
+</div>
+</li>
+<li>
+<div class="qt"><span class="qn">7</span><span class="qtt"><b>836 やりとり図の伏せ字</b><span class="dl">締切なし・軽い</span></span></div>
+<p>問：電話番号・緊急連絡先・服薬と健康の3か所、伏せ字のままでよい？</p>
+<p class="rcm"><span class="rec">推奨</span>伏せ字のまま。個人情報と健康の話なので。</p>
+<div class="minis">
+<button type="button" class="mpick" data-g="fuse" data-v="keep" data-rec data-pick="「836 やりとり図」→ 伏せ字のままでよい">伏せ字のまま<span class="rec">推奨</span></button>
+<button type="button" class="mpick" data-g="fuse" data-v="full" data-pick="「836 やりとり図」→ 全文に戻して">全文に戻す</button>
+</div>
+</li>
+<li>
+<div class="qt"><span class="qn">8</span><span class="qtt"><b>WIDGET</b><span class="dl">iPhoneのウィジェット・判断なし</span></span></div>
+<p>データ側は直っていて、残るのはiPhoneのScriptableを最新版に貼り替える作業だけ（今は11/02版のまま）。</p>
+<p class="rcm"><span class="rec">推奨</span>Museが貼り替え用のリンクを用意して渡す。急ぎではない。</p>
+<div class="minis">
+<button type="button" class="mpick" data-g="widget" data-v="link" data-rec data-pick="「WIDGET」→ 貼り替え用のリンクを送って">リンクを送って<span class="rec">推奨</span></button>
+</div>
+</li>
+</ol>
+<p class="note">台帳の「進行中」の表にも判断待ちが埋まっています（937・938・940・944・946・948・949・950など）。今回の8件とは別で、二重管理になりやすいところです。</p>
+<p class="src">根拠：<code>lane1-ledger-tama-audit.md</code> ／ <code>lane5-ledger-applied.md</code> ／ <code>~/<wbr>workspace/<wbr>task-ledger/<wbr>LEDGER.md</code> 121〜132行（今の玉の表）／ 控え <code>LEDGER.md.bak-20261213-night</code></p>
+<div class="meter"><span class="ml">急ぎ度</span><div class="bar"><i style="width:60%"></i></div><span class="ml">Riversideだけ12/16頃</span></div>
+</section>
+
+<div class="final" id="reply">
+<h2>推奨どおりなら、返事はこれ1通</h2>
+<p>楽天抽選はスマホで自分で（9:59まで）。ゲストさんはB ¥18,000・13:00終了。JORENは支店を外してMuseがminiで数える。サイト点検はeatmapを公式写真で直し、patrickは点検から外す。台帳の8件は既定案どおり。</p>
+<p>楽天証券の心当たりだけは推奨で埋められないので、自分で選んでください。押した内容はこの端末の中だけに残り、どこにも送信されません。</p>
+<div class="fbtns">
+<button type="button" class="fbtn" id="fillrec">残りを推奨どおりで埋める</button>
+<button type="button" class="fbtn" id="copy">返事をコピー</button>
+<button type="button" class="fbtn ghost" id="reset">選び直す</button>
+</div>
+<p class="fcnt">選んだ数 <span id="cnt" class="mono">0／16</span></p>
+<textarea id="reply-text" readonly aria-label="まとめた返事" placeholder="ボタンを押すと、ここに返事がたまります"></textarea>
+</div>
+
+<footer id="files">
+<h3>根拠ファイル（~/workspace/night-20261213-claude-burn/ 内はファイル名だけ）</h3>
+<ul>
+<li><code>lane1-ledger-tama-audit.md</code>：玉17行の監査（解決9・まだ玉5・本人作業1・作業で進む1・情報不足1）</li>
+<li><code>lane2-site-e2e.md</code> と <code>lane2/<wbr>now-2208.json</code>：公開サイト点検（22:08、切れた画像8件）</li>
+<li><code>lane3-joren-prep.md</code>：JOREN 21店の材料、数え方とルール案、7問</li>
+<li><code>lane4-decision-materials.md</code>：ゲスト料金の比較と文案、m2のairportd、止まった委任の棚卸し</li>
+<li><code>lane5-ledger-applied.md</code>：台帳への反映記録（17→8、控えあり）</li>
+<li><code>~/<wbr>workspace/<wbr>task-ledger/<wbr>LEDGER.md</code>：台帳（11・121〜132・163〜197行）</li>
+<li><code>~/<wbr>workspace/<wbr>claude-duet-credit/<wbr>blitz-20261212.md</code>：Duetの22:13最終投入</li>
+<li><code>~/<wbr>memory/<wbr>2026-12-13.md</code>・<code>~/<wbr>MEMORY.md</code>・<code>~/<wbr>memory/<wbr>people/<wbr></code>：決定・料金ルール・ゲストの記録</li>
+</ul>
+<h3>このページに入れていない判断材料</h3>
+<ul>
+<li>m2のairportd対策：用意した自動kill（ウォッチドッグ）にレッスン時間を避ける仕組みが無い。「除外を足してから入れる／そのまま入れる／入れず通知だけ」の3択（<code>lane4-decision-materials.md</code>（2））</li>
+<li>止まった委任17件の棚卸し（<code>lane4-decision-materials.md</code>（3））</li>
+</ul>
+<p>作成：2026-12-13 22:50ごろ（夜間レーン8）。外部のフォント・画像・スクリプトは読み込んでいません。リンクは押したときだけ開きます。</p>
+</footer>
+</main>
+</div>
+
+<nav class="mrail" aria-label="カードの切り替え"><div class="rail">
+<button type="button" data-to="c1"><span class="th hotn">01</span>楽天</button>
+<button type="button" data-to="c2"><span class="th">02</span>Duet</button>
+<button type="button" data-to="c3"><span class="th">03</span>ゲスト</button>
+<button type="button" data-to="c4"><span class="th">04</span>JOREN</button>
+<button type="button" data-to="c5"><span class="th">05</span>点検</button>
+<button type="button" data-to="c6"><span class="th">06</span>台帳</button>
+</div></nav>
+
+<script>
+(function(){
+  /* 締切までの残り時間 */
+  function fmt(ms){var m=Math.floor(ms/60000),h=Math.floor(m/60);return h>0?'あと'+h+'時間'+(m%60)+'分':'あと'+(m%60)+'分';}
+  function tick(){
+    var now=Date.now();
+    document.querySelectorAll('[data-deadline]').forEach(function(el){
+      var d=Date.parse(el.getAttribute('data-deadline'))-now;
+      if(isNaN(d))return;
+      if(d>0){if(!el.hasAttribute('data-keep'))el.textContent=fmt(d);el.classList.remove('past');}
+      else{el.textContent=el.getAttribute('data-past');el.classList.add('past');}
+    });
+  }
+  tick();setInterval(tick,30000);
+
+  /* 日本語の行末に1〜2文字だけ落ちないよう、段落の末尾5文字前後を改行させない（英数字の途中では切らない） */
+  var TAILSEL='.lead,.alert p,.sub,.tag,.decide,.tl dd,.opt li,.opt .osub,.cell li,.verdict p,.flow span,.cards3 div,.note,.qs p,details li,details .in>p,.final p,footer li,footer p,.qlist .qr,.src,td,summary';
+  var ASC=/[A-Za-z0-9:.,$¥%\/\-_~#]/;
+  function skip(n){return !!n.parentElement.closest('.rec,.hot,.okc,.pv,.nw,button,.cd,[data-deadline]');}
+  document.querySelectorAll(TAILSEL).forEach(function(el){
+    if(el.querySelector('br'))return;
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),t,last=null;
+    while((t=w.nextNode())){if(t.textContent.trim()&&!skip(t))last=t;}
+    if(!last)return;
+    var full=last.textContent,s=full.replace(/\s+$/,''),trail=full.slice(s.length);
+    if(s.trim().length<6){
+      /* 末尾の文字が短いときは、直前の短い要素（リンク等）ごとまとめる */
+      var prev=last.previousSibling;
+      if(prev&&prev.nodeType===1&&prev.textContent.length<=14&&!prev.querySelector('br')&&last.parentNode===prev.parentNode){
+        var box=document.createElement('span');box.className='nw';
+        prev.parentNode.insertBefore(box,prev);box.appendChild(prev);box.appendChild(document.createTextNode(s));
+        if(trail)box.parentNode.insertBefore(document.createTextNode(trail),box.nextSibling);
+        last.parentNode.removeChild(last);
+      }
+      return;
+    }
+    /* 切れ目は文字種の境目（漢字・カタカナ・ひらがな・英数字の切り替わり）に合わせ、文節の途中で切らない */
+    function cls(c){if(ASC.test(c))return 'a';if(/[一-鿿々〆ヶ]/.test(c))return 'k';if(/[゠-ヿ]/.test(c))return 'K';if(/[぀-ゟ]/.test(c))return 'h';return 'p';}
+    var k0=s.length-5,k=k0;
+    while(k>0&&cls(s.charAt(k))!=='p'&&cls(s.charAt(k-1))===cls(s.charAt(k)))k--;
+    if(s.length-k>12){k=k0;while(k>0&&ASC.test(s.charAt(k-1))&&ASC.test(s.charAt(k)))k--;}
+    if(k<=0)return;
+    var sp=document.createElement('span');sp.className='nw';sp.textContent=s.slice(k);
+    var p=last.parentNode;
+    p.insertBefore(document.createTextNode(s.slice(0,k)),last);
+    p.insertBefore(sp,last);
+    if(trail)p.insertBefore(document.createTextNode(trail),last);
+    p.removeChild(last);
+  });
+
+  /* 選択ボタンと返事のまとめ */
+  var KEY='cockpit-20261214-picks';
+  var btns=[].slice.call(document.querySelectorAll('[data-g]'));
+  var order=[];btns.forEach(function(b){var g=b.getAttribute('data-g');if(order.indexOf(g)<0)order.push(g);});
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  var out=document.getElementById('reply-text'),cnt=document.getElementById('cnt');
+  function find(g,v){for(var i=0;i<btns.length;i++){if(btns[i].getAttribute('data-g')===g&&btns[i].getAttribute('data-v')===v)return btns[i];}return null;}
+  function render(){
+    btns.forEach(function(b){var on=saved[b.getAttribute('data-g')]===b.getAttribute('data-v');b.classList.toggle('done',on);b.setAttribute('aria-pressed',on?'true':'false');});
+    var lines=[];order.forEach(function(g){if(saved[g]){var b=find(g,saved[g]);if(b)lines.push('・'+b.getAttribute('data-pick'));}});
+    out.value=lines.length?'朝の判断コックピット（12/14）の返事\n'+lines.join('\n'):'';
+    cnt.textContent=lines.length+'／'+order.length;
+    try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var g=b.getAttribute('data-g'),v=b.getAttribute('data-v');
+    if(saved[g]===v){delete saved[g];}else{saved[g]=v;}
+    render();
+  });});
+  document.getElementById('fillrec').addEventListener('click',function(){
+    order.forEach(function(g){if(!saved[g]){for(var i=0;i<btns.length;i++){var b=btns[i];if(b.getAttribute('data-g')===g&&b.hasAttribute('data-rec')){saved[g]=b.getAttribute('data-v');break;}}}});
+    render();
+  });
+  document.getElementById('reset').addEventListener('click',function(){saved={};render();});
+  var copyBtn=document.getElementById('copy');
+  function flash(t){copyBtn.textContent=t;setTimeout(function(){copyBtn.textContent='返事をコピー';},2600);}
+  function legacyCopy(){try{out.focus();out.select();out.setSelectionRange(0,out.value.length);return document.execCommand('copy');}catch(e){return false;}}
+  copyBtn.addEventListener('click',function(){
+    var t=out.value;
+    if(!t){flash('まだ何も選んでいないよ');return;}
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(t).then(function(){flash('コピーした。チャットに貼ってやぁん');},function(){flash(legacyCopy()?'コピーした。チャットに貼ってやぁん':'選択したので長押しでコピーしてね');});
+    }else{flash(legacyCopy()?'コピーした。チャットに貼ってやぁん':'選択したので長押しでコピーしてね');}
+  });
+  render();
+
+  /* スマホ：下固定レールで1枚ずつ表示 */
+  var mq=window.matchMedia('(max-width:820px)');
+  var cards=[].slice.call(document.querySelectorAll('.plan'));
+  var rail=[].slice.call(document.querySelectorAll('.mrail button'));
+  var current=cards[0].id;
+  function isCard(id){return cards.some(function(c){return c.id===id;});}
+  function show(id,scroll){
+    if(!isCard(id))return;
+    current=id;
+    cards.forEach(function(c){c.classList.toggle('rail-show',c.id===id);});
+    rail.forEach(function(b){var on=b.getAttribute('data-to')===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+    if(scroll){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
+  }
+  function apply(){
+    document.body.classList.toggle('rail-on',mq.matches);
+    var h=location.hash.replace('#','');
+    show(isCard(h)?h:current,false);
+  }
+  if(mq.addEventListener){mq.addEventListener('change',apply);}else if(mq.addListener){mq.addListener(apply);}
+  apply();
+  rail.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-to'),true);history.replaceState(null,'','#'+b.getAttribute('data-to'));});});
+  document.querySelectorAll('a[href^="#c"]').forEach(function(a){a.addEventListener('click',function(e){
+    var id=a.getAttribute('href').slice(1);
+    if(mq.matches&&isCard(id)){e.preventDefault();show(id,true);history.replaceState(null,'','#'+id);}
+  });});
+})();
+</script>
+</body>
+</html>
