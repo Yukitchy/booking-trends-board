@@ -70,6 +70,7 @@ h2.sec .bk{color:#d9a400}
 .pins{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;font-weight:800;font-size:14px}
 .pins span{background:#fff;border:2px solid #2563eb;border-radius:999px;padding:7px 13px}
 .pins i{color:#2563eb;font-style:normal}
+.pins em{font-style:normal;margin-right:.35em}
 .probs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .prob{background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px;box-shadow:0 5px 0 #eaf0ff}
 .prob .n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#ffe45c;color:#0b2a7a;font-weight:900;align-items:center;justify-content:center;margin-bottom:8px}
@@ -133,9 +134,14 @@ a.ref::after{content:"↗";font-size:.72em;margin-left:1px;vertical-align:2px}
  .grid{grid-template-columns:1fr}
  .planhead .num{font-size:42px}
  .schedule{padding:12px 13px}.schedule h2{font-size:17px}.schedule .meta span{font-size:11px;padding:3px 8px}.schedule a.cta{width:100%;text-align:center;padding:10px}.schedule .note{font-size:11px;margin-top:6px}
+ .pins{flex-wrap:nowrap;gap:4px;font-size:12.5px;line-height:1.25}
+ .pins span{flex:1 1 auto;min-width:0;white-space:nowrap;text-align:center;border-radius:14px;padding:6px 8px}
+ .pins em{display:block;margin:0 0 1px;font-size:10.5px;font-weight:700;color:#5b6b93}
+ .pins i{flex:none;font-size:12px}
  .rail{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #ffe45c;padding:8px;gap:6px;z-index:9}
  .rail a{flex:1;text-align:center;background:#fffdf4;border:1.5px solid #e8e2c8;border-radius:12px;padding:9px 2px;font-size:12px;font-weight:900;color:#0b2a7a;text-decoration:none}
 }
+@media(max-width:360px){.pins{font-size:11.5px;gap:3px}.pins span{padding:6px 5px}.pins em{font-size:10px}}
 </style></head>
 <body><div class="wrap">
 <aside><b>宿坊プロジェクト</b>
@@ -196,7 +202,7 @@ a.ref::after{content:"↗";font-size:.72em;margin-left:1px;vertical-align:2px}
 <a href="https://oterastay.com/"><img src="img/encounter03.webp" alt="本堂でのお勤め"><span>本堂でのお勤め</span></a>
 <a href="https://oterastay.com/"><img src="img/flow03.webp" alt="写経の体験"><span>写経の体験</span></a>
 </div>
-<div class="pins"><span>東京 ユウキ</span><i>→</i><span>滋賀 野田さんのお寺</span><i>→</i><span>全国10宿坊 <a class="ref" href="https://oterastay.com/" target="_blank" rel="noopener">OTERA STAY</a></span></div>
+<div class="pins"><span><em>東京</em>ユウキ</span><i>→</i><span><em>滋賀</em>野田さんのお寺</span><i>→</i><span><em>全国10宿坊</em><a class="ref" href="https://oterastay.com/" target="_blank" rel="noopener">OTERA STAY</a></span></div>
 
 <h2 class="sec" id="problems"><span class="bk">＼</span> 抱えている問題 <span class="bk">／</span></h2>
 <p class="sub">紹介の話と公開情報からの読み取りです。合っているかは最初の顔合わせで確認します。</p>
