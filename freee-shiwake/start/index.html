@@ -1,0 +1,464 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仕分けナビ｜自分の明細で始める</title>
+<meta property="og:title" content="仕分けナビ">
+<meta property="og:description" content="推測文と選択肢で未処理明細を全部仕分ける">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/freee-shiwake/og-shiwake-navi-v4.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/freee-shiwake/start/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yukitchy.github.io/booking-trends-board/freee-shiwake/og-shiwake-navi-v4.jpg">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#11265C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="仕分けナビ">
+<style>
+:root{--navy:#11265C;--navy2:#0B1B44;--yellow:#FFC400;--kinari:#F7F3E7;--paper:#FFFDF8;--soft:#FFF3D6;--line:rgba(17,38,92,.14);--muted:rgba(17,38,92,.62);--r:24px;--shadow:0 8px 0 rgba(255,196,0,.5)}
+*{box-sizing:border-box}html,body{overflow-x:hidden}::selection{background:var(--yellow);color:var(--navy)}
+body{margin:0;background:var(--kinari);color:var(--navy);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"palt" 1}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 32px 32px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+h1{margin:0;line-height:0}.logo{width:min(320px,80vw);height:auto;display:block}
+.help{flex:0 0 auto;width:38px;height:38px;border:1.5px solid #d4d8e2;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#11265C;font-weight:900;font-size:19px;background:#fff}.help:hover{background:var(--yellow);border-color:var(--yellow)}
+.lead{margin:0 0 6px;max-width:430px;text-align:right;font-size:15px;font-weight:700;line-height:1.75;color:var(--muted)}
+.lay{display:grid;grid-template-columns:324px minmax(0,1fr) 232px;gap:20px;margin-top:26px;align-items:stretch;height:calc(100dvh - 190px);min-height:540px}.lay>*{min-height:0}
+.panel{background:var(--paper);border:2px solid var(--navy);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;min-width:0}
+.panel h2{margin:0;font-size:15px;font-weight:900;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:baseline}
+.panel h2 span{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.listpane{display:flex;flex-direction:column;height:100%;overflow:hidden}.scroll{flex:1;min-height:0;overflow:auto;margin:14px -6px -6px;padding:2px 6px 6px;scrollbar-width:thin;scrollbar-color:rgba(17,38,92,.35) transparent}
+.row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"date name chip" "date amt chip";column-gap:10px;row-gap:1px;align-items:center;padding:9px 12px;border-radius:14px;cursor:pointer;font-size:14px;transition:background .15s}
+.row+.row{margin-top:2px}.row:hover{background:#FFF8E1}.row.sel{background:var(--soft);box-shadow:inset 5px 0 0 var(--yellow)}
+.row .d{grid-area:date;font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.row .n{grid-area:name;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.row.sel .n{font-weight:900}
+.row .a{grid-area:amt;font-size:13px;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums;color:var(--muted)}
+.row .chip{grid-area:chip;justify-self:end}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:2px 11px;border-radius:999px;border:1.5px solid rgba(17,38,92,.28);font-size:12px;font-weight:900;line-height:1;background:#fff;white-space:nowrap;color:var(--muted)}
+.chip.done{background:var(--navy);border-color:var(--navy);color:#fff}.chip.hold{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.center{min-width:0;display:flex;flex-direction:column;height:100%}#card{flex:1;display:flex;flex-direction:column}.guess{flex:0 0 auto}.opts{margin-top:auto}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.date{display:inline-flex;align-items:center;min-height:30px;padding:3px 13px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums}
+.amt{font-size:34px;font-weight:900;font-style:italic;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.name{font-size:26px;font-weight:900;line-height:1.35;margin:16px 0 14px;overflow-wrap:anywhere}
+.guess{background:var(--soft);border-left:8px solid var(--yellow);border-radius:16px;padding:16px 18px;line-height:1.8;font-size:15px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:auto 0 14px;padding-top:18px}
+.opt{display:flex;align-items:center;justify-content:center;min-height:54px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:10px 8px;font-weight:900;line-height:1.35;text-align:center;transition:transform .12s,background .15s,box-shadow .15s}
+.opt:hover{background:#FFF8E1;transform:translateY(-1px)}.opt:active{transform:translateY(0) scale(.99)}
+.opt.sel{background:var(--navy);color:#fff;box-shadow:inset 0 -5px 0 var(--yellow)}
+input{width:100%;height:54px;padding:0 18px;border:2px solid rgba(17,38,92,.32);border-radius:16px;font-size:16px;background:#fff;color:var(--navy)}
+input::placeholder{color:rgba(17,38,92,.42)}input:focus{outline:3px solid var(--yellow);outline-offset:1px;border-color:var(--navy)}
+.pcbar{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;gap:10px;margin-top:16px}
+.pcbar button{display:flex;align-items:center;justify-content:center;min-height:54px;border:2px solid var(--navy);background:var(--paper);border-radius:999px;padding:10px 6px;font-weight:900;color:var(--navy);box-shadow:0 5px 0 rgba(17,38,92,.16);transition:transform .12s,background .15s}
+.pcbar button:hover{background:#FFF8E1;transform:translateY(-1px)}.pcbar button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(17,38,92,.16)}
+.pcbar button.primary{background:var(--yellow);font-style:italic}.pcbar button.finish{background:var(--navy);color:#fff}
+aside{display:flex;min-height:0}.stats{flex:1;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,auto) minmax(0,1fr);gap:12px;height:100%}
+.stat{display:flex;flex-direction:column;justify-content:center;background:var(--paper);border:2px solid var(--navy);border-radius:18px;padding:14px 16px 12px;text-align:center;box-shadow:0 5px 0 var(--yellow);font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.stat b{display:block;margin-top:2px;font-size:27px;font-weight:900;font-style:italic;line-height:1.25;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:0}
+.bar{display:block;height:8px;margin-top:9px;border-radius:999px;background:rgba(17,38,92,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--yellow);transition:width .3s ease}
+.break{background:var(--navy);border:2px solid var(--navy);border-radius:18px;padding:16px;color:#fff;box-shadow:0 5px 0 var(--yellow);display:flex;flex-direction:column}
+.break h3{margin:0 0 10px;font-size:13px;font-weight:900;letter-spacing:.08em;color:var(--yellow)}
+.break ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13px;font-weight:700}
+.break li{display:flex;justify-content:space-between;gap:10px}.break li b{font-variant-numeric:tabular-nums}
+.break .empty{margin:0;font-size:13px;line-height:1.7;color:rgba(255,255,255,.72);font-weight:600}
+.break .note{margin:auto 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);font-size:12px;line-height:1.7;color:rgba(255,255,255,.72);font-weight:600}
+.bottom{display:none;position:fixed;left:0;right:0;bottom:0;background:var(--navy);padding:12px 12px calc(12px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,1fr);gap:8px;border-radius:20px 20px 0 0;box-shadow:0 -8px 24px rgba(11,27,68,.22);z-index:5}
+.bottom button{display:flex;align-items:center;justify-content:center;min-height:52px;border:0;background:#fff;border-radius:999px;padding:10px 2px;font-size:15px;font-weight:900;color:var(--navy)}
+.bottom button:active{transform:scale(.98)}.bottom button.primary{background:var(--yellow);font-style:italic}
+@media(max-width:1100px){.lay{grid-template-columns:280px minmax(0,1fr) 200px;gap:16px}.wrap{padding:24px 20px 32px}}
+@media(max-width:899px){
+ .wrap{padding:20px 14px 118px}.top{display:block}.logo{width:min(250px,74vw)}
+ .lead{margin-top:12px;text-align:left;font-size:14px}
+ .lay{display:block;margin-top:18px;height:auto;min-height:0}.center{height:auto;min-height:0}.stats{height:auto;min-height:0;grid-template-rows:none}.break{display:none}.listpane{display:none}.center{position:static}.pcbar{display:none}.bottom{display:grid}
+ .panel{padding:19px;border-radius:22px}.amt{font-size:27px}.name{font-size:22px;margin:14px 0 12px}
+ .guess{font-size:14.5px;padding:14px 15px}.opts{grid-template-columns:1fr;gap:10px;margin:16px 0 12px}.opt{min-height:52px}
+ .stats{grid-template-columns:repeat(4,1fr);position:static;margin-top:16px;gap:8px}
+ .stat{padding:10px 2px 8px;border-radius:15px;font-size:11px;box-shadow:0 4px 0 var(--yellow)}.stat b{font-size:16px}.bar{display:none}
+}
+@media(max-width:360px){.bottom{gap:6px;padding-left:8px;padding-right:8px}.bottom button{font-size:13px}.amt{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 05黄一点型 */
+body{background:#fff;color:#1c2438}.wrap{max-width:1220px;padding:24px 28px 32px}.logo{width:220px;filter:grayscale(.25)}
+.lead{color:rgba(28,36,56,.6)}
+.panel{border:1px solid #e6e8ee;border-radius:12px;box-shadow:none;padding:18px}
+.lay{grid-template-columns:296px minmax(0,1fr) 196px;gap:14px}
+.stat{border:1px solid #e6e8ee;box-shadow:none;border-radius:12px}.stat b{color:#1c2438;font-style:normal}
+.break{background:#1c2438;border-color:#1c2438;box-shadow:none;border-radius:12px}.break h3{color:#fff}
+.opt{border:1px solid #d4d8e2;border-radius:999px;min-height:46px;color:#1c2438;box-shadow:none}.opt.sel{background:#1c2438;color:#fff;box-shadow:none}
+input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
+.pcbar button{border:1px solid #d4d8e2;border-radius:999px;min-height:46px;box-shadow:none;color:#1c2438;background:#fff}
+.pcbar button.primary{background:var(--yellow);border-color:var(--yellow)}.pcbar button.finish{background:#1c2438;color:#fff;border-color:#1c2438}
+.guess{background:#f6f7f9;border-left:3px solid #1c2438;border-radius:8px}
+.row:hover{background:#f6f7f9}.row.sel{background:#f6f7f9;box-shadow:inset 3px 0 0 var(--yellow)}
+.amt{font-style:normal}.date{background:#1c2438}
+.chip.done{background:#1c2438;border-color:#1c2438}.chip.hold{background:#eef0f4;border-color:#d4d8e2;color:#1c2438}
+@media(max-width:899px){.wrap{padding:20px 14px 118px}.logo{width:min(220px,80vw)}}
+
+/* スマホ1画面完結（縦スクロールなし） */
+@media(max-width:899px){
+ html,body{height:100dvh;overflow:hidden}
+ .wrap{height:100dvh;display:flex;flex-direction:column;padding:10px 14px calc(78px + env(safe-area-inset-bottom))}
+ .top{display:flex;align-items:center;flex:0 0 auto}
+ .logo{width:132px}
+ .lead{display:none}
+ .lay{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:10px}
+ aside{order:-1;flex:0 0 auto}
+ .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px;height:auto}
+ .stat{flex-direction:row;align-items:baseline;justify-content:center;gap:4px;padding:7px 2px;border-radius:999px;font-size:10.5px;letter-spacing:0;white-space:nowrap}
+ .stat b{margin:0;font-size:14px;line-height:1.2}
+ .stat #sum{font-size:12px}
+ .center{flex:1;min-height:0;height:auto}
+ #card{height:100%;padding:16px;border-radius:16px;overflow:hidden}
+ .cardhead{flex:0 0 auto}
+ .date{min-height:26px;padding:2px 11px;font-size:12.5px}
+ .amt{font-size:26px}
+ .name{flex:0 0 auto;font-size:21px;line-height:1.3;margin:10px 0}
+ .guess{flex:0 1 auto;min-height:0;overflow-y:auto;padding:12px 14px;font-size:14px;line-height:1.65}
+ .opts{flex:0 0 auto;grid-template-columns:repeat(3,1fr);gap:8px;margin:auto 0 10px;padding-top:14px}
+ .opt{min-height:50px;padding:6px 4px;font-size:14px;line-height:1.3}
+ input{flex:0 0 auto;height:46px;font-size:16px}
+ .bottom{padding:10px 10px calc(10px + env(safe-area-inset-bottom));gap:7px}
+ .bottom button{min-height:50px;padding:8px 2px;font-size:14.5px}
+}
+@media(max-width:899px) and (max-height:640px){
+ .wrap{padding-top:8px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ .logo{width:112px}
+ .lay{margin-top:8px}
+ .stats{margin-bottom:8px}
+ .stat{padding:5px 2px}
+ #card{padding:13px 15px}
+ .amt{font-size:23px}
+ .name{font-size:19px;margin:8px 0}
+ .guess{padding:10px 12px;font-size:13px;line-height:1.55}
+ .opts{padding-top:10px;margin-bottom:8px}
+ .opt{min-height:44px;font-size:13.5px}
+ input{height:42px}
+ .bottom{padding-top:8px}
+ .bottom button{min-height:46px}
+}
+@media(max-width:899px) and (min-height:760px){
+ .logo{width:148px}
+ .stat{padding:9px 2px}
+ #card{padding:20px}
+ .amt{font-size:30px}
+ .name{font-size:24px;margin:14px 0 12px}
+ .guess{padding:16px 18px;font-size:15px;line-height:1.75}
+ .opts{grid-template-columns:1fr;gap:10px}
+ .opt{min-height:56px;font-size:15.5px}
+ input{height:52px}
+}
+@media(max-width:360px){
+ .wrap{padding-left:10px;padding-right:10px}
+ .stat{font-size:10px;gap:3px}
+ .stat b{font-size:13px}
+ .stat #sum{font-size:11px}
+ .opt{font-size:13px}
+ .bottom button{font-size:13px}
+}
+
+/* スマホ上部1行化（ロゴ＋4つの小窓） */
+@media(max-width:899px){
+ .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:8px;row-gap:10px;padding:10px 12px calc(78px + env(safe-area-inset-bottom))}
+ .top{grid-column:1;grid-row:1;align-self:center;min-width:0}
+ .logo{width:104px}
+ .lay{display:contents}
+ aside{grid-column:2;grid-row:1;align-self:center;min-width:0}
+ .center{grid-column:1/-1;grid-row:2;min-height:0}
+ .stats{grid-template-columns:1.3fr .72fr .72fr 1.3fr;gap:5px;margin:0}
+ .stat{flex-direction:column;align-items:center;justify-content:center;gap:2px;height:42px;padding:3px 1px;border-radius:13px;font-size:0;letter-spacing:0;white-space:nowrap}
+ .stat::before{font-size:9.5px;font-weight:800;line-height:1;color:var(--muted)}
+ .stat:nth-child(1)::before{content:"進捗"}
+ .stat:nth-child(2)::before{content:"済み"}
+ .stat:nth-child(3)::before{content:"保留"}
+ .stat:nth-child(4)::before{content:"経費"}
+ .stat b{margin:0;font-size:14px;line-height:1.15}
+ .stat #sum{font-size:clamp(9.5px,3.1vw,12px);letter-spacing:-.02em}
+ #card{padding:18px}
+ .amt{font-size:29px}
+ .name{font-size:23px;margin:12px 0}
+ .guess{flex:1 1 auto;display:flex;align-items:center;padding:16px 18px;font-size:15px;line-height:1.8}
+ .opts{margin-top:0;padding-top:16px}
+ .opt{min-height:54px}
+}
+@media(max-width:899px) and (max-height:640px){
+ .wrap{row-gap:8px;padding-top:8px}
+ .logo{width:92px}
+ .stat{height:36px;border-radius:11px}
+ .stat b{font-size:13px}
+ #card{padding:14px 15px}
+ .amt{font-size:24px}
+ .name{font-size:20px;margin:9px 0}
+ .guess{padding:12px 14px;font-size:13.5px;line-height:1.65}
+ .opts{padding-top:12px}
+ .opt{min-height:46px}
+}
+@media(max-width:899px) and (min-height:760px){
+ .logo{width:118px}
+ .stat{height:46px}
+ .stat::before{font-size:10px}
+ .stat b{font-size:15px}
+ #card{padding:22px}
+ .amt{font-size:32px}
+ .name{font-size:25px;margin:14px 0}
+ .guess{padding:20px;font-size:15.5px;line-height:1.85}
+ .opts{grid-template-columns:1fr;gap:10px;padding-top:18px}
+ .opt{min-height:58px;font-size:15.5px}
+ input{height:54px}
+}
+@media(max-width:360px){
+ .wrap{column-gap:6px;padding-left:10px;padding-right:10px}
+ .logo{width:88px}
+ .stats{gap:4px}
+ .stat{height:40px;border-radius:11px}
+ .stat::before{font-size:9px}
+ .stat b{font-size:13px}
+}
+@media(max-width:899px){.top{gap:6px}.help{width:28px;height:28px;font-size:15px}.logo{width:92px}}
+@media(max-width:899px) and (min-height:760px){.logo{width:104px}}
+@media(max-width:360px) and (max-height:640px){.logo{width:84px}.stat{height:36px}}
+
+/* 自分の明細で始める */
+.topbtns{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.topbtn{border:1px solid #d4d8e2;background:#fff;color:#1c2438;border-radius:999px;min-height:38px;padding:8px 14px;font-weight:900;font-size:13.5px;white-space:nowrap}
+.topbtn.primary{background:var(--yellow);border-color:var(--yellow)}
+.modal{position:fixed;inset:0;background:rgba(17,38,92,.45);z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.sheet{background:#fff;color:#1c2438;border-radius:20px;max-width:680px;width:100%;max-height:92dvh;overflow:auto;padding:24px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.sheet h2{margin:0 0 8px;font-size:24px;line-height:1.3}
+.sheet p{line-height:1.75;font-weight:600}
+.steps{display:grid;gap:8px;margin:14px 0;padding:0;list-style:none}
+.steps li{background:#f6f7f9;border-radius:12px;padding:11px 14px;line-height:1.65;font-weight:700}
+.steps b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--yellow);margin-right:8px}
+.sheet textarea{width:100%;min-height:130px;border:1.5px solid #d4d8e2;border-radius:14px;padding:12px;font:inherit;font-size:15px;line-height:1.6}
+.sheet .rowbtns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.bigbtn{border:1px solid #d4d8e2;background:#fff;color:#1c2438;border-radius:999px;min-height:50px;padding:11px 18px;font-weight:900}
+.bigbtn.primary{background:var(--yellow);border-color:var(--yellow);flex:1}
+.bigbtn.dark{background:#1c2438;color:#fff;border-color:#1c2438}
+.notebox{background:#fff8e1;border-radius:12px;padding:11px 14px;line-height:1.7;font-weight:700}
+.err{color:#b3261e;font-weight:900;min-height:1.5em}
+.countbox{display:flex;align-items:center;gap:10px;background:#11265C;color:#fff;border-radius:12px;padding:11px 14px;margin:12px 0;font-weight:900}.countbox b{font-size:24px;color:var(--yellow);white-space:nowrap;flex:0 0 auto}.countbox span{font-size:13px;line-height:1.5}
+@media(max-width:899px){
+ .topbtns{gap:5px}.topbtn{min-height:30px;padding:5px 9px;font-size:11.5px}
+ .sheet{padding:19px;border-radius:17px}.sheet h2{font-size:21px}
+ .bigbtn{flex:1 1 42%}
+}
+
+@media(max-width:899px){.logo{width:78px}.help{display:none}#openExport{display:none}.topbtn{font-size:10.5px;padding:5px 8px;min-height:28px}}
+@media(max-width:360px){.logo{width:64px}.topbtn{font-size:10px;padding:4px 7px}}
+</style></head><body><div class="wrap">
+<div class="top"><h1><img class="logo" src="../logo-shiwake-navi.png" alt="仕分けナビ"></h1>
+<p class="lead">推測文を読んで、合っていればタップ。違えば自由入力・音声入力で教えてください。</p><div class="topbtns"><button class="topbtn primary" id="openImport">自分の明細</button><button class="topbtn" id="openExport">結果を出す</button><a class="help" href="../guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div></div>
+<div class="lay">
+<section class="panel listpane"><h2><span id="listtitle">明細一覧</span><span id="remain"></span></h2><input id="search" placeholder="名前で絞り込み" style="height:42px;margin:10px 0 4px"><div class="scroll" id="list"></div></section>
+<div class="center"><section class="panel" id="card"></section>
+<nav class="pcbar" aria-label="仕分け操作"><button data-act="prev">前へ</button><button data-act="next" class="primary">次へ</button><button data-act="hold">保留して次へ</button><button data-act="done" class="finish">完了</button></nav></div>
+<aside><div class="stats"><div class="stat">進捗<b id="prog"></b><span class="bar"><i id="bar"></i></span></div><div class="stat">判断済み<b id="done"></b></div><div class="stat">保留<b id="hold"></b></div><div class="stat">経費合計<b id="sum"></b></div><section class="break"><h3>判断の内訳</h3><div id="break"></div><p class="note">同じ名前の明細は、次回から前回と同じ仕分けを候補に出します。</p></section></div></aside>
+</div></div>
+
+<div class="modal" id="importer" role="dialog" aria-modal="true" aria-label="自分の明細で始める"><div class="sheet">
+<h2>自分の明細で始める</h2>
+<p>リンクを開いたら、ここからすぐ始められます。入れた明細はこの端末の中だけで扱い、どこかへ送りません。</p>
+<ol class="steps">
+<li><b>1</b>freeeで「会計帳簿」→「明細の一覧」を開き、口座を選んで表示を500件にします。freeeの画面は一度に500件までです。</li>
+<li><b>2</b>表をコピーして下の箱へ貼り、「足す」を押します。500件を超える分は、口座ごと・期間ごとに分けて、何回でも貼って足せます。重なった明細は自動で除きます。</li>
+<li><b>3</b>全部入ったら「仕分けを始める」を押します。600件でも、もっと多くても全部入ります。</li>
+</ol>
+<div class="countbox"><b id="importCount">0件</b><span id="importCountNote">今入っている自分の明細です。続きを貼るとここへ足されます。</span></div>
+<textarea id="pasteBox" placeholder="ここへ明細を貼ってください。続きもここへ貼れます"></textarea>
+<p class="err" id="importErr"></p>
+<div class="rowbtns">
+<label class="bigbtn" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">ファイルを選ぶ<input id="fileBox" type="file" multiple accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></label>
+<button class="bigbtn" id="sampleBtn">見本で試す</button>
+<button class="bigbtn primary" id="addImport">貼った分を足す</button>
+<button class="bigbtn dark" id="startImport">仕分けを始める</button>
+</div>
+<div class="rowbtns"><button class="bigbtn" id="closeImport">閉じる</button><button class="bigbtn" id="clearImport">入れた明細を消す</button></div>
+<p class="notebox">freeeの画面は一度に500件までですが、このページへは何回でも足せます。たとえば銀行500件とカード300件なら、2回に分けて貼れば800件全部入ります。期間が重なっても、同じ明細は二重に入りません。分からない明細は「保留」で進めて大丈夫です。</p>
+</div></div>
+<div class="modal" id="exporter" role="dialog" aria-modal="true" aria-label="結果を出す"><div class="sheet">
+<h2>結果を出す</h2>
+<p id="exportSummary"></p>
+<p>このページからfreeeへ直接登録はできません。結果を自分のAIへ渡せば、登録まで進めるお手伝いができます。</p>
+<textarea id="exportBox" readonly></textarea>
+<div class="rowbtns">
+<button class="bigbtn primary" id="copyExport">AIへ渡す文をコピー</button>
+<button class="bigbtn" id="downloadCsv">CSVで保存</button>
+<button class="bigbtn dark" id="closeExport">閉じる</button>
+</div>
+<p class="err" id="exportMsg"></p>
+</div></div>
+<nav class="bottom"><button data-act="prog">進捗</button><button data-act="prev">前へ</button><button data-act="next" class="primary">次へ</button><button data-act="hold">保留</button><button data-act="done">完了</button></nav>
+<script>
+const defaultItems=[];
+
+let importedItems=null;
+try{importedItems=JSON.parse(localStorage.getItem('shiwake-imported-items-v1')||'null')}catch(e){}
+let items=(Array.isArray(importedItems)&&importedItems.length)?importedItems:defaultItems;
+let ansKey=items===defaultItems?'shiwake-v2':'shiwake-mine-ans-v1';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function guessFor(name,amount,count){
+ const n=name.toLowerCase();
+ const rules=[
+  [/カード.*(支払|引落|引き落)|ビューカード|口座振替/,'多分カードの支払いだと思われます。明細そのものを経費にすると二重になるため、振替が安全です。',['振替','自費','保留']],
+  [/openai|chatgpt|anthropic|claude|google|microsoft|adobe|notion|zoom|elevenlabs|サブスク/,'多分仕事で使うサービスの月額だと思われます。毎月の支払いなら通信費寄りです。',['通信費','自費','保留']],
+  [/amazon|アマゾン|楽天|ヨドバシ|ビックカメラ/,'多分ネットでの買い物だと思われます。仕事の道具なら消耗品費です。',['消耗品費','自費','保留']],
+  [/タクシー|jr|鉄道|バス|地下鉄|サイクル|駐車|高速|suica|pasmo/,'多分移動のお金だと思われます。仕事の移動なら旅費交通費です。',['旅費交通費','自費','保留']],
+  [/ホテル|旅館|航空|ana|jal|airbnb|booking|旅行/,'多分泊まりや移動の予約だと思われます。仕事の旅なら旅費交通費です。',['旅費交通費','自費','保留']],
+  [/カフェ|コーヒー|珈琲|スターバックス|ドトール|コメダ/,'多分カフェでの支払いだと思われます。作業や打ち合わせなら会議費です。',['会議費','自費','保留']],
+  [/レストラン|食堂|居酒屋|寿司|ラーメン|焼肉|カレー|ベーカリー|パン/,'多分食事の支払いだと思われます。相手との食事なら交際費です。',['自費','交際費','保留']],
+  [/コンビニ|セブン|ローソン|ファミリーマート|スーパー|ドラッグ|薬局/,'多分日用品や食べ物の買い物だと思われます。仕事で使う物なら消耗品費です。',['自費','消耗品費','保留']],
+  [/携帯|電話|通信|インターネット|wi-?fi|ドコモ|ソフトバンク|楽天モバイル/,'多分電話やネットの料金だと思われます。仕事でも使うなら通信費です。',['通信費','自費','保留']],
+  [/税|年金|保険|国民健康/,'多分税金や保険のお金だと思われます。種類で扱いが変わるため、迷えば保留が安全です。',['租税公課','自費','保留']],
+  [/書店|ブック|本屋|kindle/,'多分本の買い物だと思われます。仕事の勉強なら新聞図書費です。',['新聞図書費','自費','保留']],
+  [/振込|入金|売上/,'多分お金が入ってきた明細だと思われます。仕事の収入なら売上高です。',['売上高','雑収入','保留']]
+ ];
+ for(const [re,g,opts] of rules){if(re.test(n))return [g+(count>1?' 同じ名前が'+count+'件あります。':'') ,opts]}
+ if(amount>0)return ['多分お金が入ってきた明細だと思われます。仕事の収入かどうかで分けてください。'+(count>1?' 同じ名前が'+count+'件あります。':''),['売上高','雑収入','保留']];
+ return ['店名だけでは決めきれない支払いだと思われます。仕事で使った物なら事業経費、自分の物なら自費です。'+(count>1?' 同じ名前が'+count+'件あります。':''),['自費','事業経費','保留']];
+}
+function splitLine(line){
+ const out=[];let cur='',q=false;
+ for(let k=0;k<line.length;k++){const c=line[k];
+  if(c==='"'){if(q&&line[k+1]==='"'){cur+='"';k++}else q=!q}
+  else if(!q&&(c===','||c==='\t'||c===';')){out.push(cur.trim());cur=''}
+  else cur+=c;
+ }
+ out.push(cur.trim());return out;
+}
+function parseAmount(v){const n=Number(String(v).replace(/[¥￥円,\s]/g,'').replace(/[()]/g,''));return Number.isFinite(n)?n:null}
+function parseItems(text){
+ const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!lines.length)return [];
+ let header=null,start=0;
+ const first=splitLine(lines[0]);
+ if(first.some(c=>/日付|摘要|取引内容|金額|入金|出金|入出金/.test(c))){header=first;start=1}
+ const idx=(re)=>header?header.findIndex(c=>re.test(c)):-1;
+ const di=idx(/日付|年月日/),ni=idx(/摘要|取引内容|店名|内容|名称/),ai=idx(/^金額|金額（円）|金額\(円\)/),ii=idx(/入金額|収入額/),oi=idx(/出金額|支出額/),ti=idx(/入出金|収入\/支出/);
+ const raw=[];
+ for(let li=start;li<lines.length;li++){
+  const cells=splitLine(lines[li]);if(cells.length<2)continue;
+  let date='',name='',amount=null;
+  const dateCell=cells.find(c=>/\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}/.test(c));
+  if(dateCell){const m=dateCell.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/)||dateCell.match(/(\d{1,2})[-/](\d{1,2})/);
+   date=m.length===4?String(+m[2]).padStart(2,'0')+'/'+String(+m[3]).padStart(2,'0'):String(+m[1]).padStart(2,'0')+'/'+String(+m[2]).padStart(2,'0');}
+  if(di>=0&&cells[di]){const m=cells[di].match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);if(m)date=String(+m[2]).padStart(2,'0')+'/'+String(+m[3]).padStart(2,'0')}
+  if(ni>=0)name=cells[ni]||'';
+  if(ii>=0||oi>=0){const inn=ii>=0?parseAmount(cells[ii]):null,out=oi>=0?parseAmount(cells[oi]):null;
+   if(inn)amount=Math.abs(inn);else if(out)amount=-Math.abs(out);}
+  if(amount===null&&ai>=0)amount=parseAmount(cells[ai]);
+  if(amount!==null&&ti>=0&&/出金|支出/.test(cells[ti]||''))amount=-Math.abs(amount);
+  if(amount!==null&&ti>=0&&/入金|収入/.test(cells[ti]||''))amount=Math.abs(amount);
+  if(amount===null){
+   const nums=cells.map(parseAmount).filter(v=>v!==null&&Math.abs(v)>=10&&!/^\d{4}$/.test(String(v)));
+   if(nums.length)amount=nums[nums.length-1];
+  }
+  if(!name){
+   const texts=cells.filter(c=>c&&c!==dateCell&&parseAmount(c)===null&&!/入金|出金|収入|支出|未処理|処理済/.test(c));
+   name=texts.sort((a,b)=>b.length-a.length)[0]||'';
+  }
+  if(date&&name&&amount!==null&&amount!==0)raw.push([date,amount,name]);
+ }
+ const counts={};raw.forEach(x=>counts[x[2]]=(counts[x[2]]||0)+1);
+ return raw.map(x=>{const [g,opts]=guessFor(x[2],x[1],counts[x[2]]);return [x[0],x[1],x[2],g,opts]});
+}
+let i=0;const keyOf=(x,j)=>x[0]+'|'+x[1]+'|'+x[2]+'|'+items.slice(0,j).filter(y=>y[0]===x[0]&&y[1]===x[1]&&y[2]===x[2]).length;
+let ans=JSON.parse(localStorage.getItem(ansKey)||'null');
+if(!ans){ans={};if(items===defaultItems){const old=JSON.parse(localStorage.getItem('shiwake')||'{}');Object.entries(old).forEach(([j,v])=>{if(items[j])ans[keyOf(items[j],+j)]=v})}localStorage.setItem(ansKey,JSON.stringify(ans))}
+const $=id=>document.getElementById(id);
+const chip=a=>a?(a==='保留'?'<span class="chip hold">保留</span>':'<span class="chip done">'+esc(a)+'</span>'):'<span class="chip">未判断</span>';
+function save(){localStorage.setItem(ansKey,JSON.stringify(ans))}
+function render(){if(!items.length){$('prog').textContent='0/0';$('bar').style.width='0%';$('listtitle').textContent='明細一覧';$('remain').textContent='まだ0件';$('done').textContent=0;$('hold').textContent=0;$('sum').textContent='0円';$('break').innerHTML='<p class="empty">明細を入れると、ここに判断の内訳が出ます。</p>';$('list').innerHTML='<p class="empty" style="padding:14px">まだ明細がありません。</p>';$('card').innerHTML='<div class="name">自分の明細を入れてください</div><div class="guess"><div>上の「自分の明細」から、freeeの表を貼るかファイルを選ぶと始まります。見本で試すこともできます。</div></div>';return}
+const it=items[i];
+ $('prog').textContent=(i+1)+'/'+items.length;$('bar').style.width=((i+1)/items.length*100)+'%';$('listtitle').textContent=items.length+'件一覧';$('remain').textContent='未判断 '+(items.length-Object.keys(ans).length)+'件';
+ $('done').textContent=Object.keys(ans).filter(k=>ans[k]!=='保留').length;
+ $('hold').textContent=Object.values(ans).filter(v=>v==='保留').length;
+ $('sum').textContent=items.reduce((s,x,j)=>s+(ans[keyOf(x,j)]&&ans[keyOf(x,j)]!=='保留'&&x[1]<0?-x[1]:0),0).toLocaleString()+'円';
+ const bc={};Object.values(ans).forEach(v=>bc[v]=(bc[v]||0)+1);
+ $('break').innerHTML=Object.keys(bc).length?'<ul>'+Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<li><span>'+esc(k)+'</span><b>'+v+'件</b></li>').join('')+'</ul>':'<p class="empty">まだ判断がありません。左の一覧か中央の選択肢から始められます。</p>';
+ const q=($('search').value||'').trim().toLowerCase();$('list').innerHTML=items.map((x,j)=>({x,j})).filter(({x})=>!q||x[2].toLowerCase().includes(q)).map(({x,j})=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${esc(x[2])}</span><span class="a">${x[1].toLocaleString()}円</span>${chip(ans[keyOf(x,j)])}</div>`).join('');
+ document.querySelectorAll('#list .row').forEach(r=>r.onclick=()=>{i=+r.dataset.j;render()});
+ const sel=document.querySelector('#list .row.sel');if(sel&&window.innerWidth>=900)sel.scrollIntoView({block:'nearest'});
+ $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div><div class="opts">${it[4].map(o=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!it[4].includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}">`;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[keyOf(it,i)]=b.dataset.o;save();if(i<items.length-1)i++;render()});
+ $('free').onchange=e=>{if(e.target.value){ans[keyOf(it,i)]=e.target.value;save();render()}};
+}
+const acts={
+ prev:()=>{i=Math.max(0,i-1);render()},
+ next:()=>{i=Math.min(items.length-1,i+1);render()},
+ hold:()=>{if(!items.length)return;ans[keyOf(items[i],i)]='保留';save();i=Math.min(items.length-1,i+1);render()},
+ prog:()=>alert('進捗 '+(i+1)+'/'+items.length+' 判断済み '+Object.keys(ans).length+'件'),
+ done:()=>openExport()
+};
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=acts[b.dataset.act]);
+document.getElementById('search').oninput=render;
+
+function resultText(){
+ const lines=items.map((it,j)=>(j+1)+'. '+it[0]+' '+it[2]+' '+it[1].toLocaleString()+'円 → '+(ans[keyOf(it,j)]||'未判断'));
+ return 'freeeの未処理明細を仕分けました。下の結果をもとに、freeeへ登録するお手伝いをしてください。保留と未判断は登録せず、確認が必要なものとして分けてください。\n\n'+lines.join('\n');
+}
+function openExport(){
+ const doneN=Object.keys(ans).filter(k=>ans[k]!=='保留').length;
+ const holdN=Object.values(ans).filter(v=>v==='保留').length;
+ $('exportSummary').textContent='全部で'+items.length+'件、判断済み'+doneN+'件、保留'+holdN+'件、未判断'+(items.length-doneN-holdN)+'件です。';
+ $('exportBox').value=resultText();$('exportMsg').textContent='';
+ $('exporter').classList.add('open');
+}
+function ownCount(){return items===defaultItems?0:items.length}
+function updateImportCount(msg){
+ $('importCount').textContent=ownCount()+'件';
+ $('importCountNote').textContent=ownCount()?'今入っている自分の明細です。続きを貼るとここへ足されます。':'まだ自分の明細は入っていません。貼って「貼った分を足す」を押してください。';
+ if(msg)$('importErr').textContent=msg;
+}
+function addParsed(parsed,label){
+ if(!parsed.length){updateImportCount('明細が見つかりませんでした。日付・名前・金額が入った表を貼ってください。');return 0}
+ const base=items===defaultItems?[]:items.slice();
+ const have={};base.forEach(x=>{const k=x[0]+'|'+x[1]+'|'+x[2];have[k]=(have[k]||0)+1});
+ const seen={};let added=0,skipped=0;
+ parsed.forEach(x=>{const k=x[0]+'|'+x[1]+'|'+x[2];seen[k]=(seen[k]||0)+1;
+  if(seen[k]<=(have[k]||0)){skipped++}else{base.push(x);added++}});
+ const counts={};base.forEach(x=>counts[x[2]]=(counts[x[2]]||0)+1);
+ items=base.map(x=>{const [g,opts]=guessFor(x[2],x[1],counts[x[2]]);return [x[0],x[1],x[2],g,opts]});
+ ansKey='shiwake-mine-ans-v1';
+ try{ans=JSON.parse(localStorage.getItem(ansKey)||'{}')}catch(e){ans={}}
+ localStorage.setItem('shiwake-imported-items-v1',JSON.stringify(items));
+ if(i>=items.length)i=0;
+ render();
+ updateImportCount(label+' '+added+'件足しました。今全部で'+items.length+'件です。'+(skipped?'重なった'+skipped+'件は除きました。':'')+'続きがあれば次を貼ってください。全部入ったら「仕分けを始める」を押してください。');
+ return added;
+}
+$('openImport').onclick=()=>{updateImportCount('');$('importer').classList.add('open')};
+$('closeImport').onclick=()=>$('importer').classList.remove('open');
+$('openExport').onclick=openExport;
+$('closeExport').onclick=()=>$('exporter').classList.remove('open');
+$('sampleBtn').onclick=()=>{$('pasteBox').value=['日付\t摘要\t入出金\t金額','2026/12/01\tコメダ珈琲店\t出金\t600','2026/12/02\tOPENAI CHATGPT\t出金\t3000','2026/12/03\tコミュニティサイクル\t出金\t165','2026/12/04\t振込 ツアー売上\t入金\t45000','2026/12/05\tAMAZON\t出金\t2480','2026/12/06\tビューカード\t出金\t34000'].join('\n');updateImportCount('見本を入れました。「貼った分を足す」を押してください。')};
+$('fileBox').onchange=async e=>{
+ const files=[...e.target.files];e.target.value='';
+ if(!files.length)return;
+ let total=0;
+ for(const f of files){const t=await f.text();total+=addParsed(parseItems(t),f.name+' から');}
+ if(files.length>1)updateImportCount(files.length+'個のファイルから合計'+total+'件足しました。今全部で'+ownCount()+'件です。続きがあれば次を選んでください。');
+};
+$('addImport').onclick=()=>{
+ const parsed=parseItems($('pasteBox').value);
+ if(addParsed(parsed,'貼った分から'))$('pasteBox').value='';
+};
+$('startImport').onclick=()=>{
+ if($('pasteBox').value.trim()){const parsed=parseItems($('pasteBox').value);if(addParsed(parsed,'貼った分から'))$('pasteBox').value='';else return}
+ if(!ownCount()){updateImportCount('まだ明細が入っていません。先に貼って「貼った分を足す」を押してください。');return}
+ $('importer').classList.remove('open');render();
+};
+$('clearImport').onclick=()=>{localStorage.removeItem('shiwake-imported-items-v1');localStorage.removeItem('shiwake-mine-ans-v1');items=[];ansKey='shiwake-mine-ans-v1';ans={};i=0;$('pasteBox').value='';render();updateImportCount('入れた明細を消しました。最初から貼り直せます。')};
+$('copyExport').onclick=async()=>{try{await navigator.clipboard.writeText($('exportBox').value);$('exportMsg').textContent='コピーしました。自分のAIへ貼ってください。'}catch(e){$('exportBox').select();$('exportMsg').textContent='コピーできませんでした。文章を選んでコピーしてください。'}};
+$('downloadCsv').onclick=()=>{
+ const rows=[['日付','名前','金額','仕分け']].concat(items.map((it,j)=>[it[0],it[2],it[1],ans[keyOf(it,j)]||'未判断']));
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='shiwake-result.csv';a.click();URL.revokeObjectURL(a.href);
+};
+if(!items.length){updateImportCount('');$('importer').classList.add('open')}
+render();
+</script></body></html>
