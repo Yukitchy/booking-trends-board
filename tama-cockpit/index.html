@@ -286,6 +286,12 @@ input,textarea,select{font-size:16px!important}
 }
 .duecols{margin-left:auto;display:flex;flex:none;white-space:nowrap}.duecols .col{padding:0 12px;text-align:right}.duecols .col+.col{border-left:1.5px solid #dbe4f5;padding-right:0}.duecols .lab{font-size:10px;font-weight:900;letter-spacing:.12em;color:#8a97ab}.duecols .val{font-weight:900;font-size:14.5px;color:#1e3a8a;line-height:1.35}.duecols .val.blue{color:#2563eb}.duecols .sub{font-size:11px;color:#7c8aa0;font-weight:700;line-height:1.35}@media(max-width:720px){.duecols .col{padding:0 8px}.duecols .val{font-size:12.5px}}
 .refresh-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9999;background:#1e3a8a;color:#fff;font-weight:900;font-size:14px;line-height:1;padding:12px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:opacity .5s;white-space:nowrap}.refresh-toast.out{opacity:0}
+.answer-note{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#eef4ff;border:1.5px solid #1f3a8a;color:#16255c;font-size:14px;line-height:1.55}
+.answer-note .an-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:2px}.answer-note .an-head span{opacity:.75}
+.answer-note .an-body{font-weight:700;word-break:break-word}
+.answer-note.unref{background:#fff7d6;border-color:#d99a00}.answer-note .an-flag{margin-top:6px;font-size:12px;font-weight:700;color:#8a5a00}
+.dec-alert{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#fff7d6;border:2px solid #d99a00;color:#5c3d00;font-size:14px;line-height:1.6}
+.dec-alert p{margin:4px 0 0}.dec-alert button{margin-left:6px;padding:4px 10px;border-radius:8px;border:1.5px solid #5c3d00;background:#fff;font:inherit;font-size:13px;font-weight:700}
 </style></head><body>
 <div class="m-top"><img class="m-logo" src="logo-typo4-20261213.png" alt="俺の玉"><div class="m-top-btns"><button class="m-icon m-resume" id="mResumeBtn" type="button" aria-label="再開！！" title="再開！！（止まっている仕事を棚卸しして再開する）"><span class="ico" aria-hidden="true">▶</span></button><button class="m-icon m-refresh" id="mRefreshBtn" type="button" aria-label="最新状態に更新する" title="最新状態に更新する"><span class="ico" aria-hidden="true">↻</span></button></div></div>
 <div class="bar" id="bar"></div>
@@ -445,11 +451,11 @@ what:"12/23 9:00〜13:00プライベート1名¥18,000（飲食・交通費別�
 hist:[["経緯","12/13 17:02に「形式と料金を確認して連絡する」と送信"],["決定","1名特別 ¥18,000（12/15 00:04、玉20）"],["対応","12/15 00:08 ユウキ承認で¥18,000の返信をGmailスレッドへ送信。日常体験型の記事ページも公開済み"],["今","Dannyさんの予約待ち。予約が入ったら記事ページのリンクを送る（ユウキ回答）。URLは文中に埋め込み、要点も本文に書く"]],
 links:[["Dannyさん向け記事ページ","https://yukitchy.github.io/booking-trends-board/danny-daily-life-tour/"]],
 opts:[]},
-{id:32,born:"12/13 18:26",decision:"再ログインは今回きりで、今後ユウキが入らなくてよい仕組みを作る（2026-12-15 06:48決定）。gui-runner 963で見守り＋ログイン検知で自動再開を実装中",lane:"week",due:"12/16の枠",dueSub:"仕組み作り中",title:"miniのChromeでViator・libecityに再ログイン",weight:"重さ 小 ・ 本人の手が要る（パスワード・SMS）",
-what:"Viator・GYGの枠クローズ（玉30）とリベシティ調査（玉26）は、<mark>miniのChromeがViatorとlibecityでログアウト状態</mark>のため止まっている。12/16の回が明日。GYG対象4枠（12/16・23・24・26 13:00）は12/14 11:20時点で既に予約不可を確認済みで、残りはViator 12/16・23・24・26。",
-hist:[["経緯","949（12/13 18:26）・951（19:09）・955（12/14 11:20）の3回とも、Viatorがログイン画面・libecity未ログイン・カレンダー権限なしで実行不可"],["確認","12/15 00:58 miniのgui-runnerキュー空・done最新956、枠クローズの再投入はまだ"],["今","ログインと、Claude in Chromeの接続・カレンダー権限がそろえば元の指示どおり再開できる"]],
+{id:32,born:"12/13 18:26",decision:"ユウキ回答（12/15）：「後でログインするけど、今まで何度も繰り返しているから、今後は一回もログインしなくてもいいような環境作りを考えてくれ」。原因を実物で特定済み：miniの専用ChromeがSSHから起動されたため、Cookieを一度もディスクに保存していない（ログインはメモリ上だけ）。対策を実装中、ユウキのログインは対策後の最後の1回だけ",lane:"running",due:"最後の1回",dueSub:"対策後にログイン",title:"miniのChromeでViator・libecityに再ログイン → 二度とログインしなくていい環境づくり",weight:"重さ 中 ・ 最後の1回だけ本人の手が要る（パスワード・SMS）",
+what:"止まっている仕事：Viator枠クローズ（玉30、12/16・23・24・26）とリベシティ調査（玉26）、K01の金額裏取り。<mark>原因：miniの専用Chrome（CDP9400）は12/11の移行時にSSHから起動されたため、macのキーチェーンが使えずCookieを一度もディスクに書いていない</mark>。メモリ上には186件あるのにCookie保存ファイルは0件のまま（12/11 08:36から更新なし）。このためChromeが再起動するたびに全サイトがログアウトする。加えてViatorはセッションが約1時間で切れ、延命の仕組み（viator_touch）がm2に置き去りでminiに移っていない。",
+hist:[["経緯","949（12/13 18:26）・951（19:09）・955（12/14 11:20）の3回とも、Viatorがログイン画面・libecity未ログインで実行不可"],["決定","12/15 ユウキ：後でログインするが、今後は一回もログインしなくていい環境を考えて"],["確認","12/15 07:00台 実物調査：専用ChromeのCookie保存ファイル0件・メモリ上186件（Google63・Airbnb42・italki34・Viator23・GYG16・libecity8）。普段使いChromeは114件保存できている"],["確認","同じテストで比較：SSHから起動したChrome＝保存0件、GUI（LaunchAgent）から起動したChrome＝保存1件。原因確定"],["対応","gui-runner 963で見守り＋ログイン検知で自動再開を実装中。Museは保存の見張り（0件なら警告）と、GUI経由でしか起動しない安全な再起動手順を用意"],["今","今のChromeは再起動しない（再起動するとAirbnb・italki・Googleも全部消える）。対策の準備が済んだら、GUI経由で起動し直した直後にユウキが全サイトへ1回ログイン→保存件数と再起動テストで確認して完了"]],
 links:[],
-opts:[["今日ログインする","mini画面共有でViatorとlibecityにログイン、済んだら再開を投げる",1],["Viatorは自分で閉める","12/16・23・24・26をユウキが管理画面で閉める"],["libecityは後回し","Viatorだけ先にやる"]]},
+opts:[["準備ができたら1回ログインする","GUI経由で起動し直した専用Chromeに、Viator・libecity・Airbnb・italki・Google・GYGを1回だけログイン（mini画面共有）",1],["Viatorは自分で閉める","12/16・23・24・26をユウキが管理画面で閉める（ログインとは別に急ぎ分だけ）"]]},
 {id:33,decision:"10件とも推奨どおり（12/15決定）。決定記録と下書きは完了、K01返信の送信とK02割引削除のGO、Viator再ログイン待ち（12/15棚卸し）",born:"12/13 22:13",lane:"today",due:"GO待ち",dueSub:"K01送信・K02",title:"Duetの未決10件を推奨どおりで決めるか",weight:"重さ 中 ・ 料金・運用ルールが変わる",
 what:"Duetの全成果を集約した結果、<mark>番号で選べる未決10件</mark>が残っている。主なもの：K01 Viator 12/20ゲストへの返信、K02 Airbnb割引を今週外す、K03 一般料金をサイト2ページで統一、K04 5〜6名54,000円を1/1から、K06 開始時刻を秋葉原11:00に統一、K19 JLPTドリルを単品$7・完全版$15でPayhip販売。",
 hist:[["経緯","Duetブリッツ94件の中の91番で、要確認・未決事項を回答用一覧に集約"],["確認","miniの results/91-…未決事項_一覧と推奨案.md と回答用CSVの実物を12/15 01:00に確認"],["今","推奨どおりでよいか、番号ごとに変えるかの回答待ち。どれも送信・公開はまだしていない"]],
@@ -530,11 +536,40 @@ let filter="all",query="";
 let decided={},copiedDone={};
 try{decided=JSON.parse(localStorage.getItem("tama-decided")||"{}")}catch(e){decided={}}
 try{copiedDone=JSON.parse(localStorage.getItem("tama-copied-done")||"{}")}catch(e){copiedDone={}}
-ITEMS.forEach(i=>{if(i.lane==="done"||i.decision){delete decided[i.id];delete copiedDone[i.id]}});localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone));localStorage.setItem("tama-decided",JSON.stringify(decided));
+/* 未送信の選択は「済み」になった玉だけ片付ける。送信済みの記録（copiedDone）は、公開の決定ログで同じ回答を確認できるまで消さない（2026-12-15 玉31・32の消失対策） */
+ITEMS.forEach(i=>{if(i.lane==="done")delete decided[i.id]});localStorage.setItem("tama-decided",JSON.stringify(decided));
 let swipeIdx=0;
 const main=document.getElementById("main"),bar=document.getElementById("bar");
-function isCopied(i){return copiedDone[i.id]!==undefined}
-/* 決定済み（decision付き）と対応開始済みは、判断待ちの全部/今日/今週には入れず「実行中」へ */
+/* ===== 決定の正本 =====
+   正本: decisions.jsonl（追記のみ。受付サーバーが対応開始のたびに自動で追記・push。チャットの決定は tools/tama_decisions.py record）
+   ページはこれ＋miniの /decisions（即時・tailnet内）＋この端末の送信記録を合わせ、玉ごとに一番新しい回答をカードに必ず重ねる。
+   ITEMS（カード本文）が古い版で上書きされても回答は消えない。ITEMSの ack より新しい回答は「カード本文に未反映」として知らせる。 */
+const TAMA_BASE="https://yuukimac-mini.taila43dd0.ts.net:8896";
+const ANS_RE=/^玉(\d+)「([\s\S]*?)」→ ([\s\S]*)$/;
+let REPO_LOG=[],MINI_LOG=[],REPO_OK=false,MINI_OK=false,LOGD={};
+const tms=s=>{const t=Date.parse(s||"");return isNaN(t)?0:t};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtAt=s=>{const d=new Date(tms(s));return isNaN(d)?"":`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`};
+function rebuildLog(){const seen=new Set();LOGD={};
+for(const d of [...REPO_LOG.map(x=>({...x,_repo:1})),...MINI_LOG]){const k=d.src+"#"+d.tama;if(seen.has(k))continue;seen.add(k);
+const cur=LOGD[d.tama];if(!cur||tms(d.at)>=tms(cur.at))LOGD[d.tama]=d}}
+function localDec(i){const cp=copiedDone[i.id];if(!cp)return null;const m=ANS_RE.exec(cp.answer||"");const answer=m?m[3]:(cp.answer||"");
+return{tama:i.id,answer,at:cp.at||"",kind:cp.kind||(answer.startsWith("取り消し")?"reopen":"answer"),local:true}}
+/* 玉ごとの最新の決定（公開ログ・mini・端末のうち時刻が新しいものが勝つ）。reopen印より前、取り消しは無効 */
+function latestDec(i){let d=LOGD[i.id];const l=localDec(i);if(l&&(!d||tms(l.at)>tms(d.at)))d=l;return d||null}
+function effDec(i){const d=latestDec(i);if(!d||d.kind==="reopen")return null;if(i.reopen&&tms(d.at)<=tms(i.reopen))return null;return d}
+function inLog(list,i,l){return list.some(d=>d.tama==i.id&&d.answer===l.answer&&tms(d.at)>=tms(l.at)-600000)}
+function isUnreflected(i){const d=latestDec(i);if(!d||d.local||i.lane==="done")return false;if(i.reopen&&tms(d.at)<=tms(i.reopen))return false;return tms(d.at)>tms(i.ack)}
+function isUnregistered(i){const l=localDec(i);if(!l)return false;if(inLog(REPO_LOG,i,l)||inLog(MINI_LOG,i,l))return false;return (REPO_OK||MINI_OK)&&Date.now()-tms(l.at)>120000}
+function pruneLocal(){let ch=false;for(const i of ITEMS){const l=localDec(i);if(l&&REPO_OK&&inLog(REPO_LOG,i,l)){delete copiedDone[i.id];ch=true}}
+if(ch)localStorage.setItem("tama-copied-done",JSON.stringify(copiedDone))}
+async function loadDecisions(){const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),5000);
+await Promise.all([
+fetch("decisions.jsonl?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{REPO_LOG=t.split("\n").map(x=>{try{return JSON.parse(x)}catch(e){return null}}).filter(Boolean);REPO_OK=true}).catch(()=>{}),
+fetch(TAMA_BASE+"/decisions",{cache:"no-store",signal:ctl.signal}).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.decisions)){MINI_LOG=j.decisions;MINI_OK=true}}).catch(()=>{})]);
+clearTimeout(timer);rebuildLog();pruneLocal();renderStats();renderMain();renderAnswer();renderSwipe()}
+function isCopied(i){return effDec(i)!==null}
+/* 決定済み（decision付き）・回答あり（決定ログ/端末記録）は、判断待ちの全部/今日/今週には入れず「実行中」へ */
 function effLane(i){return i.lane==="done"?"done":(isCopied(i)||i.decision)?"running":i.lane}
 function answerLines(){return ITEMS.filter(i=>effLane(i)!=="done"&&effLane(i)!=="running"&&decided[i.id]!==undefined).map(i=>{const sel=decided[i.id];
 if(sel==="resolved")return `玉${i.id}「${i.title}」→ 解決済`;
@@ -554,24 +589,38 @@ const rb=document.getElementById("sideResumeBtn");if(rb)rb.onclick=()=>doResume(
 const q=document.getElementById("q");q.oninput=()=>{query=q.value;renderMain();const nq=document.getElementById("q");nq.focus();nq.setSelectionRange(nq.value.length,nq.value.length)}}
 const BORN_DEFAULT="12/13";function dueCols(i){return `<div class="duecols"><div class="col"><div class="lab">発生</div><div class="val">${i.born||BORN_DEFAULT}</div></div><div class="col"><div class="lab">期限</div><div class="val blue">${i.due}</div><div class="sub">${i.dueSub||""}</div></div></div>`}
 function card(i){const sel=decided[i.id];
-const cp=copiedDone[i.id];
+const cp=effDec(i),ld=latestDec(i);
 return `<article class="card ${cp||sel==="resolved"?"resolved-card":sel!==undefined?"decided":""}" id="card-${i.id}"><div class="top"><div class="num">${effLane(i)==="done"?"✓":i.id}</div><h2>${i.title}</h2>${dueCols(i)}</div>
 <p class="what">${i.what}</p>
 ${IMGS[i.id]?`<a class="shot" href="${IMGS[i.id][2]}" target="_blank" rel="noopener"><figure class="shot" style="margin:0;border:0;border-radius:0"><img src="${IMGS[i.id][0]}" alt="${IMGS[i.id][1]}の画面" loading="lazy" onerror="this.closest('a.shot').style.display='none'"><figcaption><span>${IMGS[i.id][1]}</span><span>開く ↗</span></figcaption></figure></a>`:""}
 <div class="hist">${i.hist.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join("")}</div>
 ${i.links.length?`<div class="links">${i.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}
 ${i.decision?`<div class="copied-note">✓ 決定：${i.decision}</div>`:""}
-${cp?`<div class="copied-note">✓ 対応開始済みとして「実行中」へ移動した<br>${cp.answer}</div><button type="button" class="undo" data-undo="${i.id}">未決に戻す</button>`:""}
+${ld&&(cp||ld.kind!=="reopen")?`<div class="answer-note${isUnreflected(i)?" unref":""}"><div class="an-head"><b>あなたの回答</b><span>${fmtAt(ld.at)}${ld.local?"・この端末で送信":""}</span></div><div class="an-body">${esc(ld.answer)}</div>${isUnreflected(i)?'<div class="an-flag">⚠ カード本文にまだ反映されていません（回答は保存済み）</div>':""}${isUnregistered(i)?'<div class="an-flag">⚠ 受付で確認できません。上の「再送」で送り直してください</div>':""}</div>`:""}
+${cp&&i.lane!=="done"&&!i.decision?`<button type="button" class="undo" data-undo="${i.id}">未決に戻す</button>`:""}
 ${!cp&&effLane(i)!=="done"&&effLane(i)!=="running"&&i.opts.length?`<div class="opts">${i.opts.map((o,idx)=>`<button class="opt ${o[2]?"rec":""} ${sel===idx?"sel":""}" data-id="${i.id}" data-idx="${idx}">${o[2]?'<span class="tag">推奨</span>':""}<b>${o[0]}</b>${o[1]||""}</button>`).join("")}</div>`:""}
 ${!cp&&effLane(i)!=="done"&&effLane(i)!=="running"&&i.opts.length?`<div class="other ${typeof sel==="string"&&sel.startsWith("other:")?"sel":""}"><input id="other-${i.id}" type="text" placeholder="その他（自由入力）" value="${typeof sel==="string"&&sel.startsWith("other:")?sel.slice(6).replace(/"/g,"&quot;"):""}"><button type="button" data-other="${i.id}">これで答える</button></div>`:""}
 ${!cp&&effLane(i)!=="done"&&effLane(i)!=="running"?`<div class="resolved-row"><button type="button" class="resolved ${sel==="resolved"?"on":""}" data-resolved="${i.id}">${sel==="resolved"?"✓ 解決済（タップで取り消し）":"解決済にする"}</button></div>`:""}
 ${i.weight?`<div class="weight">${i.weight}</div>`:""}</article>`}
+/* 反映されていない決定の検知: ①ログの回答がカード本文（ack）より新しい ②端末で送った回答が受付・公開ログに無い ③回答があるのにカードが無い */
+function alertHtml(){const unref=ITEMS.filter(isUnreflected),unreg=ITEMS.filter(isUnregistered);
+const ids=new Set(ITEMS.map(i=>i.id)),orphan=Object.values(LOGD).filter(d=>!ids.has(+d.tama)&&d.kind!=="reopen");
+if(!unref.length&&!unreg.length&&!orphan.length)return "";
+let h='<div class="dec-alert" role="status"><b>反映チェック</b>';
+if(unref.length)h+=`<p>回答が<strong>${unref.length}件</strong>、まだカード本文に反映されていません（回答は保存済み・カードに表示中）：${unref.map(i=>"玉"+i.id).join("・")}</p>`;
+if(unreg.length)h+=`<p>この端末で送った回答<strong>${unreg.length}件</strong>が受付で確認できません：${unreg.map(i=>"玉"+i.id).join("・")} <button type="button" id="resendBtn">再送する</button></p>`;
+if(orphan.length)h+=`<p>回答があるのにカードが消えている玉：${orphan.map(d=>"玉"+d.tama+"「"+esc(d.answer).slice(0,30)+"」").join("・")}</p>`;
+return h+"</div>"}
+function bindAlert(){const b=document.getElementById("resendBtn");if(!b)return;b.onclick=async()=>{const lines=ITEMS.filter(isUnregistered).map(i=>copiedDone[i.id].answer);
+b.disabled=true;b.textContent="再送中…";const r=await postInbox(lines);if(!r.ok){b.disabled=false;b.textContent="届かず。もう一度";return}
+ITEMS.filter(isUnregistered).forEach(i=>{copiedDone[i.id].at=r.at||new Date().toISOString()});saveDecided();loadDecisions()}}
 function renderMain(){let html="",shown=0;
 for(const [lane,label] of LANES){if(filter==="all"&&(lane==="done"||lane==="running"))continue;if(filter!=="all"&&filter!==lane)continue;
 const items=ITEMS.filter(i=>effLane(i)===lane&&(!query||JSON.stringify(i).includes(query)));
 if(!items.length)continue;shown+=items.length;
 html+=items.map(card).join("")}
 main.innerHTML=shown?html+`<footer><b>出し方の約束</b><br>「俺の玉」と言われたら、まず一次情報で精査して済んだものを外し、このページを最新化してからリンクを出す。チャットでは最優先の1件だけを、経緯とリンクと選択肢つきで出す。番号だけ・記号だけの玉は出さない。メール送信など取り消せないものは事前確認する。決まった玉は「実行中」へ自動で移し、終わったら「済み」へ。決まるまでは繰り返し出す。</footer>`:(filter==="all"?'<div class="empty">判断待ちなし。決まって動いている玉は「実行中」、済んだ玉は「済み」タブにあります。</div>':'<div class="empty">該当なし</div>');
+main.insertAdjacentHTML("afterbegin",alertHtml());bindAlert();
 main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.id),idx=+b.dataset.idx;
 decided[item.id]=idx;saveDecided();
 document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
@@ -583,7 +632,13 @@ document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavio
 main.querySelectorAll("[data-resolved]").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.resolved);
 if(decided[item.id]==="resolved")delete decided[item.id];else decided[item.id]="resolved";
 saveDecided();document.getElementById("card-"+item.id)?.scrollIntoView({block:"center",behavior:"smooth"})});
-main.querySelectorAll("[data-undo]").forEach(b=>b.onclick=()=>{const item=ITEMS.find(i=>i.id==b.dataset.undo);const cp=copiedDone[item.id];delete copiedDone[item.id];if(cp&&cp.sel!==undefined)decided[item.id]=cp.sel;saveDecided()});
+main.querySelectorAll("[data-undo]").forEach(b=>b.onclick=async()=>{const item=ITEMS.find(i=>i.id==b.dataset.undo);
+/* 取り消しも決定ログに「取り消し」として残す（端末だけで消すと、他の端末や更新後に回答が復活・食い違うため） */
+b.disabled=true;b.textContent="取り消しを送信中…";const line=`玉${item.id}「${item.title}」→ 取り消し（未決に戻す）`;
+const r=await postInbox([line]);
+if(!r.ok){b.disabled=false;b.textContent="届かず。Tailscaleを確認してもう一度";return}
+const prev=copiedDone[item.id];copiedDone[item.id]={answer:line,at:r.at||new Date().toISOString(),kind:"reopen"};
+if(prev&&prev.sel!==undefined)decided[item.id]=prev.sel;saveDecided()});
 /* 自由入力はEnterで確定しない（IME変換のEnterで誤確定するため）。確定は黄色い「これで答える」ボタンのクリックだけ */}
 function render(){renderStats();renderBar();renderMain();renderAnswer()}
 function swipeQueue(){return ITEMS.filter(i=>effLane(i)!=="done"&&effLane(i)!=="running")}
@@ -631,7 +686,7 @@ function bindSwipeNav(el){el.querySelectorAll("[data-sw]").forEach(b=>b.onclick=
 if(b.dataset.sw==="decide"){document.body.classList.remove("mode-list");renderSwipe()}
 else{document.body.classList.add("mode-list");filter=b.dataset.sw==="done"?"done":b.dataset.sw==="running"?"running":"all";render();
 window.scrollTo({top:0,behavior:"smooth"})}})}
-function moveSelectedToRunning(){const now=new Date().toISOString();let n=0;
+function moveSelectedToRunning(at){const now=at||new Date().toISOString();let n=0;
 ITEMS.filter(i=>effLane(i)!=="done"&&effLane(i)!=="running"&&decided[i.id]!==undefined).forEach(i=>{
 const sel=decided[i.id];
 const answer=sel==="resolved"?`玉${i.id}「${i.title}」→ 解決済`
@@ -640,24 +695,25 @@ const answer=sel==="resolved"?`玉${i.id}「${i.title}」→ 解決済`
 copiedDone[i.id]={answer,sel,at:now};delete decided[i.id];n++});
 swipeIdx=0;saveDecided();return n}
 /* 対応開始: miniの受付（tailnet内HTTPS）へ決定を送る。対応側の監視が30秒以内に拾って即対応を始める。コピー・貼り付けは不要 */
-const TAMA_INBOX="https://yuukimac-mini.taila43dd0.ts.net:8896/decide";
+const TAMA_INBOX=TAMA_BASE+"/decide";
+async function postInbox(lines){try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
+const res=await fetch(TAMA_INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lines}),signal:ctl.signal});
+clearTimeout(timer);const data=await res.json().catch(()=>({}));return{ok:res.ok&&data.ok===true,at:data.at}}catch(e){return{ok:false}}}
 document.getElementById("startBtn").onclick=async()=>{const lines=answerLines();if(!lines.length)return;
 const btn=document.getElementById("startBtn"),txt=document.getElementById("answerTxt");
 btn.disabled=true;btn.textContent="送信中…";
-let ok=false;
-try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
-const res=await fetch(TAMA_INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lines}),signal:ctl.signal});
-clearTimeout(timer);const data=await res.json().catch(()=>({}));ok=res.ok&&data.ok===true}catch(e){ok=false}
+const r=await postInbox(lines),ok=r.ok;
 if(!ok){/* 届かない時だけ最後の手段としてコピーする（Tailscaleが切れている可能性） */
 let copied=false;try{await navigator.clipboard.writeText(lines.join("\n"));copied=true}catch(e){}
 btn.disabled=false;btn.textContent=`この${lines.length}件で対応開始`;
 txt.textContent="受付に届きませんでした。Tailscaleがつながっているか確認して、もう一度押してください。"+(copied?"念のため決定文はコピーしておきました。":"");document.body.classList.add("show-answer");
 return}
-moveSelectedToRunning();
+moveSelectedToRunning(r.at);
 btn.disabled=true;btn.textContent=`${lines.length}件 対応開始`;
 txt.textContent=`${lines.length}件、対応を開始しました。30秒以内に拾って動き出します。結果はチャットにリンク付きで出します。`;document.body.classList.add("show-answer");
 setTimeout(()=>{document.body.classList.remove("show-answer");renderAnswer()},4000)};
-render();renderSwipe();
+render();renderSwipe();loadDecisions();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadDecisions()});
 /* 再開！！: 合言葉「再開！！」と同じ指示を受付へ送る。対応側が進行中タスクを棚卸しし、止まっているものを再開して報告する */
 async function doResume(btn,label){btn.disabled=true;if(label)label.textContent="送信中…";const ico=label?null:btn.querySelector(".ico");
 let ok=false;
