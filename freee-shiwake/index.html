@@ -221,18 +221,77 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 @media(max-width:899px){.top{gap:6px}.help{width:28px;height:28px;font-size:15px}.logo{width:92px}}
 @media(max-width:899px) and (min-height:760px){.logo{width:104px}}
 @media(max-width:360px) and (max-height:640px){.logo{width:84px}.stat{height:36px}}
+
+/* 自分の明細で始める */
+.topbtns{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.topbtn{border:1px solid #d4d8e2;background:#fff;color:#1c2438;border-radius:999px;min-height:38px;padding:8px 14px;font-weight:900;font-size:13.5px;white-space:nowrap}
+.topbtn.primary{background:var(--yellow);border-color:var(--yellow)}
+.modal{position:fixed;inset:0;background:rgba(17,38,92,.45);z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.sheet{background:#fff;color:#1c2438;border-radius:20px;max-width:680px;width:100%;max-height:92dvh;overflow:auto;padding:24px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.sheet h2{margin:0 0 8px;font-size:24px;line-height:1.3}
+.sheet p{line-height:1.75;font-weight:600}
+.steps{display:grid;gap:8px;margin:14px 0;padding:0;list-style:none}
+.steps li{background:#f6f7f9;border-radius:12px;padding:11px 14px;line-height:1.65;font-weight:700}
+.steps b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--yellow);margin-right:8px}
+.sheet textarea{width:100%;min-height:130px;border:1.5px solid #d4d8e2;border-radius:14px;padding:12px;font:inherit;font-size:15px;line-height:1.6}
+.sheet .rowbtns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.bigbtn{border:1px solid #d4d8e2;background:#fff;color:#1c2438;border-radius:999px;min-height:50px;padding:11px 18px;font-weight:900}
+.bigbtn.primary{background:var(--yellow);border-color:var(--yellow);flex:1}
+.bigbtn.dark{background:#1c2438;color:#fff;border-color:#1c2438}
+.notebox{background:#fff8e1;border-radius:12px;padding:11px 14px;line-height:1.7;font-weight:700}
+.err{color:#b3261e;font-weight:900;min-height:1.5em}
+@media(max-width:899px){
+ .topbtns{gap:5px}.topbtn{min-height:30px;padding:5px 9px;font-size:11.5px}
+ .sheet{padding:19px;border-radius:17px}.sheet h2{font-size:21px}
+ .bigbtn{flex:1 1 42%}
+}
+
+@media(max-width:899px){.logo{width:78px}.help{display:none}#openExport{display:none}.topbtn{font-size:10.5px;padding:5px 8px;min-height:28px}}
+@media(max-width:360px){.logo{width:64px}.topbtn{font-size:10px;padding:4px 7px}}
 </style></head><body><div class="wrap">
 <div class="top"><h1><img class="logo" src="logo-shiwake-navi.png" alt="仕分けナビ"></h1>
-<p class="lead">推測文を読んで、合っていればタップ。違えば自由入力・音声入力で教えてください。</p><a class="help" href="guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div>
+<p class="lead">推測文を読んで、合っていればタップ。違えば自由入力・音声入力で教えてください。</p><div class="topbtns"><button class="topbtn primary" id="openImport">自分の明細</button><button class="topbtn" id="openExport">結果を出す</button><a class="help" href="guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div></div>
 <div class="lay">
 <section class="panel listpane"><h2><span id="listtitle">明細一覧</span><span id="remain"></span></h2><input id="search" placeholder="名前で絞り込み" style="height:42px;margin:10px 0 4px"><div class="scroll" id="list"></div></section>
 <div class="center"><section class="panel" id="card"></section>
 <nav class="pcbar" aria-label="仕分け操作"><button data-act="prev">前へ</button><button data-act="next" class="primary">次へ</button><button data-act="hold">保留して次へ</button><button data-act="done" class="finish">完了</button></nav></div>
 <aside><div class="stats"><div class="stat">進捗<b id="prog"></b><span class="bar"><i id="bar"></i></span></div><div class="stat">判断済み<b id="done"></b></div><div class="stat">保留<b id="hold"></b></div><div class="stat">経費合計<b id="sum"></b></div><section class="break"><h3>判断の内訳</h3><div id="break"></div><p class="note">同じ名前の明細は、次回から前回と同じ仕分けを候補に出します。</p></section></div></aside>
 </div></div>
+
+<div class="modal" id="importer" role="dialog" aria-modal="true" aria-label="自分の明細で始める"><div class="sheet">
+<h2>自分の明細で始める</h2>
+<p>リンクを開いたら、ここからすぐ始められます。入れた明細はこの端末の中だけで扱い、どこかへ送りません。</p>
+<ol class="steps">
+<li><b>1</b>freeeで「会計帳簿」→「明細の一覧」を開き、口座を選んで表示を500件にします。</li>
+<li><b>2</b>表をコピーして、下の箱へ貼ります。銀行やカードのCSVファイルでも大丈夫です。</li>
+<li><b>3</b>「全部で始める」を押すと、400件でも全部の仕分けが始まります。</li>
+</ol>
+<textarea id="pasteBox" placeholder="ここへ明細を貼ってください"></textarea>
+<p class="err" id="importErr"></p>
+<div class="rowbtns">
+<label class="bigbtn" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">ファイルを選ぶ<input id="fileBox" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></label>
+<button class="bigbtn" id="sampleBtn">見本で試す</button>
+<button class="bigbtn primary" id="startImport">全部で始める</button>
+</div>
+<div class="rowbtns"><button class="bigbtn" id="closeImport">閉じる</button><button class="bigbtn" id="backDefault">ユウキの明細に戻る</button></div>
+<p class="notebox">freeeの未処理明細はファイルで書き出せないため、表をコピーして貼る形にしています。分からない明細は「保留」で進めて大丈夫です。</p>
+</div></div>
+<div class="modal" id="exporter" role="dialog" aria-modal="true" aria-label="結果を出す"><div class="sheet">
+<h2>結果を出す</h2>
+<p id="exportSummary"></p>
+<p>このページからfreeeへ直接登録はできません。結果を自分のAIへ渡せば、登録まで進めるお手伝いができます。</p>
+<textarea id="exportBox" readonly></textarea>
+<div class="rowbtns">
+<button class="bigbtn primary" id="copyExport">AIへ渡す文をコピー</button>
+<button class="bigbtn" id="downloadCsv">CSVで保存</button>
+<button class="bigbtn dark" id="closeExport">閉じる</button>
+</div>
+<p class="err" id="exportMsg"></p>
+</div></div>
 <nav class="bottom"><button data-act="prog">進捗</button><button data-act="prev">前へ</button><button data-act="next" class="primary">次へ</button><button data-act="hold">保留</button><button data-act="done">完了</button></nav>
 <script>
-const items=[
+const defaultItems=[
 ["12/10",-2484,"PAYPAL","多分PayPal経由の小さい支払いだと思われます。店名が残らないため、内容は保留寄りです。",["自費","事業経費","保留"]],
 ["12/08",-15640,"アップルジャパン","多分Mac miniのAppleCare+だと思われます。12/08の15,640円は注文時のAppleCare+と金額が一致します。事業用Macの保証なら経費です。",["事業経費（保証）","自費","保留"]],
 ["12/07",-1230,"ジェントルベーグル","多分軽食の購入だと思われます。金額と店名からカフェ・ベーカリー系です。",["自費","会議費","保留"]],
@@ -264,23 +323,94 @@ const items=[
 ["11/23",222,"AGODA CASHBACK","多分キャッシュバック収入だと思われます。",["雑収入","売上高","保留"]],
 ["11/22",-1000,"ブックオフ秋葉原","多分書籍購入だと思われます。",["新聞図書費","自費","保留"]]
 ];
+
+let importedItems=null;
+try{importedItems=JSON.parse(localStorage.getItem('shiwake-imported-items-v1')||'null')}catch(e){}
+let items=(Array.isArray(importedItems)&&importedItems.length)?importedItems:defaultItems;
+let ansKey=items===defaultItems?'shiwake-v2':'shiwake-mine-ans-v1';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function guessFor(name,amount,count){
+ const n=name.toLowerCase();
+ const rules=[
+  [/カード.*(支払|引落|引き落)|ビューカード|口座振替/,'多分カードの支払いだと思われます。明細そのものを経費にすると二重になるため、振替が安全です。',['振替','自費','保留']],
+  [/openai|chatgpt|anthropic|claude|google|microsoft|adobe|notion|zoom|elevenlabs|サブスク/,'多分仕事で使うサービスの月額だと思われます。毎月の支払いなら通信費寄りです。',['通信費','自費','保留']],
+  [/amazon|アマゾン|楽天|ヨドバシ|ビックカメラ/,'多分ネットでの買い物だと思われます。仕事の道具なら消耗品費です。',['消耗品費','自費','保留']],
+  [/タクシー|jr|鉄道|バス|地下鉄|サイクル|駐車|高速|suica|pasmo/,'多分移動のお金だと思われます。仕事の移動なら旅費交通費です。',['旅費交通費','自費','保留']],
+  [/ホテル|旅館|航空|ana|jal|airbnb|booking|旅行/,'多分泊まりや移動の予約だと思われます。仕事の旅なら旅費交通費です。',['旅費交通費','自費','保留']],
+  [/カフェ|コーヒー|珈琲|スターバックス|ドトール|コメダ/,'多分カフェでの支払いだと思われます。作業や打ち合わせなら会議費です。',['会議費','自費','保留']],
+  [/レストラン|食堂|居酒屋|寿司|ラーメン|焼肉|カレー|ベーカリー|パン/,'多分食事の支払いだと思われます。相手との食事なら交際費です。',['自費','交際費','保留']],
+  [/コンビニ|セブン|ローソン|ファミリーマート|スーパー|ドラッグ|薬局/,'多分日用品や食べ物の買い物だと思われます。仕事で使う物なら消耗品費です。',['自費','消耗品費','保留']],
+  [/携帯|電話|通信|インターネット|wi-?fi|ドコモ|ソフトバンク|楽天モバイル/,'多分電話やネットの料金だと思われます。仕事でも使うなら通信費です。',['通信費','自費','保留']],
+  [/税|年金|保険|国民健康/,'多分税金や保険のお金だと思われます。種類で扱いが変わるため、迷えば保留が安全です。',['租税公課','自費','保留']],
+  [/書店|ブック|本屋|kindle/,'多分本の買い物だと思われます。仕事の勉強なら新聞図書費です。',['新聞図書費','自費','保留']],
+  [/振込|入金|売上/,'多分お金が入ってきた明細だと思われます。仕事の収入なら売上高です。',['売上高','雑収入','保留']]
+ ];
+ for(const [re,g,opts] of rules){if(re.test(n))return [g+(count>1?' 同じ名前が'+count+'件あります。':'') ,opts]}
+ if(amount>0)return ['多分お金が入ってきた明細だと思われます。仕事の収入かどうかで分けてください。'+(count>1?' 同じ名前が'+count+'件あります。':''),['売上高','雑収入','保留']];
+ return ['店名だけでは決めきれない支払いだと思われます。仕事で使った物なら事業経費、自分の物なら自費です。'+(count>1?' 同じ名前が'+count+'件あります。':''),['自費','事業経費','保留']];
+}
+function splitLine(line){
+ const out=[];let cur='',q=false;
+ for(let k=0;k<line.length;k++){const c=line[k];
+  if(c==='"'){if(q&&line[k+1]==='"'){cur+='"';k++}else q=!q}
+  else if(!q&&(c===','||c==='\t'||c===';')){out.push(cur.trim());cur=''}
+  else cur+=c;
+ }
+ out.push(cur.trim());return out;
+}
+function parseAmount(v){const n=Number(String(v).replace(/[¥￥円,\s]/g,'').replace(/[()]/g,''));return Number.isFinite(n)?n:null}
+function parseItems(text){
+ const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!lines.length)return [];
+ let header=null,start=0;
+ const first=splitLine(lines[0]);
+ if(first.some(c=>/日付|摘要|取引内容|金額|入金|出金|入出金/.test(c))){header=first;start=1}
+ const idx=(re)=>header?header.findIndex(c=>re.test(c)):-1;
+ const di=idx(/日付|年月日/),ni=idx(/摘要|取引内容|店名|内容|名称/),ai=idx(/^金額|金額（円）|金額\(円\)/),ii=idx(/入金額|収入額/),oi=idx(/出金額|支出額/),ti=idx(/入出金|収入\/支出/);
+ const raw=[];
+ for(let li=start;li<lines.length;li++){
+  const cells=splitLine(lines[li]);if(cells.length<2)continue;
+  let date='',name='',amount=null;
+  const dateCell=cells.find(c=>/\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}/.test(c));
+  if(dateCell){const m=dateCell.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/)||dateCell.match(/(\d{1,2})[-/](\d{1,2})/);
+   date=m.length===4?String(+m[2]).padStart(2,'0')+'/'+String(+m[3]).padStart(2,'0'):String(+m[1]).padStart(2,'0')+'/'+String(+m[2]).padStart(2,'0');}
+  if(di>=0&&cells[di]){const m=cells[di].match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);if(m)date=String(+m[2]).padStart(2,'0')+'/'+String(+m[3]).padStart(2,'0')}
+  if(ni>=0)name=cells[ni]||'';
+  if(ii>=0||oi>=0){const inn=ii>=0?parseAmount(cells[ii]):null,out=oi>=0?parseAmount(cells[oi]):null;
+   if(inn)amount=Math.abs(inn);else if(out)amount=-Math.abs(out);}
+  if(amount===null&&ai>=0)amount=parseAmount(cells[ai]);
+  if(amount!==null&&ti>=0&&/出金|支出/.test(cells[ti]||''))amount=-Math.abs(amount);
+  if(amount!==null&&ti>=0&&/入金|収入/.test(cells[ti]||''))amount=Math.abs(amount);
+  if(amount===null){
+   const nums=cells.map(parseAmount).filter(v=>v!==null&&Math.abs(v)>=10&&!/^\d{4}$/.test(String(v)));
+   if(nums.length)amount=nums[nums.length-1];
+  }
+  if(!name){
+   const texts=cells.filter(c=>c&&c!==dateCell&&parseAmount(c)===null&&!/入金|出金|収入|支出|未処理|処理済/.test(c));
+   name=texts.sort((a,b)=>b.length-a.length)[0]||'';
+  }
+  if(date&&name&&amount!==null&&amount!==0)raw.push([date,amount,name]);
+ }
+ const counts={};raw.forEach(x=>counts[x[2]]=(counts[x[2]]||0)+1);
+ return raw.map(x=>{const [g,opts]=guessFor(x[2],x[1],counts[x[2]]);return [x[0],x[1],x[2],g,opts]});
+}
 let i=0;const keyOf=(x,j)=>x[0]+'|'+x[1]+'|'+x[2]+'|'+items.slice(0,j).filter(y=>y[0]===x[0]&&y[1]===x[1]&&y[2]===x[2]).length;
-let ans=JSON.parse(localStorage.getItem('shiwake-v2')||'null');
-if(!ans){ans={};const old=JSON.parse(localStorage.getItem('shiwake')||'{}');Object.entries(old).forEach(([j,v])=>{if(items[j])ans[keyOf(items[j],+j)]=v});localStorage.setItem('shiwake-v2',JSON.stringify(ans))}
+let ans=JSON.parse(localStorage.getItem(ansKey)||'null');
+if(!ans){ans={};if(items===defaultItems){const old=JSON.parse(localStorage.getItem('shiwake')||'{}');Object.entries(old).forEach(([j,v])=>{if(items[j])ans[keyOf(items[j],+j)]=v})}localStorage.setItem(ansKey,JSON.stringify(ans))}
 const $=id=>document.getElementById(id);
-const chip=a=>a?(a==='保留'?'<span class="chip hold">保留</span>':'<span class="chip done">'+a+'</span>'):'<span class="chip">未判断</span>';
-function save(){localStorage.setItem('shiwake-v2',JSON.stringify(ans))}
+const chip=a=>a?(a==='保留'?'<span class="chip hold">保留</span>':'<span class="chip done">'+esc(a)+'</span>'):'<span class="chip">未判断</span>';
+function save(){localStorage.setItem(ansKey,JSON.stringify(ans))}
 function render(){const it=items[i];
  $('prog').textContent=(i+1)+'/'+items.length;$('bar').style.width=((i+1)/items.length*100)+'%';$('listtitle').textContent=items.length+'件一覧';$('remain').textContent='未判断 '+(items.length-Object.keys(ans).length)+'件';
  $('done').textContent=Object.keys(ans).filter(k=>ans[k]!=='保留').length;
  $('hold').textContent=Object.values(ans).filter(v=>v==='保留').length;
  $('sum').textContent=items.reduce((s,x,j)=>s+(ans[keyOf(x,j)]&&ans[keyOf(x,j)]!=='保留'&&x[1]<0?-x[1]:0),0).toLocaleString()+'円';
  const bc={};Object.values(ans).forEach(v=>bc[v]=(bc[v]||0)+1);
- $('break').innerHTML=Object.keys(bc).length?'<ul>'+Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<li><span>'+k+'</span><b>'+v+'件</b></li>').join('')+'</ul>':'<p class="empty">まだ判断がありません。左の一覧か中央の選択肢から始められます。</p>';
- const q=($('search').value||'').trim().toLowerCase();$('list').innerHTML=items.map((x,j)=>({x,j})).filter(({x})=>!q||x[2].toLowerCase().includes(q)).map(({x,j})=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${x[2]}</span><span class="a">${x[1].toLocaleString()}円</span>${chip(ans[keyOf(x,j)])}</div>`).join('');
+ $('break').innerHTML=Object.keys(bc).length?'<ul>'+Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<li><span>'+esc(k)+'</span><b>'+v+'件</b></li>').join('')+'</ul>':'<p class="empty">まだ判断がありません。左の一覧か中央の選択肢から始められます。</p>';
+ const q=($('search').value||'').trim().toLowerCase();$('list').innerHTML=items.map((x,j)=>({x,j})).filter(({x})=>!q||x[2].toLowerCase().includes(q)).map(({x,j})=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${esc(x[2])}</span><span class="a">${x[1].toLocaleString()}円</span>${chip(ans[keyOf(x,j)])}</div>`).join('');
  document.querySelectorAll('#list .row').forEach(r=>r.onclick=()=>{i=+r.dataset.j;render()});
  const sel=document.querySelector('#list .row.sel');if(sel&&window.innerWidth>=900)sel.scrollIntoView({block:'nearest'});
- $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${it[2]}</div><div class="guess"><div><b>推測：</b>${it[3]}</div></div><div class="opts">${it[4].map(o=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''}" data-o="${o}">${o}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!it[4].includes(ans[keyOf(it,i)])?ans[keyOf(it,i)]:''}">`;
+ $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div><div class="opts">${it[4].map(o=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!it[4].includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}">`;
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[keyOf(it,i)]=b.dataset.o;save();if(i<items.length-1)i++;render()});
  $('free').onchange=e=>{if(e.target.value){ans[keyOf(it,i)]=e.target.value;save();render()}};
 }
@@ -289,9 +419,42 @@ const acts={
  next:()=>{i=Math.min(items.length-1,i+1);render()},
  hold:()=>{ans[keyOf(items[i],i)]='保留';save();i=Math.min(items.length-1,i+1);render()},
  prog:()=>alert('進捗 '+(i+1)+'/'+items.length+' 判断済み '+Object.keys(ans).length+'件'),
- done:()=>alert('完了：判断済み '+Object.keys(ans).length+'/'+items.length+'件\n'+items.map((it,j)=>(j+1)+'. '+it[0]+' '+it[2]+' '+it[1].toLocaleString()+'円 → '+(ans[keyOf(it,j)]||'未判断')).join('\n'))
+ done:()=>openExport()
 };
 document.querySelectorAll('[data-act]').forEach(b=>b.onclick=acts[b.dataset.act]);
 document.getElementById('search').oninput=render;
+
+function resultText(){
+ const lines=items.map((it,j)=>(j+1)+'. '+it[0]+' '+it[2]+' '+it[1].toLocaleString()+'円 → '+(ans[keyOf(it,j)]||'未判断'));
+ return 'freeeの未処理明細を仕分けました。下の結果をもとに、freeeへ登録するお手伝いをしてください。保留と未判断は登録せず、確認が必要なものとして分けてください。\n\n'+lines.join('\n');
+}
+function openExport(){
+ const doneN=Object.keys(ans).filter(k=>ans[k]!=='保留').length;
+ const holdN=Object.values(ans).filter(v=>v==='保留').length;
+ $('exportSummary').textContent='全部で'+items.length+'件、判断済み'+doneN+'件、保留'+holdN+'件、未判断'+(items.length-doneN-holdN)+'件です。';
+ $('exportBox').value=resultText();$('exportMsg').textContent='';
+ $('exporter').classList.add('open');
+}
+$('openImport').onclick=()=>$('importer').classList.add('open');
+$('closeImport').onclick=()=>$('importer').classList.remove('open');
+$('openExport').onclick=openExport;
+$('closeExport').onclick=()=>$('exporter').classList.remove('open');
+$('sampleBtn').onclick=()=>{$('pasteBox').value=['日付\t摘要\t入出金\t金額','2026/12/01\tコメダ珈琲店\t出金\t600','2026/12/02\tOPENAI CHATGPT\t出金\t3000','2026/12/03\tコミュニティサイクル\t出金\t165','2026/12/04\t振込 ツアー売上\t入金\t45000','2026/12/05\tAMAZON\t出金\t2480','2026/12/06\tビューカード\t出金\t34000'].join('\n');$('importErr').textContent='見本を入れました。「全部で始める」を押してください。'};
+$('fileBox').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$('pasteBox').value=t;$('importErr').textContent=f.name+' を読みました。「全部で始める」を押してください。'})};
+$('startImport').onclick=()=>{
+ const parsed=parseItems($('pasteBox').value);
+ if(!parsed.length){$('importErr').textContent='明細が見つかりませんでした。日付・名前・金額が入った表を貼ってください。';return}
+ localStorage.setItem('shiwake-imported-items-v1',JSON.stringify(parsed));
+ items=parsed;ansKey='shiwake-mine-ans-v1';ans=JSON.parse(localStorage.getItem(ansKey)||'{}');i=0;
+ $('importer').classList.remove('open');render();
+};
+$('backDefault').onclick=()=>{localStorage.removeItem('shiwake-imported-items-v1');items=defaultItems;ansKey='shiwake-v2';ans=JSON.parse(localStorage.getItem(ansKey)||'{}');i=0;$('importer').classList.remove('open');render()};
+$('copyExport').onclick=async()=>{try{await navigator.clipboard.writeText($('exportBox').value);$('exportMsg').textContent='コピーしました。自分のAIへ貼ってください。'}catch(e){$('exportBox').select();$('exportMsg').textContent='コピーできませんでした。文章を選んでコピーしてください。'}};
+$('downloadCsv').onclick=()=>{
+ const rows=[['日付','名前','金額','仕分け']].concat(items.map((it,j)=>[it[0],it[2],it[1],ans[keyOf(it,j)]||'未判断']));
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='shiwake-result.csv';a.click();URL.revokeObjectURL(a.href);
+};
+if(new URLSearchParams(location.search).has('mine')&&items===defaultItems)$('importer').classList.add('open');
 render();
 </script></body></html>

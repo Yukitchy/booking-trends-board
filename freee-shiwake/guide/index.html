@@ -32,27 +32,20 @@ ul{padding-left:1.3em}.foot{margin-top:56px;border-top:1px solid var(--line);pad
 .bottom{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;position:fixed;left:0;right:0;bottom:0;background:var(--navy);padding:10px 10px calc(10px + env(safe-area-inset-bottom));z-index:10}.bottom a{color:var(--navy);background:#fff;text-decoration:none;text-align:center;border-radius:999px;padding:11px 2px;font-size:13px;font-weight:900}.bottom a.primary{background:var(--yellow)}}
 </style></head><body><div class="wrap">
 <div class="top"><img class="logo" src="../logo-shiwake-navi.png" alt="仕分けナビ"><a class="back" href="../">仕分けナビへ戻る</a></div>
-<header class="hero"><span class="eyebrow">ゆりっぺも使える形</span><h1>自分のfreeeで<br>仕分けナビ式を始める</h1>
-<p class="lead">仕分けナビの本質は画面そのものではなく、AIが明細ごとに「多分これはこれ」と推測文と選択肢を出し、本人が合っているものだけタップする進め方です。ゆりっぺのfreeeでも、自分のAIに同じ手順をやらせれば今日から使えます。</p>
+<header class="hero"><span class="eyebrow">ゆりっぺへ</span><h1>リンクを開いて<br>すぐ仕分けを始める</h1>
+<p class="lead">下のボタンを押すと、自分の明細を入れる画面が開きます。freeeの表をコピーして貼るだけで、400件でも全部の仕分けが始まります。入れた明細は自分の端末の中だけで扱い、どこかへ送りません。</p>
+<p style="margin-top:20px"><a href="../?mine=1" style="display:inline-block;background:var(--yellow);color:var(--ink);text-decoration:none;border-radius:999px;padding:15px 26px;font-size:17px">自分の明細で始める</a></p>
 <div class="chips"><span class="chip">未処理 <b>約400件</b>なら全部400件</span><span class="chip">ログインは <b>本人だけ</b></span><span class="chip">登録は <b>承認後だけ</b></span></div></header>
 
-<section id="now"><h2>今の仕分けナビは、まだユウキ専用</h2>
+<section id="now"><h2>やることは3つだけ</h2>
 <div class="grid">
-<div class="card"><h3>明細はページに埋め込み</h3><p>今の画面はユウキの明細をHTMLへ直接入れた試作です。ゆりっぺの明細へ差し替える入口はまだありません。</p></div>
-<div class="card"><h3>判断はこの端末だけ</h3><p>タップした結果はブラウザ内に保存されます。別の端末やAIへ自動では渡らず、freee登録もまだ手作業の橋渡しです。</p></div>
-<div class="card"><h3>公開ページに明細は置かない</h3><p>GitHub Pagesは誰でも開ける場所です。店名・金額・日付が並ぶ明細を、ゆりっぺ分まで公開ページへ置く形にはしません。</p></div>
+<div class="card"><h3>1. freeeの表をコピーする</h3><p>freeeで「会計帳簿」→「明細の一覧」を開き、口座を選んで表示を500件にします。表をコピーしてください。銀行やカードのCSVファイルでも大丈夫です。</p></div>
+<div class="card"><h3>2. 貼って始める</h3><p>上のボタンで開いた画面へ貼り、「全部で始める」を押します。推測と選択肢が自動で付きます。</p></div>
+<div class="card"><h3>3. 結果を出す</h3><p>終わったら「結果を出す」から、自分のAIへ渡す文をコピーできます。freeeへの登録は、その文を受け取ったAIと一緒に進めます。</p></div>
 </div>
-<p class="note"><b>結論：</b>画面を共有するのではなく、やり方を共有します。明細は各自のfreeeと各自のAIの中だけに置き、判断の型だけをそろえます。</p></section>
+<p class="note"><b>安心な点：</b>入れた明細と選んだ結果は、この端末の中だけに残ります。公開ページへ明細を置く形ではありません。分からないものは「保留」で進めて大丈夫です。</p></section>
 
-<section id="ways"><h2>使える形の比べ方</h2>
-<table><thead><tr><th>形</th><th>向いている場面</th><th>気をつける点</th></tr></thead><tbody>
-<tr class="rec"><td data-l="形"><b>自分のAIに同じ手順をやらせる</b><span class="tag">おすすめ</span></td><td data-l="向いている場面">今すぐ始める。開発なしで、ゆりっぺのfreeeとAIだけで完結する。</td><td data-l="気をつける点">AIごとに画面操作の得意不得意がある。登録前の確認を必ず入れる。</td></tr>
-<tr><td data-l="形"><b>明細を取り込む道具を作る</b></td><td data-l="向いている場面">毎年使う、人数が増える。ブラウザ内だけでCSVを読む形なら明細を外へ送らずに済む。</td><td data-l="気をつける点">freeeの未登録明細はそのまま書き出しにくい。明細一覧のコピーや銀行・カードCSVの形をそろえる開発が要る。</td></tr>
-<tr><td data-l="形"><b>freeeとAIを接続する</b></td><td data-l="向いている場面">読み取りから登録まで一番なめらか。件数が多い人向き。</td><td data-l="気をつける点">各自で接続承認が要る。最初は読み取り専用にし、書き込みは承認制にする。</td></tr>
-<tr><td data-l="形"><b>同じ公開ページを2人で分ける</b></td><td data-l="向いている場面">見た目をそろえるだけなら速い。</td><td data-l="気をつける点">明細が公開され、判断も混ざるため採用しない。</td></tr>
-</tbody></table></section>
-
-<section id="steps"><h2>導入手順</h2><div class="steps">
+<section id="steps"><h2>もっと丁寧な進め方</h2><div class="steps">
 <div class="step"><div class="num">1</div><div><span class="who me">本人</span><h3>freeeの未処理を数える</h3><p>freeeへ自分でログインし、「取引入力」→「自動で経理」で未処理件数を見る。銀行・カードの同期エラーや再連携ボタンが出ていたら、先に本人が再連携する。</p></div></div>
 <div class="step"><div class="num">2</div><div><span class="who ai">AI</span><h3>自動登録ルールで減らせる分を先に減らす</h3><p>同じ店名・同じ支払いが繰り返される明細は、推測させる前に自動登録ルール候補を出させる。ルール適用は本人が中身を見てから。</p></div></div>
 <div class="step"><div class="num">3</div><div><span class="who me">本人</span><h3>下のコピペ文を自分のAIへ渡す</h3><p>パスワードや認証コードは渡さない。ログイン画面が出たら本人が入力し、AIにはログイン後の画面だけ見せる。</p></div></div>
@@ -98,9 +91,9 @@ ul{padding-left:1.3em}.foot{margin-top:56px;border-top:1px solid var(--line);pad
 </ul></div></section>
 
 <section><h2>確定申告全体の進め方</h2><p>仕分け以外の準備、経費・控除・提出までの流れは <a href="https://yukitchy.github.io/booking-trends-board/ai-tax-guide/">AI確定申告ガイド</a> にまとめています。このページは仕分けナビの導入だけに絞っています。</p></section>
-<p class="foot">仕分けナビ導入ガイド。明細は各自のfreeeと各自のAIの中だけに置き、やり方だけを共有する形です。</p>
+<p class="foot">仕分けナビ導入ガイド。明細は自分の端末の中だけで扱います。</p>
 </div>
-<nav class="bottom"><a href="#now">今の形</a><a href="#ways">比べ方</a><a href="#steps" class="primary">手順</a><a href="#prompts">コピペ</a><a href="#check">確認</a></nav>
+<nav class="bottom"><a href="#now">今の形</a><a href="../?mine=1">始める</a><a href="#steps" class="primary">手順</a><a href="#prompts">コピペ</a><a href="#check">確認</a></nav>
 <script>
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='コピー済み'}catch(e){b.textContent='長押しでコピー'}setTimeout(()=>b.textContent='コピー',1800)});
 const boxes=[...document.querySelectorAll('#checks input')];const saved=JSON.parse(localStorage.getItem('shiwake-guide-check')||'[]');boxes.forEach((x,i)=>{x.checked=!!saved[i];x.onchange=()=>localStorage.setItem('shiwake-guide-check',JSON.stringify(boxes.map(y=>y.checked)))});
