@@ -1,0 +1,86 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>freee明細仕分けコックピット</title>
+<meta property="og:title" content="freee明細仕分けコックピット">
+<meta property="og:description" content="推測文と選択肢で30件ずつ仕分ける">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/freee-shiwake/og.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/freee-shiwake/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:#fffdf4;color:#12275e}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 110px}
+h1{font-size:clamp(26px,5vw,44px);font-weight:900;color:#0b2a7a;margin:8px 0;white-space:nowrap}
+h1 mark{background:linear-gradient(transparent 58%,#ffe45c 58%)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:#fff8d6;border:1px solid #f2d24b;border-radius:14px;padding:10px;text-align:center}
+.stat b{font-size:20px;display:block}
+.card{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:20px;box-shadow:0 6px 0 #eaf0ff}
+.date{font-weight:800}.amt{font-size:28px;font-weight:900;float:right}
+.name{font-size:20px;font-weight:800;margin:10px 0}
+.guess{background:#fff8d6;border-left:6px solid #f2d24b;border-radius:12px;padding:12px;line-height:1.6}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.opt{border:2px solid #2563eb;background:#fff;color:#12275e;border-radius:999px;padding:12px;font-weight:800;cursor:pointer}
+.opt.sel{background:#2563eb;color:#fff}
+input{width:100%;padding:14px;border:1px solid #dbe6ff;border-radius:14px;font-size:16px}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#ffe45c;padding:10px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:960px;margin:0 auto}
+.bottom button{border:0;background:#fff;border-radius:999px;padding:12px 4px;font-weight:900;color:#12275e;cursor:pointer}
+.bottom button.primary{background:#2563eb;color:#fff}
+@media(max-width:820px){.opts{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}h1{font-size:24px}}
+</style></head><body><div class="wrap">
+<h1>freee明細<mark>仕分け</mark>コックピット</h1>
+<p>推測文を読んで、合っていればタップ。違えば自由入力・音声入力で教えてください。</p>
+<div class="stats"><div class="stat"><span>進捗</span><b id="prog">1/30</b></div><div class="stat"><span>判断済み</span><b id="done">0</b></div><div class="stat"><span>保留</span><b id="hold">0</b></div></div>
+<div class="card" id="card"></div>
+</div>
+<nav class="bottom">
+<button id="bProg">進捗</button><button id="bPrev">前へ</button><button id="bNext" class="primary">次へ</button><button id="bHold">保留</button><button id="bDone">完了</button>
+</nav>
+<script>
+const items=[
+["12/10",-2484,"PAYPAL","多分PayPal経由の小さい支払いだと思われます。店名が残らないため、内容は保留寄りです。",["自費","事業経費","保留"]],
+["12/08",-15640,"アップルジャパン","多分Mac miniのAppleCare+だと思われます。12/08の15,640円は注文時のAppleCare+と金額が一致します。事業用Macの保証なら経費です。",["事業経費（保証）","自費","保留"]],
+["12/07",-1230,"ジェントルベーグル","多分軽食の購入だと思われます。金額と店名からカフェ・ベーカリー系です。",["自費","会議費","保留"]],
+["12/04",-34000,"ビューカード","多分カード支払いの振替だと思われます。経費にすると二重計上になるため、振替扱いが安全です。",["振替","自費","保留"]],
+["12/01",-1320,"コーヒーサカン","多分カフェ作業だと思われます。有楽町周辺の喫茶で作業した形です。",["会議費","自費","保留"]],
+["11/30",-2700,"LINK HIROSHIMABARU","多分広島のバー飲食だと思われます。広島滞在中の夜の飲食です。",["自費","交際費","保留"]],
+["11/30",45000,"トキ","多分ツアー売上だと思われます。45,000円はプライベートツアー料金と一致します。",["売上高","雑収入","保留"]],
+["11/29",-1300,"スタンダードベイカーズ広島","多分広島での軽食だと思われます。",["自費","会議費","保留"]],
+["11/29",-1100,"エキエ","多分広島駅での買い物・飲食だと思われます。",["自費","旅費交通費","保留"]],
+["11/29",-600,"コメダ広島","多分カフェ作業だと思われます。",["会議費","自費","保留"]],
+["11/28",-4152,"バクダンヤ","多分広島での飲食だと思われます。",["自費","交際費","保留"]],
+["11/28",-3600,"イベントゴリヨウブン","多分イベント利用料だと思われます。",["事業経費","自費","保留"]],
+["11/28",-4705,"ピッツエリア パルコ","多分飲食だと思われます。",["自費","交際費","保留"]],
+["11/27",-3800,"ガウディ広島","多分飲食だと思われます。",["自費","交際費","保留"]],
+["11/27",-1400,"グランドサウナ広島","多分サウナ利用だと思われます。趣味寄りです。",["自費","事業経費","保留"]],
+["11/27",-1420,"アバンセ広島","多分食品・雑貨の買い物だと思われます。",["自費","消耗品費","保留"]],
+["11/27",-99,"コミュニティサイクル","多分移動費だと思われます。",["旅費交通費","自費","保留"]],
+["11/27",-198,"コミュニティサイクル","多分移動費だと思われます。",["旅費交通費","自費","保留"]],
+["11/27",-99,"コミュニティサイクル","多分移動費だと思われます。",["旅費交通費","自費","保留"]],
+["11/27",-1058,"マックスバリュ広島","多分食品の買い物だと思われます。",["自費","消耗品費","保留"]],
+["11/27",-5870,"エキエ","多分広島駅での買い物・飲食だと思われます。",["自費","旅費交通費","保留"]],
+["11/27",-1776,"イオンモール広島府中","多分買い物だと思われます。",["自費","消耗品費","保留"]],
+["11/27",-980,"AMAZON","多分小さい買い物だと思われます。内容不明です。",["自費","消耗品費","保留"]],
+["11/26",-500,"ハビコロガング","多分小さい支払いだと思われます。店名だけでは不明です。",["自費","事業経費","保留"]],
+["11/26",-1240,"一源","多分飲食だと思われます。",["自費","会議費","保留"]],
+["11/26",-440,"ケイブックス秋葉原","多分秋葉原での買い物だと思われます。ゲスト向けの可能性もあります。",["自費","交際費","保留"]],
+["11/25",-660,"キーズカフェ秋葉原","多分カフェ作業か打ち合わせだと思われます。",["会議費","自費","保留"]],
+["11/24",-1280,"GOOGLE PLAY","多分アプリ・サブスクだと思われます。",["通信費","自費","保留"]],
+["11/23",222,"AGODA CASHBACK","多分キャッシュバック収入だと思われます。",["雑収入","売上高","保留"]],
+["11/22",-1000,"ブックオフ秋葉原","多分書籍購入だと思われます。",["新聞図書費","自費","保留"]]
+];
+let i=0;const ans=JSON.parse(localStorage.getItem('shiwake')||'{}');
+function save(){localStorage.setItem('shiwake',JSON.stringify(ans))}
+function render(){
+ const it=items[i];
+ document.getElementById('prog').textContent=(i+1)+'/30';
+ document.getElementById('done').textContent=Object.keys(ans).filter(k=>ans[k]!=='保留').length;
+ document.getElementById('hold').textContent=Object.values(ans).filter(v=>v==='保留').length;
+ document.getElementById('card').innerHTML=`<div><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${it[2]}</div><div class="guess"><b>推測：</b>${it[3]}</div><div class="opts">${it[4].map(o=>`<button class="opt ${ans[i]===o?'sel':''}" data-o="${o}">${o}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[i]&&!it[4].includes(ans[i])?ans[i]:''}">`;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=b.dataset.o;save();render()});
+ document.getElementById('free').onchange=e=>{if(e.target.value){ans[i]=e.target.value;save();render()}};
+}
+document.getElementById('bPrev').onclick=()=>{i=Math.max(0,i-1);render()};
+document.getElementById('bNext').onclick=()=>{i=Math.min(29,i+1);render()};
+document.getElementById('bHold').onclick=()=>{ans[i]='保留';save();i=Math.min(29,i+1);render()};
+document.getElementById('bProg').onclick=()=>alert('進捗 '+(i+1)+'/30 判断済み '+Object.keys(ans).length+'件');
+document.getElementById('bDone').onclick=()=>alert('完了：判断済み '+Object.keys(ans).length+'/30件\n'+items.map((it,j)=>(j+1)+'. '+it[2]+' → '+(ans[j]||'未判断')).join('\n'));
+render();
+</script></body></html>
