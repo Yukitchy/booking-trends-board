@@ -1,0 +1,160 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ElevenLabs → Irodori 置き換え提案｜同じ文章で聞き比べ</title>
+<meta name="description" content="読み物本棚の朗読をElevenLabs（月額）から無料のIrodori-TTS（irodori-cpu）へ移せるか。同じ文章3本で聞き比べと判定。">
+<meta property="og:title" content="ElevenLabs → Irodori 置き換え提案">
+<meta property="og:description" content="読み物本棚の朗読を無料のIrodori-TTSへ。同じ文章3本で聞き比べ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/elevenlabs-irodori/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/elevenlabs-irodori/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+h1{font-size:clamp(28px,5vw,50px);line-height:1.15;font-weight:900;color:#0b2a7a;margin:4px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px;font-size:15px}
+.alert b.r{color:#b91c1c}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:40px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a;white-space:nowrap}
+.ok{color:#15803d;font-weight:900}.ng{color:#b91c1c;font-weight:900}.mid{color:#a16207;font-weight:900}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:22px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.phead{display:flex;align-items:center;gap:14px}
+.phead .num{font:900 50px ui-monospace,monospace;color:#2563eb;line-height:1;flex:none}
+.phead h3{font-size:clamp(19px,3vw,25px);font-weight:900;color:#0b2a7a;line-height:1.25}
+.phead p{font-size:13.5px;color:#5b6b93;line-height:1.45}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 10px}
+.seg button{border:2px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:9px 6px;font:800 13.5px/1.3 inherit;color:#12275e;cursor:pointer}
+.seg button small{display:block;font-weight:700;font-size:11.5px;color:#5b6b93}
+.seg button.on{background:#2563eb;border-color:#2563eb;color:#fff}.seg button.on small{color:#dbe6ff}
+audio{width:100%;margin:4px 0 6px}
+.kara{background:#f4f7ff;border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.95;max-height:260px;overflow-y:auto}
+.kara p{margin:0 0 .5em}.kara span{cursor:pointer;border-radius:4px;transition:background .15s}
+.kara span.cur{background:#ffe45c}
+.note{font-size:13px;color:#5b6b93;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fff;border:1.5px solid #f0e3a8;border-radius:14px;padding:14px 16px;font-size:14.5px}
+.cell h4{font-size:13px;letter-spacing:.06em;color:#8a6d00;margin-bottom:6px}
+.cell ul{padding-left:18px}.cell li{margin:3px 0}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:24px 26px;margin:34px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p,.final li{font-size:15.5px}.final ol{padding-left:22px;margin-top:8px}
+.final b{color:#ffe45c}
+code{font:13px ui-monospace,monospace;background:#eef2ff;border-radius:6px;padding:1px 5px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding:22px 16px 80px}.grid{grid-template-columns:1fr}
+ table{font-size:13px}th,td{padding:9px 10px}td:first-child{white-space:normal;min-width:5.6em;word-break:keep-all}.phead .num{font-size:40px}
+ .stack tr:first-child{display:none}.stack tr{display:block;padding:12px 14px;border-bottom:1px solid #e6edff}.stack tr:last-child{border-bottom:0}
+ .stack td{display:block;border:0;padding:2px 0;min-width:0}.stack td:first-child{font-size:15px;margin-bottom:4px}
+ .stack td:nth-child(2)::before{content:"ElevenLabs：";font-weight:800;color:#5b6b93}.stack td:nth-child(3)::before{content:"Irodori：";font-weight:800;color:#2563eb}}
+</style></head><body>
+<div class="wrap">
+<aside>
+<a href="#verdict">結論</a>
+<a href="#now">今の使い方と費用</a>
+<a href="#s1">01 N5 雨の日のねこ</a>
+<a href="#s2">02 N4 ラーメン屋の前で</a>
+<a href="#s3">03 N1 空き家のメーター</a>
+<a href="#judge">できること比べ</a>
+<a href="#next">次の一手</a>
+<div class="sp"></div>
+</aside>
+<main>
+<h1>ElevenLabs を <span class="hl">Irodori</span> に<br>置き換えられるか</h1>
+<p class="lead">読み物本棚の朗読（文が光るカラオケ表示つき）を、月額のElevenLabsから<b>無料で手元のCPUで動くIrodori-TTS</b>へ移せるか、<b>同じ文章3本</b>を実際に作って比べました。</p>
+
+<div class="alert" id="verdict"><b class="r">結論：技術的には今まで通りのことができます。</b>読み間違いは機械の聞き取りで比べて同等（実際の読み間違いはどちらも0件）、カラオケ表示用の「文ごとの開始・終了秒」も同じ形式で作れました。<b>残る判断は声の好みだけ</b>なので、下の3本を聞いて「A」「B」「今のまま」を選んでください。解約は取り消しにくい操作なので、ユウキの確認が取れるまで実行していません。</div>
+
+<h2 id="now"><span class="bk">＼</span> 今の使い方と費用 <span class="bk">／</span></h2>
+<p class="sub">ElevenLabsを呼んでいるのは1か所だけでした（m2の朗読スクリプト）。</p>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>中身</th></tr>
+<tr><td>用途</td><td>animesenseijp.com の読み物本棚（/library/）の朗読音声。m2 <code>affiliate-kit/factory/seo/library_audio.py</code> が本文を送り、mp3と文ごとの時刻（カラオケ表示用）を保存</td></tr>
+<tr><td>作った量</td><td>83本・計約307分・約99,500字（10/4に70本、11/2に1本、11/6に12本）。声は Shizuka 48本／Otani 35本。11/6以降は新規生成なし</td></tr>
+<tr><td>プラン・月額</td><td>Starter。最後に中身まで見えた領収書は10/1の <b>$6.60（税込・¥1,085）</b>。12/1にも更新の領収書あり（金額は未確認）。次の更新は1/1ごろ</td></tr>
+<tr><td>残り枠</td><td><span class="mid">未確認</span>：保存しているAPIキーに残量を読む権限がなく、取れませんでした。ElevenLabsの画面（Subscription）で見る必要があります</td></tr>
+<tr><td>以前の方針</td><td>「読み物を約100本作ってから解約」（現在83本）。Irodoriに移せば、この縛りなしで今すぐ解約できます</td></tr>
+<tr><td>解約しても残るもの</td><td>作り済みの83本のmp3と時刻ファイルはサイト側にあるので、解約しても消えません</td></tr>
+</table></div>
+
+<h2><span class="bk">＼</span> 同じ文章で聞き比べ <span class="bk">／</span></h2>
+<p class="sub">ボタンで声を切り替え。再生中の文が黄色く光ります（Irodoriの時刻ファイルで光らせています）。文をタップするとそこから再生。3つとも音量は同じ大きさ（−18 LUFS）にそろえました。</p>
+
+<section class="plan" id="s1" data-slug="n5-ame-no-hi-no-neko">
+ <div class="phead"><div class="num">01</div><div><h3>雨の日のねこ（N5）</h3><p>今の声は Shizuka。やさしい文章・約1分</p></div></div>
+</section>
+<section class="plan" id="s2" data-slug="n4-ramen-ya-no-mae-de" data-male="1">
+ <div class="phead"><div class="num">02</div><div><h3>ラーメン屋の前で（N4）</h3><p>今の声は Otani（男性）。数字・会話が多い文章</p></div></div>
+</section>
+<section class="plan" id="s3" data-slug="n1-akiya-no-meter-p1-4">
+ <div class="phead"><div class="num">03</div><div><h3>空き家のメーター（N1・冒頭4段落）</h3><p>今の声は Shizuka。漢字が多く読み間違いが出やすい文章</p></div></div>
+</section>
+
+<h2 id="judge"><span class="bk">＼</span> できること比べ <span class="bk">／</span></h2>
+<div class="tblwrap"><table class="stack">
+<tr><th>確認したこと</th><th>ElevenLabs（今）</th><th>Irodori（irodori-cpu）</th></tr>
+<tr><td>日本語の読み間違い</td><td>3本で0件</td><td><span class="ok">3本で0件</span>（Whisperで聞き取り、かなで照合。残った差は数字の書き方や「家＝いえ／うち」など聞き取り側の揺れだけで、両方に同じく出た）</td></tr>
+<tr><td>カラオケ表示の時刻</td><td>APIが文字ごとの時刻を返す</td><td><span class="ok">同じ形式で作れる</span>（1文ずつ読んでつなぐので、文の開始・終了秒がそのまま出る。サイトの再生画面は無改造で使える形）</td></tr>
+<tr><td>読みの手直し</td><td>読み替え表（今日→きょう等）</td><td><span class="ok">同じ表をそのまま使用</span></td></tr>
+<tr><td>声</td><td>Shizuka／Otani（プロの声優ボイス）</td><td><span class="mid">別の声になる</span>。Shizuka・Otaniは他人の声なのでまねはしない（Irodoriの利用条件でも禁止）。代わりにA（モデルの声）とB（言葉で作った声）を用意</td></tr>
+<tr><td>速さ</td><td>API任せ</td><td><span class="ok">1分の朗読を約30秒で作成</span>（MuseのVM・CPUのみ）。全83本を作り直しても2〜3時間</td></tr>
+<tr><td>費用</td><td>月額（Starterで$6.60〜）</td><td><span class="ok">0円</span>（コードはApache-2.0、モデルはMIT）</td></tr>
+<tr><td>動かせる場所</td><td>どこからでも（API）</td><td><span class="mid">x86のLinuxだけ</span>。MuseのVMでは動くが、m2・mini（Mac）では動かない。VMで作ってm2のサイトへ置く流れに変わる</td></tr>
+<tr><td>長い文章</td><td>1回約400秒で切れるので2分割していた</td><td><span class="ok">1文ずつなので長さの制限なし</span></td></tr>
+</table></div>
+
+<div class="grid">
+ <div class="cell"><h4>いいところ</h4><ul><li>月額がゼロになる。「100本まで作ってから解約」の縛りも不要</li><li>何回作り直しても文字数を気にしなくていい</li><li>声を一度決めたら、全部の本で同じ声に固定できる</li></ul></div>
+ <div class="cell"><h4>気をつける点</h4><ul><li>既存83本と新しい本で声が変わる（そろえたいなら全部作り直す。VMで2〜3時間）</li><li>自然さ・感情の乗り方は聞いて判断が必要（数字では測れない）</li><li>生成はVM側。m2のスクリプトは差し替えではなく、VMの新スクリプトで作ってm2へ送る形</li></ul></div>
+</div>
+
+<div class="final" id="next">
+<h2>次の一手</h2>
+<ol>
+<li>上の3本を聞いて <b>A／B／今のまま</b> を選ぶ（男女で別々でも可）</li>
+<li>A・Bを選んだ場合：ElevenLabsの画面（Subscription）で残り枠と次回更新日を確認 → <b>解約してよいかの確認</b>をもらってから解約手続き（作り済みの音声は残ります）</li>
+<li>新しい本はVMの新スクリプトで生成。既存83本を新しい声へそろえるかも選べます</li>
+</ol>
+</div>
+
+<footer>2026-12-15 検証。irodori-cpu 0.1.7（v5-Small-MF、int8、2スレッド）・Muse VM（AMD EPYC 9D25）。聞き取り照合は mini の Whisper large-v3-turbo。A＝モデルの声（seed 7／8）、B＝言葉で作った声「落ち着いた柔らかい若い女性の声、物語の朗読」「落ち着いた自信のある中年男性の声、物語の朗読」。</footer>
+</main></div>
+<script>
+const VOICES=[["el","ElevenLabs","今の声"],["irodori-a","Irodori A","モデルの声"],["irodori-b","Irodori B","言葉で作った声"]];
+document.querySelectorAll(".plan[data-slug]").forEach(sec=>{
+ const slug=sec.dataset.slug;
+ const seg=document.createElement("div");seg.className="seg";
+ const au=document.createElement("audio");au.controls=true;au.preload="none";
+ const kara=document.createElement("div");kara.className="kara";
+ sec.append(seg,au,kara);
+ let spans=[],sents=[];
+ async function load(v,play){
+  seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  const keep=!au.paused; au.src=`audio/${slug}-${v}.mp3`;
+  const j=await (await fetch(`audio/${slug}-${v}.json`)).json(); sents=j.sentences;
+  kara.innerHTML="";spans=[];let p=-1,para;
+  sents.forEach((s,i)=>{if(s.p!==p){para=document.createElement("p");kara.append(para);p=s.p}
+   const sp=document.createElement("span");sp.textContent=s.text;sp.onclick=()=>{au.currentTime=s.t;au.play()};para.append(sp);spans.push(sp)});
+  if(play||keep)au.play();
+ }
+ VOICES.forEach(([v,n,s])=>{const b=document.createElement("button");b.dataset.v=v;b.innerHTML=`${n}<small>${v==="el"?(sec.dataset.male?"Otani":"Shizuka"):s}</small>`;b.onclick=()=>load(v,true);seg.append(b)});
+ au.addEventListener("timeupdate",()=>{const t=au.currentTime;let k=-1;sents.forEach((s,i)=>{if(t>=s.t-0.05)k=i});
+  spans.forEach((sp,i)=>sp.classList.toggle("cur",i===k&&t<=sents[k].e+0.4))});
+ document.addEventListener("play",e=>{if(e.target!==au)au.pause()},true);
+ load("el",false);
+});
+</script>
+</body></html>
