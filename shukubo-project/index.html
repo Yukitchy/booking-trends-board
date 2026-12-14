@@ -231,12 +231,9 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 <nav class="mrail" aria-label="案の切り替え"><div class="rail"><button type="button" data-plan="plan01"><img src="og-shukubo-project.jpg" alt="">01<br>宿坊ツアーを</button><button type="button" data-plan="plan02"><img src="og-shukubo-project.jpg" alt="">02<br>実家のお寺で</button><button type="button" data-plan="plan03"><img src="og-shukubo-project.jpg" alt="">03<br>OTERA </button><button type="button" data-plan="plan04"><img src="og-shukubo-project.jpg" alt="">04<br>英語ページと</button><button type="button" data-plan="plan05"><img src="og-shukubo-project.jpg" alt="">05<br>予約と案内の</button></div></nav>
 <script>
 const btns=[...document.querySelectorAll('.mrail button')];
-function show(id){document.body.classList.add('rail-on');
-document.querySelectorAll('.plan').forEach(p=>p.classList.toggle('rail-show',p.id===id));
-btns.forEach(b=>b.classList.toggle('on',b.dataset.plan===id));}
-btns.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.plan);
+btns.forEach(b=>b.addEventListener('click',()=>{
+btns.forEach(x=>x.classList.toggle('on',x===b));
 document.getElementById(b.dataset.plan).scrollIntoView({behavior:'smooth',block:'start'});}));
-if(matchMedia('(max-width:820px)').matches) show('plan01');
 document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{
 document.querySelectorAll('.pick').forEach(x=>{x.classList.remove('done');x.textContent=x.textContent.replace(' ✓ 選んだ','');});
 b.classList.add('done');b.textContent+=' ✓ 選んだ';}));
