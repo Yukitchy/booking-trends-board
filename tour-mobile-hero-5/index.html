@@ -1,0 +1,447 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ツアーページ スマホ版 配置5案</title>
+<meta name="description" content="animesenseijp.com/tours/ のスマホ版の一画面目を組み替える5案。写真が上・見出し・説明文・下固定ボタンの今の並びを、もっとイカした形に。">
+<meta property="og:title" content="ツアーページ スマホ版 配置5案">
+<meta property="og:description" content="写真12の全面ヒーロー、見出し先行、横スワイプ、シネマ帯、アプリ風シート。スマホの一画面目を5案で比べる。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tour-mobile-hero-5/og-20261214.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tour-mobile-hero-5/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>旅</text></svg>">
+<style>
+@font-face{font-family:"Lilita One";src:url(fonts/lilita-one-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:400;src:url(fonts/m-plus-rounded-1c-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:800;src:url(fonts/m-plus-rounded-1c-800.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{max-width:100%;overflow-x:clip}
+.kicker{scroll-margin-top:34px}
+#now,#compare{scroll-margin-top:16px}
+.final{scroll-margin-top:16px}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px;white-space:nowrap}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;white-space:nowrap}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0;white-space:normal}.final p{font-size:15.5px;overflow-wrap:anywhere}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+
+/* ───── スマホ画面モック（実物の色とフォント：赤 #DD3328・墨 #171012・Lilita One） ─────
+   1u = 実機390px幅の1px。どの画面幅でもモックの中は同じ比率で縮む */
+.phone{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:40px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.scr{position:relative;aspect-ratio:390/800;border-radius:31px;overflow:hidden;background:#fff;container-type:inline-size;--u:calc(100cqw/390);font-family:"M PLUS Rounded 1c",-apple-system,"Hiragino Maru Gothic ProN",sans-serif;font-weight:800;color:#1A1315;line-height:1.3}
+.scr img{display:block}
+.disp{font-family:"Lilita One","M PLUS Rounded 1c",sans-serif;font-weight:400;letter-spacing:.005em}
+.m-head{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*58);background:#fff;border-bottom:calc(var(--u)*3) solid #171012;display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*18);z-index:5}
+.m-logo{font-size:calc(var(--u)*21);color:#171012;white-space:nowrap}.m-logo b{color:#DD3328;font-weight:400}
+.m-plan{background:#DD3328;color:#fff;border:calc(var(--u)*2.5) solid #171012;border-radius:999px;padding:calc(var(--u)*6) calc(var(--u)*13);font-size:calc(var(--u)*13);box-shadow:calc(var(--u)*3) calc(var(--u)*3) 0 #171012;white-space:nowrap}
+.m-head.dark{background:#171012;border-bottom-color:#171012}.m-head.dark .m-logo{color:#fff}
+.m-head.clear{background:linear-gradient(#0009,#0000);border-bottom:0}.m-head.clear .m-logo{color:#fff}
+.m-stick{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:calc(var(--u)*3) solid #171012;padding:calc(var(--u)*12) calc(var(--u)*16) calc(var(--u)*22);z-index:5}
+.m-btn{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*8);background:#DD3328;color:#fff;border:calc(var(--u)*3) solid #171012;border-radius:999px;height:calc(var(--u)*54);font-size:calc(var(--u)*16.5);box-shadow:calc(var(--u)*4) calc(var(--u)*4) 0 #171012;white-space:nowrap}
+.red{color:#DD3328}
+
+/* 今 */
+.m0 .bg{position:absolute;inset:0;background:#FBF6F5}
+.m0 .ph{position:absolute;left:calc(var(--u)*22);right:calc(var(--u)*24);top:calc(var(--u)*80);aspect-ratio:4/3;transform:rotate(1.5deg);border:calc(var(--u)*4) solid #171012;border-radius:calc(var(--u)*10);box-shadow:calc(var(--u)*9) calc(var(--u)*9) 0 #171012;overflow:hidden}
+.m0 .ph img{width:100%;height:100%;object-fit:cover}
+.m0 .cap{position:absolute;left:calc(var(--u)*16);top:calc(var(--u)*318);background:#DD3328;color:#fff;border:calc(var(--u)*3) solid #171012;border-radius:999px;padding:calc(var(--u)*5) calc(var(--u)*15);font-size:calc(var(--u)*15);transform:rotate(-2deg);box-shadow:calc(var(--u)*3) calc(var(--u)*3) 0 #171012}
+.m0 .tx{position:absolute;left:calc(var(--u)*20);right:calc(var(--u)*20);top:calc(var(--u)*372)}
+.m0 .cr{font-size:calc(var(--u)*13);color:#6C5F61}.m0 .cr u{color:#B31E17}
+.m0 h4{font-size:calc(var(--u)*42);line-height:.98;margin:calc(var(--u)*14) 0 calc(var(--u)*14);color:#171012}
+.m0 p{font-size:calc(var(--u)*15);line-height:1.75;color:#6C5F61;font-weight:400}
+
+/* 1 全面写真12 */
+.m1 .ph{position:absolute;inset:0}
+.m1 .ph img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.m1 .sh{position:absolute;inset:0;background:linear-gradient(180deg,#0000 38%,#000b 70%,#000e 100%)}
+.m1 .chip{position:absolute;left:calc(var(--u)*16);top:calc(var(--u)*74);background:#fffffff0;color:#171012;border:calc(var(--u)*2.5) solid #171012;border-radius:999px;padding:calc(var(--u)*5) calc(var(--u)*12);font-size:calc(var(--u)*13);box-shadow:calc(var(--u)*3) calc(var(--u)*3) 0 #171012}
+.m1 .chip b{color:#DD3328}
+.m1 .tx{position:absolute;left:calc(var(--u)*20);right:calc(var(--u)*20);bottom:calc(var(--u)*112);color:#fff}
+.m1 .ey{font-size:calc(var(--u)*12.5);letter-spacing:.14em;opacity:.92;display:flex;align-items:center;gap:calc(var(--u)*8)}
+.m1 .ey::before{content:"";width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%;background:#DD3328}
+.m1 h4{font-size:calc(var(--u)*50);line-height:.96;margin:calc(var(--u)*10) 0 0;text-shadow:0 calc(var(--u)*3) calc(var(--u)*14) #0008}
+.m1 .band{display:inline-block;margin-top:calc(var(--u)*10);background:#DD3328;border:calc(var(--u)*3) solid #171012;border-radius:calc(var(--u)*10);padding:calc(var(--u)*2) calc(var(--u)*12) calc(var(--u)*4);transform:rotate(-2.5deg);box-shadow:calc(var(--u)*4) calc(var(--u)*4) 0 #171012;font-size:calc(var(--u)*44);line-height:1}
+.m1 p{font-size:calc(var(--u)*14.5);line-height:1.5;margin-top:calc(var(--u)*16);opacity:.95;font-weight:400}
+.m1 .m-stick{background:none;border:0;padding-bottom:calc(var(--u)*26)}
+
+/* 2 見出し先行＋ステッカー写真 */
+.m2 .bg{position:absolute;inset:0;background:#FBF6F5}
+.m2 .tx{position:absolute;left:calc(var(--u)*20);right:calc(var(--u)*16);top:calc(var(--u)*82)}
+.m2 .ey{font-size:calc(var(--u)*12.5);letter-spacing:.14em;color:#B31E17}
+.m2 h4{font-size:calc(var(--u)*62);line-height:.9;margin-top:calc(var(--u)*8);color:#171012}
+.m2 h4 .red{display:block}
+.m2 .ph{position:absolute;left:calc(var(--u)*24);right:calc(var(--u)*24);top:calc(var(--u)*336);aspect-ratio:4/3;transform:rotate(-2deg);border:calc(var(--u)*4) solid #171012;border-radius:calc(var(--u)*14);overflow:hidden;box-shadow:calc(var(--u)*8) calc(var(--u)*8) 0 #DD3328}
+.m2 .ph img{width:100%;height:100%;object-fit:cover}
+.m2 .st1{position:absolute;right:calc(var(--u)*12);top:calc(var(--u)*306);width:calc(var(--u)*96);height:calc(var(--u)*96);border-radius:50%;background:#FFD43B;border:calc(var(--u)*3) solid #171012;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(10deg);box-shadow:calc(var(--u)*3) calc(var(--u)*3) 0 #171012;z-index:2;font-size:calc(var(--u)*11);text-align:center;line-height:1.15}
+.m2 .st1 b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:calc(var(--u)*27);line-height:1}
+.m2 .st2{position:absolute;left:calc(var(--u)*14);top:calc(var(--u)*560);background:#171012;color:#fff;border-radius:calc(var(--u)*8);padding:calc(var(--u)*6) calc(var(--u)*12);font-size:calc(var(--u)*14);transform:rotate(-5deg);z-index:2}
+.m2 .ln{position:absolute;left:calc(var(--u)*20);right:calc(var(--u)*20);top:calc(var(--u)*618);font-size:calc(var(--u)*14.5);line-height:1.5;color:#6C5F61;font-weight:400}
+
+/* 3 横スワイプでツアーを先に選ぶ */
+.m3 .bg{position:absolute;inset:0;background:#fff}
+.m3 .tx{position:absolute;left:calc(var(--u)*20);right:calc(var(--u)*20);top:calc(var(--u)*80)}
+.m3 h4{font-size:calc(var(--u)*38);line-height:.98;color:#171012}
+.m3 .facts{display:flex;gap:calc(var(--u)*6);margin-top:calc(var(--u)*12);flex-wrap:nowrap}
+.m3 .facts span{border:calc(var(--u)*2) solid #171012;border-radius:999px;padding:calc(var(--u)*3) calc(var(--u)*10);font-size:calc(var(--u)*12);white-space:nowrap;background:#fff}
+.m3 .facts b{color:#DD3328}
+.m3 .lbl{position:absolute;left:calc(var(--u)*20);right:calc(var(--u)*20);top:calc(var(--u)*250);display:flex;justify-content:space-between;align-items:baseline;font-size:calc(var(--u)*13);letter-spacing:.12em}
+.m3 .lbl span:last-child{color:#B31E17;letter-spacing:0}
+.m3 .rowc{position:absolute;left:calc(var(--u)*20);top:calc(var(--u)*282);display:flex;gap:calc(var(--u)*14)}
+.m3 .card{width:calc(var(--u)*270);flex:none;background:#fff;border:calc(var(--u)*3) solid #171012;border-radius:calc(var(--u)*18);overflow:hidden;box-shadow:calc(var(--u)*6) calc(var(--u)*6) 0 #171012}
+.m3 .card.hot{box-shadow:calc(var(--u)*6) calc(var(--u)*6) 0 #DD3328}
+.m3 .card .pi{position:relative;aspect-ratio:4/3;border-bottom:calc(var(--u)*3) solid #171012;overflow:hidden}
+.m3 .card .pi img{width:100%;height:100%;object-fit:cover}
+.m3 .flag{position:absolute;left:calc(var(--u)*10);top:calc(var(--u)*10);background:#DD3328;color:#fff;border:calc(var(--u)*2) solid #171012;border-radius:999px;padding:calc(var(--u)*3) calc(var(--u)*10);font-size:calc(var(--u)*11);letter-spacing:.06em}
+.m3 .card .bd{padding:calc(var(--u)*12) calc(var(--u)*14) calc(var(--u)*14)}
+.m3 .card h5{font-size:calc(var(--u)*21);line-height:1.05;color:#171012}
+.m3 .card .pr{font-size:calc(var(--u)*19);color:#B31E17;margin-top:calc(var(--u)*6)}
+.m3 .card .pr small{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:calc(var(--u)*11.5);color:#6C5F61}
+.m3 .card .mt{font-size:calc(var(--u)*12);color:#6C5F61;margin-top:calc(var(--u)*4)}
+.m3 .dots{position:absolute;left:0;right:0;top:calc(var(--u)*652);display:flex;justify-content:center;gap:calc(var(--u)*7)}
+.m3 .dots i{width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:99px;background:#d9cfcd}
+.m3 .dots i.on{width:calc(var(--u)*24);background:#DD3328}
+
+/* 4 シネマ帯（写真12＋黒帯タイトル） */
+.m4 .bg{position:absolute;inset:0;background:#171012}
+.m4 .ph{position:absolute;left:0;right:0;top:calc(var(--u)*58);aspect-ratio:1200/630;overflow:hidden}
+.m4 .ph img{width:100%;height:100%;object-fit:cover}
+.m4 .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(#17101200,#171012)}
+.m4 .tx{position:absolute;left:calc(var(--u)*20);right:calc(var(--u)*20);top:calc(var(--u)*252)}
+.m4 .ep{display:flex;align-items:center;gap:calc(var(--u)*10);color:#fff;font-size:calc(var(--u)*12);letter-spacing:.18em}
+.m4 .ep b{background:#DD3328;border-radius:calc(var(--u)*4);padding:calc(var(--u)*2) calc(var(--u)*8);letter-spacing:.08em;font-weight:800}
+.m4 h4{color:#fff;font-size:calc(var(--u)*47);line-height:.94;margin-top:calc(var(--u)*14)}
+.m4 h4 .red{display:block}
+.m4 .rule{width:calc(var(--u)*64);height:calc(var(--u)*5);background:#DD3328;border-radius:99px;margin-top:calc(var(--u)*18)}
+.m4 p{color:#e9e2e0;font-size:calc(var(--u)*14.5);line-height:1.55;font-weight:400;margin-top:calc(var(--u)*14)}
+.m4 .facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:calc(var(--u)*1.5) solid #ffffff33;padding-top:calc(var(--u)*12);margin-top:calc(var(--u)*20);color:#fff}
+.m4 .facts div{font-size:calc(var(--u)*11);color:#bfb3b1;line-height:1.25}
+.m4 .facts b{display:block;font-family:"Lilita One",sans-serif;font-weight:400;font-size:calc(var(--u)*24);color:#fff}
+.m4 .m-stick{background:#171012;border-top-color:#2a2224}
+.m4 .m-btn{box-shadow:none;border-color:#DD3328}
+
+/* 5 アプリ風シート */
+.m5 .bg{position:absolute;inset:0;background:#fff}
+.m5 .ph{position:absolute;left:0;right:0;top:calc(var(--u)*58);height:calc(var(--u)*330);overflow:hidden}
+.m5 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.m5 .pg{position:absolute;right:calc(var(--u)*14);top:calc(var(--u)*300);background:#0009;color:#fff;border-radius:999px;padding:calc(var(--u)*3) calc(var(--u)*10);font-size:calc(var(--u)*12)}
+.m5 .sheet{position:absolute;left:0;right:0;top:calc(var(--u)*352);bottom:0;background:#fff;border-radius:calc(var(--u)*28) calc(var(--u)*28) 0 0;border-top:calc(var(--u)*3) solid #171012;padding:calc(var(--u)*12) calc(var(--u)*20) 0}
+.m5 .hdl{width:calc(var(--u)*44);height:calc(var(--u)*5);border-radius:99px;background:#d9cfcd;margin:0 auto calc(var(--u)*14)}
+.m5 h4{font-size:calc(var(--u)*38);line-height:.98;color:#171012}
+.m5 .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:calc(var(--u)*16);border:calc(var(--u)*2.5) solid #171012;border-radius:calc(var(--u)*14);overflow:hidden}
+.m5 .stats div{padding:calc(var(--u)*8) calc(var(--u)*4);text-align:center;font-size:calc(var(--u)*11);color:#6C5F61;line-height:1.2}
+.m5 .stats div+div{border-left:calc(var(--u)*2) solid #EBE1DF}
+.m5 .stats b{display:block;font-family:"Lilita One",sans-serif;font-weight:400;font-size:calc(var(--u)*22);color:#171012}
+.m5 .stats div:first-child b{color:#DD3328}
+.m5 p{margin-top:calc(var(--u)*14);font-size:calc(var(--u)*14.5);line-height:1.55;color:#6C5F61;font-weight:400}
+.m5 .m-stick{display:flex;align-items:center;gap:calc(var(--u)*12)}
+.m5 .pr{flex:none;line-height:1.1}
+.m5 .pr small{display:block;font-size:calc(var(--u)*11);color:#6C5F61}
+.m5 .pr b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:calc(var(--u)*25);color:#171012}
+.m5 .m-btn{flex:1;font-size:calc(var(--u)*17)}
+
+.nowbox{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center;margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:20px}
+.nowbox ul{padding-left:20px;font-size:14.5px}.nowbox li{margin:4px 0}
+.nowbox .cap2{font-size:12.5px;color:#5b6b93;text-align:center;margin-top:8px}
+
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px;scroll-margin-top:16px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock,.nowbox{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 20%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+</style></head><body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#now">今の配置</a>
+<a href="#p1">1 全面写真12</a>
+<a href="#p2">2 見出し先行ステッカー</a>
+<a href="#p3">3 横スワイプで選ぶ</a>
+<a href="#p4">4 シネマ帯タイトル</a>
+<a href="#p5">5 アプリ風シート</a>
+<div class="sp"></div>
+<a href="https://animesenseijp.com/tours/" target="_blank" rel="noopener">今のツアーページ ↗</a>
+</aside>
+<main><div class="col">
+<div class="kicker">ツアーページ ＼ スマホ版 ／</div>
+<h1>ツアーページ<span class="hl">スマホ版</span>5案</h1>
+<p class="lead">animesenseijp.com/tours/ をスマホで開いた<b>一画面目の配置</b>を組み替える5案。今は「傾いた写真 → パンくず → 見出し → 長い説明文 → 下固定の予約ボタン」の順で、見出しが画面の下半分に押し出されている。色・フォント・文言は今のサイトのまま、並べ方と写真の使い方だけを変える。</p>
+<div class="alert"><b>前提。</b>各案は実機390px幅の一画面目（スクロール前）を同じ比率で縮めたモック。文言・料金・レビュー数は今のページの実物どおり。写真12は前回のOGP写真ボードのプロ撮影（快晴の中央通り）。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">イカしてる度＝開いた瞬間に「このツアー楽しそう」と思わせる力。予約への近さ＝一画面目で何のページか・いくらか・どこを押すかが分かるか。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:24%"><col style="width:34%"><col style="width:13%"><col style="width:13%"><col style="width:16%"></colgroup>
+<tr><th>案</th><th>一画面目の主役</th><th>イカしてる度</th><th>予約への近さ</th><th>総合</th></tr>
+<tr><td>1 全面写真12<span class="rec">推奨</span></td><td>画面いっぱいの写真12に白抜きの見出し</td><td>96</td><td>88</td><td><b>94</b></td></tr>
+<tr><td>2 見出し先行ステッカー</td><td>特大の見出し、写真はステッカー付きの斜めカード</td><td>88</td><td>80</td><td><b>85</b></td></tr>
+<tr><td>3 横スワイプで選ぶ</td><td>4つのツアーカードを横に流して選ぶ</td><td>80</td><td>92</td><td><b>86</b></td></tr>
+<tr><td>4 シネマ帯タイトル</td><td>横長の写真12と黒帯のアニメ風タイトル</td><td>92</td><td>82</td><td><b>88</b></td></tr>
+<tr><td>5 アプリ風シート</td><td>写真の上に白いシートが重なり、数字3つと料金つき予約バー</td><td>86</td><td>94</td><td><b>90</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア">
+<div class="sb"><span>1 全面写真12</span><span class="tr"><i style="width:94%"></i></span><span class="v">94</span></div>
+<div class="sb"><span>5 アプリ風シート</span><span class="tr"><i style="width:90%"></i></span><span class="v">90</span></div>
+<div class="sb"><span>4 シネマ帯</span><span class="tr"><i style="width:88%"></i></span><span class="v">88</span></div>
+<div class="sb"><span>3 横スワイプ</span><span class="tr"><i style="width:86%"></i></span><span class="v">86</span></div>
+<div class="sb"><span>2 見出し先行</span><span class="tr"><i style="width:85%"></i></span><span class="v">85</span></div>
+</div>
+
+<h2 id="now"><span class="bk">＼</span> 今の配置 <span class="bk">／</span></h2>
+<div class="nowbox">
+<div>
+<div class="phone"><div class="scr m0" data-shot="0">
+<div class="bg"></div>
+<div class="m-head"><span class="m-logo disp"><b>ANIME</b> SENSEI</span><span class="m-plan">Plan my trip</span></div>
+<div class="ph"><img src="img/guests-group.webp" alt="今のヒーロー写真"></div>
+<span class="cap disp">Real guests. Real Akiba.</span>
+<div class="tx"><div class="cr"><u>Home</u> / Tours</div><h4 class="disp">YOUR DAY IN TOKYO, <span class="red">WITH A LOCAL.</span></h4><p>Private, in English, built around the series you love. Pick the day you want and book it in a few clicks…</p></div>
+<div class="m-stick"><div class="m-btn">Book a private tour from ¥45,000 →</div></div>
+</div></div>
+<p class="cap2">今の一画面目（390px幅）</p>
+</div>
+<ul>
+<li>写真が先に来て、見出しが画面の下半分まで押し下げられている</li>
+<li>写真もキャプションも傾いていて、上半分が重たく見える</li>
+<li>説明文が4行あり、レビュー★4.97などの強い数字は画面の外</li>
+<li>下固定ボタンと説明文の間に区切りがなく、全体がのっぺりしている</li>
+</ul>
+</div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>全面写真12<span class="rec">推奨</span></h3><p class="tag">快晴の中央通りで笑う一枚を画面いっぱいに敷く</p></div></div>
+<div class="mock">
+<div class="phone"><div class="scr m1" data-shot="1">
+<div class="ph"><img src="img/photo12.jpg" alt="写真12：快晴の中央通りで笑うゲストとユウキ"></div>
+<div class="sh"></div>
+<div class="m-head clear"><span class="m-logo disp"><b>ANIME</b> SENSEI</span><span class="m-plan">Plan my trip</span></div>
+<div class="chip">★ <b>4.97</b> · 178 Airbnb reviews</div>
+<div class="tx"><div class="ey">PRIVATE · IN ENGLISH</div><h4 class="disp">YOUR DAY<br>IN TOKYO,</h4><div class="band disp">WITH A LOCAL.</div><p>Built around the series you love. Book in a few clicks.</p></div>
+<div class="m-stick"><div class="m-btn">Book a private tour · ¥45,000 →</div></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>写真12を一画面ぜんぶに敷き、ヘッダーは写真の上に透かして重ねる</span></div>
+<div><i>2</i><span>左上に「★4.97・178件」のチップ。最初に信頼の数字が目に入る</span></div>
+<div><i>3</i><span>下に白抜きの大見出し、「WITH A LOCAL.」は赤い札を傾けて貼る</span></div>
+<div><i>4</i><span>予約ボタンは白帯をやめて写真の上に浮かせる。料金入り</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>一番「旅の広告」らしい。開いた瞬間に楽しそうが伝わる</li><li>プロ撮影の快晴写真が主役になり、自撮りより格が上がる</li><li>見出し・数字・料金・ボタンが全部一画面に収まる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>写真12は横長なので縦に切ると左右の2人が少し欠ける。縦長の元写真があれば差し替えたい</li><li>白抜き文字が読めるよう写真の下側に暗いグラデーションが必須</li></ul></div>
+</div>
+<div class="meter">イカしてる度<div class="bar"><i style="width:96%"></i></div>予約への近さ<div class="bar"><i style="width:88%"></i></div></div>
+<button class="pick" data-pick="ツアーページのスマホ版は 1 全面写真12 で作って">1 これにする</button>
+</section>
+
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>見出し先行ステッカー</h3><p class="tag">特大の見出しを先に、写真はステッカーで遊ぶ</p></div></div>
+<div class="mock">
+<div class="phone"><div class="scr m2" data-shot="2">
+<div class="bg"></div>
+<div class="m-head"><span class="m-logo disp"><b>ANIME</b> SENSEI</span><span class="m-plan">Plan my trip</span></div>
+<div class="tx"><div class="ey">4 TOURS · 1 GUIDE</div><h4 class="disp">YOUR DAY IN TOKYO, <span class="red">WITH A LOCAL.</span></h4></div>
+<div class="st1"><b>4.97</b>178 Airbnb<br>reviews</div>
+<div class="ph"><img src="img/guests-group.webp" alt="ゲストとの集合写真"></div>
+<div class="st2">100% PRIVATE</div>
+<p class="ln">Private, in English, built around the series you love.</p>
+<div class="m-stick"><div class="m-btn">Book a private tour from ¥45,000 →</div></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>見出しを一番上に特大で。何のページかが0秒で分かる</span></div>
+<div><i>2</i><span>写真は今の集合写真を逆向きに傾け、影を赤にして見出しの下へ</span></div>
+<div><i>3</i><span>黄色い丸シール「★4.97」と黒い札「100% PRIVATE」を写真の角に貼る</span></div>
+<div><i>4</i><span>説明文は1行に詰め、下固定ボタンは今のまま</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>今の素材と部品のまま並べ替えるだけ。作り直しが一番少ない</li><li>サイトのポップな手描き感がそのまま強くなる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>写真の迫力は案1・案4より弱い</li><li>シールを貼りすぎると子どもっぽくなる。2枚までに留める</li></ul></div>
+</div>
+<div class="meter">イカしてる度<div class="bar"><i style="width:88%"></i></div>予約への近さ<div class="bar"><i style="width:80%"></i></div></div>
+<button class="pick" data-pick="ツアーページのスマホ版は 2 見出し先行ステッカー で作って">2 これにする</button>
+</section>
+
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>横スワイプで選ぶ</h3><p class="tag">一画面目からツアーを指で流して選べる</p></div></div>
+<div class="mock">
+<div class="phone"><div class="scr m3" data-shot="3">
+<div class="bg"></div>
+<div class="m-head"><span class="m-logo disp"><b>ANIME</b> SENSEI</span><span class="m-plan">Plan my trip</span></div>
+<div class="tx"><h4 class="disp">YOUR DAY IN TOKYO, <span class="red">WITH A LOCAL.</span></h4><div class="facts"><span><b>★4.97</b> 178 reviews</span><span><b>100%</b> private</span></div></div>
+<div class="lbl disp"><span>PICK YOUR DAY</span><span>swipe →</span></div>
+<div class="rowc">
+<div class="card hot"><div class="pi"><img src="img/step1-hello.webp" alt=""><span class="flag">BOOK FIRST</span></div><div class="bd"><h5 class="disp">PRIVATE TOKYO TOUR</h5><div class="mt">4 or 6 hours · 1–6 people</div><div class="pr disp"><small>From</small> ¥45,000 <small>per group</small></div></div></div>
+<div class="card"><div class="pi"><img src="img/akiba-street.webp" alt=""><span class="flag">★4.97</span></div><div class="bd"><h5 class="disp">AKIHABARA ANIME TOUR</h5><div class="mt">3–4 hours · private</div><div class="pr disp">¥18,000 <small>per person</small></div></div></div>
+</div>
+<div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+<div class="m-stick"><div class="m-btn">Book a private tour from ¥45,000 →</div></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>見出しは2行に詰め、レビューと100% privateを小さなピルで横一列</span></div>
+<div><i>2</i><span>今は下にある4つのツアーカードを一画面目に上げ、横スワイプにする</span></div>
+<div><i>3</i><span>次のカードが右から少しのぞき、指で流せると分かる</span></div>
+<div><i>4</i><span>カードには名前・時間・料金だけ。詳しい説明はカードを押した先で</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>4商品の料金が一画面目で比べられ、迷子にならない</li><li>アプリのストア画面のような今どきの触り心地</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>大きな写真の迫力はない。旅の気分は案1・案4に負ける</li><li>横スワイプは2枚目以降を見ない人も多い。並び順の責任が重い</li></ul></div>
+</div>
+<div class="meter">イカしてる度<div class="bar"><i style="width:80%"></i></div>予約への近さ<div class="bar"><i style="width:92%"></i></div></div>
+<button class="pick" data-pick="ツアーページのスマホ版は 3 横スワイプで選ぶ で作って">3 これにする</button>
+</section>
+
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>シネマ帯タイトル</h3><p class="tag">横長の写真12にアニメのタイトル画面を合わせる</p></div></div>
+<div class="mock">
+<div class="phone"><div class="scr m4" data-shot="4">
+<div class="bg"></div>
+<div class="m-head dark"><span class="m-logo disp"><b>ANIME</b> SENSEI</span><span class="m-plan">Plan my trip</span></div>
+<div class="ph"><img src="img/photo12.jpg" alt="写真12：快晴の中央通り"></div>
+<div class="tx"><div class="ep"><b>EP.01</b>AKIHABARA, TOKYO</div>
+<h4 class="disp">YOUR DAY IN TOKYO, <span class="red">WITH A LOCAL.</span></h4>
+<div class="rule"></div>
+<p>Private, in English, built around the series you love.</p>
+<div class="facts"><div><b>4.97</b>Airbnb rating</div><div><b>178</b>reviews</div><div><b>100%</b>private</div></div></div>
+<div class="m-stick"><div class="m-btn">Book a private tour from ¥45,000 →</div></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>写真12を横長のまま切らずに上へ。3人全員と青空が入る</span></div>
+<div><i>2</i><span>写真の下端を黒へ溶かし、「EP.01」の赤札からアニメのタイトルのように見出しを出す</span></div>
+<div><i>3</i><span>赤い短い線で区切って説明文1行、その下に数字3つを横一列</span></div>
+<div><i>4</i><span>一画面目だけ黒地。スクロールすると今の明るいカードへ続く</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>写真12を一切切らずに使える。3人の笑顔が全部残る</li><li>「アニメ先生」らしさが一番出る。他のツアーサイトと被らない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>写真が画面の上4分の1なので、案1ほどの迫力はない</li><li>黒地から明るい本文への切り替わりを丁寧に作らないと継ぎはぎに見える</li></ul></div>
+</div>
+<div class="meter">イカしてる度<div class="bar"><i style="width:92%"></i></div>予約への近さ<div class="bar"><i style="width:82%"></i></div></div>
+<button class="pick" data-pick="ツアーページのスマホ版は 4 シネマ帯タイトル で作って">4 これにする</button>
+</section>
+
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>アプリ風シート</h3><p class="tag">写真に白いシートを重ね、料金と予約を分けて見せる</p></div></div>
+<div class="mock">
+<div class="phone"><div class="scr m5" data-shot="5">
+<div class="bg"></div>
+<div class="m-head"><span class="m-logo disp"><b>ANIME</b> SENSEI</span><span class="m-plan">Plan my trip</span></div>
+<div class="ph"><img src="img/guests-group.webp" alt="ゲストとの集合写真"></div>
+<span class="pg">1 / 5</span>
+<div class="sheet"><div class="hdl"></div><h4 class="disp">YOUR DAY IN TOKYO, <span class="red">WITH A LOCAL.</span></h4>
+<div class="stats"><div><b>★4.97</b>Airbnb</div><div><b>178</b>reviews</div><div><b>100%</b>private</div></div>
+<p>Private, in English, built around the series you love.</p></div>
+<div class="m-stick"><div class="pr"><small>From</small><b>¥45,000</b><small>per group</small></div><div class="m-btn">Book a date →</div></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>写真はまっすぐ全幅で上半分に。横に送れる写真スライド（1/5）にもできる</span></div>
+<div><i>2</i><span>写真の下端に角丸の白いシートを重ね、宿予約アプリのような奥行きを出す</span></div>
+<div><i>3</i><span>見出しの下にレビュー・件数・100% privateを3マスの表で</span></div>
+<div><i>4</i><span>下固定は左に料金、右に「Book a date →」と分け、ボタンを短く強くする</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>Airbnbで慣れた形なので、海外ゲストが迷わず予約まで進める</li><li>料金が独立して見えるので、ボタンの文字が短くなり押しやすい</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>見慣れた形のぶん、尖った印象は案1・案4より弱い</li><li>写真スライドにするなら写真を5枚選ぶ手間が増える</li></ul></div>
+</div>
+<div class="meter">イカしてる度<div class="bar"><i style="width:86%"></i></div>予約への近さ<div class="bar"><i style="width:94%"></i></div></div>
+<button class="pick" data-pick="ツアーページのスマホ版は 5 アプリ風シート で作って">5 これにする</button>
+</section>
+
+<div class="final">
+<h2>推奨は案1、予約バーだけ案5を足す</h2>
+<p>入口は案1「全面写真12」。プロ撮影の快晴の中央通りが画面いっぱいになるだけで、今の傾いた自撮り＋長い説明文から一気に旅の広告の顔になる。下固定のボタンは案5の「左に料金・右に短いボタン」に分けると、写真の上でも読みやすく押しやすい。写真を切りたくない・アニメ色を強めたいなら案4。今のページは https://animesenseijp.com/tours/ 。番号を選んでコピーしてチャットに貼ってやぁん。</p>
+</div>
+<footer>ツアーページ スマホ版 配置5案 ／ 2026-12-14 ／ 文言・料金・レビュー数は今の公開ページの実物</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ">
+<button type="button" data-plan="p1" class="on"><img src="img/plan1.jpg" alt=""><span>1全面写真</span></button>
+<button type="button" data-plan="p2"><img src="img/plan2.jpg" alt=""><span>2見出し先</span></button>
+<button type="button" data-plan="p3"><img src="img/plan3.jpg" alt=""><span>3スワイプ</span></button>
+<button type="button" data-plan="p4"><img src="img/plan4.jpg" alt=""><span>4シネマ</span></button>
+<button type="button" data-plan="p5"><img src="img/plan5.jpg" alt=""><span>5シート</span></button>
+</nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
