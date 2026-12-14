@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>俺の玉</title>
 <meta property="og:title" content="俺の玉">
 <meta property="og:description" content="判断待ちを期限順に。何の話か・経緯・実物リンク・選択肢を1枚で。選んでボタンを押せばその場で対応開始。">
@@ -284,6 +285,7 @@ input,textarea,select{font-size:16px!important}
  .bar input{margin-top:0}
 }
 .duecols{margin-left:auto;display:flex;flex:none;white-space:nowrap}.duecols .col{padding:0 12px;text-align:right}.duecols .col+.col{border-left:1.5px solid #dbe4f5;padding-right:0}.duecols .lab{font-size:10px;font-weight:900;letter-spacing:.12em;color:#8a97ab}.duecols .val{font-weight:900;font-size:14.5px;color:#1e3a8a;line-height:1.35}.duecols .val.blue{color:#2563eb}.duecols .sub{font-size:11px;color:#7c8aa0;font-weight:700;line-height:1.35}@media(max-width:720px){.duecols .col{padding:0 8px}.duecols .val{font-size:12.5px}}
+.refresh-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9999;background:#1e3a8a;color:#fff;font-weight:900;font-size:14px;line-height:1;padding:12px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:opacity .5s;white-space:nowrap}.refresh-toast.out{opacity:0}
 </style></head><body>
 <div class="m-top"><img class="m-logo" src="logo-typo4-20261213.png" alt="俺の玉"><div class="m-top-btns"><button class="m-icon m-resume" id="mResumeBtn" type="button" aria-label="再開！！" title="再開！！（止まっている仕事を棚卸しして再開する）"><span class="ico" aria-hidden="true">▶</span></button><button class="m-icon m-refresh" id="mRefreshBtn" type="button" aria-label="最新状態に更新する" title="最新状態に更新する"><span class="ico" aria-hidden="true">↻</span></button></div></div>
 <div class="bar" id="bar"></div>
@@ -666,7 +668,18 @@ const txt=document.getElementById("answerTxt");document.body.classList.add("show
 if(ok){if(label)label.textContent="依頼済み";if(ico){ico.textContent="✓";ico.style.marginLeft="0"};if(txt)txt.textContent="再開！！を受け付けました。棚卸しして止まっているものを動かし、結果はチャットに出します。"}
 else{if(label)label.textContent="届かず…";if(ico){ico.textContent="!";ico.style.marginLeft="0"};if(txt)txt.textContent="受付に届きませんでした。Tailscaleがつながっているか確認して、もう一度押してください。"}
 setTimeout(()=>{btn.disabled=false;if(label)label.textContent="再開！！";if(ico){ico.textContent="▶";ico.style.marginLeft="3px"}document.body.classList.remove("show-answer")},6000)}
-function doRefresh(btn,label){btn.disabled=true;btn.classList.add("loading");if(label)label.textContent="更新中…";const url=new URL(location.href);url.searchParams.set("v",Date.now().toString());location.replace(url.toString())}
+async function doRefresh(btn,label){btn.disabled=true;btn.classList.add("loading");if(label)label.textContent="更新中…";
+const base=location.origin+location.pathname;
+try{sessionStorage.setItem("tama-prev-ids",JSON.stringify(ITEMS.map(i=>i.id)));sessionStorage.setItem("tama-prev-open",JSON.stringify(ITEMS.filter(i=>effLane(i)!=="done").map(i=>i.id)))}catch(e){}
+/* ブラウザとCDNのキャッシュを両方すり抜けて最新HTMLを取り直す。正規URL側のHTTPキャッシュも上書きしておき、ホーム画面から開いた時も古い版が出ないようにする */
+try{await Promise.all([fetch(base,{cache:"reload"}),fetch(base+"?v="+Date.now(),{cache:"no-store"})])}catch(e){}
+location.replace(base+"?v="+Date.now()+location.hash)}
+(function(){const u=new URL(location.href);if(u.searchParams.has("v")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+u.search+u.hash)}
+let prev=null;try{prev=JSON.parse(sessionStorage.getItem("tama-prev-ids")||"null");sessionStorage.removeItem("tama-prev-ids");sessionStorage.removeItem("tama-prev-open")}catch(e){}
+if(!prev)return;const old=new Set(prev);const added=ITEMS.filter(i=>!old.has(i.id));
+const t=document.createElement("div");t.className="refresh-toast";t.setAttribute("role","status");
+t.textContent=added.length?`最新に更新しました・新しい玉 ${added.length}件`:"最新に更新しました・新しい玉はありません";
+document.body.appendChild(t);setTimeout(()=>t.classList.add("out"),3200);setTimeout(()=>t.remove(),3800)})();
 document.getElementById("mResumeBtn").onclick=e=>doResume(e.currentTarget,null);
 document.getElementById("mRefreshBtn").onclick=e=>doRefresh(e.currentTarget,null);
 document.querySelectorAll("[data-bnav]").forEach(b=>b.onclick=()=>{filter=b.dataset.bnav;document.body.classList.add("mode-list");render();window.scrollTo({top:0,behavior:"smooth"})});
