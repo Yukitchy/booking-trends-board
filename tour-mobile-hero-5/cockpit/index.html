@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<!--
+  ヒーロー写真 編集コックピット（2026-12-14）
+  ・案1「全面写真12」の一画面目を実寸で再現し、写真の拡大率と左右・上下の位置をスマホで動かして見られる道具
+  ・数値は object-position（左右%・上下%）と scale（拡大倍率）。transform-origin を同じ%にすると
+    「拡大した写真をその位置に寄せる」と数学的に一致するので、出てきた数値をそのまま本番CSSに入れられる
+  ・設定はこの端末に保存し、URLの末尾（#m=…&d=…）にも入るので、そのURLを送れば同じ見え方を再現できる
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../plan1/favicon.svg" type="image/svg+xml">
+<title>ヒーロー写真 編集コックピット | ツアーページ案1</title>
+<meta property="og:title" content="ヒーロー写真 編集コックピット">
+<meta property="og:description" content="ツアーページ案1の一画面目の写真を、拡大・左右・上下で動かして見え方を決める道具。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tour-mobile-hero-5/cockpit/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tour-mobile-hero-5/og-20261214.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121012">
+<style>
+@font-face{font-family:"Lilita One";src:url(../plan1/fonts/lilita-one-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:400;src:url(../plan1/fonts/m-plus-rounded-1c-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:700 800;src:url(../plan1/fonts/m-plus-rounded-1c-800.woff2) format("woff2");font-display:swap}
+:root{
+  --ac:#DD3328;--ink:#171012;
+  --disp:"Lilita One","M PLUS Rounded 1c",-apple-system,sans-serif;
+  --maru:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",-apple-system,"Hiragino Sans",sans-serif;
+  --ui:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+  --bg:#121012;--panel:#1c191b;--line:#ffffff1a;--mut:#ffffff8c;--y:#ffe45c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:#fff;font-family:var(--ui);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.app{display:flex;flex-direction:column;min-height:100svh}
+
+/* 上の帯 */
+.top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.top h1{margin:0;white-space:nowrap;font-size:15px;font-weight:800;letter-spacing:.02em;line-height:1.2;flex:1}
+.top h1 small{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:0}
+.top a{font-size:12px;font-weight:700;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 11px;white-space:nowrap}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#ffffff12;border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:700;color:var(--mut);line-height:1.1;white-space:nowrap;cursor:pointer}
+.seg button.on{background:#fff;color:#121012}
+
+/* 写真の舞台 */
+.stage{position:relative;flex:none;height:56svh;min-height:330px;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#2a2427,#121012 70%)}
+.scaler{position:absolute;left:50%;top:calc(50% + 12px);width:0;height:0}
+.frame{position:absolute;left:0;top:0;overflow:hidden;background:#171012;border-radius:34px;box-shadow:0 0 0 2px #ffffff2e,0 30px 80px -20px #000;container-type:size;cursor:grab;user-select:none;-webkit-user-select:none;transform-origin:0 0}
+.frame.pc{border-radius:12px}
+.frame.drag{cursor:grabbing}
+.frame img.bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.hint{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:11.5px;font-weight:700;color:#fffc;background:#000a;border-radius:999px;padding:6px 12px;pointer-events:none;white-space:nowrap;transition:opacity .4s;z-index:3}
+.hint.off{opacity:0}
+/* zoomtag removed */.zoomtag-x{position:absolute;right:12px;top:10px;font:800 12px/1 var(--ui);background:var(--y);color:#121012;border-radius:999px;padding:6px 9px;pointer-events:none;font-variant-numeric:tabular-nums;z-index:3}
+
+/* ガイド線（3分割） */
+.grid3{position:absolute;inset:0;pointer-events:none;z-index:6;display:none;
+  background:linear-gradient(90deg,transparent calc(33.333% - 1px),#fff9 calc(33.333% - 1px),#fff9 calc(33.333% + 1px),transparent calc(33.333% + 1px),transparent calc(66.666% - 1px),#fff9 calc(66.666% - 1px),#fff9 calc(66.666% + 1px),transparent calc(66.666% + 1px)),
+  linear-gradient(180deg,transparent calc(33.333% - 1px),#fff9 calc(33.333% - 1px),#fff9 calc(33.333% + 1px),transparent calc(33.333% + 1px),transparent calc(66.666% - 1px),#fff9 calc(66.666% - 1px),#fff9 calc(66.666% + 1px),transparent calc(66.666% + 1px))}
+.show-grid .grid3{display:block}
+
+/* ── 本番ヒーローの再現 ── vw を枠の幅（cqw）に置き換えただけ */
+.ov{position:absolute;inset:0;pointer-events:none;font-family:var(--maru);color:#fff;line-height:1.8}
+.hide-ov .ov{display:none}
+.ov .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0000 36%,#000b 66%,#000e 100%)}
+.ov .hd{position:absolute;left:0;right:0;top:0;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:linear-gradient(#000a,#0000)}
+.ov .logo{font-family:var(--disp);font-size:22px;letter-spacing:.04em;color:#ff6a5e;line-height:1}
+.ov .logo span{color:#fff}
+.ov .plan{font-weight:800;font-size:13px;background:var(--ac);border:2.5px solid var(--ink);border-radius:999px;padding:7px 14px;line-height:1;box-shadow:2px 2px 0 var(--ink)}
+.ov .chip{position:absolute;left:16px;top:76px;display:inline-flex;align-items:center;gap:5px;background:#fffffff2;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:5px 13px;font-weight:800;font-size:13px;line-height:1.3;box-shadow:3px 3px 0 var(--ink)}
+.ov .chip b{color:var(--ac)}
+.ov .tx{position:absolute;left:20px;right:20px;bottom:104px}
+.ov .ey{display:flex;align-items:center;gap:8px;margin:0;font-weight:800;font-size:12.5px;letter-spacing:.14em;opacity:.92;line-height:1}
+.ov .ey::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.ov h2{font-family:var(--disp);font-weight:400;font-size:clamp(46px,12.8cqw,84px);line-height:.96;margin:12px 0 0;text-shadow:0 3px 14px #0008;letter-spacing:.01em}
+.ov .band{display:inline-block;margin-top:12px;background:var(--ac);color:#fff;border:3px solid var(--ink);border-radius:10px;padding:4px 12px;transform:rotate(-2.5deg);transform-origin:left center;box-shadow:4px 4px 0 var(--ink);font-size:.88em;line-height:1;text-shadow:none;white-space:nowrap}
+.ov .lead{margin:16px 0 0;font-size:14.5px;line-height:1.5;opacity:.95;max-width:36ch}
+.ov .stick{position:absolute;left:16px;right:16px;bottom:22px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--ac);border:3px solid var(--ink);border-radius:999px;padding:14px 10px;font-weight:800;font-size:16px;line-height:1;box-shadow:4px 4px 0 var(--ink)}
+.ov .stick b{font-family:var(--disp);font-weight:400;font-size:18px}
+.ov .pcbtns{display:none}
+/* PC版の重ね（本番 @media(min-width:860px) と同じ） */
+.frame.pc .ov .shade{background:linear-gradient(270deg,#000d 0%,#0009 34%,#0000 58%),linear-gradient(180deg,#0000 60%,#0006 100%)}
+.frame.pc .ov .hd{padding:0 max(20px,calc((100cqw - 1060px)/2 + 20px))}
+.frame.pc .ov .chip{left:auto;right:max(20px,calc((100cqw - 1060px)/2 + 20px));top:92px}
+.frame.pc .ov .tx{left:auto;right:max(20px,calc((100cqw - 1060px)/2 + 20px));bottom:64px;width:430px}
+.frame.pc .ov h2{font-size:60px}
+.frame.pc .ov .stick{display:none}
+.frame.pc .ov .pcbtns{display:flex;gap:12px;margin-top:24px}
+.frame.pc .ov .pcbtns span{font-weight:800;font-size:16px;padding:14px 26px;border-radius:999px;border:3px solid var(--ink);background:var(--ac);line-height:1;box-shadow:4px 4px 0 var(--ink)}
+.frame.pc .ov .pcbtns span+span{background:#fff;color:var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.25)}
+
+/* 操作盤 */
+.panel{flex:1;background:var(--panel);border-radius:22px 22px 0 0;margin-top:-14px;position:relative;z-index:2;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.read div{background:#ffffff0d;border-radius:12px;padding:10px 8px 10px;text-align:center}
+.read small{display:block;font-size:11px;font-weight:700;color:var(--mut);line-height:1}
+.read b{display:block;margin-top:7px;font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.read b i{font-style:normal;font-size:12px;font-weight:700;color:var(--mut);margin-left:2px}
+.ctl{display:grid;grid-template-columns:58px 36px 1fr 36px;align-items:center;gap:8px;margin-top:14px}
+.ctl label{font-size:13px;font-weight:800;line-height:1.2}
+.ctl label small{display:block;font-size:10px;font-weight:600;color:var(--mut);margin-top:2px}
+.ctl button{width:36px;height:36px;border-radius:10px;border:0;background:#ffffff14;font-size:18px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;touch-action:manipulation}
+.ctl button:active{background:#ffffff30}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--y) var(--p,50%),#ffffff26 var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--y) var(--p,50%),#ffffff26 var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0008}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0008}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tg{border:1px solid var(--line);background:none;border-radius:999px;padding:9px 13px;font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer;line-height:1}
+.tg.on{background:#ffffff1f;color:#fff;border-color:#ffffff40}
+.devs{display:grid;margin-top:12px;width:100%}
+.devs button{font-size:11.5px;padding:8px 2px}
+.out{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.out h3{margin:0 0 8px;font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.04em}
+.out pre{margin:0;padding:12px;background:#0006;border-radius:12px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-all;color:#f4efe6}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.acts button{height:46px;border-radius:12px;border:0;font-size:14px;font-weight:800;cursor:pointer}
+.acts .cp{background:var(--y);color:#121012}
+.acts .rs{background:#ffffff14}
+.note{margin:12px 0 0;font-size:11.5px;line-height:1.65;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#fff;color:#121012;font-size:13px;font-weight:800;border-radius:999px;padding:10px 16px;transition:all .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(min-width:900px){
+  .app{display:grid;grid-template-columns:1fr 380px;grid-template-rows:auto 1fr;height:100vh}
+  .top{grid-column:1/-1}
+  .stage{height:auto;min-height:0}
+  .scaler{top:50%}
+  .panel{margin:0;border-radius:0;overflow:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>ヒーロー写真コックピット<small>ツアーページ案1・一画面目</small></h1>
+    <div class="seg" id="mode"><button data-m="m" class="on">スマホ</button><button data-m="d">PC</button></div>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="scaler">
+      <div class="frame" id="frame">
+        <img class="bg" id="img" alt="" draggable="false">
+        <div class="ov">
+          <div class="shade"></div>
+          <div class="hd"><span class="logo">ANIME <span>SENSEI</span></span><span class="plan">Plan my trip</span></div>
+          <span class="chip">&#9733; <b>4.97</b> &middot; 178 Airbnb reviews</span>
+          <div class="tx">
+            <p class="ey">PRIVATE &middot; IN ENGLISH</p>
+            <h2>YOUR DAY<br>IN TOKYO,<br><span class="band">WITH A LOCAL.</span></h2>
+            <p class="lead">Built around the series you love. Book in a few clicks.</p>
+            <div class="pcbtns"><span>Book a private tour &rarr;</span><span>See all four</span></div>
+          </div>
+          <div class="stick">Book a private tour &middot; <b>&yen;45,000</b> &rarr;</div>
+        </div>
+        <div class="grid3"></div>
+      </div>
+    </div>
+    <span class="hint" id="hint">写真をドラッグで移動・2本指でズーム</span>
+  </div>
+
+  <section class="panel">
+    <div class="read">
+      <div><small>拡大率</small><b id="vz">1.00<i>倍</i></b></div>
+      <div><small>左右</small><b id="vx">50<i>%</i></b></div>
+      <div><small>上下</small><b id="vy">40<i>%</i></b></div>
+    </div>
+
+    <div class="ctl"><label>拡大<small>1〜3倍</small></label><button data-k="z" data-d="-0.01" aria-label="縮小">−</button><input type="range" id="rz" min="1" max="3" step="0.01"><button data-k="z" data-d="0.01" aria-label="拡大">＋</button></div>
+    <div class="ctl"><label>左右<small>0左 / 100右</small></label><button data-k="x" data-d="-1" aria-label="左へ">−</button><input type="range" id="rx" min="0" max="100" step="1"><button data-k="x" data-d="1" aria-label="右へ">＋</button></div>
+    <div class="ctl"><label>上下<small>0上 / 100下</small></label><button data-k="y" data-d="-1" aria-label="上へ">−</button><input type="range" id="ry" min="0" max="100" step="1"><button data-k="y" data-d="1" aria-label="下へ">＋</button></div>
+
+    <div class="opts">
+      <button class="tg on" id="tov">文字を重ねる</button>
+      <button class="tg" id="tgr">3分割ガイド</button>
+    </div>
+    <div class="seg devs" id="devs"></div>
+
+    <div class="out">
+      <h3>結果（スマホ・PC 両方）</h3>
+      <pre id="code"></pre>
+      <div class="acts"><button class="cp" id="copy">数値とURLをコピー</button><button class="rs" id="reset">今の本番値に戻す</button></div>
+      <p class="note"><a href="../plan1/" style="color:#fff;font-weight:800">案1の触れるページを開く →</a><br>左右・上下の％は「写真のどの辺を見せるか」（0＝左端／上端、100＝右端／下端）。拡大1.00倍のときは写真の縦横比の関係で片方向にしか動かない（スマホは左右、PCは上下が効く）。拡大すると両方向に動かせる。設定はこの端末に自動保存され、URLの末尾にも入る。</p>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast">コピーした</div>
+
+<script>
+(function(){
+  // 本番（案1）の現在値。写真ファイルと枠の寸法も本番と同じ
+  var DEF={m:{z:1,x:50,y:40},d:{z:1,x:50,y:45}};
+  var IMG={m:{src:'../plan1/img/hero-m-20261214.jpg',w:1140,h:1959},d:{src:'../plan1/img/hero-d-20261214.jpg',w:2000,h:1333}};
+  var DEVS={m:[['SE',375,667],['iPhone 15',393,852],['Pro Max',430,932]],d:[['ノート',1280,720],['大画面',1440,820],['iPad横',1024,700]]};
+  var st={mode:'m',dev:{m:1,d:0},v:JSON.parse(JSON.stringify(DEF)),ov:true,grid:false};
+  try{var sv=JSON.parse(localStorage.getItem('heroCockpit')||'null');if(sv&&sv.v&&sv.v.m&&sv.v.d)st=Object.assign(st,sv)}catch(e){}
+  // URLの #m=倍率,左右,上下&d=… が来たらそれを優先（送ってもらったURLで同じ見え方を再現）
+  location.hash.slice(1).split('&').forEach(function(kv){var p=kv.split('=');if(p[0]==='mode'&&(p[1]==='m'||p[1]==='d'))st.mode=p[1];if((p[0]==='m'||p[0]==='d')&&p[1]){var a=p[1].split(',').map(Number);if(a.length===3&&a.every(isFinite))st.v[p[0]]={z:a[0],x:a[1],y:a[2]}}});
+
+  var $=function(id){return document.getElementById(id)};
+  var stage=$('stage'),frame=$('frame'),img=$('img');
+  var rz=$('rz'),rx=$('rx'),ry=$('ry'),scale=1;
+  function cur(){return st.v[st.mode]}
+  function dev(){return DEVS[st.mode][st.dev[st.mode]]}
+  function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+  function r2(v){return Math.round(v*100)/100}
+
+  function layout(){
+    var d=dev(),W=d[1],H=d[2];
+    frame.style.width=W+'px';frame.style.height=H+'px';
+    frame.classList.toggle('pc',st.mode==='d');
+    var sw=stage.clientWidth-28,sh=stage.clientHeight-(innerWidth<900?62:28);
+    scale=Math.min(sw/W,sh/H,1);
+    frame.style.transform='scale('+scale+') translate(-50%,-50%)';
+  }
+  function paint(){
+    var v=cur();
+    img.style.objectPosition=v.x+'% '+v.y+'%';
+    img.style.transformOrigin=v.x+'% '+v.y+'%';
+    img.style.transform='scale('+v.z+')';
+    rz.value=v.z;rx.value=v.x;ry.value=v.y;
+    [rz,rx,ry].forEach(function(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')});
+    $('vz').innerHTML=v.z.toFixed(2)+'<i>倍</i>';$('vx').innerHTML=Math.round(v.x)+'<i>%</i>';$('vy').innerHTML=Math.round(v.y)+'<i>%</i>';
+    stage.classList.toggle('hide-ov',!st.ov);
+    stage.classList.toggle('show-grid',st.grid);
+    $('tov').classList.toggle('on',st.ov);$('tgr').classList.toggle('on',st.grid);
+    document.querySelectorAll('#mode button').forEach(function(b){b.classList.toggle('on',b.dataset.m===st.mode)});
+    document.querySelectorAll('#devs button').forEach(function(b,i){b.classList.toggle('on',i===st.dev[st.mode])});
+    $('code').textContent=snippet();
+    history.replaceState(null,'','#m='+tri(st.v.m)+'&d='+tri(st.v.d)+'&mode='+st.mode);
+    try{localStorage.setItem('heroCockpit',JSON.stringify(st))}catch(e){}
+  }
+  function tri(v){return r2(v.z)+','+Math.round(v.x)+','+Math.round(v.y)}
+  function line(v){var p=Math.round(v.x)+'% '+Math.round(v.y)+'%';return 'object-position:'+p+';transform-origin:'+p+';--z:'+r2(v.z)}
+  function snippet(){
+    var m=st.v.m,d=st.v.d;
+    return 'スマホ：拡大 '+m.z.toFixed(2)+'倍・左右 '+Math.round(m.x)+'%・上下 '+Math.round(m.y)+'%\n'+
+           'PC　　：拡大 '+d.z.toFixed(2)+'倍・左右 '+Math.round(d.x)+'%・上下 '+Math.round(d.y)+'%\n\n'+
+           '/* 本番CSS（案1 .fh .bgimg） */\n'+
+           '.fh .bgimg{'+line(m)+'}\n'+
+           '@media(min-width:860px){.fh .bgimg{'+line(d)+'}}\n'+
+           '@keyframes fhzoom{from{transform:scale(calc(var(--z)*1.06))}to{transform:scale(var(--z))}}';
+  }
+  function setV(k,val){
+    var v=cur();
+    if(k==='z')v.z=r2(clamp(val,1,3));else v[k]=clamp(Math.round(val*10)/10,0,100);
+    paint();
+  }
+  // 写真の「はみ出し量」（枠px）。拡大z・位置p%のとき写真の左端 = p×(枠幅 − z×覆い幅) なので、ドラッグ量をそのまま%に直せる
+  function over(){
+    var d=dev(),W=d[1],H=d[2],im=IMG[st.mode],c=Math.max(W/im.w,H/im.h),z=cur().z;
+    return {x:z*im.w*c-W,y:z*im.h*c-H};
+  }
+
+  // ドラッグ（1本指）と ピンチ（2本指）
+  var pts={},pinch=null;
+  frame.addEventListener('pointerdown',function(e){frame.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};frame.classList.add('drag');$('hint').classList.add('off');begin()});
+  frame.addEventListener('pointermove',function(e){
+    if(!pts[e.pointerId])return;
+    var prev=pts[e.pointerId];pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(pts);
+    if(ids.length===1){
+      var o=over(),v=cur(),dx=(e.clientX-prev.x)/scale,dy=(e.clientY-prev.y)/scale;
+      if(o.x>0.5)v.x=clamp(v.x-dx/o.x*100,0,100);
+      if(o.y>0.5)v.y=clamp(v.y-dy/o.y*100,0,100);
+      v.x=Math.round(v.x*10)/10;v.y=Math.round(v.y*10)/10;paint();
+    }else if(ids.length===2&&pinch){
+      var a=pts[ids[0]],b=pts[ids[1]];
+      setV('z',pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d);
+    }
+  });
+  function begin(){var ids=Object.keys(pts);if(ids.length===2){var a=pts[ids[0]],b=pts[ids[1]];pinch={d:Math.max(20,Math.hypot(a.x-b.x,a.y-b.y)),z:cur().z}}else pinch=null}
+  function end(e){delete pts[e.pointerId];if(!Object.keys(pts).length)frame.classList.remove('drag');begin()}
+  frame.addEventListener('pointerup',end);frame.addEventListener('pointercancel',end);
+  stage.addEventListener('wheel',function(e){e.preventDefault();setV('z',cur().z*(e.deltaY<0?1.03:1/1.03))},{passive:false});
+  // iOS Safari のページ拡大を舞台の上だけ止める
+  ['gesturestart','gesturechange'].forEach(function(t){stage.addEventListener(t,function(e){e.preventDefault()})});
+
+  rz.addEventListener('input',function(){setV('z',+rz.value)});
+  rx.addEventListener('input',function(){setV('x',+rx.value)});
+  ry.addEventListener('input',function(){setV('y',+ry.value)});
+  // ± は1回押しで1目盛り、押しっぱなしで連続
+  document.querySelectorAll('.ctl button').forEach(function(b){
+    var t1,t2;
+    function step(){var k=b.dataset.k;setV(k,cur()[k]+(+b.dataset.d))}
+    function stop(){clearTimeout(t1);clearInterval(t2)}
+    b.addEventListener('pointerdown',function(e){e.preventDefault();step();t1=setTimeout(function(){t2=setInterval(step,50)},350)});
+    ['pointerup','pointerleave','pointercancel'].forEach(function(t){b.addEventListener(t,stop)});
+  });
+  document.querySelectorAll('#mode button').forEach(function(b){b.addEventListener('click',function(){st.mode=b.dataset.m;load()})});
+  $('tov').onclick=function(){st.ov=!st.ov;paint()};
+  $('tgr').onclick=function(){st.grid=!st.grid;paint()};
+  $('reset').onclick=function(){st.v[st.mode]=JSON.parse(JSON.stringify(DEF[st.mode]));paint();toast((st.mode==='m'?'スマホ':'PC')+'を本番値に戻した')};
+  $('copy').onclick=function(){
+    var t=snippet()+'\n\n'+location.href;
+    function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('数値とURLをコピーした')}catch(e){}ta.remove()}
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('数値とURLをコピーした')},fb);else fb();
+  };
+  function toast(s){var t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},1600)}
+  function devButtons(){
+    var box=$('devs');box.innerHTML='';
+    DEVS[st.mode].forEach(function(d,i){var b=document.createElement('button');b.textContent=d[0]+' '+d[1]+'×'+d[2];b.onclick=function(){st.dev[st.mode]=i;layout();paint()};box.appendChild(b)});
+  }
+  function load(){img.src=IMG[st.mode].src;devButtons();layout();paint()}
+  addEventListener('resize',layout);
+  load();
+})();
+</script>
+</body>
+</html>
