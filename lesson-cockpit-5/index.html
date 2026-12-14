@@ -9,10 +9,11 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>授</text></svg>">
 <style>
 *{box-sizing:border-box;margin:0}
-html,body{max-width:100%;overflow-x:hidden}
-/* スクロール吸着 案1「きっちり吸着」（2026-12-14ユウキ選択・標準） */
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
-.kicker,#compare,.plan,.final{scroll-snap-align:start;scroll-snap-stop:always}
+html,body{max-width:100%;overflow-x:clip}
+/* スクロール吸着 案1「きっちり吸着」（2026-12-14ユウキ選択・標準）
+   案カードが画面より大きいためCSSのscroll-snapだけでは吸着しない（実測済み）。
+   吸着は末尾スクリプトのマグネット方式で行う。 */
+html{scroll-behavior:smooth}
 .kicker{scroll-margin-top:34px}
 #compare{scroll-margin-top:16px}
 .final{scroll-margin-top:16px}
@@ -357,6 +358,80 @@ const planObserver=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
 },{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+/* きっちり吸着マグネット: スクロールが止まったとき、案の頭が近ければ吸い付く */
+(function(){
+  let timer=null,animating=false,lastY=scrollY,dir=0;
+  let gestureStartY=null,releaseVel=0,touchPts=[],touching=false,yAtTouchEnd=null;
+  function targets(){
+    const els=[document.querySelector('.kicker'),document.getElementById('compare'),...document.querySelectorAll('.plan'),document.querySelector('.final')];
+    return els.filter(Boolean).map(el=>{
+      const m=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
+      return Math.max(0,Math.round(el.getBoundingClientRect().top+scrollY-m));
+    });
+  }
+  function snap(){
+    if(animating)return;
+    const y=scrollY,vh=innerHeight,reach=vh*0.45;
+    /* 勢いよく弾いたら、次（前）の案の頭まで一気に吸い付く。1回の弾きで1案だけ進む */
+    if((releaseVel>0.7||(yAtTouchEnd!==null&&Math.abs(y-yAtTouchEnd)>180))&&gestureStartY!==null&&Math.abs(y-gestureStartY)>120){
+      const ts=targets();
+      const dest=dir>0?ts.find(t=>t>gestureStartY+40):[...ts].reverse().find(t=>t<gestureStartY-40);
+      releaseVel=0;gestureStartY=null;
+      if(dest!==undefined&&Math.abs(dest-y)>=8){
+        animating=true;scrollTo({top:dest,behavior:'smooth'});
+        setTimeout(()=>{animating=false;},650);
+      }
+      return;
+    }
+    releaseVel=0;gestureStartY=null;
+    let best=null,bestD=1e9;
+    for(const t of targets()){
+      const d=t-y;
+      if(Math.abs(d)<8)return; /* 既に頭にいる */
+      /* 進んだ向きの頭を少し優先する */
+      const score=Math.abs(d)-((dir>0&&d>0)||(dir<0&&d<0)?vh*0.08:0);
+      if(score<bestD){bestD=score;best=t;}
+    }
+    if(best!==null&&Math.abs(best-y)<=reach){
+      animating=true;
+      scrollTo({top:best,behavior:'smooth'});
+      setTimeout(()=>{animating=false;},650);
+    }
+  }
+  function scheduleSnap(){
+    clearTimeout(timer);
+    const y0=scrollY;
+    timer=setTimeout(()=>{
+      if(touching||animating)return;
+      if(Math.abs(scrollY-y0)>2){scheduleSnap();return;} /* まだ動いている */
+      snap();
+    },130);
+  }
+  addEventListener('scroll',()=>{
+    dir=Math.sign(scrollY-lastY)||dir;lastY=scrollY;
+    if(animating||touching)return;
+    scheduleSnap();
+  },{passive:true});
+  addEventListener('scrollend',()=>{if(!animating&&!touching)scheduleSnap();});
+  /* 指が触れたら吸着アニメーションを止める */
+  addEventListener('touchstart',event=>{
+    if(animating){animating=false;scrollTo({top:scrollY,behavior:'instant'});}
+    clearTimeout(timer);touching=true;gestureStartY=scrollY;releaseVel=0;touchPts=[{y:event.touches[0].clientY,t:performance.now()}];
+  },{passive:true});
+  addEventListener('touchmove',event=>{
+    touchPts.push({y:event.touches[0].clientY,t:performance.now()});
+    if(touchPts.length>20)touchPts.shift();
+  },{passive:true});
+  addEventListener('touchend',()=>{
+    touching=false;yAtTouchEnd=scrollY;
+    const now=performance.now(),pts=touchPts.filter(p=>now-p.t<120);
+    if(pts.length>1){
+      const a=pts[0],b=pts[pts.length-1];
+      if(b.t>a.t)releaseVel=Math.abs(b.y-a.y)/(b.t-a.t);
+    }
+    scheduleSnap();
+  },{passive:true});
+})();
 document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
   const t=b.dataset.pick;
   try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
