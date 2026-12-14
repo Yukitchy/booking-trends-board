@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宿坊プロジェクト</title>
+<meta name="description" content="お寺と宿坊を海外の人に届けるための、登場人物と流れと、できそうなこと5案をまとめたページです。">
+<meta property="og:title" content="宿坊プロジェクト">
+<meta property="og:description" content="野田さんのお寺、OTERA STAY、ユウキのガイドと発信。噛み合うところと次の一手をまとめたページです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shukubo-project/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shukubo-project/og-shukubo-project.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ffe45c'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' font-weight='900' fill='%230b2a7a'%3E宿%3C/text%3E%3C/svg%3E">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.person{background:#fff;border:2px solid #dbe6ff;border-radius:18px;padding:18px;box-shadow:0 6px 0 #eaf0ff}
+.person .role{display:inline-block;background:#ffe45c;color:#12275e;font-weight:900;font-size:12px;border-radius:999px;padding:3px 11px}
+.person h3{font-size:20px;font-weight:900;color:#0b2a7a;margin:9px 0 4px}
+.person p{font-size:14px;color:#3c4a73}
+.person a{font-weight:800;color:#2563eb}
+.timeline{margin:16px 0;display:grid;gap:10px}
+.step{background:#fff;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 16px;font-size:14.5px;display:flex;gap:12px;align-items:flex-start}
+.step i{flex:none;width:26px;height:26px;border-radius:50%;background:#2563eb;color:#fff;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:1px}
+.check{background:#fff;border:2px solid #dbe6ff;border-radius:18px;padding:18px 20px;margin:16px 0}
+.check ul{padding-left:20px;font-size:15px}
+.check li{padding:3px 0}
+</style></head>
+<body><div class="wrap">
+<aside>
+<a href="#plans">まず比べる</a>
+<a href="#people">登場人物</a>
+<a href="#flow">流れの整理</a>
+<a href="#next">次の一手</a>
+<div class="sp"></div>
+<a href="https://oterastay.com">OTERA STAY ↗</a>
+</aside>
+<main>
+<p class="kicker">お寺 ＼ 宿坊 ＼ 海外の人へ</p>
+<h1><span class="hl">宿坊</span>プロジェクト</h1>
+<p class="lead">実家がお寺の野田さんが、外国人向けの宿坊ツアーを考えている。そこへユウキのガイドと発信の力と、宿坊をまとめて発信しているOTERA STAYが合流したら何ができるか。<b>噛み合うところと、できそうなこと5案</b>をまとめたページやぁん。</p>
+<div class="stats">
+<div class="stat">登場人物 <b>4人</b></div>
+<div class="stat">できそうなこと <b>5案</b></div>
+<div class="stat">OTERA STAYの宿坊 <b>10か所</b></div>
+<div class="stat">次の一手 <b>3人で話す</b></div>
+</div>
+<div class="alert"><b>先に決めること。</b> 野田さんのお寺で何ができて、何ができないか。ここが分かると、5案のどれから始めるか決められるやぁん。</div>
+
+<h2 id="people"><span class="bk">＼</span> 登場人物 <span class="bk">／</span></h2>
+<p class="sub">誰が何を持っているか。</p>
+<div class="people">
+<div class="person"><span class="role">紹介した人</span><h3>ヨシくん</h3><p>Yoshihito Koyamaさん。野田さんとユウキをつないでくれた。観光ツアーガイドの文脈で会いたい人がいると声をかけてくれた。</p></div>
+<div class="person"><span class="role">企画の中心</span><h3>野田さん</h3><p>Yudai Nodaさん。Webエンジニアで、実家がお寺。お寺の文脈で地域を盛り上げたいし、外国人向けの宿坊ツアーも考えているが、手が回っていない。滋賀が拠点。</p><p><a href="https://youtrust.jp/users/yudainoda">公開プロフィール ↗</a></p></div>
+<div class="person"><span class="role">ガイドと発信</span><h3>ユウキ</h3><p>東京でアニメツアーのガイドをしている。海外のお客さんへの案内、英語での発信、AIを使った仕組み作りが得意。フットワークは軽い。</p></div>
+<div class="person"><span class="role">宿坊の仕組み</span><h3>加藤さん</h3><p>加藤明仁さん。宿坊をまとめてインバウンド向けに発信している会社の社長。ユウキのオタク友達で、繋ぐとよさそうという話になった。</p><p><a href="https://oterastay.com">OTERA STAY ↗</a></p></div>
+</div>
+
+<h2 id="flow"><span class="bk">＼</span> 流れの整理 <span class="bk">／</span></h2>
+<p class="sub">2026年12月14日のやり取りから。</p>
+<div class="timeline">
+<div class="step"><i>1</i><span>ヨシくんから、観光ツアーガイドの文脈でユウキに会いたい人がいると紹介があった。</span></div>
+<div class="step"><i>2</i><span>相手は野田さん。エンジニアで実家がお寺。地域振興と外国人向け宿坊ツアーに興味があるが、手が回っていない。</span></div>
+<div class="step"><i>3</i><span>滋賀なので距離はある。ただユウキのフットワークの軽さなら、つながりになるかもしれないという紹介だった。</span></div>
+<div class="step"><i>4</i><span>ユウキは、宿坊を包括してインバウンド向けに発信しているOTERA STAYの加藤さんを繋ぐとよさそうと返した。</span></div>
+<div class="step"><i>5</i><span>ヨシくんは「その話聞きました！」「たしかにそうかもしれない」と返した。3人でグループを組んで話してみようか、という方向。</span></div>
+</div>
+
+<h2><span class="bk">＼</span> どこが噛み合うか <span class="bk">／</span></h2>
+<p class="sub">誰のどんな問題を解決するかで見る。</p>
+<div class="tblwrap"><table>
+<tr><th>人</th><th>持っているもの</th><th>困っていること</th><th>合流すると</th></tr>
+<tr><td>野田さん</td><td>お寺と地域への思い、エンジニアの技術</td><td>企画を進める手が足りない</td><td>案内と発信を任せて、お寺側に集中できる</td></tr>
+<tr><td>ユウキ</td><td>海外のお客さん、ガイド、英語発信、AI活用</td><td>東京の外に広げる題材がほしい</td><td>宿坊という新しい案内先が増える</td></tr>
+<tr><td>加藤さん</td><td>全国10か所の宿坊と発信の仕組み</td><td>宿坊と体験の中身を増やしたいはず</td><td>新しいお寺と体験が加わる</td></tr>
+<tr><td>海外のお客さん</td><td>日本らしい体験への興味</td><td>宿坊の探し方と予約の仕方が分からない</td><td>英語で見つけて、そのまま申し込める</td></tr>
+</table></div>
+
+<h2 id="plans"><span class="bk">＼</span> できそうなこと5案 <span class="bk">／</span></h2>
+<p class="sub">まず比べる。総合は、始めやすさと広がりの目安。</p>
+<div class="tblwrap"><table><tr><th>案</th><th>狙い</th><th>総合</th></tr><tr><td>01 宿坊ツアーを商品にする <span class="rec">まずこれ</span></td><td>まず売れる形を1つ作る</td><td>92</td></tr><tr><td>02 実家のお寺で体験を作る <span class="rec">まずこれ</span></td><td>野田さんのお寺が舞台</td><td>84</td></tr><tr><td>03 OTERA STAYとつなぐ <span class="rec">まずこれ</span></td><td>加藤さんの仕組みと合流</td><td>88</td></tr><tr><td>04 英語ページと発信を整える <span class="rec">まずこれ</span></td><td>見つけてもらう入口を作る</td><td>80</td></tr><tr><td>05 予約と案内の仕組みを作る <span class="rec">まずこれ</span></td><td>エンジニア同士の仕組み作り</td><td>76</td></tr></table></div>
+<div class="scorebar"><div class="brow"><span>01 宿坊ツアーを商品にする</span><div class="bbar"><i style="width:92%"></i></div><em>92</em></div><div class="brow"><span>03 OTERA STAYとつなぐ</span><div class="bbar"><i style="width:88%"></i></div><em>88</em></div><div class="brow"><span>02 実家のお寺で体験を作る</span><div class="bbar"><i style="width:84%"></i></div><em>84</em></div><div class="brow"><span>04 英語ページと発信を整える</span><div class="bbar"><i style="width:80%"></i></div><em>80</em></div><div class="brow"><span>05 予約と案内の仕組みを作る</span><div class="bbar"><i style="width:76%"></i></div><em>76</em></div></div>
+
+<article class="plan" id="plan01">
+<div class="num">01</div>
+<h3>宿坊ツアーを商品にする <span class="rec">まずこれ</span></h3>
+<p class="tag">まず売れる形を1つ作る</p>
+<div class="mock"><div class="phone"><div class="scr"><b>TEMPLE STAY TOUR</b><span>泊まる・食べる・体験する</span><span class="btn y">くわしく見る</span></div></div>
+<div class="flow"><div><i>1</i><span>泊まる場所と体験を1つの流れにまとめる</span></div><div><i>2</i><span>英語で説明できる形にして、海外の人に届ける</span></div><div><i>3</i><span>小さく始めて、反応を見て直す</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>野田さんの企画が形になる</li><li>ユウキのガイドの力がいちばん生きる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>お寺側の受け入れ条件を先に聞く必要がある</li><li>滋賀までの移動の組み立てが要る</li></ul></div></div>
+<div class="meter"><span>総合</span><div class="bar"><i style="width:92%"></i></div><b>92</b></div>
+<button class="pick" type="button">01 これから始める</button>
+</article>
+<article class="plan" id="plan02">
+<div class="num">02</div>
+<h3>実家のお寺で体験を作る</h3>
+<p class="tag">野田さんのお寺が舞台</p>
+<div class="mock"><div class="phone"><div class="scr"><b>TEMPLE EXPERIENCE</b><span>座禅・写経・精進料理</span><span class="btn y">くわしく見る</span></div></div>
+<div class="flow"><div><i>1</i><span>お寺でできることを洗い出す</span></div><div><i>2</i><span>海外の人が喜ぶ体験を2つか3つ選ぶ</span></div><div><i>3</i><span>試しに1回やってみて感想を聞く</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>ほかにない体験になる</li><li>地域振興の話とつながる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>お寺の都合と作法を大事にする必要がある</li><li>準備に時間がかかる</li></ul></div></div>
+<div class="meter"><span>総合</span><div class="bar"><i style="width:84%"></i></div><b>84</b></div>
+<button class="pick" type="button">02 これから始める</button>
+</article>
+<article class="plan" id="plan03">
+<div class="num">03</div>
+<h3>OTERA STAYとつなぐ</h3>
+<p class="tag">加藤さんの仕組みと合流</p>
+<div class="mock"><div class="phone"><div class="scr"><b>OTERA STAY</b><span>全国10か所の宿坊</span><span class="btn y">くわしく見る</span></div></div>
+<div class="flow"><div><i>1</i><span>3人で話して、合うところを探す</span></div><div><i>2</i><span>野田さんのお寺が入れるか聞く</span></div><div><i>3</i><span>ユウキが案内と発信で入る形を決める</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>すでに動いている仕組みに乗れる</li><li>宿坊をまとめて発信している強みがある</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>相手の会社の方針に合うかは話してみないと分からない</li></ul></div></div>
+<div class="meter"><span>総合</span><div class="bar"><i style="width:88%"></i></div><b>88</b></div>
+<button class="pick" type="button">03 これから始める</button>
+</article>
+<article class="plan" id="plan04">
+<div class="num">04</div>
+<h3>英語ページと発信を整える</h3>
+<p class="tag">見つけてもらう入口を作る</p>
+<div class="mock"><div class="phone"><div class="scr"><b>ENGLISH PAGE</b><span>海外の人向けの案内</span><span class="btn y">くわしく見る</span></div></div>
+<div class="flow"><div><i>1</i><span>宿坊の魅力を英語で短く伝えるページを作る</span></div><div><i>2</i><span>写真と体験の中身を分かりやすく並べる</span></div><div><i>3</i><span>ユウキのツアーのお客さんにも案内する</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>ユウキの得意分野で早く作れる</li><li>問い合わせが来るかどうか試せる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>中身が決まる前に作ると直しが増える</li></ul></div></div>
+<div class="meter"><span>総合</span><div class="bar"><i style="width:80%"></i></div><b>80</b></div>
+<button class="pick" type="button">04 これから始める</button>
+</article>
+<article class="plan" id="plan05">
+<div class="num">05</div>
+<h3>予約と案内の仕組みを作る</h3>
+<p class="tag">エンジニア同士の仕組み作り</p>
+<div class="mock"><div class="phone"><div class="scr"><b>BOOKING SYSTEM</b><span>予約・案内・お礼まで</span><span class="btn y">くわしく見る</span></div></div>
+<div class="flow"><div><i>1</i><span>予約から当日の案内までの流れを決める</span></div><div><i>2</i><span>野田さんの技術で小さな仕組みを作る</span></div><div><i>3</i><span>AIで返信の下書きや案内文を助ける</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>手が回っていないところを直接助けられる</li><li>ほかのお寺にも広げられる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>最初から大きく作ると止まりやすい</li></ul></div></div>
+<div class="meter"><span>総合</span><div class="bar"><i style="width:76%"></i></div><b>76</b></div>
+<button class="pick" type="button">05 これから始める</button>
+</article>
+
+<h2 id="next"><span class="bk">＼</span> 次の一手 <span class="bk">／</span></h2>
+<p class="sub">3人グループを作って、最初の顔合わせで聞くこと。</p>
+<div class="check"><ul>
+<li>野田さんのお寺で、泊まることと体験はどこまでできるか</li>
+<li>お寺側で大事にしたい作法と、やってはいけないこと</li>
+<li>いつ頃から受け入れられそうか。繁忙期と避けたい時期</li>
+<li>OTERA STAYに入る形が合うか。合わない場合の別の組み方</li>
+<li>最初に試す小さな形はどれか。1回やってみる日を決める</li>
+<li>お金の分け方と、誰が何を担当するか</li>
+</ul></div>
+
+<div class="final">
+<h2>まず3人で話す</h2>
+<p>野田さん、加藤さん、ユウキでグループを組んで、上の聞くことを順番に話すのが次の一手やぁん。お寺でできることが分かれば、案01の宿坊ツアーを商品にする形から小さく始められるやぁん。</p>
+<p><a href="https://oterastay.com">OTERA STAYを見る ↗</a>　<a href="https://youtrust.jp/users/yudainoda">野田さんのプロフィール ↗</a></p>
+</div>
+<footer>2026年12月14日のやり取りをもとにまとめたページ。連絡先やLINEの生ログは入れていない。</footer>
+</main></div>
+<nav class="mrail" aria-label="案の切り替え"><div class="rail"><button type="button" data-plan="plan01"><img src="og-shukubo-project.jpg" alt="">01<br>宿坊ツアーを</button><button type="button" data-plan="plan02"><img src="og-shukubo-project.jpg" alt="">02<br>実家のお寺で</button><button type="button" data-plan="plan03"><img src="og-shukubo-project.jpg" alt="">03<br>OTERA </button><button type="button" data-plan="plan04"><img src="og-shukubo-project.jpg" alt="">04<br>英語ページと</button><button type="button" data-plan="plan05"><img src="og-shukubo-project.jpg" alt="">05<br>予約と案内の</button></div></nav>
+<script>
+const btns=[...document.querySelectorAll('.mrail button')];
+function show(id){document.body.classList.add('rail-on');
+document.querySelectorAll('.plan').forEach(p=>p.classList.toggle('rail-show',p.id===id));
+btns.forEach(b=>b.classList.toggle('on',b.dataset.plan===id));}
+btns.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.plan);
+document.getElementById(b.dataset.plan).scrollIntoView({behavior:'smooth',block:'start'});}));
+if(matchMedia('(max-width:820px)').matches) show('plan01');
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.pick').forEach(x=>{x.classList.remove('done');x.textContent=x.textContent.replace(' ✓ 選んだ','');});
+b.classList.add('done');b.textContent+=' ✓ 選んだ';}));
+</script></body></html>
