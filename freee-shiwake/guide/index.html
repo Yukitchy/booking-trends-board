@@ -27,6 +27,7 @@ table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-ra
 button{font:inherit;font-weight:900;border:0;border-radius:999px;background:var(--yellow);color:var(--ink);padding:9px 18px;cursor:pointer;white-space:nowrap}button:active{transform:translateY(1px)}
 .check{display:grid;gap:10px}.check label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}.check input{width:22px;height:22px;accent-color:var(--navy);flex:0 0 auto;margin-top:4px}
 ul{padding-left:1.3em}.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted)}
+.shots{display:grid;gap:18px}.shot{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px}.shot .narrow{max-width:520px}.shot p{margin:0;color:var(--muted)}.shot b{color:var(--ink)}
 .bottom{display:none}
 @media(max-width:899px){.wrap{padding:18px 16px 108px}.logo{width:132px}.back{padding:8px 13px;font-size:14px}.hero{padding:24px 20px}.grid{grid-template-columns:1fr}.step{grid-template-columns:44px 1fr;padding:17px}.num{width:40px;height:40px}table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:10px 0}td{border:0;padding:5px 16px}td::before{content:attr(data-l);display:block;font-size:12px;font-weight:900;color:var(--muted)}
 .bottom{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;position:fixed;left:0;right:0;bottom:0;background:var(--navy);padding:10px 10px calc(10px + env(safe-area-inset-bottom));z-index:10}.bottom a{color:var(--navy);background:#fff;text-decoration:none;text-align:center;border-radius:999px;padding:11px 2px;font-size:13px;font-weight:900}.bottom a.primary{background:var(--yellow)}}
@@ -44,6 +45,8 @@ ul{padding-left:1.3em}.foot{margin-top:56px;border-top:1px solid var(--line);pad
 <div class="card"><h3>3. 結果を出す</h3><p>終わったら「結果を出す」から、自分のAIへ渡す文をコピーできます。freeeへの登録は、その文を受け取ったAIと一緒に進めます。</p></div>
 </div>
 <p class="note"><b>安心な点：</b>入れた明細と選んだ結果は、この端末の中だけに残ります。公開ページへ明細を置く形ではありません。分からないものは「保留」で進めて大丈夫です。</p></section>
+
+<section id="screens"><h2>画面のとおりに進める</h2><p class="lead" style="margin-bottom:18px">ログイン直後の最初の画面から順番に進めます。赤枠が押す場所です。明細の中身はぼかしてあります。</p><div class="shots"><div class="shot"><h3>1. ログインしたら「会計帳簿」を押す</h3><p>freeeへログインした最初の画面です。左のメニューで「会計」の下にある<b>「会計帳簿」</b>を押します。右に白いメニューが開きます。</p><img class="narrow" src="img/step1-kaikei-choubo.jpg" alt="freeeの左メニューで会計帳簿を赤枠で示した画面" loading="lazy"></div><div class="shot"><h3>2. 「明細の一覧」を押す</h3><p>開いた白いメニューの中から<b>「明細の一覧」</b>を押します。</p><img class="narrow" src="img/step2-meisai-ichiran.jpg" alt="会計帳簿のメニューで明細の一覧を赤枠で示した画面" loading="lazy"></div><div class="shot"><h3>3. 口座やカードを選ぶ</h3><p>灰色の「検索条件」の枠で、<b>「口座」</b>から仕分けしたい銀行口座やカードを選びます。全部まとめてでも大丈夫ですが、500件を超える時は口座ごとに分けると楽です。</p><img class="" src="img/step3-kouza.jpg" alt="検索条件の口座を選ぶ場所を赤枠で示した画面" loading="lazy"></div><div class="shot"><h3>4. まだ終わっていない分だけ出す</h3><p><b>「登録待ち」</b>と<b>「無視以外」</b>を選んで、左下の<b>「絞り込む」</b>を押します。まだ仕分けが終わっていない分だけが残ります。</p><img class="" src="img/step4-shiborikomu.jpg" alt="登録待ちと無視以外と絞り込むを赤枠で示した画面" loading="lazy"></div><div class="shot"><h3>5. 表示を500件にする</h3><p>表のすぐ上、右端の<b>「表示件数」</b>を押して<b>「500件」</b>を選びます。freeeの画面は一度に500件までです。</p><img class="narrow" src="img/step5-500ken.jpg" alt="表示件数で500件を選ぶ場所を赤枠で示した画面" loading="lazy"></div><div class="shot"><h3>6. 表を全部選んでコピーする</h3><p>表の見出し左端<b>「口座名」</b>あたりを押したまま、右下の最後の行まで引っ張ります。青くなったら、Windowsは<b>Ctrl+C</b>、Macは<b>Command+C</b>でコピーします。ただ押すだけだと詳しい画面が開くので、押したまま引っ張ってください。画面に収まらない時は、下の端へ寄せると自動で下へ進みます。</p><img class="" src="img/step6-copy.jpg" alt="表全体を選ぶ範囲と口座名を赤枠で示した画面。明細の中身はぼかしています" loading="lazy"></div><div class="shot"><h3>7. 仕分けナビへ貼る</h3><p><a href="../start/">仕分けナビのまっさら版</a>を開いて、大きな箱へ貼り、<b>「貼った分を足す」</b>を押します。500件を超える分は、口座ごと・期間ごとに分けて何回でも足せます。全部入ったら<b>「仕分けを始める」</b>を押します。</p><img class="narrow" src="img/step7-haru.jpg" alt="仕分けナビの貼る箱と貼った分を足すと仕分けを始めるを赤枠で示した画面" loading="lazy"></div></div></section>
 
 <section id="steps"><h2>もっと丁寧な進め方</h2><div class="steps">
 <div class="step"><div class="num">1</div><div><span class="who me">本人</span><h3>freeeの未処理を数える</h3><p>freeeへ自分でログインし、「取引入力」→「自動で経理」で未処理件数を見る。銀行・カードの同期エラーや再連携ボタンが出ていたら、先に本人が再連携する。</p></div></div>
@@ -80,6 +83,14 @@ ul{padding-left:1.3em}.foot{margin-top:56px;border-top:1px solid var(--line);pad
 <label><input type="checkbox">承認した分だけ登録された</label>
 <label><input type="checkbox">登録前後の未処理件数が合った</label>
 </div></section>
+
+<section id="report"><h2>エラーが出たら</h2>
+<div class="note"><ol style="margin:0;padding-left:1.4em;line-height:1.9">
+<li>エラー画面をスクショする。</li>
+<li>仕分けナビの「困ったら報告」を押す。スマホは下の「報告」です。</li>
+<li>スクショを入れて、何が起きたか短く書く。</li>
+<li>「共有で送る」を押す。使えない端末では「まとめて保存」で1つのファイルにして送る。</li>
+</ol><p>今の手順、明細の件数、端末の種類は自動で入ります。明細の中身や金額は入りません。</p></div></section>
 
 <section id="dont"><h2>やってはいけないこと</h2>
 <div class="note warn"><ul>
