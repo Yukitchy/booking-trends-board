@@ -52,6 +52,11 @@ section>h2{color:var(--navy);font-size:22px;margin:0 0 10px}
 .card p{margin:0 0 12px;color:var(--muted);font-size:15px}
 .note{background:#fff7d6;border:1px solid #f0d97a;border-radius:16px;padding:16px 18px}
 .note p{margin:0}
+.learn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.learn p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.learn .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.go{font:inherit;cursor:pointer;color:var(--navy)}
+#copyMsg{font-weight:800;color:var(--navy);font-size:14px}
 footer{color:var(--muted);font-size:14px;margin-top:34px}
 nav.bottom{display:none}
 @media(max-width:899px){
@@ -82,6 +87,18 @@ nav.bottom{display:none}
 <div class="progress"><span id="pct">0/6</span><div class="bar"><i id="barFill"></i></div><span>終わった分</span></div>
 
 <ol class="steps" id="steps"></ol>
+
+<section id="learn">
+  <h2>Claudeに覚えさせる</h2>
+  <div class="learn">
+    <p>自分のClaudeに、進め方と道具の使い方をまとめて覚えさせる文です。コピーしてClaudeへ貼るか、ファイルで渡してください。貼ったら、あとはClaudeが今やることを1つずつ出してくれます。</p>
+    <div class="row">
+      <button class="go" id="copyLearn" type="button">文をコピーする</button>
+      <a class="go" href="kakutei-claude-learning.md" download>ファイルで渡す</a>
+      <span id="copyMsg" role="status"></span>
+    </div>
+  </div>
+</section>
 
 <section>
   <h2>困ったら</h2>
@@ -166,6 +183,18 @@ ol.addEventListener("change",e=>{
   refresh();
 });
 refresh();
+document.getElementById("copyLearn").addEventListener("click",async()=>{
+  const msg=document.getElementById("copyMsg");
+  try{
+    const res=await fetch("kakutei-claude-learning.md");
+    if(!res.ok)throw new Error("fetch failed");
+    const text=await res.text();
+    await navigator.clipboard.writeText(text);
+    msg.textContent="コピーしました。Claudeへ貼ってください。";
+  }catch(e){
+    msg.textContent="コピーできませんでした。ファイルで渡す方を使ってください。";
+  }
+});
 </script>
 </body>
 </html>
