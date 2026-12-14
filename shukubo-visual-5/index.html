@@ -1,0 +1,91 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宿坊プロジェクト ビジュアル化5案</title>
+<meta name="description" content="宿坊プロジェクトページに顔写真、場所の写真、図を入れる5案の見比べです。">
+<meta property="og:title" content="宿坊プロジェクト ビジュアル化5案">
+<meta property="og:description" content="顔カード、場所写真、図解、写真ストリップ、雑誌型。文字ばかりを直す5案です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shukubo-visual-5/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shukubo-visual-5/og-20261214.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ffe45c'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' font-weight='900' fill='%230b2a7a'%3E宿%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.6}
+.wrap{display:flex;min-height:100dvh}aside{width:220px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside b{font-size:18px;color:#0b2a7a;margin-bottom:8px}aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:11px 15px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}main{flex:1;min-width:0;padding:32px clamp(16px,4vw,50px) 110px;max-width:1040px}
+.intro,.plan,.final{scroll-snap-align:start;scroll-snap-stop:always}
+h1{font-size:clamp(28px,5vw,50px);line-height:1.15;color:#0b2a7a;font-weight:900}h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%)}
+.lead{margin:14px 0 8px;max-width:720px}.src{font-size:13px;color:#5b6b93}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin:22px 0;font-size:14px}
+th,td{padding:11px 12px;border-bottom:1px solid #e8e2c8;text-align:left}th{background:#0b2a7a;color:#fff}
+.plan{background:#fff;border:2px solid #e8e2c8;border-radius:22px;padding:22px;margin:26px 0}
+.ph{display:flex;align-items:center;gap:16px;margin-bottom:16px}.num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.ph h2{font-size:24px;color:#0b2a7a;line-height:1.25}.ph p{color:#8a6d00;font-weight:700;font-size:14px}
+.score{margin-left:auto;background:#ffe45c;color:#0b2a7a;font-weight:900;border-radius:999px;padding:8px 14px}
+.mock{border:2px dashed #b9c8f5;border-radius:18px;padding:16px;background:#fffdf4;overflow:hidden}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.pcard{background:#fff;border:1.5px solid #e8e2c8;border-radius:16px;padding:12px;text-align:center}
+.pcard img,.init{width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto 8px;display:block}
+.init{background:#2563eb;color:#fff;font-size:36px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pcard b{display:block;color:#0b2a7a}.pcard span{display:block;font-size:12px;font-weight:800;color:#b8860b}.pcard small{font-size:12px;color:#5b6b93}
+.people.small .pcard img,.people.small .init{width:56px;height:56px;font-size:24px}
+.flow{display:flex;align-items:stretch;gap:8px;margin:16px 0;flex-wrap:wrap}.fbox{flex:1;min-width:110px;border-radius:14px;padding:14px 10px;text-align:center;font-weight:900;color:#0b2a7a}
+.fbox small{font-weight:700;color:#5b6b93}.fbox.y{background:#fff3b0}.fbox.b{background:#dbeafe}.fbox.n{background:#0b2a7a;color:#fff}.fbox.n small{color:#ffe45c}
+.arr{align-self:center;font-weight:900;color:#2563eb;font-size:20px}.cap{font-size:14px;color:#5b6b93}
+.hero{display:block;position:relative;border-radius:16px;overflow:hidden}.hero img{width:100%;height:300px;object-fit:cover;display:block}
+.hero span{position:absolute;left:14px;bottom:14px;background:#ffe45c;color:#0b2a7a;font-weight:900;padding:8px 14px;border-radius:999px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.tiles a{position:relative;border-radius:14px;overflow:hidden;display:block}
+.tiles img{width:100%;height:130px;object-fit:cover;display:block}.tiles span{position:absolute;left:8px;bottom:8px;background:rgba(11,42,122,.88);color:#fff;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px}
+.pins{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;font-weight:800}.pins span{background:#fff;border:2px solid #2563eb;border-radius:999px;padding:7px 13px}.pins i{color:#2563eb;font-style:normal}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.steps div{background:#fff;border:1.5px solid #e8e2c8;border-radius:14px;padding:12px;font-weight:800;font-size:14px}
+.steps b{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#ffe45c;color:#0b2a7a;align-items:center;justify-content:center;margin-right:7px}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}.strip figure{border-radius:12px;overflow:hidden;background:#fff}
+.strip img{width:100%;height:170px;object-fit:cover;display:block}.strip figcaption{font-size:12px;font-weight:800;padding:7px 9px;color:#0b2a7a}
+.mag{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center;margin-bottom:16px}.mag img{width:100%;height:280px;object-fit:cover;border-radius:16px;display:block}
+.mag small{letter-spacing:.14em;font-weight:900;color:#b8860b}.mag h3{font-size:clamp(24px,4vw,38px);line-height:1.25;color:#0b2a7a;margin:8px 0}
+.gc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 10px;font-size:14px}.gc div{background:#fffdf4;border-radius:12px;padding:12px}.gc b{display:block;color:#0b2a7a}
+.bar{height:10px;background:#eee7c8;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#2563eb;border-radius:999px}
+.sel{display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:900;padding:14px;border-radius:14px;margin-top:14px}
+.final{background:#0b2a7a;color:#fff;border-radius:22px;padding:26px;margin-top:26px}.final h2{color:#ffe45c;margin-bottom:10px}.final a{color:#ffe45c}
+.rail{display:none}
+@media(max-width:760px){aside{display:none}main{padding:24px 14px 120px}.people{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}
+.steps{grid-template-columns:repeat(2,1fr)}.strip{grid-template-columns:repeat(3,1fr)}.strip img{height:120px}.mag{grid-template-columns:1fr}.mag img{height:220px}
+.gc{grid-template-columns:1fr}.num{font-size:42px}.ph h2{font-size:20px}.hero img{height:220px}
+.rail{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #ffe45c;padding:8px;gap:6px;z-index:9}
+.rail a{flex:1;text-align:center;background:#fffdf4;border:1.5px solid #e8e2c8;border-radius:12px;padding:9px 2px;font-size:12px;font-weight:900;color:#0b2a7a;text-decoration:none}}
+</style></head><body><div class="wrap">
+<aside><b>宿坊ビジュアル5案</b><a href="#top">はじめに</a><a href="#p01">1 顔カード</a><a href="#p02">2 場所写真</a><a href="#p03">3 図解</a><a href="#p04">4 写真ストリップ</a><a href="#p05">5 雑誌型</a></aside>
+<main id="top"><section class="intro"><h1>宿坊プロジェクトを<br><span class="hl">写真と図で読める形</span>へ</h1>
+<p class="lead">今のページは文字が中心で読みづらいので、顔写真、場所の写真、リンク、関係の図を入れる寄せ方を5案並べた。下へスクロールすると順に見られる。</p>
+<p class="src">写真の出どころ: ユウキは本人の写真、野田さんはGitHubの公開アイコン、加藤さんはシェアウィング公式サイトのメンバー写真、宿坊の写真はOTERA STAY公式サイト。ヨシくんは公開写真が取れないので名前カード。</p>
+<table><tr><th>案</th><th>主役</th><th>向く場面</th></tr>
+<tr><td>1 顔カード中心</td><td>人</td><td>顔合わせ前の共有</td></tr>
+<tr><td>2 場所写真中心</td><td>宿坊</td><td>行きたい気持ち作り</td></tr>
+<tr><td>3 図解中心</td><td>関係</td><td>全体像の説明</td></tr>
+<tr><td>4 写真ストリップ</td><td>一日の流れ</td><td>スマホで眺める</td></tr>
+<tr><td>5 雑誌型</td><td>全部入り</td><td>本命ページ</td></tr></table></section>
+<section class="plan" id="p01"><div class="ph"><div class="num">01</div><div><h2>顔カード中心型</h2><p>まず人。誰が何を持っているか顔で分かる</p></div><div class="score">93</div></div>
+ <div class="mock"><div class="people "><div class="pcard"><img src="img/yuuki.jpg" alt="ユウキ"><b>ユウキ</b><span>ガイド・英語発信</span><small>海外ゲスト案内と発信</small></div><div class="pcard"><img src="img/yudai.png" alt="野田雄大さん"><b>野田雄大さん</b><span>寺生まれ・エンジニア</span><small>実家のお寺と仕組み作り</small></div><div class="pcard"><img src="img/kato.jpg" alt="加藤明仁さん"><b>加藤明仁さん</b><span>OTERA STAY代表</span><small>全国10宿坊の受け皿</small></div><div class="pcard"><div class="init">ヨ</div><b>ヨシくん</b><span>紹介者</span><small>人と人をつなぐ</small></div></div><div class="flow"><div class="fbox y">野田さん<br><small>お寺・地域・技術</small></div><div class="arr">＋</div><div class="fbox b">ユウキ<br><small>ガイド・英語・発信</small></div><div class="arr">＋</div><div class="fbox y">加藤さん<br><small>宿坊10軒・予約の受け皿</small></div><div class="arr">→</div><div class="fbox n">海外ゲスト<br><small>泊まる・体験する</small></div></div><p class="cap">ヨシくんの紹介で、野田さんとユウキがつながり、加藤さんの宿坊網へ広がる図。</p></div>
+ <div class="gc"><div><b>いいところ</b>人の温度が伝わり、顔合わせ前に覚えやすい</div><div><b>気をつける点</b>場所の空気感は写真を足さないと弱い</div></div>
+ <div class="bar"><i style="width:93%"></i></div>
+ <a class="sel" href="#final">案1 顔カード中心型 を選ぶ</a></section><section class="plan" id="p02"><div class="ph"><div class="num">02</div><div><h2>場所写真中心型</h2><p>まず場所。宿坊の空気を大きな写真で見せる</p></div><div class="score">90</div></div>
+ <div class="mock"><a class="hero" href="https://oterastay.com/"><img src="img/encounter01.webp" alt="お寺へ続く参道"><span>寺に泊まる。寺で、ととのう。</span></a><div class="tiles"><a href="https://oterastay.com/"><img src="img/feature01.webp" alt="お寺の廊下"><span>お寺の廊下</span></a><a href="https://oterastay.com/"><img src="img/feature02.webp" alt="住職が迎える"><span>住職が迎える</span></a><a href="https://oterastay.com/"><img src="img/feature03.webp" alt="縁側で過ごす"><span>縁側で過ごす</span></a><a href="https://oterastay.com/"><img src="img/encounter03.webp" alt="朝のお勤め"><span>朝のお勤め</span></a></div><div class="pins"><span>東京 ユウキ</span><i>→</i><span>滋賀 野田さん</span><i>→</i><span>全国10宿坊 OTERA STAY</span></div></div>
+ <div class="gc"><div><b>いいところ</b>読み始める前に行きたい気持ちになる</div><div><b>気をつける点</b>人物の役割は下の図で補う必要がある</div></div>
+ <div class="bar"><i style="width:90%"></i></div>
+ <a class="sel" href="#final">案2 場所写真中心型 を選ぶ</a></section><section class="plan" id="p03"><div class="ph"><div class="num">03</div><div><h2>図解中心型</h2><p>まず関係。噛み合うところを一枚の図で見せる</p></div><div class="score">92</div></div>
+ <div class="mock"><div class="flow"><div class="fbox y">野田さん<br><small>お寺・地域・技術</small></div><div class="arr">＋</div><div class="fbox b">ユウキ<br><small>ガイド・英語・発信</small></div><div class="arr">＋</div><div class="fbox y">加藤さん<br><small>宿坊10軒・予約の受け皿</small></div><div class="arr">→</div><div class="fbox n">海外ゲスト<br><small>泊まる・体験する</small></div></div><div class="steps"><div><b>1</b>顔合わせ30分</div><div><b>2</b>お寺でできること確認</div><div><b>3</b>試しの体験を1回</div><div><b>4</b>英語ページと予約導線</div></div><div class="people small"><div class="pcard"><img src="img/yuuki.jpg" alt="ユウキ"><b>ユウキ</b><span>ガイド・英語発信</span><small>海外ゲスト案内と発信</small></div><div class="pcard"><img src="img/yudai.png" alt="野田雄大さん"><b>野田雄大さん</b><span>寺生まれ・エンジニア</span><small>実家のお寺と仕組み作り</small></div><div class="pcard"><img src="img/kato.jpg" alt="加藤明仁さん"><b>加藤明仁さん</b><span>OTERA STAY代表</span><small>全国10宿坊の受け皿</small></div><div class="pcard"><div class="init">ヨ</div><b>ヨシくん</b><span>紹介者</span><small>人と人をつなぐ</small></div></div></div>
+ <div class="gc"><div><b>いいところ</b>話の全体像が10秒でつかめる</div><div><b>気をつける点</b>写真が小さいと情緒は弱くなる</div></div>
+ <div class="bar"><i style="width:92%"></i></div>
+ <a class="sel" href="#final">案3 図解中心型 を選ぶ</a></section><section class="plan" id="p04"><div class="ph"><div class="num">04</div><div><h2>写真ストリップ型</h2><p>写真を帯で流し、文章は短い一言だけ</p></div><div class="score">86</div></div>
+ <div class="mock"><div class="strip"><figure><img src="img/feature01.webp" alt="お寺の廊下"><figcaption>お寺の廊下</figcaption></figure><figure><img src="img/feature02.webp" alt="住職が迎える"><figcaption>住職が迎える</figcaption></figure><figure><img src="img/feature03.webp" alt="縁側で過ごす"><figcaption>縁側で過ごす</figcaption></figure><figure><img src="img/encounter03.webp" alt="朝のお勤め"><figcaption>朝のお勤め</figcaption></figure><figure><img src="img/flow01.webp" alt="到着"><figcaption>到着</figcaption></figure></div><div class="people small"><div class="pcard"><img src="img/yuuki.jpg" alt="ユウキ"><b>ユウキ</b><span>ガイド・英語発信</span><small>海外ゲスト案内と発信</small></div><div class="pcard"><img src="img/yudai.png" alt="野田雄大さん"><b>野田雄大さん</b><span>寺生まれ・エンジニア</span><small>実家のお寺と仕組み作り</small></div><div class="pcard"><img src="img/kato.jpg" alt="加藤明仁さん"><b>加藤明仁さん</b><span>OTERA STAY代表</span><small>全国10宿坊の受け皿</small></div><div class="pcard"><div class="init">ヨ</div><b>ヨシくん</b><span>紹介者</span><small>人と人をつなぐ</small></div></div><p class="cap">参道、廊下、住職、縁側、お勤め。宿坊の一日を写真の順番で見せる。</p></div>
+ <div class="gc"><div><b>いいところ</b>スマホで眺めるだけで内容が入る</div><div><b>気をつける点</b>詳しい案や条件は別ページが要る</div></div>
+ <div class="bar"><i style="width:86%"></i></div>
+ <a class="sel" href="#final">案4 写真ストリップ型 を選ぶ</a></section><section class="plan" id="p05"><div class="ph"><div class="num">05</div><div><h2>雑誌型</h2><p>表紙の迫力と、人物・図・写真の全部入り</p></div><div class="score">94</div></div>
+ <div class="mock"><div class="mag"><a href="https://oterastay.com/"><img src="img/feature01.webp" alt="お寺の廊下"></a><div><small>SHUKUBO PROJECT</small><h3>お寺に泊まる旅を、<br>海外の人へ。</h3><p>野田さんのお寺、ユウキのガイド、OTERA STAYの宿坊網。</p></div></div><div class="people small"><div class="pcard"><img src="img/yuuki.jpg" alt="ユウキ"><b>ユウキ</b><span>ガイド・英語発信</span><small>海外ゲスト案内と発信</small></div><div class="pcard"><img src="img/yudai.png" alt="野田雄大さん"><b>野田雄大さん</b><span>寺生まれ・エンジニア</span><small>実家のお寺と仕組み作り</small></div><div class="pcard"><img src="img/kato.jpg" alt="加藤明仁さん"><b>加藤明仁さん</b><span>OTERA STAY代表</span><small>全国10宿坊の受け皿</small></div><div class="pcard"><div class="init">ヨ</div><b>ヨシくん</b><span>紹介者</span><small>人と人をつなぐ</small></div></div><div class="flow"><div class="fbox y">野田さん<br><small>お寺・地域・技術</small></div><div class="arr">＋</div><div class="fbox b">ユウキ<br><small>ガイド・英語・発信</small></div><div class="arr">＋</div><div class="fbox y">加藤さん<br><small>宿坊10軒・予約の受け皿</small></div><div class="arr">→</div><div class="fbox n">海外ゲスト<br><small>泊まる・体験する</small></div></div></div>
+ <div class="gc"><div><b>いいところ</b>表紙で惹きつけ、人物と図で納得まで運べる</div><div><b>気をつける点</b>作る手間は5案で一番かかる</div></div>
+ <div class="bar"><i style="width:94%"></i></div>
+ <a class="sel" href="#final">案5 雑誌型 を選ぶ</a></section>
+<section class="final" id="final"><h2>推しは案5 雑誌型</h2><p>表紙の写真で惹きつけ、顔カードで人、図で関係まで運べる。案1の顔カードと案3の図は、そのまま案5の中に入っている。元のページは <a href="../shukubo-project/">宿坊プロジェクト</a>、宿坊の公式は <a href="https://oterastay.com/">OTERA STAY</a>、野田さんのプロフィールは <a href="https://youtrust.jp/users/yudainoda">YOUTRUST</a>、加藤さんの会社は <a href="https://sharewing.jp/about/">シェアウィング</a>。</p></section>
+</main></div>
+<nav class="rail"><a href="#p01">1顔</a><a href="#p02">2場所</a><a href="#p03">3図解</a><a href="#p04">4帯</a><a href="#p05">5雑誌</a></nav>
+</body></html>
