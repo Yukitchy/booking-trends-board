@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCプラグがゆるい時の直し方｜Echo Show 5（外径4.0mm・内径1.7mm）</title>
+<meta name="description" content="DC丸プラグの外筒の切れ目をマイナスドライバーで少しだけ広げて、ゆるい差し込みを直す手順。断面図・端子の位置・ドライバーの角度・力の加減3段階・やりすぎた時の戻し方・テープ禁止の理由・参考動画4本。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DCプラグがゆるい時の直し方（図解）">
+<meta property="og:description" content="外筒の切れ目をドライバーで少しだけ広げる。断面図・角度・力の加減3段階・戻し方・テープ禁止・参考動画4本。">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/dc-plug-fix/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/dc-plug-fix/og-dcplug-1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yukitchy.github.io/booking-trends-board/dc-plug-fix/og-dcplug-1.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ffe45c'/><circle cx='50' cy='50' r='30' fill='none' stroke='%231b2a4a' stroke-width='10'/><circle cx='50' cy='50' r='10' fill='%231b2a4a'/><rect x='46' y='14' width='8' height='14' fill='%23ffe45c'/></svg>">
+<style>
+:root{
+  --navy:#1b2a4a; --ink:#2b2b2b; --sub:#5d6475; --bg:#fbf8f1; --card:#fff;
+  --yellow:#ffe45c; --line:#e6e0d2; --red:#d6453d; --green:#2f8f5b; --orange:#e08a1e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+  line-height:1.8;font-size:16px;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+header h1{font-size:26px;line-height:1.4;color:var(--navy);margin:0 0 10px;letter-spacing:.01em}
+header h1 .mk{background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.lead{color:var(--sub);margin:0 0 18px}
+.spec{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.spec li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;line-height:1.6;color:var(--navy);font-weight:600}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 30px}
+nav.toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:24px;font-size:15px}
+nav.toc a{color:var(--navy);text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+section{margin:0 0 36px;scroll-margin-top:12px}
+h2{font-size:20px;color:var(--navy);margin:0 0 12px;display:flex;align-items:center;gap:10px;line-height:1.4}
+h2 .n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-size:15px;line-height:1;font-family:ui-monospace,Menlo,monospace}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+figure{margin:0 0 12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px;text-align:center}
+p{margin:0 0 10px}
+ul.dots{margin:0 0 10px;padding-left:1.2em}
+ul.dots li{margin:2px 0}
+.note{border-left:4px solid var(--yellow);background:#fffbe3;padding:10px 14px;border-radius:0 10px 10px 0;font-size:15px;margin:12px 0 0}
+.warn{border-left-color:var(--red);background:#fdf0ef}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:var(--navy);font-weight:700;font-size:14px;line-height:26px;text-align:center}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center}
+.lv .tag{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px;line-height:1.6;color:#fff;margin-bottom:8px}
+.lv.ok .tag{background:var(--green)} .lv.mid .tag{background:var(--orange)} .lv.ng .tag{background:var(--red)}
+.lv svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto 6px}
+.lv b{display:block;color:var(--navy);font-size:15px;line-height:1.5}
+.lv small{display:block;color:var(--sub);font-size:13px;line-height:1.5;margin-top:4px}
+.videos{display:grid;gap:10px}
+.vid{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:inherit;text-decoration:none}
+.vid:hover{border-color:var(--navy)}
+.vid .k{display:inline-block;font-size:12px;font-weight:700;color:var(--navy);background:var(--yellow);border-radius:6px;padding:0 8px;line-height:1.8;margin-bottom:4px}
+.vid b{display:block;color:var(--navy);line-height:1.5}
+.vid span{display:block;font-size:14px;color:var(--sub);line-height:1.6;margin-top:2px}
+.vid u{font-size:13px;color:#2a5bd7;text-decoration:none;word-break:break-all}
+footer{color:var(--sub);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:560px){
+  header h1{font-size:22px}
+  nav.toc ol{columns:1}
+  .levels{grid-template-columns:1fr}
+  .lv{display:grid;grid-template-columns:96px 1fr;gap:12px;text-align:left;align-items:center}
+  .lv svg{margin:0}
+  .lv .tag{margin-bottom:4px}
+  .card{padding:16px 14px}
+  figure .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px}
+  figure .sc svg{width:600px;max-width:none}
+  figure .sc::after{content:"← 横にスクロールできます →";display:block;text-align:center;font-size:12px;color:var(--sub);position:sticky;left:0;width:calc(100vw - 64px)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>DCプラグが<span class="mk">ゆるい時の直し方</span></h1>
+  <p class="lead">Echo Show 5 の電源プラグがグラグラする・少し触ると電源が落ちる時に、プラグの外筒の切れ目をマイナスドライバーで<b>ほんの少しだけ</b>広げて、差し込みをきつくする方法です。</p>
+  <ul class="spec">
+    <li>外径 4.0mm</li><li>内径 1.7mm</li><li>12V</li><li>作業時間 5分</li>
+  </ul>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#s1">プラグの断面図</a></li>
+    <li><a href="#s2">端子の位置</a></li>
+    <li><a href="#s3">ドライバーの入れ方と角度</a></li>
+    <li><a href="#s4">力の加減 3段階</a></li>
+    <li><a href="#s5">やりすぎた時の戻し方</a></li>
+    <li><a href="#s6">テープは巻かない</a></li>
+    <li><a href="#s7">参考動画 4本</a></li>
+  </ol>
+</nav>
+
+<div class="note warn" style="margin:0 0 30px"><b>始める前に必ず：</b>ACアダプターをコンセントから抜いてください。通電したまま金属工具を当てると、外筒と中の端子がつながってショートします。</div>
+
+<!-- 1 断面図 -->
+<section id="s1">
+  <h2><span class="n">1</span>プラグの断面図</h2>
+  <div class="card">
+    <figure>
+      <div class="sc"><svg viewBox="0 0 680 280" role="img" aria-label="DCプラグを縦に切った断面図">
+        <defs>
+          <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#b9a77a" stroke-width="2"/>
+          </pattern>
+        </defs>
+        <!-- cable + grip -->
+        <rect x="20" y="118" width="80" height="44" rx="6" fill="#3a3a3a"/>
+        <path d="M100 96 h120 a10 10 0 0 1 10 10 v68 a10 10 0 0 1 -10 10 h-120 z" fill="#2b2b2b"/>
+        <text x="160" y="218" text-anchor="middle" font-size="15" fill="#5d6475">持ち手（樹脂）</text>
+        <!-- outer sleeve (metal) top and bottom walls -->
+        <rect x="230" y="100" width="300" height="12" fill="#a9b2bf" stroke="#6b7685"/>
+        <rect x="230" y="168" width="300" height="12" fill="#a9b2bf" stroke="#6b7685"/>
+        <!-- insulator -->
+        <rect x="230" y="112" width="300" height="12" fill="url(#hatch)" stroke="#b9a77a"/>
+        <rect x="230" y="156" width="300" height="12" fill="url(#hatch)" stroke="#b9a77a"/>
+        <!-- inner contact (metal) -->
+        <rect x="230" y="124" width="290" height="6" fill="#d4a43a"/>
+        <rect x="230" y="150" width="290" height="6" fill="#d4a43a"/>
+        <!-- hollow -->
+        <rect x="230" y="130" width="300" height="20" fill="#fff"/>
+        <!-- slit on outer sleeve (top) -->
+        <rect x="470" y="98" width="60" height="16" fill="#fff"/>
+        <line x1="470" y1="100" x2="470" y2="112" stroke="#6b7685"/>
+        <!-- dimension: outer 4.0 -->
+        <line x1="560" y1="100" x2="560" y2="180" stroke="#1b2a4a" stroke-width="1.5"/>
+        <line x1="552" y1="100" x2="568" y2="100" stroke="#1b2a4a" stroke-width="1.5"/>
+        <line x1="552" y1="180" x2="568" y2="180" stroke="#1b2a4a" stroke-width="1.5"/>
+        <text x="576" y="146" font-size="16" fill="#1b2a4a" font-weight="700">外径 4.0mm</text>
+        <!-- dimension: inner 1.7 -->
+        <line x1="505" y1="130" x2="505" y2="150" stroke="#d6453d" stroke-width="1.5"/>
+        <!-- labels -->
+        <line x1="330" y1="100" x2="330" y2="58" stroke="#6b7685"/>
+        <text x="330" y="50" text-anchor="middle" font-size="16" fill="#1b2a4a" font-weight="700">外筒（金属）＝ −</text>
+        <line x1="500" y1="98" x2="500" y2="70" stroke="#d6453d"/>
+        <text x="500" y="62" text-anchor="middle" font-size="16" fill="#d6453d" font-weight="700">切れ目</text>
+        <line x1="300" y1="168" x2="300" y2="236" stroke="#b9a77a"/>
+        <text x="300" y="256" text-anchor="middle" font-size="15" fill="#7d6a3c">絶縁体</text>
+        <line x1="420" y1="156" x2="420" y2="236" stroke="#d4a43a"/>
+        <text x="420" y="256" text-anchor="middle" font-size="15" fill="#9a7212" font-weight="700">中の端子 ＝ ＋</text>
+        <text x="505" y="214" text-anchor="middle" font-size="15" fill="#d6453d">内径 1.7mm</text>
+        <line x1="505" y1="150" x2="505" y2="198" stroke="#d6453d" stroke-dasharray="3 3"/>
+      </svg></div>
+      <figcaption>プラグを縦に切った図。右端が機器に差し込む先端側。</figcaption>
+    </figure>
+    <p>プラグは<b>外筒（金属）・絶縁体・中の端子</b>の3層です。外筒の先端には縦に<b>切れ目</b>が入っていて、この切れ目がバネになって機器側のジャックの内壁をつかみます。何百回も抜き差しすると切れ目が閉じて外筒が細くなり、グラグラするようになります。今回はこの切れ目を少しだけ開き直します。</p>
+  </div>
+</section>
+
+<!-- 2 端子の位置 -->
+<section id="s2">
+  <h2><span class="n">2</span>端子の位置</h2>
+  <div class="card">
+    <figure>
+      <div class="sc"><svg viewBox="0 0 680 300" role="img" aria-label="プラグを先端から見た図">
+        <g transform="translate(200 150)">
+          <circle r="110" fill="#a9b2bf" stroke="#6b7685" stroke-width="2"/>
+          <circle r="88" fill="url(#hatch2)" stroke="#b9a77a"/>
+          <circle r="50" fill="#d4a43a"/>
+          <circle r="40" fill="#fff" stroke="#9a7212"/>
+          <!-- slit at top -->
+          <rect x="-7" y="-112" width="14" height="26" fill="#fbf8f1"/>
+        </g>
+        <defs>
+          <pattern id="hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" fill="#f3ead2"/>
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#b9a77a" stroke-width="2"/>
+          </pattern>
+        </defs>
+        <!-- labels -->
+        <line x1="207" y1="50" x2="380" y2="40" stroke="#d6453d"/>
+        <text x="388" y="46" font-size="17" fill="#d6453d" font-weight="700">① 切れ目（ここに刃先を入れる）</text>
+        <line x1="300" y1="110" x2="380" y2="100" stroke="#6b7685"/>
+        <text x="388" y="106" font-size="17" fill="#1b2a4a" font-weight="700">② 外筒 ＝ −（マイナス）</text>
+        <text x="388" y="128" font-size="14" fill="#5d6475">ジャック側のバネ端子が外から触る</text>
+        <line x1="270" y1="185" x2="380" y2="180" stroke="#b9a77a"/>
+        <text x="388" y="186" font-size="17" fill="#7d6a3c" font-weight="700">③ 絶縁体（触らない）</text>
+        <line x1="236" y1="150" x2="380" y2="244" stroke="#9a7212"/>
+        <text x="388" y="250" font-size="17" fill="#9a7212" font-weight="700">④ 中の端子 ＝ ＋（プラス）</text>
+        <text x="388" y="272" font-size="14" fill="#5d6475">ジャックの中心ピンがここに刺さる</text>
+      </svg></div>
+      <figcaption>プラグを先端の正面から見た図。</figcaption>
+    </figure>
+    <ul class="dots">
+      <li>ドライバーを当てるのは<b>①の切れ目だけ</b>です。</li>
+      <li>④の中の穴には工具を入れません。中の端子を曲げると＋側の接触が悪くなり、かえって電源が落ちます。</li>
+      <li>③の絶縁体を刃先で欠くと、外筒と中の端子が近づいてショートの原因になります。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 ドライバー -->
+<section id="s3">
+  <h2><span class="n">3</span>ドライバーの入れ方と角度</h2>
+  <div class="card">
+    <figure>
+      <div class="sc"><svg viewBox="0 0 680 260" role="img" aria-label="ドライバーを切れ目に差し込む角度の図">
+        <!-- plug side view -->
+        <path d="M40 90 h120 a10 10 0 0 1 10 10 v60 a10 10 0 0 1 -10 10 h-120 z" fill="#2b2b2b"/>
+        <rect x="170" y="104" width="220" height="52" fill="#a9b2bf" stroke="#6b7685"/>
+        <rect x="330" y="102" width="60" height="9" fill="#fff"/>
+        <line x1="330" y1="104" x2="330" y2="111" stroke="#6b7685"/>
+        <!-- screwdriver coming from tip side, parallel to plug axis, tip in slit -->
+        <rect x="372" y="104" width="128" height="6" fill="#4a4a4a"/>
+        <path d="M372 104 l-12 3 l12 3 z" fill="#4a4a4a"/>
+        <rect x="500" y="94" width="150" height="26" rx="12" fill="#e5483d"/>
+        <rect x="500" y="94" width="150" height="26" rx="12" fill="none" stroke="#a52c24"/>
+        <!-- depth marker -->
+        <line x1="360" y1="76" x2="390" y2="76" stroke="#1b2a4a" stroke-width="1.5"/>
+        <line x1="360" y1="70" x2="360" y2="82" stroke="#1b2a4a" stroke-width="1.5"/>
+        <line x1="390" y1="70" x2="390" y2="82" stroke="#1b2a4a" stroke-width="1.5"/>
+        <text x="375" y="62" text-anchor="middle" font-size="15" fill="#1b2a4a" font-weight="700">深さ 1〜2mm</text>
+        <!-- angle note -->
+        <text x="575" y="148" text-anchor="middle" font-size="15" fill="#1b2a4a" font-weight="700">プラグと平行（0°）</text>
+        <text x="575" y="168" text-anchor="middle" font-size="14" fill="#5d6475">先端側からまっすぐ</text>
+        <!-- rotation inset -->
+        <g transform="translate(150 215)">
+          <text x="0" y="5" font-size="15" fill="#1b2a4a" font-weight="700">ひねる角度：</text>
+        </g>
+        <g transform="translate(330 215)">
+          <circle r="30" fill="#a9b2bf" stroke="#6b7685"/>
+          <circle r="12" fill="#fff" stroke="#9a7212"/>
+          <rect x="-2" y="-34" width="4" height="12" fill="#fbf8f1"/>
+          <rect x="-1.5" y="-40" width="3" height="20" fill="#e5483d"/>
+        </g>
+        <path d="M380 215 h30" stroke="#1b2a4a" stroke-width="2" marker-end="url(#arr)"/>
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1b2a4a"/></marker></defs>
+        <g transform="translate(460 215)">
+          <circle r="30" fill="#a9b2bf" stroke="#6b7685"/>
+          <circle r="12" fill="#fff" stroke="#9a7212"/>
+          <rect x="-3" y="-34" width="6" height="12" fill="#fbf8f1"/>
+          <rect x="-1.5" y="-40" width="3" height="20" fill="#e5483d" transform="rotate(15 0 -30)"/>
+        </g>
+        <text x="510" y="220" font-size="15" fill="#d6453d" font-weight="700">10〜15°だけ</text>
+      </svg></div>
+      <figcaption>先端側から、プラグの軸と平行に刃先を切れ目へ差し込み、その場で少しだけひねる。</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><b>道具</b>：精密ドライバーのマイナス<b>1.4〜1.8mm</b>。切れ目に刃先の角がわずかに入る細さが目安です。</li>
+      <li><b>入れる向き</b>：プラグの先端側から、軸と<b>平行（0°）</b>に刃先を切れ目へ差し込みます。斜めに突っ込むと絶縁体を欠きます。</li>
+      <li><b>深さ</b>：<b>1〜2mm</b>だけ。奥まで入れると根元側の外筒まで開き、先だけ開くより戻しにくくなります。</li>
+      <li><b>ひねる</b>：刃先が入った状態で、<b>10〜15°だけ</b>ひねってすぐ戻します。切れ目が髪の毛1本分ひらけば十分です。</li>
+      <li><b>確かめる</b>：ドライバーを抜き、機器に1回差してみます。軽く「くっ」と抵抗があって奥まで入ればOKです。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4 力の加減 -->
+<section id="s4">
+  <h2><span class="n">4</span>力の加減 3段階</h2>
+  <div class="levels">
+    <div class="lv ok">
+      <svg viewBox="0 0 150 90" aria-hidden="true">
+        <rect x="10" y="40" width="80" height="10" rx="3" fill="#4a4a4a"/>
+        <rect x="90" y="34" width="50" height="22" rx="10" fill="#e5483d"/>
+        <ellipse cx="62" cy="34" rx="9" ry="7" fill="#f3c9a8" stroke="#c89874"/>
+        <ellipse cx="62" cy="56" rx="9" ry="7" fill="#f3c9a8" stroke="#c89874"/>
+      </svg>
+      <div><span class="tag">OK</span><b>軸を指先でつまんで回す</b><small>親指と人差し指で金属の軸を持つ。力が入りすぎない持ち方。</small></div>
+    </div>
+    <div class="lv mid">
+      <svg viewBox="0 0 150 90" aria-hidden="true">
+        <rect x="10" y="40" width="80" height="10" rx="3" fill="#4a4a4a"/>
+        <rect x="90" y="34" width="50" height="22" rx="10" fill="#e5483d"/>
+        <path d="M84 24 q32 -10 62 4 v38 q-30 14 -62 4 z" fill="#f3c9a8" stroke="#c89874" opacity=".95"/>
+      </svg>
+      <div><span class="tag">強すぎ</span><b>柄を手のひらで握って回す</b><small>普通のネジ回しの持ち方。一気に開きすぎる。</small></div>
+    </div>
+    <div class="lv ng">
+      <svg viewBox="0 0 150 90" aria-hidden="true">
+        <g transform="rotate(-18 75 45)">
+          <rect x="10" y="40" width="80" height="10" rx="3" fill="#4a4a4a"/>
+          <rect x="90" y="34" width="50" height="22" rx="10" fill="#e5483d"/>
+        </g>
+        <path d="M110 70 q10 -16 0 -32" stroke="#d6453d" stroke-width="3" fill="none" marker-end="url(#arr2)"/>
+        <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d6453d"/></marker></defs>
+        <line x1="20" y1="18" x2="44" y2="42" stroke="#d6453d" stroke-width="4"/>
+        <line x1="44" y1="18" x2="20" y2="42" stroke="#d6453d" stroke-width="4"/>
+      </svg>
+      <div><span class="tag">NG</span><b>てこにしてこじる</b><small>刃先を支点に柄を倒す。外筒が裂けたり絶縁体が欠けたりする。</small></div>
+    </div>
+  </div>
+  <div class="note">1回で太くなるのは<b>髪の毛1本分（約0.1mm）</b>が目安です。<b>1回ひねるごとに抜き差しで確かめ</b>、ゆるければもう1回。<b>3回やってもゆるいままなら中止</b>して、ケーブルを買い替えてください（原因が機器側のジャックの摩耗の可能性があります）。</div>
+</section>
+
+<!-- 5 やりすぎ -->
+<section id="s5">
+  <h2><span class="n">5</span>やりすぎた時の戻し方</h2>
+  <div class="card">
+    <figure>
+      <div class="sc"><svg viewBox="0 0 680 230" role="img" aria-label="やりすぎた状態と戻し方の図">
+        <!-- left: overdone -->
+        <text x="130" y="28" text-anchor="middle" font-size="16" fill="#d6453d" font-weight="700">やりすぎた状態</text>
+        <g transform="translate(130 120)">
+          <ellipse rx="70" ry="56" fill="#a9b2bf" stroke="#6b7685" stroke-width="2"/>
+          <ellipse rx="54" ry="42" fill="#f3ead2" stroke="#b9a77a"/>
+          <circle r="24" fill="#d4a43a"/><circle r="18" fill="#fff"/>
+          <path d="M-14 -58 L0 -40 L14 -58 z" fill="#fff"/>
+        </g>
+        <text x="130" y="205" text-anchor="middle" font-size="14" fill="#5d6475">切れ目が先だけV字に開き、筒が楕円に</text>
+        <!-- arrow -->
+        <path d="M250 120 h60" stroke="#1b2a4a" stroke-width="3" marker-end="url(#arr3)"/>
+        <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1b2a4a"/></marker></defs>
+        <!-- right: fix with cloth + pliers -->
+        <text x="490" y="28" text-anchor="middle" font-size="16" fill="#2f8f5b" font-weight="700">布を巻いてペンチで軽くはさむ</text>
+        <g transform="translate(490 120)">
+          <circle r="62" fill="none" stroke="#c9b8e0" stroke-width="14" stroke-dasharray="10 6"/>
+          <circle r="50" fill="#a9b2bf" stroke="#6b7685" stroke-width="2"/>
+          <circle r="38" fill="#f3ead2" stroke="#b9a77a"/>
+          <circle r="18" fill="#d4a43a"/><circle r="13" fill="#fff"/>
+          <rect x="-4" y="-52" width="8" height="14" fill="#fff"/>
+          <!-- pliers jaws: left and right (perpendicular to slit axis) -->
+          <rect x="-100" y="-14" width="30" height="28" rx="4" fill="#3d4b66"/>
+          <rect x="70" y="-14" width="30" height="28" rx="4" fill="#3d4b66"/>
+          <path d="M-112 0 h10 M102 0 h10" stroke="#3d4b66" stroke-width="6"/>
+        </g>
+        <text x="490" y="215" text-anchor="middle" font-size="14" fill="#5d6475">少しずつ回しながら、まわりから均等に丸へ戻す</text>
+      </svg></div>
+      <figcaption>左：開きすぎ。右：布越しに、切れ目と直角の方向（切れ目の両脇）から軽くはさむ。</figcaption>
+    </figure>
+    <p><b>こうなったら：</b>差し込みが急に固くなった、奥まで入らない、先端が楕円に見える。</p>
+    <div class="note warn" style="margin:0 0 12px">固いからといって<b>押し込まない</b>でください。無理に入れると機器側のジャックが押し広げられ、基板のはんだが割れて本体の修理になります。</div>
+    <ol class="steps">
+      <li>プラグの金属部分に薄い布（メガネ拭き程度）を1枚巻きます。傷とすべり止めのためです。</li>
+      <li>ペンチで、<b>切れ目と直角の方向</b>（切れ目の両脇を左右から）<b>軽く</b>はさみます。指でつまむくらいの力です。</li>
+      <li>プラグを少しずつ回しながら、ぐるっと一周まんべんなくはさみ、丸に近づけます。切れ目の真上と真下ばかりを強く潰すと、逆に楕円が強くなります。</li>
+      <li>1周ごとに機器へ差して確かめ、「くっ」と入る固さに戻ったら終わりです。</li>
+    </ol>
+    <p style="margin-top:8px"><b>交換する時：</b>外筒にヒビ、切れ目が裂けて長くなった、絶縁体が欠けた・白く変色した場合は直さず交換してください。</p>
+  </div>
+</section>
+
+<!-- 6 テープ禁止 -->
+<section id="s6">
+  <h2><span class="n">6</span>テープは巻かない</h2>
+  <div class="card">
+    <p>「プラグにテープを巻いて太くする」は<b>やってはいけません</b>。外筒そのものが電気の通り道（−側）なので、巻くと次のことが起きます。</p>
+    <ul class="dots">
+      <li><b>接触不良で熱を持つ</b>：テープの分だけ金属同士が触れる面積が減り、そこに電流が集中して発熱します。</li>
+      <li><b>糊がジャックの中に残る</b>：抜き差しでテープがよれて、糊や切れ端がジャックの奥に溜まり、次のプラグも接触不良になります。</li>
+      <li><b>アルミテープは破片でショートする</b>：導電性テープの破片が＋と−をつなぐと、アダプターや本体を壊します。</li>
+    </ul>
+    <div class="note"><b>代わりにできること：</b>ゆるさが少しだけなら、ケーブルを本体の裏で一回まとめて、<b>根元をケーブルクリップや結束バンドで本体や台に固定</b>します。プラグに横向きの力がかからなくなり、抜けかけが防げます（動画4本目）。</div>
+  </div>
+</section>
+
+<!-- 7 動画 -->
+<section id="s7">
+  <h2><span class="n">7</span>参考動画 4本</h2>
+  <p style="font-size:15px;color:var(--sub)">「マイナスドライバーでプラグの外筒の切れ目を広げる」作業そのものを映した動画は、12本ほど当たった範囲では見つかりませんでした。近いもの・役に立つものを4本載せます。</p>
+  <div class="videos">
+    <a class="vid" href="https://www.youtube.com/watch?v=msbmuZ3Gk-E" target="_blank" rel="noopener">
+      <span class="k">いちばん近い</span>
+      <b>細い工具でジャック内の端子を少し起こして直す（1分49秒）</b>
+      <span>「少しだけ曲げて接触を戻す」考え方は同じ。ただし曲げる場所は機器側のジャックで、このページ（プラグ側）とは逆です。</span>
+      <u>https://www.youtube.com/watch?v=msbmuZ3Gk-E</u>
+    </a>
+    <a class="vid" href="https://www.youtube.com/watch?v=R9z7IswaQv8" target="_blank" rel="noopener">
+      <span class="k">サイズ確認</span>
+      <b>DCプラグの規格解説（日本語）</b>
+      <span>外径・内径の測り方と、似たサイズの見分け方。そもそもサイズ違いでゆるいケースを除くために。</span>
+      <u>https://www.youtube.com/watch?v=R9z7IswaQv8</u>
+    </a>
+    <a class="vid" href="https://www.youtube.com/watch?v=iHyA4M0A8V4" target="_blank" rel="noopener">
+      <span class="k">サイズ確認</span>
+      <b>DigiKey：2.1mm と 2.5mm の見分け方（英語）</b>
+      <span>内径違いのプラグはほぼ同じ見た目でも、刺さるのにグラグラします。目で見て区別するコツ。</span>
+      <u>https://www.youtube.com/watch?v=iHyA4M0A8V4</u>
+    </a>
+    <a class="vid" href="https://www.youtube.com/watch?v=-s_uzxY4EN0" target="_blank" rel="noopener">
+      <span class="k">曲げない応急処置</span>
+      <b>ケーブルを本体に固定して抜け止めする</b>
+      <span>工具を使いたくない時・直してもまだ少しゆるい時に。テープの代わりはこちら。</span>
+      <u>https://www.youtube.com/watch?v=-s_uzxY4EN0</u>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>対象：Echo Show 5 などの DC丸プラグ（外径4.0mm・内径1.7mm、12V）。作業は自己責任で、少しでも焦げ臭い・熱い・ヒビがある場合は使わずに交換してください。</p>
+</footer>
+</div>
+</body>
+</html>
