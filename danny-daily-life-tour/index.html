@@ -15,8 +15,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23D9342B%22/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/ic-gate-20261215.jpg" as="image">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Archivo";src:url(fonts/archivo-var-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--bg:#F1EFEA;--ink:#121212;--red:#D9342B;--mu:#5D5A54;--line:#D8D3C8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -25,16 +28,28 @@ img{max-width:100%;display:block}
 h1,h2,h3{font-family:Archivo,"Noto Sans JP",sans-serif;font-stretch:62%;font-weight:900;letter-spacing:-.01em;text-transform:uppercase}
 .col{max-width:700px;margin:0 auto;padding:0 16px}
 
-/* hero */
-.kick{margin:22px 2px 6px;color:var(--red);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-h1{margin:0 2px 14px;font-size:clamp(40px,11vw,72px);line-height:.95}
-h1 em{font-style:normal;color:var(--red)}
-.lede{margin:0 2px 16px;font-size:17px;color:#2A2925}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.pill{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em;line-height:1}
-.pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.heroimg{border-radius:16px;overflow:hidden;aspect-ratio:16/9}
-.heroimg img{width:100%;height:100%;object-fit:cover}
+/* hero — 案3「巨大文字」（danny-hero-5 の案3モックと同寸。1u = 390px幅の1px、幅520pxで頭打ち） */
+.hero{--u:calc(min(100vw,520px)/390);position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--u)*30) calc(var(--u)*12) calc(var(--u)*64);background:#121212;color:#fff;line-height:1.3}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:58% 50%}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,#000a 0%,#0005 40%,#0008 75%,#000d 100%)}
+.hero>*:not(.ph):not(.sh):not(.cue){position:relative}
+.hero .kk{margin:0;font-weight:800;font-size:calc(var(--u)*12.5);letter-spacing:.14em;text-transform:uppercase}
+.hero .sp1{flex:124 1 0;min-height:calc(var(--u)*40)}
+.hero .sp2{flex:125 1 0;min-height:calc(var(--u)*40)}
+.hero h1{margin:0;font-size:1em;line-height:1;width:100%}
+.hero h1>span{display:block}
+.hero .a{font-size:calc(var(--u)*38);line-height:1;letter-spacing:.22em;padding-left:.22em}
+.hero .big{font-size:calc(var(--u)*150);line-height:.8;margin-top:calc(var(--u)*6)}
+.hero .big.o{color:transparent;-webkit-text-stroke:calc(var(--u)*2.5) #fff}
+.hero h1>span.jp{display:inline-block;margin-top:calc(var(--u)*14);font-size:calc(var(--u)*56);line-height:1;background:var(--red);padding:calc(var(--u)*4) calc(var(--u)*18) calc(var(--u)*6);border-radius:999px}
+.hero .pls{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*7);margin:0 calc(var(--u)*4)}
+.hero .pl{display:inline-flex;align-items:center;height:calc(var(--u)*32);padding:0 calc(var(--u)*13);border-radius:999px;font-weight:800;font-size:calc(var(--u)*12.5);letter-spacing:.01em;line-height:1;white-space:nowrap}
+.hero .pl.w{background:#fff;color:var(--ink)}
+.hero .pl.gw{color:#fff;box-shadow:inset 0 0 0 calc(var(--u)*1.8) #fffc;background:#0003;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero .cue{position:absolute;left:50%;bottom:calc(var(--u)*16);transform:translateX(-50%);font-weight:800;font-size:calc(var(--u)*10.5);letter-spacing:.2em;color:#fffd;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*4);text-decoration:none}
+.hero .cue::after{content:"";width:calc(var(--u)*1.5);height:calc(var(--u)*22);background:linear-gradient(#fff,#fff0)}
+.lede{margin:22px 2px 0;font-size:17px;color:#2A2925;scroll-margin-top:12px}
 
 /* toc */
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
@@ -106,17 +121,23 @@ footer strong{color:var(--ink)}
 </style>
 </head>
 <body>
+<header class="hero">
+  <div class="ph"><img src="img/ic-gate-20261215.jpg" alt="Tapping a Suica card and phone at a station ticket gate" width="900" height="502" fetchpriority="high"></div>
+  <div class="sh"></div>
+  <p class="kk">Private tour · Tokyo · for Danny</p>
+  <div class="sp1"></div>
+  <h1><span class="a">A day of</span><span class="big">Every</span><span class="big o">day</span><span class="jp">Japan</span></h1>
+  <div class="sp2"></div>
+  <div class="pls">
+    <span class="pl w">Dec 23 · 9:00–13:00</span>
+    <span class="pl gw">Private · 1 guest</span>
+    <span class="pl gw">With Yuuki, Anime Sensei</span>
+  </div>
+  <a class="cue" href="#intro">SCROLL</a>
+</header>
 <main class="col">
 
-<p class="kick">Private tour · Tokyo · for Danny</p>
-<h1>A day of<br>everyday<br><em>Japan</em></h1>
-<p class="lede">Skip the checklist sights. This morning is about the small things you'll do every day of your trip — ordering coffee, tapping through a ticket gate, finding a trash can, saying the right thing at the right time — practiced for real, out on the street, with someone next to you.</p>
-<div class="pills">
-  <span class="pill">Dec 23 · 9:00–13:00</span>
-  <span class="pill ghost">Private · 1 guest</span>
-  <span class="pill ghost">With Yuuki, Anime Sensei</span>
-</div>
-<div class="heroimg"><img src="img/platform-20261215.jpg" alt="Commuters lining up in neat rows on a Yamanote Line platform in Tokyo" width="900" height="600"></div>
+<p class="lede" id="intro">Skip the checklist sights. This morning is about the small things you'll do every day of your trip — ordering coffee, tapping through a ticket gate, finding a trash can, saying the right thing at the right time — practiced for real, out on the street, with someone next to you.</p>
 
 <nav class="toc" aria-label="Sections">
   <a href="#plan">The plan</a>
