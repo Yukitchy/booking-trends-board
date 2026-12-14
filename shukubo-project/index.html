@@ -115,6 +115,11 @@ td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
 .final h2{color:#ffe45c;margin:0 0 8px;font-size:24px}
 .final a{color:#ffe45c;font-weight:800}
 footer{color:#8b98b8;font-size:12.5px;margin-top:24px}
+a.ref{color:#1d4ed8;font-weight:800;text-decoration:underline;text-decoration-color:#f5c400;text-decoration-thickness:2px;text-underline-offset:3px}
+a.ref::after{content:"↗";font-size:.72em;margin-left:1px;vertical-align:2px}
+.final a.ref{color:#ffe45c}
+.fbox a.ref{color:inherit}
+.pcard .links{display:block;margin-top:6px;line-height:1.9}
 .rail{display:none}
 @media(max-width:820px){
  aside{display:none}main{padding:20px 14px 110px}
@@ -146,7 +151,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:24px}
 </aside>
 <main>
 <h1><span class="hl">宿坊</span>プロジェクト</h1>
-<p class="lead">実家がお寺の野田さんが考えている、外国人向けの宿坊ツアーについてまとめました。ユウキのガイドと発信、OTERA STAYの宿坊網が合流すると何ができるかを、写真と図で整理しています。</p>
+<p class="lead">実家がお寺の野田さんが考えている、外国人向けの宿坊ツアーについてまとめました。<a class="ref" href="https://animesenseijp.com/tours/" target="_blank" rel="noopener">ユウキのガイド</a>と発信、<a class="ref" href="https://oterastay.com/" target="_blank" rel="noopener">OTERA STAY</a>の宿坊網が合流すると何ができるかを、写真と図で整理しています。</p>
 
 <section class="schedule" id="schedule">
 <div class="row1"><span class="tag">まずここで話しましょう</span><h2>3人で30分、顔合わせの日程調整</h2></div>
@@ -163,27 +168,27 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:24px}
 <a class="cover" href="https://oterastay.com/"><img src="img/feature01.webp" alt="お寺の廊下"><span>寺に泊まる。寺で、ととのう。</span></a>
 <div><small>SHUKUBO PROJECT</small>
 <h2>お寺に泊まる旅を、<br>海外の人へ。</h2>
-<p>野田さんのお寺、ユウキのガイドと英語発信、OTERA STAYの全国10宿坊。3つが合流すると、海外の人が英語で見つけて、そのまま申し込める形になります。</p></div>
+<p>野田さんのお寺、ユウキのガイドと英語発信、<a class="ref" href="https://oterastay.com/" target="_blank" rel="noopener">OTERA STAY</a>の全国10宿坊。3つが合流すると、海外の人が英語で見つけて、そのまま申し込める形になります。</p></div>
 </div>
 
 <h2 class="sec" id="people"><span class="bk">＼</span> 登場人物 <span class="bk">／</span></h2>
-<p class="sub">誰が何を持っているかをまとめました。野田さんはGitHubのイラストアイコン、ヨシくんはnoteのアイコンで示しています。</p>
+<p class="sub">誰が何を持っているかをまとめました。野田さんは<a class="ref" href="https://github.com/YudaiNoda3576" target="_blank" rel="noopener">GitHub</a>のイラストアイコン、ヨシくんはnoteのアイコンで示しています。</p>
 <div class="people">
-<div class="pcard"><img src="img/yudai-face-20261214.jpg" alt="野田雄大さん"><b>野田雄大さん</b><span>企画の中心・滋賀</span><small>寺生まれのエンジニア。実家のお寺と地域振興、仕組み作り</small><a href="https://youtrust.jp/users/yudainoda">公開プロフィール ↗</a></div>
-<div class="pcard"><img src="img/yuuki-face-20261214.jpg" alt="ユウキ"><b>ユウキ</b><span>ガイド・英語発信・東京</span><small>海外ゲストの案内、英語での発信、AIを使った仕組み作り</small></div>
-<div class="pcard"><img src="img/kato-face-20261214.jpg" alt="加藤明仁さん"><b>加藤明仁さん</b><span>OTERA STAY代表</span><small>全国10か所の宿坊をまとめて発信する受け皿</small><a href="https://oterastay.com/">OTERA STAY ↗</a></div>
+<div class="pcard"><img src="img/yudai-face-20261214.jpg" alt="野田雄大さん"><b>野田雄大さん</b><span>企画の中心・滋賀</span><small>寺生まれのエンジニア。実家のお寺と地域振興、仕組み作り</small><a href="https://youtrust.jp/users/yudainoda">公開プロフィール ↗</a><span class="links"><a class="ref" href="https://sikmi.com/" target="_blank" rel="noopener">しくみ製作所</a>　<a class="ref" href="https://aitech-japan.co.jp/partners/" target="_blank" rel="noopener">musubix紹介</a></span></div>
+<div class="pcard"><img src="img/yuuki-face-20261214.jpg" alt="ユウキ"><b>ユウキ</b><span>ガイド・英語発信・東京</span><small>海外ゲストの案内、英語での発信、AIを使った仕組み作り</small><span class="links"><a class="ref" href="https://animesenseijp.com/tours/" target="_blank" rel="noopener">Anime Sensei Tours</a></span></div>
+<div class="pcard"><img src="img/kato-face-20261214.jpg" alt="加藤明仁さん"><b>加藤明仁さん</b><span>OTERA STAY代表</span><small>全国10か所の宿坊をまとめて発信する受け皿</small><a href="https://oterastay.com/">OTERA STAY ↗</a><span class="links"><a class="ref" href="https://sharewing.jp/about/" target="_blank" rel="noopener">シェアウィング</a></span></div>
 <div class="pcard"><img src="img/yoshi-face-20261214.jpg" alt="ヨシくん"><b>ヨシくん</b><span>紹介者</span><small>観光ツアーガイドの文脈で、野田さんとユウキをつないでくれた方です</small></div>
 </div>
 <div class="flow">
-<div class="fbox y">野田さん<small>お寺・地域・技術</small></div><div class="arr">＋</div>
-<div class="fbox b">ユウキ<small>ガイド・英語・発信</small></div><div class="arr">＋</div>
-<div class="fbox y">加藤さん<small>宿坊10軒・予約の受け皿</small></div><div class="arr">→</div>
+<div class="fbox y"><a class="ref" href="https://youtrust.jp/users/yudainoda" target="_blank" rel="noopener">野田さん</a><small>お寺・地域・技術</small></div><div class="arr">＋</div>
+<div class="fbox b"><a class="ref" href="https://animesenseijp.com/tours/" target="_blank" rel="noopener">ユウキ</a><small>ガイド・英語・発信</small></div><div class="arr">＋</div>
+<div class="fbox y"><a class="ref" href="https://sharewing.jp/about/" target="_blank" rel="noopener">加藤さん</a><small>宿坊10軒・予約の受け皿</small></div><div class="arr">→</div>
 <div class="fbox n">海外ゲスト<small>泊まる・体験する</small></div>
 </div>
 <p class="cap">ヨシくんの紹介で野田さんとユウキがつながり、加藤さんの宿坊網へ広がる関係図です。</p>
 
 <h2 class="sec" id="place"><span class="bk">＼</span> 場所の写真 <span class="bk">／</span></h2>
-<p class="sub">宿坊の空気感です。写真はOTERA STAY公式サイトの実写真で、押すと公式サイトへ移動します。</p>
+<p class="sub">宿坊の空気感です。写真は<a class="ref" href="https://oterastay.com/" target="_blank" rel="noopener">OTERA STAY公式サイト</a>の実写真で、押すと公式サイトへ移動します。</p>
 <a class="hero" href="https://oterastay.com/"><img src="img/encounter01.webp" alt="お寺へ続く参道"><span>参道を歩いて、お寺へ</span></a>
 <div class="tiles">
 <a href="https://oterastay.com/"><img src="img/feature02.webp" alt="住職が迎える"><span>住職が迎える</span></a>
@@ -191,27 +196,27 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:24px}
 <a href="https://oterastay.com/"><img src="img/encounter03.webp" alt="本堂でのお勤め"><span>本堂でのお勤め</span></a>
 <a href="https://oterastay.com/"><img src="img/flow03.webp" alt="写経の体験"><span>写経の体験</span></a>
 </div>
-<div class="pins"><span>東京 ユウキ</span><i>→</i><span>滋賀 野田さんのお寺</span><i>→</i><span>全国10宿坊 OTERA STAY</span></div>
+<div class="pins"><span>東京 ユウキ</span><i>→</i><span>滋賀 野田さんのお寺</span><i>→</i><span>全国10宿坊 <a class="ref" href="https://oterastay.com/" target="_blank" rel="noopener">OTERA STAY</a></span></div>
 
 <h2 class="sec" id="problems"><span class="bk">＼</span> 抱えている問題 <span class="bk">／</span></h2>
 <p class="sub">紹介の話と公開情報からの読み取りです。合っているかは最初の顔合わせで確認します。</p>
 <div class="probs">
-<div class="prob"><span class="n">1</span><h3>手が回らない</h3><p>本業のPMと立ち上げたばかりのmusubixで時間がいっぱいです。お寺の企画を進める手が足りません。</p></div>
+<div class="prob"><span class="n">1</span><h3>手が回らない</h3><p>本業のPMと立ち上げたばかりの<a class="ref" href="https://aitech-japan.co.jp/partners/" target="_blank" rel="noopener">musubix</a>で時間がいっぱいです。お寺の企画を進める手が足りません。</p></div>
 <div class="prob"><span class="n">2</span><h3>海外への導線がない</h3><p>海外の人に見つけてもらい、英語で案内して申し込んでもらう流れがまだありません。</p></div>
 <div class="prob"><span class="n">3</span><h3>お寺側の受け入れ</h3><p>泊まることや体験をどこまでできるか。作法や都合を守る合意作りが先に必要です。</p></div>
 <div class="prob"><span class="n">4</span><h3>続く形にすること</h3><p>予約や案内やお礼まで回って、お金も回る形にしないと続きません。</p></div>
 </div>
-<div class="alert"><b>読み取りの要点。</b> 野田さんは「作る力」と「回す力」と「お寺の素地」をすべて持っています。足りないのは時間と、海外のお客さんへ届ける導線と、宿坊の受け入れの仕組みです。ユウキとOTERA STAYは、まさにそこを埋める組み合わせになります。</div>
+<div class="alert"><b>読み取りの要点。</b> 野田さんは「作る力」と「回す力」と「お寺の素地」をすべて持っています。足りないのは時間と、海外のお客さんへ届ける導線と、宿坊の受け入れの仕組みです。ユウキと<a class="ref" href="https://oterastay.com/" target="_blank" rel="noopener">OTERA STAY</a>は、まさにそこを埋める組み合わせになります。</div>
 
 <h2 class="sec" id="noda"><span class="bk">＼</span> 野田さんのこと <span class="bk">／</span></h2>
 <p class="sub">公開プロフィールと発信から分かる範囲です。出典はページ下部にまとめました。</p>
 <div class="timeline">
-<div class="step"><i>寺</i><span><b>寺生まれ。</b>同志社大学を出て、ウィンドサーフィンで世界選手権に出場。カナダ留学のあと「未来の住職塾」へ。お寺と外の世界、両方を知っているのが強みです。</span></div>
-<div class="step"><i>職</i><span><b>地域のスーパーからエンジニアへ。</b>新卒で地域のスーパーに入り販売や仕入れを経験。その後プログラミングを学び、2022年からしくみ製作所でエンジニアとPMを兼ねています。</span></div>
-<div class="step"><i>PM</i><span><b>大きな仕事を回す力。</b>10人ほどのチームの調整や顧客との折衝、要件の整理を担当。100〜150人月規模の管理経験があると公開プロフィールにあります。</span></div>
+<div class="step"><i>寺</i><span><b>寺生まれ。</b><a class="ref" href="https://www.doshisha.ac.jp/" target="_blank" rel="noopener">同志社大学</a>を出て、ウィンドサーフィンで世界選手権に出場。カナダ留学のあと「<a class="ref" href="https://mirai-j.net/" target="_blank" rel="noopener">未来の住職塾</a>」へ。お寺と外の世界、両方を知っているのが強みです。</span></div>
+<div class="step"><i>職</i><span><b>地域のスーパーからエンジニアへ。</b>新卒で地域のスーパーに入り販売や仕入れを経験。その後プログラミングを学び、2022年から<a class="ref" href="https://sikmi.com/" target="_blank" rel="noopener">しくみ製作所</a>でエンジニアとPMを兼ねています。</span></div>
+<div class="step"><i>PM</i><span><b>大きな仕事を回す力。</b>10人ほどのチームの調整や顧客との折衝、要件の整理を担当。100〜150人月規模の管理経験があると<a class="ref" href="https://youtrust.jp/users/yudainoda" target="_blank" rel="noopener">公開プロフィール</a>にあります。</span></div>
 <div class="step"><i>技</i><span><b>作る力も幅広い。</b>Ruby on Railsでの高速な試作、React、AWS。AIを使った開発や越境EC、Webマーケティング支援まで。TOEIC 810点で英語も使えます。</span></div>
-<div class="step"><i>今</i><span><b>2026年7月に合同会社musubixを設立。</b>中小企業やスタートアップ向けにWebアプリ開発、AIによる業務改善、CTO代行を行っています。AIエージェントの自社サービス「Ninja Office」も提供しています。</span></div>
-<div class="step"><i>発</i><span><b>発信もしています。</b>Xでは「仏教系エンジニア」として発信し、GitHubやブログ、プログラミングスクールのメンターも務めています。やってみたいことは「サービスを作ること」と書いています。</span></div>
+<div class="step"><i>今</i><span><b>2026年7月に<a class="ref" href="https://aitech-japan.co.jp/partners/" target="_blank" rel="noopener">合同会社musubix</a>を設立。</b>中小企業やスタートアップ向けにWebアプリ開発、AIによる業務改善、CTO代行を行っています。AIエージェントの自社サービス「<a class="ref" href="https://aitech-japan.co.jp/partners/" target="_blank" rel="noopener">Ninja Office</a>」も提供しています。</span></div>
+<div class="step"><i>発</i><span><b>発信もしています。</b><a class="ref" href="https://x.com/1582Anch" target="_blank" rel="noopener">X</a>では「仏教系エンジニア」として発信し、<a class="ref" href="https://github.com/YudaiNoda3576" target="_blank" rel="noopener">GitHub</a>や<a class="ref" href="https://techhotoke.hatenablog.com/" target="_blank" rel="noopener">ブログ</a>、<a class="ref" href="https://daily-trial.com/java/" target="_blank" rel="noopener">プログラミングスクール</a>のメンターも務めています。やってみたいことは「サービスを作ること」と書いています。</span></div>
 </div>
 
 <h2 class="sec"><span class="bk">＼</span> 流れの整理 <span class="bk">／</span></h2>
@@ -227,14 +232,14 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:24px}
 <p class="sub">誰のどんな問題を解決するかという観点で整理しました。</p>
 <div class="tblwrap"><table>
 <tr><th>人</th><th>持っているもの</th><th>困っていること</th><th>合流すると</th></tr>
-<tr><td>野田さん</td><td>お寺と地域への思い、エンジニアの技術</td><td>企画を進める手が足りない</td><td>案内と発信を任せて、お寺側に集中できる</td></tr>
-<tr><td>ユウキ</td><td>海外のお客さん、ガイド、英語発信、AI活用</td><td>東京の外に広げる題材がほしい</td><td>宿坊という新しい案内先が増える</td></tr>
-<tr><td>加藤さん</td><td>全国10か所の宿坊と発信の仕組み</td><td>宿坊と体験の中身を増やしたいはず</td><td>新しいお寺と体験が加わる</td></tr>
+<tr><td><a class="ref" href="https://youtrust.jp/users/yudainoda" target="_blank" rel="noopener">野田さん</a></td><td>お寺と地域への思い、エンジニアの技術</td><td>企画を進める手が足りない</td><td>案内と発信を任せて、お寺側に集中できる</td></tr>
+<tr><td><a class="ref" href="https://animesenseijp.com/tours/" target="_blank" rel="noopener">ユウキ</a></td><td>海外のお客さん、ガイド、英語発信、AI活用</td><td>東京の外に広げる題材がほしい</td><td>宿坊という新しい案内先が増える</td></tr>
+<tr><td><a class="ref" href="https://sharewing.jp/about/" target="_blank" rel="noopener">加藤さん</a></td><td>全国10か所の宿坊と発信の仕組み</td><td>宿坊と体験の中身を増やしたいはず</td><td>新しいお寺と体験が加わる</td></tr>
 <tr><td>海外のお客さん</td><td>日本らしい体験への興味</td><td>宿坊の探し方と予約の仕方が分からない</td><td>英語で見つけて、そのまま申し込める</td></tr>
 </table></div>
 
 <h2 class="sec" id="plans"><span class="bk">＼</span> できそうなこと5案 <span class="bk">／</span></h2>
-<p class="sub">総合は、始めやすさと広がりの目安です。写真はOTERA STAY公式の実写真です。</p>
+<p class="sub">総合は、始めやすさと広がりの目安です。写真は<a class="ref" href="https://oterastay.com/" target="_blank" rel="noopener">OTERA STAY公式</a>の実写真です。</p>
 
 <article class="plan" id="plan01">
 <div class="planhead"><div class="num">01</div><div><h3>宿坊ツアーを商品にする <span class="rec">まずこれ</span></h3><p class="tag">まず売れる形を1つ作る</p></div></div>
@@ -261,7 +266,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:24px}
 </article>
 
 <article class="plan" id="plan03">
-<div class="planhead"><div class="num">03</div><div><h3>OTERA STAYとつなぐ</h3><p class="tag">加藤さんの仕組みと合流</p></div></div>
+<div class="planhead"><div class="num">03</div><div><h3><a class="ref" href="https://oterastay.com/" target="_blank" rel="noopener">OTERA STAY</a>とつなぐ</h3><p class="tag">加藤さんの仕組みと合流</p></div></div>
 <div class="planbody">
 <a class="ph" href="https://oterastay.com/"><img src="img/feature02.webp" alt="住職が迎える"><span>全国10か所の宿坊</span></a>
 <div class="pflow"><div><i>1</i><span>3人で話して、合うところを探す</span></div><div><i>2</i><span>野田さんのお寺が入れるか聞く</span></div><div><i>3</i><span>ユウキが案内と発信で入る形を決める</span></div></div>
@@ -288,7 +293,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:24px}
 <div class="planhead"><div class="num">05</div><div><h3>予約と案内の仕組みを作る</h3><p class="tag">エンジニア同士の仕組み作り</p></div></div>
 <div class="planbody">
 <a class="ph" href="https://oterastay.com/"><img src="img/flow01.webp" alt="宿坊に到着する客"><span>予約・案内・お礼まで</span></a>
-<div class="pflow"><div><i>1</i><span>予約から当日の案内までの流れを決める</span></div><div><i>2</i><span>野田さんのAIサービス「Ninja Office」や技術で小さな仕組みを作る</span></div><div><i>3</i><span>AIで返信の下書きや案内文を助ける</span></div></div>
+<div class="pflow"><div><i>1</i><span>予約から当日の案内までの流れを決める</span></div><div><i>2</i><span>野田さんのAIサービス「<a class="ref" href="https://aitech-japan.co.jp/partners/" target="_blank" rel="noopener">Ninja Office</a>」や技術で小さな仕組みを作る</span></div><div><i>3</i><span>AIで返信の下書きや案内文を助ける</span></div></div>
 </div>
 <div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>手が回っていないところを直接助けられる</li><li>ほかのお寺にも広げられる</li></ul></div>
 <div class="cell"><h4>気をつける点</h4><ul><li>最初から大きく作ると止まりやすい</li></ul></div></div>
@@ -302,7 +307,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:24px}
 <li>野田さんのお寺で、泊まることと体験はどこまでできるか</li>
 <li>お寺側で大事にしたい作法と、やってはいけないこと</li>
 <li>いつ頃から受け入れられそうか。繁忙期と避けたい時期</li>
-<li>OTERA STAYに入る形が合うか。合わない場合の別の組み方</li>
+<li><a class="ref" href="https://oterastay.com/" target="_blank" rel="noopener">OTERA STAY</a>に入る形が合うか。合わない場合の別の組み方</li>
 <li>最初に試す小さな形はどれか。1回やってみる日を決める</li>
 <li>お金の分け方と、誰が何を担当するか</li>
 </ul></div>
@@ -323,7 +328,11 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:24px}
 <li><a href="https://aitech-japan.co.jp/partners/">AITECH認定パートナー紹介</a>（AI業務改善、Ninja Office）</li>
 <li><a href="https://daily-trial.com/java/">デイトラJavaコース</a>（メンター紹介）</li>
 <li><a href="https://oterastay.com/">OTERA STAY</a>（全国10か所の宿坊、場所の写真）</li>
-<li><a href="https://sharewing.jp/about/">シェアウィング</a>（加藤さんの写真）</li>
+<li><a href="https://sharewing.jp/about/">シェアウィング</a>（加藤さんの会社、写真）</li>
+<li><a href="https://sikmi.com/">しくみ製作所</a>（野田さんの所属会社）</li>
+<li><a href="https://mirai-j.net/">未来の住職塾</a></li>
+<li><a href="https://github.com/YudaiNoda3576">野田さんのGitHub</a>　<a href="https://techhotoke.hatenablog.com/">はてなブログ</a>　<a href="https://x.com/1582Anch">X</a></li>
+<li><a href="https://animesenseijp.com/tours/">Anime Sensei Tours</a>（ユウキのツアー）</li>
 </ul></div>
 <footer>2026年12月14日のやり取りをもとにまとめたページです。連絡先やLINEの生ログは入れていません。</footer>
 </main></div>
