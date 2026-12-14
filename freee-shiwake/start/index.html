@@ -250,9 +250,15 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 
 @media(max-width:899px){.logo{width:78px}.help{display:none}#openExport{display:none}.topbtn{font-size:10.5px;padding:5px 8px;min-height:28px}}
 @media(max-width:360px){.logo{width:64px}.topbtn{font-size:10px;padding:4px 7px}}
+
+.drop{border:2.5px dashed rgba(17,38,92,.4);border-radius:16px;padding:18px;text-align:center;font-weight:900;line-height:1.7;background:#f6f7f9;cursor:pointer}
+.drop.over{border-color:var(--yellow);background:var(--soft)}
+.drop img{max-width:100%;max-height:300px;border-radius:12px;display:block;margin:0 auto}
+.autoInfo{background:#f6f7f9;border-radius:12px;padding:11px 14px;line-height:1.75;font-weight:700;font-size:13.5px;white-space:pre-wrap;word-break:break-word}
+.reportLink{border:0;background:none;color:#b3261e;font-weight:900;text-decoration:underline;padding:8px 4px;font-size:14px}
 </style></head><body><div class="wrap">
 <div class="top"><h1><img class="logo" src="../logo-shiwake-navi.png" alt="仕分けナビ"></h1>
-<p class="lead">推測文を読んで、合っていればタップ。違えば自由入力・音声入力で教えてください。</p><div class="topbtns"><button class="topbtn primary" id="openImport">自分の明細</button><button class="topbtn" id="openExport">結果を出す</button><a class="help" href="../guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div></div>
+<p class="lead">推測文を読んで、合っていればタップ。違えば自由入力・音声入力で教えてください。</p><div class="topbtns"><button class="topbtn primary" id="openImport">自分の明細</button><button class="topbtn" id="openExport">結果を出す</button><button class="topbtn" id="openReport">困ったら報告</button><a class="help" href="../guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div></div>
 <div class="lay">
 <section class="panel listpane"><h2><span id="listtitle">明細一覧</span><span id="remain"></span></h2><input id="search" placeholder="名前で絞り込み" style="height:42px;margin:10px 0 4px"><div class="scroll" id="list"></div></section>
 <div class="center"><section class="panel" id="card"></section>
@@ -277,7 +283,7 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 <button class="bigbtn primary" id="addImport">貼った分を足す</button>
 <button class="bigbtn dark" id="startImport">仕分けを始める</button>
 </div>
-<div class="rowbtns"><button class="bigbtn" id="closeImport">閉じる</button><button class="bigbtn" id="clearImport">入れた明細を消す</button></div>
+<div class="rowbtns"><button class="reportLink" data-report>困ったら報告</button><button class="bigbtn" id="closeImport">閉じる</button><button class="bigbtn" id="clearImport">入れた明細を消す</button></div>
 <p class="notebox">freeeの画面は一度に500件までですが、このページへは何回でも足せます。たとえば銀行500件とカード300件なら、2回に分けて貼れば800件全部入ります。期間が重なっても、同じ明細は二重に入りません。分からない明細は「保留」で進めて大丈夫です。</p>
 </div></div>
 <div class="modal" id="exporter" role="dialog" aria-modal="true" aria-label="結果を出す"><div class="sheet">
@@ -288,11 +294,29 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 <div class="rowbtns">
 <button class="bigbtn primary" id="copyExport">AIへ渡す文をコピー</button>
 <button class="bigbtn" id="downloadCsv">CSVで保存</button>
-<button class="bigbtn dark" id="closeExport">閉じる</button>
+<button class="reportLink" data-report>困ったら報告</button><button class="bigbtn dark" id="closeExport">閉じる</button>
 </div>
 <p class="err" id="exportMsg"></p>
 </div></div>
-<nav class="bottom"><button data-act="prog">進捗</button><button data-act="prev">前へ</button><button data-act="next" class="primary">次へ</button><button data-act="hold">保留</button><button data-act="done">完了</button></nav>
+
+<div class="modal" id="reporter" role="dialog" aria-modal="true" aria-label="困ったら報告"><div class="sheet">
+<h2>困ったら報告</h2>
+<p>エラー画面のスクショを入れて、何が起きたか短く書いてください。明細の中身や金額は報告文へ入れません。画像はこの端末の中だけで扱います。</p>
+<div class="drop" id="dropZone" tabindex="0" role="button" aria-label="スクショを入れる">ここを押してスクショを選ぶ<br>貼り付け・ドラッグでも入れられます<input id="shotBox" type="file" accept="image/*" hidden></div>
+<div class="rowbtns" id="shotBtns" style="display:none"><button class="bigbtn" id="clearShot">画像を消す</button></div>
+<p style="margin:14px 0 6px;font-weight:900">何が起きましたか</p>
+<textarea id="reportWhat" style="min-height:84px" placeholder="例：貼ったら赤い文字が出て進めません"></textarea>
+<p style="margin:14px 0 6px;font-weight:900">自動で入ること</p>
+<div class="autoInfo" id="autoInfo"></div>
+<div class="rowbtns">
+<button class="bigbtn primary" id="shareReport">共有で送る</button>
+<button class="bigbtn" id="copyReport">報告文をコピー</button>
+<button class="bigbtn" id="saveReport">まとめて保存</button>
+<button class="bigbtn dark" id="closeReport">閉じる</button>
+</div>
+<p class="err" id="reportMsg"></p>
+</div></div>
+<nav class="bottom"><button id="openReportM" aria-label="困ったら報告">報告</button><button data-act="prev">前へ</button><button data-act="next" class="primary">次へ</button><button data-act="hold">保留</button><button data-act="done">完了</button></nav>
 <script>
 const defaultItems=[];
 
@@ -461,4 +485,29 @@ $('downloadCsv').onclick=()=>{
 };
 if(!items.length){updateImportCount('');$('importer').classList.add('open')}
 render();
+
+/* 困ったら報告 */
+let lastErrors=[];let shotFile=null,shotUrl='';
+window.addEventListener('error',e=>{if(e.message)lastErrors.push(String(e.message).slice(0,300));lastErrors=lastErrors.slice(-3)});
+window.addEventListener('unhandledrejection',e=>{lastErrors.push(String(e.reason&&e.reason.message||e.reason||'').slice(0,300));lastErrors=lastErrors.slice(-3)});
+function reportStep(){if($('importer').classList.contains('open'))return '明細を入れる画面';if($('exporter').classList.contains('open'))return '結果を出す画面';if(!items.length)return '最初の画面（明細はまだ0件）';return '仕分け中（'+(i+1)+'件目／全部で'+items.length+'件）'}
+function reportAuto(){const ua=navigator.userAgent;const dev=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android':/Macintosh/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':'その他';const br=/Edg\//.test(ua)?'Edge':/CriOS|Chrome\//.test(ua)?'Chrome':/FxiOS|Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'その他';
+return '今の手順：'+reportStep()+'\n入っている明細：'+items.length+'件（判断済み'+Object.keys(ans).length+'件）\n端末：'+dev+'／'+br+'（画面 '+window.innerWidth+'×'+window.innerHeight+'）\nページのエラー：'+(lastErrors.length?lastErrors.join(' / '):'なし')+'\n日時：'+new Date().toLocaleString('ja-JP')}
+function reportText(){return '【仕分けナビ 困った報告】\n何が起きたか：'+($('reportWhat').value.trim()||'（未記入）')+'\n'+reportAuto()+'\nスクショ：'+(shotFile?'あり（一緒に送ります）':'なし')}
+function refreshReport(){$('autoInfo').textContent=reportAuto()}
+function openReport(){refreshReport();$('reporter').classList.add('open')}
+$('openReport').onclick=openReport;$('openReportM').onclick=openReport;
+document.querySelectorAll('[data-report]').forEach(b=>b.onclick=openReport);
+$('closeReport').onclick=()=>$('reporter').classList.remove('open');
+$('reporter').addEventListener('click',e=>{if(e.target.id==='reporter')$('reporter').classList.remove('open')});
+function setShot(f){if(!f||!f.type.startsWith('image/')){$('reportMsg').textContent='画像を選んでください。';return}shotFile=f;if(shotUrl)URL.revokeObjectURL(shotUrl);shotUrl=URL.createObjectURL(f);$('dropZone').innerHTML='<img alt="入れたスクショ" src="'+shotUrl+'">';$('shotBtns').style.display='flex';$('reportMsg').textContent='スクショが入りました。'}
+$('dropZone').onclick=()=>$('shotBox').click();
+$('shotBox').onchange=e=>setShot(e.target.files[0]);
+$('clearShot').onclick=()=>{shotFile=null;if(shotUrl)URL.revokeObjectURL(shotUrl);shotUrl='';$('shotBox').value='';$('dropZone').innerHTML='ここを押してスクショを選ぶ<br>貼り付け・ドラッグでも入れられます<input id="shotBox" type="file" accept="image/*" hidden>';$('shotBox').onchange=e=>setShot(e.target.files[0]);$('shotBtns').style.display='none'};
+document.addEventListener('paste',e=>{if(!$('reporter').classList.contains('open'))return;const f=[...(e.clipboardData||{}).files||[]].find(x=>x.type.startsWith('image/'));if(f)setShot(f)});
+['dragover','dragleave','drop'].forEach(ev=>$('dropZone').addEventListener(ev,e=>{e.preventDefault();$('dropZone').classList.toggle('over',ev==='dragover');if(ev==='drop')setShot(e.dataTransfer.files[0])}));
+$('copyReport').onclick=async()=>{try{await navigator.clipboard.writeText(reportText());$('reportMsg').textContent='報告文をコピーしました。スクショと一緒に送ってください。'}catch(e){$('reportMsg').textContent='コピーできませんでした。「まとめて保存」を使ってください。'}};
+$('saveReport').onclick=()=>{const finish=dataUrl=>{const html='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>仕分けナビ 困った報告</title><body style="font-family:sans-serif;line-height:1.8;padding:20px"><h1>仕分けナビ 困った報告</h1><pre style="white-space:pre-wrap">'+esc(reportText())+'</pre>'+(dataUrl?'<img style="max-width:100%" src="'+dataUrl+'">':'')+'</body></html>';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='shiwake-report.html';a.click();$('reportMsg').textContent='スクショと報告文を1つのファイルに保存しました。そのまま送れます。'};
+if(shotFile){const r=new FileReader();r.onload=()=>finish(r.result);r.readAsDataURL(shotFile)}else finish('')};
+$('shareReport').onclick=async()=>{const text=reportText();try{if(shotFile&&navigator.canShare&&navigator.canShare({files:[shotFile]})){await navigator.share({title:'仕分けナビ 困った報告',text,files:[shotFile]})}else if(navigator.share){await navigator.share({title:'仕分けナビ 困った報告',text});if(shotFile)$('reportMsg').textContent='報告文を送りました。スクショは「まとめて保存」から一緒に送ってください。'}else{$('reportMsg').textContent='この端末では共有が使えません。「報告文をコピー」か「まとめて保存」を使ってください。'}}catch(e){if(e.name!=='AbortError')$('reportMsg').textContent='共有できませんでした。「報告文をコピー」か「まとめて保存」を使ってください。'}};
 </script></body></html>
