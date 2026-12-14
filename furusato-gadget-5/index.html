@@ -1,82 +1,97 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ふるさと納税ガジェット5案</title><meta property="og:title" content="ふるさと納税ガジェット5案"><meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/furusato-gadget-5/"><meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/furusato-gadget-5/og.jpg"><style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
-   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
-   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
-*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
-.wrap{display:flex;min-height:100dvh}
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ふるさと納税ガジェット比較サイト デザイン5案</title><meta property="og:title" content="ふるさと納税ガジェット比較サイト デザイン5案"><meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/furusato-gadget-5/"><meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/furusato-gadget-5/og.jpg"><style>
+*{box-sizing:border-box;margin:0}html,body{max-width:100%;overflow-x:hidden}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.6}
+.wrap{display:flex;min-height:100dvh;width:100%}
 aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
-aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
-aside a:first-of-type{background:#2563eb;color:#fff}
-aside .sp{flex:1}
-main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
-.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
-h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
-h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
-.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
-.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
-.alert b{color:#b91c1c}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
-.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
-.stat b{font-size:20px;color:#0b2a7a}
-h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
-h2 .bk{color:#d9a400}
-.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
-.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
-table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
-th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
-th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
-tr:last-child td{border-bottom:0}
-td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
-.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
-.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
-.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
-.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
-.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
-.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
-.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
-.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
-.btn.y{background:#ffe45c;color:#12275e}
-.flow{flex:1;min-width:230px;font-size:14px}
-.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
-.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
-.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
-.cell ul{padding-left:18px}
-.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
-.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
-.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
-.pick:active{transform:translateY(1px)}
+aside a{background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 14px;border-radius:999px;font-size:14px;overflow-wrap:anywhere}
+aside a.on{background:#2563eb;color:#fff}
+main{flex:1;min-width:0;width:100%;max-width:1080px;padding:34px clamp(16px,4vw,54px) 60px}
+h1{font-size:clamp(23px,5.6vw,50px);line-height:1.18;font-weight:900;color:#0b2a7a;margin:8px 0 12px;overflow-wrap:anywhere}
+h1 mark{background:linear-gradient(transparent 58%,#ffe45c 58%);color:inherit;padding:0 .08em}
+.lead{font-size:15px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.stat b{font-size:18px;color:#0b2a7a}
+h2{font-size:23px;font-weight:900;color:#0b2a7a;margin:28px 0 10px}
+.compare{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:10px}
+.crow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;text-align:left;border:1.5px solid #e6edff;background:#fffdf4;border-radius:12px;padding:10px;cursor:pointer;font:inherit;color:inherit}
+.crow.rec{border-color:#2563eb;background:#eaf0ff}
+.cnum{font:900 20px ui-monospace,monospace;color:#2563eb}
+.cname{font-weight:900;color:#0b2a7a;min-width:0;overflow-wrap:anywhere}
+.cname small{display:block;font-weight:600;color:#5b6b93;font-size:12px}
+.cname em{font-style:normal;background:#ffe45c;border-radius:999px;padding:1px 7px;font-size:11px;margin-left:6px}
+.cprice{font-weight:800;font-size:13px;text-align:right;overflow-wrap:anywhere}
+.cbar{grid-column:2/3;height:9px;background:#e6edff;border-radius:99px;overflow:hidden;min-width:0}
+.cbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8)}
+.crow>b{grid-column:3;text-align:right;color:#2563eb}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:22px;margin:20px 0;box-shadow:0 6px 0 #eaf0ff;min-width:0}
+.plan .num{font:900 50px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,5vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 4px;overflow-wrap:anywhere}
+.tag{font-weight:800;color:#8a6d00;font-size:14px}.desc{font-size:14px;margin:6px 0 14px;overflow-wrap:anywhere}
+.mock{background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:12px;display:grid;gap:10px;min-width:0}
+.mock a{color:#12275e;text-decoration:none;min-width:0}
+.mock img{display:block;width:100%;height:auto;object-fit:cover;background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+.pcard{background:#fff;border:1.5px solid #dbe6ff;border-radius:14px;padding:10px;display:grid;gap:4px;align-content:start}
+.pcard img{aspect-ratio:1;border-radius:10px}
+.pcard b,.pmini b{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.pcard small,.pmini small{color:#5b6b93;font-size:11.5px;overflow-wrap:anywhere}
+.ptag{justify-self:start;background:#ffe45c;font-size:11px;font-weight:900;border-radius:999px;padding:1px 8px}
+.pprice{font-weight:900;color:#0b2a7a;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.prow .pprice,.pdash .pprice{flex-direction:column;align-items:flex-end;gap:0;flex:none;font-size:14px}
+.pprice em{font-style:normal;color:#2563eb;font-size:12px}
+.prow,.pdash{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid #dbe6ff;border-radius:14px;padding:10px}
+.prow img,.pdash img{width:56px;height:56px;flex:none;border-radius:10px}
+.rank{font:900 22px ui-monospace,monospace;color:#2563eb;flex:none}
+.pmid{flex:1;min-width:0;display:grid;gap:2px}
+.pmid b{font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+.pmid small{color:#5b6b93;font-size:11.5px;overflow-wrap:anywhere}
+.bar{display:block;height:9px;background:#e6edff;border-radius:99px;overflow:hidden;min-width:0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8)}
+.hero .pcard img{aspect-ratio:16/9}
+.pmini{background:#fff;border:1.5px solid #dbe6ff;border-radius:14px;padding:8px;display:grid;gap:3px;align-content:start}
+.pmini img{aspect-ratio:1;border-radius:10px}
+.pmag{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px;border:1.5px solid #e6edff}
+.pmag.flip{flex-direction:row-reverse;text-align:right}
+.pmag img{width:42%;max-width:220px;aspect-ratio:1;border-radius:12px;flex:none}
+.pmag span{display:grid;gap:3px;min-width:0}
+.pmag em{font-style:normal;color:#8a6d00;font-weight:900;font-size:12px}
+.pmag b{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.pmag small{color:#5b6b93}.pmag strong{color:#2563eb;font-size:18px}
+.budget{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#0b2a7a;color:#fff;border-radius:14px;padding:12px 14px}
+.budget b{color:#ffe45c;font-size:22px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px}
+.meter .bar{flex:1}
+.pick{display:block;width:100%;text-align:center;margin-top:16px;background:#2563eb;color:#fff;font:800 15px inherit;border:0;cursor:pointer;border-radius:999px;padding:15px 10px}
 .pick.done{background:#ffe45c;color:#12275e}
-.note{font-size:13px;color:#5b6b93;margin-top:10px}
-.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
-.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
-.final a{color:#ffe45c;font-weight:800}
-footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
-@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
-
-/* mobile thumbnail rail (2026-12-13 standard) */
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:24px;margin:26px 0;overflow-wrap:anywhere}
+.final h2{color:#ffe45c;margin-top:0}
 .mrail{display:none}
-/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
-.scorebar{display:none}
 @media(max-width:820px){
- main{padding:20px 16px 132px}h1{white-space:nowrap}
- .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
- .tblwrap{display:none}
- .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
- .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
- .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
- .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
- .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
- body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
- .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
- .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
- .mrail .rail::-webkit-scrollbar{display:none}
- .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
- .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
- .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+ aside{display:none}main{padding:20px 14px 108px}
+ .plan{display:none;padding:18px 14px}.plan.show{display:block}
+ .mrail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.98);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail button{min-width:0;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:7px 2px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center;overflow-wrap:anywhere}
+ .mrail button b{display:block;font-size:15px;color:#2563eb}
+ .mrail button span{display:block;overflow-wrap:anywhere}
+ .mrail button.on{border-color:#2563eb;background:#ffe45c;color:#0b2a7a}
 }
- .rail{display:none} @media(max-width:820px){.rail{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;gap:8px;overflow:auto;padding:10px;z-index:9} .rail a{background:#ffe45c;color:#12275e;padding:8px 12px;border-radius:999px;font-weight:800;white-space:nowrap;text-decoration:none} body{padding-bottom:90px}} .pick{display:block;text-align:center;text-decoration:none;padding:14px;border-radius:999px;background:#2563eb;color:#fff;font-weight:800} table{width:100%;background:#fff;border-collapse:collapse} td,th{padding:10px;border-bottom:1px solid #e6edff}</style></head><body><aside class="side"><nav><a href="#compare">まず比べる</a><a href="#p01">01<br>アラジン単品</a><a href="#p02">02<br>final＋充電器</a><a href="#p03">03<br>UGREEN充電台</a><a href="#p04">04<br>FUNLOGY 3色</a><a href="#p05">05<br>カフ型＋薄型充電</a></nav></aside><main><h1>ふるさと納税 <mark>ガジェット5案</mark></h1><p>予算35,000円以内。価格と在庫は購入直前に商品ページで確認してほしいやぁん。</p><div class="stats"><div class="stat">予算<br><b>35,000円</b></div><div class="stat">推奨<br><b>02 final＋充電器</b></div></div><h2 id="compare">＼ まず比べる ／</h2><table><tr><th>案</th><th>寄付額</th><th>自治体</th><th>おすすめ度</th></tr><tr><td>01 アラジン単品</td><td>35,000円</td><td>兵庫県加西市</td><td>92</td></tr><tr><td>02 final＋充電器</td><td>34,000円</td><td>川崎市＋海老名市</td><td>95</td></tr><tr><td>03 UGREEN充電台</td><td>25,500円</td><td>大阪府寝屋川市</td><td>88</td></tr><tr><td>04 FUNLOGY 3色</td><td>29,000円</td><td>千葉県千葉市</td><td>80</td></tr><tr><td>05 カフ型＋薄型充電</td><td>34,000円</td><td>西原村＋海老名市</td><td>84</td></tr></table><section class="plan" id="p01"><div class="num">01</div><h3>アラジン単品</h3><p class="tag">35,000円ぴったり</p><div class="mock"><b>アラジン グラファイト トースター 2枚焼き</b><br>兵庫県加西市／寄付 35,000円<br><a href="https://item.rakuten.co.jp/f282201-kasai/56980299/?scid=af_pc_etc&sc2id=af_117_0_10002207" target="_blank" rel="noopener">商品ページを開く ↗</a></div><div class="cells"><div class="cell">いいところ<br>0.2秒発熱でトーストが主役になる</div><div class="cell">気をつける点<br>置き場所と使用頻度が要る</div></div><div class="meter"><div class="bar" style="width:92%"></div></div><p>おすすめ度 92</p><a class="pick" href="https://item.rakuten.co.jp/f282201-kasai/56980299/?scid=af_pc_etc&sc2id=af_117_0_10002207" target="_blank" rel="noopener">01 これにする</a></section><section class="plan" id="p02"><div class="num">02</div><h3>final＋充電器</h3><p class="tag">34,000円</p><div class="mock"><b>final ZE500 for ASMR 22,000円＋Owltech PD65W 12,000円</b><br>川崎市＋海老名市／寄付 34,000円<br><a href="https://furusato.jreast.co.jp/furusato/products/detail/F567/F567-DC54VC02" target="_blank" rel="noopener">商品ページを開く ↗</a></div><div class="cells"><div class="cell">いいところ<br>ラジオと寝ホン、充電も一気に解決</div><div class="cell">気をつける点<br>final発送は2〜3ヶ月目安</div></div><div class="meter"><div class="bar" style="width:95%"></div></div><p>おすすめ度 95</p><a class="pick" href="https://furusato.jreast.co.jp/furusato/products/detail/F567/F567-DC54VC02" target="_blank" rel="noopener">02 これにする</a></section><section class="plan" id="p03"><div class="num">03</div><h3>UGREEN充電台</h3><p class="tag">25,500円</p><div class="mock"><b>UGREEN MagFlow 2-in-1 Qi2 25W</b><br>大阪府寝屋川市／寄付 25,500円<br><a href="https://www.satofull.jp/products/detail.php?product_id=2007347" target="_blank" rel="noopener">商品ページを開く ↗</a></div><div class="cells"><div class="cell">いいところ<br>iPhoneとイヤホンを同時充電、旅行向き</div><div class="cell">気をつける点<br>電源アダプター別売</div></div><div class="meter"><div class="bar" style="width:88%"></div></div><p>おすすめ度 88</p><a class="pick" href="https://www.satofull.jp/products/detail.php?product_id=2007347" target="_blank" rel="noopener">03 これにする</a></section><section class="plan" id="p04"><div class="num">04</div><h3>FUNLOGY 3色</h3><p class="tag">29,000円</p><div class="mock"><b>FUNLOGY Earbuds SE 全3色セット</b><br>千葉県千葉市／寄付 29,000円<br><a href="https://furusato.jreast.co.jp/furusato/products/detail/F228/F228-r12100205239" target="_blank" rel="noopener">商品ページを開く ↗</a></div><div class="cells"><div class="cell">いいところ<br>3セットで予備と家族分まで</div><div class="cell">気をつける点<br>1人には多い</div></div><div class="meter"><div class="bar" style="width:80%"></div></div><p>おすすめ度 80</p><a class="pick" href="https://furusato.jreast.co.jp/furusato/products/detail/F228/F228-r12100205239" target="_blank" rel="noopener">04 これにする</a></section><section class="plan" id="p05"><div class="num">05</div><h3>カフ型＋薄型充電</h3><p class="tag">34,000円</p><div class="mock"><b>&Lessカフ型イヤホン19,000円＋Owltech薄型PD65W 15,000円</b><br>西原村＋海老名市／寄付 34,000円<br><a href="https://furusato.jreast.co.jp/furusato/products/detail/C259/C259-6902346" target="_blank" rel="noopener">商品ページを開く ↗</a></div><div class="cells"><div class="cell">いいところ<br>耳を塞がない日常使い</div><div class="cell">気をつける点<br>音質はfinalに劣る</div></div><div class="meter"><div class="bar" style="width:84%"></div></div><p>おすすめ度 84</p><a class="pick" href="https://furusato.jreast.co.jp/furusato/products/detail/C259/C259-6902346" target="_blank" rel="noopener">05 これにする</a></section><section class="final"><h2>推奨は02</h2><p>final ZE500と充電器で34,000円。ラジオ、寝ホン、充電が一気に片付くやぁん。</p></section></main><nav class="rail"><a href="#p01">01<br>アラジン単品</a><a href="#p02">02<br>final＋充電器</a><a href="#p03">03<br>UGREEN充電台</a><a href="#p04">04<br>FUNLOGY 3色</a><a href="#p05">05<br>カフ型＋薄型充電</a></nav></body></html>
+@media(max-width:360px){main{padding-left:10px;padding-right:10px}.mock{padding:8px}.prow img,.pdash img{width:52px;height:52px}.rank{font-size:18px}}
+</style></head><body><div class="wrap"><aside><a href="#p01" data-plan="01">01 カード図鑑型</a><a href="#p02" data-plan="02">02 ランキング表型</a><a href="#p03" data-plan="03">03 ヒーロー推奨型</a><a href="#p04" data-plan="04">04 雑誌編集型</a><a href="#p05" data-plan="05">05 予算ダッシュボード型</a></aside><main>
+<h1>ふるさと納税ガジェット<br><mark>デザイン5案</mark></h1>
+<p class="lead">予算35,000円以内の商品5点を載せる比較サイトの見た目5案やぁん。各案の商品をタップすると商品ページが開くやぁん。価格と在庫は購入直前に確認してほしいやぁん。</p>
+<div class="stats"><div class="stat">予算<br><b>35,000円</b></div><div class="stat">推奨デザイン<br><b>02 ランキング表型</b></div></div>
+<h2>＼ まず比べる ／</h2><div class="compare"><button class="crow" data-plan="01"><span class="cnum">01</span><span class="cname">カード図鑑型<small>写真で選ぶ王道</small></span><span class="cprice">見やすさ</span><span class="cbar"><i style="width:92%"></i></span><b>92</b></button><button class="crow rec" data-plan="02"><span class="cnum">02</span><span class="cname">ランキング表型<em>推奨</em><small>順位で即決</small></span><span class="cprice">即決しやすさ</span><span class="cbar"><i style="width:95%"></i></span><b>95</b></button><button class="crow" data-plan="03"><span class="cnum">03</span><span class="cname">ヒーロー推奨型<small>推しを大きく</small></span><span class="cprice">推しの伝わり</span><span class="cbar"><i style="width:90%"></i></span><b>90</b></button><button class="crow" data-plan="04"><span class="cnum">04</span><span class="cname">雑誌編集型<small>読み物として楽しい</small></span><span class="cprice">楽しさ</span><span class="cbar"><i style="width:84%"></i></span><b>84</b></button><button class="crow" data-plan="05"><span class="cnum">05</span><span class="cname">予算ダッシュボード型<small>35,000円の使い切り</small></span><span class="cprice">予算感</span><span class="cbar"><i style="width:88%"></i></span><b>88</b></button></div>
+<section class="plan" id="p01" data-plan="01"><div class="num">01</div><h3>カード図鑑型</h3><p class="tag">写真で選ぶ王道</p><p class="desc">2列カードで写真・価格・おすすめ度を一目比較。迷ったらこれ。</p><div class="mock grid2"><a class="pcard" href="https://item.rakuten.co.jp/f282201-kasai/56980299/?scid=af_pc_etc&sc2id=af_117_0_10002207" target="_blank" rel="noopener"><img src="img/aladdin-v2.jpg" alt="アラジン グラファイト トースター 2枚焼き"><span class="ptag">0.2秒発熱</span><b>アラジン グラファイト トースター 2枚焼き</b><small>兵庫県加西市</small><span class="pprice">35,000円<em>おすすめ度92</em></span></a><a class="pcard" href="https://furusato.jreast.co.jp/furusato/products/detail/F567/F567-DC54VC02" target="_blank" rel="noopener"><img src="img/final-v2.jpg" alt="final ZE500 for ASMR＋Owltech充電器"><span class="ptag">推奨・寝ホン</span><b>final ZE500 for ASMR＋Owltech充電器</b><small>川崎市＋海老名市</small><span class="pprice">34,000円<em>おすすめ度95</em></span></a><a class="pcard" href="https://www.satofull.jp/products/detail.php?product_id=2007347" target="_blank" rel="noopener"><img src="img/ugreen-v2.jpg" alt="UGREEN MagFlow 2-in-1 Qi2 25W"><span class="ptag">同時充電</span><b>UGREEN MagFlow 2-in-1 Qi2 25W</b><small>大阪府寝屋川市</small><span class="pprice">25,500円<em>おすすめ度88</em></span></a><a class="pcard" href="https://furusato.jreast.co.jp/furusato/products/detail/F228/F228-r12100205239" target="_blank" rel="noopener"><img src="img/funlogy-v2.jpg" alt="FUNLOGY Earbuds SE 全3色セット"><span class="ptag">3セット</span><b>FUNLOGY Earbuds SE 全3色セット</b><small>千葉県千葉市</small><span class="pprice">29,000円<em>おすすめ度80</em></span></a><a class="pcard" href="https://furusato.jreast.co.jp/furusato/products/detail/C259/C259-6902346" target="_blank" rel="noopener"><img src="img/andless-v2.jpg" alt="&Lessカフ型イヤホン＋薄型充電器"><span class="ptag">耳を塞がない</span><b>&Lessカフ型イヤホン＋薄型充電器</b><small>西原村＋海老名市</small><span class="pprice">34,000円<em>おすすめ度84</em></span></a></div><div class="meter"><span>見やすさ</span><span class="bar"><i style="width:92%"></i></span><b>92</b></div><button class="pick" data-pick="01">01 このデザインにする</button></section><section class="plan" id="p02" data-plan="02"><div class="num">02</div><h3>ランキング表型</h3><p class="tag">順位で即決</p><p class="desc">おすすめ度順の行リスト。バーで差が見えて、タップで商品ページへ。</p><div class="mock"><a class="prow" href="https://furusato.jreast.co.jp/furusato/products/detail/F567/F567-DC54VC02" target="_blank" rel="noopener"><span class="rank">1</span><img src="img/final-v2.jpg" alt="final ZE500 for ASMR＋Owltech充電器"><span class="pmid"><b>final ZE500 for ASMR＋Owltech充電器</b><small>川崎市＋海老名市・推奨・寝ホン</small><span class="bar"><i style="width:95%"></i></span></span><span class="pprice">34,000円<em>95</em></span></a><a class="prow" href="https://item.rakuten.co.jp/f282201-kasai/56980299/?scid=af_pc_etc&sc2id=af_117_0_10002207" target="_blank" rel="noopener"><span class="rank">2</span><img src="img/aladdin-v2.jpg" alt="アラジン グラファイト トースター 2枚焼き"><span class="pmid"><b>アラジン グラファイト トースター 2枚焼き</b><small>兵庫県加西市・0.2秒発熱</small><span class="bar"><i style="width:92%"></i></span></span><span class="pprice">35,000円<em>92</em></span></a><a class="prow" href="https://www.satofull.jp/products/detail.php?product_id=2007347" target="_blank" rel="noopener"><span class="rank">3</span><img src="img/ugreen-v2.jpg" alt="UGREEN MagFlow 2-in-1 Qi2 25W"><span class="pmid"><b>UGREEN MagFlow 2-in-1 Qi2 25W</b><small>大阪府寝屋川市・同時充電</small><span class="bar"><i style="width:88%"></i></span></span><span class="pprice">25,500円<em>88</em></span></a><a class="prow" href="https://furusato.jreast.co.jp/furusato/products/detail/C259/C259-6902346" target="_blank" rel="noopener"><span class="rank">4</span><img src="img/andless-v2.jpg" alt="&Lessカフ型イヤホン＋薄型充電器"><span class="pmid"><b>&Lessカフ型イヤホン＋薄型充電器</b><small>西原村＋海老名市・耳を塞がない</small><span class="bar"><i style="width:84%"></i></span></span><span class="pprice">34,000円<em>84</em></span></a><a class="prow" href="https://furusato.jreast.co.jp/furusato/products/detail/F228/F228-r12100205239" target="_blank" rel="noopener"><span class="rank">5</span><img src="img/funlogy-v2.jpg" alt="FUNLOGY Earbuds SE 全3色セット"><span class="pmid"><b>FUNLOGY Earbuds SE 全3色セット</b><small>千葉県千葉市・3セット</small><span class="bar"><i style="width:80%"></i></span></span><span class="pprice">29,000円<em>80</em></span></a></div><div class="meter"><span>即決しやすさ</span><span class="bar"><i style="width:95%"></i></span><b>95</b></div><button class="pick" data-pick="02">02 このデザインにする</button></section><section class="plan" id="p03" data-plan="03"><div class="num">03</div><h3>ヒーロー推奨型</h3><p class="tag">推しを大きく</p><p class="desc">推奨02を大きく、残りは小さく。結論を先に見せる形。</p><div class="mock"><div class="hero"><a class="pcard" href="https://furusato.jreast.co.jp/furusato/products/detail/F567/F567-DC54VC02" target="_blank" rel="noopener"><img src="img/final-v2.jpg" alt="final ZE500 for ASMR＋Owltech充電器"><span class="ptag">推奨・寝ホン</span><b>final ZE500 for ASMR＋Owltech充電器</b><small>川崎市＋海老名市</small><span class="pprice">34,000円<em>おすすめ度95</em></span></a></div><div class="grid2"><a class="pmini" href="https://item.rakuten.co.jp/f282201-kasai/56980299/?scid=af_pc_etc&sc2id=af_117_0_10002207" target="_blank" rel="noopener"><img src="img/aladdin-v2.jpg" alt="アラジン グラファイト トースター 2枚焼き"><b>アラジン グラファイト トースター 2枚焼き</b><small>35,000円・兵庫県加西市</small></a><a class="pmini" href="https://www.satofull.jp/products/detail.php?product_id=2007347" target="_blank" rel="noopener"><img src="img/ugreen-v2.jpg" alt="UGREEN MagFlow 2-in-1 Qi2 25W"><b>UGREEN MagFlow 2-in-1 Qi2 25W</b><small>25,500円・大阪府寝屋川市</small></a><a class="pmini" href="https://furusato.jreast.co.jp/furusato/products/detail/F228/F228-r12100205239" target="_blank" rel="noopener"><img src="img/funlogy-v2.jpg" alt="FUNLOGY Earbuds SE 全3色セット"><b>FUNLOGY Earbuds SE 全3色セット</b><small>29,000円・千葉県千葉市</small></a><a class="pmini" href="https://furusato.jreast.co.jp/furusato/products/detail/C259/C259-6902346" target="_blank" rel="noopener"><img src="img/andless-v2.jpg" alt="&Lessカフ型イヤホン＋薄型充電器"><b>&Lessカフ型イヤホン＋薄型充電器</b><small>34,000円・西原村＋海老名市</small></a></div></div><div class="meter"><span>推しの伝わり</span><span class="bar"><i style="width:90%"></i></span><b>90</b></div><button class="pick" data-pick="03">03 このデザインにする</button></section><section class="plan" id="p04" data-plan="04"><div class="num">04</div><h3>雑誌編集型</h3><p class="tag">読み物として楽しい</p><p class="desc">写真と文章を交互に。ガジェット好きが眺めて楽しい誌面。</p><div class="mock"><a class="pmag" href="https://item.rakuten.co.jp/f282201-kasai/56980299/?scid=af_pc_etc&sc2id=af_117_0_10002207" target="_blank" rel="noopener"><img src="img/aladdin-v2.jpg" alt="アラジン グラファイト トースター 2枚焼き"><span><em>0.2秒発熱</em><b>アラジン グラファイト トースター 2枚焼き</b><small>兵庫県加西市</small><strong>35,000円</strong></span></a><a class="pmag flip" href="https://furusato.jreast.co.jp/furusato/products/detail/F567/F567-DC54VC02" target="_blank" rel="noopener"><img src="img/final-v2.jpg" alt="final ZE500 for ASMR＋Owltech充電器"><span><em>推奨・寝ホン</em><b>final ZE500 for ASMR＋Owltech充電器</b><small>川崎市＋海老名市</small><strong>34,000円</strong></span></a><a class="pmag" href="https://www.satofull.jp/products/detail.php?product_id=2007347" target="_blank" rel="noopener"><img src="img/ugreen-v2.jpg" alt="UGREEN MagFlow 2-in-1 Qi2 25W"><span><em>同時充電</em><b>UGREEN MagFlow 2-in-1 Qi2 25W</b><small>大阪府寝屋川市</small><strong>25,500円</strong></span></a><a class="pmag flip" href="https://furusato.jreast.co.jp/furusato/products/detail/F228/F228-r12100205239" target="_blank" rel="noopener"><img src="img/funlogy-v2.jpg" alt="FUNLOGY Earbuds SE 全3色セット"><span><em>3セット</em><b>FUNLOGY Earbuds SE 全3色セット</b><small>千葉県千葉市</small><strong>29,000円</strong></span></a><a class="pmag" href="https://furusato.jreast.co.jp/furusato/products/detail/C259/C259-6902346" target="_blank" rel="noopener"><img src="img/andless-v2.jpg" alt="&Lessカフ型イヤホン＋薄型充電器"><span><em>耳を塞がない</em><b>&Lessカフ型イヤホン＋薄型充電器</b><small>西原村＋海老名市</small><strong>34,000円</strong></span></a></div><div class="meter"><span>楽しさ</span><span class="bar"><i style="width:84%"></i></span><b>84</b></div><button class="pick" data-pick="04">04 このデザインにする</button></section><section class="plan" id="p05" data-plan="05"><div class="num">05</div><h3>予算ダッシュボード型</h3><p class="tag">35,000円の使い切り</p><p class="desc">予算35,000円に対する割合バー付き。残額感覚で選べる。</p><div class="mock"><div class="budget"><span>予算</span><b>35,000円</b><span>上限まであと少し</span></div><a class="pdash" href="https://item.rakuten.co.jp/f282201-kasai/56980299/?scid=af_pc_etc&sc2id=af_117_0_10002207" target="_blank" rel="noopener"><img src="img/aladdin-v2.jpg" alt="アラジン グラファイト トースター 2枚焼き"><span class="pmid"><b>アラジン グラファイト トースター 2枚焼き</b><small>兵庫県加西市</small><span class="bar"><i style="width:100%"></i></span><small>予算の100%</small></span><span class="pprice">35,000円</span></a><a class="pdash" href="https://furusato.jreast.co.jp/furusato/products/detail/F567/F567-DC54VC02" target="_blank" rel="noopener"><img src="img/final-v2.jpg" alt="final ZE500 for ASMR＋Owltech充電器"><span class="pmid"><b>final ZE500 for ASMR＋Owltech充電器</b><small>川崎市＋海老名市</small><span class="bar"><i style="width:97%"></i></span><small>予算の97%</small></span><span class="pprice">34,000円</span></a><a class="pdash" href="https://www.satofull.jp/products/detail.php?product_id=2007347" target="_blank" rel="noopener"><img src="img/ugreen-v2.jpg" alt="UGREEN MagFlow 2-in-1 Qi2 25W"><span class="pmid"><b>UGREEN MagFlow 2-in-1 Qi2 25W</b><small>大阪府寝屋川市</small><span class="bar"><i style="width:72%"></i></span><small>予算の72%</small></span><span class="pprice">25,500円</span></a><a class="pdash" href="https://furusato.jreast.co.jp/furusato/products/detail/F228/F228-r12100205239" target="_blank" rel="noopener"><img src="img/funlogy-v2.jpg" alt="FUNLOGY Earbuds SE 全3色セット"><span class="pmid"><b>FUNLOGY Earbuds SE 全3色セット</b><small>千葉県千葉市</small><span class="bar"><i style="width:82%"></i></span><small>予算の82%</small></span><span class="pprice">29,000円</span></a><a class="pdash" href="https://furusato.jreast.co.jp/furusato/products/detail/C259/C259-6902346" target="_blank" rel="noopener"><img src="img/andless-v2.jpg" alt="&Lessカフ型イヤホン＋薄型充電器"><span class="pmid"><b>&Lessカフ型イヤホン＋薄型充電器</b><small>西原村＋海老名市</small><span class="bar"><i style="width:97%"></i></span><small>予算の97%</small></span><span class="pprice">34,000円</span></a></div><div class="meter"><span>予算感</span><span class="bar"><i style="width:88%"></i></span><b>88</b></div><button class="pick" data-pick="05">05 このデザインにする</button></section>
+<section class="final"><h2>推奨は02</h2><p>ランキング表型が一番即決しやすいやぁん。写真・価格・おすすめ度が1行で比べられるやぁん。</p></section>
+</main></div><nav class="mrail" aria-label="デザイン案切替"><button data-plan="01"><b>01</b><span>カード</span></button><button data-plan="02"><b>02</b><span>ランク</span></button><button data-plan="03"><b>03</b><span>ヒーロー</span></button><button data-plan="04"><b>04</b><span>雑誌</span></button><button data-plan="05"><b>05</b><span>予算</span></button></nav>
+<script>
+const plans=[...document.querySelectorAll('.plan')];
+function show(n,scroll){
+ plans.forEach(p=>p.classList.toggle('show',p.dataset.plan===n));
+ document.querySelectorAll('.mrail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===n));
+ document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('on',a.dataset.plan===n));
+ if(scroll&&innerWidth<=820)document.querySelector('.plan.show')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('[data-plan]').forEach(el=>el.addEventListener('click',e=>{if(el.tagName==='A')e.preventDefault();show(el.dataset.plan,true)}));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pick').forEach(x=>x.classList.remove('done'));b.classList.add('done');b.textContent=b.dataset.pick+' これに決定（チャットで番号を送ってね）'}));
+show('02',false);
+</script></body></html>
