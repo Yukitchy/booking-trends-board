@@ -7,49 +7,71 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--navy:#11265C;--yellow:#FFC400;--kinari:#F7F3E7;--paper:#FFFDF8;--soft:#FFF1CC}
-*{box-sizing:border-box}html,body{overflow-x:hidden}
-body{margin:0;background:var(--kinari);color:var(--navy);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1360px;margin:0 auto;padding:20px 20px 36px}
-.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-h1{margin:0}.logo{width:min(330px,80vw);height:auto;display:block}
-.lead{margin:0;font-weight:700;line-height:1.7}
-.lay{display:grid;grid-template-columns:300px minmax(0,1fr) 220px;gap:16px;margin-top:18px;align-items:start}
-.panel{background:var(--paper);border:2px solid var(--navy);border-radius:20px;box-shadow:0 7px 0 rgba(255,196,0,.55);padding:18px;min-width:0}
-.panel h2{margin:0 0 12px;font-size:16px;letter-spacing:.06em}
-.scroll{max-height:calc(100vh - 250px);min-height:380px;overflow:auto}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid rgba(17,38,92,.14);cursor:pointer;border-radius:8px;font-size:14px}
-.row:hover{background:#FFF8E1}.row.sel{background:var(--soft);box-shadow:inset 6px 0 0 var(--yellow);font-weight:900}
-.row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .a{font-weight:900;font-style:italic;white-space:nowrap}
-.chip{display:inline-block;padding:2px 10px;border-radius:999px;border:2px solid rgba(17,38,92,.3);font-size:12px;font-weight:900;background:#fff;white-space:nowrap;color:rgba(17,38,92,.65)}
+:root{--navy:#11265C;--navy2:#0B1B44;--yellow:#FFC400;--kinari:#F7F3E7;--paper:#FFFDF8;--soft:#FFF3D6;--line:rgba(17,38,92,.14);--muted:rgba(17,38,92,.62);--r:24px;--shadow:0 8px 0 rgba(255,196,0,.5)}
+*{box-sizing:border-box}html,body{overflow-x:hidden}::selection{background:var(--yellow);color:var(--navy)}
+body{margin:0;background:var(--kinari);color:var(--navy);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"palt" 1}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 32px 48px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+h1{margin:0;line-height:0}.logo{width:min(320px,80vw);height:auto;display:block}
+.lead{margin:0 0 6px;max-width:430px;text-align:right;font-size:15px;font-weight:700;line-height:1.75;color:var(--muted)}
+.lay{display:grid;grid-template-columns:324px minmax(0,1fr) 232px;gap:20px;margin-top:26px;align-items:start}
+.panel{background:var(--paper);border:2px solid var(--navy);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;min-width:0}
+.panel h2{margin:0;font-size:15px;font-weight:900;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:baseline}
+.panel h2 span{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.scroll{max-height:calc(100vh - 268px);min-height:400px;overflow:auto;margin:14px -6px -6px;padding:2px 6px 6px;scrollbar-width:thin;scrollbar-color:rgba(17,38,92,.35) transparent}
+.row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"date name chip" "date amt chip";column-gap:10px;row-gap:1px;align-items:center;padding:10px 12px;border-radius:14px;cursor:pointer;font-size:14px;transition:background .15s}
+.row+.row{margin-top:2px}.row:hover{background:#FFF8E1}.row.sel{background:var(--soft);box-shadow:inset 5px 0 0 var(--yellow)}
+.row .d{grid-area:date;font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.row .n{grid-area:name;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.row.sel .n{font-weight:900}
+.row .a{grid-area:amt;font-size:13px;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums;color:var(--muted)}
+.row .chip{grid-area:chip;justify-self:end}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:2px 11px;border-radius:999px;border:1.5px solid rgba(17,38,92,.28);font-size:12px;font-weight:900;line-height:1;background:#fff;white-space:nowrap;color:var(--muted)}
 .chip.done{background:var(--navy);border-color:var(--navy);color:#fff}.chip.hold{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
-.center{position:sticky;top:18px;min-width:0}
-.date{font-weight:900;font-style:italic}.amt{float:right;font-size:30px;font-weight:900;font-style:italic}
-.name{clear:both;font-size:23px;font-weight:900;margin:12px 0}
-.guess{background:var(--soft);border-left:8px solid var(--yellow);border-radius:12px;padding:13px 14px;line-height:1.7;font-weight:600}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-.opt{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:13px 6px;font:inherit;font-weight:900;cursor:pointer}
+.center{position:sticky;top:24px;min-width:0}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.date{display:inline-flex;align-items:center;min-height:30px;padding:3px 13px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums}
+.amt{font-size:34px;font-weight:900;font-style:italic;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.name{font-size:26px;font-weight:900;line-height:1.35;margin:16px 0 14px;overflow-wrap:anywhere}
+.guess{background:var(--soft);border-left:8px solid var(--yellow);border-radius:16px;padding:16px 18px;line-height:1.8;font-size:15px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 14px}
+.opt{display:flex;align-items:center;justify-content:center;min-height:54px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:10px 8px;font-weight:900;line-height:1.35;text-align:center;transition:transform .12s,background .15s,box-shadow .15s}
+.opt:hover{background:#FFF8E1;transform:translateY(-1px)}.opt:active{transform:translateY(0) scale(.99)}
 .opt.sel{background:var(--navy);color:#fff;box-shadow:inset 0 -5px 0 var(--yellow)}
-input{width:100%;padding:13px;border:2px solid rgba(17,38,92,.35);border-radius:14px;font:inherit;font-size:16px;background:#fff;color:var(--navy)}
-input:focus{outline:3px solid var(--yellow);border-color:var(--navy)}
-.pcbar{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;gap:8px;margin-top:14px}
-.pcbar button{border:2px solid var(--navy);background:#fff;border-radius:999px;padding:13px 4px;font:inherit;font-weight:900;color:var(--navy);cursor:pointer;box-shadow:0 4px 0 rgba(17,38,92,.18)}
-.pcbar button:hover{background:#FFF8E1}.pcbar button.primary{background:var(--yellow);font-style:italic}.pcbar button.finish{background:var(--navy);color:#fff}
-.stats{display:grid;grid-template-columns:1fr;gap:10px;position:sticky;top:18px}
-.stat{background:var(--paper);border:2px solid var(--navy);border-radius:16px;padding:10px;text-align:center;box-shadow:0 4px 0 var(--yellow);font-weight:800}
-.stat b{display:block;font-size:25px;font-weight:900;font-style:italic;line-height:1.3}
-.bottom{display:none;position:fixed;left:0;right:0;bottom:0;background:var(--navy);padding:10px 10px calc(10px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,1fr);gap:8px;border-radius:18px 18px 0 0;z-index:5}
-.bottom button{border:0;background:#fff;border-radius:999px;padding:13px 4px;font:inherit;font-weight:900;color:var(--navy);cursor:pointer}
-.bottom button.primary{background:var(--yellow);font-style:italic}
-@media(max-width:899px){.wrap{padding:16px 12px 112px}.lay{display:block;margin-top:14px}.listpane{display:none}.center{position:static}.pcbar{display:none}.bottom{display:grid}.opts{grid-template-columns:1fr}.amt{font-size:25px}.stats{grid-template-columns:repeat(4,1fr);position:static;margin-top:14px}.stat{padding:8px 2px;font-size:12px}.stat b{font-size:17px}}
+input{width:100%;height:54px;padding:0 18px;border:2px solid rgba(17,38,92,.32);border-radius:16px;font-size:16px;background:#fff;color:var(--navy)}
+input::placeholder{color:rgba(17,38,92,.42)}input:focus{outline:3px solid var(--yellow);outline-offset:1px;border-color:var(--navy)}
+.pcbar{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;gap:10px;margin-top:16px}
+.pcbar button{display:flex;align-items:center;justify-content:center;min-height:54px;border:2px solid var(--navy);background:var(--paper);border-radius:999px;padding:10px 6px;font-weight:900;color:var(--navy);box-shadow:0 5px 0 rgba(17,38,92,.16);transition:transform .12s,background .15s}
+.pcbar button:hover{background:#FFF8E1;transform:translateY(-1px)}.pcbar button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(17,38,92,.16)}
+.pcbar button.primary{background:var(--yellow);font-style:italic}.pcbar button.finish{background:var(--navy);color:#fff}
+.stats{display:grid;grid-template-columns:1fr;gap:12px;position:sticky;top:24px}
+.stat{background:var(--paper);border:2px solid var(--navy);border-radius:18px;padding:14px 16px 12px;text-align:center;box-shadow:0 5px 0 var(--yellow);font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.stat b{display:block;margin-top:2px;font-size:27px;font-weight:900;font-style:italic;line-height:1.25;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:0}
+.bar{display:block;height:8px;margin-top:9px;border-radius:999px;background:rgba(17,38,92,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--yellow);transition:width .3s ease}
+.bottom{display:none;position:fixed;left:0;right:0;bottom:0;background:var(--navy);padding:12px 12px calc(12px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,1fr);gap:8px;border-radius:20px 20px 0 0;box-shadow:0 -8px 24px rgba(11,27,68,.22);z-index:5}
+.bottom button{display:flex;align-items:center;justify-content:center;min-height:52px;border:0;background:#fff;border-radius:999px;padding:10px 2px;font-size:15px;font-weight:900;color:var(--navy)}
+.bottom button:active{transform:scale(.98)}.bottom button.primary{background:var(--yellow);font-style:italic}
+@media(max-width:1100px){.lay{grid-template-columns:280px minmax(0,1fr) 200px;gap:16px}.wrap{padding:24px 20px 44px}}
+@media(max-width:899px){
+ .wrap{padding:20px 14px 118px}.top{display:block}.logo{width:min(250px,74vw)}
+ .lead{margin-top:12px;text-align:left;font-size:14px}
+ .lay{display:block;margin-top:18px}.listpane{display:none}.center{position:static}.pcbar{display:none}.bottom{display:grid}
+ .panel{padding:19px;border-radius:22px}.amt{font-size:27px}.name{font-size:22px;margin:14px 0 12px}
+ .guess{font-size:14.5px;padding:14px 15px}.opts{grid-template-columns:1fr;gap:10px;margin:16px 0 12px}.opt{min-height:52px}
+ .stats{grid-template-columns:repeat(4,1fr);position:static;margin-top:16px;gap:8px}
+ .stat{padding:10px 2px 8px;border-radius:15px;font-size:11px;box-shadow:0 4px 0 var(--yellow)}.stat b{font-size:16px}.bar{display:none}
+}
+@media(max-width:360px){.bottom{gap:6px;padding-left:8px;padding-right:8px}.bottom button{font-size:13px}.amt{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="wrap">
 <div class="top"><h1><img class="logo" src="logo-shiwake-navi.png" alt="仕分けナビ"></h1>
 <p class="lead">推測文を読んで、合っていればタップ。違えば自由入力・音声入力で教えてください。</p></div>
 <div class="lay">
-<section class="panel listpane"><h2>30件一覧</h2><div class="scroll" id="list"></div></section>
+<section class="panel listpane"><h2>30件一覧<span id="remain"></span></h2><div class="scroll" id="list"></div></section>
 <div class="center"><section class="panel" id="card"></section>
 <nav class="pcbar" aria-label="仕分け操作"><button data-act="prev">前へ</button><button data-act="next" class="primary">次へ</button><button data-act="hold">保留して次へ</button><button data-act="done" class="finish">完了</button></nav></div>
-<aside><div class="stats"><div class="stat">進捗<b id="prog"></b></div><div class="stat">判断済み<b id="done"></b></div><div class="stat">保留<b id="hold"></b></div><div class="stat">経費合計<b id="sum"></b></div></div></aside>
+<aside><div class="stats"><div class="stat">進捗<b id="prog"></b><span class="bar"><i id="bar"></i></span></div><div class="stat">判断済み<b id="done"></b></div><div class="stat">保留<b id="hold"></b></div><div class="stat">経費合計<b id="sum"></b></div></div></aside>
 </div></div>
 <nav class="bottom"><button data-act="prog">進捗</button><button data-act="prev">前へ</button><button data-act="next" class="primary">次へ</button><button data-act="hold">保留</button><button data-act="done">完了</button></nav>
 <script>
@@ -90,14 +112,14 @@ const $=id=>document.getElementById(id);
 const chip=a=>a?(a==='保留'?'<span class="chip hold">保留</span>':'<span class="chip done">'+a+'</span>'):'<span class="chip">未判断</span>';
 function save(){localStorage.setItem('shiwake',JSON.stringify(ans))}
 function render(){const it=items[i];
- $('prog').textContent=(i+1)+'/30';
+ $('prog').textContent=(i+1)+'/30';$('bar').style.width=((i+1)/30*100)+'%';$('remain').textContent='未判断 '+(30-Object.keys(ans).length)+'件';
  $('done').textContent=Object.keys(ans).filter(k=>ans[k]!=='保留').length;
  $('hold').textContent=Object.values(ans).filter(v=>v==='保留').length;
  $('sum').textContent=items.reduce((s,x,j)=>s+(ans[j]&&ans[j]!=='保留'&&x[1]<0?-x[1]:0),0).toLocaleString()+'円';
- $('list').innerHTML=items.map((x,j)=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="n">${x[0]} ${x[2]}</span><span class="a">${x[1].toLocaleString()}</span>${chip(ans[j])}</div>`).join('');
+ $('list').innerHTML=items.map((x,j)=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${x[2]}</span><span class="a">${x[1].toLocaleString()}円</span>${chip(ans[j])}</div>`).join('');
  document.querySelectorAll('#list .row').forEach(r=>r.onclick=()=>{i=+r.dataset.j;render()});
  const sel=document.querySelector('#list .row.sel');if(sel&&window.innerWidth>=900)sel.scrollIntoView({block:'nearest'});
- $('card').innerHTML=`<div><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${it[2]}</div><div class="guess"><b>推測：</b>${it[3]}</div><div class="opts">${it[4].map(o=>`<button class="opt ${ans[i]===o?'sel':''}" data-o="${o}">${o}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[i]&&!it[4].includes(ans[i])?ans[i]:''}">`;
+ $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${it[2]}</div><div class="guess"><b>推測：</b>${it[3]}</div><div class="opts">${it[4].map(o=>`<button class="opt ${ans[i]===o?'sel':''}" data-o="${o}">${o}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[i]&&!it[4].includes(ans[i])?ans[i]:''}">`;
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=b.dataset.o;save();if(i<29)i++;render()});
  $('free').onchange=e=>{if(e.target.value){ans[i]=e.target.value;save();render()}};
 }
