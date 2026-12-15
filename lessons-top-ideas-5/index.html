@@ -1,0 +1,182 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>レッスントップ 改善アイデア5案</title>
+<meta name="description" content="レッスンページのトップを「こんなことできるよ」でもっと良くする改善アイデア5案。">
+<meta property="og:title" content="レッスントップ 改善アイデア5案">
+<meta property="og:description" content="60秒診断・最速の空き枠・先生の声・目的別の生徒の声・料金1画面。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/lessons-top-ideas-5/og-20261216.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/lessons-top-ideas-5/">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px}.hd .num{flex:0 0 auto}
+.ui{flex:1;min-width:min(320px,100%);background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:18px;box-shadow:0 6px 0 #eaf0ff}
+.ui h5{font-size:19px;font-weight:900;color:#0b2a7a;line-height:1.3;margin-bottom:8px}
+.ui p{font-size:13.5px;color:#5b6b93}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:2px solid #dbe6ff;border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;background:#fffdf4}
+.chip.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.chip.y{background:#ffe45c;border-color:#f2d24b;color:#12275e}
+.prog{height:10px;background:#e6edff;border-radius:99px;overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;background:#2563eb;border-radius:99px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.slot{border:2px solid #dbe6ff;border-radius:12px;padding:10px 4px;text-align:center;font-weight:800;font-size:13px}
+.slot b{display:block;font-size:16px;color:#0b2a7a}
+.slot.on{background:#ffe45c;border-color:#f2d24b}
+.slot small{color:#5b6b93;font-weight:700}
+.wave{display:flex;gap:3px;align-items:center;height:44px;margin:12px 0}
+.wave i{flex:1;background:#2563eb;border-radius:3px;min-height:6px}
+.rev{border-top:1.5px solid #e6edff;padding:10px 0;font-size:13.5px}
+.rev:first-of-type{border-top:0}
+.stars{color:#ffb400;letter-spacing:2px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.price div{border:2px solid #dbe6ff;border-radius:14px;padding:14px;text-align:center}
+.price div.on{border-color:#2563eb;background:#f4f7ff}
+.price b{display:block;font-size:22px;color:#0b2a7a}
+.price span{font-size:12px;font-weight:700;color:#5b6b93}
+.src{font-size:13px;margin-top:12px}.src a{color:#2563eb;font-weight:800}
+.weight{display:inline-block;background:#eaf0ff;color:#0b2a7a;font-weight:900;font-size:12px;border-radius:999px;padding:3px 11px;margin-left:6px;vertical-align:2px}
+@media(max-width:820px){h1{font-size:26px;white-space:normal}.plan{padding:18px 14px}.slots{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#p01">01 60秒レベル診断で「あなたの道のり」</a><a href="#p02">02 最速の空き枠を常時表示</a><a href="#p03">03 先生の声を30秒聞ける</a><a href="#p04">04 生徒の声を目的別に絞れる</a><a href="#p05">05 料金と道のりを1画面で</a><div class="sp"></div><a href="https://www.animesenseijp.com/lessons/">今のレッスンページ ↗</a></aside>
+<main>
+<div class="kicker">レッスンページ ＼ トップ改善 ／</div>
+<h1>トップで<span class="hl">こんなことできるよ</span></h1>
+<p class="lead">ヒーローは顔と実績＋空き枠予約まで来たやぁん。次はトップ全体で<b>「こんなことできるよ」を見せて予約を後押しする</b>改善アイデア5案やぁん。見た目だけでなく、診断・空き枠・声・レビュー・料金の導線まで含めた案やぁん。実績は裏取り済みの★5.0・362レビュー・2,185件・Top 1%・2020年からだけを使い、それ以外の数字・時刻・生徒の声は仮置きと明記したやぁん。</p>
+<div class="alert"><b>正直な前提：</b>Inspicadoは2026-12-16 00:2xに再接続を試みたが、セッション切れ（invalid_grant / session not found）で再承認待ちだったやぁん。なので新しい実画面は引けず、前回までに確認済みの出典（Duolingo・Calendly・Speak・Airbnb・ClassPass）とitalki/Preply型の調査で構成したやぁん。再承認してくれたら実画面で裏取りし直せるやぁん。画面画像の転載はしていないやぁん。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">全部「今のトップに足す」案。組み合わせもできるやぁん。</p>
+<div class="tblwrap"><table><tr><th>案</th><th>狙い</th><th>実装の重さ</th><th>効きそう度</th></tr><tr><td>01 60秒レベル診断で「あなたの道のり」 <span class=rec>推し</span></td><td>答えるだけで、自分用の学習プランが出る</td><td>中</td><td>92</td></tr><tr><td>02 最速の空き枠を常時表示</td><td>「次に受けられるのはいつか」を探させない</td><td>小〜中</td><td>90</td></tr><tr><td>03 先生の声を30秒聞ける</td><td>写真の次は声。「この人と話したい」を作る</td><td>小</td><td>86</td></tr><tr><td>04 生徒の声を目的別に絞れる</td><td>旅行の人は旅行の声、アニメの人はアニメの声</td><td>小〜中</td><td>84</td></tr><tr><td>05 料金と道のりを1画面で</td><td>体験→パックの値段と流れを隠さない</td><td>小</td><td>82</td></tr></table></div>
+<div class="scorebar"><div class="brow"><span>01 60秒レベル診断で「あなたの道のり」</span><div class="bbar"><i style="width:92%"></i></div><em>92</em></div><div class="brow"><span>02 最速の空き枠を常時表示</span><div class="bbar"><i style="width:90%"></i></div><em>90</em></div><div class="brow"><span>03 先生の声を30秒聞ける</span><div class="bbar"><i style="width:86%"></i></div><em>86</em></div><div class="brow"><span>04 生徒の声を目的別に絞れる</span><div class="bbar"><i style="width:84%"></i></div><em>84</em></div><div class="brow"><span>05 料金と道のりを1画面で</span><div class="bbar"><i style="width:82%"></i></div><em>82</em></div></div>
+<section class="plan" id="p01"><div class="hd"><div class="num">01</div><div><h3>60秒レベル診断で「あなたの道のり」 <span class="rec">推し</span><span class="weight">実装：中</span></h3><div class="tag">答えるだけで、自分用の学習プランが出る</div></div></div>
+<div class="mock"><div class="ui"><h5>How's your Japanese today?</h5><div class="prog"><i style="width:40%"></i></div>
+  <p>Q3 / 8 — Can you introduce yourself?</p>
+  <div class="chips"><span class="chip">Not yet</span><span class="chip on">A little</span><span class="chip">Confidently</span></div>
+  <p><b>結果例（仮）：</b>N5後半スタート → 3か月で旅行会話、6か月でアニメ字幕なし入門</p>
+  <div class="chips"><span class="chip y">この道のりで体験レッスンへ →</span></div></div><div class="flow"><div><i>1</i><span>目的（旅行・アニメ・仕事）と今のレベルを8問で聞く</span></div><div><i>2</i><span>答えに合わせた道のり（3か月・6か月の姿）をその場で表示</span></div><div><i>3</i><span>最後に「この道のりの最初の一歩」として体験レッスンへつなぐ</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>「こんなことできるよ」が自分ごとになる。読むだけのページから参加するページへ</li><li>診断結果が体験レッスンの材料になり、初回の質が上がる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>質問と道のりの文面作りが要る。盛りすぎると約束違反になる</li><li>結果の出し分けは最初は3〜4パターンに絞るのが現実的</li></ul></div></div>
+<p class="src">参考：<a href="https://inspicado.com/apps/570060128/duolingo">Duolingo（Inspicado）</a> — 入口の質問で自分用に寄せるオンボーディングの型。画面画像は転載せず、構成だけ取り込む。</p>
+<div class="meter"><span>効きそう度</span><div class="bar"><i style="width:92%"></i></div><span>92</span></div>
+<button class="pick" onclick="this.textContent='案01 を選んだ（チャットで番号を送ってね）'">01 これにする</button></section><section class="plan" id="p02"><div class="hd"><div class="num">02</div><div><h3>最速の空き枠を常時表示<span class="weight">実装：小〜中</span></h3><div class="tag">「次に受けられるのはいつか」を探させない</div></div></div>
+<div class="mock"><div class="ui"><h5>Next available trial slots</h5><p>あなたの時間帯で表示（時刻は仮置き）</p>
+  <div class="slots"><div class="slot on"><b>Tomorrow</b>19:00<small>残りわずか</small></div><div class="slot"><b>Fri</b>08:30<small>朝枠</small></div><div class="slot"><b>Sat</b>11:00<small>週末</small></div></div>
+  <div class="chips"><span class="chip on">この枠で予約する →</span><span class="chip">ほかの時間を見る</span></div></div><div class="flow"><div><i>1</i><span>ヒーロー直下に直近3枠をカードで常時表示</span></div><div><i>2</i><span>枠を押すとCal.comのその時間へ直行</span></div><div><i>3</i><span>枠が埋まれば自動で次の枠に差し替わる</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>予約の迷いが「いつ空いてる？」から「この枠にする？」に変わる</li><li>今の予約ウィジェットを置き換えず、入口を増やすだけでも効く</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>Cal.comの空きを正確に引く仕組みが要る。古い枠表示は事故のもと</li><li>「残りわずか」等の煽りは実データがある時だけ</li></ul></div></div>
+<p class="src">参考：<a href="https://inspicado.com/apps/1451094657/calendly">Calendly（Inspicado）</a> — 空き枠を最初に見せて選ばせる予約導線の型。画面画像は転載せず、構成だけ取り込む。</p>
+<div class="meter"><span>効きそう度</span><div class="bar"><i style="width:90%"></i></div><span>90</span></div>
+<button class="pick" onclick="this.textContent='案02 を選んだ（チャットで番号を送ってね）'">02 これにする</button></section><section class="plan" id="p03"><div class="hd"><div class="num">03</div><div><h3>先生の声を30秒聞ける<span class="weight">実装：小</span></h3><div class="tag">写真の次は声。「この人と話したい」を作る</div></div></div>
+<div class="mock"><div class="ui"><h5>▶ Hear Yuuki teach — 30 sec</h5>
+  <div class="wave"><i style="height:30%"></i><i style="height:65%"></i><i style="height:45%"></i><i style="height:90%"></i><i style="height:55%"></i><i style="height:75%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:30%"></i></div>
+  <p>「これ、ください。— Kore, kudasai. That's how you order anything in Japan.」<br>字幕つき・日本語と英語を行き来する実際の教え方サンプル</p></div><div class="flow"><div><i>1</i><span>ヒーロー写真の横に再生ボタンを置く</span></div><div><i>2</i><span>30秒で「日本語→英語→使い方」の教え方を聞かせる</span></div><div><i>3</i><span>聞き終わったら体験レッスンのボタンが目に入る位置に</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>声とテンポは写真では伝わらない安心感。1対1レッスンでは決め手になる</li><li>録音1本で作れる。実装は一番軽い</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>録音の質がそのまま印象になる。静かな場所で録り直し前提</li><li>自動再生はしない。押した人だけに鳴らす</li></ul></div></div>
+<p class="src">参考：<a href="https://inspicado.com/apps/1286609883/speak">Speak（Inspicado）</a> — 「話す体験」を入口に置く言語学習アプリの型。画面画像は転載せず、構成だけ取り込む。</p>
+<div class="meter"><span>効きそう度</span><div class="bar"><i style="width:86%"></i></div><span>86</span></div>
+<button class="pick" onclick="this.textContent='案03 を選んだ（チャットで番号を送ってね）'">03 これにする</button></section><section class="plan" id="p04"><div class="hd"><div class="num">04</div><div><h3>生徒の声を目的別に絞れる<span class="weight">実装：小〜中</span></h3><div class="tag">旅行の人は旅行の声、アニメの人はアニメの声</div></div></div>
+<div class="mock"><div class="ui"><h5>What students say</h5>
+  <div class="chips"><span class="chip on">All</span><span class="chip">Travel</span><span class="chip">Anime</span><span class="chip">Work</span><span class="chip">Beginner</span></div>
+  <div class="rev"><span class="stars">★★★★★</span><br>（生徒の声は仮置き。掲載許可を取った実レビューだけを使う）</div>
+  <div class="rev"><span class="stars">★★★★★</span><br>★5.0・362レビュー（italki裏取り済み）へのリンク付き</div></div><div class="flow"><div><i>1</i><span>今ある生徒の声に目的タグ（旅行・アニメ・仕事・初心者）を付ける</span></div><div><i>2</i><span>タグを押すと近い境遇の声だけに絞れる</span></div><div><i>3</i><span>声の横にitalkiレビュー全体へのリンクを置く</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>「自分に近い人の声」が一番効く。今の声の並びを活かして足すだけ</li><li>実績数字★5.0・362件とセットで信頼が固まる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>タグ付けできる声の数が要る。少ないと絞った時に空っぽに見える</li><li>声の追加は掲載許可が前提。仮置き文を本番に出さない</li></ul></div></div>
+<p class="src">参考：<a href="https://inspicado.com/apps/401626263/airbnb">Airbnb（Inspicado）</a> — レビューを条件で絞って読ませる見せ方の型。画面画像は転載せず、構成だけ取り込む。</p>
+<div class="meter"><span>効きそう度</span><div class="bar"><i style="width:84%"></i></div><span>84</span></div>
+<button class="pick" onclick="this.textContent='案04 を選んだ（チャットで番号を送ってね）'">04 これにする</button></section><section class="plan" id="p05"><div class="hd"><div class="num">05</div><div><h3>料金と道のりを1画面で<span class="weight">実装：小</span></h3><div class="tag">体験→パックの値段と流れを隠さない</div></div></div>
+<div class="mock"><div class="ui"><h5>Start small, then keep going</h5>
+  <div class="price"><div class="on"><span>TRIAL · 30 MIN</span><b>$13</b><span>まず1回、相性チェック</span></div>
+  <div><span>LESSON PACK</span><b>仮置き</b><span>60分×5回の正規価格を明示</span></div></div>
+  <p>12時間前まで無料キャンセル／Google Meet／毎回のノート付き。よくある質問はこの下に畳んで置く。</p></div><div class="flow"><div><i>1</i><span>体験レッスンと5回パックを横並びで価格明示</span></div><div><i>2</i><span>「体験のあとどうなるか」を3ステップで添える</span></div><div><i>3</i><span>FAQは料金のすぐ下に畳んで置き、不安をその場で消す</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>値段の不安は予約直前の最大の離脱理由。先に見せると進みやすい</li><li>今のページの料金・FAQを組み替えるだけで作れる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>パック価格は正規の数字の裏取りが必須（モックは仮置き）</li><li>安さ比べに見えないよう、ノート等の価値を同じ画面に置く</li></ul></div></div>
+<p class="src">参考：<a href="https://inspicado.com/apps/952578473/classpass">ClassPass（Inspicado）</a> — 料金プランを並べて選ばせる見せ方の型。画面画像は転載せず、構成だけ取り込む。</p>
+<div class="meter"><span>効きそう度</span><div class="bar"><i style="width:82%"></i></div><span>82</span></div>
+<button class="pick" onclick="this.textContent='案05 を選んだ（チャットで番号を送ってね）'">05 これにする</button></section>
+<section class="final"><h2>推しは案1「60秒レベル診断」＋案2「最速の空き枠」</h2>
+<p>診断で「自分の道のり」を見せて、そのまま最速の空き枠で予約させる流れが一番強いやぁん。軽く始めるなら案3「先生の声30秒」は録音1本で今すぐ足せるやぁん。番号で選んでくれたら本番へ当てるやぁん。複数選んでもよいやぁん。</p></section>
+<footer>玉114 レッスンページヒーローの続き／レッスントップ改善アイデア5案</footer>
+</main></div>
+<div class="mrail"><div class="rail"><button onclick="document.getElementById('p01').scrollIntoView({behavior:'smooth'})"><img src="img/yuuki-wide-20261215.jpg" alt="">01<br>60秒レベル</button><button onclick="document.getElementById('p02').scrollIntoView({behavior:'smooth'})"><img src="img/yuuki-wide-20261215.jpg" alt="">02<br>最速の空き枠</button><button onclick="document.getElementById('p03').scrollIntoView({behavior:'smooth'})"><img src="img/yuuki-wide-20261215.jpg" alt="">03<br>先生の声を3</button><button onclick="document.getElementById('p04').scrollIntoView({behavior:'smooth'})"><img src="img/yuuki-wide-20261215.jpg" alt="">04<br>生徒の声を目</button><button onclick="document.getElementById('p05').scrollIntoView({behavior:'smooth'})"><img src="img/yuuki-wide-20261215.jpg" alt="">05<br>料金と道のり</button></div></div>
+</body></html>
