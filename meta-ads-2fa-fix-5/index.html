@@ -1,0 +1,276 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meta広告 二段階認証の制限を抜ける5案</title>
+<meta name="description" content="2020年から残る「二段階認証を使用していないため広告を掲載できません」の制限を解く手段5案。認証アプリ切替・無料サポート・Meta Verified・別の管理者・先に別の広告で回す。">
+<meta property="og:title" content="Meta広告 二段階認証の制限を抜ける5案">
+<meta property="og:description" content="認証アプリ切替・無料サポートに人で見直し依頼・Meta Verified・別の管理者・先に別の広告で回す。推しは無料サポート。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/meta-ads-2fa-fix-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/meta-ads-2fa-fix-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>5</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{max-width:100%;overflow-x:clip}
+html{scroll-behavior:smooth}
+.kicker{scroll-margin-top:34px}
+#compare,.final{scroll-margin-top:16px}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert ul{padding-left:18px;margin-top:4px}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.lab{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:6px;display:block}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px/1 ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:1px}
+/* 画面の見本 */
+.scr{background:#fff;border-radius:14px;box-shadow:0 4px 0 #dbe6ff;overflow:hidden;font-size:12.5px;line-height:1.5}
+.scr .bar0{background:#f0f2f5;padding:8px 12px;font-weight:800;font-size:11.5px;color:#4b5563;display:flex;justify-content:space-between}
+.scr .bd{padding:12px}
+.scr .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eef1f6}
+.scr .row:last-child{border-bottom:0}
+.scr .k{font-weight:700;color:#1f2937}
+.scr .s{font-size:11px;color:#6b7280}
+.on2,.off2{flex:none;display:inline-grid;place-items:center;height:20px;padding:0 9px;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1}
+.on2{background:#2563eb;color:#fff}.off2{background:#e5e7eb;color:#4b5563}
+.chip{display:inline-grid;place-items:center;height:20px;padding:0 9px;border-radius:999px;background:#ffe45c;font-size:10.5px;font-weight:900;line-height:1;color:#12275e}
+.btn0{display:grid;place-items:center;height:34px;border-radius:8px;background:#2563eb;color:#fff;font-weight:800;font-size:12.5px;margin-top:10px}
+.msg{background:#eef2ff;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:11.5px}
+.msg.me{background:#2563eb;color:#fff;margin-left:26px}
+.msg.them{margin-right:26px}
+.warn0{background:#fef2f2;color:#991b1b;border-radius:8px;padding:8px 10px;font-size:11.5px;font-weight:700}
+.draft{margin-top:12px;background:#fff;border:1.5px solid #dbe6ff;border-radius:12px;padding:12px 14px;font:12.5px/1.6 ui-monospace,monospace;white-space:pre-wrap;color:#12275e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font-family:inherit;font-weight:800;font-size:16px;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(96px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:132px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:1fr;padding:12px;gap:14px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:5px 2px;font-family:inherit;font-weight:800;font-size:10.5px;line-height:1.25;color:#12275e;cursor:pointer}
+ .rail button b{display:block;font:900 17px/1.1 ui-monospace,monospace;color:#2563eb}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:112px 1fr 28px}
+}
+</style></head><body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 認証アプリに切替</a><a href="#p2">2 無料サポートに依頼</a><a href="#p3">3 Meta Verified</a><a href="#p4">4 別の人を管理者に</a><a href="#p5">5 先に別の広告で回す</a>
+<div class="sp"></div>
+<a href="https://business.facebook.com/business-support-home/" target="_blank" rel="noopener">今の制限表示 ↗</a>
+</aside>
+<main><div class="col">
+<div class="kicker">META ADS ＼ 二段階認証 ／</div>
+<h1>Meta広告の制限を<span class="hl">抜ける</span>5案</h1>
+<p class="lead">ユウキの個人Facebookアカウントに、<b>2020/10/06付「二段階認証を使用していないため広告を掲載できません」</b>の制限が今も残っている。二段階認証は12/1にオフ→オンし直し、12/13にSMSも足したが、12/15の確認でも制限は消えておらず、<b>「審査をリクエスト」ボタンも出ていない</b>。広告アカウントYuTakaは支払い登録済みで、テストキャンペーン「Akihabara Anime Tour - LP Test」（¥400/日・停止中）の広告セットと広告は下書き保存済み。制限が消えればすぐ公開できる。</p>
+<div class="alert"><b>ここまでにやったこと（全部効かなかった）。</b><ul><li>12/01 二段階認証をオフ→オンし直し</li><li>12/13 本人確認・SMSを予備の方法に追加</li><li>12/13〜12/15 毎日確認しても制限は残ったまま、審査ボタンなし</li></ul>自動の見直しが2週間動いていないので、5年前の制限の印が古いまま止まっている可能性が高い。案2〜4は「人に見直してもらう／回り道する」方向の案。<br><b>参考集めについて。</b>Inspicadoは今回のセッションでは接続許可が出ず使えなかった（ウェブ検索も同じ）。各案はこれまでの確認記録とMetaの通常の画面構成から組んでいる。画面の見本は説明用で、実際の項目名は版によって変わることがある。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">解決の見込み＝Meta広告がこのアカウントで出せるようになる見込み（目安）。手軽さ＝ユウキの手間の少なさ。安全さ＝アカウントが余計に止められる危険の少なさ。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:21%"><col style="width:33%"><col style="width:10%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"></colgroup>
+<tr><th>案</th><th>やること</th><th>お金</th><th>見込み</th><th>手軽さ</th><th>安全さ</th><th>総合</th></tr>
+<tr><td>1 認証アプリに切替＋総点検</td><td>SMSの代わりに認証アプリを主の方法にし、ビジネス側でも二段階認証を必須に</td><td>0円</td><td>35</td><td>95</td><td>95</td><td><b>70</b></td></tr>
+<tr><td>2 無料サポートに人で見直し依頼<span class="rec">推し</span></td><td>ビジネスヘルプセンターのチャット／問い合わせで「印が古いまま」と伝えて手で外してもらう</td><td>0円</td><td>65</td><td>75</td><td>95</td><td><b>84</b></td></tr>
+<tr><td>3 Meta Verifiedで優先窓口</td><td>月額のMeta Verifiedに入り、付いてくる人のサポートで見直してもらう</td><td>月額制</td><td>75</td><td>70</td><td>95</td><td><b>78</b></td></tr>
+<tr><td>4 別の人を管理者にする</td><td>信頼できる人の個人アカウントをビジネスの管理者にして、その人の名前で公開</td><td>0円</td><td>70</td><td>45</td><td>40</td><td><b>55</b></td></tr>
+<tr><td>5 先に別の広告で回す</td><td>Metaは見張りを続け、LPテストだけGoogle広告などで¥400/日で先に始める</td><td>広告費</td><td>10</td><td>70</td><td>100</td><td><b>66</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア">
+<div class="sb"><span>2 無料サポート</span><span class="tr"><i style="width:84%"></i></span><span class="v">84</span></div>
+<div class="sb"><span>3 Meta Verified</span><span class="tr"><i style="width:78%"></i></span><span class="v">78</span></div>
+<div class="sb"><span>1 認証アプリに切替</span><span class="tr"><i style="width:70%"></i></span><span class="v">70</span></div>
+<div class="sb"><span>5 先に別の広告で</span><span class="tr"><i style="width:66%"></i></span><span class="v">66</span></div>
+<div class="sb"><span>4 別の人を管理者に</span><span class="tr"><i style="width:55%"></i></span><span class="v">55</span></div>
+</div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>認証アプリに切替＋総点検</h3><p class="tag">SMSではなく認証アプリを主の方法にして、自動の見直しをもう一度起こす</p></div></div>
+<div class="mock"><div><span class="lab">画面の見本（アカウントセンター）</span>
+<div class="scr"><div class="bar0"><span>パスワードとセキュリティ</span><span>二段階認証</span></div><div class="bd">
+<div class="row"><div><div class="k">認証アプリ</div><div class="s">Google認証システム など</div></div><span class="on2">主に使う</span></div>
+<div class="row"><div><div class="k">SMS</div><div class="s">+81 ･･･ 予備</div></div><span class="off2">予備</span></div>
+<div class="row"><div><div class="k">ログイン中の端末</div><div class="s">知らない端末を全部ログアウト</div></div><span class="chip">点検</span></div>
+<div class="row"><div><div class="k">ビジネス設定 › セキュリティセンター</div><div class="s">二段階認証を「全員に必須」</div></div><span class="on2">必須</span></div>
+</div></div></div>
+<div class="flow"><span class="lab">手順（ユウキのスマホで約15分）</span>
+<div><i>1</i><span>Facebookのアカウントセンター › パスワードとセキュリティ › 二段階認証で、認証アプリを追加して主の方法にする</span></div>
+<div><i>2</i><span>ログイン中の端末一覧で、心当たりのない端末を全部ログアウト。メールアドレスと電話番号を今のものにそろえる</span></div>
+<div><i>3</i><span>ビジネス設定 › セキュリティセンターで二段階認証を「全員に必須」にする</span></div>
+<div><i>4</i><span>一度ログアウトして入り直し、24〜48時間後に毎朝の見張り（10:29）で制限表示を確認</span></div>
+</div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>0円・15分で、誰にも頼まずに今日できる</li><li>SMSだけより強い方法になり、どの案を選んでも損しない下ごしらえになる</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>オフ→オンとSMS追加の2回で動かなかったので、これだけで外れる見込みは低め</li><li>認証アプリの予備コードは必ず控える（スマホを替えたときに締め出される）</li></ul></div></div>
+<div class="meter">見込み<div class="bar"><i style="width:35%"></i></div>手軽さ<div class="bar"><i style="width:95%"></i></div>安全さ<div class="bar"><i style="width:95%"></i></div></div>
+<button class="pick" data-pick="Meta広告の制限は 案1 認証アプリに切替＋総点検 でいく">1 これにする</button>
+</section>
+
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>無料サポートに人で見直し依頼</h3><p class="tag">「二段階認証は有効なのに5年前の印が残っている」と伝え、手で外してもらう</p></div></div>
+<div class="mock"><div><span class="lab">画面の見本（ビジネスヘルプセンターのチャット）</span>
+<div class="scr"><div class="bar0"><span>Meta Business サポート</span><span>チャット</span></div><div class="bd">
+<div class="warn0">アカウントが制限されています（2020/10/06）</div>
+<div class="msg me">2FA has been ON since Dec 1, but the 2020 restriction is still shown and there is no Request Review button.</div>
+<div class="msg them">確認します。アカウントIDを教えてください。</div>
+<div class="msg me">Profile ID ･･･ / Ad account YuTaka</div>
+</div></div></div>
+<div class="flow"><span class="lab">手順（文面はこちらで用意、送信はユウキのGO後）</span>
+<div><i>1</i><span>ビジネスヘルプセンター（facebook.com/business/help）の「サポートを受ける」から、広告アカウントYuTakaを選んで「アカウントの制限」へ進む</span></div>
+<div><i>2</i><span>チャットが出ればチャット、出なければメール問い合わせ。下の文面を貼る</span></div>
+<div><i>3</i><span>担当者に頼まれたら、二段階認証の設定画面のスクショを添える（案1を先にやっておくと話が早い）</span></div>
+<div><i>4</i><span>返事はGmailに来る。毎朝の見張りとあわせて、外れたら下書きの広告公開をユウキに聞く</span></div>
+<div class="draft">Hello. My personal profile (ID は送信時に記入) still shows a restriction dated 2020-10-06: "You can't run ads because you don't use two-factor authentication."
+Two-factor authentication has been ON since 2026-12-01 (re-enabled), with SMS added as a backup on 2026-12-13, and identity verification is done. The restriction has not cleared after two weeks, and there is no "Request Review" button.
+Could you please re-review and remove this outdated restriction? Ad account: YuTaka (ID は送信時に記入). Thank you.</div>
+</div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>0円。止まっている自動の見直しを、人の手で動かせる一番まっとうな道</li><li>制限の理由（二段階認証）はもう満たしているので、話が通れば外れる筋がある</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>チャットが出るかはアカウント次第。出なければメールで、返事に数日かかることがある</li><li>Metaへの送信は取り消せないので、文面はユウキのGOを取ってから送る</li></ul></div></div>
+<div class="meter">見込み<div class="bar"><i style="width:65%"></i></div>手軽さ<div class="bar"><i style="width:75%"></i></div>安全さ<div class="bar"><i style="width:95%"></i></div></div>
+<button class="pick" data-pick="Meta広告の制限は 案2 無料サポートに人で見直し依頼 でいく">2 これにする</button>
+</section>
+
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>Meta Verifiedで優先窓口</h3><p class="tag">月額のMeta Verifiedに入り、付いてくる人のサポートに見直しを頼む</p></div></div>
+<div class="mock"><div><span class="lab">画面の見本（Meta Verified 申込）</span>
+<div class="scr"><div class="bar0"><span>Meta Verified</span><span>Facebook</span></div><div class="bd">
+<div class="row"><div><div class="k">認証バッジ</div><div class="s">本人確認済みの印</div></div><span class="chip">付く</span></div>
+<div class="row"><div><div class="k">アカウントサポート</div><div class="s">人の担当者とやりとり</div></div><span class="on2">ここが目的</span></div>
+<div class="row"><div><div class="k">支払い</div><div class="s">月額・いつでも解約</div></div><span class="off2">月額制</span></div>
+<div class="btn0">申し込む</div>
+</div></div></div>
+<div class="flow"><span class="lab">手順</span>
+<div><i>1</i><span>Facebookアプリのメニュー › Meta Verifiedで、自分の個人アカウントで申し込む（料金は申込画面で確認してから決める）</span></div>
+<div><i>2</i><span>本人確認（身分証）が通ったら、Verifiedのサポート窓口から案2と同じ文面で相談</span></div>
+<div><i>3</i><span>制限が外れたら翌月の更新前に解約するかを決める</span></div>
+</div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>人の担当者に確実につながる。無料窓口でチャットが出ない場合の一番の近道</li><li>なりすまし対策の認証バッジも付く</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>毎月お金がかかる。サポートにつながっても、広告の制限を外せるとは約束されていない</li><li>制限中のアカウントだと申し込み自体が通らないこともある</li></ul></div></div>
+<div class="meter">見込み<div class="bar"><i style="width:75%"></i></div>手軽さ<div class="bar"><i style="width:70%"></i></div>安全さ<div class="bar"><i style="width:95%"></i></div></div>
+<button class="pick" data-pick="Meta広告の制限は 案3 Meta Verifiedで優先窓口 でいく">3 これにする</button>
+</section>
+
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>別の人を管理者にする</h3><p class="tag">制限のない信頼できる人の個人アカウントを管理者にして、その人の名前で公開</p></div></div>
+<div class="mock"><div><span class="lab">画面の見本（ビジネス設定 › ユーザー）</span>
+<div class="scr"><div class="bar0"><span>ビジネス設定</span><span>ユーザー › 人</span></div><div class="bd">
+<div class="row"><div><div class="k">ユウキ</div><div class="s">管理者・広告は制限中</div></div><span class="off2">制限中</span></div>
+<div class="row"><div><div class="k">協力してくれる人</div><div class="s">招待 → 広告アカウントYuTakaを割り当て</div></div><span class="on2">公開する人</span></div>
+<div class="row"><div><div class="k">Instagram @yukianimesensei</div><div class="s">ビジネスにつないだまま</div></div><span class="chip">そのまま</span></div>
+</div></div></div>
+<div class="flow"><span class="lab">手順</span>
+<div><i>1</i><span>二段階認証済みで、広告の制限がない人の個人アカウントをビジネスに招待</span></div>
+<div><i>2</i><span>広告アカウントYuTakaとInstagramの権限を割り当てる</span></div>
+<div><i>3</i><span>その人のログインで下書きの広告セットと広告を公開</span></div>
+<div><i>4</i><span>自分でもう1つFacebookアカウントを作るのは規約違反なのでやらない</span></div>
+</div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>Metaの返事を待たずに、早ければ当日から配信できる</li><li>広告アカウント・支払い・下書きはそのまま使える</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>頼める人が要る。公開や修正のたびにその人のログインが要る</li><li>制限中の人と同じ広告アカウントを使うと、Metaが回避とみなして相手まで止められる危険がある</li></ul></div></div>
+<div class="meter">見込み<div class="bar"><i style="width:70%"></i></div>手軽さ<div class="bar"><i style="width:45%"></i></div>安全さ<div class="bar"><i style="width:40%"></i></div></div>
+<button class="pick" data-pick="Meta広告の制限は 案4 別の人を管理者にする でいく">4 これにする</button>
+</section>
+
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>先に別の広告で回す</h3><p class="tag">Metaは毎朝の見張りに任せ、LPテストだけGoogle広告などで先に始める</p></div></div>
+<div class="mock"><div><span class="lab">画面の見本（Google広告 検索キャンペーン）</span>
+<div class="scr"><div class="bar0"><span>Google 広告</span><span>新しいキャンペーン</span></div><div class="bd">
+<div class="row"><div><div class="k">目標</div><div class="s">ウェブサイトへのアクセス</div></div><span class="on2">LPへ</span></div>
+<div class="row"><div><div class="k">キーワード</div><div class="s">akihabara tour / anime tour tokyo</div></div><span class="chip">英語圏</span></div>
+<div class="row"><div><div class="k">1日の予算</div><div class="s">Metaテストと同じ額</div></div><span class="off2">¥400</span></div>
+<div class="btn0">停止中で保存</div>
+</div></div></div>
+<div class="flow"><span class="lab">手順</span>
+<div><i>1</i><span>Meta広告の下書きと毎朝の見張りはそのまま残す（外れたらすぐ公開できる状態を保つ）</span></div>
+<div><i>2</i><span>Google広告で「秋葉原ツアー」を探している英語圏の人向けに、同じLPへ¥400/日の検索広告を停止中で作る</span></div>
+<div><i>3</i><span>広告文と予算をユウキに見せてGOが出たら配信開始</span></div>
+</div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>LPが予約につながるかのテストが、Metaの返事待ちで止まらない</li><li>「秋葉原 ツアー」を探している人に出るので、検索の意図がはっきりしている</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>Meta広告の制限そのものは何も解けない</li><li>Instagramの写真で見せるMetaとは見せ方が違うので、結果はそのまま比べられない</li></ul></div></div>
+<div class="meter">見込み<div class="bar"><i style="width:10%"></i></div>手軽さ<div class="bar"><i style="width:70%"></i></div>安全さ<div class="bar"><i style="width:100%"></i></div></div>
+<button class="pick" data-pick="Meta広告の制限は 案5 先に別の広告で回す でいく">5 これにする</button>
+</section>
+
+<div class="final">
+<h2>推しは案2「無料サポートに人で見直し依頼」</h2>
+<p>制限の理由になっている二段階認証はもう有効になっている。それでも2週間外れず、審査ボタンも出ないのは、自動の見直しが動いていないから。だから「人に見てもらう」のが筋で、その中で0円なのが案2。15分でできる案1を先に済ませてから問い合わせると、担当者にスクショで見せられて話が早い。</p>
+<p>無料窓口でチャットが出ない、または1週間たっても返事がない場合の次点は案3（Meta Verifiedで人につなぐ）。案4は相手のアカウントまで止められる危険があるので最後の手段。選んだら、問い合わせ文面を最終の形でお見せして、GOをもらってから送る。</p>
+</div>
+<footer>Meta広告 二段階認証の制限を抜ける5案 ／ 2026-12-15 ／ 画面の見本は説明用で、Metaの実際の画面とは項目名が違うことがある</footer>
+</div></main></div>
+<nav class="rail" aria-label="案へのジャンプ"><button type="button" data-plan="p1" class="on"><b>1</b><span>アプリ</span></button><button type="button" data-plan="p2"><b>2</b><span>サポート</span></button><button type="button" data-plan="p3"><b>3</b><span>Verified</span></button><button type="button" data-plan="p4"><b>4</b><span>別の人</span></button><button type="button" data-plan="p5"><b>5</b><span>別広告</span></button></nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
