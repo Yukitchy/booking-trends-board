@@ -110,7 +110,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 .mt h4{font-size:calc(var(--u)*30);line-height:1.1;margin:calc(var(--u)*5) 0 calc(var(--u)*14)}
 .mt h4 em{font-style:normal;color:#e0342a}
 
-.subs{position:absolute;left:calc(var(--u)*14);right:calc(var(--u)*14);top:calc(var(--u)*352);z-index:5;text-align:center;opacity:0}
+.subs{position:absolute;left:calc(var(--u)*14);right:calc(var(--u)*14);top:calc(var(--u)*352);z-index:5;text-align:center;opacity:0;background:#00000059;border-radius:calc(var(--u)*14);padding:calc(var(--u)*8) calc(var(--u)*10)}
 .jp{color:#fff;font-size:calc(var(--u)*23);font-weight:900;-webkit-text-stroke:calc(var(--u)*1.2) #000;paint-order:stroke fill;text-shadow:0 calc(var(--u)*2) 0 #000,0 0 calc(var(--u)*8) #000;line-height:1.45}
 .jp mark{background:none;color:#fff;border-radius:calc(var(--u)*6);padding:0 calc(var(--u)*2)}
 .en{color:#ffe45c;font-size:calc(var(--u)*14.5);font-weight:800;text-shadow:0 1px 3px #000,0 0 6px #000;margin-top:calc(var(--u)*4)}
@@ -167,24 +167,24 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 </aside>
 <main><div class="col">
 <h1>ヒーロー案2に<span class="hl">セリフ10本</span>を流す試作</h1>
-<p class="lead">5案ボードの案2「字幕＋文法ポップ」を土台に、アニメ・ゲームの定番セリフを<b>10本</b>用意し、<b>1本6秒・1周60秒</b>の決まったタイミングで順番に切り替わるようにした。各セリフで「字幕が出る→指がタップ→その部分が黄色く光る→文法カードが開く→消えて次へ」が毎回同じ秒数で起きる。背景はセリフ1本ごとに、その場面に合わせた絵を10枚別々に用意し、セリフと一緒に切り替わる。</p>
-<div class="alert"><b>本番のレッスンページはまだ変えていない。</b>このページ上で実際に動く試作。背景の10枚はセリフごとに画像生成で別々に描き、字幕・文法カード・動きだけをコードで載せている。セリフは特定作品の丸写しではなく、アニメ・ゲームで定番の言い回し。下のボタンで1本あたりの秒数（5秒／6秒／8秒）を試せる。</div>
+<p class="lead">5案ボードの案2「字幕＋文法ポップ」を土台に、アニメ・ゲームの定番セリフを<b>10本</b>用意し、<b>1本6秒・1周60秒</b>の決まったタイミングで順番に切り替わるようにした。各セリフで「字幕が出る→指がタップ→その部分が黄色く光る→文法カードが開く→消えて次へ」が毎回同じ秒数で起きる。背景はセリフ1本ごとに、その場面に合わせた絵を10枚別々に用意し、セリフと一緒に切り替わる。絵柄は5テイスト見比べで選ばれた<b>案5「淡い水彩」</b>で10枚そろえた。</p>
+<div class="alert"><b>本番のレッスンページはまだ変えていない。</b>このページ上で実際に動く試作。背景の10枚は案5「淡い水彩」のテイストでセリフごとに画像生成で別々に描き、字幕・文法カード・動きだけをコードで載せている。セリフは特定作品の丸写しではなく、アニメ・ゲームで定番の言い回し。下のボタンで1本あたりの秒数（5秒／6秒／8秒）を試せる。</div>
 
 <h2 id="demo"><span class="bk">＼</span> 動く試作 <span class="bk">／</span></h2>
 <p class="sub">実機390px幅の一画面目を同じ比率で縮めたモック。右の1〜10ボタン（スマホでは画面の下）を押すと、待たずにそのセリフへ切り替わる。</p>
 <div class="demo" id="demobox">
 <div class="phone"><div class="scr" id="scr">
 <div class="art">
-<img data-bg="bg01" src="img/bg01-20261215b.jpg" alt="夕日の教室で腕組みしてそっぽを向くツンデレな女子生徒のイラスト">
-<img data-bg="bg02" src="img/bg02-20261215b.jpg" alt="崩れた橋で敵に立ちはだかる剣士の少年のイラスト">
-<img data-bg="bg03" src="img/bg03-20261215b.jpg" alt="焚き火のそばで微笑む兵士と遠くの教会のイラスト">
-<img data-bg="bg04" src="img/bg04-20261215b.jpg" alt="草原で魔物が現れた瞬間の勇者のイラスト">
-<img data-bg="bg05" src="img/bg05-20261215b.jpg" alt="朝の住宅街をトーストをくわえて走る女子生徒のイラスト">
-<img data-bg="bg06" src="img/bg06-20261215b.jpg" alt="雨のスタジアムで立ち上がる熱血少年のイラスト">
-<img data-bg="bg07" src="img/bg07-20261215b.jpg" alt="図書室で先輩を見つめる後輩の女子生徒のイラスト">
-<img data-bg="bg08" src="img/bg08-20261215b.jpg" alt="RPGの宿屋の受付とおばさんのイラスト">
-<img data-bg="bg09" src="img/bg09-20261215b.jpg" alt="オーラを爆発させる格闘家のイラスト">
-<img data-bg="bg10" src="img/bg10-20261215b.jpg" alt="夕方の河原で肩をすくめる青年のイラスト">
+<img data-bg="bg01" src="img/bg01-20261215c.jpg" alt="夕日の教室で腕組みしてそっぽを向くツンデレな女子生徒のイラスト">
+<img data-bg="bg02" src="img/bg02-20261215c.jpg" alt="崩れた橋で敵に立ちはだかる剣士の少年のイラスト">
+<img data-bg="bg03" src="img/bg03-20261215c.jpg" alt="焚き火のそばで微笑む兵士と遠くの教会のイラスト">
+<img data-bg="bg04" src="img/bg04-20261215c.jpg" alt="草原で魔物が現れた瞬間の勇者のイラスト">
+<img data-bg="bg05" src="img/bg05-20261215c.jpg" alt="朝の住宅街をトーストをくわえて走る女子生徒のイラスト">
+<img data-bg="bg06" src="img/bg06-20261215c.jpg" alt="雨のスタジアムで立ち上がる熱血少年のイラスト">
+<img data-bg="bg07" src="img/bg07-20261215c.jpg" alt="図書室で先輩を見つめる後輩の女子生徒のイラスト">
+<img data-bg="bg08" src="img/bg08-20261215c.jpg" alt="RPGの宿屋の受付とおばさんのイラスト">
+<img data-bg="bg09" src="img/bg09-20261215c.jpg" alt="オーラを爆発させる格闘家のイラスト">
+<img data-bg="bg10" src="img/bg10-20261215c.jpg" alt="夕方の河原で肩をすくめる青年のイラスト">
 </div>
 <div class="pop"><div class="h mono">TAP TO LEARN</div><div class="w jpf"><span class="pw"></span><span class="r mono"></span></div><div class="x"></div></div>
 <div class="subs"><div class="jp"></div><div class="en"></div></div>
