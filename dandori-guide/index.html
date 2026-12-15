@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>だんどりーの使い方（8ステップ）</title>
+<meta name="description" content="だんどりーお試し版の使い方。実際の画面のスクショに赤枠で押す場所を示しています。PC画面とスマホ画面を切り替えて見られます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="だんどりーの使い方（8ステップ）">
+<meta property="og:description" content="実際の画面に赤枠で「ここを押す」。PCとスマホを切り替えて見られます">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/dandori-guide/">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/dandori-guide/og-20261215.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --ink:#1d2b4f; --sub:#56617c; --line:#e6e1d2; --bg:#faf7ef; --card:#fffdf7;
+  --yellow:#ffe45c; --navy:#1d2b4f; --ok:#1f8a5b; --red:#e0322b;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+  line-height:1.8;-webkit-font-smoothing:antialiased}
+body,p,li,div,span,b,a,h1,h2,h3,button{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
+h1,h2,h3,.lead{text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:44px 0 8px}
+h1{font-size:28px;line-height:1.35;margin:0 0 12px;letter-spacing:.01em}
+.u{background:linear-gradient(transparent 60%,var(--yellow) 60%);padding:0 3px}
+.lead{font-size:16px;color:var(--sub);margin:0;max-width:680px}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:520px;
+  margin:28px 0 8px;padding:18px 20px;border-radius:999px;background:var(--navy);color:#fff;
+  font-size:18px;font-weight:800;text-decoration:none;
+  box-shadow:0 2px 4px rgba(29,43,79,.12),0 14px 30px rgba(29,43,79,.22);
+  transition:transform .12s var(--ease)}
+.go:active{transform:scale(.98)}
+.go .arrow{font-size:20px;line-height:1}
+.under{font-size:14px;color:var(--sub);margin:0 0 8px;max-width:520px;text-align:center}
+
+/* PC / スマホ 切り替え */
+.switch{position:sticky;top:0;z-index:20;background:rgba(250,247,239,.92);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:20px}
+.switch .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.switch .lbl{font-size:14px;font-weight:800;white-space:nowrap}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{appearance:none;border:0;background:transparent;color:var(--sub);font:inherit;font-size:15px;font-weight:800;
+  height:38px;padding:0 20px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.seg svg{width:18px;height:18px;flex:0 0 auto}
+
+.step{display:grid;grid-template-columns:1fr;gap:20px;padding:40px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.step:last-of-type{border-bottom:0}
+.no{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.no b{flex:0 0 auto;white-space:nowrap;font:800 44px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--navy)}
+.no h2{font-size:20px;line-height:1.4;margin:0}
+.txt p{margin:6px 0 0;font-size:15px;max-width:640px}
+.txt .alt{font-size:14px;color:var(--sub);margin-top:10px}
+.kbd{display:inline-block;padding:0 8px;border-radius:6px;background:var(--yellow);font-weight:800;white-space:nowrap}
+figure{margin:0}
+
+/* スマホ表示のときは Inspicado 案内と同じ「文＋端末」横並び */
+body.sp .step{grid-template-columns:1fr 270px;gap:32px;align-items:center}
+body.sp .for-pc, body.pc .for-sp{display:none}
+
+/* スクショと赤枠 */
+.shot{position:relative;line-height:0}
+.shot img{display:block;width:100%;height:auto}
+.hit{position:absolute;border:3px solid var(--red);border-radius:8px;
+  box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 14px rgba(224,50,43,.35);pointer-events:none}
+.hit em{position:absolute;right:-2px;top:-27px;font-style:normal;background:var(--red);color:#fff;
+  font-size:13px;font-weight:800;line-height:22px;height:22px;padding:0 9px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.hit.lb em{top:auto;bottom:-27px}
+.hit.ls em{top:50%;right:auto;left:calc(100% + 8px);transform:translateY(-50%)}
+@media (prefers-reduced-motion:no-preference){
+  .hit{animation:pulse 2.4s var(--ease) infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 0 0 rgba(224,50,43,.45)}
+    50%{box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 0 8px rgba(224,50,43,0)}}
+}
+
+/* PC モック（ブラウザ窓） */
+.browser{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #d9d4c4;
+  box-shadow:0 2px 6px rgba(29,43,79,.08),0 18px 40px rgba(29,43,79,.16)}
+.bar{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;background:#efebe0;border-bottom:1px solid #ddd7c6}
+.bar i{width:11px;height:11px;border-radius:50%;background:#d6d0bf;flex:0 0 auto}
+.bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.url{flex:1;margin-left:10px;height:22px;line-height:22px;border-radius:6px;background:#fff;color:var(--sub);
+  font-size:12px;padding:0 10px;max-width:360px;font-family:ui-monospace,"SF Mono",Menlo,monospace}
+
+/* スマホ モック */
+.phone{width:270px;margin:0 auto;background:#16203a;border-radius:38px;padding:8px;
+  box-shadow:0 2px 6px rgba(29,43,79,.10),0 18px 36px rgba(29,43,79,.18)}
+.phone .scr{position:relative;border-radius:31px;overflow:hidden;background:#faf8f3;padding-top:26px}
+.phone .scr::before{content:"";position:absolute;z-index:2;top:0;left:50%;transform:translateX(-50%);
+  width:86px;height:20px;background:#16203a;border-radius:0 0 13px 13px}
+
+.notes{margin:12px 0 28px;padding:22px 22px 8px;background:#fff6c4;border-radius:16px}
+.notes h3{font-size:16px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em;font-size:14px}
+.notes li{margin-bottom:10px}
+.foot{margin:0 0 56px;font-size:14px;color:var(--sub)}
+.foot a{color:var(--navy);font-weight:700}
+@media(max-width:700px){
+  header{padding-top:32px}
+  h1{font-size:24px}
+  .step{padding:32px 0}
+  body.sp .step{grid-template-columns:1fr;gap:20px}
+  .switch .lbl{display:none}
+  .seg{width:100%}.seg button{flex:1;padding:0 10px}
+  .bar{height:26px}.bar i{width:8px;height:8px}.url{font-size:10px;height:16px;line-height:16px}
+  .hit{border-width:2px;border-radius:5px}
+  .hit em{font-size:11px;height:18px;line-height:18px;top:-22px;padding:0 7px}
+  .hit.lb em{bottom:-22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+</style>
+</head>
+<body class="pc">
+<header class="wrap">
+  <h1>だんどりーは<span class="u">8ステップ</span>で使い始められます</h1>
+  <p class="lead">実際の画面に、押す場所を赤い枠で入れています。登録もインストールもいりません。入れたデータは、使っている端末の中だけに保存されます。</p>
+  <a class="go" href="../dandori-share/app.html">だんどりーを開く<span class="arrow">→</span></a>
+  <p class="under">無料・登録不要。このページと並べて開くと進めやすいです</p>
+</header>
+
+<nav class="switch" aria-label="画面の切り替え"><div class="wrap">
+  <span class="lbl">見本の画面</span>
+  <div class="seg" role="group" aria-label="PCとスマホの切り替え">
+    <button type="button" data-mode="pc" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>PC</button>
+    <button type="button" data-mode="sp" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>スマホ</button>
+  </div>
+</div></nav>
+
+<main class="wrap">
+  <section class="step" id="s1">
+    <div class="txt">
+      <div class="no"><b>01</b><h2>「お試し用」を押す</h2></div>
+      <p>いちばん上の「ワークスペース」で <span class="kbd">お試し用</span> を押します。練習用の箱に切り替わるので、あとで入れる自分の予約とは混ざりません。</p>
+    </div>
+    <div class="mock">
+      <figure class="browser for-pc"><div class="bar"><i></i><i></i><i></i><span class="url">dandori.html</span></div>
+        <div class="shot"><img src="./img/s1-pc.jpg?v=20261215" alt="PC画面：「お試し用」を押す" loading="lazy" width="2048" height="1360"><span class="hit" style="left:27.54%;top:24.67%;width:11.72%;height:6.47%"><em>ここ</em></span></div></figure>
+      <figure class="phone for-sp"><div class="scr"><div class="shot"><img src="./img/s1-sp.jpg?v=20261215" alt="スマホ画面：「お試し用」を押す" loading="lazy" width="780" height="1688"><span class="hit" style="left:49.49%;top:27.94%;width:43.08%;height:5.21%"><em>ここ</em></span></div></div></figure>
+    </div>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="txt">
+      <div class="no"><b>02</b><h2>「サンプルで試す」を選ぶ</h2></div>
+      <p>「入れ方を選ぶ」に並ぶカードのうち、<span class="kbd">サンプルで試す</span> を押します。入るのは「サンプル」と付いた架空の予約だけです。</p>
+    </div>
+    <div class="mock">
+      <figure class="browser for-pc"><div class="bar"><i></i><i></i><i></i><span class="url">dandori.html</span></div>
+        <div class="shot"><img src="./img/s2-pc.jpg?v=20261215" alt="PC画面：「サンプルで試す」を選ぶ" loading="lazy" width="2048" height="1360"><span class="hit" style="left:34.9%;top:40.43%;width:30.21%;height:29.15%"><em>ここ</em></span></div></figure>
+      <figure class="phone for-sp"><div class="scr"><div class="shot"><img src="./img/s2-sp.jpg?v=20261215" alt="スマホ画面：「サンプルで試す」を選ぶ" loading="lazy" width="780" height="1688"><span class="hit" style="left:2.56%;top:43.54%;width:94.87%;height:23.01%"><em>ここ</em></span></div></div></figure>
+    </div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="txt">
+      <div class="no"><b>03</b><h2>「Airbnb 風 iCal サンプル」を押す</h2></div>
+      <p>下に出てきたボタンの左側、<span class="kbd">Airbnb 風 iCal サンプル</span> を押します。Airbnbのカレンダーから取り込んだのと同じ形の予約が3件読み込まれます。</p>
+    </div>
+    <div class="mock">
+      <figure class="browser for-pc"><div class="bar"><i></i><i></i><i></i><span class="url">dandori.html</span></div>
+        <div class="shot"><img src="./img/s3-pc.jpg?v=20261215" alt="PC画面：「Airbnb 風 iCal サンプル」を押す" loading="lazy" width="2048" height="1360"><span class="hit" style="left:5.96%;top:51.11%;width:19.38%;height:7.65%"><em>ここ</em></span></div></figure>
+      <figure class="phone for-sp"><div class="scr"><div class="shot"><img src="./img/s3-sp.jpg?v=20261215" alt="スマホ画面：「Airbnb 風 iCal サンプル」を押す" loading="lazy" width="780" height="1688"><span class="hit" style="left:6.41%;top:50.7%;width:50.89%;height:6.16%"><em>ここ</em></span></div></div></figure>
+    </div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="txt">
+      <div class="no"><b>04</b><h2>確認して「ゲスト一覧へ入れる」</h2></div>
+      <p>読み込んだ予約は、すぐには一覧に入りません。確認画面で名前・日付・人数を見て、違っていればその場で直せます。よければ右下の <span class="kbd">ゲスト一覧へ入れる</span> を押します。</p><p class="alt">「名前なし」と出るのは、Airbnbのカレンダーにはもともと名前が入っていないためです。名前は予約メールの貼り付けで補えます。</p>
+    </div>
+    <div class="mock">
+      <figure class="browser for-pc"><div class="bar"><i></i><i></i><i></i><span class="url">dandori.html</span></div>
+        <div class="shot"><img src="./img/s4-pc.jpg?v=20261215" alt="PC画面：確認して「ゲスト一覧へ入れる」" loading="lazy" width="2048" height="1360"><span class="hit" style="left:72.29%;top:50.42%;width:21.66%;height:7.65%"><em>ここ</em></span></div></figure>
+      <figure class="phone for-sp"><div class="scr"><div class="shot"><img src="./img/s4-sp.jpg?v=20261215" alt="スマホ画面：確認して「ゲスト一覧へ入れる」" loading="lazy" width="780" height="1688"><span class="hit" style="left:36.46%;top:50.76%;width:56.87%;height:6.16%"><em>ここ</em></span></div></div></figure>
+    </div>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="txt">
+      <div class="no"><b>05</b><h2>ゲスト一覧に並んだら、練習は完了</h2></div>
+      <p>日付順に並び、経路（Airbnbなど）・人数・クーポンも一緒に見えます。ここまでが、だんどりーの基本の流れです。</p>
+    </div>
+    <div class="mock">
+      <figure class="browser for-pc"><div class="bar"><i></i><i></i><i></i><span class="url">dandori.html</span></div>
+        <div class="shot"><img src="./img/s5-pc.jpg?v=20261215" alt="PC画面：ゲスト一覧に並んだら、練習は完了" loading="lazy" width="2048" height="1360"><span class="hit" style="left:4.3%;top:12.66%;width:91.41%;height:78.84%"><em>ここ</em></span></div></figure>
+      <figure class="phone for-sp"><div class="scr"><div class="shot"><img src="./img/s5-sp.jpg?v=20261215" alt="スマホ画面：ゲスト一覧に並んだら、練習は完了" loading="lazy" width="780" height="1688"><span class="hit" style="left:2.56%;top:10.2%;width:94.87%;height:75.93%"><em>ここ</em></span></div></div></figure>
+    </div>
+  </section>
+
+  <section class="step" id="s6">
+    <div class="txt">
+      <div class="no"><b>06</b><h2>本番は「自分用」→「予約メール貼り付け」</h2></div>
+      <p>自分の予約を入れるときは、<span class="kbd">自分用</span> に切り替えてから <span class="kbd">予約メール貼り付け</span> を選びます。迷ったらこの入れ方がいちばん手軽です。</p>
+    </div>
+    <div class="mock">
+      <figure class="browser for-pc"><div class="bar"><i></i><i></i><i></i><span class="url">dandori.html</span></div>
+        <div class="shot"><img src="./img/s6-pc.jpg?v=20261215" alt="PC画面：本番は「自分用」→「予約メール貼り付け」" loading="lazy" width="2048" height="1360"><span class="hit lb" style="left:16.21%;top:5.99%;width:11.72%;height:6.47%"><em>① 自分用</em></span><span class="hit" style="left:34.9%;top:34.27%;width:30.21%;height:34.39%"><em>② 予約メール貼り付け</em></span></div></figure>
+      <figure class="phone for-sp"><div class="scr"><div class="shot"><img src="./img/s6-sp.jpg?v=20261215" alt="スマホ画面：本番は「自分用」→「予約メール貼り付け」" loading="lazy" width="780" height="1688"><span class="hit" style="left:7.44%;top:8.5%;width:43.08%;height:5.21%"><em>① 自分用</em></span><span class="hit" style="left:2.56%;top:64.2%;width:94.87%;height:23.01%"><em>② 予約メール貼り付け</em></span></div></div></figure>
+    </div>
+  </section>
+
+  <section class="step" id="s7">
+    <div class="txt">
+      <div class="no"><b>07</b><h2>メールを貼って「読み取って確認へ」</h2></div>
+      <p>予約確認メールの本文をそのまま貼り付けて、<span class="kbd">読み取って確認へ</span> を押します。日付・時刻・人数・名前を読み取って、手順04と同じ確認画面に進みます。</p><p class="alt">試しに見たいときは、隣の「サンプル文を入れる」で架空のメールが入ります。</p>
+    </div>
+    <div class="mock">
+      <figure class="browser for-pc"><div class="bar"><i></i><i></i><i></i><span class="url">dandori.html</span></div>
+        <div class="shot"><img src="./img/s7-pc.jpg?v=20261215" alt="PC画面：メールを貼って「読み取って確認へ」" loading="lazy" width="2048" height="1360"><span class="hit" style="left:5.96%;top:22.9%;width:88.09%;height:27.65%"><em>① 貼る</em></span><span class="hit lb" style="left:5.96%;top:51.13%;width:15.33%;height:7.65%"><em>② 押す</em></span></div></figure>
+      <figure class="phone for-sp"><div class="scr"><div class="shot"><img src="./img/s7-sp.jpg?v=20261215" alt="スマホ画面：メールを貼って「読み取って確認へ」" loading="lazy" width="780" height="1688"><span class="hit" style="left:6.41%;top:29.16%;width:87.18%;height:22.27%"><em>① 貼る</em></span><span class="hit lb" style="left:6.41%;top:51.91%;width:40.26%;height:6.16%"><em>② 押す</em></span></div></div></figure>
+    </div>
+  </section>
+
+  <section class="step" id="s8">
+    <div class="txt">
+      <div class="no"><b>08</b><h2>「バックアップを保存」を押しておく</h2></div>
+      <p>データはこの端末のブラウザの中だけにあります。ゲスト一覧の下の <span class="kbd">バックアップを保存</span> でファイルに書き出しておけば、消えても別の端末でも「バックアップから戻す」で元に戻せます。</p>
+    </div>
+    <div class="mock">
+      <figure class="browser for-pc"><div class="bar"><i></i><i></i><i></i><span class="url">dandori.html</span></div>
+        <div class="shot"><img src="./img/s8-pc.jpg?v=20261215" alt="PC画面：「バックアップを保存」を押しておく" loading="lazy" width="2048" height="1360"><span class="hit" style="left:44.04%;top:52.09%;width:14.75%;height:5.88%"><em>ここ</em></span></div></figure>
+      <figure class="phone for-sp"><div class="scr"><div class="shot"><img src="./img/s8-sp.jpg?v=20261215" alt="スマホ画面：「バックアップを保存」を押しておく" loading="lazy" width="780" height="1688"><span class="hit" style="left:16.67%;top:52.6%;width:38.72%;height:4.74%"><em>ここ</em></span></div></div></figure>
+    </div>
+  </section>
+
+  <div class="notes">
+    <h3>うまくいかないとき</h3>
+    <ul>
+      <li>一覧が空っぽになった：ブラウザの履歴やサイトデータを消すと、一覧も消えます。手順08で保存したファイルを「バックアップから戻す」で読み込めば元に戻ります。</li>
+      <li>「重複の可能性」と出た：同じ日・同じ名前の予約がすでにあるときの警告です。チェックが外れた状態で出るので、そのまま入れなければ二重になりません。</li>
+      <li>名前が「未取得」のまま：Airbnbのカレンダーには名前が入っていません。予約メールを貼り付けるか、確認画面の名前欄に直接書いてください。</li>
+      <li>練習のサンプルを消したい：お試し用の箱で「このワークスペースを空にする」を押します。自分用の箱には影響しません。</li>
+    </ul>
+  </div>
+  <p class="foot">画面はお試し版（2026年12月15日時点）を実際に操作して撮ったものです。予約の名前はすべて架空のサンプルです。だんどりーの紹介は <a href="../dandori-share/">こちらのページ</a> にあります。</p>
+</main>
+<script>
+(function(){
+  var KEY='dandori-guide-mode';
+  var btns=document.querySelectorAll('.seg button');
+  function set(m,keep){
+    document.body.className=m;
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m))});
+    if(keep){try{localStorage.setItem(KEY,m)}catch(e){}}
+  }
+  var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+  set(saved||(matchMedia('(max-width:700px)').matches?'sp':'pc'));
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var sec=null,best=1e9;
+    document.querySelectorAll('.step').forEach(function(s){var d=Math.abs(s.getBoundingClientRect().top-80);if(d<best){best=d;sec=s}});
+    set(b.dataset.mode,true);
+    if(sec&&window.scrollY>200)sec.scrollIntoView({block:'start'});
+  })});
+})();
+</script>
+</body>
+</html>
