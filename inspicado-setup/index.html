@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Inspicadoをつなぐ（3タップ）</title>
+<meta property="og:title" content="Inspicadoをつなぐ（3タップ）">
+<meta property="og:description" content="無料登録と承認1回で、モチーフ探しにInspicadoが使えるようになります">
+<style>
+:root{
+  --ink:#1d2b4f; --sub:#56617c; --line:#e6e1d2; --bg:#faf7ef; --card:#fffdf7;
+  --yellow:#ffe45c; --navy:#1d2b4f; --ok:#1f8a5b;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  line-height:1.8;-webkit-font-smoothing:antialiased}
+body,p,li,div,span,b,a,h1,h2,h3,button{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
+h1,h2,h3,.lead{text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding:44px 0 8px}
+h1{font-size:28px;line-height:1.35;margin:0 0 12px;letter-spacing:.01em}
+.u{background:linear-gradient(transparent 60%,var(--yellow) 60%);padding:0 3px}
+.lead{font-size:16px;color:var(--sub);margin:0}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  margin:28px 0 8px;padding:18px 20px;border-radius:999px;background:var(--navy);color:#fff;
+  font-size:18px;font-weight:800;text-decoration:none;
+  box-shadow:0 2px 4px rgba(29,43,79,.12),0 14px 30px rgba(29,43,79,.22);
+  transition:transform .12s var(--ease)}
+.go:active{transform:scale(.98)}
+.go .arrow{font-size:20px;line-height:1}
+.under{font-size:14px;color:var(--sub);text-align:center;margin:0 0 8px}
+
+.step{display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:center;
+  padding:36px 0;border-bottom:1px solid var(--line)}
+.step:last-of-type{border-bottom:0}
+.no{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.no b{flex:0 0 auto;white-space:nowrap;font:800 44px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--navy)}
+.no h2{font-size:20px;line-height:1.4;margin:0}
+.step p{margin:6px 0 0;font-size:15px}
+.step .alt{font-size:14px;color:var(--sub);margin-top:10px}
+.kbd{display:inline-block;padding:0 8px;border-radius:6px;background:var(--yellow);font-weight:800;white-space:nowrap}
+
+/* 端末モック */
+.phone{width:220px;margin:0 auto;background:#16203a;border-radius:30px;padding:7px;
+  box-shadow:0 2px 6px rgba(29,43,79,.10),0 18px 36px rgba(29,43,79,.18)}
+.scr{position:relative;background:#fff;border-radius:24px;height:380px;overflow:hidden;
+  padding:34px 16px 16px;font-family:-apple-system,"Helvetica Neue",sans-serif}
+.scr::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:84px;height:18px;background:#16203a;border-radius:0 0 12px 12px}
+.m-brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:#111;margin-bottom:22px}
+.m-brand i{width:16px;height:16px;border-radius:5px;background:#111;display:inline-block}
+.m-h{font-size:17px;font-weight:800;color:#111;line-height:1.3;margin:0 0 6px}
+.m-s{font-size:13px;color:#6b6b6b;line-height:1.5;margin:0 0 18px}
+.m-btn{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:10px;
+  font-size:13px;font-weight:700;margin-bottom:10px;border:1px solid #dedede;color:#111;background:#fff;white-space:nowrap;padding:0 10px}
+.m-btn.dark{background:#111;color:#fff;border-color:#111}
+.m-or{text-align:center;font-size:13px;color:#9a9a9a;margin:4px 0 10px}
+.m-field{height:36px;border-radius:9px;border:1px solid #e2e2e2;margin-bottom:10px;padding:0 10px;
+  font-size:13px;color:#aaa;display:flex;align-items:center}
+.m-row{display:flex;gap:8px;position:absolute;left:16px;right:16px;bottom:22px}
+.m-row .m-btn{flex:0 0 auto;margin:0}
+.m-row .m-btn.dark{flex:1}
+.tap{position:relative;margin-top:30px;outline:3px solid var(--yellow);outline-offset:3px}
+.tap::after{content:"ここ";position:absolute;right:-8px;top:-24px;background:var(--yellow);color:var(--navy);
+  font-size:13px;font-weight:800;padding:0 8px;border-radius:999px;line-height:22px}
+.g{width:14px;height:14px;border-radius:50%;
+  background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0)}
+.done{display:grid;place-items:center;text-align:center;height:calc(100% + 50px);background:#faf7ef;margin:-34px -16px -16px;padding:34px 16px}
+.done .ck{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;
+  display:grid;place-items:center;font-size:30px;font-weight:800;margin:0 auto 12px}
+.done .t{font-size:16px;font-weight:800;color:var(--ink)}
+.done .d{font-size:13px;color:var(--sub);line-height:1.6;margin-top:4px}
+
+.notes{margin:12px 0 56px;padding:22px 22px 8px;background:#fff6c4;border-radius:16px}
+.notes h3{font-size:16px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.2em;font-size:14px}
+.notes li{margin-bottom:10px}
+@media(max-width:600px){
+  header{padding-top:32px}
+  h1{font-size:24px}
+  .step{grid-template-columns:1fr;gap:18px;padding:30px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Inspicadoを<span class="u">3タップ</span>でつなぐ</h1>
+  <p class="lead">無料の登録と、承認ボタン1回だけです。パスワードはどこにも書かなくて大丈夫です。</p>
+  <a class="go" href="https://inspicado.com/api/auth/oauth2/authorize?response_type=code&amp;client_id=mzhETxBOtEcKWPqiABWvexnbZIjpdwwl&amp;redirect_uri=https%3A%2F%2Fyuukimac-mini.taila43dd0.ts.net%3A8898%2Finspicado%2Fcallback&amp;scope=library%3Aread+offline_access&amp;state=kS3gLos9U0KLmEqzOJPNJ8bliIOUzzYJ&amp;code_challenge=jVfc4w59kltSgqkSYJ7aAQSEFmJF4d59G_Q5mJa4EKQ&amp;code_challenge_method=S256&amp;resource=https%3A%2F%2Finspicado.com%2Fapi%2Fmcp&amp;prompt=consent">Inspicadoを開いてつなぐ<span class="arrow">→</span></a>
+  <p class="under">押すとInspicadoのログイン画面が開きます（無料）</p>
+</header>
+
+<main class="wrap">
+  <section class="step">
+    <div>
+      <div class="no"><b>01</b><h2>「Continue with Google」を押す</h2></div>
+      <p>いつものGoogleアカウントを選べば、それで無料登録も終わります。パスワードを決める必要はありません。</p>
+      <p class="alt">Googleを使いたくない場合は、下の欄にメールアドレスを入れて <span class="kbd">Send code</span> → 届いた6桁のコードを入れる方法でもOKです。</p>
+    </div>
+    <div class="phone" aria-hidden="true"><div class="scr">
+      <div class="m-brand"><i></i>Inspicado</div>
+      <p class="m-h">Log in to Inspicado</p>
+      <p class="m-s">Welcome back to the library</p>
+      <div class="m-btn tap"><span class="g"></span>Continue with Google</div>
+      <div class="m-or">or use email</div>
+      <div class="m-field">you@example.com</div>
+      <div class="m-btn dark">Send code</div>
+    </div></div>
+  </section>
+
+  <section class="step">
+    <div>
+      <div class="no"><b>02</b><h2>「Allow access」を押す</h2></div>
+      <p>「Connect to Inspicado?」と聞かれたら、右側の <span class="kbd">Allow access</span> を押してください。許可するのは「図書館を見るだけ」の読み取り権限です。</p>
+    </div>
+    <div class="phone" aria-hidden="true"><div class="scr">
+      <div class="m-brand"><i></i>Inspicado</div>
+      <p class="m-h">Connect to Inspicado?</p>
+      <p class="m-s">Your saved items and account details stay private. Only connect a client you trust.</p>
+      <div class="m-row"><div class="m-btn">Cancel</div><div class="m-btn dark tap">Allow access</div></div>
+    </div></div>
+  </section>
+
+  <section class="step">
+    <div>
+      <div class="no"><b>03</b><h2>「承認できました」が出たら完了</h2></div>
+      <p>画面は閉じてOKです。チャットに「できた」とだけ送ってください。接続の確認とテスト検索はこちらでやります。</p>
+    </div>
+    <div class="phone" aria-hidden="true"><div class="scr">
+      <div class="done"><div>
+        <div class="ck">✓</div>
+        <div class="t">承認できました</div>
+        <div class="d">この画面は閉じて<br>大丈夫です。</div>
+      </div></div>
+    </div></div>
+  </section>
+
+  <div class="notes">
+    <h3>うまくいかないとき</h3>
+    <ul>
+      <li>最後に「接続できません」と出たら、Tailscaleがオフになっています。オンにしてから、もう一度いちばん上のボタンを押してください（俺の玉コックピットと同じつながり方です）。</li>
+      <li>途中で「A quick check」が出たら、そのまま画面の指示どおり確認を押してください。</li>
+      <li>「Couldn’t confirm access」が出たら、チャットに「だめだった」とだけ送ってください。新しいボタンを用意します。</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>
