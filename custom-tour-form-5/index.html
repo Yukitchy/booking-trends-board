@@ -1,0 +1,412 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>カスタムツアー 問い合わせフォームを分かりやすくする5案</title>
+<meta name="description" content="カスタムツアーページ下部の問い合わせフォーム（11項目・スマホで縦約1330px）を、折りたたみ・アコーディオン・ステップ式・タップ式・会話式で分かりやすくする5案。">
+<meta property="og:title" content="カスタムツアー 問い合わせフォームを分かりやすくする5案">
+<meta property="og:description" content="長いフォームを折りたたむ・区切る・1問ずつにする5案。全部その場でさわれるモック付き。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/custom-tour-form-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/custom-tour-form-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Crect x='16' y='14' width='32' height='36' rx='5' fill='%23fff'/%3E%3Crect x='22' y='22' width='20' height='4' rx='2' fill='%23ffe45c'/%3E%3Crect x='22' y='31' width='20' height='4' rx='2' fill='%23ffe45c'/%3E%3Crect x='22' y='40' width='12' height='4' rx='2' fill='%23ffe45c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b;scroll-margin-top:34px}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert a{color:#2563eb;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.motif{margin-top:14px;background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:14px;padding:11px 15px;font-size:13.5px}
+.motif b{color:#0b2a7a}
+.motif a{color:#2563eb;font-weight:700}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font-family:inherit;font-weight:800;font-size:16px;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+.nowgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:20px}
+.nowgrid figure{margin:0;min-width:0}
+.nowgrid figcaption{font-size:12.5px;color:#5b6b93;text-align:center;margin-top:8px;font-weight:700}
+.issues{margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:18px 22px}
+.issues ol{padding-left:22px;font-size:14.5px}.issues li{margin:5px 0}
+.issues li b{color:#0b2a7a}
+.issues .to{display:inline-block;background:#eaf0ff;color:#2563eb;font-size:11.5px;font-weight:900;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .nowgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 8px}
+ .nowgrid .phone{border-radius:18px;padding:4px}
+ .nowgrid .scr{border-radius:14px}
+ .nowgrid figcaption{font-size:11px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 12%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+
+/* ===== この回の追加 ===== */
+.mock{grid-template-columns:360px minmax(0,1fr);align-items:start}
+.cap2{font-size:12px;font-weight:800;color:#5b6b93;margin-bottom:8px}
+.hgt{display:inline-block;background:#ffe45c;color:#12275e;font:900 12px ui-monospace,monospace;border-radius:999px;padding:2px 9px;margin-left:6px}
+.nowwrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start;margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:18px}
+.nowwrap .scroll{max-height:520px;overflow:auto;border:1.5px solid #dbe6ff;border-radius:14px}
+.nowwrap .scroll img{display:block;width:100%}
+.nowwrap ol{padding-left:22px;font-size:14.5px}.nowwrap li{margin:5px 0}.nowwrap li b{color:#0b2a7a}
+.steps{margin-top:14px;background:#fff;color:#12275e;border-radius:18px;padding:16px 20px}
+.steps ol{padding-left:22px;font-size:14.5px}.steps li{margin:6px 0}.steps b{color:#0b2a7a}
+.tryhint{font-size:12px;color:#2563eb;font-weight:800;margin-top:8px}
+
+/* --- サイトの見た目を再現したフォームモック（animesenseijp.com tours.css の色・字） --- */
+.ph{--ac:#DD3328;--acd:#B31E17;--tint:#FDEEEC;--line:#EBE1DF;--txt:#1A1315;--sub:#6C5F61;--maru:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",-apple-system,"Hiragino Sans",sans-serif;
+ width:100%;max-width:360px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;font-family:var(--maru);color:var(--txt);line-height:1.5;font-size:14px}
+.ph *{font-family:inherit}
+.ph .f{margin-bottom:12px}
+.ph .l{display:block;font-weight:800;font-size:13px;margin-bottom:6px}
+.ph .l .hint{font-weight:400;color:var(--sub)}
+.ph .req{display:inline-block;font-size:10.5px;font-weight:800;color:var(--acd);background:var(--tint);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.ph .opt{display:inline-block;font-size:10.5px;font-weight:800;color:var(--sub);background:#f4efee;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.ph input[type=text],.ph input[type=email],.ph input[type=number],.ph select,.ph textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;background:#fff;color:var(--txt)}
+.ph textarea{resize:vertical}
+.ph .row2{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem;gap:8px}
+.ph .checks{display:grid;gap:8px}
+.ph .checks label{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.ph .checks label:has(input:checked){border-color:var(--ac);background:var(--tint)}
+.ph .checks input{accent-color:var(--ac)}
+.ph .send{display:block;width:100%;min-height:48px;font:800 15px var(--maru);border:0;border-radius:999px;background:var(--ac);color:#fff;cursor:pointer;margin-top:4px}
+.ph .ghost{display:block;width:100%;min-height:44px;font:800 14px var(--maru);border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--txt);cursor:pointer}
+.ph .note{font-size:12px;color:var(--sub);margin-top:10px}
+.ph .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ph .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13.5px;color:var(--txt);cursor:pointer;line-height:1.2}
+.ph .chip.on{border-color:var(--ac);background:var(--tint);color:var(--acd)}
+.ph .lead2{font-size:13px;color:var(--sub);margin-bottom:12px}
+.ph .lead2 b{color:var(--txt)}
+
+/* 案1 折りたたみ */
+.ph details.more{border:1.5px dashed #d9cbc8;border-radius:14px;margin:4px 0 14px;background:#fffaf9}
+.ph details.more summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.ph details.more summary::-webkit-details-marker{display:none}
+.ph details.more .pl{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;display:grid;place-items:center;font-size:17px;line-height:1;transition:transform .2s}
+.ph details.more[open] .pl{transform:rotate(45deg)}
+.ph details.more .st b{display:block;font-size:14px}
+.ph details.more .st span{display:block;font-size:12px;color:var(--sub)}
+.ph details.more .in{padding:2px 14px 6px}
+
+/* 案2 アコーディオン */
+.ph .blk{border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.ph .blk.open{border-color:var(--ac)}
+.ph .bh{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border:0;cursor:pointer;text-align:left}
+.ph .bh .n{flex:none;width:26px;height:26px;border-radius:50%;background:#f4efee;color:var(--txt);font-weight:800;display:grid;place-items:center;font-size:13px}
+.ph .blk.open .bh .n{background:var(--ac);color:#fff}
+.ph .blk.done .bh .n{background:#1f9d55;color:#fff}
+.ph .bh .tt{flex:1;min-width:0}
+.ph .bh .tt b{display:block;font-size:14px;font-weight:800}
+.ph .bh .tt span{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .bh .cv{flex:none;font-size:13px;color:var(--sub);transition:transform .2s}
+.ph .blk.open .bh .cv{transform:rotate(180deg)}
+.ph .bb{display:none;padding:2px 14px 14px}
+.ph .blk.open .bb{display:block}
+.ph .nx{border:0;background:var(--txt);color:#fff;border-radius:999px;font:800 13px var(--maru);padding:9px 16px;cursor:pointer;margin-left:auto;display:block}
+
+/* 案3 ステップ */
+.ph .prog{display:flex;gap:6px;margin-bottom:6px}
+.ph .prog i{flex:1;height:6px;border-radius:99px;background:#f1e7e5}
+.ph .prog i.on{background:var(--ac)}
+.ph .pcap{font-size:12px;color:var(--sub);font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between}
+.ph .pcap b{color:var(--txt)}
+.ph .stp{display:none}.ph .stp.on{display:block}
+.ph .q{font-size:19px;font-weight:800;line-height:1.3;margin-bottom:12px}
+.ph .navb{display:grid;grid-template-columns:96px 1fr;gap:8px;margin-top:4px}
+
+/* 案5 会話 */
+.ph .chat{display:flex;flex-direction:column;gap:8px;height:300px;overflow:auto;padding:2px 0 6px}
+.ph .msg{display:flex;gap:8px;align-items:flex-end}
+.ph .msg img{flex:none;width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.ph .bub{background:#f6f1f0;border-radius:16px 16px 16px 4px;padding:9px 12px;font-size:14px;max-width:85%}
+.ph .me{align-self:flex-end;background:var(--ac);color:#fff;border-radius:16px 16px 4px 16px;padding:9px 12px;font-size:14px;max-width:85%}
+.ph .ans{border-top:1.5px solid var(--line);padding-top:10px;margin-top:6px}
+.ph .ans .row{display:flex;gap:6px}
+.ph .ans .row input{flex:1;min-width:0}
+.ph .ans .go{flex:none;width:44px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-weight:800;font-size:18px;cursor:pointer}
+.ph .ans .chips{margin-bottom:8px}
+.ph .skip{border:0;background:none;color:var(--sub);font:700 12.5px var(--maru);text-decoration:underline;cursor:pointer;padding:6px 0 0}
+.ph .typing{color:var(--sub);font-size:12px}
+@media(max-width:820px){.mock{grid-template-columns:minmax(0,1fr)}.nowwrap{grid-template-columns:minmax(0,1fr)}.nowwrap .scroll{max-height:380px}.ph{margin:0 auto}}
+</style>
+</head><body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 任意は折りたたむ</a><a href="#p2">2 3ブロックに区切る</a><a href="#p3">3 1画面ずつ進む</a><a href="#p4">4 タップで答える</a><a href="#p5">5 ユウキと会話する形</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+<a href="https://animesenseijp.com/tours/custom/#ask" target="_blank" rel="noopener">今のフォーム ↗</a>
+</aside>
+<main><div class="col">
+<h1>問い合わせフォームを<span class="hl">分かりやすく</span>する5案</h1>
+<p class="lead">カスタムツアーページ下部の「TELL ME ABOUT YOUR TRIP.」のフォームは、<b>11項目が全部いっぺんに出ていて、スマホだと縦に約1330px</b>（画面1.6枚ぶん）続く。必須は名前とメールだけなのに、見た目では分からない。これを<b>折りたたむ・区切る・1問ずつにする</b>5案。モックは全部その場でさわれる（押す・開く・進む）。</p>
+<div class="alert"><b>前提：</b>どの案も送る項目と名前（name・email・dates…）は今のまま変えないので、送り先の仕組み（/api/contact）と届くメールの形はそのまま。変えるのは見せ方だけ。モックの「Send」は見本で、どこにも送らない。参考集めのInspicadoはこの回は接続の許可が下りず使っていない（一般的なフォームの型から組み立てた）。</div>
+
+<h2><span class="bk">＼</span> 今のフォーム <span class="bk">／</span></h2>
+<div class="nowwrap">
+<div class="scroll"><img src="now-sp.jpg" alt="今のフォーム（スマホ幅390）"></div>
+<div><ol>
+<li><b>全部が同じ重さで並ぶ：</b>名前もメールも「どこで聞いたか」も同じ見た目。どれが大事か分からない</li>
+<li><b>必須が分からない：</b>見出しの文では「名前とメールだけ必須」と書いてあるが、フォームの中には印がない</li>
+<li><b>「What you want」が縦に5つ：</b>チェックの箱が1行ずつで、スマホでそこだけで縦約250px</li>
+<li><b>送るボタンが遠い：</b>スマホで下まで約1330px。途中でやめる人が出やすい</li>
+</ol><p class="sub" style="margin-top:10px">左は本番のスマホ幅（390px）の実画面。スクロールして全体を見られる。</p></div>
+</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">短さ＝スマホで最初に見える縦の長さ（モックを実測、カッコ内）。迷わなさ＝何を書けばいいか・どこまでで送れるかが分かるか。聞ける量＝好み・予算などツアー作りに要る情報を書いてもらえるか。作りやすさ＝今のページに入れる手間と壊れにくさ。総合は4つの平均。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:21%"><col style="width:35%"><col style="width:11%"><col style="width:9%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup>
+<tr><th>案</th><th>どうなる</th><th>短さ</th><th>迷わなさ</th><th>聞ける量</th><th>作りやすさ</th><th>総合</th></tr>
+<tr><td>1 任意は折りたたむ</td><td>最初は4項目だけ。残り6つは「＋ もっと伝える（任意）」の中に</td><td>84<br><small>(588px)</small></td><td>86</td><td>72</td><td>96</td><td><b>84</b></td></tr><tr><td>2 3ブロックに区切る<span class=rec>推し</span></td><td>「あなたのこと／旅のこと／こだわり」の3つの箱。開くのは1つずつ</td><td>86<br><small>(560px)</small></td><td>90</td><td>86</td><td>78</td><td><b>85</b></td></tr><tr><td>3 1画面ずつ進む</td><td>上に進み具合のバー。Step 1 of 4 で1問ずつ答えていく</td><td>95<br><small>(360px)</small></td><td>80</td><td>88</td><td>62</td><td><b>81</b></td></tr><tr><td>4 タップで答える</td><td>日付・人数・何をしたいか・予算をチップに。書くのは好き・名前・メールだけ</td><td>66<br><small>(806px)</small></td><td>88</td><td>84</td><td>82</td><td><b>80</b></td></tr><tr><td>5 ユウキと会話する形</td><td>ユウキの顔アイコンが1問ずつ話しかけ、答えると吹き出しで積み上がる</td><td>92<br><small>(390px)</small></td><td>74</td><td>80</td><td>48</td><td><b>74</b></td></tr>
+</table></div>
+<div class="scorebars"><div class="sb"><span>2 3ブロックに区切る</span><div class="tr"><i style="width:85%"></i></div><span class="v">85</span></div><div class="sb"><span>1 任意は折りたたむ</span><div class="tr"><i style="width:84%"></i></div><span class="v">84</span></div><div class="sb"><span>3 1画面ずつ進む</span><div class="tr"><i style="width:81%"></i></div><span class="v">81</span></div><div class="sb"><span>4 タップで答える</span><div class="tr"><i style="width:80%"></i></div><span class="v">80</span></div><div class="sb"><span>5 ユウキと会話する形</span><div class="tr"><i style="width:74%"></i></div><span class="v">74</span></div></div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>任意は折りたたむ</h3><p class="tag">最初は4項目だけ。残り6つは「＋ もっと伝える（任意）」の中に</p></div></div>
+<div class="mock">
+<div><div class="cap2">スマホでの見え方（さわれる）<span class="hgt">最初の縦 588px</span></div><form class="ph" id="m1">
+<p class="lead2"><b>Only name and email are required.</b> Takes about a minute.</p>
+<div class="f"><label class="l">Your name<span class="req">Required</span></label><input type="text" autocomplete="off"></div><div class="f"><label class="l">Email<span class="req">Required</span></label><input type="email" autocomplete="off"></div><div class="f"><label class="l">When <span class="hint">even roughly, and nights</span></label><div class="row2"><input type="text" placeholder="mid-January"><input type="number" placeholder="Nights"></div></div><div class="f"><label class="l">What do you love?</label><textarea rows="2" placeholder="Dragon Ball, retro games, and anything you want to do"></textarea></div>
+<details class="more"><summary><span class="pl">+</span><span class="st"><b>Add more details (optional)</b><span>6 quick questions: group, stay, budget, diet…</span></span></summary>
+<div class="in"><div class="f"><label class="l">How many <span class="hint">and kids' ages</span></label><div class="row2"><input type="number" placeholder="2"><input type="text" placeholder="Kids' ages"></div></div><div class="f"><label class="l">Where you're staying</label><input type="text" placeholder="Shinjuku, or not booked yet"></div><div class="f"><span class="l">What you want</span><div class="checks"><label><input type="checkbox" value="Akihabara half-day"> Akihabara half-day</label><label><input type="checkbox" value="A guided Tokyo day"> A guided Tokyo day</label><label><input type="checkbox" value="Several guided days"> Several guided days</label><label><input type="checkbox" value="Plan only (written itinerary)"> Plan only (written itinerary)</label><label><input type="checkbox" value="Not sure yet"> Not sure yet</label></div></div><div class="f"><label class="l">Budget per guided day</label><select><option>Not sure</option><option>Around ¥45,000 to ¥60,000</option><option>¥60,000 to ¥100,000</option><option>¥100,000 and up</option></select></div><div class="f"><label class="l">Diet, mobility, anything I should know</label><input type="text"></div><div class="f"><label class="l">How did you hear about me</label><select><option>Choose one</option><option>Google</option><option>AI assistant</option><option>Airbnb</option><option>Viator or GetYourGuide</option><option>Instagram, TikTok or YouTube</option><option>A friend</option><option>I toured with you before</option><option>Other</option></select></div></div></details>
+<button class="send" type="submit">Send my trip →</button><p class="note">Forms make you nervous? Just email me with the same details.</p></form></div>
+<div class="flow"><span class="lbl">こう動く</span><div><i>1</i><span>最初に見えるのは名前・メール・いつ・何が好きかの4つ。名前とメールに赤い「Required」</span></div><div><i>2</i><span>下に点線の「＋ Add more details (optional)」。押すと人数・宿・何をしたいか・予算・食事・どこで知ったかが開く</span></div><div><i>3</i><span>開かなくても送れる。開いた人は今と同じだけ書ける</span></div><p class="tryhint">モックは押す・開く・進むが実際に動く（送信はしない）</p></div>
+</div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>スマホの縦が今のほぼ半分になり、送るボタンが近い</li><li>見た目・項目は今のまま。details を1つ足すだけで、送る仕組みに一切さわらない</li><li>必須が赤いピルで一目で分かる</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>しまった6項目は開かない人が多く、人数・予算が届かない回が増えるかも</li><li>「何をしたいか」を中に入れるか外に出すかは好みで決める（外に出すと縦が約250px伸びる）</li></ul></div></div>
+<div class="meter">短さ<div class="bar"><i style="width:84%"></i></div>迷わなさ<div class="bar"><i style="width:86%"></i></div>聞ける量<div class="bar"><i style="width:72%"></i></div>作りやすさ<div class="bar"><i style="width:96%"></i></div></div>
+<button class="pick" data-pick="カスタムツアーのフォームは 1 任意は折りたたむ で">1 これにする</button>
+</section>
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>3ブロックに区切る<span class=rec>推し</span></h3><p class="tag">「あなたのこと／旅のこと／こだわり」の3つの箱。開くのは1つずつ</p></div></div>
+<div class="mock">
+<div><div class="cap2">スマホでの見え方（さわれる）<span class="hgt">最初の縦 560px</span></div><form class="ph acc" id="m2">
+<p class="lead2"><b>3 short parts.</b> Only part 1 is required.</p>
+<div class="blk open"><button type="button" class="bh"><span class="n">1</span><span class="tt"><b>About you</b><span>Name and email · required</span></span><span class="cv">▼</span></button><div class="bb"><div class="f"><label class="l">Your name<span class="req">Required</span></label><input type="text" autocomplete="off"></div><div class="f"><label class="l">Email<span class="req">Required</span></label><input type="email" autocomplete="off"></div><button type="button" class="nx">Next →</button></div></div>
+<div class="blk"><button type="button" class="bh"><span class="n">2</span><span class="tt"><b>Your trip</b><span>When, who, what you want · optional</span></span><span class="cv">▼</span></button><div class="bb"><div class="f"><label class="l">When <span class="hint">even roughly, and nights</span></label><div class="row2"><input type="text" placeholder="mid-January"><input type="number" placeholder="Nights"></div></div><div class="f"><label class="l">How many <span class="hint">and kids' ages</span></label><div class="row2"><input type="number" placeholder="2"><input type="text" placeholder="Kids' ages"></div></div><div class="f"><label class="l">Where you're staying</label><input type="text" placeholder="Shinjuku, or not booked yet"></div><div class="f"><span class="l">What you want</span><div class="chips"><button type="button" class="chip">Akihabara half-day</button><button type="button" class="chip">A guided Tokyo day</button><button type="button" class="chip">Several guided days</button><button type="button" class="chip">Plan only (written itinerary)</button><button type="button" class="chip">Not sure yet</button></div></div><button type="button" class="nx">Next →</button></div></div>
+<div class="blk"><button type="button" class="bh"><span class="n">3</span><span class="tt"><b>Make it yours</b><span>What you love, budget, diet · optional</span></span><span class="cv">▼</span></button><div class="bb"><div class="f"><label class="l">What do you love?</label><textarea rows="2" placeholder="Dragon Ball, retro games, and anything you want to do"></textarea></div><div class="f"><label class="l">Budget per guided day</label><select><option>Not sure</option><option>Around ¥45,000 to ¥60,000</option><option>¥60,000 to ¥100,000</option><option>¥100,000 and up</option></select></div><div class="f"><label class="l">Diet, mobility, anything I should know</label><input type="text"></div><div class="f"><label class="l">How did you hear about me</label><select><option>Choose one</option><option>Google</option><option>AI assistant</option><option>Airbnb</option><option>Viator or GetYourGuide</option><option>Instagram, TikTok or YouTube</option><option>A friend</option><option>I toured with you before</option><option>Other</option></select></div></div></div>
+<button class="send" type="submit">Send my trip →</button><p class="note">Forms make you nervous? Just email me with the same details.</p></form></div>
+<div class="flow"><span class="lbl">こう動く</span><div><i>1</i><span>最初は①「About you」（名前・メール）だけ開いている</span></div><div><i>2</i><span>「Next →」で①が閉じて緑の✓と入れた中身（例 Yuuki · mail）が見出しに出て、②が開く</span></div><div><i>3</i><span>②は日付・人数・宿・何をしたいか（タップ式）、③は好き・予算・食事。見出しを押せばどれでも開け直せる</span></div><p class="tryhint">モックは押す・開く・進むが実際に動く（送信はしない）</p></div>
+</div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>3つの見出しで全体の量が最初から見え、「あと少し」が分かる</li><li>書き終えた箱に✓が付くので、最後まで書いてもらいやすい</li><li>ブロックの中の項目は今のものをそのまま入れられる</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>開く・閉じるの小さなJSが要る（壊れても全部開いた状態に戻るようにしておく）</li><li>閉じた箱の中の必須（名前・メール）が空のまま送ろうとした時、その箱を自動で開く処理が要る</li></ul></div></div>
+<div class="meter">短さ<div class="bar"><i style="width:86%"></i></div>迷わなさ<div class="bar"><i style="width:90%"></i></div>聞ける量<div class="bar"><i style="width:86%"></i></div>作りやすさ<div class="bar"><i style="width:78%"></i></div></div>
+<button class="pick" data-pick="カスタムツアーのフォームは 2 3ブロックに区切る で">2 これにする</button>
+</section>
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>1画面ずつ進む</h3><p class="tag">上に進み具合のバー。Step 1 of 4 で1問ずつ答えていく</p></div></div>
+<div class="mock">
+<div><div class="cap2">スマホでの見え方（さわれる）<span class="hgt">最初の縦 360px</span></div><div class="ph wiz" id="m3">
+<div class="prog"><i></i><i></i><i></i><i></i></div>
+<div class="pcap"><b>Step 1 of 4</b><span></span></div>
+<div class="stp" data-t="About you"><p class="q">First, who are you?</p><div class="f"><label class="l">Your name<span class="req">Required</span></label><input type="text" autocomplete="off"></div><div class="f"><label class="l">Email<span class="req">Required</span></label><input type="email" autocomplete="off"></div></div>
+<div class="stp" data-t="Your trip"><p class="q">When are you in Japan, and how many of you?</p><div class="f"><label class="l">When <span class="hint">even roughly, and nights</span></label><div class="row2"><input type="text" placeholder="mid-January"><input type="number" placeholder="Nights"></div></div><div class="f"><label class="l">How many <span class="hint">and kids' ages</span></label><div class="row2"><input type="number" placeholder="2"><input type="text" placeholder="Kids' ages"></div></div><div class="f"><label class="l">Where you're staying</label><input type="text" placeholder="Shinjuku, or not booked yet"></div></div>
+<div class="stp" data-t="What you want"><p class="q">What would you like from me?</p><div class="f"><span class="l">What you want</span><div class="checks"><label><input type="checkbox" value="Akihabara half-day"> Akihabara half-day</label><label><input type="checkbox" value="A guided Tokyo day"> A guided Tokyo day</label><label><input type="checkbox" value="Several guided days"> Several guided days</label><label><input type="checkbox" value="Plan only (written itinerary)"> Plan only (written itinerary)</label><label><input type="checkbox" value="Not sure yet"> Not sure yet</label></div></div></div>
+<div class="stp" data-t="Make it yours"><p class="q">Tell me what you love.</p><div class="f"><label class="l">What do you love?</label><textarea rows="2" placeholder="Dragon Ball, retro games, and anything you want to do"></textarea></div><div class="f"><label class="l">Budget per guided day</label><select><option>Not sure</option><option>Around ¥45,000 to ¥60,000</option><option>¥60,000 to ¥100,000</option><option>¥100,000 and up</option></select></div><div class="f"><label class="l">Diet, mobility, anything I should know</label><input type="text"></div></div>
+<div class="navb"><button type="button" class="ghost bk2">← Back</button><button type="button" class="send fw" style="margin:0">Next →</button></div>
+<p class="note">Forms make you nervous? Just email me with the same details.</p></div></div>
+<div class="flow"><span class="lbl">こう動く</span><div><i>1</i><span>上に4本のバーと「Step 1 of 4 · About you」</span></div><div><i>2</i><span>1画面に問いは1つ（大きな質問文＋その答え欄）。「Next →」で次へ、「← Back」で戻れる</span></div><div><i>3</i><span>最後の画面のボタンが「Send my trip →」に変わる</span></div><p class="tryhint">モックは押す・開く・進むが実際に動く（送信はしない）</p></div>
+</div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>一度に見えるのが1問だけで、一番すっきりする</li><li>質問文を大きく話しかける形にできる（First, who are you?）</li><li>どこまで進んだかがバーで分かる</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>全体の量と中身が先に見えないので、「あと何問？」で止まる人もいる</li><li>ページの他の部分と比べて作りが一番大きい。戻る・入力の保持・途中の必須チェックを作る必要がある</li><li>PCだとフォームの横幅に対して中身が少なく、間延びしやすい</li></ul></div></div>
+<div class="meter">短さ<div class="bar"><i style="width:95%"></i></div>迷わなさ<div class="bar"><i style="width:80%"></i></div>聞ける量<div class="bar"><i style="width:88%"></i></div>作りやすさ<div class="bar"><i style="width:62%"></i></div></div>
+<button class="pick" data-pick="カスタムツアーのフォームは 3 1画面ずつ進む で">3 これにする</button>
+</section>
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>タップで答える</h3><p class="tag">日付・人数・何をしたいか・予算をチップに。書くのは好き・名前・メールだけ</p></div></div>
+<div class="mock">
+<div><div class="cap2">スマホでの見え方（さわれる）<span class="hgt">最初の縦 806px</span></div><form class="ph" id="m4">
+<p class="lead2"><b>Mostly taps.</b> Only name and email are required.</p>
+<div class="f"><span class="l">When are you in Japan?</span><div class="chips" data-single><button type="button" class="chip">Dec</button><button type="button" class="chip">Jan</button><button type="button" class="chip">Feb</button><button type="button" class="chip">Mar</button><button type="button" class="chip">Apr</button><button type="button" class="chip">Later</button><button type="button" class="chip">Not sure</button></div></div>
+<div class="f"><span class="l">How many of you?</span><div class="chips"><button type="button" class="chip">1</button><button type="button" class="chip">2</button><button type="button" class="chip">3</button><button type="button" class="chip">4</button><button type="button" class="chip">5+</button><button type="button" class="chip">With kids</button></div></div>
+<div class="f"><span class="l">What you want</span><div class="chips"><button type="button" class="chip">Akihabara half-day</button><button type="button" class="chip">Tokyo day</button><button type="button" class="chip">Several days</button><button type="button" class="chip">Plan only</button><button type="button" class="chip">Not sure</button></div></div>
+<div class="f"><span class="l">Budget per guided day</span><div class="chips" data-single><button type="button" class="chip">Not sure</button><button type="button" class="chip">¥45–60k</button><button type="button" class="chip">¥60–100k</button><button type="button" class="chip">¥100k+</button></div></div>
+<div class="f"><label class="l">What do you love?</label><textarea rows="2" placeholder="Dragon Ball, retro games, and anything you want to do"></textarea></div><div class="f"><label class="l">Your name<span class="req">Required</span></label><input type="text" autocomplete="off"></div><div class="f"><label class="l">Email<span class="req">Required</span></label><input type="email" autocomplete="off"></div>
+<button class="send" type="submit">Send my trip →</button><p class="note">Forms make you nervous? Just email me with the same details.</p></form></div>
+<div class="flow"><span class="lbl">こう動く</span><div><i>1</i><span>「いつ」は月のチップ（Dec〜Later・Not sure）、人数は1〜5+と「With kids」</span></div><div><i>2</i><span>「What you want」も箱5段ではなく横並びのチップで、選ぶと赤くなる</span></div><div><i>3</i><span>文字を打つのは「何が好きか」と名前・メールの3か所だけ。名前とメールは最後に置く</span></div><p class="tryhint">モックは押す・開く・進むが実際に動く（送信はしない）</p></div>
+</div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>スマホで打たなくていい所が増え、気軽に答えられる</li><li>「What you want」の5段の箱が数行のチップになり、その分だけ縦が縮む</li><li>しまう項目がないので、聞ける量は今と同じ</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>日付が「月」だけになり、正確な日にちや泊数は返信のやりとりで聞くことになる（自由記入欄を残す手もある）</li><li>折りたたまないので、短くなる量は1や3ほどではない</li><li>名前・メールを最後にすると、途中まで入れて閉じた人の連絡先が残らない（そもそも途中保存はしていない）</li></ul></div></div>
+<div class="meter">短さ<div class="bar"><i style="width:66%"></i></div>迷わなさ<div class="bar"><i style="width:88%"></i></div>聞ける量<div class="bar"><i style="width:84%"></i></div>作りやすさ<div class="bar"><i style="width:82%"></i></div></div>
+<button class="pick" data-pick="カスタムツアーのフォームは 4 タップで答える で">4 これにする</button>
+</section>
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>ユウキと会話する形</h3><p class="tag">ユウキの顔アイコンが1問ずつ話しかけ、答えると吹き出しで積み上がる</p></div></div>
+<div class="mock">
+<div><div class="cap2">スマホでの見え方（さわれる）<span class="hgt">最初の縦 390px</span></div><div class="ph talk" id="m5" data-av="yuuki-av.jpg"><div class="chat"></div><div class="ans"></div></div></div>
+<div class="flow"><span class="lbl">こう動く</span><div><i>1</i><span>ユウキのアイコンが「Hi! I'm Yuuki. What should I call you?」と聞く。下の欄に答えて「→」</span></div><div><i>2</i><span>答えは右側の赤い吹き出しになり、次の質問が出る。いつ・何をしたいかはタップでも答えられる</span></div><div><i>3</i><span>4問目以降は「Send now with what I wrote」でその場で送れる。後半3問は「Skip」できる</span></div><p class="tryhint">モックは押す・開く・進むが実際に動く（送信はしない）</p></div>
+</div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>「本人に話している」感じが一番出る。ページの「You're writing to me, not to a team」と合う</li><li>1問ずつなので見た目は短い</li><li>途中で送れるので、最後まで行かなくても連絡先は届く</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>作りが一番重く、JSが動かない環境ではフォームが出ない（予備に今のフォームを残す必要）</li><li>前の答えを直すのが面倒（吹き出しを押して戻す仕組みが要る）</li><li>チャットのふりに見えて、AIのボットと思われる心配がある</li></ul></div></div>
+<div class="meter">短さ<div class="bar"><i style="width:92%"></i></div>迷わなさ<div class="bar"><i style="width:74%"></i></div>聞ける量<div class="bar"><i style="width:80%"></i></div>作りやすさ<div class="bar"><i style="width:48%"></i></div></div>
+<button class="pick" data-pick="カスタムツアーのフォームは 5 ユウキと会話する形 で">5 これにする</button>
+</section>
+
+
+<div class="final" id="final">
+<h2>推し案は2「3ブロックに区切る」</h2>
+<p>推しは2。フォームを<b>「About you（名前・メール）／Your trip（いつ・誰と・何をしたいか）／Make it yours（好き・予算・食事）」の3つの箱</b>に分け、開くのは1つずつ。最初に見えるのは名前とメールと残り2つの見出しだけで、スマホの縦は今の約1330pxから約560pxになる。それでいて見出しが見えているので「あと2つ」が分かり、書き終えた箱に✓が付くので、好みや予算まで書いてもらいやすい。「What you want」はタップのチップにしてある。</p>
+<p>とにかく手軽に入れたいなら1「任意は折りたたむ」。今のフォームに「＋ もっと伝える（任意）」を1つ足すだけで、送る仕組みに一切さわらない。ただ、しまった6項目は開かれずに終わりやすい。4の「タップで答える」は1や2と組み合わせられる（予算・人数もチップにする）。</p>
+<div class="steps"><ol>
+<li><b>選んだら：</b>m2 のサイト元（lesson-booking-plan/site）の tours/custom のフォームを組み替える。項目の name は変えないので、送信の仕組み（/api/contact・Worker）と予備の mailto はそのまま</li>
+<li><b>確認：</b>デプロイ後に本番でスマホ幅・PC幅の両方で開き、開く・閉じる・送るを実際に操作する。テスト送信が届くかまで見る</li>
+</ol></div>
+<p style="margin-top:14px">番号を選んでコピーして、チャットに貼ってやぁん。</p>
+</div>
+<footer>カスタムツアー 問い合わせフォームを分かりやすくする5案 ／ 2026-12-15 ／ 今のフォームは https://animesenseijp.com/tours/custom/#ask の実画面。本番ページは未変更</footer>
+</div></main></div>
+<nav class="rail" aria-label="案へのジャンプ"><button type="button" data-plan="p1" class=on><img src="t1.jpg" alt=""><span>1折りたたむ</span></button><button type="button" data-plan="p2"><img src="t2.jpg" alt=""><span>2区切る</span></button><button type="button" data-plan="p3"><img src="t3.jpg" alt=""><span>3ステップ</span></button><button type="button" data-plan="p4"><img src="t4.jpg" alt=""><span>4タップ</span></button><button type="button" data-plan="p5"><img src="t5.jpg" alt=""><span>5会話</span></button></nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+/* モック共通 */
+document.querySelectorAll('form.ph').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const b=f.querySelector('.send');if(b){b.textContent='Sent ✓ (見本なので送っていない)';}}));
+document.querySelectorAll('.ph .chips').forEach(c=>c.addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  if(c.dataset.single!==undefined){c.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b&&!b.classList.contains('on')));}
+  else b.classList.toggle('on');
+}));
+/* 案2 */
+document.querySelectorAll('.ph.acc').forEach(acc=>{
+  const blks=[...acc.querySelectorAll('.blk')];
+  function open(i){blks.forEach((b,j)=>b.classList.toggle('open',j===i));}
+  function summary(b){
+    const v=[...b.querySelectorAll('input[type=text],input[type=email],input[type=number],textarea')].map(x=>x.value.trim()).filter(Boolean);
+    const c=[...b.querySelectorAll('.chip.on,input:checked')].map(x=>x.value||x.textContent.trim());
+    const s=[...v,...c].join(' · ');
+    if(s){b.querySelector('.tt span').textContent=s;b.classList.add('done');b.querySelector('.n').textContent='✓';}
+  }
+  blks.forEach((b,i)=>{
+    b.querySelector('.bh').addEventListener('click',()=>{if(b.classList.contains('open'))b.classList.remove('open');else open(i);});
+    const nx=b.querySelector('.nx');if(nx)nx.addEventListener('click',()=>{summary(b);open(i+1);});
+  });
+});
+/* 案3 */
+document.querySelectorAll('.ph.wiz').forEach(w=>{
+  const st=[...w.querySelectorAll('.stp')],bars=[...w.querySelectorAll('.prog i')];let k=0;
+  function show(){st.forEach((s,j)=>s.classList.toggle('on',j===k));bars.forEach((b,j)=>b.classList.toggle('on',j<=k));
+    w.querySelector('.pcap b').textContent='Step '+(k+1)+' of '+st.length;w.querySelector('.pcap span').textContent=st[k].dataset.t;
+    w.querySelector('.bk2').style.visibility=k?'visible':'hidden';w.querySelector('.fw').textContent=k===st.length-1?'Send my trip →':'Next →';}
+  w.querySelector('.bk2').addEventListener('click',()=>{if(k>0){k--;show();}});
+  w.querySelector('.fw').addEventListener('click',e=>{if(k<st.length-1){k++;show();}else{e.target.textContent='Sent ✓ (見本)';}});
+  show();
+});
+/* 案5 */
+document.querySelectorAll('.ph.talk').forEach(t=>{
+  const Q=[
+   {q:"Hi! I'm Yuuki. What should I call you?",ph:"Your name"},
+   {q:"Nice to meet you, {name}! Where can I send your plan?",ph:"Email"},
+   {q:"When are you in Japan? Even roughly is fine.",ph:"mid-January, 7 nights",chips:["This month","Next month","In 2–3 months","Not decided"]},
+   {q:"What do you want from me?",chips:["Akihabara half-day","A guided Tokyo day","Several guided days","Plan only","Not sure yet"]},
+   {q:"What do you love? Shows, games, anything.",ph:"Dragon Ball, retro games…"},
+   {q:"Got it. A few optional ones: how many of you, kids' ages?",ph:"2 adults",opt:1},
+   {q:"Budget per guided day?",chips:["Not sure","¥45,000–60,000","¥60,000–100,000","¥100,000+"],opt:1},
+   {q:"Anything about diet or mobility I should know?",ph:"Vegetarian, no stairs…",opt:1}
+  ];
+  const chat=t.querySelector('.chat'),ans=t.querySelector('.ans');let i=0,name='';
+  const av=t.dataset.av;
+  function bot(s){const d=document.createElement('div');d.className='msg';d.innerHTML='<img src="'+av+'" alt=""><div class="bub"></div>';d.querySelector('.bub').textContent=s.replace('{name}',name||'there');chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+  function me(s){const d=document.createElement('div');d.className='me';d.textContent=s;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+  function ask(){
+    if(i>=Q.length){bot("Thanks! That's all I need. I'll reply personally within a day.");ans.innerHTML='<button class="send" type="button">Send my trip →</button>';ans.querySelector('.send').onclick=e=>e.target.textContent='Sent ✓ (見本)';return;}
+    const q=Q[i];bot(q.q);
+    let h='';
+    if(q.chips)h+='<div class="chips">'+q.chips.map(c=>'<button type="button" class="chip">'+c+'</button>').join('')+'</div>';
+    if(q.ph)h+='<div class="row"><input type="text" placeholder="'+q.ph+'"><button class="go" type="button" aria-label="Send">→</button></div>';
+    if(q.opt||i>=2)h+='<button class="skip" type="button">'+(q.opt?'Skip this one':'Skip')+'</button>';
+    if(i>=4)h+=' <button class="skip" type="button" data-end>Send now with what I wrote</button>';
+    ans.innerHTML=h;
+    const inp=ans.querySelector('input');
+    const next=v=>{if(v){me(v);if(i===0)name=v;}i++;ask();};
+    ans.querySelectorAll('.chip').forEach(c=>c.onclick=()=>next(c.textContent));
+    if(inp){ans.querySelector('.go').onclick=()=>next(inp.value.trim()||inp.placeholder);inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ans.querySelector('.go').click();}};}
+    ans.querySelectorAll('.skip').forEach(s=>s.onclick=()=>{if(s.dataset.end!==undefined){i=Q.length;ask();}else next('');});
+  }
+  ask();
+});
+</script></body></html>
