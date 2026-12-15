@@ -955,9 +955,12 @@ function startLesson(i){
   <input class="txt" id="vocab" placeholder="単語・メモを入れて追加" enterkeyhint="done">
   <button class="btn ghost wide" type="button" id="addV">板書に追加</button>
   <div class="kbody board" id="board" style="margin-top:12px">板書メモがここに溜まる。</div>
+  ${window.EXPLAIN?EXPLAIN.lessonHTML(i):""}
   <button class="btn wide" type="button" id="finish">レッスン終了・まとめを作る</button>`);
   const items=[];
-  const add=()=>{const v=$("vocab");if(!v.value.trim())return;items.push(v.value.trim());$("board").innerHTML=items.map(x=>"・<mark>"+esc(x)+"</mark>").join("<br>");v.value=""};
+  const show=()=>{$("board").innerHTML=items.map(x=>"・<mark>"+esc(x)+"</mark>").join("<br>")};
+  const add=()=>{const v=$("vocab");if(!v.value.trim())return;items.push(v.value.trim());show();v.value=""};
+  if(window.EXPLAIN)EXPLAIN.bindLesson(i,{add:t=>{items.push(t);show()},items:()=>items.slice()});
   TM.bind();talkKeys=TM;
   $("addV").addEventListener("click",add);
   $("vocab").addEventListener("keydown",e=>{if(e.key==="Enter")add()});
@@ -1348,6 +1351,7 @@ function renderBrief(force){
     s.works[0]?["","会話の入口：『"+s.works[0]+"』",qm&&qm.voice?`前回のひとこと「${qm.voice}」`:"好きな作品と最近の話題「"+s.recent+"」から"]:null,
     s.mistakes[0]?["warn","注意："+s.mistakes[0]+" のくせ","直近のメモで続けて出ている"]:null
   ].filter(Boolean);
+  const xr=window.EXPLAIN&&EXPLAIN.briefRow(s);if(xr)rows.splice(rows.length-(rows[rows.length-1][0]==="warn"?1:0),0,xr);
   if(qm&&(qm.mood.length||qm.next.length))rows.splice(3,0,["feel","前回の感触："+(qm.mood.join("・")||"—"),(qm.next.length?"次回やること："+qm.next.join("・"):"10秒メモから")+"（"+md(qm.date)+"）"]);
   const showTest=ts.on&&ts.deck>0;
   box.className="brief"+(hot?" hot":"")+(becameHot||force==="pop"?" pop":"");
@@ -1604,4 +1608,5 @@ switchTab(location.hash.replace("#","")||"calendar");
 renderBrief("pop");setInterval(watch,1000);
 </script>
 <script src="review-notes.js"></script>
+<script src="explain-drawer.js"></script>
 </body></html>
