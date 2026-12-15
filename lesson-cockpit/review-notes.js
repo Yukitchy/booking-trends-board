@@ -1,0 +1,147 @@
+/* じゅぎょうログ「復習ノート」タブ（先生側）。
+   生徒一覧 → 各生徒のアーカイブ。右上の「生徒用リンクを発行」で、その生徒だけが見られるページのリンクを出す。
+   ノートの正本は tools/review_notes_src.json、生成は tools/review_notes.py（レッスンごとに add → build）。
+   index.html の本体には手を入れず、ここでタブ・画面・CSSを差し込む。 */
+(function(){
+const DATA=window.REVIEW_NOTES||{};
+const ISSUED="jl_review_issued";
+const css=`
+.rv-tools{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.rv-tools .searchbox{flex:1 1 auto;margin:0}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rv-stu{display:flex;flex-direction:column;gap:8px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 #eaf0ff;color:inherit;font:inherit;min-width:0}
+.rv-stu:hover{border-color:var(--blue)}
+.rv-top{display:flex;align-items:center;gap:9px;min-width:0}
+.rv-top b{font-size:17px;font-weight:900;color:var(--deep)}
+.rv-top .rv-n{margin-left:auto;font:900 13px ui-monospace,SFMono-Regular,monospace;color:var(--deep);background:#fff8d6;border:1.5px solid #f2d24b;border-radius:999px;padding:1px 9px;font-variant-numeric:tabular-nums}
+.rv-goal{font-size:12.5px;color:var(--mut);font-weight:700}
+.rv-last{font-size:13.5px;font-weight:800;background:#f8faff;border-radius:12px;padding:7px 10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-last small{color:var(--mut);font-weight:800;margin-right:6px}
+.rv-tags{display:flex;flex-wrap:wrap;gap:6px}
+.rv-tag{font-size:11.5px;font-weight:900;border-radius:999px;padding:1px 9px;background:#eef3ff;color:var(--deep)}
+.rv-tag.ok{background:#dcfce7;color:#166534}
+.rv-tag.wait{background:#fff8d6;color:#713f12}
+.rv-tag.end{background:#f1f5f9;color:#475569}
+.rv-h{font-size:13px;font-weight:900;color:var(--mut);margin:20px 2px 8px}
+.rv-bar{display:flex;align-items:center;gap:10px;margin-bottom:12px;min-width:0}
+.rv-back{flex:0 0 auto;border:2px solid var(--line);background:#fff;color:var(--blue);border-radius:999px;padding:7px 14px;font-weight:900;font-size:13.5px}
+.rv-issue{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:900;font-size:14px;box-shadow:0 4px 0 var(--navy)}
+.rv-issue:active{transform:translateY(2px);box-shadow:0 2px 0 var(--navy)}
+.rv-issue svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rv-issue.done{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+.rv-who{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:12px;min-width:0}
+.rv-who b{display:block;font-size:22px;font-weight:900;color:var(--deep);line-height:1.25}
+.rv-who span{display:block;font-size:13px;color:var(--mut);font-weight:700}
+.rv-who .rv-cnt{margin-left:auto;text-align:right;flex:0 0 auto}
+.rv-who .rv-cnt b{font:900 26px/1 ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}
+.rv-next{font-size:13px;font-weight:800;color:var(--deep);background:#eef3ff;border-radius:12px;padding:8px 12px;margin-bottom:14px}
+.rv-next.wait{background:#fff8d6;color:#713f12}
+.rv-link{display:flex;gap:8px;margin:12px 0 8px}
+.rv-link input{flex:1 1 auto;min-width:0;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:600 13px ui-monospace,SFMono-Regular,monospace;color:var(--navy);background:#fff}
+.rv-safe{display:grid;gap:6px;margin-top:12px;font-size:13px;font-weight:700}
+.rv-safe div{display:flex;gap:8px;align-items:flex-start}
+.rv-safe div::before{content:"✓";flex:0 0 auto;color:#166534;font-weight:900}
+.dot.rv{width:14px;height:14px;flex-basis:14px}
+.rv-s{display:none}
+@media(max-width:820px){.rv-l{display:none}.rv-s{display:inline}.rv-issue{padding:10px 14px}.rv-who b{font-size:19px}}
+.tabbar{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+`;
+const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+
+/* --- タブとナビを差し込む --- */
+const ICO=`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 5.2c2.6-.9 5.2-.6 7.8 1v13.6c-2.6-1.6-5.2-1.9-7.8-1Z"/><path class="a" d="M19.8 5.2c-2.6-.9-5.2-.6-7.8 1v13.6c2.6-1.6 5.2-1.9 7.8-1Z"/><path d="M14.6 9.6h2.8M14.6 12.6h2.8"/></svg>`;
+const side=document.querySelector('aside .navbtn[data-tab="students"]');
+if(side){const b=document.createElement("button");b.className="navbtn";b.dataset.tab="review";b.innerHTML=ICO+" 復習ノート";side.after(b)}
+const tb=document.querySelector('.tabbar .tab[data-tab="students"]');
+if(tb){const b=document.createElement("button");b.className="tab";b.dataset.tab="review";b.setAttribute("aria-label","復習ノート");b.title="復習ノート";b.innerHTML=ICO;tb.after(b)}
+const sec=document.createElement("section");sec.className="screen";sec.id="screen-review";
+const anchorSec=document.getElementById("screen-students");
+(anchorSec?anchorSec.after(sec):document.querySelector("main .col").appendChild(sec));
+if(typeof TABS!=="undefined"&&!TABS.includes("review"))TABS.push("review");
+document.querySelectorAll('[data-tab="review"]').forEach(b=>b.addEventListener("click",()=>{cur=null;switchTab("review");render()}));
+
+/* --- 状態 --- */
+let cur=null,q="";
+const issued=()=>{try{return JSON.parse(localStorage.getItem(ISSUED)||"{}")}catch(_){return{}}};
+const stuOf=name=>(typeof STUDENTS!=="undefined"?STUDENTS:[]).find(s=>s.name===name)||{name,color:"#2563eb",goal:"",level:""};
+const mdj=s=>(+s.slice(5,7))+"/"+(+s.slice(8,10));
+const names=()=>{
+  const all=(typeof STUDENTS!=="undefined"?STUDENTS.map(s=>s.name):[]);
+  Object.keys(DATA).forEach(n=>{if(!all.includes(n))all.push(n)});
+  return all;
+};
+/* 直近のレッスンがあるのにノートが無い＝作成待ち */
+function waiting(name){
+  const s=stuOf(name),d=DATA[name],latest=d&&d.notes[0]?d.notes[0].date:"";
+  return s.lastE&&!s.until&&s.lastE.date>latest?s.lastE.date:null;
+}
+
+function render(){
+  if(cur)return renderArchive(cur);
+  const all=names().filter(n=>{
+    if(!q)return true;const s=stuOf(n),d=DATA[n];
+    return (n+s.goal+(s.works||[]).join("")+(d?d.notes.map(x=>x.title+x.title_en).join(""):"")).toLowerCase().includes(q.toLowerCase());
+  });
+  const active=all.filter(n=>!stuOf(n).until),ended=all.filter(n=>stuOf(n).until);
+  const total=Object.values(DATA).reduce((a,d)=>a+d.notes.length,0);
+  const wait=names().filter(waiting).length;
+  sec.innerHTML=`
+<div class="alert"><b>復習ノート</b>：レッスンのたびに生徒ごとに1枚ずつ増える日本語の復習ノート。全${total}枚${wait?`・<b>作成待ち ${wait}人</b>`:""}。生徒を選ぶとアーカイブ、右上から生徒専用リンクを発行。</div>
+<div class="rv-tools"><div class="searchbox"><input id="rvQ" type="search" placeholder="生徒・テーマで探す（例：て形、敬語）" aria-label="復習ノートを探す" value="${esc(q)}"></div></div>
+<div class="rv-grid">${active.map(cardHtml).join("")||'<p class="sub">見つかりませんでした</p>'}</div>
+${ended.length?`<h3 class="rv-h">レッスン終了（アーカイブだけ残す）</h3><div class="rv-grid">${ended.map(cardHtml).join("")}</div>`:""}`;
+  const inp=sec.querySelector("#rvQ");
+  inp.addEventListener("input",()=>{q=inp.value;const p=inp.selectionStart;render();const n=sec.querySelector("#rvQ");n.focus();n.setSelectionRange(p,p)});
+  sec.querySelectorAll("[data-rv]").forEach(b=>b.addEventListener("click",()=>{cur=b.dataset.rv;render();window.scrollTo({top:0})}));
+}
+function cardHtml(n){
+  const s=stuOf(n),d=DATA[n],notes=d?d.notes:[],w=waiting(n),iss=issued()[n];
+  return `<button type="button" class="rv-stu" data-rv="${esc(n)}">
+<span class="rv-top"><i class="dot rv" style="background:${s.color}"></i><b>${esc(n)}</b><span class="rv-n">${notes.length}枚</span></span>
+<span class="rv-goal">${esc([s.level,s.goal].filter(Boolean).join("・"))}</span>
+<span class="rv-last">${notes[0]?`<small>${mdj(notes[0].date)}</small>${esc(notes[0].title)}`:'<small>まだノートなし</small>'}</span>
+<span class="rv-tags">${s.until?'<span class="rv-tag end">終了</span>':w?`<span class="rv-tag wait">${mdj(w)} 作成待ち</span>`:notes.length?'<span class="rv-tag ok">最新まで作成済み</span>':""}${iss?'<span class="rv-tag">リンク発行済み</span>':""}</span>
+</button>`;
+}
+
+function renderArchive(n){
+  const s=stuOf(n),d=DATA[n],notes=d?d.notes:[],w=waiting(n),iss=issued()[n];
+  const next=s.until?`レッスンは ${mdj(s.until)} で終了。アーカイブは生徒のリンクから見られるまま残す。`
+    :w?`${mdj(w)} のレッスンのノートがまだ。Geminiメモが届いたら1枚足す。`
+    :s.nextE?`次回 ${s.next} のレッスンのあと、ここに1枚追加される。`:"次のレッスンのあと、ここに1枚追加される。";
+  sec.innerHTML=`
+<div class="rv-bar"><button type="button" class="rv-back" id="rvBack">‹ 生徒一覧</button>
+<button type="button" class="rv-issue${iss?" done":""}" id="rvIssue" ${d?"":"disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg><span class="rv-l">${iss?"生徒用リンク（発行済み）":"生徒用リンクを発行"}</span><span class="rv-s">${iss?"発行済み":"リンク発行"}</span></button></div>
+<div class="rv-who"><i class="dot rv" style="background:${s.color}"></i><div><b>${esc(n)}</b><span>${esc([s.level,s.goal].filter(Boolean).join("・"))}${notes.length?` ／ ${mdj(notes[notes.length-1].date)}〜`:""}</span></div><div class="rv-cnt"><b>${notes.length}</b><span>枚</span></div></div>
+<div class="rv-next${w?" wait":""}">${esc(next)}</div>
+<div id="rvNotes"></div>`;
+  RN.mount(sec.querySelector("#rvNotes"),notes);
+  sec.querySelector("#rvBack").addEventListener("click",()=>{cur=null;render();window.scrollTo({top:0})});
+  sec.querySelector("#rvIssue").addEventListener("click",()=>openIssue(n));
+}
+
+function openIssue(n){
+  const d=DATA[n];if(!d)return;
+  const m=issued();if(!m[n]){m[n]=new Date().toISOString().slice(0,10);localStorage.setItem(ISSUED,JSON.stringify(m))}
+  openPanel(`<h3 style="font-size:19px;font-weight:900;color:var(--deep);margin-bottom:4px">${esc(n)} 専用リンク</h3>
+<p class="sub" style="color:var(--mut);font-size:13.5px">このリンクを ${esc(n)} だけに送る（発行 ${mdj(m[n])}）。</p>
+<div class="rv-link"><input id="rvUrl" readonly value="${esc(d.url)}" aria-label="生徒用リンク"><button class="btn" type="button" id="rvCopy">コピー</button></div>
+<div class="btnrow"><a class="btn ghost" href="${esc(d.url)}" target="_blank" rel="noopener" style="text-decoration:none">生徒の見え方を開く ↗</a></div>
+<div class="rv-safe">
+<div>開いて見えるのは ${esc(n)} のノート ${d.notes.length}枚だけ</div>
+<div>他の生徒の名前・ノート・リンクはページに一切入っていない</div>
+<div>推測できない長い合言葉つきのURL・検索エンジンには出さない設定</div>
+<div>レッスンのたびに同じリンクのまま中身が増える（送り直し不要）</div>
+</div>
+<p class="sub" style="margin-top:14px;font-size:12.5px;color:var(--mut)">リンクを他の人に知られたら作り直す：<code>python3 tools/review_notes.py rotate ${esc(n)}</code>（古いリンクは開けなくなる）</p>`);
+  const inp=document.getElementById("rvUrl");
+  document.getElementById("rvCopy").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(d.url)}catch(_){inp.select();document.execCommand&&document.execCommand("copy")}
+    toast(n+" のリンクをコピーした");
+  });
+  if(cur===n)renderArchive(n);
+}
+
+render();
+if((window.RV_HASH||location.hash)==="#review")switchTab("review");
+})();

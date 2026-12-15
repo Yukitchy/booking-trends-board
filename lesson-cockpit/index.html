@@ -716,6 +716,9 @@ th,td{padding:8px 6px}
 <div class="toast" id="toast"></div>
 <script src="tips-en.js"></script>
 <script src="tip-sheet.js"></script>
+<script src="review-note-view.js"></script>
+<script src="review-notes-data.js"></script>
+<script>window.RV_HASH=location.hash</script>
 <script>
 /* ===== 共通 ===== */
 const $=id=>document.getElementById(id);
@@ -1599,4 +1602,6 @@ function watch(){
 renderTodayAlert();renderDay();renderStudents();renderRecapList();renderTalkAgg();
 switchTab(location.hash.replace("#","")||"calendar");
 renderBrief("pop");setInterval(watch,1000);
-</script></body></html>
+</script>
+<script src="review-notes.js"></script>
+</body></html>
