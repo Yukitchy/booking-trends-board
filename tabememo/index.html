@@ -172,6 +172,36 @@
     #v-graph h3{margin:18px 0 8px}
     #v-graph .card2{margin:0 0 6px}
   }
+
+  /* ===== 玉152 案1 写真カード型 ===== */
+  #meals{background:none;border:none;box-shadow:none;overflow:visible;display:grid;grid-template-columns:1fr;gap:14px}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(90,60,20,.05),0 10px 28px -18px rgba(90,60,20,.28);display:flex;flex-direction:column}
+  .mcard .phw{position:relative;flex:none}
+  .mcard .phw img{display:block;width:100%;height:170px;object-fit:cover;object-position:50% 62%}
+  .mcard .ov{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,12,4,.84));color:#fff;padding:34px 14px 11px}
+  .mcard .ov .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .mcard .ov b{font-size:16px;line-height:1.35;min-width:0}
+  .mcard .ov .kcal{font-weight:900;font-size:16px;white-space:nowrap}
+  .mcard .ov .pl{font-size:11px;opacity:.88;font-weight:700}
+  .mcard .top{position:absolute;right:10px;top:10px;display:flex;gap:5px}
+  .mcard .top button,.mcard .top label{background:rgba(255,255,255,.94);border:none;border-radius:999px;font-size:10.5px;font-weight:700;padding:5px 10px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+  .mcard .nophoto{height:170px;background:repeating-linear-gradient(45deg,#f3ead6,#f3ead6 10px,#efe3c8 10px,#efe3c8 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#8a6d2f;font-weight:800;font-size:12.5px;text-align:center;padding:14px}
+  .mcard .nophoto .big{font-size:15px;color:#6b5636}
+  .mcard .nophoto label{background:#fff;border:1px solid #d9c491;border-radius:999px;padding:6px 14px;font-size:11.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+  .mcard .items{padding:6px 14px 10px}
+  .mcard .items .entry{font-size:12.5px;gap:10px}.mcard .items .entry>span:first-child{min-width:0}.mcard .items .entry>span:last-child{white-space:nowrap;flex:none}
+  .mcard .foot{display:flex;gap:6px;align-items:center;padding:0 14px 12px;margin-top:auto}
+  .mcard .foot button{border:1px solid var(--line);background:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:5px 11px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+  .mcard .foot .addb{margin-left:auto;background:#FFF3E8;border-color:#f0c9a8;color:var(--acc)}
+  .minicard{align-self:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(90,60,20,.05),0 10px 28px -18px rgba(90,60,20,.28)}
+  .minicard .hrow{border-top:none}
+  #meals .picker{background:var(--card);border:1px solid var(--line);border-radius:18px}
+  @media (min-width:900px){
+    #meals{grid-template-columns:1fr 1fr}
+    #meals .picker{grid-column:1/-1}
+    .mcard .phw img{height:215px}
+    .mcard .nophoto{height:215px}
+  }
 </style>
 </head>
 <body>
@@ -551,43 +581,56 @@ function render(){
     if(!items.length && !photo && !openSlots.has(s)){
       continue;
     }
-    if(photo){
-      const band=document.createElement("div"); band.className="band";
-      band.style.backgroundImage="url('"+photo+"')";
-      band.innerHTML='<div class="shade"></div><span class="s">'+s+(place?' <small>'+place+"</small>":"")+'</span><span class="k">'+fmt(sub)+' kcal</span><span class="top"><label>写真<input type="file" accept="image/*" style="display:none"></label><button data-pm="-100">−100</button><button data-pm="100">＋100</button></span>';
-      band.querySelector("input[type=file]").onchange=photoHandler(d,s);
-      band.querySelectorAll("[data-pm]").forEach(b=>b.onclick=pmHandler(items));
-      card.appendChild(band);
-    } else {
-      const hr=document.createElement("div"); hr.className="hrow"+(first?" first":"");
-      hr.innerHTML="<b>"+s+"</b>"+(place?'<span class="pl">'+place+"</span>":"")+'<span class="pm"><button data-pm="-100">−100</button><button data-pm="100">＋100</button></span><span class="k">'+fmt(sub)+" kcal</span>";
-      hr.querySelectorAll("[data-pm]").forEach(b=>b.onclick=pmHandler(items));
-      card.appendChild(hr);
-      const up=document.createElement("div"); up.className="es"; up.style.paddingBottom="0";
-      up.innerHTML='<label style="font-size:11px;font-weight:700;color:var(--mut);cursor:pointer">＋写真<input type="file" accept="image/*" style="display:none"></label>';
-      up.querySelector("input[type=file]").onchange=photoHandler(d,s);
-      if(items.length) card.appendChild(up);
-    }
     first=false;
-    const es=document.createElement("div"); es.className="es"; es.dataset.slot=s;
+    const mc=document.createElement("section"); mc.className="mcard"; mc.dataset.slot=s;
+    const title=items.length?items[0].n.replace(/（[^）]*）\s*$/,""):s;
+    if(photo){
+      const phw=document.createElement("div"); phw.className="phw";
+      const im=document.createElement("img"); im.src=photo; im.alt=s+" "+title; im.loading="lazy"; phw.appendChild(im);
+      const ov=document.createElement("div"); ov.className="ov";
+      ov.innerHTML='<div class="r"><b></b><span class="kcal">'+fmt(sub)+' kcal</span></div>'+(place?'<div class="pl"></div>':"");
+      ov.querySelector("b").textContent=s+" "+title;
+      if(place) ov.querySelector(".pl").textContent=place;
+      phw.appendChild(ov);
+      const top=document.createElement("span"); top.className="top";
+      top.innerHTML='<label>写真を替える<input type="file" accept="image/*" style="display:none"></label>';
+      top.querySelector("input[type=file]").onchange=photoHandler(d,s);
+      phw.appendChild(top);
+      mc.appendChild(phw);
+    } else {
+      const np=document.createElement("div"); np.className="nophoto";
+      np.innerHTML='<div class="big"></div><div>写真なし・'+fmt(sub)+' kcal</div><label>＋写真を足す<input type="file" accept="image/*" style="display:none"></label>';
+      np.querySelector(".big").textContent=s+" "+title;
+      np.querySelector("input[type=file]").onchange=photoHandler(d,s);
+      mc.appendChild(np);
+    }
+    const es=document.createElement("div"); es.className="items"; es.dataset.slot=s;
     items.forEach((e,i)=>es.appendChild(entryRow(e,i,items)));
-    card.appendChild(es);
+    mc.appendChild(es);
+    const foot=document.createElement("div"); foot.className="foot";
+    foot.innerHTML='<button data-pm="-100">−100</button><button data-pm="100">＋100</button><button class="addb">＋品目を足す</button>';
+    foot.querySelectorAll("[data-pm]").forEach(b=>b.onclick=pmHandler(items));
+    foot.querySelector(".addb").onclick=()=>openSheet(s,items);
+    mc.appendChild(foot);
+    card.appendChild(mc);
   }
+  const bcard=document.createElement("section"); bcard.className="minicard";
   const bhr=document.createElement("div"); bhr.className="hrow";
   bhr.innerHTML="<b>消費</b><span class='k' style='color:var(--grnd)'>"+fmt(bn)+" kcal</span>";
-  card.appendChild(bhr);
+  bcard.appendChild(bhr);
   const bes=document.createElement("div"); bes.className="es";
   d.burns.forEach((e,i)=>bes.appendChild(entryRow(e,i,d.burns)));
   bes.appendChild(addRow(d.burns,"例：自転車ツアーガイド"));
-  card.appendChild(bes);
+  bcard.appendChild(bes); card.appendChild(bcard);
+  const wcard=document.createElement("section"); wcard.className="minicard";
   const whr=document.createElement("div"); whr.className="hrow";
   whr.innerHTML="<b>体重</b>"+(d.weight?'<span class="pl">開始から '+(d.weight-db.settings.startW).toFixed(1)+" kg</span>":"");
-  card.appendChild(whr);
+  wcard.appendChild(whr);
   const wb=document.createElement("div"); wb.className="wbig";
   wb.innerHTML="<b>"+(d.weight?d.weight:"—")+"</b><span>kg</span>";
   const iw=document.createElement("input"); iw.type="number"; iw.inputMode="decimal"; iw.step="0.1"; iw.placeholder="記録"; iw.value=d.weight??"";
   iw.onchange=()=>{ d.weight=iw.value?+iw.value:null; save(); render(); };
-  wb.appendChild(iw); card.appendChild(wb);
+  wb.appendChild(iw); wcard.appendChild(wb); card.appendChild(wcard);
   renderWatch(d); renderShelf(d); renderRecent(); sleepHint(d); renderCal(); renderGraph(); renderPaceReview(); renderSleep();
 }
 function latestWeight(){ const ks=Object.keys(db.days).sort(); for(let i=ks.length-1;i>=0;i--){ if(db.days[ks[i]].weight) return db.days[ks[i]].weight; } return null; }
