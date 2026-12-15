@@ -1,12 +1,13 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>じゅぎょうログ｜レッスン管理</title>
-<meta name="description" content="じゅぎょうログ。週カレンダーを入口に、生徒カルテ・レッスン開始・Geminiメモ・成長グラフに、直前ブリーフ・まちがい5分テスト・レッスン後10秒メモ・話した割合メーター・目的までの道のり・今月のまとめを足したレッスン管理。公開ページは仮名・見本データのみ。">
-<meta property="og:title" content="じゅぎょうログ">
+<title>Sensei Desk｜レッスン管理</title>
+<meta name="description" content="Sensei Desk。週カレンダーを入口に、生徒カルテ・レッスン開始・Geminiメモ・成長グラフに、直前ブリーフ・まちがい5分テスト・レッスン後10秒メモ・話した割合メーター・目的までの道のり・今月のまとめを足したレッスン管理。公開ページは仮名・見本データのみ。">
+<meta property="og:title" content="Sensei Desk">
 <meta property="og:description" content="週カレンダーが入口のレッスン管理。予定をタップすると生徒カルテ、＋でレッスン開始。仮名・見本データ。">
-<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/lesson-cockpit/og-20261214.jpg">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/lesson-cockpit/og-20261216.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/lesson-cockpit/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314265e'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>授</text></svg>">
+<link rel="icon" type="image/png" href="logo-sensei-desk-20261216.png">
+<link rel="apple-touch-icon" href="logo-sensei-desk-20261216.png">
 <style>
 :root{--navy:#14265e;--deep:#0b2a7a;--blue:#2563eb;--yellow:#ffe45c;--gold:#d9a400;--bg:#fffdf4;--line:#dbe6ff;--mut:#5b6b93;--gutter:40px}
 *{box-sizing:border-box;margin:0}
@@ -17,7 +18,10 @@ button{font-family:inherit;cursor:pointer}
 .wrap{display:flex;min-height:100dvh;align-items:flex-start;max-width:100%}
 aside{width:232px;flex:0 0 232px;background:var(--yellow);padding:24px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
 .logo{font-weight:900;color:var(--deep);font-size:23px;line-height:1.3;padding:2px 6px 10px;letter-spacing:.01em}
-.logo img{display:block;width:100%;max-width:188px;height:auto}
+.logo .lockup{display:flex;align-items:center;gap:10px}
+.logo .mark{flex:0 0 54px;width:54px;height:54px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.logo .mark img{display:block;width:46px;height:46px;object-fit:contain}
+.logo .name{font-size:21px;font-weight:900;color:var(--deep);line-height:1.15;white-space:nowrap}
 .logo small{display:block;font-size:12px;color:#8a6d00;font-weight:800;margin-top:3px;letter-spacing:0}
 aside .navbtn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;color:var(--navy);border:0;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14.5px;text-align:left}
 aside .navbtn.on{background:var(--blue);color:#fff}
@@ -64,7 +68,7 @@ main{flex:1 1 auto;min-width:0;padding:30px clamp(16px,3.5vw,46px) 70px}
 .btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
 .btn.wide{display:block;width:100%;padding:14px;font-size:15px;margin-top:12px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-/* ===== カレンダー（じゅぎょうログの仕組み：週/月切替・日曜始まり・1日を画面に収める・生徒別の色） ===== */
+/* ===== カレンダー（Sensei Deskの仕組み：週/月切替・日曜始まり・1日を画面に収める・生徒別の色） ===== */
 .calbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-width:0}
 .calbar .range{flex:1 1 auto;min-width:0;font-weight:900;color:var(--deep);font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .calnav{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--line);color:var(--navy);font-size:19px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 2px}
@@ -484,7 +488,9 @@ select.txt{appearance:auto}
 aside{display:none}
 main{padding:0 12px calc(100px + env(safe-area-inset-bottom))}
 .appbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;margin:0 -12px 14px;padding:calc(11px + env(safe-area-inset-top)) 16px 11px;position:sticky;top:0;z-index:15}
-.appbar b{font-size:18px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.appbar .mark{flex:0 0 34px;width:34px;height:34px;background:#fff;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.appbar .mark img{display:block;width:29px;height:29px;object-fit:contain}
+.appbar b{font-size:18px;flex:1;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
 .appbar span{background:var(--yellow);color:var(--navy);font-size:11px;font-weight:900;border-radius:999px;padding:2px 10px;flex:0 0 auto}
 .grid2,.students,.mats{grid-template-columns:1fr}
 .tiles{grid-template-columns:repeat(2,1fr)}
@@ -546,7 +552,7 @@ th,td{padding:8px 6px}
 </style></head><body>
 <div class="wrap">
 <aside>
-<div class="logo"><img src="logo-jugyo-log-5-20261214.png" width="1317" height="283" alt="じゅぎょうログ"><small>レッスン管理</small></div>
+<div class="logo"><div class="lockup"><span class="mark"><img src="logo-sensei-desk-20261216.png" width="800" height="800" alt="Sensei Desk"></span><span class="name">Sensei Desk</span></div><small>レッスン管理</small></div>
 <button class="navbtn on" data-tab="calendar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2.6"/><path d="M3.4 9.8h17.2M8 2.9v4.2M16 2.9v4.2"/><g fill="currentColor" stroke="none"><circle cx="7.9" cy="13.4" r="1.15"/><circle cx="12" cy="13.4" r="1.15"/><circle cx="16.1" cy="13.4" r="1.15"/><circle cx="7.9" cy="17.2" r="1.15"/><circle cx="12" cy="17.2" r="1.15"/></g><rect class="a" x="14.2" y="15.3" width="3.8" height="3.8" rx=".9" stroke-width="1.6"/></svg> カレンダー</button>
 <button class="navbtn" data-tab="students"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 2.9 20.6 6.2 12 9.5 3.4 6.2Z"/><path d="M19.4 6.7v4.1"/><circle cx="19.4" cy="11.6" r=".6" fill="currentColor"/><path d="M8.3 8.3v1.1a3.7 3.7 0 0 0 7.4 0V8.3"/><path d="M5.4 21.2c0-3.6 2.9-5.6 6.6-5.6s6.6 2 6.6 5.6"/></svg> 生徒カルテ</button>
 <button class="navbtn" data-tab="notes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.2" width="12.6" height="17.6" rx="2"/><path d="M3.4 7.4h3.4M3.4 12h3.4M3.4 16.6h3.4M9.4 7.8h5.2M9.4 11.2h3.6"/><path class="a" d="M19.3 9.6a1.4 1.4 0 0 1 2 2l-7.4 7.4-3 .9.9-3Z"/><path d="M17.8 11.1l2 2"/></svg> ノートと教材</button>
@@ -558,7 +564,7 @@ th,td{padding:8px 6px}
 <a class="ext" href="https://lessons.animesenseijp.com/">今のダッシュボード ↗</a>
 </aside>
 <main><div class="col">
-<div class="appbar"><b>じゅぎょうログ</b><span>見本</span></div>
+<div class="appbar"><span class="mark"><img src="logo-sensei-desk-20261216.png" width="800" height="800" alt=""></span><b>Sensei Desk</b><span>見本</span></div>
 
 <!-- 01 カレンダー（トップ） -->
 <section class="screen on" id="screen-calendar">
@@ -683,7 +689,7 @@ th,td{padding:8px 6px}
 </div>
 <div class="final">
 <h3>次の一手</h3>
-<p>実名入りの本体はmini限定のじゅぎょうログ側に置き、この公開ページは仮名・見本だけで形を決める。土台の統計は <a href="https://lessons.animesenseijp.com/">今のダッシュボード</a> と同じ考え方。</p>
+<p>実名入りの本体はmini限定のSensei Desk側に置き、この公開ページは仮名・見本だけで形を決める。土台の統計は <a href="https://lessons.animesenseijp.com/">今のダッシュボード</a> と同じ考え方。</p>
 </div>
 </section>
 
@@ -797,7 +803,7 @@ function switchTab(name){
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
 document.querySelectorAll("[data-start]").forEach(b=>b.addEventListener("click",openStart));
 
-/* ===== カレンダー（じゅぎょうログ方式：日曜始まり・5〜24時を1画面に収める・週/月切替） ===== */
+/* ===== カレンダー（Sensei Desk方式：日曜始まり・5〜24時を1画面に収める・週/月切替） ===== */
 const H0=5,H1=24;
 let calMode="week",anchor=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()),sel=TODAY;
 function weekStart(d){const s=new Date(d);s.setDate(s.getDate()-s.getDay());return s}

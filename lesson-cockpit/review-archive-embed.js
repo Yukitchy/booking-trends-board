@@ -1,7 +1,7 @@
-/* 復習ノート本体（合言葉つき暗号化ページ）を、じゅぎょうログ「復習ノート」タブの中でそのまま読む（案1）。
+/* 復習ノート本体（合言葉つき暗号化ページ）を、Sensei Desk「復習ノート」タブの中でそのまま読む（案1）。
    対応表 window.REVIEW_ARCHIVE は mini 実名版だけに注入される（build_site.py が
    ~/jugyo-log/data/review-archive.json から生成）。公開版には対応表が無いので何も出ない。
-   じゅぎょうログは http 配信でブラウザ側の復号（crypto.subtle）が使えないため、
+   Sensei Deskは http 配信でブラウザ側の復号（crypto.subtle）が使えないため、
    復号は mini サーバー側（/api/notebook*・マスター合言葉）で行い、中身だけを受け取る。
    マスター合言葉はこの端末の localStorage にだけ保存する。生徒側の合言葉必須はそのまま。 */
 (function(){
