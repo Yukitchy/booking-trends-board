@@ -195,6 +195,63 @@ tr:nth-child(even) td{background:#f8faff}
 .pickrow b{flex:1 1 auto;min-width:0;font-size:15px;color:var(--deep)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;font-size:14px;display:none;z-index:60;width:max-content;max-width:calc(100% - 32px);text-align:center}
 .toast.on{display:block}
+/* ===== 教え方チップス ===== */
+.tiptop{display:flex;gap:8px;align-items:center;margin-bottom:12px;min-width:0}
+.tiptop .searchbox{flex:1 1 auto;margin:0}
+.tiptop .btn{flex:0 0 auto;padding:11px 16px}
+.tip{background:#fff;border:2px solid var(--line);border-radius:22px;box-shadow:0 6px 0 #eaf0ff;margin-bottom:16px;min-width:0;overflow:hidden}
+.tip-head{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:16px 18px;text-align:left;color:inherit;font:inherit;min-width:0}
+.tip-head .tq{flex:0 0 44px;width:44px;height:44px;border-radius:14px;background:var(--yellow);color:var(--deep);display:flex;align-items:center;justify-content:center}
+.tip-head .tq .ico{width:26px;height:26px}
+.tip-head .tt{flex:1 1 auto;min-width:0}
+.tip-head .tt b{display:block;font-size:17px;font-weight:900;color:var(--deep);line-height:1.35;overflow-wrap:anywhere}
+.tip-head .tt span{display:block;font-size:12.5px;color:var(--mut);font-weight:700;overflow-wrap:anywhere}
+.tip-head .arr{flex:0 0 auto;color:var(--blue);font-weight:900;font-size:18px;transition:transform .18s}
+.tip.open .tip-head .arr{transform:rotate(90deg)}
+.tip-body{display:none;padding:0 18px 18px;min-width:0}
+.tip.open .tip-body{display:block}
+.tip-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tip-q{background:#f4f7ff;border-radius:14px;padding:10px 13px;font-size:14px;font-weight:700;margin-bottom:12px;overflow-wrap:anywhere}
+.tip-q small{display:block;font-size:11.5px;color:var(--mut);font-weight:900}
+.tip-one{border:2px solid var(--navy);border-radius:16px;padding:12px 14px;background:#fffbe0;font-size:14.5px;font-weight:700;line-height:1.8;margin-bottom:14px;overflow-wrap:anywhere}
+.tip-one b{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 2px}
+.tip h4{font-size:14.5px;font-weight:900;color:var(--deep);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.tip h4::before{content:"";flex:0 0 6px;height:18px;border-radius:3px;background:var(--blue)}
+.tip ul,.tip ol{padding-left:1.3em;font-size:14px;line-height:1.8}
+.tip li{margin-bottom:4px;overflow-wrap:anywhere}
+.tip li .en{display:block;color:var(--mut);font-size:12.5px;font-weight:700}
+.tl{display:grid;gap:9px;background:#f8faff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+.tl-row{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:10px;min-width:0}
+.tl-row>b{font-size:14px;font-weight:900;color:var(--deep);line-height:1.3}
+.tl-row>b small{display:block;font-size:11px;color:var(--mut);font-weight:800}
+.tl-track{position:relative;height:30px;min-width:0}
+.tl-track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #b9cdf7}
+.tl-bar{position:absolute;top:50%;height:12px;margin-top:-6px;border-radius:999px;background:var(--blue)}
+.tl-bar.y{background:var(--gold)}
+.tl-bar.thin{height:6px;margin-top:-3px}
+.tl-bar.up{height:8px;margin-top:-10px}.tl-bar.dn{height:8px;margin-top:2px}
+.tl-dot{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--yellow);border:3px solid var(--navy)}
+.tl-sign{position:absolute;top:50%;transform:translateY(-50%);background:var(--navy);color:#fff;border-radius:8px;padding:1px 10px;font-size:12.5px;font-weight:900;line-height:1.7}
+.tl-cap{position:absolute;top:50%;transform:translateY(-50%);background:#f8faff;padding:0 6px;font-size:11px;font-weight:800;color:var(--mut);white-space:nowrap}
+.tip-table td:first-child{color:var(--deep);font-weight:900}
+.ex{display:grid;gap:7px}
+.ex div{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0}
+.ex i{flex:0 0 24px;width:24px;height:24px;border-radius:50%;font-style:normal;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;background:#dcfce7;color:#166534}
+.ex .ng i{background:#fee2e2;color:#991b1b}
+.ex p{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+.ex p span{display:block;font-size:12.5px;color:var(--mut);font-weight:700}
+.flow{display:grid;gap:8px;counter-reset:f}
+.flow div{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.7;min-width:0}
+.flow div::before{counter-increment:f;content:counter(f);flex:0 0 26px;height:26px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.flow div p{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.tip .quiz .tap{white-space:nowrap}
+.tip-foot{font-size:12px;color:var(--mut);font-weight:700;margin-top:14px}
+.memo-row{display:flex;gap:10px;align-items:flex-start;padding:11px 2px;border-top:1px solid #e6edff;min-width:0}
+.memo-row:first-of-type{border-top:0}
+.memo-row .note-main{flex:1 1 auto}
+.memo-row .del{flex:0 0 auto;border:2px solid var(--line);background:#fff;color:var(--mut);border-radius:999px;font-weight:800;font-size:12px;padding:4px 10px}
+.field{display:block;font-weight:900;font-size:13px;color:var(--deep);margin-top:12px}
+textarea.txt{min-height:84px;resize:vertical;line-height:1.6}
 .tabbar{display:none}
 @media(max-width:860px){
 :root{--gutter:30px}
@@ -232,7 +289,12 @@ main{padding:0 12px calc(100px + env(safe-area-inset-bottom))}
 table{font-size:12px}
 th,td{padding:8px 6px}
 .note-date{flex-basis:44px}
-.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:2px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tiptop .btn{padding:11px 13px;font-size:13px}
+.tip-head{padding:14px}
+.tip-body{padding:0 14px 16px}
+.tl-row{grid-template-columns:70px minmax(0,1fr);gap:8px}
+.tl-row>b{font-size:13px}
+.tabbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:2px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabbar .tab{min-width:0;border:0;background:none;color:#7d8bb0;height:52px;margin:0 3px;border-radius:16px;display:flex;align-items:center;justify-content:center;transition:background .18s,color .18s}
 .tabbar .tab .ico{width:30px;height:30px;transition:transform .18s}
 .tabbar .tab.on{color:var(--blue);background:#eaf0ff}
@@ -255,6 +317,7 @@ th,td{padding:8px 6px}
 <button class="navbtn" data-tab="students"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 2.9 20.6 6.2 12 9.5 3.4 6.2Z"/><path d="M19.4 6.7v4.1"/><circle cx="19.4" cy="11.6" r=".6" fill="currentColor"/><path d="M8.3 8.3v1.1a3.7 3.7 0 0 0 7.4 0V8.3"/><path d="M5.4 21.2c0-3.6 2.9-5.6 6.6-5.6s6.6 2 6.6 5.6"/></svg> 生徒カルテ</button>
 <button class="navbtn" data-tab="notes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.2" width="12.6" height="17.6" rx="2"/><path d="M3.4 7.4h3.4M3.4 12h3.4M3.4 16.6h3.4M9.4 7.8h5.2M9.4 11.2h3.6"/><path class="a" d="M19.3 9.6a1.4 1.4 0 0 1 2 2l-7.4 7.4-3 .9.9-3Z"/><path d="M17.8 11.1l2 2"/></svg> ノートと教材</button>
 <button class="navbtn" data-tab="growth"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 3.8v16.6h16.8"/><path d="M6.8 16.2l4-4.6 3.2 2.6 5.2-6.4"/><circle class="a" cx="19.2" cy="7.8" r="2"/></svg> 成長と集計</button>
+<button class="navbtn" data-tab="tips"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 2.8a6.4 6.4 0 0 0-3.9 11.5c.8.6 1.3 1.5 1.3 2.5v.6h5.2v-.6c0-1 .5-1.9 1.3-2.5A6.4 6.4 0 0 0 12 2.8Z"/><path d="M9.6 20.2h4.8M10.4 22.4h3.2"/><path d="M12 7.2v3.6M10.2 9h3.6"/></svg> 教え方チップス</button>
 <button class="startbtn" data-start><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> レッスン開始</button>
 <div class="sp"></div>
 <p class="sample-note">公開ページの名前と数字は仮名・見本データ。実名入りの本体はmini限定。</p>
@@ -378,6 +441,22 @@ th,td{padding:8px 6px}
 <p>実名入りの本体はmini限定のじゅぎょうログ側に置き、この公開ページは仮名・見本だけで形を決める。土台の統計は <a href="https://lessons.animesenseijp.com/">今のダッシュボード</a> と同じ考え方。</p>
 </div>
 </section>
+
+<!-- 05 教え方チップス -->
+<section class="screen" id="screen-tips">
+<div class="alert"><b>教え方チップス</b>：授業で詰まった文法の、通じる説明の型。出たら1枚ずつ足す。</div>
+<div class="tiptop">
+<div class="searchbox"><input id="tipQ" type="search" placeholder="文法・言葉で探す（例：ながら）" aria-label="チップスを検索"></div>
+<button class="btn" type="button" id="tipAdd">＋ メモ</button>
+</div>
+<div class="filters" id="tipFilters"></div>
+<div id="tipList"></div>
+<div class="panel" id="memoPanel">
+<h3>清書待ちメモ</h3>
+<p class="sub">授業中に詰まったら「＋ メモ」で一言だけ残す（この端末に保存）。あとで清書してチップスに1枚足す。</p>
+<div id="memoList"></div>
+</div>
+</section>
 </div></main></div>
 
 <nav class="tabbar" aria-label="画面切り替え">
@@ -386,6 +465,7 @@ th,td{padding:8px 6px}
 <button class="plus" data-start aria-label="レッスン開始" title="レッスン開始"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <button class="tab" data-tab="notes" aria-label="ノートと教材" title="ノートと教材"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.2" width="12.6" height="17.6" rx="2"/><path d="M3.4 7.4h3.4M3.4 12h3.4M3.4 16.6h3.4M9.4 7.8h5.2M9.4 11.2h3.6"/><path class="a" d="M19.3 9.6a1.4 1.4 0 0 1 2 2l-7.4 7.4-3 .9.9-3Z"/><path d="M17.8 11.1l2 2"/></svg></button>
 <button class="tab" data-tab="growth" aria-label="成長と集計" title="成長と集計"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 3.8v16.6h16.8"/><path d="M6.8 16.2l4-4.6 3.2 2.6 5.2-6.4"/><circle class="a" cx="19.2" cy="7.8" r="2"/></svg></button>
+<button class="tab" data-tab="tips" aria-label="教え方チップス" title="教え方チップス"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 2.8a6.4 6.4 0 0 0-3.9 11.5c.8.6 1.3 1.5 1.3 2.5v.6h5.2v-.6c0-1 .5-1.9 1.3-2.5A6.4 6.4 0 0 0 12 2.8Z"/><path d="M9.6 20.2h4.8M10.4 22.4h3.2"/><path d="M12 7.2v3.6M10.2 9h3.6"/></svg></button>
 </nav>
 <div class="sheet" id="sheet"><div class="spanel" id="spanel" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
@@ -455,7 +535,7 @@ STUDENTS.forEach(s=>{
 const evLabel=e=>e.src+"・"+KINDS[e.kind]+" "+e.dur+"分";
 
 /* ===== タブ切り替え（PCサイドバー／スマホ下固定タブ共通） ===== */
-const TABS=["calendar","students","notes","growth"];
+const TABS=["calendar","students","notes","growth","tips"];
 function switchTab(name){
   if(!TABS.includes(name))name="calendar";
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id==="screen-"+name));
@@ -679,6 +759,115 @@ $("workTiles").innerHTML=WORKS.map(w=>`<div class="tile"><b>${w[0]}</b><span>好
   STUDENTS.forEach(s=>add(s.goal.replace(/ N\d/,""),1,s.count));
   $("aggRows").innerHTML=Object.entries(grp).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}人</td><td>${v.l}件</td></tr>`).join("");
 })();
+
+/* ===== 教え方チップス =====
+   追記のしかた：TIPS の先頭に1件足すだけ（新しい順に並ぶ）。
+   使える項目：date / from（どの授業で出たか・公開ページは仮名）/ level / cat / title / q（聞かれたこと）/ one（ひとことで）
+   diagram（図の行）/ table / explain（説明の型）/ examples（[○or×, 日本語, 英語]）/ pitfalls / flow（授業での出し方）/ quiz（[問, 答]） */
+const TIPS=[
+{id:"chu-aida-nagara",date:"2026-12-15",from:"12/15 の授業で質問（中級）",level:"N4〜N3",cat:"文法の使い分け",
+ title:"〜中（ちゅう）／〜間（あいだ・あいだに）／〜ながら",
+ q:"「勉強中」「勉強している間」「勉強しながら」は何が違う？",
+ one:"<b>中</b>＝今その最中という<b>ラベル</b>（名詞にくっつく）。<b>間</b>＝その<b>時間ずっと</b>、<b>間に</b>＝その時間の<b>どこか1回</b>。<b>ながら</b>＝<b>同じ人</b>が2つの動作を<b>同時に</b>。",
+ diagram:[
+  ["〜中","最中の札",`<span class="tl-sign" style="left:6%">会議中</span><span class="tl-cap" style="left:46%">ドアの札</span>`],
+  ["〜間","ずっと",`<span class="tl-bar" style="left:6%;width:88%"></span>`],
+  ["〜間に","どこか1回",`<span class="tl-bar thin" style="left:6%;width:88%"></span><span class="tl-dot" style="left:58%"></span>`],
+  ["〜ながら","同じ人・同時",`<span class="tl-bar up" style="left:6%;width:88%"></span><span class="tl-bar y dn" style="left:6%;width:88%"></span>`]
+ ],
+ table:{head:["形","つなぎ方","意味","人"],rows:[
+  ["〜中","名詞＋中（会議中・電話中・工事中）","今その最中（状態のラベル）","—"],
+  ["〜間","Vている／Nの＋間","その時間のあいだ、ずっと","別の人でもいい"],
+  ["〜間に","Vている／Nの＋間に","その時間のうちに、1回起きる・済ませる","別の人でもいい"],
+  ["〜ながら","Vます形（ます取る）＋ながら","2つの動作を同時に（後ろがメイン）","同じ人だけ"]
+ ]},
+ explain:[
+  ["中は「札」。ドアに掛ける「会議中」「営業中」の札のイメージで、名詞にしかつかない。","中 = a status sign: 'in a meeting', 'open now'. Attaches only to nouns."],
+  ["間は「線」、間には「線の上の点」。間なら後ろもずっと続くこと、間になら1回で終わること。","間 = the whole line (the whole time). 間に = one point on that line (at some point while…)."],
+  ["ながらは「同じ人が2つ同時に」。メインの動作は後ろ。","ながら = one person doing two things at once. The main action comes last."]
+ ],
+ examples:[
+  ["○","授業中に寝てしまった。","I fell asleep during class.（授業の最中というラベル）"],
+  ["○","子どもが寝ている間、本を読んでいた。","I was reading the whole time the kids were asleep."],
+  ["○","子どもが寝ている間に、買い物に行った。","I went shopping while (at some point during) the kids were asleep."],
+  ["○","音楽を聞きながら勉強する。","I study while listening to music.（メインは勉強）"],
+  ["×","母が料理しながら、私はテレビを見た。","人が違うのでながらは×。→ 母が料理している間、私はテレビを見ていた。"],
+  ["×","子どもが寝ている間、買い物に行った。","1回の行動なので×。→ 寝ている間に、買い物に行った。"],
+  ["×","食べる中です。","中は名詞だけ。→ 食事中です。／今、食べています。"]
+ ],
+ pitfalls:[
+  "ながらを人が違う文で使う（一番多い）。人が違ったら間に切り替える。",
+  "間と間にの取り違え。後ろが「ずっと（〜ていた）」なら間、「1回（〜た）」なら間に。",
+  "読み方：〜中は「ちゅう」（会議中）と「じゅう」（一日中・世界中＝ずっと／全部）で意味が変わる。今週中に（ちゅう）＝今週のうちに。",
+  "上級でながら（も）＝「〜けれど」（残念ながら・知っていながら）が出てくる。今日の「同時」とは別物として分けて教える。"
+ ],
+ flow:[
+  "まず図だけ見せる：札（中）・線（間）・点（間に）・2本線（ながら）。",
+  "質問1「同じ人？2つ同時？」→ はい＝ながら。",
+  "質問2「人が違う／時間の背景？」→ 後ろがずっと＝間、1回＝間に。",
+  "質問3「名詞のラベル？」→ 会議中・授業中のように中。",
+  "下の確認クイズを2〜3問、口頭で答えてもらう。"
+ ],
+ quiz:[
+  ["電話（　）なので、あとでかけ直します。","中（電話中）— 今その最中のラベル"],
+  ["夏休みの（　）、ずっとアルバイトをしていた。","間 — 後ろが「ずっと」"],
+  ["夏休みの（　）、運転免許を取りたい。","間に — 期間のうちに1回済ませる（夏休み中に、もOK）"],
+  ["歩き（　）スマホを見るのは危ない。","ながら — 同じ人が同時に"],
+  ["弟が寝ている（　）、ケーキを全部食べた。","間に — 人が違う＋1回の行動"]
+ ]}
+];
+const TIP_ICON=`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 2.8a6.4 6.4 0 0 0-3.9 11.5c.8.6 1.3 1.5 1.3 2.5v.6h5.2v-.6c0-1 .5-1.9 1.3-2.5A6.4 6.4 0 0 0 12 2.8Z"/><path d="M9.6 20.2h4.8M10.4 22.4h3.2"/><path d="M12 7.2v3.6M10.2 9h3.6"/></svg>`;
+let tipCat="すべて";
+function tipHTML(t,open){
+  const sec=(h,b)=>b?`<h4>${h}</h4>${b}`:"";
+  return `<article class="tip${open?" open":""}" id="tip-${t.id}">
+<button type="button" class="tip-head" aria-expanded="${open}"><span class="tq">${TIP_ICON}</span><span class="tt"><b>${t.title}</b><span>${md(t.date)}・${esc(t.cat)}</span></span><span class="arr">›</span></button>
+<div class="tip-body">
+<div class="tip-chips"><span class="chip">${esc(t.from)}</span><span class="chip blue">${esc(t.level)}</span></div>
+${t.q?`<div class="tip-q"><small>聞かれたこと</small>${esc(t.q)}</div>`:""}
+${t.one?`<div class="tip-one">${t.one}</div>`:""}
+${sec("図で見せる",t.diagram&&`<div class="tl">${t.diagram.map(d=>`<div class="tl-row"><b>${d[0]}<small>${d[1]}</small></b><div class="tl-track">${d[2]}</div></div>`).join("")}</div>`)}
+${sec("違いの表",t.table&&`<div class="table-wrap tip-table"><table><thead><tr>${t.table.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${t.table.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`)}
+${sec("こう言うと通じる",t.explain&&`<ul>${t.explain.map(e=>`<li>${e[0]}<span class="en">${e[1]||""}</span></li>`).join("")}</ul>`)}
+${sec("例文（○と×）",t.examples&&`<div class="ex">${t.examples.map(e=>`<div class="${e[0]==="×"?"ng":""}"><i>${e[0]}</i><p>${e[1]}<span>${e[2]}</span></p></div>`).join("")}</div>`)}
+${sec("つまずきやすい所",t.pitfalls&&`<ul>${t.pitfalls.map(p=>`<li>${p}</li>`).join("")}</ul>`)}
+${sec("授業での出し方",t.flow&&`<div class="flow">${t.flow.map(f=>`<div><p>${f}</p></div>`).join("")}</div>`)}
+${sec("確認クイズ（タップで答え）",t.quiz&&t.quiz.map(q=>`<div class="quiz"><div class="kind">QUIZ</div>${q[0]} <span class="tap">タップ</span><div class="ans">${q[1]}</div></div>`).join(""))}
+<p class="tip-foot">追加日 ${t.date.replace(/-/g,"/")}</p>
+</div></article>`;
+}
+function renderTips(){
+  const cats=["すべて",...new Set(TIPS.map(t=>t.cat))];
+  $("tipFilters").innerHTML=cats.map(c=>`<button type="button" class="${c===tipCat?"on":""}">${esc(c)}</button>`).join("");
+  $("tipFilters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{tipCat=b.textContent;renderTips()}));
+  const q=$("tipQ").value.trim();
+  const rows=TIPS.filter(t=>(tipCat==="すべて"||t.cat===tipCat)&&(!q||JSON.stringify(t).includes(q)));
+  $("tipList").innerHTML=rows.map((t,i)=>tipHTML(t,i===0)).join("")||`<div class="empty">「${esc(q)}」のチップスはまだない。授業で出たら「＋ メモ」で残す。</div>`;
+  $("tipList").querySelectorAll(".tip-head").forEach(h=>h.addEventListener("click",()=>{const a=h.parentElement;a.classList.toggle("open");h.setAttribute("aria-expanded",a.classList.contains("open"))}));
+  $("tipList").querySelectorAll(".quiz").forEach(z=>z.addEventListener("click",()=>z.classList.toggle("show")));
+}
+$("tipQ").addEventListener("input",renderTips);
+/* 清書待ちメモ（この端末の localStorage） */
+const MEMO_KEY="jugyo-tips-memo";
+const loadMemo=()=>{try{return JSON.parse(localStorage.getItem(MEMO_KEY))||[]}catch(e){return[]}};
+function renderMemo(){
+  const m=loadMemo();
+  $("memoList").innerHTML=m.map((x,i)=>`<div class="memo-row"><div class="note-date">${esc(x.date)}</div><div class="note-main"><b>${esc(x.title)}</b><span>${esc(x.note||"")}</span></div><button type="button" class="del" data-i="${i}">清書済み</button></div>`).join("")||`<p class="count-line">いまは清書待ちなし。</p>`;
+  $("memoList").querySelectorAll(".del").forEach(b=>b.addEventListener("click",()=>{const a=loadMemo();a.splice(+b.dataset.i,1);localStorage.setItem(MEMO_KEY,JSON.stringify(a));renderMemo()}));
+}
+$("tipAdd").addEventListener("click",()=>{
+  openPanel(`<div class="khead"><div><h3>チップスのメモ</h3><p>授業中は一言でいい。あとで清書してチップスに足す</p></div></div>
+<label class="field" for="mT">聞かれた文法・言葉</label><input class="txt" id="mT" placeholder="例：〜ばかり と 〜だけ">
+<label class="field" for="mN">メモ（どう聞かれた／どう答えた）</label><textarea class="txt" id="mN" placeholder="例：『食べてばかり』の否定のニュアンスがうまく言えなかった"></textarea>
+<button class="btn wide" type="button" id="mSave">残す</button>`);
+  $("mT").focus();
+  $("mSave").addEventListener("click",()=>{
+    const t=$("mT").value.trim();if(!t){$("mT").focus();return}
+    const a=loadMemo();a.unshift({date:md(TODAY),title:t,note:$("mN").value.trim()});
+    localStorage.setItem(MEMO_KEY,JSON.stringify(a));closeSheet();renderMemo();toast("清書待ちメモに残した");
+  });
+});
+renderTips();renderMemo();
 
 /* ===== 初期表示（トップは週カレンダー。#students などにも対応） ===== */
 renderTodayAlert();renderDay();renderStudents();
