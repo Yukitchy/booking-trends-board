@@ -1,0 +1,511 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>だんどりー 次に足す機能5案（成功アプリの仕組みから）</title>
+<meta name="description" content="だんどりーに次に足す機能5案：販路のずれ見張り・返事の待ち時間タイマー・前日の準備リスト・変更とキャンセルを1か所で・空き枠の値付けヒント。本番は未変更。">
+<meta property="og:title" content="だんどりー 次に足す機能5案（成功アプリの仕組みから）">
+<meta property="og:description" content="Hostaway・Front・Todoist・Calendly・PriceLabsの定番の仕組みを、ツアーの仕事に合わせた5案。本番は未変更。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/dandori-features-next-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/dandori-features-next-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>段</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b;scroll-margin-top:34px}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert a{color:#2563eb;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.motif{margin-top:14px;background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:14px;padding:11px 15px;font-size:13.5px}
+.motif b{color:#0b2a7a}
+.motif a{color:#2563eb;font-weight:700}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+.nowgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:20px}
+.nowgrid figure{margin:0;min-width:0}
+.nowgrid figcaption{font-size:12.5px;color:#5b6b93;text-align:center;margin-top:8px;font-weight:700}
+.issues{margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:18px 22px}
+.issues ol{padding-left:22px;font-size:14.5px}.issues li{margin:5px 0}
+.issues li b{color:#0b2a7a}
+.issues .to{display:inline-block;background:#eaf0ff;color:#2563eb;font-size:11.5px;font-weight:900;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+
+/* ───── スマホ画面モック（だんどりー実物の色：生成り #ede6d6・白カード・墨 #1d1d1f・赤 #e60012・WhatsApp緑・Viator深緑・Airbnb赤）1u = 実機390px幅の1px */
+.phone{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:40px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.scr{position:relative;aspect-ratio:390/844;border-radius:31px;overflow:hidden;background:#ede6d6;container-type:inline-size;--u:calc(100cqw/390);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#1d1d1f;line-height:1.3;font-size:11px}
+.scr>*{font-size:calc(var(--u)*14)}
+.scr img{display:block}
+.scr .shot{width:100%;height:100%;object-fit:cover;object-position:top}
+.nowgrid .scr{background:#fff}
+.dh{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*64);background:#fbfaf7;border-bottom:1px solid #e3ded2;display:flex;align-items:center;padding:0 calc(var(--u)*14);gap:calc(var(--u)*10);z-index:9}
+.dh .lg{height:calc(var(--u)*22);width:auto}
+.dh .gap{flex:1}
+.ic{width:calc(var(--u)*36);height:calc(var(--u)*36);border-radius:50%;display:grid;place-items:center;color:#444}
+.ic svg{width:calc(var(--u)*21);height:calc(var(--u)*21)}
+.newb{background:#1d1d1f;color:#fff;border-radius:999px;font-weight:800;font-size:calc(var(--u)*14);padding:calc(var(--u)*9) calc(var(--u)*14);white-space:nowrap}
+.body{position:absolute;left:0;right:0;top:calc(var(--u)*64);bottom:0;padding:calc(var(--u)*12) calc(var(--u)*12) 0;overflow:hidden}
+.card{background:#fff;border-radius:calc(var(--u)*18);box-shadow:0 1px 0 #0000000d}
+.tabbar{position:absolute;left:calc(var(--u)*10);right:calc(var(--u)*10);bottom:calc(var(--u)*12);height:calc(var(--u)*62);background:#fff;border-radius:calc(var(--u)*32);box-shadow:0 calc(var(--u)*2) calc(var(--u)*10) #0002;display:flex;align-items:center;padding:0 calc(var(--u)*6);z-index:8}
+.tabbar span{flex:1;text-align:center;font-size:calc(var(--u)*10.5);font-weight:800;color:#555;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*6) 0;border-radius:calc(var(--u)*24)}
+.tabbar span svg{width:calc(var(--u)*19);height:calc(var(--u)*19)}
+.tabbar span.on{background:#1d1d1f;color:#fff}
+.tabbar span .bd{position:absolute;margin:calc(var(--u)*-4) 0 0 calc(var(--u)*18);background:#e60012;color:#fff;font-size:calc(var(--u)*9.5);border-radius:999px;padding:0 calc(var(--u)*5);line-height:1.5}
+.tabbar span{position:relative}
+.ch{flex:none;width:calc(var(--u)*34);height:calc(var(--u)*34);border-radius:calc(var(--u)*9);display:grid;place-items:center;color:#fff;font-weight:900;font-size:calc(var(--u)*15)}
+.ch.wa{background:#25d366}.ch.vi{background:#0b8a6a}.ch.ab{background:#ff385c}.ch.ml{background:#3367c4}
+.ch svg{width:62%;height:62%}
+.pill{display:inline-block;border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);padding:calc(var(--u)*2) calc(var(--u)*8);white-space:nowrap}
+.p-red{background:#e60012;color:#fff}.p-rs{background:#fde8e8;color:#c8102e}.p-gr{background:#e6f5ea;color:#1c7c3a}.p-be{background:#efe9db;color:#7a6a4a}.p-or{background:#fff1dc;color:#a65f00}
+.mut{color:#777}
+.ttl{font-weight:900;font-size:calc(var(--u)*15)}
+.sec{font-size:calc(var(--u)*12);font-weight:800;color:#7a6a4a;margin:calc(var(--u)*12) calc(var(--u)*4) calc(var(--u)*6);display:flex;justify-content:space-between}
+.sec b{color:#e60012}
+
+/* 共通追加 */
+.bk2{display:flex;align-items:center;gap:calc(var(--u)*8);padding:0 calc(var(--u)*14);height:calc(var(--u)*64);position:absolute;left:0;right:0;top:0;background:#fbfaf7;border-bottom:1px solid #e3ded2;z-index:9;font-weight:900;font-size:calc(var(--u)*16)}
+.bk2 .bkl{font-weight:800;color:#7a6a4a;font-size:calc(var(--u)*13)}
+.bk2 .gap{flex:1}
+.livep{display:inline-flex;align-items:center;gap:calc(var(--u)*5);background:#e60012;color:#fff;border-radius:999px;font-weight:800;font-size:calc(var(--u)*11);padding:calc(var(--u)*3) calc(var(--u)*9)}
+.livep i{width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+
+.still .scr *{animation:none!important}
+/* 共通の小部品 */
+.kk{font-size:calc(var(--u)*11);font-weight:800;color:#7a6a4a;margin-bottom:calc(var(--u)*6);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*6)}
+.em{font-style:normal;background:#fff1dc;color:#a65f00;border-radius:calc(var(--u)*4);padding:0 calc(var(--u)*2);font-weight:800}
+.bs{display:flex;gap:calc(var(--u)*8);margin-top:calc(var(--u)*9)}
+.bs span{flex:1;text-align:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*12);padding:calc(var(--u)*8) 0;background:#f1ece1}
+.bs span.pr{flex:1.6;background:#1d1d1f;color:#fff}
+.acts{position:absolute;left:calc(var(--u)*12);right:calc(var(--u)*12);bottom:calc(var(--u)*86);display:flex;gap:calc(var(--u)*8);z-index:7}
+.acts span{flex:1;height:calc(var(--u)*46);display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*13);background:#fff;box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) #0002}
+.acts span.pr{flex:1.3;background:#1d1d1f;color:#fff}
+.lst .r{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*9) calc(var(--u)*12);border-bottom:1px solid #f0ebe0}
+.lst .r:last-child{border-bottom:0}
+.lst .tx{flex:1;min-width:0}
+.lst b{display:block;font-size:calc(var(--u)*12.5)}
+.lst small{color:#777;font-size:calc(var(--u)*10.5)}
+.lst .d{width:calc(var(--u)*34);color:#7a6a4a;font-weight:800;font-size:calc(var(--u)*12);font-variant-numeric:tabular-nums;flex:none}
+.dot{flex:none;width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%}
+.d-gr{background:#1c7c3a}.d-or{background:#f5a623}.d-rd{background:#e60012}.d-be{background:#c9bfa8}
+/* N1 販路のずれ見張り */
+.n1 .bn{padding:calc(var(--u)*12) calc(var(--u)*14);border-left:calc(var(--u)*5) solid #e60012}
+.n1 .bn .big{display:flex;align-items:baseline;gap:calc(var(--u)*6);font-weight:900;font-size:calc(var(--u)*15)}
+.n1 .bn .big em{font-style:normal;color:#e60012;font-size:calc(var(--u)*26);line-height:1;font-variant-numeric:tabular-nums}
+.n1 .bn small{display:block;color:#777;font-size:calc(var(--u)*11);margin-top:calc(var(--u)*3)}
+.n1 .chs{display:flex;gap:calc(var(--u)*5);margin-top:calc(var(--u)*9);flex-wrap:wrap}
+.n1 .chs span{display:inline-flex;align-items:center;gap:calc(var(--u)*4);border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);padding:calc(var(--u)*3) calc(var(--u)*8);background:#e6f5ea;color:#1c7c3a;line-height:1.3}
+.n1 .chs span.no{background:#fff1dc;color:#a65f00}
+.n1 .lst .r{align-items:flex-start}
+.n1 .lst .d{padding-top:calc(var(--u)*1)}
+.n1 .lst .fx{display:block;margin-top:calc(var(--u)*4);font-size:calc(var(--u)*10.5);font-weight:800;color:#1d1d1f}
+.n1 .lst .fx::before{content:"→ ";color:#7a6a4a}
+.n1 .r.ng{animation:ng1 6s infinite}
+@keyframes ng1{0%,25%{background:#fff}35%,100%{background:#fdf1f1}}
+.n1 .ok1{margin-top:calc(var(--u)*8);padding:calc(var(--u)*9) calc(var(--u)*14);display:flex;align-items:center;gap:calc(var(--u)*8);font-size:calc(var(--u)*11.5);font-weight:800;color:#1c7c3a}
+
+/* N2 返事の待ち時間タイマー */
+.n2 .top{padding:calc(var(--u)*12) calc(var(--u)*14);border-left:calc(var(--u)*5) solid #f5a623}
+.n2 .who{display:flex;align-items:center;gap:calc(var(--u)*10);margin-top:calc(var(--u)*2)}
+.n2 .who .tx{flex:1;min-width:0}
+.n2 .who b{display:block;font-size:calc(var(--u)*14)}
+.n2 .who small{color:#777;font-size:calc(var(--u)*11)}
+.n2 .ago{font-weight:900;font-size:calc(var(--u)*20);font-variant-numeric:tabular-nums;line-height:1}
+.n2 .ago small{font-size:calc(var(--u)*11);font-weight:800;margin-left:calc(var(--u)*1)}
+.n2 .pb{margin-top:calc(var(--u)*10);height:calc(var(--u)*8);background:#efe9db;border-radius:99px;overflow:hidden}
+.n2 .pb i{display:block;height:100%;width:79%;background:linear-gradient(90deg,#1c7c3a,#f5a623 70%,#e60012);border-radius:99px;animation:pbg 6s infinite}
+@keyframes pbg{0%{width:70%}100%{width:82%}}
+.n2 .pbl{display:flex;justify-content:space-between;font-size:calc(var(--u)*10);color:#777;font-weight:700;margin-top:calc(var(--u)*3)}
+.n2 .lst .tm{flex:none;font-weight:900;font-size:calc(var(--u)*13);font-variant-numeric:tabular-nums;text-align:right;min-width:calc(var(--u)*42)}
+.n2 .lst .tm.or{color:#a65f00}.n2 .lst .tm.gy{color:#999}
+.n2 .lst .ch{width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:calc(var(--u)*8);font-size:calc(var(--u)*13)}
+.n2 .wk{margin-top:calc(var(--u)*8);padding:calc(var(--u)*10) calc(var(--u)*14);display:flex;gap:calc(var(--u)*10)}
+.n2 .wk div{flex:1;min-width:0;background:#fbfaf7;border-radius:calc(var(--u)*10);padding:calc(var(--u)*7) calc(var(--u)*9)}
+.n2 .wk small{display:block;color:#777;font-size:calc(var(--u)*10);font-weight:800}
+.n2 .wk b{font-size:calc(var(--u)*16);font-weight:900;font-variant-numeric:tabular-nums}
+
+/* N3 前日の準備リスト */
+.n3 .gh{padding:calc(var(--u)*11) calc(var(--u)*14)}
+.n3 .gh b{display:block;font-size:calc(var(--u)*14.5)}
+.n3 .gh small{color:#777;font-size:calc(var(--u)*11)}
+.n3 .prog{display:flex;align-items:center;gap:calc(var(--u)*8);margin-top:calc(var(--u)*8);font-size:calc(var(--u)*11);font-weight:800;color:#7a6a4a}
+.n3 .prog .tr{flex:1;height:calc(var(--u)*7);background:#efe9db;border-radius:99px;overflow:hidden}
+.n3 .prog .tr i{display:block;height:100%;width:57%;background:#1c7c3a;border-radius:99px}
+.n3 .cl{margin-top:calc(var(--u)*8);padding:calc(var(--u)*3) calc(var(--u)*12)}
+.n3 .ci{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*8) 0;border-bottom:1px solid #f0ebe0}
+.n3 .ci:last-child{border-bottom:0}
+.n3 .bx{flex:none;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:calc(var(--u)*6);border:calc(var(--u)*2) solid #c9bfa8;display:grid;place-items:center;color:#fff}
+.n3 .bx svg{width:72%;height:72%}
+.n3 .ci.dn .bx{background:#1c7c3a;border-color:#1c7c3a}
+.n3 .ci .tx{flex:1;min-width:0;font-size:calc(var(--u)*12);font-weight:700;line-height:1.3}
+.n3 .ci.dn .tx{color:#999;text-decoration:line-through}
+.n3 .src{flex:none;border-radius:999px;font-size:calc(var(--u)*9.5);font-weight:800;padding:calc(var(--u)*1) calc(var(--u)*7);background:#f1ece1;color:#7a6a4a;white-space:nowrap}
+.n3 .src.q{background:#eaf0ff;color:#2a4fae}.n3 .src.r{background:#fde8e8;color:#c8102e}
+.n3 .ci.tick .bx{animation:tick 6s infinite}
+@keyframes tick{0%,40%{background:#fff;border-color:#c9bfa8}50%,100%{background:#1c7c3a;border-color:#1c7c3a}}
+
+/* N4 変更・キャンセルを1か所で */
+.n4 .chg{padding:calc(var(--u)*12) calc(var(--u)*14)}
+.n4 .chg b.nm{display:block;font-size:calc(var(--u)*14.5)}
+.n4 .ft{display:flex;align-items:center;gap:calc(var(--u)*8);margin-top:calc(var(--u)*8)}
+.n4 .ft span{flex:1;text-align:center;border-radius:calc(var(--u)*10);padding:calc(var(--u)*7) 0 calc(var(--u)*5);font-weight:900;font-size:calc(var(--u)*13);font-variant-numeric:tabular-nums;line-height:1.25}
+.n4 .ft span small{display:block;font-size:calc(var(--u)*9.5);font-weight:800}
+.n4 .ft .fr{background:#f1ece1;color:#999;text-decoration:line-through}
+.n4 .ft .fr small{text-decoration:none}
+.n4 .ft .to{background:#e6f5ea;color:#1c7c3a}
+.n4 .ft i{flex:none;font-style:normal;font-weight:900;color:#7a6a4a}
+.n4 .fs{margin-top:calc(var(--u)*7);font-size:calc(var(--u)*10.5);color:#1c7c3a;font-weight:800}
+.n4 .sts{margin-top:calc(var(--u)*8);padding:calc(var(--u)*6) calc(var(--u)*14)}
+.n4 .st{display:flex;gap:calc(var(--u)*10);padding:calc(var(--u)*6) 0;position:relative;align-items:flex-start}
+.n4 .st::before{content:"";position:absolute;left:calc(var(--u)*11);top:calc(var(--u)*29);bottom:calc(var(--u)*-6);width:calc(var(--u)*2);background:#efe9db}
+.n4 .st:last-child::before{display:none}
+.n4 .st .n{flex:none;width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*11.5);background:#efe9db;color:#7a6a4a}
+.n4 .st.dn .n{background:#1c7c3a;color:#fff}
+.n4 .st.nx .n{background:#1d1d1f;color:#fff}
+.n4 .st .tx{flex:1;min-width:0;font-size:calc(var(--u)*12);font-weight:800;line-height:1.3;padding-top:calc(var(--u)*3)}
+.n4 .st .tx small{display:block;color:#777;font-size:calc(var(--u)*10);font-weight:700}
+.n4 .st .pill{flex:none;margin-top:calc(var(--u)*3)}
+.n4 .st.nx{animation:nx4 6s infinite}
+@keyframes nx4{0%,30%{background:transparent}40%,100%{background:#fbfaf7}}
+
+/* N5 空き枠の値付けヒント */
+.n5 .seg{display:flex;background:#e3ded2;border-radius:999px;padding:calc(var(--u)*3);gap:calc(var(--u)*3)}
+.n5 .seg span{flex:1;text-align:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*11.5);padding:calc(var(--u)*5) 0;color:#555}
+.n5 .seg span.on{background:#fff;color:#1d1d1f}
+.n5 .top{margin-top:calc(var(--u)*8);padding:calc(var(--u)*12) calc(var(--u)*14);border-left:calc(var(--u)*5) solid #1c7c3a}
+.n5 .top b{display:block;font-size:calc(var(--u)*14)}
+.n5 .top small{display:block;color:#777;font-size:calc(var(--u)*11);margin-top:calc(var(--u)*2)}
+.n5 .sug{display:flex;align-items:center;justify-content:space-between;margin-top:calc(var(--u)*9);gap:calc(var(--u)*8)}
+.n5 .sug .big{font-size:calc(var(--u)*20);font-weight:900;color:#1c7c3a;font-variant-numeric:tabular-nums;line-height:1}
+.n5 .yr{display:flex;align-items:flex-end;gap:calc(var(--u)*3);height:calc(var(--u)*34)}
+.n5 .yr i{width:calc(var(--u)*9);background:#c9bfa8;border-radius:calc(var(--u)*2) calc(var(--u)*2) 0 0}
+.n5 .yr i.on{background:#1c7c3a}
+.n5 .lst .pill{font-size:calc(var(--u)*10)}
+.n5 .lst .d{width:calc(var(--u)*40)}
+.n5 .nt{margin-top:calc(var(--u)*8);padding:calc(var(--u)*9) calc(var(--u)*14);font-size:calc(var(--u)*11);color:#7a6a4a;font-weight:700;line-height:1.45}
+.n5 .top{animation:t5 6s infinite}
+@keyframes t5{0%,30%{border-left-color:#c9bfa8}40%,100%{border-left-color:#1c7c3a}}
+
+@media (prefers-reduced-motion:reduce){.scr *{animation:none!important}}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .nowgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 8px}
+ .nowgrid .phone{border-radius:18px;padding:4px}
+ .nowgrid .scr{border-radius:14px}
+ .nowgrid figcaption{font-size:11px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 12%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-ppl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.4 3 5.2"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="i-srch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H10l-4 4v-4H4z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.2c.3 2.6 2.6 5 5.3 5.6l1.2-1.3-1.8-1-.8.7c-1-.5-2-1.5-2.4-2.4l.7-.8-1-1.8z" fill="#fff" stroke="none"/></symbol>
+<symbol id="i-yen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8M12 12v8M7 13h10M7 17h10"/></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A4 4 0 0 1 17 15H7z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="currentColor"/><circle cx="15" cy="14" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol></svg><div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 販路のずれ見張り</a><a href="#p2">2 返事の待ち時間タイマー</a><a href="#p3">3 前日の準備リスト</a><a href="#p4">4 変更・キャンセルを1か所で</a><a href="#p5">5 空き枠の値付けヒント</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/dandori-features-more-5/">実装中のさらに足す機能5案 ↗</a>
+<a href="https://yukitchy.github.io/booking-trends-board/dandori-features-plus-5/">採用済みの追加機能5案 ↗</a>
+</aside>
+<main><div class="col">
+<h1>だんどりー<span class="hl">次に足す機能</span>5案</h1>
+<p class="lead">新機能5案・追加の機能5案は全部採用、さらに足す機能5案は1・3・4・5（しおりページ・ツアー後の3通・行程と定休日・レシートで経費）を実装に回した。その次の候補を5つ。今度は<b>販路とカレンダーのずれ・返事の遅れ・前日の準備・日程変更</b>のように、<b>抜けると事故になる所を先に拾う</b>ものを中心にした。見た目は採用済みの改善案のまま。</p>
+<div class="alert"><b>前提。</b>本番のだんどりーは変えていない。モックのゲスト名・金額・店名・件数はすべて見本（仮名・架空）。inspicado は規約で画面画像の転載ができないので、各案に参考にした部品の inspicado ページへのリンクだけを付けた（例 https://inspicado.com/elements/stepper ）。<b>ゲストへの送信・販路の枠や料金の操作・カレンダーへの書き込みは、どの案でもユウキが押してから</b>。採用済みの案（返信テンプレ・おまかせ下書き・枠まとめて閉じる・しおりページなど）の上に乗る形にする。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">手間が減る＝毎週の作業時間と「抜け」がどれだけ減るか。作りやすさ＝今のだんどりー（採用・実装中の案込み）からの手間の軽さ。出番＝どれだけ頻繁に使うか。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:22%"><col style="width:38%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"></colgroup>
+<tr><th>案</th><th>何ができるようになるか（参考アプリ）</th><th>手間が減る</th><th>作りやすさ</th><th>出番</th><th>総合</th></tr>
+<tr><td>1 販路のずれ見張り<span class=rec>推し</span></td><td>Viator・GYG・Airbnb の予約と枠、カレンダー、前後1時間のバッファを毎朝突き合わせ、カレンダーにない予約・閉じ忘れの枠・バッファ抜けだけを赤く出す（Hostaway・Guesty のチャネル管理、Google カレンダーの重なり表示）</td><td>88</td><td>64</td><td>86</td><td><b>79</b></td></tr><tr><td>2 返事の待ち時間タイマー</td><td>WhatsApp・メール・Viator・Airbnb・GYG で相手が最後に話したスレッドを、待たせている時間の長い順に並べ、販路の目安に近づくと橙・赤（Front・Zendesk の返答期限、Airbnb の応答率）</td><td>64</td><td>86</td><td>82</td><td><b>77</b></td></tr><tr><td>3 前日の準備リスト</td><td>いつもの持ち物に、予約・アンケート・行程から足す項目（店に予約の確認・アレルギーを伝える・チケット購入・子ども連れ）を合わせ、前日18時に「やること」へ（Todoist のテンプレート・Airbnb のホスト向けチェックリスト）</td><td>74</td><td>84</td><td>70</td><td><b>76</b></td></tr><tr><td>4 変更・キャンセルを1か所で</td><td>変更・キャンセルの依頼から、カレンダー（消さずに書き換え）・販路の予約・枠の開け閉め・バッファ・しおり・請求書・返事を手順で並べ、最後に突き合わせ（Calendly の日程変更・OpenTable の予約変更）</td><td>82</td><td>62</td><td>66</td><td><b>70</b></td></tr><tr><td>5 空き枠の値付けヒント</td><td>先の1か月の空き枠ごとに、去年の同じ時期の埋まり方・今の予約の入り方・曜日・年末年始の山から、値段の上げ下げの目安と理由を1行で（PriceLabs・Airbnb のスマートプライシング）</td><td>66</td><td>56</td><td>58</td><td><b>60</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア">
+<div class="sb"><span>1 ずれ見張り</span><span class="tr"><i style="width:79%"></i></span><span class="v">79</span></div><div class="sb"><span>2 返事タイマー</span><span class="tr"><i style="width:77%"></i></span><span class="v">77</span></div><div class="sb"><span>3 前日の準備</span><span class="tr"><i style="width:76%"></i></span><span class="v">76</span></div><div class="sb"><span>4 変更・キャンセル</span><span class="tr"><i style="width:70%"></i></span><span class="v">70</span></div><div class="sb"><span>5 値付けヒント</span><span class="tr"><i style="width:60%"></i></span><span class="v">60</span></div>
+</div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>販路のずれ見張り<span class="rec">推し</span></h3><p class="tag">販路の予約・枠とカレンダーを毎朝突き合わせ、ずれだけ赤く出す</p></div></div>
+<div class="motif"><b>参考にした型：</b>Hostaway・Guesty のチャネル管理（販路をまたいだ二重予約を防ぐ）、Google カレンダーの予定の重なり表示、Calendly の空き判定。inspicado の部品では <a href="https://inspicado.com/elements/banner" target="_blank" rel="noopener">Banner</a>・<a href="https://inspicado.com/elements/status-dot" target="_blank" rel="noopener">Status Dot</a>・<a href="https://inspicado.com/elements/stacked-list" target="_blank" rel="noopener">Stacked List</a>・<a href="https://inspicado.com/elements/badge" target="_blank" rel="noopener">Badge</a>。</div>
+<div class="mock">
+<div class="phone"><div class="scr n1">
+<div class="bk2"><span class="bkl">‹</span>ずれ見張り<span class="gap"></span><span class="pill p-be">今朝 7:00</span></div>
+<div class="body">
+<div class="card bn"><div class="big"><em>3</em>件ずれている</div><small>先の4週間・ツアー9件とレッスン14件を突き合わせ</small>
+<div class="chs"><span>Viator ✓</span><span>GYG ✓</span><span>Airbnb ✓</span><span>カレンダー ✓</span></div></div>
+<div class="sec">直すもの<b>3</b></div>
+<div class="card lst">
+<div class="r ng"><span class="d">1/6</span><div class="tx"><b>Leo さん · Viator 10:00</b><small>予約はあるのに、カレンダーに予定がない</small><span class="fx">カレンダーに足す下書き</span></div><span class="pill p-red">予定なし</span></div>
+<div class="r"><span class="d">1/9</span><div class="tx"><b>GYG 13:00 の枠</b><small>同じ時間に Emma &amp; Lucas のツアー</small><span class="fx">枠まとめて閉じるを開く</span></div><span class="pill p-rs">閉じ忘れ</span></div>
+<div class="r"><span class="d">1/11</span><div class="tx"><b>Ben さん一家 11:00</b><small>前の予定との間が30分しかない</small><span class="fx">バッファを足す下書き</span></div><span class="pill p-or">バッファ</span></div>
+</div>
+<div class="card ok1"><span class="dot d-gr"></span>ほかの20件は全部一致</div>
+<div class="sec">この1週間<b></b></div>
+<div class="card lst">
+<div class="r"><span class="d">12/14</span><div class="tx"><b>閉じ忘れの枠 1件</b><small>ユウキが閉じた · 翌朝の照合で一致</small></div><span class="pill p-gr">直した</span></div>
+<div class="r"><span class="d">12/12</span><div class="tx"><b>Airbnb を読めなかった</b><small>確認画面で止まった · 一致とは言わない</small></div><span class="pill p-be">読めず</span></div>
+</div>
+</div>
+<div class="acts"><span>あとで</span><span class="pr">1件目を直す</span></div>
+<div class="tabbar"><span class="on"><svg><use href="#i-cal"/></svg>ツアー予定</span><span><svg><use href="#i-ppl"/></svg>ゲスト</span><span><svg><use href="#i-img"/></svg>アルバム</span><span><svg><use href="#i-doc"/></svg>請求書</span><span><svg><use href="#i-star"/></svg>レビュー</span></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>毎朝と予約が入った時に、Viator・GYG・Airbnb の予約と枠、だんどりーのカレンダー、前後1時間のバッファを突き合わせる（読むだけ）</span></div><div><i>2</i><span>ずれだけを一番上に：カレンダーにない予約／同じ時間にツアーがあるのに開いたままの枠／バッファ抜け／レッスンの予定が消えた</span></div><div><i>3</i><span>ずれごとに直し方を1つ出す（「枠まとめて閉じる」を開く・カレンダーに足す下書き）。直すのはユウキが押してから</span></div><div><i>4</i><span>何もずれていなければ「全部一致 7:00」の緑1行だけ。読めなかった販路は「読めなかった」と出し、一致とは言わない</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>二重予約・閉じ忘れの枠・バッファ抜けを、ゲストが来る前に見つけられる</li><li>レッスンの予定が消えた・ツアーがカレンダーにない、という気づき遅れ（前に起きた事故）を毎朝つぶせる</li><li>採用済みの「枠まとめて閉じる」「空いてる日シェア」がずれのない土台の上で動く</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>販路の枠の読み取りは今の専用Chromeの取得の仕組みに乗る。CAPTCHA で読めない日がある</li><li>読むだけで勝手に直さない（枠の操作・カレンダーへの書き込みはユウキが押してから）</li><li>5案の中では作るのがやや重い（販路ごとの読み取りをそろえる）</li></ul></div>
+</div>
+<div class="meter">手間が減る<div class="bar"><i style="width:88%"></i></div>作りやすさ<div class="bar"><i style="width:64%"></i></div>出番<div class="bar"><i style="width:86%"></i></div></div>
+<button class="pick" data-pick="だんどりーの次に足す機能は 1 販路のずれ見張り で進めて">1 これにする</button>
+</section>
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>返事の待ち時間タイマー</h3><p class="tag">まだ返していない問い合わせを、待たせている時間と販路の目安つきで並べる</p></div></div>
+<div class="motif"><b>参考にした型：</b>Front・Zendesk の返答期限（SLA）、Airbnb ホストの応答率と応答時間、Intercom の待ち時間表示。inspicado の部品では <a href="https://inspicado.com/elements/progress-indicator" target="_blank" rel="noopener">Progress Indicator</a>・<a href="https://inspicado.com/elements/stacked-list" target="_blank" rel="noopener">Stacked List</a>・<a href="https://inspicado.com/elements/badge" target="_blank" rel="noopener">Badge</a>・<a href="https://inspicado.com/elements/status-dot" target="_blank" rel="noopener">Status Dot</a>。</div>
+<div class="mock">
+<div class="phone"><div class="scr n2">
+<div class="dh"><img class="lg" src="img/brand-logo-final.png" alt="Dandori"><span class="gap"></span><span class="newb">＋ 新規</span></div>
+<div class="body">
+<div class="card top"><div class="kk">いちばん待たせている<span class="pill p-or">あと5時間</span></div>
+<div class="who"><span class="ch ab">A</span><div class="tx"><b>Hana さん</b><small>Airbnb · 2/3 の空きを聞いている</small></div><span class="ago">19<small>時間</small></span></div>
+<div class="pb"><i></i></div><div class="pbl"><span>問い合わせ</span><span>Airbnb の目安 24時間</span></div>
+<div class="bs"><span>返事不要</span><span class="pr">おまかせ下書き</span></div></div>
+<div class="sec">返事まだ<b>5</b></div>
+<div class="card lst">
+<div class="r"><span class="ch vi">V</span><div class="tx"><b>Leo さん</b><small>Viator · 集合場所の質問</small></div><span class="tm or">6時間</span></div>
+<div class="r"><span class="ch wa"><svg><use href="#i-wa"/></svg></span><div class="tx"><b>Mia さん</b><small>WhatsApp · 写真のお礼</small></div><span class="tm">2時間</span></div>
+<div class="r"><span class="ch ml"><svg><use href="#i-mail"/></svg></span><div class="tx"><b>Sara Kim さん</b><small>メール · 日程変更の相談</small></div><span class="tm">45分</span></div>
+<div class="r"><span class="ch ml"><svg><use href="#i-mail"/></svg></span><div class="tx"><b>Noah さん</b><small>メール · 「ありがとう！」だけ</small></div><span class="tm gy">返事不要？</span></div>
+</div>
+<div class="card wk"><div><small>今週の返事の速さ</small><b>3.2時間</b></div><div><small>24時間を超えた</small><b>0件</b></div></div>
+</div>
+<div class="tabbar"><span class="on"><svg><use href="#i-cal"/></svg>ツアー予定</span><span><svg><use href="#i-ppl"/></svg>ゲスト</span><span><svg><use href="#i-img"/></svg>アルバム</span><span><svg><use href="#i-doc"/></svg>請求書</span><span><svg><use href="#i-star"/></svg>レビュー</span></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>WhatsApp・メール・Viator・Airbnb・GYG で、相手が最後に話してこちらがまだ返していないスレッドを集める（今ある受信データだけ）</span></div><div><i>2</i><span>待たせている時間の長い順。販路ごとの目安（Airbnb は24時間など）に近づくと橙、超えると赤</span></div><div><i>3</i><span>押すと採用済みの「おまかせ下書き」が開く。「ありがとう」だけの物は「返事不要」で1回で外す</span></div><div><i>4</i><span>週の返事の速さ（真ん中の値・24時間超えの件数）を「今月の数字」に足す</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>返し忘れ・後回しにした問い合わせが一目で分かる</li><li>Airbnb・Viator の応答率（検索の順位に効く）を落とさない</li><li>新しい接続なしで、今ある受信データだけで作れる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>返さなくていい物まで並ぶので「返事不要」の印が要る</li><li>販路ごとの目安時間は公式の基準を確かめて初期値にする（ユウキ確認）</li><li>通知を増やすとうるさいので、出すのはだんどりーの中だけ</li></ul></div>
+</div>
+<div class="meter">手間が減る<div class="bar"><i style="width:64%"></i></div>作りやすさ<div class="bar"><i style="width:86%"></i></div>出番<div class="bar"><i style="width:82%"></i></div></div>
+<button class="pick" data-pick="だんどりーの次に足す機能は 2 返事の待ち時間タイマー で進めて">2 これにする</button>
+</section>
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>前日の準備リスト</h3><p class="tag">予約の中身から、ツアー前日にやることのチェックリストを自動で作る</p></div></div>
+<div class="motif"><b>参考にした型：</b>Todoist・Things のテンプレートつきリスト、Airbnb ホストのチェックリスト、Notion の繰り返しチェックリスト。inspicado の部品では <a href="https://inspicado.com/elements/checkbox" target="_blank" rel="noopener">Checkbox</a>・<a href="https://inspicado.com/elements/progress-indicator" target="_blank" rel="noopener">Progress Indicator</a>・<a href="https://inspicado.com/elements/chip" target="_blank" rel="noopener">Chip</a>・<a href="https://inspicado.com/elements/banner" target="_blank" rel="noopener">Banner</a>。</div>
+<div class="mock">
+<div class="phone"><div class="scr n3">
+<div class="bk2"><span class="bkl">‹</span>前日の準備<span class="gap"></span><span class="pill p-or">あした 11:00</span></div>
+<div class="body">
+<div class="card gh"><b>Ben さん一家 · 1/11（月）</b><small>秋葉原 4時間 · 大人2人と子ども2人</small>
+<div class="prog"><span class="tr"><i></i></span>4 / 7</div></div>
+<div class="card cl">
+<div class="ci dn"><span class="bx"><svg><use href="#i-check"/></svg></span><span class="tx">しおりを送った</span><span class="src">しおり</span></div>
+<div class="ci dn"><span class="bx"><svg><use href="#i-check"/></svg></span><span class="tx">集合場所と時間をもう一度送る</span><span class="src">いつもの</span></div>
+<div class="ci dn"><span class="bx"><svg><use href="#i-check"/></svg></span><span class="tx">天気の見張り：晴れ</span><span class="src">見張り</span></div>
+<div class="ci tick"><span class="bx"><svg><use href="#i-check"/></svg></span><span class="tx">洋食の店（見本）に予約の確認</span><span class="src r">行程</span></div>
+<div class="ci"><span class="bx"></span><span class="tx">甲殻類なしにできるか店に伝える</span><span class="src q">アンケート</span></div>
+<div class="ci"><span class="bx"></span><span class="tx">子ども用にガシャポンの小銭</span><span class="src q">アンケート</span></div>
+<div class="ci dn"><span class="bx"><svg><use href="#i-check"/></svg></span><span class="tx">モバイルバッテリーを充電</span><span class="src">いつもの</span></div>
+</div>
+</div>
+<div class="acts"><span>項目を足す</span><span class="pr">残り3つを見る</span></div>
+<div class="tabbar"><span class="on"><svg><use href="#i-cal"/></svg>ツアー予定</span><span><svg><use href="#i-ppl"/></svg>ゲスト</span><span><svg><use href="#i-img"/></svg>アルバム</span><span><svg><use href="#i-doc"/></svg>請求書</span><span><svg><use href="#i-star"/></svg>レビュー</span></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>ツアーの前日18時に、そのツアー用のチェックリストが「やること」に上がる</span></div><div><i>2</i><span>いつもの項目（充電・現金・Suica）に、予約の中身から足す項目（店に予約の確認・アレルギー・子ども連れ・誕生日・チケット購入）を合わせる</span></div><div><i>3</i><span>項目ごとに出どころ（アンケート・行程・しおり・いつもの）を小さく出す。押して済みに</span></div><div><i>4</i><span>残りがあれば当日の朝にもう一度出す。いつもの項目はユウキが編集できる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>店への伝え忘れ・チケットの買い忘れなど、当日に気づくと取り返せないミスを前日につぶせる</li><li>しおり・行程・アンケートの中身が、そのまま「やること」に変わる</li><li>今あるデータを並べるだけなので作りが軽い</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>項目が多すぎると読まなくなるので、7つ前後に絞る</li><li>店への電話や予約そのものはユウキがする（だんどりーはリストまで）</li><li>いつもの項目の初期値はユウキに決めてもらう</li></ul></div>
+</div>
+<div class="meter">手間が減る<div class="bar"><i style="width:74%"></i></div>作りやすさ<div class="bar"><i style="width:84%"></i></div>出番<div class="bar"><i style="width:70%"></i></div></div>
+<button class="pick" data-pick="だんどりーの次に足す機能は 3 前日の準備リスト で進めて">3 これにする</button>
+</section>
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>変更・キャンセルを1か所で</h3><p class="tag">日にちの変更・キャンセルが来たら、直す所を手順にして順に片付ける</p></div></div>
+<div class="motif"><b>参考にした型：</b>Calendly の日程変更、OpenTable の予約変更、Booking.com のパートナー向け変更処理。inspicado の部品では <a href="https://inspicado.com/elements/stepper" target="_blank" rel="noopener">Stepper</a>・<a href="https://inspicado.com/elements/checkbox" target="_blank" rel="noopener">Checkbox</a>・<a href="https://inspicado.com/elements/date-picker" target="_blank" rel="noopener">Date Picker</a>・<a href="https://inspicado.com/elements/dialog" target="_blank" rel="noopener">Dialog</a>。</div>
+<div class="mock">
+<div class="phone"><div class="scr n4">
+<div class="bk2"><span class="bkl">‹</span>日程の変更<span class="gap"></span><span class="pill p-or">3 / 6</span></div>
+<div class="body">
+<div class="card chg"><div class="kk">WhatsApp で依頼 · 10:42<span class="ch wa" style="width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:calc(var(--u)*6)"><svg><use href="#i-wa"/></svg></span></div><b class="nm">Sara Kim さん · 2名</b>
+<div class="ft"><span class="fr">1/15（金）<small>11:00–15:00</small></span><i>→</i><span class="to">1/17（日）<small>13:00–17:00</small></span></div>
+<div class="fs">✓ 1/17 13:00 は空いている（前後1時間も空き）</div></div>
+<div class="card sts">
+<div class="st dn"><span class="n">✓</span><span class="tx">カレンダーの予定を書き換え<small>消さずに日時だけ直す</small></span></div>
+<div class="st dn"><span class="n">✓</span><span class="tx">前後のバッファを付け直す</span></div>
+<div class="st dn"><span class="n">✓</span><span class="tx">Viator の予約を変更<small>Viator の画面でユウキが · 済みを押した</small></span></div>
+<div class="st nx"><span class="n">4</span><span class="tx">1/15 の枠を開け、1/17 の枠を閉じる<small>枠まとめて閉じるへ</small></span><span class="pill p-be">次</span></div>
+<div class="st"><span class="n">5</span><span class="tx">しおりと請求書の日付</span></div>
+<div class="st"><span class="n">6</span><span class="tx">返事を下書き</span></div>
+</div>
+</div>
+<div class="acts"><span>あとで</span><span class="pr">4 を開く</span></div>
+<div class="tabbar"><span class="on"><svg><use href="#i-cal"/></svg>ツアー予定</span><span><svg><use href="#i-ppl"/></svg>ゲスト</span><span><svg><use href="#i-img"/></svg>アルバム</span><span><svg><use href="#i-doc"/></svg>請求書</span><span><svg><use href="#i-star"/></svg>レビュー</span></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>変更・キャンセルの依頼を開いて「変更を始める」。新しい日時が空いているかを、バッファ込みで先に確かめる</span></div><div><i>2</i><span>直す所を手順で並べる：カレンダー（消さずに書き換え）・販路の予約・枠の開け閉め・バッファ・しおり・請求書・返事</span></div><div><i>3</i><span>だんどりーの中で直せる物は押して直す。販路の画面でしか直せない物は「ユウキが販路で」と書いて、済みを押すだけ</span></div><div><i>4</i><span>最後に全部そろったかを突き合わせ（1のずれ見張りと同じ照合）、翌朝もう一度確かめる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>変更のたびに起きる「どこか1か所の直し忘れ」がなくなる</li><li>予定は消さずに書き換える決まりを仕組みで守れる（レッスンの予定が消えた事故の再発防止）</li><li>キャンセル料・返金の判断材料（規約・何日前か）を同じ画面に並べられる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>販路の予約変更そのものは各販路の画面でしかできない物が多い</li><li>返金・キャンセル料を決めるのはユウキ。だんどりーは規約と日数を並べるまで</li><li>出番は月に数回なので、作る手間の割に使う回数は少ない</li></ul></div>
+</div>
+<div class="meter">手間が減る<div class="bar"><i style="width:82%"></i></div>作りやすさ<div class="bar"><i style="width:62%"></i></div>出番<div class="bar"><i style="width:66%"></i></div></div>
+<button class="pick" data-pick="だんどりーの次に足す機能は 4 変更・キャンセルを1か所で で進めて">4 これにする</button>
+</section>
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>空き枠の値付けヒント</h3><p class="tag">先の空き枠に、去年の埋まり方から「このまま・下げてもいい・上げてもいい」を出す</p></div></div>
+<div class="motif"><b>参考にした型：</b>PriceLabs・Beyond（需要に合わせた料金）、Airbnb のスマートプライシング、Google フライトの「価格はいつもより高め」。inspicado の部品では <a href="https://inspicado.com/elements/segmented-control" target="_blank" rel="noopener">Segmented Control</a>・<a href="https://inspicado.com/elements/badge" target="_blank" rel="noopener">Badge</a>・<a href="https://inspicado.com/elements/slider" target="_blank" rel="noopener">Slider</a>・<a href="https://inspicado.com/elements/tooltip" target="_blank" rel="noopener">Tooltip</a>。</div>
+<div class="mock">
+<div class="phone"><div class="scr n5">
+<div class="bk2"><span class="bkl">‹</span>値付けヒント<span class="gap"></span><span class="pill p-be">見本の数字</span></div>
+<div class="body">
+<div class="seg"><span class="on">先の2週間</span><span>1か月</span><span>年末年始</span></div>
+<div class="card top"><div class="kk">12/27（日）10:00 · 4時間<span class="pill p-gr">上げてもいい</span></div><b>空き · 去年のこの日は2週間前に埋まった</b><small>年末の週は去年 9枠中 8枠が埋まった</small>
+<div class="sug"><span class="big">＋10%</span><span class="yr"><i style="height:40%"></i><i style="height:55%"></i><i style="height:70%"></i><i class="on" style="height:100%"></i><i style="height:85%"></i></span></div></div>
+<div class="sec">先の空き枠<b>5</b></div>
+<div class="card lst">
+<div class="r"><span class="d">12/22</span><div class="tx"><b>火 13:00</b><small>平日・去年も直前まで空き</small></div><span class="pill p-or">下げてもいい</span></div>
+<div class="r"><span class="d">12/29</span><div class="tx"><b>火 10:00</b><small>年末の週・問い合わせ3件</small></div><span class="pill p-gr">上げてもいい</span></div>
+<div class="r"><span class="d">1/5</span><div class="tx"><b>月 11:00</b><small>去年と同じ入り方</small></div><span class="pill p-be">このまま</span></div>
+<div class="r"><span class="d">1/8</span><div class="tx"><b>木 10:00</b><small>平日・まだ問い合わせなし</small></div><span class="pill p-be">このまま</span></div>
+</div>
+<div class="card nt">料金を変えるのは販路でユウキが。だんどりーは目安と理由を出すだけで、値段は書き換えない。</div>
+</div>
+<div class="acts"><span>あとで</span><span class="pr">メモに残す</span></div>
+<div class="tabbar"><span class="on"><svg><use href="#i-cal"/></svg>ツアー予定</span><span><svg><use href="#i-ppl"/></svg>ゲスト</span><span><svg><use href="#i-img"/></svg>アルバム</span><span><svg><use href="#i-doc"/></svg>請求書</span><span><svg><use href="#i-star"/></svg>レビュー</span></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>先の1か月の空き枠ごとに、去年の同じ時期の埋まり方・今の予約の入り方・曜日・年末年始などの山を見る</span></div><div><i>2</i><span>「このまま・下げてもいい・上げてもいい」と、幅（±10%など）と理由を1行で出す</span></div><div><i>3</i><span>押すと同じ曜日・季節の過去の成約と値段が出る。決めたらメモに残す</span></div><div><i>4</i><span>料金を実際に変えるのは販路でユウキが。だんどりーは料金を書き換えない</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>埋まらない平日・取り合いになる年末を、勘ではなく去年の数字で判断できる</li><li>採用済みの「見積もり→請求書」の料金表と同じ値段の土台を使える</li><li>「今月の数字」の売上の見込みとつながる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>過去の予約が少ないうちは当たりにくい（1年分そろうまでは弱い）</li><li>販路ごとの料金のルール（最低価格・割引の出し方）に合わせる必要がある</li><li>5案の中で作るのが一番重く、出番も少ない</li></ul></div>
+</div>
+<div class="meter">手間が減る<div class="bar"><i style="width:66%"></i></div>作りやすさ<div class="bar"><i style="width:56%"></i></div>出番<div class="bar"><i style="width:58%"></i></div></div>
+<button class="pick" data-pick="だんどりーの次に足す機能は 5 空き枠の値付けヒント で進めて">5 これにする</button>
+</section>
+
+<div class="final" id="final">
+<h2>推し案は1「販路のずれ見張り」。すぐ足せるのは2「返事の待ち時間タイマー」</h2>
+<p>推し案は1「販路のずれ見張り」。これまでの事故（レッスンの予定が消えた・ツアー前後のバッファが入っていなかった・枠の閉じ忘れ）は、どれも「販路・カレンダー・バッファのどこか1か所だけずれていた」もの。毎朝読むだけで突き合わせ、ずれだけを出せば、気づくのがゲストより先になる。採用済みの「枠まとめて閉じる」と4「変更・キャンセルを1か所で」の照合の土台にもなる。</p>
+<p>2「返事の待ち時間タイマー」は今ある受信データを並べるだけなので一番軽く、毎日使う。3「前日の準備リスト」も、実装中のしおりページ・行程と定休日の中身をそのまま使えるので軽い。2→1→3の順がおすすめ。5「空き枠の値付けヒント」は過去の予約が1年分そろってからでも遅くない。番号を選んでコピーして、チャットに貼ってやぁん。</p>
+</div>
+<footer>だんどりー 次に足す機能5案 ／ 2026-12-15 ／ モックのゲスト名・金額・店・件数はすべて見本。参考は inspicado のUI要素ライブラリ（画面画像は規約により転載していない）。本番のだんどりーは未変更</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ">
+<button type="button" data-plan="p1" class="on"><img src="img/thumb-1.jpg" alt=""><span>1ずれ見張り</span></button><button type="button" data-plan="p2"><img src="img/thumb-2.jpg" alt=""><span>2返事タイマー</span></button><button type="button" data-plan="p3"><img src="img/thumb-3.jpg" alt=""><span>3前日の準備</span></button><button type="button" data-plan="p4"><img src="img/thumb-4.jpg" alt=""><span>4変更・キャンセル</span></button><button type="button" data-plan="p5"><img src="img/thumb-5.jpg" alt=""><span>5値付けヒント</span></button>
+</nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
