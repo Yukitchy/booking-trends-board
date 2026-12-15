@@ -1322,7 +1322,7 @@ function renderTips(){
   $("tipFilters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{tipCat=b.textContent;renderTips()}));
   const q=$("tipQ").value.trim();
   const rows=TIPS.filter(t=>(tipCat==="すべて"||t.cat===tipCat)&&(!q||JSON.stringify(t).includes(q)));
-  $("tipList").innerHTML=rows.map((t,i)=>tipHTML(t,i===0)).join("")||`<div class="empty">「${esc(q)}」のチップスはまだない。授業で出たら「＋ メモ」で残す。</div>`;
+  $("tipList").innerHTML=rows.map(t=>tipHTML(t,false)).join("")||`<div class="empty">「${esc(q)}」のチップスはまだない。授業で出たら「＋ メモ」で残す。</div>`;
   $("tipList").querySelectorAll(".tip-head").forEach(h=>h.addEventListener("click",()=>{const a=h.parentElement;a.classList.toggle("open");h.setAttribute("aria-expanded",a.classList.contains("open"))}));
   $("tipList").querySelectorAll(".quiz").forEach(z=>z.addEventListener("click",()=>z.classList.toggle("show")));
   $("tipList").querySelectorAll("[data-sheet]").forEach(b=>b.addEventListener("click",()=>openSheetImage(b.dataset.sheet)));
