@@ -202,6 +202,10 @@
     .mcard .phw img{height:215px}
     .mcard .nophoto{height:215px}
   }
+  #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);z-index:999;max-width:min(92vw,520px);background:#2f2a24;color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;line-height:1.45;text-align:center;box-shadow:0 12px 32px -12px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  #toast.err{background:#b3381e}
+  @media (min-width:900px){#toast{bottom:28px}}
 </style>
 </head>
 <body>
@@ -213,6 +217,7 @@
   <span class="chip" id="restchip">あと 0 kcal</span>
 </header>
 
+<div id="toast" role="status" aria-live="polite"></div>
 <div class="view on" id="v-diary">
   <div class="hero">
     <div class="row"><span>摂取 <b id="h-in">0</b> / <span id="h-goal">2,100</span> kcal</span><span>消費 <b id="h-bn">0</b> kcal</span></div>
@@ -280,10 +285,59 @@ const seed={
 let db;
 try{ db=JSON.parse(localStorage.getItem(KEY))||seed; }catch(e){ db=seed; }
 if(!db.settings) db=seed;
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(db)); return true; }catch(e){ alert("⚠️ 保存できませんでした（端末の保存容量がいっぱいです）。写真が消える可能性があります。古い写真を外してください。"); return false; } }
-function shrink(url,cb){ const im=new Image(); im.onload=()=>{ const m=1280,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext("2d").drawImage(im,0,0,c.width,c.height); cb(c.toDataURL("image/jpeg",0.75)); }; im.onerror=()=>cb(url); im.src=url; }
-// 既存の巨大写真を縮小して保存し直す（容量回復）
-(function(){ let n=0; for(const dd of Object.values(db.days||{})) for(const s of Object.keys(dd.photos||{})){ const u=dd.photos[s]; if(typeof u==="string" && u.startsWith("data:") && u.length>500000){ n++; shrink(u,v=>{ dd.photos[s]=v; if(--n===0){ save(); render(); } }); } } })();
+let toastTimer=null;
+function toast(msg,err){ const el=document.getElementById("toast"); if(!el) return; el.textContent=msg; el.className="on"+(err?" err":""); clearTimeout(toastTimer); toastTimer=setTimeout(()=>{ el.className=""; }, err?6000:3200); }
+function saveRaw(){ try{ localStorage.setItem(KEY,JSON.stringify(db)); return true; }catch(e){ return false; } }
+function save(){ if(saveRaw()) return true; toast("保存できませんでした（端末の保存容量がいっぱいです）。古い写真を外してください。",true); return false; }
+// 写真は表示に十分な大きさまで縮小し、容量目標（既定約190KB）以下になるまで画質・寸法を落とす。
+// 読めない形式（HEIC等）は元のdataURLを保存せず cb(null) で知らせる。
+function shrink(url,cb,opt){
+  const max=(opt&&opt.max)||1024, target=(opt&&opt.target)||190000;
+  const im=new Image();
+  im.onload=()=>{
+    if(!im.width||!im.height){ cb(null); return; }
+    let k=Math.min(1,max/Math.max(im.width,im.height));
+    for(let round=0; round<5; round++){
+      const c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(im.width*k)); c.height=Math.max(1,Math.round(im.height*k));
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      let out=null;
+      for(const q of [0.72,0.6,0.48,0.38]){ out=c.toDataURL("image/jpeg",q); if(out.length<=target) break; }
+      if(out && (out.length<=target || Math.max(c.width,c.height)<=560)){ cb(out); return; }
+      k*=0.75;
+    }
+    cb(null);
+  };
+  im.onerror=()=>cb(null);
+  im.src=url;
+}
+function shrinkP(url,opt){ return new Promise(res=>shrink(url,res,opt)); }
+// 容量が足りないとき、既存のdataURL写真を小さい版へ置き換えて空きを作る
+async function compressExistingPhotos(exceptDay,exceptSlot){
+  let changed=false;
+  for(const dd of Object.values(db.days||{})){
+    for(const s of Object.keys(dd.photos||{})){
+      if(dd===exceptDay && s===exceptSlot) continue;
+      const u=dd.photos[s];
+      if(typeof u==="string" && u.startsWith("data:") && u.length>200000){
+        const v=await shrinkP(u,{max:900,target:150000});
+        if(v && v.length<u.length){ dd.photos[s]=v; changed=true; }
+      }
+    }
+  }
+  return changed;
+}
+// 既存の巨大写真を縮小して保存し直す（容量回復）。読めないものは触らない。
+(async()=>{ let changed=false;
+  for(const dd of Object.values(db.days||{})) for(const s of Object.keys(dd.photos||{})){
+    const u=dd.photos[s];
+    if(typeof u==="string" && u.startsWith("data:") && u.length>300000){
+      const v=await shrinkP(u);
+      if(v && v.length<u.length){ dd.photos[s]=v; changed=true; }
+    }
+  }
+  if(changed && saveRaw() && typeof render==="function") render();
+})();
 const fmt=n=>Math.round(n).toLocaleString("ja-JP");
 function dstr(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 let cur=new Date(); cur.setHours(0,0,0,0);
@@ -296,7 +350,30 @@ function total(d){ let t=0; for(const s of SLOTS) for(const e of (d.meals[s]||[]
 function burnTotal(d){ return (d.burns||[]).reduce((a,e)=>a+(+e.k||0),0); }
 const WD=["日","月","火","水","木","金","土"];
 function pmHandler(items){ return ev=>{ const v=+ev.target.dataset.pm; if(items.length){ items[items.length-1].k=Math.max(0,(+items[items.length-1].k||0)+v); } else if(v>0){ items.push({n:"（手入力）",k:v}); } save(); render(); }; }
-function photoHandler(d,s){ return ev=>{ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ shrink(r.result,v=>{ d.photos[s]=v; save(); render(); }); }; r.readAsDataURL(f); }; }
+function photoHandler(d,s){ return ev=>{
+  const f=ev.target.files[0]; ev.target.value=""; if(!f) return;
+  if(f.type && !f.type.startsWith("image/")){ toast("写真ファイルを選んでください。",true); return; }
+  toast("写真を読み込んでいます…");
+  const r=new FileReader();
+  r.onerror=()=>toast("写真を読み込めませんでした。もう一度入れてください。",true);
+  r.onload=()=>{ shrink(r.result,async v=>{
+    if(!v){ toast("この写真は読み込めませんでした（HEICなど未対応の形式かもしれません）。JPEGかPNGで入れてください。",true); return; }
+    const prev=d.photos[s];
+    d.photos[s]=v;
+    if(saveRaw()){ render(); toast("写真を保存しました ✓"); return; }
+    // 容量不足：古い写真を小さくして空きを作ってから再試行
+    const shrunk=await compressExistingPhotos(d,s);
+    if(saveRaw()){ render(); toast("写真を保存しました ✓"+(shrunk?"（古い写真を小さくしました）":"")); return; }
+    // それでも入らなければ、この写真をもっと小さくして再試行
+    const v2=await shrinkP(v,{max:760,target:100000});
+    if(v2){ d.photos[s]=v2; if(saveRaw()){ render(); toast("写真を保存しました ✓"); return; } }
+    // 保存できなかった写真は表示だけ残さず戻し、理由を画面で知らせる
+    if(prev) d.photos[s]=prev; else delete d.photos[s];
+    render();
+    toast("保存容量がいっぱいで、写真を保存できませんでした。古い写真を外してから、もう一度入れてください。",true);
+  }); };
+  r.readAsDataURL(f);
+}; }
 function entryRow(e,i,items){
   const row=document.createElement("div"); row.className="entry";
   const nm=document.createElement("span"); nm.textContent=e.n; if(e.id){ const bd=document.createElement("span"); bd.className="synced"; bd.textContent="入った ✓"; nm.appendChild(document.createTextNode(" ")); nm.appendChild(bd); }
