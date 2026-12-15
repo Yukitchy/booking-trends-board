@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inspicadoで更新すべきアプリ ランキング</title>
+<meta name="description" content="ユウキの作ったアプリ12本を「毎日の効き × 実例の多さ × 着手の軽さ」で順位づけ。1位だんどりーの入口、2位食べメモ、3位よみきき。">
+<meta property="og:title" content="Inspicadoで更新すべきアプリ ランキング">
+<meta property="og:description" content="作ったアプリ12本を、毎日の効き・実例の多さ・着手の軽さで順位づけ。1位だんどりーの入口、2位食べメモ、3位よみきき。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/inspicado-update-ranking/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/inspicado-update-ranking/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+a{color:#2563eb}
+html{scroll-behavior:smooth}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside a small{font:900 12px ui-monospace,monospace;color:#2563eb;margin-right:6px}
+aside .sp{flex:1;min-height:8px}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px;font-size:15px}
+.alert b{color:#b91c1c}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font:900 15px ui-monospace,monospace;color:#2563eb;white-space:nowrap}
+td:nth-child(2){font-weight:900;color:#0b2a7a;white-space:nowrap}
+td.sc{font-weight:900;color:#2563eb;white-space:nowrap}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px}
+.plan .num{flex:0 0 auto;font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.now{margin:16px 0 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:14px 16px;font-size:14px}
+.now b{color:#0b2a7a}
+.refs{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.refs a{display:inline-block;background:#fff;border:1.5px solid #b9cdf7;color:#12275e;text-decoration:none;font-weight:800;font-size:12.5px;border-radius:999px;padding:5px 12px}
+.refs a:after{content:" ↗";color:#2563eb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meters{margin-top:12px;display:grid;gap:6px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.meter span{flex:none;width:110px}
+.meter em{flex:none;width:26px;font-style:normal;font-weight:900;color:#2563eb;text-align:right}
+.bar{flex:1;min-width:80px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;font-family:inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.skip{background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:6px 18px}
+.skip div{padding:10px 0;border-bottom:1px solid #e6edff;font-size:14px}
+.skip div:last-child{border-bottom:0}
+.skip b{color:#0b2a7a}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;margin-top:8px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.scorebar{display:none}
+@media(max-width:820px){
+ aside{display:none}main{padding:20px 16px 60px}
+ h1{font-size:clamp(26px,8vw,34px);white-space:nowrap}
+ .grid{grid-template-columns:1fr}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar a{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12.5px;line-height:1.35;text-decoration:none;color:#12275e}
+ .scorebar a b{flex:none;width:22px;font:900 13px ui-monospace,monospace;color:#2563eb}
+ .scorebar a span{flex:none;width:112px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar a em{font-style:normal;font-weight:900;color:#2563eb;width:28px;text-align:right}
+ .plan{padding:18px}
+ .plan .num{font-size:44px}
+ .plan h3{font-size:20px}
+ .plan .tag{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+ <a href="#rank">まず順位を見る</a>
+ <a href="#a1"><small>01</small>だんどりー</a>
+ <a href="#a2"><small>02</small>食べメモ</a>
+ <a href="#a3"><small>03</small>よみきき</a>
+ <a href="#a4"><small>04</small>俺の玉</a>
+ <a href="#a5"><small>05</small>仕分けナビ</a>
+ <a href="#a6"><small>06</small>つあろぐ</a>
+ <a href="#a7"><small>07</small>じゅぎょうログ</a>
+ <a href="#a8"><small>08</small>ワイスピ</a>
+ <a href="#a9"><small>09</small>抽選コクピット</a>
+ <a href="#a10"><small>10</small>秘書室</a>
+ <a href="#a11"><small>11</small>薬箱</a>
+ <a href="#a12"><small>12</small>確定申告</a>
+ <a href="#skip">今はやらない</a>
+ <div class="sp"></div>
+ <a href="../compare-hub/">比較ハブ ↗</a>
+</aside>
+<main>
+<div class="kicker">＼ Inspicadoで直すなら ／</div>
+<h1><span class="hl">直すと効くアプリ</span>の順番</h1>
+<p class="lead">作ったアプリを全部洗い出して、<b>毎日どれだけ使うか</b>・<b>Inspicadoに似た実例が多いか</b>・<b>すぐ手を付けられるか</b>の3つで点をつけ、効きそうな順に並べました。上から順に「5案！」にしていく想定です。どれから行くかはボタンで選んでください。</p>
+
+<div class="alert"><b>先に1つ：Inspicadoの接続はまだ承認待ちです。</b> 12/15 9:35に出した承認リンクがまだ押されていないため（こちらの状態は「承認待ち」）、実際のアプリ画面を検索して見比べる作業はまだできません。今回の順位は、各アプリの実物（使用頻度・更新回数・台帳の困りごと）と、Inspicadoの公開カタログ（UI部品・操作の流れの一覧ページ）で決めました。各カードの参考リンクは全部開いて中身があることを確認済みです。承認ガイドは <a href="../inspicado-setup/">こちら</a>。</div>
+
+<h2 id="rank"><span class="bk">＼</span> まず順位を見る <span class="bk">／</span></h2>
+<p class="sub">点数は「毎日の効き」「実例の多さ（Inspicadoに似た実例が多いか）」「着手の軽さ」の3つ（各10点）の平均です。</p>
+<div class="tblwrap"><table>
+<tr><th>順位</th><th>アプリ</th><th>どこを直すか</th><th>使う頻度</th><th>Inspicadoで既に見た？</th><th>点</th></tr>
+<tr><td>01</td><td>だんどりー<span class="rec">推し</span></td><td>外の人が使う入口（ログイン・最初の案内・予約の取り込み確認）</td><td>毎日</td><td>画面の中は3回済み（4本目も作成中）、入口はまだ</td><td class="sc">9.0</td></tr>
+<tr><td>02</td><td>食べメモ</td><td>記録する手数と、1日・1週間の見え方</td><td>毎日</td><td>まだ</td><td class="sc">8.7</td></tr>
+<tr><td>03</td><td>よみきき</td><td>公開予定・番号未定などの状態表示と、元に戻すバー</td><td>毎日</td><td>まだ</td><td class="sc">8.3</td></tr>
+<tr><td>04</td><td>俺の玉</td><td>決める→片付くまでの流れ（受信箱型）</td><td>毎日</td><td>まだ（独自の5案は多数）</td><td class="sc">7.7</td></tr>
+<tr><td>05</td><td>仕分けナビ</td><td>他の人が迷わない手順・ヘルプ・報告ボタン</td><td>週に数回</td><td>まだ</td><td class="sc">7.3</td></tr>
+<tr><td>06</td><td>つあろぐ</td><td>ゲストが読むページと共有の仕方</td><td>週に数回</td><td>まだ（独自の5案は多数）</td><td class="sc">7.0</td></tr>
+<tr><td>07</td><td>じゅぎょうログ</td><td>生徒カルテを取り込んだ後の「生徒1人の画面」</td><td>毎日</td><td>新機能は済み（3案採用）、追加5案は選択待ち</td><td class="sc">6.7</td></tr>
+<tr><td>08</td><td>ワイスピ</td><td>地図のピンと下から出る詳細</td><td>週1くらい</td><td>まだ</td><td class="sc">6.3</td></tr>
+<tr><td>09</td><td>抽選コクピット</td><td>締切が近い順・通知・ホーム画面ウィジェット</td><td>自動更新／ときどき見る</td><td>まだ</td><td class="sc">6.0</td></tr>
+<tr><td>10</td><td>秘書室</td><td>判断待ちの一覧画面を「受信箱」の流れで</td><td>2時間ごと（自動）</td><td>まだ（見た目の5案は作成中）</td><td class="sc">5.7</td></tr>
+<tr><td>11</td><td>薬箱</td><td>症状から探す流れ</td><td>試作段階</td><td>まだ</td><td class="sc">5.3</td></tr>
+<tr><td>12</td><td>確定申告コックピット</td><td>手順の段階表示（2月の申告期の前に）</td><td>季節もの</td><td>まだ</td><td class="sc">5.0</td></tr>
+</table></div>
+<div class="scorebar">
+ <a href="#a1"><b>01</b><span>だんどりー</span><div class="bbar"><i style="width:90%"></i></div><em>9.0</em></a>
+ <a href="#a2"><b>02</b><span>食べメモ</span><div class="bbar"><i style="width:87%"></i></div><em>8.7</em></a>
+ <a href="#a3"><b>03</b><span>よみきき</span><div class="bbar"><i style="width:83%"></i></div><em>8.3</em></a>
+ <a href="#a4"><b>04</b><span>俺の玉</span><div class="bbar"><i style="width:77%"></i></div><em>7.7</em></a>
+ <a href="#a5"><b>05</b><span>仕分けナビ</span><div class="bbar"><i style="width:73%"></i></div><em>7.3</em></a>
+ <a href="#a6"><b>06</b><span>つあろぐ</span><div class="bbar"><i style="width:70%"></i></div><em>7.0</em></a>
+ <a href="#a7"><b>07</b><span>じゅぎょうログ</span><div class="bbar"><i style="width:67%"></i></div><em>6.7</em></a>
+ <a href="#a8"><b>08</b><span>ワイスピ</span><div class="bbar"><i style="width:63%"></i></div><em>6.3</em></a>
+ <a href="#a9"><b>09</b><span>抽選コクピット</span><div class="bbar"><i style="width:60%"></i></div><em>6.0</em></a>
+ <a href="#a10"><b>10</b><span>秘書室</span><div class="bbar"><i style="width:57%"></i></div><em>5.7</em></a>
+ <a href="#a11"><b>11</b><span>薬箱</span><div class="bbar"><i style="width:53%"></i></div><em>5.3</em></a>
+ <a href="#a12"><b>12</b><span>確定申告</span><div class="bbar"><i style="width:50%"></i></div><em>5.0</em></a>
+</div>
+
+<!-- 01 -->
+<section class="plan" id="a1">
+ <div class="hd"><div class="num">01</div><div><h3>だんどりー</h3><div class="tag">あきこさん・お試し30人に渡す前に、入口を成功アプリの型で固める</div></div></div>
+ <div class="now"><b>今の状態：</b>画面の中はInspicado型の5案を3回やって済み（デザイン改善・新機能・追加機能）、4本目も別の作業で作成中。一方、製品化の計画書（12/14）で未完と書かれている<b>ログイン・最初の案内・予約の取り込み確認</b>はまだ誰の実例も見ていない。外の人が最初に触るのはここ。</div>
+ <div class="refs"><a href="https://inspicado.com/flows/onboarding">最初の案内の流れ</a><a href="https://inspicado.com/flows/logging-in">ログインの流れ</a><a href="https://inspicado.com/elements/coach-marks">使い方の吹き出し</a><a href="https://inspicado.com/elements/skeleton">読み込み中の仮表示</a><a href="https://inspicado.com/elements/file-upload">取り込み（ファイル）</a></div>
+ <div class="grid">
+  <div class="cell"><h4>直すと良くなること</h4><ul><li>初めての人が説明なしで予約を取り込めるか、が製品の分かれ目。ここが一番お金に近い</li><li>中の画面は決まっているので、入口だけに集中できる</li></ul></div>
+  <div class="cell"><h4>気をつける点</h4><ul><li>本番のテナント分離（人ごとにデータを分ける）の着手GOがまだ。見た目より先に決めること</li><li>追加機能5案の選択がまだ待ち</li></ul></div>
+ </div>
+ <div class="meters">
+  <div class="meter"><span>毎日の効き</span><div class="bar"><i style="width:90%"></i></div><em>9</em></div>
+  <div class="meter"><span>実例の多さ</span><div class="bar"><i style="width:100%"></i></div><em>10</em></div>
+  <div class="meter"><span>着手の軽さ</span><div class="bar"><i style="width:80%"></i></div><em>8</em></div>
+ </div>
+ <button class="pick" data-n="01 だんどりー">01 だんどりー（入口）を5案にする</button>
+</section>
+
+<!-- 02 -->
+<section class="plan" id="a2">
+ <div class="hd"><div class="num">02</div><div><h3>食べメモ</h3><div class="tag">毎日使うのに、12/1から見た目の見直しが止まっている</div></div></div>
+ <div class="now"><b>今の状態：</b>このリポジトリで2番目に更新が多い（74回、最新12/14）。毎食の記録と、上のカロリー帯・バーで1日の残りを見る形。見た目の比較は12/1のPC版が最後。</div>
+ <div class="refs"><a href="https://inspicado.com/flows/logging-a-meal">食事を記録する流れ</a><a href="https://inspicado.com/elements/floating-action-button">右下の＋ボタン</a><a href="https://inspicado.com/elements/date-picker">日付の切り替え</a><a href="https://inspicado.com/elements/progress-indicator">進み具合の表示</a><a href="https://inspicado.com/elements/gallery">写真の並べ方</a></div>
+ <div class="grid">
+  <div class="cell"><h4>直すと良くなること</h4><ul><li>食事記録アプリは英語圏に実例がとても多く、Inspicadoに「食事を記録する流れ」の専用ページまである。一番当たりやすい</li><li>1回の手数が減ると、毎日の積み重ねでいちばん得をする</li></ul></div>
+  <div class="cell"><h4>気をつける点</h4><ul><li>ヘルスケア同期とつながっている部分は触らない</li><li>海外のカロリーアプリの「数字だらけ」は真似しない</li></ul></div>
+ </div>
+ <div class="meters">
+  <div class="meter"><span>毎日の効き</span><div class="bar"><i style="width:100%"></i></div><em>10</em></div>
+  <div class="meter"><span>実例の多さ</span><div class="bar"><i style="width:90%"></i></div><em>9</em></div>
+  <div class="meter"><span>着手の軽さ</span><div class="bar"><i style="width:70%"></i></div><em>7</em></div>
+ </div>
+ <button class="pick" data-n="02 食べメモ">02 食べメモを5案にする</button>
+</section>
+
+<!-- 03 -->
+<section class="plan" id="a3">
+ <div class="hd"><div class="num">03</div><div><h3>よみきき</h3><div class="tag">公開予定の状態が分かりにくい、という玉が残っている</div></div></div>
+ <div class="now"><b>今の状態：</b>毎日の配信準備で使う（mini 4288）。台帳に「番号未定／日付未定の表示を直すか」が判断待ちで残り、「元に戻す」バーが消えない不具合は3回目の修正後にユウキの実機確認待ち。公開予約の状態（準備中・予約済み・公開済み）が回ごとに行き来した記録もある。</div>
+ <div class="refs"><a href="https://inspicado.com/elements/status-dot">状態の色ドット</a><a href="https://inspicado.com/elements/badge">バッジ</a><a href="https://inspicado.com/elements/toast">元に戻す通知</a><a href="https://inspicado.com/elements/stacked-list">回の一覧</a><a href="https://inspicado.com/flows/scheduling">予約の流れ</a></div>
+ <div class="grid">
+  <div class="cell"><h4>直すと良くなること</h4><ul><li>「この回は予約済み？まだ？」が一目で分かれば、毎回の確認が減る</li><li>元に戻すバーは、定番の「数秒で消える通知」の型にそろえると不具合ごと片付く</li></ul></div>
+  <div class="cell"><h4>気をつける点</h4><ul><li>公開ボタン（Spotify予約公開）の位置は動かさない。誤って押せる形にしない</li><li>本番はmini。直すときはミラーで試してから</li></ul></div>
+ </div>
+ <div class="meters">
+  <div class="meter"><span>毎日の効き</span><div class="bar"><i style="width:90%"></i></div><em>9</em></div>
+  <div class="meter"><span>実例の多さ</span><div class="bar"><i style="width:80%"></i></div><em>8</em></div>
+  <div class="meter"><span>着手の軽さ</span><div class="bar"><i style="width:80%"></i></div><em>8</em></div>
+ </div>
+ <button class="pick" data-n="03 よみきき">03 よみききを5案にする</button>
+</section>
+
+<!-- 04 -->
+<section class="plan" id="a4">
+ <div class="hd"><div class="num">04</div><div><h3>俺の玉</h3><div class="tag">毎日見る判断の受信箱。見た目より「片付く流れ」を実例で詰める</div></div></div>
+ <div class="now"><b>今の状態：</b>一番更新が多いアプリの1つ（51回、最新12/15）。PC・スマホ・オタク風など独自の5案は何度もやっている。決定が消える問題は12/15に決定ログ一本化で解決済み。</div>
+ <div class="refs"><a href="https://inspicado.com/flows/inbox">受信箱の流れ</a><a href="https://inspicado.com/elements/segmented-control">切り替えタブ</a><a href="https://inspicado.com/elements/stacked-list">並んだリスト</a><a href="https://inspicado.com/elements/toast">完了の通知</a><a href="https://inspicado.com/flows/notifications">お知らせの流れ</a></div>
+ <div class="grid">
+  <div class="cell"><h4>直すと良くなること</h4><ul><li>メール・タスクアプリの「受信箱ゼロ」の型で、答えた玉がすっと消えて残りが減っていく気持ちよさを足せる</li></ul></div>
+  <div class="cell"><h4>気をつける点</h4><ul><li>見た目はもう好みで固まっている。直すのは流れだけにして、見た目は今のまま</li><li>決定ログの仕組みは触らない</li></ul></div>
+ </div>
+ <div class="meters">
+  <div class="meter"><span>毎日の効き</span><div class="bar"><i style="width:90%"></i></div><em>9</em></div>
+  <div class="meter"><span>実例の多さ</span><div class="bar"><i style="width:80%"></i></div><em>8</em></div>
+  <div class="meter"><span>着手の軽さ</span><div class="bar"><i style="width:60%"></i></div><em>6</em></div>
+ </div>
+ <button class="pick" data-n="04 俺の玉">04 俺の玉を5案にする</button>
+</section>
+
+<!-- 05 -->
+<section class="plan" id="a5">
+ <div class="hd"><div class="num">05</div><div><h3>仕分けナビ</h3><div class="tag">他の人にも渡す道具なので、迷わない手順が効く</div></div></div>
+ <div class="now"><b>今の状態：</b>freeeの仕訳の手引き（25回更新、最新12/14）。他の人用の空の写しもあり、12/14に「困ったら報告」ボタンと赤枠付きの手順スクショを足したところ。</div>
+ <div class="refs"><a href="https://inspicado.com/elements/stepper">手順の段階表示</a><a href="https://inspicado.com/flows/help-center">ヘルプの流れ</a><a href="https://inspicado.com/flows/giving-feedback">報告・意見を送る流れ</a><a href="https://inspicado.com/elements/accordion">開け閉めできる説明</a></div>
+ <div class="grid">
+  <div class="cell"><h4>直すと良くなること</h4><ul><li>使う人が増えるほど、説明の質問がユウキに来なくなる</li></ul></div>
+  <div class="cell"><h4>気をつける点</h4><ul><li>中身（仕訳のルール）の正しさは見た目と別。数字や科目は動かさない</li></ul></div>
+ </div>
+ <div class="meters">
+  <div class="meter"><span>毎日の効き</span><div class="bar"><i style="width:60%"></i></div><em>6</em></div>
+  <div class="meter"><span>実例の多さ</span><div class="bar"><i style="width:80%"></i></div><em>8</em></div>
+  <div class="meter"><span>着手の軽さ</span><div class="bar"><i style="width:80%"></i></div><em>8</em></div>
+ </div>
+ <button class="pick" data-n="05 仕分けナビ">05 仕分けナビを5案にする</button>
+</section>
+
+<!-- 06 -->
+<section class="plan" id="a6">
+ <div class="hd"><div class="num">06</div><div><h3>つあろぐ</h3><div class="tag">ゲストが読むページの「読みやすさ」と「送り方」を実例で</div></div></div>
+ <div class="now"><b>今の状態：</b>このリポジトリで最も更新が多い（90回、最新12/13）。PC・スマホの読み方の比較は20本近くやっていて、型はほぼ固まっている。夜間の照合で同じ記録が2回入る件は修正済み。</div>
+ <div class="refs"><a href="https://inspicado.com/flows/article-detail">記事を読む画面の流れ</a><a href="https://inspicado.com/elements/table-of-contents">目次</a><a href="https://inspicado.com/flows/copying-a-link">リンクをコピーする流れ</a><a href="https://inspicado.com/elements/gallery">写真の並べ方</a></div>
+ <div class="grid">
+  <div class="cell"><h4>直すと良くなること</h4><ul><li>ゲストに送ったあと「どこまで読んだか」「写真をどう見るか」の細部が上がる</li></ul></div>
+  <div class="cell"><h4>気をつける点</h4><ul><li>比較を重ねて決めた見た目なので、大きく変える余地は小さい</li><li>OGPタイトルに「つあろぐ」を入れない決まりは守る</li></ul></div>
+ </div>
+ <div class="meters">
+  <div class="meter"><span>毎日の効き</span><div class="bar"><i style="width:70%"></i></div><em>7</em></div>
+  <div class="meter"><span>実例の多さ</span><div class="bar"><i style="width:70%"></i></div><em>7</em></div>
+  <div class="meter"><span>着手の軽さ</span><div class="bar"><i style="width:70%"></i></div><em>7</em></div>
+ </div>
+ <button class="pick" data-n="06 つあろぐ">06 つあろぐを5案にする</button>
+</section>
+
+<!-- 07 -->
+<section class="plan" id="a7">
+ <div class="hd"><div class="num">07</div><div><h3>じゅぎょうログ</h3><div class="tag">新機能は済み。次は生徒カルテを取り込んだ「生徒1人の画面」</div></div></div>
+ <div class="now"><b>今の状態：</b>新機能5案はInspicadoの型で済み、直前ブリーフ・まちがい5分テスト・レッスン後10秒メモの3つを12/15に入れた。次の追加機能5案（振替ワンタップ等）も選択待ち。生徒カルテ（生徒669人・5,124レッスン分）はじゅぎょうログへまとめる途中。</div>
+ <div class="refs"><a href="https://inspicado.com/flows/user-profile">人のページの流れ</a><a href="https://inspicado.com/elements/avatar">アイコン</a><a href="https://inspicado.com/elements/tab">中の切り替え</a><a href="https://inspicado.com/flows/activity">記録の積み重ね</a></div>
+ <div class="grid">
+  <div class="cell"><h4>直すと良くなること</h4><ul><li>レッスン直前に「この生徒は前回何を間違えたか」が1画面で分かる</li></ul></div>
+  <div class="cell"><h4>気をつける点</h4><ul><li>入れたばかりの3機能が定着してからの方が、何が足りないか見えやすい</li><li>生徒の実名はボードに出さない（仮名）</li></ul></div>
+ </div>
+ <div class="meters">
+  <div class="meter"><span>毎日の効き</span><div class="bar"><i style="width:80%"></i></div><em>8</em></div>
+  <div class="meter"><span>実例の多さ</span><div class="bar"><i style="width:70%"></i></div><em>7</em></div>
+  <div class="meter"><span>着手の軽さ</span><div class="bar"><i style="width:50%"></i></div><em>5</em></div>
+ </div>
+ <button class="pick" data-n="07 じゅぎょうログ">07 じゅぎょうログを5案にする</button>
+</section>
+
+<!-- 08 -->
+<section class="plan" id="a8">
+ <div class="hd"><div class="num">08</div><div><h3>ワイスピ</h3><div class="tag">地図アプリの定番（ピン＋下から出る詳細）がそのまま効く</div></div></div>
+ <div class="now"><b>今の状態：</b>速さを測ったWi-Fiの場所の地図（60回更新、最新12/11）。写真の容量と切り抜きは12月に直し済み。PC版の作り直しボードもある。</div>
+ <div class="refs"><a href="https://inspicado.com/elements/map-pin">地図のピン</a><a href="https://inspicado.com/elements/bottom-sheet">下から出る詳細</a><a href="https://inspicado.com/elements/chip">絞り込みチップ</a><a href="https://inspicado.com/elements/search-bar">検索欄</a></div>
+ <div class="grid">
+  <div class="cell"><h4>直すと良くなること</h4><ul><li>外出先で片手で「近くて速い所」が出る速さが上がる</li></ul></div>
+  <div class="cell"><h4>気をつける点</h4><ul><li>使う頻度は週1くらいなので、上の5つより後で十分</li></ul></div>
+ </div>
+ <div class="meters">
+  <div class="meter"><span>毎日の効き</span><div class="bar"><i style="width:50%"></i></div><em>5</em></div>
+  <div class="meter"><span>実例の多さ</span><div class="bar"><i style="width:70%"></i></div><em>7</em></div>
+  <div class="meter"><span>着手の軽さ</span><div class="bar"><i style="width:70%"></i></div><em>7</em></div>
+ </div>
+ <button class="pick" data-n="08 ワイスピ">08 ワイスピを5案にする</button>
+</section>
+
+<!-- 09 -->
+<section class="plan" id="a9">
+ <div class="hd"><div class="num">09</div><div><h3>抽選コクピット</h3><div class="tag">締切を逃さないための「通知」と「ホーム画面」</div></div></div>
+ <div class="now"><b>今の状態：</b>ポケカ・ワンピカードのBOX抽選の一覧（12/11公開、約6時間ごとに自動更新）。見る側の手間は「開きに行く」こと。</div>
+ <div class="refs"><a href="https://inspicado.com/flows/widgets">ホーム画面ウィジェット</a><a href="https://inspicado.com/flows/notifications">お知らせの流れ</a><a href="https://inspicado.com/elements/badge">締切バッジ</a><a href="https://inspicado.com/elements/card">カード</a></div>
+ <div class="grid">
+  <div class="cell"><h4>直すと良くなること</h4><ul><li>締切前の取りこぼしが減る（当たれば実利がある）</li></ul></div>
+  <div class="cell"><h4>気をつける点</h4><ul><li>通知まで作ると画面直しの枠を超える。まず並び順と締切表示だけで</li></ul></div>
+ </div>
+ <div class="meters">
+  <div class="meter"><span>毎日の効き</span><div class="bar"><i style="width:50%"></i></div><em>5</em></div>
+  <div class="meter"><span>実例の多さ</span><div class="bar"><i style="width:60%"></i></div><em>6</em></div>
+  <div class="meter"><span>着手の軽さ</span><div class="bar"><i style="width:70%"></i></div><em>7</em></div>
+ </div>
+ <button class="pick" data-n="09 抽選コクピット">09 抽選コクピットを5案にする</button>
+</section>
+
+<!-- 10 -->
+<section class="plan" id="a10">
+ <div class="hd"><div class="num">10</div><div><h3>秘書室</h3><div class="tag">見た目の作り直しは別で進行中。Inspicadoはその後に流れだけ</div></div></div>
+ <div class="now"><b>今の状態：</b>Gmailを2時間ごとにA/B/Cへ仕分ける自動秘書（12/14で416回目）。画面は紺地に区画が縦に続く旧デザインで、今まさに「順位表と同じ見た目に寄せる」5案を別の作業で作っている。判断待ちの一部は俺の玉にも流れている。</div>
+ <div class="refs"><a href="https://inspicado.com/flows/inbox">受信箱の流れ</a><a href="https://inspicado.com/elements/stacked-list">並んだリスト</a><a href="https://inspicado.com/elements/status-dot">状態の色ドット</a></div>
+ <div class="grid">
+  <div class="cell"><h4>直すと良くなること</h4><ul><li>メールの「返すべきもの」を上から片付けていく流れが作れる</li></ul></div>
+  <div class="cell"><h4>気をつける点</h4><ul><li>見た目の5案が決まる前に重ねると二度手間。決まってから流れだけ見る</li><li>俺の玉と役割がかぶる部分は先にどちらで見るか決めたい</li></ul></div>
+ </div>
+ <div class="meters">
+  <div class="meter"><span>毎日の効き</span><div class="bar"><i style="width:70%"></i></div><em>7</em></div>
+  <div class="meter"><span>実例の多さ</span><div class="bar"><i style="width:70%"></i></div><em>7</em></div>
+  <div class="meter"><span>着手の軽さ</span><div class="bar"><i style="width:30%"></i></div><em>3</em></div>
+ </div>
+ <button class="pick" data-n="10 秘書室">10 秘書室を5案にする</button>
+</section>
+
+<!-- 11 -->
+<section class="plan" id="a11">
+ <div class="hd"><div class="num">11</div><div><h3>薬箱</h3><div class="tag">「症状から探す」は検索アプリの型が使える</div></div></div>
+ <div class="now"><b>今の状態：</b>症状から家の薬を探す試作（声で入力もできる、12/12）。比較ボードの案2で試作した段階。</div>
+ <div class="refs"><a href="https://inspicado.com/flows/search">検索の流れ</a><a href="https://inspicado.com/flows/explore">探す画面の流れ</a><a href="https://inspicado.com/elements/chip">症状チップ</a></div>
+ <div class="grid">
+  <div class="cell"><h4>直すと良くなること</h4><ul><li>具合が悪いときに迷わず1つに決まる</li></ul></div>
+  <div class="cell"><h4>気をつける点</h4><ul><li>まだ毎日使う段階ではない。使い始めてから直す方が的確</li></ul></div>
+ </div>
+ <div class="meters">
+  <div class="meter"><span>毎日の効き</span><div class="bar"><i style="width:30%"></i></div><em>3</em></div>
+  <div class="meter"><span>実例の多さ</span><div class="bar"><i style="width:60%"></i></div><em>6</em></div>
+  <div class="meter"><span>着手の軽さ</span><div class="bar"><i style="width:70%"></i></div><em>7</em></div>
+ </div>
+ <button class="pick" data-n="11 薬箱">11 薬箱を5案にする</button>
+</section>
+
+<!-- 12 -->
+<section class="plan" id="a12">
+ <div class="hd"><div class="num">12</div><div><h3>確定申告コックピット</h3><div class="tag">今は出番が無いが、2月の申告期の前に1回</div></div></div>
+ <div class="now"><b>今の状態：</b>申告の流れのまとめ（12/14作成）。使うのは申告期（2/16〜3/15）なので、1月中に見直せば間に合う。</div>
+ <div class="refs"><a href="https://inspicado.com/elements/stepper">手順の段階表示</a><a href="https://inspicado.com/elements/progress-indicator">進み具合の表示</a><a href="https://inspicado.com/elements/checkbox">チェックボックス</a></div>
+ <div class="grid">
+  <div class="cell"><h4>直すと良くなること</h4><ul><li>申告期に「今どこまで終わったか」で迷わない</li></ul></div>
+  <div class="cell"><h4>気をつける点</h4><ul><li>税の中身は見た目と別に確認が要る</li></ul></div>
+ </div>
+ <div class="meters">
+  <div class="meter"><span>毎日の効き</span><div class="bar"><i style="width:30%"></i></div><em>3</em></div>
+  <div class="meter"><span>実例の多さ</span><div class="bar"><i style="width:50%"></i></div><em>5</em></div>
+  <div class="meter"><span>着手の軽さ</span><div class="bar"><i style="width:70%"></i></div><em>7</em></div>
+ </div>
+ <button class="pick" data-n="12 確定申告コックピット">12 確定申告コックピットを5案にする</button>
+</section>
+
+<h2 id="skip"><span class="bk">＼</span> 今はやらない <span class="bk">／</span></h2>
+<p class="sub">洗い出したが、Inspicadoで直しても効きが小さいもの。</p>
+<div class="skip">
+ <div><b>応募さん</b>：中身の仕事は自動（収集・判定）で、人が見る画面が少ない。先にプロフィール同期の失敗を直す方が効く。</div>
+ <div><b>Thrift Map</b>：外の人向けの公開ガイド。11/25以降ほぼ更新なしで、見た目も完成している。</div>
+ <div><b>判断コックピット・パスワード対策コックピット</b>：1回使い切りの性格が強い。</div>
+ <div><b>リール自動編集コックピット・Locker Beta</b>：11月・12/7から止まっている。使い始めたら候補に戻す。</div>
+ <div><b>ただよみ</b>：ロゴ画像だけで本体が見つからなかった。どれのことか教えてもらえれば追加する。</div>
+</div>
+
+<div class="final">
+ <h2>おすすめ：上から3つを順に「5案！」</h2>
+ <p>1位のだんどりーは<b>入口</b>（ログイン・最初の案内・予約の取り込み確認）だけに絞った5案。2位の食べメモと3位のよみききは毎日使うのに、成功アプリの実例でまだ一度も見比べていません。</p>
+ <p>どれも、Inspicadoの承認（3タップ）が済むと実際のアプリ画面で裏を取れるので精度が上がります。承認ガイドは <a href="../inspicado-setup/">こちら</a>。</p>
+</div>
+<footer>2026-12-15 作成。順位はこのリポジトリの更新回数・タスク台帳・各アプリの実物から。参考リンクはInspicadoの公開ページ（画像は貼らず出典リンクのみ）。どのアプリの本番も変更していません。</footer>
+</main>
+</div>
+<script>
+document.querySelectorAll('.pick').forEach(b=>{b.addEventListener('click',()=>{const on=b.classList.toggle('done');const t=b.dataset.t||b.textContent;b.dataset.t=t;b.textContent=on?'✓ '+b.dataset.n+' を選びました':t;});});
+</script>
+</body>
+</html>
