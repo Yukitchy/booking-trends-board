@@ -71,5 +71,5 @@ const html = tpl
   .replaceAll("{{URL}}", `https://yukitchy.github.io/booking-trends-board/notes/${cfg.token}/`);
 fs.writeFileSync(path.join(OUT, "index.html"), html);
 const og = path.join(ROOT, "tools", "review_archive_og.jpg");
-if (fs.existsSync(og)) fs.copyFileSync(og, path.join(OUT, "og-20261215b.jpg"));
+if (fs.existsSync(og)) fs.copyFileSync(og, path.join(OUT, "og-notebook4-20261215.jpg"));
 console.log(`built ${OUT} entries=${entries.length} files=${fs.readdirSync(D).length}`);
