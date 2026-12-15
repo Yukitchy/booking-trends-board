@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>応募さん掲示板 リデザイン5案</title>
+<meta name="description" content="候補330件の応募さん掲示板をシュッと見せるリデザイン5案。締切レーン・判定キュー・高密度テーブル・賞品カード・朝のダイジェスト。">
+<meta property="og:title" content="応募さん掲示板 リデザイン5案">
+<meta property="og:description" content="締切レーン型（推し）ほか5案。モックは実データ、PCとスマホ両方。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/oubosan-redesign-5/og-20261216.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/oubosan-redesign-5/">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.plan .hd{display:flex;align-items:center;gap:16px}
+.mmock{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:start}
+@media(max-width:820px){.mmock{grid-template-columns:1fr}}
+.mpc,.mphone{background:#fff;border:1.5px solid #dbe6ff;border-radius:16px;overflow:hidden;text-align:left}
+.mphone{max-width:300px;margin:0 auto;width:100%}
+.mbar{background:#12275e;color:#fff;font-weight:900;font-size:13px;padding:10px 14px;display:flex;align-items:center;min-height:40px}
+.mbody{padding:10px}
+.mrow{display:flex;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid #eef1f8}
+.mrow:last-child{border-bottom:0}
+.mdl{flex:none;font-size:11px;font-weight:900;color:#e0414f;min-width:74px}
+.mmain{flex:1;min-width:0}.mmain b{display:block;font-size:13px;line-height:1.35;color:#12275e}
+.mmain span{font-size:11.5px;color:#6a7186}
+.mtags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.mchip{display:inline-flex;align-items:center;justify-content:center;min-height:22px;padding:2px 9px;border-radius:999px;border:1.5px solid #dbe6ff;font-size:10.5px;font-weight:900;color:#5b6b93;background:#fff;line-height:1}
+.mchip.ok{background:#1fa463;border-color:#1fa463;color:#fff}
+.mchip.ng{color:#e0414f;border-color:#e0414f}
+.mchip.dl{background:#ffe45c;border-color:#ffe45c;color:#12275e}
+.mlanelabel{}
+.mlanelabel{}
+.mlanelabel{}
+.mlane{margin-bottom:10px}
+.mlaneh{color:#fff;font-weight:900;font-size:12px;border-radius:999px;padding:5px 12px;display:inline-flex;align-items:center;min-height:26px;margin-bottom:4px}
+.mprog{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;color:#5b6b93;margin-bottom:10px;flex-wrap:wrap}
+.mprogbar{flex:1;min-width:80px;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+.mprogbar i{display:block;height:100%;background:#2563eb;border-radius:99px}
+.mqcard{border:1.5px solid #dbe6ff;border-radius:14px;padding:12px;margin-bottom:10px}
+.mqcard b{display:block;font-size:14px;color:#12275e;margin:2px 0}
+.mqcard span{font-size:12px;color:#6a7186}
+.mqbtns{display:flex;gap:6px;margin-top:10px}
+.mqbtns span{flex:1;display:flex;align-items:center;justify-content:center;min-height:36px;border-radius:999px;border:1.5px solid #dbe6ff;font-weight:900;font-size:12px;color:#12275e;background:#fff}
+.mqbtns .mqgo{background:#ff7a3d;border-color:#ff7a3d;color:#fff}
+.mqbtns .mqng{color:#e0414f}
+.mthead,.mtrow{display:grid;grid-template-columns:14px 84px 1.4fr 1fr 52px;gap:8px;align-items:center;padding:6px 4px;font-size:12px}
+.mthead{font-weight:900;color:#5b6b93;border-bottom:2px solid #dbe6ff}
+.mtrow{border-bottom:1px solid #eef1f8;color:#12275e}
+.mtrow b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdot{width:10px;height:10px;border-radius:50%}
+.mtdl{font-weight:900;color:#e0414f;font-size:11px}
+.mtprize{color:#6a7186;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mphone .mthead{display:none}
+.mphone .mtrow{grid-template-columns:14px 70px 1fr 44px}
+.mphone .mtprize{display:none}
+.mpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mpgrid.sp{grid-template-columns:1fr 1fr}
+.mpcard{border:1.5px solid #dbe6ff;border-radius:14px;padding:12px;background:linear-gradient(180deg,#fffdf4,#fff)}
+.mpprize{font-weight:900;font-size:15px;color:#0b2a7a;line-height:1.35;min-height:40px}
+.mpcard b{display:block;font-size:12px;color:#12275e;margin-top:6px;line-height:1.4}
+.mpcard>span{font-size:11px;color:#6a7186}
+.mpcard .mtags{justify-content:flex-start;margin-top:8px}
+.mdigest{background:#eaf0ff;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.mdigest b{display:block;font-size:16px;color:#0b2a7a}
+.mdigest span{font-size:12px;color:#5b6b93;font-weight:700}
+.mfold{margin-top:10px;border:1.5px dashed #b9cdf7;border-radius:12px;padding:10px;text-align:center;font-size:12.5px;font-weight:800;color:#5b6b93}
+.mmain{min-width:150px}
+.mrow{flex-wrap:wrap}
+@media(max-width:560px){.mdl{min-width:64px}.mmain{min-width:170px}.mtags{width:100%;justify-content:flex-start;padding-left:74px}}
+.mphone .mdl{min-width:64px}.mphone .mmain{min-width:150px}
+.mphone .mtags{width:100%;justify-content:flex-start;padding-left:74px}
+</style></head><body>
+<div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#plan1">01 締切レーン型</a><a href="#plan2">02 判定キュー型</a><a href="#plan3">03 高密度テーブル型</a><a href="#plan4">04 賞品カード型</a><a href="#plan5">05 朝のダイジェスト型</a><div class="sp"></div><a href="https://yukitchy.github.io/mina-oubosan-site-01/candidates/">今の掲示板 ↗</a></aside>
+<main>
+<div class="kicker">応募さん ＼ 候補掲示板 ／</div>
+<h1>330件を<span class="hl">シュッと</span>見る</h1>
+<p class="lead">今の掲示板は、締切順のカードが縦にずらっと並ぶ形で、<b>今日見るべきものが埋もれる</b>のが一番の問題やぁん。候補330件（collect-a 150・b 150・c 30）の実データで、見せ方だけを変える5案やぁん。本番掲示板はまだ変えてへんやぁん。</p>
+<div class="alert"><b>前提：</b>絞り込みチップ・検索・GO／規約チェック依頼の仕組みは今のまま残す前提で、案は「並べ方と密度と状態の見分け」だけを変えるやぁん。Inspicadoは2026-12-16朝、サイト自体が一時オフラインで実画面を引けなかったため未使用やぁん（出典の捏造はしてへんやぁん）。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">同じ物差しで5案を並べた表やぁん。スマホではスコア順のバー表示になるやぁん。</p>
+<div class="tblwrap"><table><tr><th>案</th><th>狙い</th><th>評価</th></tr><tr><td>01 締切レーン型 <span class=rec>推し</span></td><td>今日・今週・それ以降で色分けし、急ぐものだけ目に入る</td><td>90</td></tr><tr><td>02 判定キュー型</td><td>1件ずつGO／規約チェック／対象外をさばく受信箱型</td><td>86</td></tr><tr><td>03 高密度テーブル型</td><td>1行1件で330件を一望、状態は色ドットだけ</td><td>82</td></tr><tr><td>04 賞品カード型</td><td>賞品を大きく見せるカード格子で、当たりから選ぶ</td><td>84</td></tr><tr><td>05 朝のダイジェスト型</td><td>今日見る分だけ先出しし、残りは畳む</td><td>80</td></tr></table></div>
+<div class="scorebar"><div class="brow"><span>01 締切レーン型</span><div class="bbar"><i style="width:90%"></i></div><b>90</b></div><div class="brow"><span>02 判定キュー型</span><div class="bbar"><i style="width:86%"></i></div><b>86</b></div><div class="brow"><span>04 賞品カード型</span><div class="bbar"><i style="width:84%"></i></div><b>84</b></div><div class="brow"><span>03 高密度テーブル型</span><div class="bbar"><i style="width:82%"></i></div><b>82</b></div><div class="brow"><span>05 朝のダイジェスト型</span><div class="bbar"><i style="width:80%"></i></div><b>80</b></div></div>
+<section class="plan" id="plan1">
+<div class="hd"><div class="num">01</div><div><h3>締切レーン型 <span class="rec">推し</span></h3><div class="tag">今日・今週・それ以降で色分けし、急ぐものだけ目に入る</div></div></div>
+<div class="mock"><div class="mmock"><div><div class="mpc"><div class="mbar">応募さん｜候補 330件</div><div class="mbody"><div class="mlane"><div class="mlaneh" style="background:#e0414f">今日まで 3件</div><div class="mrow" style=""><div class="mdl">今日 12/16</div><div class="mmain"><b>#miino新WEBCM解禁キャンペーン</b><span>カルビー｜みそ煮込クッション</span></div><div class="mtags"><span class="mchip ">X/Web</span><span class="mchip un">規約未確認</span></div></div><div class="mrow" style=""><div class="mdl">今日 12/16</div><div class="mmain"><b>エコスグループ×ハウス食品</b><span>エコス×ハウス食品｜米5kg または食品セット</span></div><div class="mtags"><span class="mchip ">Web</span><span class="mchip un">規約未確認</span></div></div><div class="mrow" style=""><div class="mdl">今日 12/16</div><div class="mmain"><b>ローソンのお菓子無料券 毎日1万名</b><span>ローソン｜お菓子無料券 10,000名</span></div><div class="mtags"><span class="mchip ">X</span><span class="mchip un">規約未確認</span></div></div></div><div class="mlane"><div class="mlaneh" style="background:#c98a00">今週まで</div><div class="mrow" style=""><div class="mdl">あと2日 12/18</div><div class="mmain"><b>戸河内ウイスキーケーキ</b><span>JAF｜スイーツ・ケーキ 3名</span></div><div class="mtags"><span class="mchip ">Web</span><span class="mchip un">規約未確認</span></div></div><div class="mrow" style=""><div class="mdl">あと2日 12/18</div><div class="mmain"><b>鍋つゆスタンプラリー</b><span>ワイズマート｜スタンプで最大150pt</span></div><div class="mtags"><span class="mchip ">アプリ</span><span class="mchip un">半自動</span></div></div><div class="mrow" style=""><div class="mdl">あと4日 12/20</div><div class="mmain"><b>Hulu 直筆サイン入りポスター</b><span>Hulu Japan｜劇場版ポスター 1名</span></div><div class="mtags"><span class="mchip ">X</span><span class="mchip ok">一次OK</span></div></div></div><div class="mlane"><div class="mlaneh" style="background:#8a93a8">来週以降は畳む</div><div class="mrow" style=""><div class="mdl">あと4日 12/20</div><div class="mmain"><b>インスタベース Amazonギフト1万円</b><span>Rebase｜Amazonギフト 1万円×5名</span></div><div class="mtags"><span class="mchip ">X</span><span class="mchip ok">一次OK</span></div></div></div></div></div></div><div><div class="mphone"><div class="mbar">応募さん</div><div class="mbody"><div class="mlane"><div class="mlaneh" style="background:#e0414f">今日まで</div><div class="mrow" style=""><div class="mdl">今日 12/16</div><div class="mmain"><b>#miino新WEBCM解禁キャンペーン</b><span>カルビー｜みそ煮込クッション</span></div><div class="mtags"><span class="mchip ">X/Web</span><span class="mchip un">規約未確認</span></div></div><div class="mrow" style=""><div class="mdl">今日 12/16</div><div class="mmain"><b>エコスグループ×ハウス食品</b><span>エコス×ハウス食品｜米5kg または食品セット</span></div><div class="mtags"><span class="mchip ">Web</span><span class="mchip un">規約未確認</span></div></div></div><div class="mlane"><div class="mlaneh" style="background:#c98a00">今週</div><div class="mrow" style=""><div class="mdl">あと2日 12/18</div><div class="mmain"><b>戸河内ウイスキーケーキ</b><span>JAF｜スイーツ・ケーキ 3名</span></div><div class="mtags"><span class="mchip ">Web</span><span class="mchip un">規約未確認</span></div></div><div class="mrow" style=""><div class="mdl">あと4日 12/20</div><div class="mmain"><b>Hulu 直筆サイン入りポスター</b><span>Hulu Japan｜劇場版ポスター 1名</span></div><div class="mtags"><span class="mchip ">X</span><span class="mchip ok">一次OK</span></div></div></div></div></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>330件を「いつまでに見るか」で3段に分け、今日の3件が最初に目に入る</li><li>締切の色がそのまま優先順位になるので、迷わず上から片付けられる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>賞品の良し悪しでは並ばないので、当たりの大きいものは埋もれやすい</li></ul></div></div>
+<div class="meter"><span>評価 90</span><div class="bar"><i style="width:90%"></i></div></div>
+</section><section class="plan" id="plan2">
+<div class="hd"><div class="num">02</div><div><h3>判定キュー型</h3><div class="tag">1件ずつGO／規約チェック／対象外をさばく受信箱型</div></div></div>
+<div class="mock"><div class="mmock"><div><div class="mpc"><div class="mbar">応募さん｜候補 330件</div><div class="mbody"><div class="mprog"><span>判定キュー 残り 330件</span><div class="mprogbar"><i style="width:12%"></i></div><span>今日 42件さばいた</span></div><div class="mqcard"><div class="mdl">あと4日 12/20・X</div><b>Hulu 直筆サイン入りポスター</b><span>Hulu Japan｜劇場版ポスター 1名</span><div class="mqbtns"><span class="mqgo">GO</span><span>規約チェック</span><span class="mqng">対象外</span></div></div><div class="mqcard"><div class="mdl">あと4日 12/20・X</div><b>インスタベース Amazonギフト1万円</b><span>Rebase｜Amazonギフト 1万円×5名</span><div class="mqbtns"><span class="mqgo">GO</span><span>規約チェック</span><span class="mqng">対象外</span></div></div></div></div></div><div><div class="mphone"><div class="mbar">応募さん</div><div class="mbody"><div class="mprog"><span>残り 330件</span><div class="mprogbar"><i style="width:12%"></i></div></div><div class="mqcard"><div class="mdl">今日 12/16・X/Web</div><b>#miino新WEBCM解禁キャンペーン</b><span>カルビー｜みそ煮込クッション</span><div class="mqbtns"><span class="mqgo">GO</span><span>規約チェック</span><span class="mqng">対象外</span></div></div></div></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>判断が1件ずつに絞られ、進み具合バーで「あと何件」が見える</li><li>規約チェック依頼の山を崩す作業そのものに合っている</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>全体を眺めて比べる用途には弱い。締切の近いものから出す並びが前提</li></ul></div></div>
+<div class="meter"><span>評価 86</span><div class="bar"><i style="width:86%"></i></div></div>
+</section><section class="plan" id="plan3">
+<div class="hd"><div class="num">03</div><div><h3>高密度テーブル型</h3><div class="tag">1行1件で330件を一望、状態は色ドットだけ</div></div></div>
+<div class="mock"><div class="mmock"><div><div class="mpc"><div class="mbar">応募さん｜候補 330件</div><div class="mbody"><div class="mthead"><span></span><span>締切</span><span>キャンペーン</span><span>賞品</span><span>形式</span></div><div class="mtrow"><span class="mdot" style="background:#c9cfdd"></span><span class="mtdl">今日 12/16</span><b>#miino新WEBCM解禁キャンペーン</b><span class="mtprize">みそ煮込クッション</span><span>X/Web</span></div><div class="mtrow"><span class="mdot" style="background:#c9cfdd"></span><span class="mtdl">今日 12/16</span><b>エコスグループ×ハウス食品</b><span class="mtprize">米5kg または食品セット</span><span>Web</span></div><div class="mtrow"><span class="mdot" style="background:#c9cfdd"></span><span class="mtdl">今日 12/16</span><b>ローソンのお菓子無料券 毎日1万名</b><span class="mtprize">お菓子無料券 10,000名</span><span>X</span></div><div class="mtrow"><span class="mdot" style="background:#c9cfdd"></span><span class="mtdl">あと2日 12/18</span><b>戸河内ウイスキーケーキ</b><span class="mtprize">スイーツ・ケーキ 3名</span><span>Web</span></div><div class="mtrow"><span class="mdot" style="background:#c9cfdd"></span><span class="mtdl">あと2日 12/18</span><b>鍋つゆスタンプラリー</b><span class="mtprize">スタンプで最大150pt</span><span>アプリ</span></div><div class="mtrow"><span class="mdot" style="background:#1fa463"></span><span class="mtdl">あと4日 12/20</span><b>Hulu 直筆サイン入りポスター</b><span class="mtprize">劇場版ポスター 1名</span><span>X</span></div><div class="mtrow"><span class="mdot" style="background:#1fa463"></span><span class="mtdl">あと4日 12/20</span><b>インスタベース Amazonギフト1万円</b><span class="mtprize">Amazonギフト 1万円×5名</span><span>X</span></div></div></div></div><div><div class="mphone"><div class="mbar">応募さん</div><div class="mbody"><div class="mtrow"><span class="mdot" style="background:#c9cfdd"></span><span class="mtdl">今日 12/16</span><b>#miino新WEBCM解禁キャンペーン</b><span class="mtprize">みそ煮込クッション</span><span>X/Web</span></div><div class="mtrow"><span class="mdot" style="background:#c9cfdd"></span><span class="mtdl">今日 12/16</span><b>エコスグループ×ハウス食品</b><span class="mtprize">米5kg または食品セット</span><span>Web</span></div><div class="mtrow"><span class="mdot" style="background:#c9cfdd"></span><span class="mtdl">今日 12/16</span><b>ローソンのお菓子無料券 毎日1万名</b><span class="mtprize">お菓子無料券 10,000名</span><span>X</span></div><div class="mtrow"><span class="mdot" style="background:#c9cfdd"></span><span class="mtdl">あと2日 12/18</span><b>戸河内ウイスキーケーキ</b><span class="mtprize">スイーツ・ケーキ 3名</span><span>Web</span></div><div class="mtrow"><span class="mdot" style="background:#c9cfdd"></span><span class="mtdl">あと2日 12/18</span><b>鍋つゆスタンプラリー</b><span class="mtprize">スタンプで最大150pt</span><span>アプリ</span></div></div></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>画面あたりの件数が一番多く、探す・比べるが速い</li><li>色ドットで規約状態が一目で分かる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>文字が多く、スマホでは賞品名が切れやすい。見た目は一番地味</li></ul></div></div>
+<div class="meter"><span>評価 82</span><div class="bar"><i style="width:82%"></i></div></div>
+</section><section class="plan" id="plan4">
+<div class="hd"><div class="num">04</div><div><h3>賞品カード型</h3><div class="tag">賞品を大きく見せるカード格子で、当たりから選ぶ</div></div></div>
+<div class="mock"><div class="mmock"><div><div class="mpc"><div class="mbar">応募さん｜候補 330件</div><div class="mbody"><div class="mpgrid"><div class="mpcard"><div class="mpprize">劇場版ポスター 1名</div><b>Hulu 直筆サイン入りポスター</b><span>Hulu Japan</span><div class="mtags"><span class="mchip dl">あと4日 12/20</span><span class="mchip ">X</span><span class="mchip ok">一次OK</span></div></div><div class="mpcard"><div class="mpprize">Amazonギフト 1万円×5名</div><b>インスタベース Amazonギフト1万円</b><span>Rebase</span><div class="mtags"><span class="mchip dl">あと4日 12/20</span><span class="mchip ">X</span><span class="mchip ok">一次OK</span></div></div><div class="mpcard"><div class="mpprize">お菓子無料券 10,000名</div><b>ローソンのお菓子無料券 毎日1万名</b><span>ローソン</span><div class="mtags"><span class="mchip dl">今日 12/16</span><span class="mchip ">X</span><span class="mchip un">規約未確認</span></div></div><div class="mpcard"><div class="mpprize">みそ煮込クッション</div><b>#miino新WEBCM解禁キャンペーン</b><span>カルビー</span><div class="mtags"><span class="mchip dl">今日 12/16</span><span class="mchip ">X/Web</span><span class="mchip un">規約未確認</span></div></div><div class="mpcard"><div class="mpprize">スイーツ・ケーキ 3名</div><b>戸河内ウイスキーケーキ</b><span>JAF</span><div class="mtags"><span class="mchip dl">あと2日 12/18</span><span class="mchip ">Web</span><span class="mchip un">規約未確認</span></div></div><div class="mpcard"><div class="mpprize">スタンプで最大150pt</div><b>鍋つゆスタンプラリー</b><span>ワイズマート</span><div class="mtags"><span class="mchip dl">あと2日 12/18</span><span class="mchip ">アプリ</span><span class="mchip un">半自動</span></div></div></div></div></div></div><div><div class="mphone"><div class="mbar">応募さん</div><div class="mbody"><div class="mpgrid sp"><div class="mpcard"><div class="mpprize">劇場版ポスター 1名</div><b>Hulu 直筆サイン入りポスター</b><span>Hulu Japan</span><div class="mtags"><span class="mchip dl">あと4日 12/20</span><span class="mchip ">X</span><span class="mchip ok">一次OK</span></div></div><div class="mpcard"><div class="mpprize">お菓子無料券 10,000名</div><b>ローソンのお菓子無料券 毎日1万名</b><span>ローソン</span><div class="mtags"><span class="mchip dl">今日 12/16</span><span class="mchip ">X</span><span class="mchip un">規約未確認</span></div></div></div></div></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>「何が当たるか」が主役になり、応募する気が起きる見た目</li><li>カードの色と締切チップで状態も見分けられる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>330件全部をカードにすると縦に長く、締切順の把握は弱くなる</li></ul></div></div>
+<div class="meter"><span>評価 84</span><div class="bar"><i style="width:84%"></i></div></div>
+</section><section class="plan" id="plan5">
+<div class="hd"><div class="num">05</div><div><h3>朝のダイジェスト型</h3><div class="tag">今日見る分だけ先出しし、残りは畳む</div></div></div>
+<div class="mock"><div class="mmock"><div><div class="mpc"><div class="mbar">応募さん｜候補 330件</div><div class="mbody"><div class="mdigest"><b>今日の応募さん</b><span>締切が今日 3件／規約OK待ち 128件／GO済み 6件</span></div><div class="mlaneh" style="background:#2563eb">まず見る3件</div><div class="mrow" style=""><div class="mdl">あと4日 12/20</div><div class="mmain"><b>Hulu 直筆サイン入りポスター</b><span>Hulu Japan｜劇場版ポスター 1名</span></div><div class="mtags"><span class="mchip ">X</span><span class="mchip ok">一次OK</span></div></div><div class="mrow" style=""><div class="mdl">あと4日 12/20</div><div class="mmain"><b>インスタベース Amazonギフト1万円</b><span>Rebase｜Amazonギフト 1万円×5名</span></div><div class="mtags"><span class="mchip ">X</span><span class="mchip ok">一次OK</span></div></div><div class="mrow" style=""><div class="mdl">今日 12/16</div><div class="mmain"><b>ローソンのお菓子無料券 毎日1万名</b><span>ローソン｜お菓子無料券 10,000名</span></div><div class="mtags"><span class="mchip ">X</span><span class="mchip un">規約未確認</span></div></div><div class="mfold">残り 327件は締切順に畳んで表示 ▾</div></div></div></div><div><div class="mphone"><div class="mbar">応募さん</div><div class="mbody"><div class="mdigest"><b>今日の応募さん</b><span>今日締切 3件・GO済み 6件</span></div><div class="mrow" style=""><div class="mdl">あと4日 12/20</div><div class="mmain"><b>Hulu 直筆サイン入りポスター</b><span>Hulu Japan｜劇場版ポスター 1名</span></div><div class="mtags"><span class="mchip ">X</span><span class="mchip ok">一次OK</span></div></div><div class="mrow" style=""><div class="mdl">あと4日 12/20</div><div class="mmain"><b>インスタベース Amazonギフト1万円</b><span>Rebase｜Amazonギフト 1万円×5名</span></div><div class="mtags"><span class="mchip ">X</span><span class="mchip ok">一次OK</span></div></div></div></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>開いた瞬間に「今日やること」が3件に絞られて漏れない</li><li>朝の確認が短く済む</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>先出しの選び方（締切・規約・賞品の重み）を決める必要がある</li></ul></div></div>
+<div class="meter"><span>評価 80</span><div class="bar"><i style="width:80%"></i></div></div>
+</section>
+<div class="final"><h2>推しは案1「締切レーン型」</h2>
+<p>漏れの原因は見た目より「今日の分が埋もれること」やから、締切で色分けして急ぐものだけ先に目に入る案1が一番効くやぁん。規約チェックの山を崩す作業が中心なら案2との組み合わせもできるやぁん。番号で選んでほしいやぁん。</p></div>
+<footer>モックのキャンペーン名・主催・賞品・締切は2026-12-16時点の実データ。件数はcollect-a 150・b 150・c 30の計330件。</footer>
+</main></div>
+</body></html>
