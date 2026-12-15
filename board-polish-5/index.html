@@ -1,0 +1,408 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>5案比較ボードを使いやすくシュッとさせる5案</title>
+<meta name="description" content="5案比較ボードそのものの改善5案（いまここ目次・比較表を操作盤に・ざっくり／じっくり・選んだ番号の下固定バー・要点先出しカード）。標準デザインのまま、動く見本で比較。">
+<meta property="og:title" content="5案比較ボードを使いやすくシュッとさせる5案">
+<meta property="og:description" content="標準の青×黄デザインはそのまま。迷わず読めて、比べやすく、選んで返しやすくする5つの工夫を動く見本で比べる。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/board-polish-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/board-polish-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>比</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b;scroll-margin-top:34px}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert a{color:#2563eb;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+
+.mock.full{grid-template-columns:minmax(0,1fr)}
+
+.mock.demo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+.refs{margin-top:14px;background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:14px;padding:11px 15px;font-size:13.5px}
+.refs b{color:#0b2a7a}.refs a{color:#2563eb;font-weight:700}
+.dbox{background:#fff;border:2px solid #dbe6ff;border-radius:14px;min-width:0;overflow:hidden;position:relative}
+.dnote{font-size:12px;font-weight:800;color:#5b6b93;margin-top:8px}
+/* demo1 目次 */
+.d1{display:grid;grid-template-columns:118px minmax(0,1fr);height:300px}
+.d1 .side{background:#ffe45c;padding:10px 8px;display:flex;flex-direction:column;gap:6px}
+.d1 .side button{all:unset;cursor:pointer;background:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;gap:4px;line-height:1.2;white-space:nowrap;transition:background .2s,color .2s}
+.d1 .side button small{font:900 10px/1 ui-monospace,monospace;color:#8a6d00;margin-left:auto}
+.d1 .side button.on{background:#2563eb;color:#fff}.d1 .side button.on small{color:#ffe45c}
+.d1 .side button.seen:not(.on)::after{content:"✓";color:#2563eb;font-weight:900}
+.d1 .body{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.d1 .prog{height:5px;background:#e6edff;flex:none}.d1 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#38bdf8);transition:width .1s}
+.d1 .sc{overflow-y:auto;padding:10px 12px;flex:1;scroll-behavior:smooth}
+.d1 .blk{border:1.5px solid #dbe6ff;border-radius:10px;padding:10px;margin-bottom:10px;min-height:120px;font-size:12px}
+.d1 .blk b{display:block;color:#0b2a7a;font-size:13px}
+.d1 .blk .ln{height:7px;background:#eef3ff;border-radius:9px;margin-top:7px}
+/* demo2 表 */
+.d2 table{font-size:12.5px;table-layout:auto}
+.d2 th{padding:0}
+.d2 th button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:9px 8px;font-weight:800;white-space:nowrap}
+.d2 th button::after{content:" ↕";opacity:.55;font-size:11px}
+.d2 th button.asc::after{content:" ▲";opacity:1}.d2 th button.desc::after{content:" ▼";opacity:1}
+.d2 td{padding:8px;vertical-align:middle}
+.d2 tbody tr{cursor:pointer;transition:background .15s}.d2 tbody tr:hover{background:#f4f7ff}
+.d2 td.sc{white-space:nowrap}
+.d2 td.sc .m{display:block;height:5px;background:#e6edff;border-radius:9px;margin-top:3px;overflow:hidden}
+.d2 td.sc .m i{display:block;height:100%;background:#2563eb;border-radius:9px}
+.d2 td.best{background:#fff6c2}
+.d2 td.best b{color:#0b2a7a}
+.d2 .s{display:none}
+.d2 .go{color:#2563eb;font-weight:900;font-size:12px;white-space:nowrap}
+/* demo3 切替 */
+.d3{padding:12px}
+.seg{display:inline-flex;background:#eaf0ff;border-radius:999px;padding:4px;gap:2px;margin-bottom:10px}
+.seg button{all:unset;cursor:pointer;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:800;color:#12275e}
+.seg button.on{background:#2563eb;color:#fff}
+.mini{border:1.5px solid #dbe6ff;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.mini .h{display:flex;align-items:center;gap:10px}
+.mini .h .n{font:900 30px/1 ui-monospace,monospace;color:#2563eb}
+.mini .h b{display:block;color:#0b2a7a;font-size:14px;line-height:1.3}.mini .h small{display:block;color:#8a6d00;font-weight:700;font-size:12px}
+.mini .h .tot{margin-left:auto;font:900 15px ui-monospace,monospace;background:#ffe45c;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.mini .pic{height:52px;background:#f4f7ff;border:1.5px dashed #b9cdf7;border-radius:10px;margin-top:8px}
+.mini .more{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px}
+.mini .more div{background:#fffdf4;border:1px solid #f0e3a8;border-radius:9px;padding:6px 8px}
+.d3.brief .mini .more{display:none}
+.mini .one{font-size:12px;font-weight:700;margin-top:6px;color:#12275e}
+.d3:not(.brief) .mini .one{display:none}
+/* demo4 選択バー */
+.d4{padding:12px 12px 104px}
+.d4 .mini{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px}
+.d4 .mini .n{font:900 26px/1 ui-monospace,monospace;color:#2563eb}
+.d4 .mini b{color:#0b2a7a;font-size:13.5px}
+.d4 .star,.d4 .pk{all:unset;cursor:pointer;border-radius:999px;font-size:12px;font-weight:800;padding:6px 11px;white-space:nowrap}
+.d4 .star{border:2px solid #dbe6ff;color:#5b6b93}.d4 .star.on{border-color:#d9a400;background:#fff6c2;color:#8a6d00}
+.d4 .pk{background:#2563eb;color:#fff}.d4 .pk.on{background:#ffe45c;color:#12275e}
+.d4 .bar4{position:absolute;left:10px;right:10px;bottom:10px;background:#0b2a7a;color:#fff;border-radius:999px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;transform:translateY(80px);transition:transform .25s}
+.d4 .bar4.show{transform:none}
+.d4 .bar4 .c{color:#ffe45c}
+.d4 .bar4 button{all:unset;cursor:pointer;margin-left:auto;background:#ffe45c;color:#12275e;border-radius:999px;padding:6px 14px;font-weight:900;white-space:nowrap}
+.d4 .toast{position:absolute;left:50%;bottom:60px;opacity:0;transform:translate(-50%,8px);background:#12275e;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:6px 14px;transition:transform .25s;white-space:nowrap}
+.d4 .toast.show{opacity:1;transform:translate(-50%,0)}
+.d4 .toast{transition:opacity .2s,transform .2s}
+/* demo5 要点先出し */
+.d5{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.d5 .lbl5{font-size:11px;font-weight:900;color:#8a6d00;letter-spacing:.08em;margin-bottom:4px}
+.d5 .cd{border:1.5px solid #dbe6ff;border-radius:14px;padding:10px;font-size:11.5px}
+.d5 .cd .h{display:flex;align-items:center;gap:8px}
+.d5 .cd .n{font:900 28px/1 ui-monospace,monospace;color:#2563eb}
+.d5 .cd b{color:#0b2a7a;font-size:13px;display:block;line-height:1.3}.d5 .cd small{color:#8a6d00;font-weight:700;display:block}
+.d5 .cd .tot{margin-left:auto;text-align:center;font:900 18px/1 ui-monospace,monospace;color:#0b2a7a;background:#ffe45c;border-radius:12px;padding:6px 8px}
+.d5 .cd .tot span{display:block;font:800 9px sans-serif;color:#8a6d00;margin-top:2px}
+.d5 .old p{margin-top:6px;color:#5b6b93;line-height:1.55}
+.d5 .verdict{margin-top:8px;background:#eaf0ff;border-radius:9px;padding:6px 9px;font-weight:800;color:#0b2a7a}
+.d5 .pc{margin-top:6px;line-height:1.7}
+.d5 .pc .o{color:#2563eb;font-weight:900}.d5 .pc .t{color:#b45309;font-weight:900}
+.d5 details{margin-top:6px;border-top:1px dashed #dbe6ff;padding-top:6px}
+.d5 summary{cursor:pointer;font-weight:800;color:#2563eb}
+.d5 details p{margin-top:4px;color:#5b6b93}
+.pick+.pickhint{display:none}
+@media(max-width:820px){
+ .mock.demo{grid-template-columns:minmax(0,1fr)}
+ .d1{grid-template-columns:96px minmax(0,1fr)}
+ .d5{grid-template-columns:1fr}
+ .d2 table{font-size:12px}
+ .d2 th button{padding:8px 5px;font-size:11.5px}
+ .d2 td{padding:7px 5px}
+ .d2 td:first-child{white-space:nowrap}
+ .d2 .go,.d2 th:last-child,.d2 td:last-child:not(.sc){display:none}
+ .d2 .l{display:none}.d2 .s{display:inline}
+ .d4 .mini{gap:6px}.d4 .star,.d4 .pk{padding:6px 9px}
+}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 12%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+
+</style></head><body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 いまここ目次</a><a href="#p2">2 比較表を操作盤に</a><a href="#p3">3 ざっくり／じっくり</a><a href="#p4">4 選んだ番号の下固定バー</a><a href="#p5">5 要点先出しカード</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/student-karte-private-5/" target="_blank" rel="noopener">今の標準ボード ↗</a>
+</aside>
+<main><div class="col">
+<div class="kicker">5案比較ボード ＼ 使いやすさ改善 ／</div>
+<h1>比較ページ自体を<span class="hl">シュッと</span>させる5案</h1>
+<p class="lead">「5案！」で毎回出している比較ボードそのものの改善案。見た目（黄サイドバー・生成り地・濃紺・案カード・1ページ縦スクロール）は<b>今の標準のまま変えず</b>、<b>迷わず読めて、比べやすく、選んで返しやすい</b>ようにする工夫を5つ並べた。各案の枠の中は絵ではなく<b>実際に動く見本</b>なので、押したりスクロールしたりして試してみて。</p>
+<div class="alert"><b>参考の取り方。</b>Inspicadoの接続（MCP）はこの作業環境ではまだ承認待ちで検索が使えなかったため、Inspicadoの公開ページ（UI部品ごとの実例ページ）から、案ごとに別の部品と実例アプリを当てた。画面画像は規約どおり貼らず、出典リンクと「どこを取り込むか」だけ書いている。今のボードは標準正本 https://yukitchy.github.io/booking-trends-board/student-karte-private-5/ と同じ作りで、どの案も既存のボードに後から足せる。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">見やすさ＝ぱっと見て迷わないか。使いやすさ＝比べて選ぶまでの手数が減るか。シュッと感＝ページが短く・すっきり見えるか。入れやすさ＝全ボードの型に足す手間の軽さ（高いほど軽い）。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:22%"><col style="width:34%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:8%"></colgroup>
+<tr><th>案</th><th>何が変わるか</th><th>見やすさ</th><th>使いやすさ</th><th>シュッと感</th><th>入れやすさ</th><th>総合</th></tr>
+<tr><td>1 いまここ目次</td><td>サイドバーが今読んでいる場所を青で追いかけ、上に読み進みバー。見た案に✓</td><td>85</td><td>85</td><td>80</td><td>95</td><td><b>86</b></td></tr>
+<tr><td>2 比較表を操作盤に<span class=rec>推し</span></td><td>表の行を押すとその案へ飛ぶ。列で並べ替え、各列の1位を黄色で光らせる</td><td>90</td><td>95</td><td>85</td><td>90</td><td><b>90</b></td></tr>
+<tr><td>3 ざっくり／じっくり</td><td>上の切り替えで、案カードを「見出し＋モック＋一言」だけに縮める</td><td>90</td><td>80</td><td>95</td><td>70</td><td><b>84</b></td></tr>
+<tr><td>4 選んだ番号の下固定バー</td><td>「これにする」「候補」を押すと下にバーが出て、選んだ番号をいつでもコピー</td><td>75</td><td>90</td><td>75</td><td>80</td><td><b>80</b></td></tr>
+<tr><td>5 要点先出しカード</td><td>案カードの頭に総合点と「向いてる場面」1行。長い説明は「くわしく」に畳む</td><td>92</td><td>80</td><td>90</td><td>65</td><td><b>82</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア"><div class="sb"><span>2 比較表を操作盤に</span><span class="tr"><i style="width:90%"></i></span><span class="v">90</span></div><div class="sb"><span>1 いまここ目次</span><span class="tr"><i style="width:86%"></i></span><span class="v">86</span></div><div class="sb"><span>3 ざっくり／じっくり</span><span class="tr"><i style="width:84%"></i></span><span class="v">84</span></div><div class="sb"><span>5 要点先出しカード</span><span class="tr"><i style="width:82%"></i></span><span class="v">82</span></div><div class="sb"><span>4 選んだ番号の下固定バー</span><span class="tr"><i style="width:80%"></i></span><span class="v">80</span></div></div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>いまここ目次</h3><p class="tag">サイドバーが読んでいる場所を追いかける。長いボードでも迷子にならない</p></div></div>
+<div class="mock demo">
+<div><div class="dbox d1" id="d1">
+<div class="side"><button data-t="0">比べる</button><button data-t="1">1 案 <small>86</small></button><button data-t="2">2 案 <small>90</small></button><button data-t="3">3 案 <small>84</small></button><button data-t="4">推し</button></div>
+<div class="body"><div class="prog"><i></i></div><div class="sc">
+<div class="blk"><b>まず比べる</b><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div></div>
+<div class="blk"><b>01 案の名前</b><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+<div class="blk"><b>02 案の名前</b><div class="ln"></div><div class="ln" style="width:75%"></div></div>
+<div class="blk"><b>03 案の名前</b><div class="ln"></div><div class="ln" style="width:65%"></div></div>
+<div class="blk"><b>推し案</b><div class="ln"></div><div class="ln" style="width:50%"></div></div>
+</div></div></div>
+<div class="dnote">右の枠の中をスクロールしてみて。左の白いピルが追いかけて青くなる</div></div>
+<div class="flow"><span class="lbl">ボードでの動き</span>
+<div><i>1</i><span>下へ読み進めると、サイドバーの今いる案のピルだけが青になる（今は先頭の「まず比べる」が常に青）</span></div>
+<div><i>2</i><span>ページの一番上に細い読み進みバー。あとどれくらいで推し案か分かる</span></div>
+<div><i>3</i><span>一度見た案のピルに✓が付き、各案ピルの右に総合点が小さく出る。スマホは今の下のサムネレールが同じ役</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>見た目はほぼ今のまま。サイドバーが「目次」としてちゃんと働く</li><li>CSS数行とJS十数行で、既存の全ボードに一括で入れられる</li><li>ピルに点数が出るので、サイドバーだけで順位がざっと分かる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>比べやすさそのものは変わらない（迷子が減るだけ）</li><li>先頭の青ピルの意味が「まず比べる」から「今ここ」に変わる</li></ul></div>
+</div>
+<div class="refs"><b>参考：</b>Inspicado の目次部品 https://inspicado.com/elements/table-of-contents （Dovetail・Zeplin などの長いドキュメント画面で、今読んでいる見出しを目次側で強調する作り）と、サイドナビ https://inspicado.com/elements/side-navigation 。取り込むのは「今いる場所の強調」と「読み進み」の2点だけ。</div>
+<div class="meter">見やすさ<div class="bar"><i style="width:85%"></i></div>使いやすさ<div class="bar"><i style="width:85%"></i></div>シュッと感<div class="bar"><i style="width:80%"></i></div>入れやすさ<div class="bar"><i style="width:95%"></i></div></div>
+<button class="pick" type="button" data-pick="比較ボード改善 1 いまここ目次">1 これにする</button>
+</section>
+
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>比較表を操作盤に<span class="rec">推し</span></h3><p class="tag">表の行を押すと案へ飛ぶ。並べ替えと各列1位の黄色で、見るだけの表を「使う表」に</p></div></div>
+<div class="mock demo">
+<div><div class="dbox d2 tblwrap" style="display:block"><table id="d2">
+<thead><tr><th><button data-k="name">案</button></th><th><button data-k="a">見やすさ</button></th><th><button data-k="b">使いやすさ</button></th><th><button data-k="t">総合</button></th><th></th></tr></thead>
+<tbody>
+<tr data-go="p1" data-name="1" data-a="85" data-b="85" data-t="86"><td><span class="l">1 いまここ目次</span><span class="s">1 目次→</span></td></tr>
+<tr data-go="p2" data-name="2" data-a="90" data-b="95" data-t="90"><td><span class="l">2 比較表を操作盤に</span><span class="s">2 比較表→</span></td></tr>
+<tr data-go="p3" data-name="3" data-a="90" data-b="80" data-t="84"><td><span class="l">3 ざっくり／じっくり</span><span class="s">3 ざっくり→</span></td></tr>
+<tr data-go="p4" data-name="4" data-a="75" data-b="90" data-t="80"><td><span class="l">4 下固定バー</span><span class="s">4 下バー→</span></td></tr>
+<tr data-go="p5" data-name="5" data-a="92" data-b="80" data-t="82"><td><span class="l">5 要点先出し</span><span class="s">5 要点→</span></td></tr>
+</tbody></table></div>
+<div class="dnote">これはこのボード自身の点数。見出しを押すと並べ替え、行を押すとその案へ本当に飛ぶ</div></div>
+<div class="flow"><span class="lbl">ボードでの動き</span>
+<div><i>1</i><span>列の見出しを押すと、その物差しで高い順に並べ替わる（もう一度押すと逆順）</span></div>
+<div><i>2</i><span>各列で一番高いマスだけ薄い黄色。どの案が何で勝っているか、数字を読まずに分かる</span></div>
+<div><i>3</i><span>行を押すとその案カードへジャンプ。スマホのスコアバー表示も、1行押せばその案へ飛ぶ</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>毎回いちばん見る「まず比べる」の表が、そのまま案への入口になる。スクロールで探す手間が消える</li><li>「見やすさ重視なら？」のように物差しを変えて順位を見直せる</li><li>表の見た目は標準のまま（青ヘッダー・薄青罫）。部品が増えないのでうるさくならない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>点数のマスに数字以外（○△など）を入れているボードは、並べ替えの対象外にする必要がある</li><li>押せる行だと気づかれないと意味がないので、行末に小さく「見る→」を置く</li></ul></div>
+</div>
+<div class="refs"><b>参考：</b>Inspicado の表部品 https://inspicado.com/elements/table （実例に Notion https://inspicado.com/apps/1232780281/notion 、YNAB https://inspicado.com/apps/1010865877/ynab ）。取り込むのは「列見出しで並べ替え」「行がそのまま詳細への入口」「目立たせたいマスだけ色を敷く」の3点。</div>
+<div class="meter">見やすさ<div class="bar"><i style="width:90%"></i></div>使いやすさ<div class="bar"><i style="width:95%"></i></div>シュッと感<div class="bar"><i style="width:85%"></i></div>入れやすさ<div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" type="button" data-pick="比較ボード改善 2 比較表を操作盤に">2 これにする</button>
+</section>
+
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>ざっくり／じっくり</h3><p class="tag">上の切り替え1つで、案カードを要点だけに縮める。全案を一気に見渡せる</p></div></div>
+<div class="mock demo">
+<div><div class="dbox d3 brief" id="d3">
+<div class="seg"><button class="on" data-m="brief">ざっくり</button><button data-m="full">じっくり</button></div>
+<div class="mini"><div class="h"><span class="n">01</span><span><b>案の名前</b><small>ひとことの説明</small></span><span class="tot">86</span></div><div class="pic"></div><div class="one">○ 迷子にならない　△ 比べやすさは同じ</div><div class="more"><div><b>いいところ</b><br>・ひとつめ<br>・ふたつめ<br>・みっつめ</div><div><b>気をつける点</b><br>・ひとつめ<br>・ふたつめ</div></div></div>
+<div class="mini"><div class="h"><span class="n">02</span><span><b>案の名前</b><small>ひとことの説明</small></span><span class="tot">90</span></div><div class="pic"></div><div class="one">○ 表から飛べる　△ 気づかれる工夫が要る</div><div class="more"><div><b>いいところ</b><br>・ひとつめ<br>・ふたつめ<br>・みっつめ</div><div><b>気をつける点</b><br>・ひとつめ<br>・ふたつめ</div></div></div>
+</div>
+<div class="dnote">上の「ざっくり／じっくり」を押してみて</div></div>
+<div class="flow"><span class="lbl">ボードでの動き</span>
+<div><i>1</i><span>H1の下に「ざっくり／じっくり」の切り替え。最初は「ざっくり」</span></div>
+<div><i>2</i><span>ざっくり＝見出し・モック・○△の一言・総合点だけ。全5案がスマホ数画面に収まる</span></div>
+<div><i>3</i><span>気になったら「じっくり」で、いいところ／気をつける点・評価バーまで全部出る。どちらも1ページ縦スクロールのまま</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>ページの長さが半分以下になり、一番シュッと見える</li><li>「まず全体、気になったら詳しく」の順で読める</li><li>案の画面を切り替えるタブではないので、縦スクロールの決まりはそのまま</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>案ごとに「○△の一言」を毎回書き足す手間が増える</li><li>ざっくりのまま選ぶと、気をつける点を読み飛ばしやすい</li></ul></div>
+</div>
+<div class="refs"><b>参考：</b>Inspicado の切り替え部品 https://inspicado.com/elements/segmented-control （実例に Perplexity https://inspicado.com/apps/1668000334/perplexity 、Goodnotes https://inspicado.com/apps/1444383602/goodnotes ）。取り込むのは「同じ中身の表示の細かさを2択で切り替える」使い方だけ。</div>
+<div class="meter">見やすさ<div class="bar"><i style="width:90%"></i></div>使いやすさ<div class="bar"><i style="width:80%"></i></div>シュッと感<div class="bar"><i style="width:95%"></i></div>入れやすさ<div class="bar"><i style="width:70%"></i></div></div>
+<button class="pick" type="button" data-pick="比較ボード改善 3 ざっくり／じっくり">3 これにする</button>
+</section>
+
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>選んだ番号の下固定バー</h3><p class="tag">「これにする」「候補」を押すと下にバー。迷い中の候補もまとめてコピーできる</p></div></div>
+<div class="mock demo">
+<div><div class="dbox d4" id="d4">
+<div class="toast">コピーした。チャットに貼ってやぁん</div>
+<div class="mini"><span class="n">01</span><b>案の名前</b><button class="star" data-n="1">☆候補</button><button class="pk" data-n="1">これにする</button></div>
+<div class="mini"><span class="n">02</span><b>案の名前</b><button class="star" data-n="2">☆候補</button><button class="pk" data-n="2">これにする</button></div>
+<div class="mini"><span class="n">03</span><b>案の名前</b><button class="star" data-n="3">☆候補</button><button class="pk" data-n="3">これにする</button></div>
+<div class="bar4"><span class="lab"></span><button type="button">コピー</button></div>
+</div>
+<div class="dnote">「☆候補」を2つ押してから「これにする」を押してみて</div></div>
+<div class="flow"><span class="lbl">ボードでの動き</span>
+<div><i>1</i><span>各案に「☆候補」を足す。押すと下に紺のバー「候補 2・5」が出る</span></div>
+<div><i>2</i><span>「これにする」を押すとバーが「案2にする」に変わり、上に「コピーした」の通知が一瞬出る</span></div>
+<div><i>3</i><span>バーの「コピー」でいつでも貼り直せる。選び直しても上書きされるだけ。スマホはサムネレールの上に重ねる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>「2と5で迷ってる」をそのまま返せる。今は1案しかコピーできない</li><li>どのボタンを押したか、ページのどこにいても見える</li><li>コピーできたかが通知で分かる（今はボタンの文字が変わるだけ）</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>下に固定物が増える。スマホはサムネレールと重なるので高さの調整が要る</li><li>選んだ記録はそのページを開いている間だけ（保存はしない）</li></ul></div>
+</div>
+<div class="refs"><b>参考：</b>Inspicado の下から出る部品 https://inspicado.com/elements/bottom-sheet （実例に Instagram https://inspicado.com/apps/389801252/instagram 、LinkedIn https://inspicado.com/apps/288429040/linkedin ）と通知 https://inspicado.com/elements/toast 。取り込むのは「操作の結果を画面下にまとめて残す」と「一瞬の完了通知」。</div>
+<div class="meter">見やすさ<div class="bar"><i style="width:75%"></i></div>使いやすさ<div class="bar"><i style="width:90%"></i></div>シュッと感<div class="bar"><i style="width:75%"></i></div>入れやすさ<div class="bar"><i style="width:80%"></i></div></div>
+<button class="pick" type="button" data-pick="比較ボード改善 4 選んだ番号の下固定バー">4 これにする</button>
+</section>
+
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>要点先出しカード</h3><p class="tag">案カードの頭で結論が分かる。総合点と「向いてる場面」1行、長い説明は畳む</p></div></div>
+<div class="mock demo">
+<div><div class="dbox d5">
+<div><div class="lbl5">今</div><div class="cd old"><div class="h"><span class="n">01</span><span><b>案の名前</b><small>ひとことの説明</small></span></div><p>いいところ<br>・長めの説明がひとつめ<br>・長めの説明がふたつめ<br>・長めの説明がみっつめ</p><p>気をつける点<br>・長めの説明がひとつめ<br>・長めの説明がふたつめ</p><p>評価バー4本 → 総合点は表に戻らないと分からない</p></div></div>
+<div><div class="lbl5">改善後</div><div class="cd"><div class="h"><span class="n">01</span><span><b>案の名前</b><small>ひとことの説明</small></span><span class="tot">86<span>総合</span></span></div><div class="verdict">向いてる場面：長いボードで迷子になりがちなとき</div><div class="pc"><span class="o">○</span> 全ボードに一括で入る<br><span class="o">○</span> サイドバーで順位が分かる<br><span class="t">△</span> 比べやすさは変わらない</div><details><summary>くわしく（いいところ／気をつける点）</summary><p>今と同じ2カラムの説明と評価バーがここに入る。開いたときだけ出る。</p></details></div></div>
+</div>
+<div class="dnote">右の「くわしく」を押すと開く</div></div>
+<div class="flow"><span class="lbl">ボードでの動き</span>
+<div><i>1</i><span>案見出し（大きな番号の横に案名と説明の2行）の右端に、黄色い総合点バッジ</span></div>
+<div><i>2</i><span>見出しのすぐ下に「向いてる場面」1行と、○2つ△1つの要点</span></div>
+<div><i>3</i><span>今の「いいところ／気をつける点」と評価バーは「くわしく」に畳む。開けば今と同じ</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>カードを開いた瞬間に「何点で、どんな時の案か」が分かる</li><li>案カードが短くなり、5案続けて読んでも疲れない</li><li>見出しの形（横並び標準）はそのまま</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>中身の書き方が変わるので、過去ボードへの後付けは手作業になる</li><li>畳んだ側の情報は、開かないと読まれない</li></ul></div>
+</div>
+<div class="refs"><b>参考：</b>Inspicado のカード部品 https://inspicado.com/elements/card と、開け閉め部品 https://inspicado.com/elements/accordion 。取り込むのは「カードの頭に結論の数字」と「詳細は開いたときだけ」の2点。</div>
+<div class="meter">見やすさ<div class="bar"><i style="width:92%"></i></div>使いやすさ<div class="bar"><i style="width:80%"></i></div>シュッと感<div class="bar"><i style="width:90%"></i></div>入れやすさ<div class="bar"><i style="width:65%"></i></div></div>
+<button class="pick" type="button" data-pick="比較ボード改善 5 要点先出しカード">5 これにする</button>
+</section>
+
+<div class="final" id="final">
+<h2>推し案は2「比較表を操作盤に」。1「いまここ目次」と一緒に入れるのが一番効く</h2>
+<p>推し案は2「比較表を操作盤に」（90点）。比較ボードで毎回いちばん見るのは「まず比べる」の表で、今はそこで気になる案を見つけても、スクロールで探しに行くしかない。2なら表の行を押せばその案へ飛べて、列見出しで物差しを変えて並べ替えられ、各列の1位が黄色で光る。見た目の部品は増えないので標準の青×黄のすっきり感はそのまま、手数だけが減る。</p>
+<p>1「いまここ目次」（86点）はCSSとJSの数行で、既存の全ボードに一括で足せるので、2とセットで入れるのがおすすめ。3「ざっくり／じっくり」は一番シュッと見えるけど、案ごとの一言を毎回書く手間が増えるので、案の説明が長くなりがちなボードだけの選択肢に。選んだ案は標準デザインの仕様と土台CSSに書き足して、次の「5案！」から全部それで出す。番号を選んでコピーして、チャットに貼ってやぁん。</p>
+</div>
+<footer>5案比較ボード 使いやすさ改善5案 ／ 2026-12-15 ／ 土台は標準 student-karte-private-5 型。参考はInspicado公開ページ（画像の転載なし、出典リンクのみ）。各案の枠内は実際に動く見本</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ"><button type="button" data-plan="p1" class=on><img src="img/thumb-1.jpg" alt=""><span>1目次</span></button><button type="button" data-plan="p2"><img src="img/thumb-2.jpg" alt=""><span>2比較表</span></button><button type="button" data-plan="p3"><img src="img/thumb-3.jpg" alt=""><span>3ざっくり</span></button><button type="button" data-plan="p4"><img src="img/thumb-4.jpg" alt=""><span>4下バー</span></button><button type="button" data-plan="p5"><img src="img/thumb-5.jpg" alt=""><span>5要点</span></button></nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+
+/* demo1 いまここ目次 */
+(()=>{const r=document.getElementById('d1'),sc=r.querySelector('.sc'),bs=[...r.querySelectorAll('.side button')],blks=[...sc.querySelectorAll('.blk')],pr=r.querySelector('.prog i');
+ function up(){const max=sc.scrollHeight-sc.clientHeight;pr.style.width=(max>0?sc.scrollTop/max*100:0)+'%';
+  let cur=0;blks.forEach((b,i)=>{if(b.offsetTop-sc.offsetTop<=sc.scrollTop+40)cur=i});if(sc.scrollTop>=max-2)cur=blks.length-1;
+  bs.forEach((b,i)=>{b.classList.toggle('on',i===cur);if(i===cur)b.classList.add('seen')})}
+ sc.addEventListener('scroll',up,{passive:true});bs.forEach((b,i)=>b.addEventListener('click',()=>{sc.scrollTop=blks[i].offsetTop-sc.offsetTop-4}));up()})();
+
+/* demo2 比較表を操作盤に */
+(()=>{const t=document.getElementById('d2'),tb=t.tBodies[0],keys=['a','b','t'];
+ const best={};keys.forEach(k=>best[k]=Math.max(...[...tb.rows].map(r=>+r.dataset[k])));
+ [...tb.rows].forEach(r=>{keys.forEach(k=>{const v=+r.dataset[k],td=document.createElement('td');td.className='sc'+(v===best[k]?' best':'');td.innerHTML=(k==='t'?'<b>'+v+'</b>':v)+'<span class="m"><i style="width:'+v+'%"></i></span>';r.appendChild(td)});
+  const g=document.createElement('td');g.innerHTML='<span class="go">見る→</span>';r.appendChild(g);
+  r.addEventListener('click',()=>jumpPlan(r.dataset.go))});
+ t.querySelectorAll('th button').forEach(btn=>btn.addEventListener('click',()=>{const k=btn.dataset.k,asc=btn.classList.contains('desc')?true:btn.classList.contains('asc')?false:(k==='name');
+  t.querySelectorAll('th button').forEach(x=>x.classList.remove('asc','desc'));btn.classList.add(asc?'asc':'desc');
+  [...tb.rows].sort((x,y)=>(asc?1:-1)*(+x.dataset[k]-+y.dataset[k])).forEach(r=>tb.appendChild(r))}))})();
+
+/* demo3 ざっくり／じっくり */
+(()=>{const r=document.getElementById('d3');r.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{r.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));r.classList.toggle('brief',b.dataset.m==='brief')}))})();
+
+/* demo4 選んだ番号の下固定バー */
+(()=>{const r=document.getElementById('d4'),bar=r.querySelector('.bar4'),lab=bar.querySelector('.lab'),toast=r.querySelector('.toast');const st={pick:null,cand:new Set()};let tm;
+ function text(){const c=[...st.cand].sort().join('・');return st.pick?('案'+st.pick+'にする'+(c?'（候補 '+c+'）':'')):('候補 '+c+' で迷い中')}
+ function render(){const on=st.pick||st.cand.size;bar.classList.toggle('show',!!on);
+  lab.innerHTML=st.pick?'<span class="c">案'+st.pick+'</span>にする'+(st.cand.size?'　候補 '+[...st.cand].sort().join('・'):''):'候補 <span class="c">'+[...st.cand].sort().join('・')+'</span>';
+  r.querySelectorAll('.pk').forEach(b=>{b.classList.toggle('on',b.dataset.n===st.pick);b.textContent=b.dataset.n===st.pick?'選んだ':'これにする'});
+  r.querySelectorAll('.star').forEach(b=>{const o=st.cand.has(b.dataset.n);b.classList.toggle('on',o);b.textContent=o?'★候補':'☆候補'})}
+ async function cp(){await copyText(text());toast.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove('show'),1500)}
+ r.querySelectorAll('.star').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.n;st.cand.has(n)?st.cand.delete(n):st.cand.add(n);render()}));
+ r.querySelectorAll('.pk').forEach(b=>b.addEventListener('click',()=>{st.pick=b.dataset.n;render();cp()}));
+ bar.querySelector('button').addEventListener('click',cp);render()})();
+</script></body></html>
