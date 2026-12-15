@@ -962,8 +962,8 @@ function renderTips(){
 }
 $("tipQ").addEventListener("input",renderTips);
 /* 生徒向け英語1枚画像（中身は tips-en.js、描画は tip-sheet.js）。宛名なし・事実だけ。
-   見せ方は SHEET_STYLE を差し替えるだけで変わる：phone / print / wide / diagram / worksheet */
-const SHEET_STYLE="phone";
+   見せ方は SHEET_STYLE を差し替えるだけで変わる：wideQuiz（横長の早見表＋確認問題・2026-12-15採用）/ phone / print / wide / diagram / worksheet */
+const SHEET_STYLE="wideQuiz";
 function openSheetImage(id){
   const d=TIPS_EN[id];if(!d)return;
   const cv=TipSheet.render(d,SHEET_STYLE);

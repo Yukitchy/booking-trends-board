@@ -2,7 +2,7 @@
    使い方：
      TipSheet.render(data, style)  → <canvas>（data は TIPS_EN の1件）
      TipSheet.save(data, style, id) → iPhone は共有シート（「画像を保存」）、PCはダウンロード
-   style：phone（スマホ縦カード）/ print（印刷向けプリント）/ wide（横長の早見表）/ diagram（図だけ）/ worksheet（練習問題つき）
+   style：wideQuiz（横長の早見表＋確認問題・本番ボタン）/ phone（スマホ縦カード）/ print（印刷向けプリント）/ wide（横長の早見表）/ diagram（図だけ）/ worksheet（練習問題つき）
    宛名・日付・生徒名は描かない（データにも持たない）。 */
 (function () {
   const FF = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",-apple-system,"Helvetica Neue",Arial,sans-serif';
@@ -526,7 +526,80 @@
     return y + 64;
   }
 
+  /* ---------- 3+5 横長の早見表＋下に確認問題（本番ボタンの形） ----------
+     上は wide と同じ。下に worksheet の「1. Fill in the blank」「2. Fix the mistake」を左右2列で置き、
+     切り取り線の下に答えを左右2列で出す */
+  function wideQuiz(g, d, W) {
+    const P = 72, CW = W - P * 2, gap = 48;
+    let y = wide(g, d, W) - 64 + 44;
+    const hasQ = d.quiz && d.quiz.length, hasM = d.mistakes && d.mistakes.length;
+    if (!hasQ && !hasM) return y + 52;
+    const colW = hasQ && hasM ? (CW - gap) / 2 : CW;
+    const xL = P, xR = hasQ ? P + colW + gap : P;
+
+    // 見出しの帯
+    g.hline(P, W - P, y + 24, C.line, 3);
+    const lab0 = "Check yourself";
+    const lw0 = g.w(lab0, 30, 900) + 48;
+    if (g.on) g.rr(W / 2 - lw0 / 2, y, lw0, 48, 24, C.navy);
+    g.center(lab0, W / 2, y + 24, 30, 900, C.yellow);
+    y += 48 + 32;
+
+    const fill = (gg, x, yy, w) => {
+      let h = secTitle(gg, "1. Fill in the blank", x, yy, 32) + 14;
+      let cx = x;
+      (d.choices || []).forEach(ch => { cx += gg.pill(ch, cx, yy + h, { px: 28, wt: 900, padX: 20, h: 50, r: 14, bg: C.white, stroke: C.navy, lw: 3, color: C.navy }) + 14; });
+      h += 50 + 24;
+      d.quiz.forEach((q, i) => {
+        gg.badge(String(i + 1), x + 22, yy + h + 25, 22, C.blue, C.white, 24);
+        let k = gg.text(blank(q[0]), x + 62, yy + h, { px: 30, wt: 700, color: C.navy, w: w - 62, lh: 1.55 });
+        k += gg.text(q[1], x + 62, yy + h + k, { px: 22, wt: 500, color: C.mut, w: w - 62, lh: 1.5 });
+        h += k + 22;
+      });
+      return h;
+    };
+    const fix = (gg, x, yy, w) => {
+      let h = secTitle(gg, "2. Fix the mistake", x, yy, 32) + 14;
+      d.mistakes.forEach(([ng], i) => {
+        gg.badge(String(i + 1), x + 22, yy + h + 25, 22, C.blue, C.white, 24);
+        h += gg.text(ng, x + 62, yy + h, { px: 30, wt: 700, color: C.navy, w: w - 62, lh: 1.55 }) + 12;
+        gg.hline(x + 62, x + w, yy + h + 28, "#b9cdf7", 2.5, [3, 9]); h += 52;
+      });
+      return h;
+    };
+    const qh = Math.max(hasQ ? fill(g.dry(), 0, 0, colW) : 0, hasM ? fix(g.dry(), 0, 0, colW) : 0);
+    if (hasQ) fill(g, xL, y, colW);
+    if (hasM) fix(g, xR, y, colW);
+    y += qh + 24;
+
+    g.hline(P, W - P, y + 20, C.mut, 2.5, [14, 10]);
+    const lab = "✂  Answers";
+    const lw = g.w(lab, 24, 900) + 28;
+    if (g.on) g.rr(W / 2 - lw / 2, y, lw, 40, 20, C.bg);
+    g.center(lab, W / 2, y + 20, 24, 900, C.mut);
+    y += 64;
+
+    const ansQ = (gg, x, yy, w) => {
+      let h = 0;
+      d.quiz.forEach((q, i) => { h += gg.text((i + 1) + ".  " + q[2] + "  —  " + q[3], x, yy + h, { px: 23, wt: 600, color: C.mut, w, lh: 1.55 }) + 4; });
+      return h;
+    };
+    const ansM = (gg, x, yy, w) => {
+      let h = 0;
+      d.mistakes.forEach(([, ok, why], i) => {
+        h += gg.text((i + 1) + ".  " + ok, x, yy + h, { px: 23, wt: 700, color: C.navy, w, lh: 1.55 });
+        h += gg.text(why, x + 34, yy + h, { px: 20, wt: 500, color: C.mut, w: w - 34, lh: 1.5 }) + 8;
+      });
+      return h;
+    };
+    const ah = Math.max(hasQ ? ansQ(g.dry(), 0, 0, colW) : 0, hasM ? ansM(g.dry(), 0, 0, colW) : 0);
+    if (hasQ) ansQ(g, xL, y, colW);
+    if (hasM) ansM(g, xR, y, colW);
+    return y + ah + 64;
+  }
+
   const STYLES = {
+    wideQuiz: { w: 1920, bg: C.bg, fn: wideQuiz, label: "横長の早見表＋確認問題" },
     phone: { w: 1080, bg: C.bg, fn: phone, label: "スマホ縦カード" },
     print: { w: 1240, bg: C.white, fn: print, label: "プリント（印刷向け）" },
     wide: { w: 1920, bg: C.bg, fn: wide, label: "横長の早見表" },
@@ -564,5 +637,5 @@
   }
   async function save(d, style, id) { return saveFile(await fileOf(render(d, style), id, style)); }
 
-  window.TipSheet = { render, save, fileOf, saveFile, STYLES, DEFAULT: "phone" };
+  window.TipSheet = { render, save, fileOf, saveFile, STYLES, DEFAULT: "wideQuiz" };
 })();
