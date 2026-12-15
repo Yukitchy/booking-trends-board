@@ -1365,7 +1365,8 @@ ${t.rest.length?`<div class="bnext"><span>このあと</span>${t.rest.map(x=>`<b
 </div><div>
 <div class="bsec"><span>今日のポイント</span><span class="gp">${esc(s.goal)}・${esc(s.level)}</span></div>
 <div class="brows">${rows.map((r,i)=>`<div class="brow ${r[0]}"><span class="ix">${r[0]==="warn"?"!":i+1}</span><div class="tx"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></div>`).join("")}</div>
-</div></div>`;
+</div></div>${window.PLAN?PLAN.briefHTML(e,s):""}`;
+  if(window.PLAN)PLAN.bind(e,s);
   box.querySelectorAll("[data-bk]").forEach(b=>b.addEventListener("click",()=>openKarte(e.st)));
   box.querySelector("[data-bstart]").addEventListener("click",()=>startLesson(e.st));
   const bt=box.querySelector("[data-btest]");if(bt)bt.addEventListener("click",()=>openTest(e.st));
@@ -1609,4 +1610,5 @@ renderBrief("pop");setInterval(watch,1000);
 </script>
 <script src="review-notes.js"></script>
 <script src="explain-drawer.js"></script>
+<script src="today-plan.js"></script>
 </body></html>
