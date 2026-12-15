@@ -1,0 +1,449 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>レストランレビュー記事 5案（Inspicado の実画面から）</title>
+<meta name="description" content="tips のレストラン・カフェ記事に足す5案：判定カード・これを頼め・3行の要点・メニュー写真つき価格表・こんな時に＋行った時間。上島珈琲 京橋の記事で試作。本番は未変更。">
+<meta property="og:title" content="レストランレビュー記事 5案（Inspicado の実画面から）">
+<meta property="og:description" content="Yelp・Beli・The Infatuation・Google マップの店ページの型を、食レポ記事に合わせた5案。本番は未変更。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/restaurant-review-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/restaurant-review-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>食</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b;scroll-margin-top:34px}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert a{color:#2563eb;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.motif{margin-top:14px;background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:14px;padding:11px 15px;font-size:13.5px}
+.motif b{color:#0b2a7a}
+.motif a{color:#2563eb;font-weight:700}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+.nowgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:20px}
+.nowgrid figure{margin:0;min-width:0}
+.nowgrid figcaption{font-size:12.5px;color:#5b6b93;text-align:center;margin-top:8px;font-weight:700}
+.issues{margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:18px 22px}
+.issues ol{padding-left:22px;font-size:14.5px}.issues li{margin:5px 0}
+.issues li b{color:#0b2a7a}
+.issues .to{display:inline-block;background:#eaf0ff;color:#2563eb;font-size:11.5px;font-weight:900;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+
+/* ───── スマホ画面モック（だんどりー実物の色：生成り #ede6d6・白カード・墨 #1d1d1f・赤 #e60012・WhatsApp緑・Viator深緑・Airbnb赤）1u = 実機390px幅の1px */
+.phone{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:40px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.scr{position:relative;aspect-ratio:390/844;border-radius:31px;overflow:hidden;background:#ede6d6;container-type:inline-size;--u:calc(100cqw/390);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#1d1d1f;line-height:1.3;font-size:11px}
+.scr>*{font-size:calc(var(--u)*14)}
+.scr img{display:block}
+.scr .shot{width:100%;height:100%;object-fit:cover;object-position:top}
+.nowgrid .scr{background:#fff}
+.dh{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*64);background:#fbfaf7;border-bottom:1px solid #e3ded2;display:flex;align-items:center;padding:0 calc(var(--u)*14);gap:calc(var(--u)*10);z-index:9}
+.dh .lg{height:calc(var(--u)*22);width:auto}
+.dh .gap{flex:1}
+.ic{width:calc(var(--u)*36);height:calc(var(--u)*36);border-radius:50%;display:grid;place-items:center;color:#444}
+.ic svg{width:calc(var(--u)*21);height:calc(var(--u)*21)}
+.newb{background:#1d1d1f;color:#fff;border-radius:999px;font-weight:800;font-size:calc(var(--u)*14);padding:calc(var(--u)*9) calc(var(--u)*14);white-space:nowrap}
+.body{position:absolute;left:0;right:0;top:calc(var(--u)*64);bottom:0;padding:calc(var(--u)*12) calc(var(--u)*12) 0;overflow:hidden}
+.card{background:#fff;border-radius:calc(var(--u)*18);box-shadow:0 1px 0 #0000000d}
+.tabbar{position:absolute;left:calc(var(--u)*10);right:calc(var(--u)*10);bottom:calc(var(--u)*12);height:calc(var(--u)*62);background:#fff;border-radius:calc(var(--u)*32);box-shadow:0 calc(var(--u)*2) calc(var(--u)*10) #0002;display:flex;align-items:center;padding:0 calc(var(--u)*6);z-index:8}
+.tabbar span{flex:1;text-align:center;font-size:calc(var(--u)*10.5);font-weight:800;color:#555;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*6) 0;border-radius:calc(var(--u)*24)}
+.tabbar span svg{width:calc(var(--u)*19);height:calc(var(--u)*19)}
+.tabbar span.on{background:#1d1d1f;color:#fff}
+.tabbar span .bd{position:absolute;margin:calc(var(--u)*-4) 0 0 calc(var(--u)*18);background:#e60012;color:#fff;font-size:calc(var(--u)*9.5);border-radius:999px;padding:0 calc(var(--u)*5);line-height:1.5}
+.tabbar span{position:relative}
+.ch{flex:none;width:calc(var(--u)*34);height:calc(var(--u)*34);border-radius:calc(var(--u)*9);display:grid;place-items:center;color:#fff;font-weight:900;font-size:calc(var(--u)*15)}
+.ch.wa{background:#25d366}.ch.vi{background:#0b8a6a}.ch.ab{background:#ff385c}.ch.ml{background:#3367c4}
+.ch svg{width:62%;height:62%}
+.pill{display:inline-block;border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);padding:calc(var(--u)*2) calc(var(--u)*8);white-space:nowrap}
+.p-red{background:#e60012;color:#fff}.p-rs{background:#fde8e8;color:#c8102e}.p-gr{background:#e6f5ea;color:#1c7c3a}.p-be{background:#efe9db;color:#7a6a4a}.p-or{background:#fff1dc;color:#a65f00}
+.mut{color:#777}
+.ttl{font-weight:900;font-size:calc(var(--u)*15)}
+.sec{font-size:calc(var(--u)*12);font-weight:800;color:#7a6a4a;margin:calc(var(--u)*12) calc(var(--u)*4) calc(var(--u)*6);display:flex;justify-content:space-between}
+.sec b{color:#e60012}
+
+/* 共通追加 */
+.bk2{display:flex;align-items:center;gap:calc(var(--u)*8);padding:0 calc(var(--u)*14);height:calc(var(--u)*64);position:absolute;left:0;right:0;top:0;background:#fbfaf7;border-bottom:1px solid #e3ded2;z-index:9;font-weight:900;font-size:calc(var(--u)*16)}
+.bk2 .bkl{font-weight:800;color:#7a6a4a;font-size:calc(var(--u)*13)}
+.bk2 .gap{flex:1}
+.livep{display:inline-flex;align-items:center;gap:calc(var(--u)*5);background:#e60012;color:#fff;border-radius:999px;font-weight:800;font-size:calc(var(--u)*11);padding:calc(var(--u)*3) calc(var(--u)*9)}
+.livep i{width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+
+.still .scr *{animation:none!important}
+/* 共通の小部品 */
+.kk{font-size:calc(var(--u)*11);font-weight:800;color:#7a6a4a;margin-bottom:calc(var(--u)*6);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*6)}
+.em{font-style:normal;background:#fff1dc;color:#a65f00;border-radius:calc(var(--u)*4);padding:0 calc(var(--u)*2);font-weight:800}
+.bs{display:flex;gap:calc(var(--u)*8);margin-top:calc(var(--u)*9)}
+.bs span{flex:1;text-align:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*12);padding:calc(var(--u)*8) 0;background:#f1ece1}
+.bs span.pr{flex:1.6;background:#1d1d1f;color:#fff}
+.acts{position:absolute;left:calc(var(--u)*12);right:calc(var(--u)*12);bottom:calc(var(--u)*86);display:flex;gap:calc(var(--u)*8);z-index:7}
+.acts span{flex:1;height:calc(var(--u)*46);display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*13);background:#fff;box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) #0002}
+.acts span.pr{flex:1.3;background:#1d1d1f;color:#fff}
+.lst .r{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*9) calc(var(--u)*12);border-bottom:1px solid #f0ebe0}
+.lst .r:last-child{border-bottom:0}
+.lst .tx{flex:1;min-width:0}
+.lst b{display:block;font-size:calc(var(--u)*12.5)}
+.lst small{color:#777;font-size:calc(var(--u)*10.5)}
+.lst .d{width:calc(var(--u)*34);color:#7a6a4a;font-weight:800;font-size:calc(var(--u)*12);font-variant-numeric:tabular-nums;flex:none}
+.dot{flex:none;width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%}
+.d-gr{background:#1c7c3a}.d-or{background:#f5a623}.d-rd{background:#e60012}.d-be{background:#c9bfa8}
+
+/* F1 確定申告の下準備 */
+.f1 .sum{padding:calc(var(--u)*12) calc(var(--u)*14);border-left:calc(var(--u)*5) solid #1c7c3a}
+.f1 .sum .row{display:flex;gap:calc(var(--u)*8);margin-top:calc(var(--u)*8)}
+.f1 .sum .row div{flex:1;min-width:0;background:#fbfaf7;border-radius:calc(var(--u)*10);padding:calc(var(--u)*7) calc(var(--u)*9)}
+.f1 .sum small{display:block;color:#777;font-size:calc(var(--u)*10);font-weight:800}
+.f1 .sum b{font-size:calc(var(--u)*14.5);font-weight:900;font-variant-numeric:tabular-nums}
+.f1 .prog{display:flex;align-items:center;gap:calc(var(--u)*8);margin-top:calc(var(--u)*9);font-size:calc(var(--u)*11);font-weight:800;color:#7a6a4a}
+.f1 .prog .tr{flex:1;height:calc(var(--u)*8);background:#efe9db;border-radius:99px;overflow:hidden}
+.f1 .prog .tr i{display:block;height:100%;width:82%;background:#1c7c3a;border-radius:99px}
+.f1 .lst .ic2{flex:none;width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:calc(var(--u)*8);display:grid;place-items:center;background:#fde8e8;color:#c8102e}
+.f1 .lst .ic2.ok{background:#e6f5ea;color:#1c7c3a}
+.f1 .lst .ic2 svg{width:62%;height:62%}
+.f1 .r.ng{animation:ng6 6s infinite}
+@keyframes ng6{0%,30%{background:#fff}40%,100%{background:#fff6f6}}
+/* F2 行程の組み立て */
+.f2 .pref{padding:calc(var(--u)*10) calc(var(--u)*14)}
+.f2 .pref .cps{display:flex;flex-wrap:wrap;gap:calc(var(--u)*5)}
+.f2 .seg{display:flex;gap:calc(var(--u)*5);margin-top:calc(var(--u)*8)}
+.f2 .seg span{flex:1;text-align:center;background:#fff;border-radius:999px;padding:calc(var(--u)*6) 0;font-size:calc(var(--u)*11);font-weight:800;color:#777}
+.f2 .seg span.on{background:#1d1d1f;color:#fff}
+.f2 .tl{margin-top:calc(var(--u)*8);padding:calc(var(--u)*6) calc(var(--u)*12)}
+.f2 .st{display:flex;gap:calc(var(--u)*10);padding:calc(var(--u)*6) 0;align-items:flex-start;position:relative}
+.f2 .st .tm{flex:none;width:calc(var(--u)*38);font-weight:900;font-size:calc(var(--u)*12);font-variant-numeric:tabular-nums;color:#1d1d1f;line-height:1.35}
+.f2 .st .tx{flex:1;min-width:0;font-size:calc(var(--u)*12);font-weight:800;line-height:1.35}
+.f2 .st .tx small{display:block;color:#777;font-weight:700;font-size:calc(var(--u)*10.5)}
+.f2 .st.mv .tx{color:#7a6a4a;font-weight:700;font-size:calc(var(--u)*11)}
+.f2 .st .nt{display:inline-block;margin-top:calc(var(--u)*3);background:#fff1dc;color:#a65f00;border-radius:999px;font-size:calc(var(--u)*10);font-weight:800;padding:calc(var(--u)*1) calc(var(--u)*7)}
+.f2 .st .nt.ok{background:#e6f5ea;color:#1c7c3a}
+.f2 .tot{display:flex;justify-content:space-between;border-top:1px solid #f0ebe0;padding:calc(var(--u)*7) 0 calc(var(--u)*3);font-size:calc(var(--u)*11);font-weight:800;color:#7a6a4a}
+.f2 .tot b{color:#1d1d1f;font-variant-numeric:tabular-nums}
+.f2 .st.new{animation:nw7 6s infinite}
+@keyframes nw7{0%,30%{opacity:.25}40%,100%{opacity:1}}
+/* F3 相手の言葉で下書き */
+.f3 .gm{padding:calc(var(--u)*10) calc(var(--u)*14)}
+.f3 .gm .who{display:flex;align-items:center;gap:calc(var(--u)*9)}
+.f3 .gm .who .tx{flex:1;min-width:0}
+.f3 .gm .who b{display:block;font-size:calc(var(--u)*13)}
+.f3 .gm .who small{color:#777;font-size:calc(var(--u)*10.5)}
+.f3 .gm .ch{width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:calc(var(--u)*8);font-size:calc(var(--u)*13)}
+.f3 .gm p{margin-top:calc(var(--u)*7);font-size:calc(var(--u)*11.5);color:#444;line-height:1.45}
+.f3 .dr{margin-top:calc(var(--u)*8);padding:calc(var(--u)*10) calc(var(--u)*14);border-left:calc(var(--u)*5) solid #1d1d1f}
+.f3 .dr p{font-size:calc(var(--u)*12);font-weight:700;line-height:1.5}
+.f3 .bt{margin-top:calc(var(--u)*8);padding:calc(var(--u)*10) calc(var(--u)*14);background:#fbf6ea}
+.f3 .bt p{font-size:calc(var(--u)*11.5);color:#5a4d33;line-height:1.5}
+.f3 .bt .kk em{font-style:normal;background:#e6f5ea;color:#1c7c3a;border-radius:999px;padding:0 calc(var(--u)*7)}
+.f3 .bt{animation:bt8 6s infinite}
+@keyframes bt8{0%,30%{opacity:.3}40%,100%{opacity:1}}
+/* F4 コース別の成績表 */
+.f4 .seg{display:flex;gap:calc(var(--u)*5)}
+.f4 .seg span{flex:1;text-align:center;background:#fff;border-radius:999px;padding:calc(var(--u)*6) 0;font-size:calc(var(--u)*11);font-weight:800;color:#777}
+.f4 .seg span.on{background:#1d1d1f;color:#fff}
+.f4 .tb{margin-top:calc(var(--u)*8);padding:calc(var(--u)*4) calc(var(--u)*12)}
+.f4 .cr{padding:calc(var(--u)*9) 0;border-bottom:1px solid #f0ebe0}
+.f4 .cr:last-child{border-bottom:0}
+.f4 .cr .top{display:flex;align-items:center;gap:calc(var(--u)*8)}
+.f4 .cr .top b{flex:1;min-width:0;font-size:calc(var(--u)*12.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f4 .cr .top .v{flex:none;font-weight:900;font-size:calc(var(--u)*13);font-variant-numeric:tabular-nums}
+.f4 .cr .tr{height:calc(var(--u)*7);background:#efe9db;border-radius:99px;overflow:hidden;margin-top:calc(var(--u)*5)}
+.f4 .cr .tr i{display:block;height:100%;background:#7a6a4a;border-radius:99px}
+.f4 .cr.hi .tr i{background:#1c7c3a}.f4 .cr.lo .tr i{background:#e60012}
+.f4 .cr small{display:block;color:#777;font-size:calc(var(--u)*10.5);margin-top:calc(var(--u)*4);font-variant-numeric:tabular-nums}
+.f4 .note{margin-top:calc(var(--u)*8);padding:calc(var(--u)*9) calc(var(--u)*14);font-size:calc(var(--u)*11);color:#7a6a4a;font-weight:700;line-height:1.45}
+.f4 .note b{color:#1d1d1f}
+.f4 .cr.lo{animation:lo9 6s infinite}
+@keyframes lo9{0%,30%{background:#fff}40%,100%{background:#fff6f6}}
+/* F5 ネタ帳から記事の下書き */
+.f5 .src{padding:calc(var(--u)*10) calc(var(--u)*14)}
+.f5 .src .ttl{margin-bottom:calc(var(--u)*7)}
+.f5 .src .cps{display:flex;flex-wrap:wrap;gap:calc(var(--u)*5)}
+.f5 .art{margin-top:calc(var(--u)*8);padding:calc(var(--u)*10) calc(var(--u)*14)}
+.f5 .art .en{font-size:calc(var(--u)*13.5);font-weight:900;line-height:1.35}
+.f5 .art ol{margin:calc(var(--u)*6) 0 0;padding-left:calc(var(--u)*18);font-size:calc(var(--u)*11.5);font-weight:700;color:#444;line-height:1.55}
+.f5 .chk{margin-top:calc(var(--u)*8);padding:calc(var(--u)*4) calc(var(--u)*12)}
+.f5 .chk .r{display:flex;align-items:center;gap:calc(var(--u)*8);padding:calc(var(--u)*7) 0;border-bottom:1px solid #f0ebe0;font-size:calc(var(--u)*11.5);font-weight:800}
+.f5 .chk .r:last-child{border-bottom:0}
+.f5 .chk .r span:not(.dot){flex:1;min-width:0}
+.f5 .art{animation:ar10 6s infinite}
+@keyframes ar10{0%,30%{opacity:.35}40%,100%{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){.scr *{animation:none!important}}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .nowgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 8px}
+ .nowgrid .phone{border-radius:18px;padding:4px}
+ .nowgrid .scr{border-radius:14px}
+ .nowgrid figcaption{font-size:11px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 12%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+</style><style>
+/* 記事モック：記事側の今の見た目（白地・濃灰文字・朱 #b32700）のまま */
+.art{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:40px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.art .pg{border-radius:31px;overflow:hidden;background:#fff;color:#2b2b2b;font-family:"Noto Sans","Noto Sans JP",-apple-system,sans-serif;line-height:1.35;height:500px;position:relative}
+.art .pg:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.art .hero{position:relative;height:150px;background:#333 center/cover}
+.art .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.62))}
+.art .hero .chip{position:absolute;left:12px;top:12px;background:#fff;color:#b32700;font:800 8.5px/1 "Noto Sans",sans-serif;letter-spacing:.08em;padding:5px 8px 5px;border-radius:99px}
+.art .hero h5{position:absolute;left:12px;right:12px;bottom:10px;color:#fff;font-size:16px;line-height:1.15;font-weight:800}
+.art .in{padding:10px 12px}
+.art .k{font-size:8.5px;font-weight:800;letter-spacing:.1em;color:#6f6f6f;text-transform:uppercase;margin:10px 0 5px}
+.art p{font-size:10px;line-height:1.5;color:#3a3a3a}
+.art .hi{outline:2.5px solid #2563eb;outline-offset:2px;border-radius:10px;padding:6px 7px;margin:10px 0 4px}
+/* 案1 判定カード */
+.vd{border:1.5px solid #e6e6e6;border-radius:12px;padding:10px}
+.vd .top{display:flex;align-items:center;gap:9px}
+.vd .sc{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#b32700;color:#fff;display:grid;place-items:center;font:800 17px/1 "Noto Sans",sans-serif;padding-bottom:2px}
+.vd .top b{font-size:11.5px;display:block;line-height:1.25}.vd .top small{font-size:9px;color:#6f6f6f}
+.vd .gi{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.vd .gi div{background:#f5f5f5;border-radius:8px;padding:6px 7px;font-size:9px;line-height:1.35}
+.vd .gi i{font-style:normal;font-weight:800;display:block;font-size:8px;letter-spacing:.06em;margin-bottom:2px}
+.vd .gi .go i{color:#1f7a45}.vd .gi .no i{color:#b32700}
+.vd .sub3{display:flex;gap:5px;margin-top:8px}
+.vd .sub3 span{flex:1;text-align:center;border:1px solid #e6e6e6;border-radius:8px;padding:4px 0 5px;font-size:8px;color:#6f6f6f}
+.vd .sub3 b{display:block;font-size:12px;color:#2b2b2b}
+.vd .leg{margin-top:7px;font-size:8px;color:#6f6f6f}
+/* 案2 これを頼め */
+.ord{display:flex;gap:8px;overflow:hidden}
+.ord .c{flex:0 0 112px}
+.ord img{display:block;width:112px;height:84px;object-fit:cover;border-radius:9px}
+.ord b{display:block;font-size:10px;margin-top:5px;line-height:1.25}
+.ord small{display:block;font-size:8.5px;color:#6f6f6f;margin-top:2px}
+.ord .pr{color:#b32700;font-weight:800}
+.ord .ph{font-size:7.5px;color:#8a8a8a}
+.art .btn{display:block;margin-top:9px;background:#f5f5f5;border-radius:99px;text-align:center;font-size:9.5px;font-weight:700;padding:7px 0 8px}
+/* 案3 3行の要点 */
+.hl3 .q{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
+.hl3 .q img{flex:0 0 auto;width:34px;height:34px;border-radius:50%;object-fit:cover}
+.hl3 .q p{font-size:9.5px;line-height:1.45;color:#2b2b2b}
+.hl3 .q p b{font-weight:800}
+.hl3 .q small{display:block;font-size:8px;color:#6f6f6f;margin-top:2px}
+.hl3 .q small i{font-style:normal;color:#b32700;font-weight:700}
+/* 案4 メニュー写真＋タブ */
+.mn .th{display:flex;gap:5px}
+.mn .th img{width:76px;height:100px;object-fit:cover;border-radius:7px;display:block}
+.mn .src{font-size:8px;color:#6f6f6f;margin-top:4px}
+.mn .tabs{display:flex;gap:4px;margin:9px 0 4px;overflow:hidden}
+.mn .tabs span{flex:0 0 auto;white-space:nowrap;font-size:8.5px;font-weight:700;border-radius:99px;padding:4px 7px 5px;background:#f5f5f5}
+.mn .tabs .on{background:#b32700;color:#fff}
+.mn .row{display:flex;justify-content:space-between;font-size:9.5px;padding:5px 0;border-bottom:1px solid #f0f0f0}
+.mn .row b{font-weight:700}.mn .row span{color:#3a3a3a;white-space:nowrap}
+.mn .row.st b:after{content:"✓ photo";font-size:7px;color:#1f7a45;background:#E6F4EC;border-radius:99px;padding:1px 5px 2px;margin-left:5px;vertical-align:1px;font-weight:700}
+/* 案5 こんな時に＋行った時間 */
+.pf{display:flex;flex-wrap:wrap;gap:5px}
+.pf span{font-size:9px;font-weight:700;border:1.5px solid #2b2b2b;border-radius:99px;padding:3px 8px 4px}
+.pf span.y{border-color:#1f7a45;color:#1f7a45}
+.pf span.n{border-color:#bbb;color:#8a8a8a;text-decoration:line-through}
+.hr{margin-top:6px}
+.hr .ax{position:relative;height:30px;background:#f5f5f5;border-radius:7px}
+.hr .op{position:absolute;top:0;bottom:0;background:#ffe9e2;border-radius:7px}
+.hr .me{position:absolute;top:-4px;bottom:-4px;width:3px;background:#b32700;border-radius:2px}
+.hr .me:after{content:attr(data-t);position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:800;color:#b32700;white-space:nowrap}
+.hr .tk{display:flex;justify-content:space-between;font-size:7.5px;color:#8a8a8a;margin-top:3px}
+.obs{margin-top:8px;display:grid;gap:5px}
+.obs div{display:flex;gap:7px;font-size:9px;line-height:1.4}
+.obs i{flex:0 0 38px;font-style:normal;font-weight:800;color:#b32700}
+@media(max-width:820px){.art .pg{height:500px}}
+</style></head><body><div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 判定</a><a href="#p2">2 頼め</a><a href="#p3">3 3行</a><a href="#p4">4 価格表</a><a href="#p5">5 こんな時</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+<a href="https://animesenseijp.com/tips/" target="_blank" rel="noopener">今の tips 記事 ↗</a>
+</aside>
+<main><div class="col">
+<h1>レビュー記事に<span class="hl">足す</span>5案</h1>
+<p class="lead">animesenseijp.com の tips にある店の記事（例：上島珈琲 京橋）に、何を足せば<b>検索から来た外国人が最初の1画面で「行くか決められる」</b>か。Inspicado で Yelp・Beli・The Infatuation・Google マップの店ページを実際に開いて、店の情報の見せ方を5つ拾い、上島珈琲 京橋の記事の中身（値段・写真・測ったWi-Fi）で試作した。今の記事は、写真ヒーロー→基本情報の表→長い要約→質問形式の本文→30品以上の価格表→FAQ の順。</p>
+<div class="alert"><b>前提。</b>本番の記事は変えていない。モックの文と値段・写真は上島珈琲 京橋の記事から取ったもの。<b>案1の点数と、案2・案3の「おすすめ」の選び方は見本</b>で、実際はユウキが決める。Inspicado の画面画像は規約で転載できないので、各案に参考にした画面の Inspicado ページへのリンクだけを付けた（リンクは7本とも実在を確認）。混み具合のような推測はどの案にも入れない。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">読み手に効く＝検索から来た人が「行くか」を早く決められるか。作りやすさ＝今の記事の作り（静的HTML・build.py）からの手間の軽さ。どの店でも使える＝カフェ・ラーメン・定食など、どの記事にも同じ形で置けるか。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:24%"><col style="width:40%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"></colgroup>
+<tr><th>案</th><th>何を足すか（参考にしたアプリ）</th><th>読み手に効く</th><th>作りやすさ</th><th>どの店でも</th><th>総合</th></tr>
+<tr><td>1 判定カードを冒頭に<span class=rec>推し</span></td><td>写真の直後に「点数・こんな人は行け／やめとけ」を1枚で（Beli・The Infatuation）</td><td>90</td><td>78</td><td>80</td><td><b>83</b></td></tr><tr><td>2 「これを頼め」写真カード</td><td>おすすめ3品を写真・値段つきで横に並べ、メニュー表へ飛ばす（Yelp）</td><td>84</td><td>84</td><td>70</td><td><b>79</b></td></tr><tr><td>3 3行の要点（太字つき）</td><td>冒頭の長い段落を、写真つきの「ひとこと3つ」に分ける（Yelp）</td><td>76</td><td>90</td><td>72</td><td><b>79</b></td></tr><tr><td>4 メニュー写真つきの価格表</td><td>価格表の上に「根拠のメニュー写真」、表は種類ごとのタブに（Google マップ）</td><td>70</td><td>74</td><td>64</td><td><b>69</b></td></tr><tr><td>5 「こんな時に」＋行った時間</td><td>使いみちのタグと、営業時間のどこで行ったかを1本の帯で（The Infatuation・Google マップ）</td><td>74</td><td>80</td><td>68</td><td><b>74</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア"><div class="sb"><span>1 判定</span><span class="tr"><i style="width:83%"></i></span><span class="v">83</span></div><div class="sb"><span>2 頼め</span><span class="tr"><i style="width:79%"></i></span><span class="v">79</span></div><div class="sb"><span>3 3行</span><span class="tr"><i style="width:79%"></i></span><span class="v">79</span></div><div class="sb"><span>5 こんな時</span><span class="tr"><i style="width:74%"></i></span><span class="v">74</span></div><div class="sb"><span>4 価格表</span><span class="tr"><i style="width:69%"></i></span><span class="v">69</span></div></div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>判定カードを冒頭に<span class="rec">推し</span></h3><p class="tag">写真の直後に「点数・こんな人は行け／やめとけ」を1枚で</p></div></div>
+<div class="motif"><b>参考にした型（Inspicado）：</b>Beli の店ページの <a href="https://inspicado.com/reference/069fd013-2fd2-48df-8cc7-017084e8510c/42158762-21fc-455d-b662-ceee36af8cde" target="_blank" rel="noopener">「Scores」欄</a>（大きな数字＋その数字の意味をひとことで添える）と、The Infatuation の <a href="https://inspicado.com/reference/daf6748c-426c-45fb-8e89-f67db9115c37/0b38774d-2430-45ef-a767-2a4be11a9854" target="_blank" rel="noopener">「What our ratings mean」</a>（点数の物差しを記事の中で説明）。取り込むのは「結論を先に1枚」と「点数の意味を必ず添える」の2点。</div>
+<div class="mock"><div class="art"><div class="pg"><div class="hero" style="background-image:url(img/hero.jpg)"><span class="chip">KYOBASHI · CAFE</span><h5>Ueshima Coffee, Kyobashi: Menu, Prices, Review</h5></div><div class="in">
+<div class="vd hi"><div class="top"><span class="sc">8.5</span><div><b>Worth it if you need to work</b><small>Yuuki's verdict · visited 12 Nov 2026</small></div></div>
+<div class="gi"><div class="go"><i>GO IF</i>you need Wi-Fi + an outlet near Tokyo Stn</div><div class="no"><i>SKIP IF</i>you want a quiet, cheap coffee</div></div>
+<div class="sub3"><span><b>9</b>Work</span><span><b>8</b>Coffee</span><span><b>7</b>Food</span><span><b>7</b>Price</span></div>
+<div class="leg">What the score means: 9+ go out of your way · 7–8 good if nearby · under 6 skip</div></div>
+<div class="k">Access</div><p>1F, Yaesu Chuo Building, Kyobashi 2-8-1 — about a minute from exit 6 of Kyobashi Station.</p>
+</div></div></div>
+<div class="flow"><span class="lbl">並び（上から）</span><div><i>1</i><span>写真ヒーローのすぐ下に判定カード。大きな点数1つ＋「Worth it if you need to work」の一言＋訪問日</span></div><div><i>2</i><span>「GO IF／SKIP IF」を1行ずつ。だれ向けかが3秒で分かる</span></div><div><i>3</i><span>使いみち別の小さな点数（作業・コーヒー・食事・値段）。店の種類で項目は差し替え</span></div><div><i>4</i><span>最後に点数の物差しを1行。今の基本情報表（アクセス・値段…）はその下にそのまま</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>検索から来た人が最初の1画面で「自分向けか」を判断できる。今は判断が本文の4段落目まで出てこない</li><li>「SKIP IF」まで書くので、正直な記事という印象が強くなる（今の記事の「自分で測った」方針と合う）</li><li>全記事に同じカードを置けば、店同士を比べやすくなる</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>点数は毎回ユウキがつける必要がある（モックの点数は見本）</li><li>点数の物差しを最初に決めて、過去記事にもさかのぼって付ける手間がある</li></ul></div></div>
+<div class="meter">読み手に効く<div class="bar"><i style="width:90%"></i></div>作りやすさ<div class="bar"><i style="width:78%"></i></div>どの店でも使える<div class="bar"><i style="width:80%"></i></div></div>
+<button class="pick" data-pick="レストランレビュー記事は 1 判定カードを冒頭に で進めて">1 これにする</button>
+</section><section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>「これを頼め」写真カード</h3><p class="tag">おすすめ3品を写真・値段つきで横に並べ、メニュー表へ飛ばす</p></div></div>
+<div class="motif"><b>参考にした型（Inspicado）：</b>Yelp の店ページの <a href="https://inspicado.com/reference/eb30e379-3942-43aa-ab72-36de42e3641f/cc3c0af0-c58d-41e3-aca0-e0fd63153288" target="_blank" rel="noopener">「Popular Dishes」</a>（料理写真のカードを横に並べ、品名と件数、下に「See full menu」ボタン）。取り込むのは「写真カード横並び＋全メニューへの1ボタン」。件数の代わりに値段とひとことを載せる。</div>
+<div class="mock"><div class="art"><div class="pg"><div class="hero" style="background-image:url(img/hero.jpg)"><span class="chip">KYOBASHI · CAFE</span><h5>Ueshima Coffee, Kyobashi: Menu, Prices, Review</h5></div><div class="in">
+<p>Most chain cafés in Tokyo's office districts give you coffee and nowhere to plug in…</p>
+<div class="hi" style="padding:2px 0 4px"><div class="k">What to order</div>
+<div class="ord"><div class="c"><img src="img/d-milk.jpg" alt=""><b>Seasonal milk coffee</b><small><span class="pr">¥880–980</span> · the house specialty</small></div>
+<div class="c"><img src="img/d-cake.jpg" alt=""><b>Apple Pie</b><small><span class="pr">¥750</span> · from the case</small></div>
+<div class="c"><img src="img/d-sand.jpg" alt=""><b>Pork Cutlet Sandwich</b><small><span class="pr">¥810</span> · <span class="ph">menu photo</span></small></div></div>
+<span class="btn">See the full menu and prices ↓</span></div>
+<div class="k">What is Ueshima Coffee-ten?</div><p>UCC's café chain, built around nel-drip coffee…</p>
+</div></div></div>
+<div class="flow"><span class="lbl">並び（上から）</span><div><i>1</i><span>冒頭の要約の直後に「What to order」。おすすめ3品を写真カードで横に並べる</span></div><div><i>2</i><span>各カードは写真・品名・値段・ひとこと（the house specialty など）</span></div><div><i>3</i><span>実物の写真が無い品はメニュー写真を使い、カードに「menu photo」と明記する</span></div><div><i>4</i><span>下の「See the full menu and prices ↓」で今の価格表へジャンプ</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>食べ物記事でいちばん知りたい「何を頼めばいい？」に写真で即答できる</li><li>今の記事の長い価格表（30品以上）の前に、迷わない3品が来る</li><li>作るのは軽い。写真と値段は記事の中にもうある</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>3品を選ぶのはユウキの判断。実際に食べていない品は入れない（今回の上島珈琲はカツサンドの実物写真が無い）</li><li>カフェより、看板料理がはっきりしたレストラン向き</li></ul></div></div>
+<div class="meter">読み手に効く<div class="bar"><i style="width:84%"></i></div>作りやすさ<div class="bar"><i style="width:84%"></i></div>どの店でも使える<div class="bar"><i style="width:70%"></i></div></div>
+<button class="pick" data-pick="レストランレビュー記事は 2 「これを頼め」写真カード で進めて">2 これにする</button>
+</section><section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>3行の要点（太字つき）</h3><p class="tag">冒頭の長い段落を、写真つきの「ひとこと3つ」に分ける</p></div></div>
+<div class="motif"><b>参考にした型（Inspicado）：</b>Yelp の <a href="https://inspicado.com/reference/eb30e379-3942-43aa-ab72-36de42e3641f/d86a954f-a269-4b8d-a7ab-09f6419f9ea7" target="_blank" rel="noopener">「Review highlights」</a>（引用1行ずつ、決め手の語だけ太字、左に小さな写真、下に件数）。取り込むのは「1行ずつ・太字1か所・小さな写真」。件数の代わりに、本文の該当見出しへのリンクを置く。</div>
+<div class="mock"><div class="art"><div class="pg"><div class="hero" style="background-image:url(img/hero.jpg)"><span class="chip">KYOBASHI · CAFE</span><h5>Ueshima Coffee, Kyobashi: Menu, Prices, Review</h5></div><div class="in">
+<div class="hl3 hi"><div class="k" style="margin-top:2px">In three lines</div>
+<div class="q"><img src="img/outlets.jpg" alt=""><div><p>"Free Wi-Fi measured <b>90.7 Mbps down</b> — fine for video calls."</p><small>Speed test 16:35 · <i>Can you work here? →</i></small></div></div>
+<div class="q"><img src="img/d-milk.jpg" alt=""><div><p>"Get a <b>milk coffee</b>, not the straight cup — it is what the shop is built around."</p><small>From ¥660 · <i>The coffee →</i></small></div></div>
+<div class="q"><img src="img/interior.jpg" alt=""><div><p>"<b>Window counter</b> has twin outlets at every seat."</p><small>81 seats · <i>Where to sit →</i></small></div></div></div>
+<div class="k">What is Ueshima Coffee-ten?</div><p>UCC's café chain, built around nel-drip coffee…</p>
+</div></div></div>
+<div class="flow"><span class="lbl">並び（上から）</span><div><i>1</i><span>冒頭の太字の段落（今は6行の長文）を「In three lines」の3行に分ける</span></div><div><i>2</i><span>各行は自分の言葉の短い引用。決め手の語（90.7 Mbps・milk coffee・Window counter）だけ太字</span></div><div><i>3</i><span>左に小さな丸写真、下に根拠（測った時刻・値段）と本文の見出しへのリンク</span></div><div><i>4</i><span>本文はそのまま。読み飛ばしたい人と、読み込みたい人の両方に効く</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>スマホで最初の1画面に、記事の結論が3つ並ぶ。今は1段落を読み切らないと出てこない</li><li>書き直すのは冒頭だけ。過去記事にも30分ずつで足せる</li><li>太字の語が、Google の検索結果での要約にも拾われやすい形になる</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>3行に絞るので、細かい注意（Wi-Fiが暗号化なし等）は本文頼みになる</li><li>点数のような「行くべきか」の判断は出ない（案1と組み合わせるのが向く）</li></ul></div></div>
+<div class="meter">読み手に効く<div class="bar"><i style="width:76%"></i></div>作りやすさ<div class="bar"><i style="width:90%"></i></div>どの店でも使える<div class="bar"><i style="width:72%"></i></div></div>
+<button class="pick" data-pick="レストランレビュー記事は 3 3行の要点（太字つき） で進めて">3 これにする</button>
+</section><section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>メニュー写真つきの価格表</h3><p class="tag">価格表の上に「根拠のメニュー写真」、表は種類ごとのタブに</p></div></div>
+<div class="motif"><b>参考にした型（Inspicado）：</b>Google マップの店の <a href="https://inspicado.com/reference/84a5727c-9a4d-40f6-95ce-aa915413c4dc/91a0480e-bfc0-4c9d-a8ee-b962146bef15" target="_blank" rel="noopener">「Menu」タブ</a>（上に「View the menu」のメニュー写真サムネ、下に種類ごとのタブと「Menu highlights」）。取り込むのは「メニュー写真を先に見せる」と「種類ごとのタブ」。</div>
+<div class="mock"><div class="art"><div class="pg"><div class="in">
+<div class="k" style="margin-top:4px">How much does it cost?</div>
+<div class="mn hi"><div class="th"><img src="img/m-drinks.jpg" alt=""><img src="img/m-sand.jpg" alt=""><img src="img/m-cake.jpg" alt=""></div>
+<div class="src">Prices read from these boards and the cake case · photographed 12 Nov 2026</div>
+<div class="tabs"><span class="on">Coffee</span><span>Seasonal</span><span>Tea &amp; soda</span><span>Food</span><span>Cakes</span></div>
+<div class="row st"><b>Nel Drip Blended — hot</b><span>¥620 / ¥700</span></div>
+<div class="row st"><b>Milk Coffee, brown sugar</b><span>¥690 / ¥710</span></div>
+<div class="row st"><b>Cream Caramel Milk Coffee</b><span>¥760 / ¥780</span></div>
+<div class="row st"><b>Chocolate Milk Coffee</b><span>¥800 / ¥820</span></div>
+<div class="row"><b>Size L</b><span>+¥120</span></div></div>
+<div class="k">What food is there?</div><p>More than the usual café token sandwich…</p>
+</div></div></div>
+<div class="flow"><span class="lbl">並び（上から）</span><div><i>1</i><span>「How much does it cost?」の頭に、撮ったメニュー写真のサムネを横に並べる（タップで拡大）</span></div><div><i>2</i><span>その下に「Prices read from these menu boards · 撮影日」を1行</span></div><div><i>3</i><span>30品以上の表を Coffee／Seasonal／Tea & soda／Food／Cakes のタブに分ける</span></div><div><i>4</i><span>写真で確かめた値段には「✓ photo」の小さな印</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>「値段は全部メニュー写真から読んだ」という今の記事の一番の強みが、目で見て分かる</li><li>長い表をスクロールせずに目当ての種類だけ見られる</li><li>値段が変わったときに、どの写真が古いかすぐ分かる</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>タブはJSが要る。今の記事は静的なので、作りがいちばん重い</li><li>メニュー写真が無い店では使えない（撮影が毎回必須になる）</li><li>検索エンジン向けには、タブで隠れた値段も読める作りにする必要がある</li></ul></div></div>
+<div class="meter">読み手に効く<div class="bar"><i style="width:70%"></i></div>作りやすさ<div class="bar"><i style="width:74%"></i></div>どの店でも使える<div class="bar"><i style="width:64%"></i></div></div>
+<button class="pick" data-pick="レストランレビュー記事は 4 メニュー写真つきの価格表 で進めて">4 これにする</button>
+</section><section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>「こんな時に」＋行った時間</h3><p class="tag">使いみちのタグと、営業時間のどこで行ったかを1本の帯で</p></div></div>
+<div class="motif"><b>参考にした型（Inspicado）：</b>The Infatuation の <a href="https://inspicado.com/reference/daf6748c-426c-45fb-8e89-f67db9115c37/3674447a-5098-4382-b3a4-ea06f81b4089" target="_blank" rel="noopener">「Perfect for」</a>（使いみちで店を探す）と、Google マップの <a href="https://inspicado.com/reference/84a5727c-9a4d-40f6-95ce-aa915413c4dc/e1bd5737-de4e-4ed6-b6d1-65dd58b72b1b" target="_blank" rel="noopener">「Popular times」</a>（営業時間の帯に「今」の印）。混み具合のグラフは作らず、<b>自分が行った時刻と、その時の様子だけ</b>を載せる形に変える。</div>
+<div class="mock"><div class="art"><div class="pg"><div class="hero" style="background-image:url(img/hero.jpg)"><span class="chip">KYOBASHI · CAFE</span><h5>Ueshima Coffee, Kyobashi: Menu, Prices, Review</h5></div><div class="in">
+<div class="hi" style="padding:2px 0 4px"><div class="k" style="margin-top:2px">Good for</div>
+<div class="pf"><span class="y">Laptop work</span><span class="y">Solo</span><span class="y">Before Tokyo Stn</span><span>Cake break</span><span class="n">Quiet date</span></div>
+<div class="k">When I went</div>
+<div class="hr"><div class="ax"><div class="op" style="left:0;right:0"></div><div class="me" data-t="Thu 16:35" style="left:79%"></div></div><div class="tk"><span>6:45 open</span><span>12:00</span><span>19:00 close</span></div></div>
+<div class="obs"><div><i>16:35</i>Window counter half full, no wait</div><div><i>late pm</i>One seasonal iced card already "sold out"</div></div></div>
+<div class="k">Access</div><p>About a minute from exit 6 of Kyobashi Station.</p>
+</div></div></div>
+<div class="flow"><span class="lbl">並び（上から）</span><div><i>1</i><span>写真ヒーローの下に「Good for」タグ。向く使いみちは緑、向かないものは打ち消し線</span></div><div><i>2</i><span>「When I went」の帯：営業時間（6:45〜19:00）の上に、行った時刻（木 16:35）の印</span></div><div><i>3</i><span>帯の下に、その時に見たことを2行（席の埋まり方・売り切れ）</span></div><div><i>4</i><span>混雑の推測はしない。見たことと時刻だけ</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>外国人の検索でよくある「laptop friendly」「solo」のような目的語で探す人に刺さる</li><li>「何曜の何時に行った記録か」がはっきりして、記事の正直さが伝わる</li><li>作るのは軽い（タグと帯はCSSだけ）</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>1回の訪問なので「いつも空いている」とは言えない。読み手が誤解しない書き方が要る</li><li>タグの種類を最初に決めておかないと、記事ごとにバラつく</li></ul></div></div>
+<div class="meter">読み手に効く<div class="bar"><i style="width:74%"></i></div>作りやすさ<div class="bar"><i style="width:80%"></i></div>どの店でも使える<div class="bar"><i style="width:68%"></i></div></div>
+<button class="pick" data-pick="レストランレビュー記事は 5 「こんな時に」＋行った時間 で進めて">5 これにする</button>
+</section>
+
+<div class="final" id="final">
+<h2>推し案は1「判定カードを冒頭に」。すぐ足せるのは3「3行の要点」</h2>
+<p>推し案は1「判定カードを冒頭に」。今の記事は中身（自分で測ったWi-Fi、写真から読んだ値段）が強いのに、「自分向けか」の答えが4段落目まで出てこない。写真の直後に点数とGO IF／SKIP IFを置くだけで、検索から来た人の最初の1画面が答えになる。Beli も The Infatuation も、点数には必ず「その数字の意味」を添えていて、それも一緒に取り込む。</p>
+<p>3「3行の要点」は冒頭の段落を書き分けるだけで一番軽く、1と並べても重ならない。1→3→2の順がおすすめ。4「メニュー写真つきの価格表」はタブの作りが重いので、記事の数が増えてから。5「こんな時に＋行った時間」はタグの種類を先に決めてから。番号を選んでコピーして、チャットに貼ってやぁん。</p>
+</div>
+<footer>レストランレビュー記事 5案 ／ 2026-12-15 ／ モックの中身は上島珈琲 京橋の記事（2026-11-12 訪問）から。点数・おすすめの選び方は見本。参考は Inspicado の実画面（Yelp・Beli・The Infatuation・Google マップ、画面画像は規約により転載していない）。本番の記事は未変更</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ"><button type="button" data-plan="p1" class=on><img src="img/thumb-1.jpg" alt=""><span>1 判定</span></button><button type="button" data-plan="p2"><img src="img/thumb-2.jpg" alt=""><span>2 頼め</span></button><button type="button" data-plan="p3"><img src="img/thumb-3.jpg" alt=""><span>3 3行</span></button><button type="button" data-plan="p4"><img src="img/thumb-4.jpg" alt=""><span>4 価格表</span></button><button type="button" data-plan="p5"><img src="img/thumb-5.jpg" alt=""><span>5 こんな時</span></button></nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
