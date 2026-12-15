@@ -1,0 +1,423 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ゲッターザウナ その次に足す機能5案</title>
+<meta name="description" content="サ活日記・次の1軒おすすめ・決まったらLINEで一発を入れたゲッターザウナに、次に足す5案（ととのいタイマー・アウフグース時間割・持ち物チェック・気になる施設リスト・施設の変化見張り）。">
+<meta property="og:title" content="ゲッターザウナ その次に足す機能5案">
+<meta property="og:description" content="Hevy・Peloton・Notion・Letterboxd・TradingView の型で、サウナ室の中・行く前・施設選び・施設の変化を埋める5案。推しはととのいタイマー。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/gettersauna-more-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/gettersauna-more-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>湯</text></svg>">
+<style>
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert a{color:#2563eb;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+/* ダメ出し */
+.fixes{display:grid;gap:12px}
+.fx{background:#fff;border:2px solid #dbe6ff;border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start}
+.fx>*:not(.no){grid-column:2;min-width:0}
+.fx .no{grid-row:1/span 6;width:44px;height:44px;border-radius:50%;background:#12275e;color:#ffe45c;font:900 18px/44px ui-monospace,monospace;text-align:center}
+.fx.big .no{background:#b91c1c;color:#fff}
+.fx h3{font-size:17px;font-weight:900;color:#0b2a7a;line-height:1.4}
+.fx h3 .lv{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;background:#eaf0ff;color:#2563eb;white-space:nowrap}
+.fx.big h3 .lv{background:#fde8e8;color:#b91c1c}
+.fx p{font-size:14px}
+.fx .fix{background:#fffbe0;border:1.5px solid #f0e3a8;border-radius:12px;padding:9px 12px;font-size:14px;margin-top:6px}
+.fx .fix b{color:#8a6d00}
+.fx .shot{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.fx .shot img{display:block;max-width:100%;border:1.5px solid #dbe6ff;border-radius:10px;background:#fff}
+.fx .shot .cap{font-size:12px;color:#5b6b93;font-weight:700;max-width:340px}
+.side{display:flex;gap:16px;align-items:flex-start}.side .fix{flex:1;margin-top:8px}
+.longwrap{display:flex;gap:14px;align-items:flex-end}
+.longwrap figure{text-align:center;font-size:11.5px;font-weight:800;color:#5b6b93}
+.longwrap img{width:44px;height:auto}
+.longwrap .one{width:44px;aspect-ratio:390/844;border:1.5px dashed #2563eb;border-radius:8px;background:#eaf0ff}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.motif{margin-top:14px;background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:14px;padding:11px 15px;font-size:13.5px}
+.motif b{color:#0b2a7a}
+.motif a{color:#2563eb;font-weight:700}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+.final a{color:#ffe45c}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+
+/* ───── スマホ画面モック（ゲッターザウナの色：青 #0067e5・生成り #f6ecc8・濃紺 #000f2e・黄 #fed200）1u = 実機390px幅の1px */
+.phone{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:40px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.scr{position:relative;aspect-ratio:390/844;border-radius:31px;overflow:hidden;background:#f6ecc8;container-type:inline-size;--u:calc(100cqw/390);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#000f2e;line-height:1.3;font-size:11px}
+.scr>*{font-size:calc(var(--u)*14)}
+.gh{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*64);background:#0067e5;display:flex;align-items:center;padding:0 calc(var(--u)*16);gap:calc(var(--u)*10);z-index:9}
+.gh .lg{height:calc(var(--u)*34);width:auto;display:block}
+.gh .gap{flex:1}
+.gh .pg{font-size:calc(var(--u)*12);font-weight:800;color:#fff;background:rgba(255,255,255,.18);border-radius:999px;padding:calc(var(--u)*6) calc(var(--u)*11)}
+.body{position:absolute;left:0;right:0;top:calc(var(--u)*64);bottom:calc(var(--u)*72);padding:calc(var(--u)*12) calc(var(--u)*12) 0;overflow:hidden}
+.card{background:#fcfaf2;border-radius:calc(var(--u)*18)}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*72);background:#000f2e;display:flex;align-items:flex-start;padding-top:calc(var(--u)*12);z-index:8}
+.tabbar span{flex:1;text-align:center;font-size:calc(var(--u)*10.5);font-weight:800;color:#9aa3c7}
+.tabbar span.on{color:#fed200}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);line-height:1;padding:calc(var(--u)*5) calc(var(--u)*9);white-space:nowrap}
+.p-y{background:#fed200;color:#000f2e}.p-b{background:#e3ecff;color:#0067e5}.p-n{background:#000f2e;color:#fff}.p-g{background:#ece5cf;color:#515a8a}
+.mut{color:#515a8a}
+.k{font-size:calc(var(--u)*11);font-weight:800;color:#515a8a;letter-spacing:.04em}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:900;font-size:calc(var(--u)*14);line-height:1;height:calc(var(--u)*44);background:#0067e5;color:#fff}
+.btn.y{background:#fed200;color:#000f2e}.btn.w{background:#fff;color:#0067e5;border:calc(var(--u)*2) solid #0067e5}
+.scr .sec{display:flex;justify-content:space-between;align-items:center;margin:calc(var(--u)*12) calc(var(--u)*4) calc(var(--u)*6)}
+.scr .bb{display:grid;grid-template-columns:1fr 1.4fr;gap:calc(var(--u)*8);margin-top:calc(var(--u)*10)}
+.scr .h1{font-size:calc(var(--u)*22);font-weight:900;margin:calc(var(--u)*2) calc(var(--u)*4) calc(var(--u)*8)}
+.st{color:#fed200;letter-spacing:.02em}.st i{font-style:normal;color:#c9c2a6}
+@media (prefers-reduced-motion:reduce){.scr *{animation:none!important}.n1 .sheet{transform:none}}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .fx{grid-template-columns:36px minmax(0,1fr);padding:14px 12px;gap:4px 10px}
+ .fx .no{width:36px;height:36px;font-size:15px;line-height:36px}
+ .fx h3{font-size:16px}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 12%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+
+/* 1 ととのいタイマー（Hevy） */
+.m1 .stp{display:flex;gap:calc(var(--u)*6);margin-bottom:calc(var(--u)*10)}
+.m1 .stp span{flex:1;text-align:center;border-radius:999px;padding:calc(var(--u)*7) 0;font-weight:900;font-size:calc(var(--u)*12);background:#ece5cf;color:#515a8a}
+.m1 .stp span.on{background:#0067e5;color:#fff}.m1 .stp span.ok{background:#000f2e;color:#fed200}
+.m1 .clk{background:#000f2e;color:#fff;border-radius:calc(var(--u)*24);padding:calc(var(--u)*18) calc(var(--u)*14) calc(var(--u)*16);text-align:center}
+.m1 .clk small{display:block;font-size:calc(var(--u)*12);font-weight:800;color:#fed200}
+.m1 .clk b{display:block;font:900 calc(var(--u)*72)/1 ui-monospace,monospace;letter-spacing:-.02em;margin:calc(var(--u)*6) 0}
+.m1 .clk span{font-size:calc(var(--u)*12);font-weight:700;color:#cfd6f0}
+.m1 .ring{height:calc(var(--u)*8);background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-top:calc(var(--u)*12)}
+.m1 .ring i{display:block;height:100%;width:62%;background:#fed200;border-radius:99px;animation:m1r 6s linear infinite}
+@keyframes m1r{from{width:30%}to{width:95%}}
+.m1 .sets{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*6);margin-top:calc(var(--u)*10)}
+.m1 .sets div{background:#fcfaf2;border-radius:calc(var(--u)*14);padding:calc(var(--u)*8);text-align:center;font-size:calc(var(--u)*11);font-weight:800;color:#515a8a;line-height:1.35}
+.m1 .sets b{display:block;font:900 calc(var(--u)*15) ui-monospace,monospace;color:#000f2e}
+.m1 .sets .now{box-shadow:0 0 0 calc(var(--u)*2.5) #0067e5}
+.m1 .bar2{position:absolute;left:calc(var(--u)*12);right:calc(var(--u)*12);bottom:calc(var(--u)*80);background:#fff;border-radius:calc(var(--u)*16);padding:calc(var(--u)*10) calc(var(--u)*14);display:flex;align-items:center;gap:calc(var(--u)*8);box-shadow:0 calc(var(--u)*4) calc(var(--u)*14) rgba(0,15,46,.18);font-size:calc(var(--u)*12);font-weight:800}
+.m1 .bar2>span:first-child{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* 2 アウフグース時間割（Peloton） */
+.m2 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:calc(var(--u)*4);text-align:center;margin-bottom:calc(var(--u)*8)}
+.m2 .days div{font-size:calc(var(--u)*10);font-weight:800;color:#515a8a;padding:calc(var(--u)*5) 0;border-radius:calc(var(--u)*12)}
+.m2 .days b{display:block;font:900 calc(var(--u)*15) ui-monospace,monospace;color:#000f2e}
+.m2 .days .on{background:#000f2e;color:#fed200}.m2 .days .on b{color:#fff}
+.m2 .flt{display:flex;gap:calc(var(--u)*6);margin-bottom:calc(var(--u)*8)}
+.m2 .it{display:flex;align-items:center;gap:calc(var(--u)*10);background:#fcfaf2;border-radius:calc(var(--u)*14);padding:calc(var(--u)*9) calc(var(--u)*12);margin-bottom:calc(var(--u)*6)}
+.m2 .it .t{font:900 calc(var(--u)*15) ui-monospace,monospace;width:calc(var(--u)*52)}
+.m2 .it .x{flex:1;min-width:0;font-size:calc(var(--u)*12);font-weight:800;line-height:1.35}
+.m2 .it .x small{display:block;font-size:calc(var(--u)*10.5);color:#515a8a;font-weight:700}
+.m2 .it .ck{flex:none;width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:50%;border:calc(var(--u)*2) solid #c9c2a6}
+.m2 .it .ck.on{background:#0067e5;border-color:#0067e5;box-shadow:inset 0 0 0 calc(var(--u)*4) #fcfaf2}
+.m2 .it.past{opacity:.45}
+.m2 .it.nx{box-shadow:0 0 0 calc(var(--u)*2.5) #fed200}
+/* 3 持ち物チェック（Notion） */
+.m3 .hd3{display:flex;gap:calc(var(--u)*10);align-items:center;background:#fcfaf2;border-radius:calc(var(--u)*16);padding:calc(var(--u)*8)}
+.m3 .hd3 i{flex:none;width:calc(var(--u)*52);height:calc(var(--u)*52);border-radius:calc(var(--u)*12);background-size:cover;background-position:center}
+.m3 .hd3 b{display:block;font-size:calc(var(--u)*14);font-weight:900;line-height:1.3}.m3 .hd3 span{font-size:calc(var(--u)*11);color:#515a8a;font-weight:700}
+.m3 .grp{margin-top:calc(var(--u)*10);background:#fcfaf2;border-radius:calc(var(--u)*16);padding:calc(var(--u)*6) calc(var(--u)*12)}
+.m3 .grp p{font-size:calc(var(--u)*10.5);font-weight:800;color:#8a6d00;margin:calc(var(--u)*6) 0 calc(var(--u)*2)}
+.m3 .li{display:flex;align-items:flex-start;gap:calc(var(--u)*9);padding:calc(var(--u)*6) 0;font-size:calc(var(--u)*12.5);font-weight:800;line-height:1.4;border-top:1px solid #ece5cf}
+.m3 .li:first-of-type{border-top:0}
+.m3 .li i{flex:none;width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:calc(var(--u)*5);border:calc(var(--u)*2) solid #515a8a;margin-top:calc(var(--u)*1)}
+.m3 .li.d i{background:#0067e5;border-color:#0067e5}.m3 .li.d span{color:#9a9478;text-decoration:line-through}
+.m3 .li small{display:block;font-size:calc(var(--u)*10.5);color:#0067e5;font-weight:800;text-decoration:none}
+/* 4 気になる施設リスト（Letterboxd） */
+.m4 .cnt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(var(--u)*6);margin-bottom:calc(var(--u)*10)}
+.m4 .cnt div{background:#000f2e;color:#cfd6f0;border-radius:calc(var(--u)*14);padding:calc(var(--u)*8);text-align:center;font-size:calc(var(--u)*10.5);font-weight:800}
+.m4 .cnt b{display:block;font:900 calc(var(--u)*22)/1.1 ui-monospace,monospace;color:#fed200}
+.m4 .grd{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*7)}
+.m4 .ps{aspect-ratio:3/4;border-radius:calc(var(--u)*12);padding:calc(var(--u)*7);display:flex;flex-direction:column;justify-content:space-between;color:#fff;font-weight:900;font-size:calc(var(--u)*12);line-height:1.3}
+.m4 .ps small{font-size:calc(var(--u)*9.5);font-weight:800;opacity:.9}
+.m4 .ps .w{display:flex;gap:calc(var(--u)*3)}
+.m4 .ps .w span{width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:50%;display:grid;place-items:center;font-size:calc(var(--u)*9.5);background:#fff;color:#0067e5}
+.m4 .ps .w span.m{color:#e0548a}
+.m4 .add{border:calc(var(--u)*2) dashed #b9b29a;color:#515a8a;align-items:center;justify-content:center;text-align:center}
+/* 5 施設の変化見張り（TradingView） */
+.m5 .top5{background:#fcfaf2;border-radius:calc(var(--u)*18);overflow:hidden}
+.m5 .top5 .ph{height:calc(var(--u)*92);background-size:cover;background-position:center}
+.m5 .top5 .in{padding:calc(var(--u)*10) calc(var(--u)*14)}
+.m5 .top5 b{font-size:calc(var(--u)*16);font-weight:900}
+.m5 .sh{position:absolute;left:0;right:0;bottom:calc(var(--u)*72);background:#fff;border-radius:calc(var(--u)*22) calc(var(--u)*22) 0 0;box-shadow:0 calc(var(--u)*-6) calc(var(--u)*20) rgba(0,15,46,.18);padding:calc(var(--u)*10) calc(var(--u)*16) calc(var(--u)*14)}
+.m5 .sh .gr{width:calc(var(--u)*40);height:calc(var(--u)*5);border-radius:99px;background:#d9d3bd;margin:0 auto calc(var(--u)*8)}
+.m5 .sh h5{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*14);font-weight:900;margin-bottom:calc(var(--u)*4)}
+.m5 .al{display:flex;gap:calc(var(--u)*10);align-items:flex-start;padding:calc(var(--u)*9) 0;border-top:1px solid #ece5cf;font-size:calc(var(--u)*12);line-height:1.45}
+.m5 .al i{flex:none;width:calc(var(--u)*26);height:calc(var(--u)*26);border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:calc(var(--u)*12)}
+.m5 .al .r{background:#fde8e8;color:#b91c1c}.m5 .al .b{background:#e3ecff;color:#0067e5}.m5 .al .g{background:#ece5cf;color:#515a8a}
+.m5 .al b{display:block;font-weight:900;font-size:calc(var(--u)*13)}.m5 .al span{color:#515a8a;font-weight:700}
+</style></head><body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 ととのいタイマー</a>
+<a href="#p2">2 アウフグース時間割</a>
+<a href="#p3">3 行く前の持ち物チェック</a>
+<a href="#p4">4 気になる施設リスト</a>
+<a href="#p5">5 施設の変化見張り</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/mina-gettersauna-01/app/" target="_blank" rel="noopener">今のゲッターザウナ ↗</a>
+</aside>
+<main><div class="col">
+<h1 id="top" style="scroll-margin-top:34px">ゲッターザウナ<span class="hl">次に</span>足す5案</h1>
+<p class="lead">今日の実装で、ゲッターザウナは<b>探す・決める・送る・振り返る</b>が揃った（サ活日記カード・次の1軒おすすめ・決まったらLINEで一発、ダメ出し7つも直した）。まだ空いているのは<b>サウナ室の中にいる時間</b>と<b>行く前の段取り</b>、そして<b>施設そのものの変化</b>。それぞれ別の成功アプリの型で埋める5案。</p>
+<div class="alert"><b>前提。</b>本番のゲッターザウナは今回の5案では変えていない。参考は Inspicado の公開ページで、規約により画面画像は貼らず、各案に出典リンクと「どこを取り込むか」だけを書いた（5件とも画面をこちらで開いて中身を確認）。モックの施設写真はアプリに入っている公式写真。<b>アウフグースの時刻・タオルの有無・休館予定・温度はアプリの施設データ（公式で確認済みの値）</b>から取った。<b>案4の新しい施設名・案1のタイマーの時間・チェックの状態は見本</b>。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">ふたりの楽しさ＝ユウキとめしあぴが開きたくなるか。使う頻度＝サ活のたびに必ず触るか。作りやすさ＝今あるデータと仕組み（施設15件・日記・同期）で作れるか。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:22%"><col style="width:38%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"></colgroup>
+<tr><th>案</th><th>何ができるようになるか（参考アプリ）</th><th>ふたりの楽しさ</th><th>使う頻度</th><th>作りやすさ</th><th>総合</th></tr>
+<tr><td>1 ととのいタイマー<span class=rec>推し</span></td><td>サウナ→水風呂→休憩を1セットにした「いつもの流れ」を押すだけで開始。終わるとセット数が日記に入る（Hevy のルーティン開始と進行中バー）</td><td>86</td><td>92</td><td>80</td><td><b>86</b></td></tr>
+<tr><td>2 アウフグース時間割</td><td>候補日に行く施設のアウフグース・ロウリュの時刻を1日の時間割で並べ、狙う回に印をつける（Peloton のクラス予定）</td><td>80</td><td>72</td><td>62</td><td><b>71</b></td></tr>
+<tr><td>3 行く前の持ち物チェック</td><td>次回サ活の施設に合わせた持ち物リスト（タオルは館内にあるか等）が前日に出て、2人でチェック（Notion のチェックリスト）</td><td>62</td><td>86</td><td>90</td><td><b>79</b></td></tr>
+<tr><td>4 気になる施設リスト</td><td>15施設の外の「行ってみたい」を2人で足していく棚。足した人が分かり、決まったら正式な施設に昇格（Letterboxd のウォッチリスト）</td><td>84</td><td>62</td><td>76</td><td><b>74</b></td></tr>
+<tr><td>5 施設の変化見張り</td><td>お気に入り・候補の施設の料金・営業時間・休館を見張り、変わったら新着と施設に印（TradingView のアラート一覧）</td><td>66</td><td>50</td><td>58</td><td><b>58</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア">
+<div class="sb"><span>1 ととのいタイマー</span><span class="tr"><i style="width:86%"></i></span><span class="v">86</span></div><div class="sb"><span>3 持ち物チェック</span><span class="tr"><i style="width:79%"></i></span><span class="v">79</span></div><div class="sb"><span>4 気になる施設</span><span class="tr"><i style="width:74%"></i></span><span class="v">74</span></div><div class="sb"><span>2 アウフグース</span><span class="tr"><i style="width:71%"></i></span><span class="v">71</span></div><div class="sb"><span>5 変化見張り</span><span class="tr"><i style="width:58%"></i></span><span class="v">58</span></div>
+</div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>ととのいタイマー<span class="rec">推し</span></h3><p class="tag">いつもの流れを押すだけで開始。終わったらセット数が日記に入る</p></div></div>
+<div class="motif"><b>参考にした型：</b>Hevy のワークアウト画面。保存したルーティン（例 Push Day）のカードに「Start Routine」が1つだけあり、始めると下に「Workout in Progress ／ Resume ／ Discard」の進行中バーが残る。出典 <a href="https://inspicado.com/journey/cf2a2ec4-b4c9-4a33-96b3-c316e7165a3b/6c8ea18a-14d3-40f0-9c84-58c8d133eacd" target="_blank" rel="noopener">Workout の流れ</a>（<a href="https://inspicado.com/apps/1458862350/hevy" target="_blank" rel="noopener">Hevy（Inspicado）</a>）。<b>取り込む点：</b>流れは保存して1タップで開始、画面を離れても進行中バーで戻れる、終わったら記録に自動で入る。</div>
+<div class="mock">
+<div class="phone"><div class="scr m1">
+<div class="gh"><img class="lg" src="img/logo.png" alt="ゲッターザウナ"><span class="gap"></span><span class="pg">ととのい中</span></div>
+<div class="body">
+<div class="stp"><span class="on">サウナ</span><span>水風呂</span><span>休憩</span></div>
+<div class="clk"><small>2セット目 · サウナセンター鶯谷 96℃</small><b>06:12</b><span>あと3分48秒で水風呂へ（13℃）</span><div class="ring"><i></i></div></div>
+<div class="sets"><div><b>✓</b>1セット<br>10·1·10分</div><div class="now"><b>2</b>いまここ</div><div><b>3</b>まだ</div></div>
+<div class="card" style="margin-top:calc(var(--u)*10);padding:calc(var(--u)*10) calc(var(--u)*13);font-size:calc(var(--u)*12);font-weight:800;line-height:1.5">いつもの流れ：サウナ10分 → 水風呂1分 → 休憩10分 × 3<br><span class="mut" style="font-size:calc(var(--u)*10.5)">音とバイブで切り替えを知らせる</span></div>
+</div>
+<div class="bar2"><span>ととのい中 · 2/3セット</span><span class="pill p-b">戻る</span><span class="pill p-g">やめる</span></div>
+<div class="tabbar"><span>お気に入り</span><span>マップ</span><span>日程調整</span><span class="on">日記</span><span>店舗一覧</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>日記の当日カードか、次回サ活の当日に出る「ととのい開始」を押す。流れ（各分数・セット数）は2人それぞれ保存できる</span></div><div><i>2</i><span>大きな残り時間と「次は水風呂（13℃）」を表示。切り替えは音とバイブで知らせる（館内でスマホを使えない施設では使わない前提）</span></div><div><i>3</i><span>ほかの画面へ移っても、下に「ととのい中 2/3」のバーが残り、押せば戻れる</span></div><div><i>4</i><span>終わったら日記の「セット数」に自動で入り、感想のシートがそのまま開く</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>サ活のたびに必ず使う。日記のセット数を手で選ばなくてよくなる</li><li>サーバー不要。端末の中だけで動き、記録だけ今の同期に乗る</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>多くの施設はサウナ室・浴室にスマホを持ち込めない。脱衣所や休憩スペースで使う形（休憩の計測が中心）になる</li><li>画面ロック中のタイマーは、ブラウザだと止まることがある。通知の扱いは要確認</li></ul></div>
+</div>
+<div class="meter">ふたりの楽しさ<div class="bar"><i style="width:86%"></i></div>使う頻度<div class="bar"><i style="width:92%"></i></div>作りやすさ<div class="bar"><i style="width:80%"></i></div></div>
+<button class="pick" data-pick="ゲッターザウナのその次の機能は 1 ととのいタイマー で進めて">1 これにする</button>
+</section>
+
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>アウフグース時間割</h3><p class="tag">行く日の施設のアウフグース・ロウリュを時間割で並べ、狙う回に印</p></div></div>
+<div class="motif"><b>参考にした型：</b>Peloton の予定画面。上に1週間の日付、その下に種類のチップ（All・Strength・Meditation）、時刻順にクラスが並び、右の丸を押すと自分の予定に入る。過ぎた回は薄くなる。出典 <a href="https://inspicado.com/journey/696c8412-233e-4d74-a347-46f35a4c49f3/59c73989-bf66-48f0-8697-0a554f0c8ecc" target="_blank" rel="noopener">Schedule の流れ</a>（<a href="https://inspicado.com/apps/792750948/peloton" target="_blank" rel="noopener">Peloton（Inspicado）</a>）。<b>取り込む点：</b>日付の帯と種類チップ、時刻の列、丸で「狙う回」、過ぎた回は薄く。</div>
+<div class="mock">
+<div class="phone"><div class="scr m2">
+<div class="gh"><img class="lg" src="img/logo.png" alt="ゲッターザウナ"><span class="gap"></span><span class="pg">今日の熱波</span></div>
+<div class="body">
+<div class="days"><div>月<b>14</b></div><div>火<b>15</b></div><div>水<b>16</b></div><div>木<b>17</b></div><div>金<b>18</b></div><div>土<b>19</b></div><div class="on">日<b>20</b></div></div>
+<div class="flt"><span class="pill p-n">全部</span><span class="pill p-g">アウフグース</span><span class="pill p-g">オートロウリュ</span></div>
+<div class="it past"><span class="t">9:00</span><span class="x">アウフグース<small>サウナセンター鶯谷本店</small></span><span class="ck"></span></div>
+<div class="it past"><span class="t">13:00</span><span class="x">アウフグース<small>サウナセンター鶯谷本店</small></span><span class="ck"></span></div>
+<div class="it nx"><span class="t">15:00</span><span class="x">アウフグース · 次の回<small>サウナセンター鶯谷本店 · 14:00に入館なら間に合う</small></span><span class="ck on"></span></div>
+<div class="it"><span class="t">17:00</span><span class="x">アウフグース<small>サウナセンター鶯谷本店</small></span><span class="ck on"></span></div>
+<div class="it"><span class="t">19:00</span><span class="x">アウフグース<small>サウナセンター鶯谷本店</small></span><span class="ck"></span></div>
+</div>
+<div class="tabbar"><span>お気に入り</span><span>マップ</span><span class="on">日程調整</span><span>日記</span><span>店舗一覧</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>施設データの「ロウリュ」の文（例 センター：平日17・19・21時／土日9・13・15・17・19・21時）を、曜日ごとの時刻の表に直して持つ</span></div><div><i>2</i><span>次回サ活が決まると、その日・その施設の回が時刻順に並ぶ。入館時刻から「間に合う最初の回」に黄色の枠</span></div><div><i>3</i><span>丸を押すと狙う回として2人に同期。決まったら送るLINE文にも「15:00のアウフグース狙い」が入る</span></div><div><i>4</i><span>「毎時10・30・50分」のような施設は代表の数回だけ出す。予約制・有料（北欧の1回500円など）はチップで分かるように</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>何時に入れば熱波に当たるかが一目。入館時刻の相談がそのまま決まる</li><li>今の施設データにすでに時刻の文がある施設が多い</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>時刻は施設ごとに手で表に直す必要がある（15施設分）。改良湯のように「時刻はその日のお楽しみ」の施設は出せない</li><li>イベントや休止で変わる。「行く前に公式で確認」は必ず添える</li></ul></div>
+</div>
+<div class="meter">ふたりの楽しさ<div class="bar"><i style="width:80%"></i></div>使う頻度<div class="bar"><i style="width:72%"></i></div>作りやすさ<div class="bar"><i style="width:62%"></i></div></div>
+<button class="pick" data-pick="ゲッターザウナのその次の機能は 2 アウフグース時間割 で進めて">2 これにする</button>
+</section>
+
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>行く前の持ち物チェック</h3><p class="tag">次回サ活の施設に合わせた持ち物が前日に出て、2人でチェック</p></div></div>
+<div class="motif"><b>参考にした型：</b>Notion の最初のページ。見出しの下に四角のチェックが並び、押すと済みになる。行の途中に説明や小ページを挟める。出典 <a href="https://inspicado.com/journey/d0969dd1-620a-4e6c-a196-6ef989c7b86b/a5f3015d-0bca-4ec7-87f7-8e46b2e85dfe" target="_blank" rel="noopener">Checklist の流れ</a>（<a href="https://inspicado.com/apps/notion.id/notion" target="_blank" rel="noopener">Notion（Inspicado）</a>）。<b>取り込む点：</b>1ページの中にチェックだけを並べる、押したら打ち消し線、行の下に一言の理由。</div>
+<div class="mock">
+<div class="phone"><div class="scr m3">
+<div class="gh"><img class="lg" src="img/logo.png" alt="ゲッターザウナ"><span class="gap"></span><span class="pg">明日の持ち物</span></div>
+<div class="body">
+<div class="hd3"><i style="background-image:url(img/s-ofuronokuni.jpg)"></i><div><b>おふろの国</b><span>明日 · 土日祝 1,100円</span></div></div>
+<div class="grp"><p>この施設だから</p>
+<div class="li"><i></i><span>タオル（大・小）<small>タオルは有料レンタル。持っていくと浮く</small></span></div>
+<div class="li d"><i></i><span>サウナハット</span></div>
+<div class="li"><i></i><span>小銭・交通系IC<small>熱波（男湯）は有料予約制</small></span></div></div>
+<div class="grp"><p>いつもの</p>
+<div class="li d"><i></i><span>着替え・下着</span></div>
+<div class="li"><i></i><span>水 · スマホの充電</span></div></div>
+</div>
+<div class="tabbar"><span>お気に入り</span><span>マップ</span><span class="on">日程調整</span><span>日記</span><span>店舗一覧</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>次回サ活の前日に、日程調整の上と施設カードに「明日の持ち物」が出る</span></div><div><i>2</i><span>「この施設だから」は施設データの料金・注記から自動で作る（タオル込み／別料金、館内着、有料の熱波など）</span></div><div><i>3</i><span>「いつもの」は2人それぞれ自分で足せる。チェックは本人の端末だけ（相手の分は見えるが押せない）</span></div><div><i>4</i><span>当日の朝にもう一度出し、全部済んだら消える</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>タオル込みかどうかは施設でばらばら。忘れると数百円かかるのが毎回防げる</li><li>今の施設データの文だけで作れる。一番軽い</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>見た目の楽しさは小さい。単体より1や5と組み合わせると効く</li><li>注記の書き方がばらばらなので、タオル・館内着の有無は施設データに項目として足す</li></ul></div>
+</div>
+<div class="meter">ふたりの楽しさ<div class="bar"><i style="width:62%"></i></div>使う頻度<div class="bar"><i style="width:86%"></i></div>作りやすさ<div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" data-pick="ゲッターザウナのその次の機能は 3 行く前の持ち物チェック で進めて">3 これにする</button>
+</section>
+
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>気になる施設リスト</h3><p class="tag">15施設の外の「行ってみたい」を2人で足していく棚</p></div></div>
+<div class="motif"><b>参考にした型：</b>Letterboxd のプロフィールとウォッチリスト。プロフィールに Films・Diary・Watchlist の件数が並び、Watchlist を開くとポスターが格子で並ぶ。出典 <a href="https://inspicado.com/journey/ec84d734-3511-40aa-b815-12253cc888b1/5cc3a9f8-584a-44cc-8474-e9bb8628e7f6" target="_blank" rel="noopener">Watchlist の流れ</a>（<a href="https://inspicado.com/apps/1054271011/letterboxd" target="_blank" rel="noopener">Letterboxd（Inspicado）</a>）。<b>取り込む点：</b>行った・気になるの件数を上に、気になるは表紙の格子で、足すのは一番後ろの空きマスから。</div>
+<div class="mock">
+<div class="phone"><div class="scr m4">
+<div class="gh"><img class="lg" src="img/logo.png" alt="ゲッターザウナ"><span class="gap"></span><span class="pg">気になる</span></div>
+<div class="body">
+<div class="cnt"><div><b>4</b>行った</div><div><b>11</b>まだ</div><div><b>5</b>気になる</div></div>
+<div class="grd">
+<div class="ps" style="background:#0067e5"><small>見本</small>施設名A<div class="w"><span>ユ</span></div></div>
+<div class="ps" style="background:#e0548a"><small>見本</small>施設名B<div class="w"><span class="m">め</span></div></div>
+<div class="ps" style="background:#000f2e"><small>見本</small>施設名C<div class="w"><span>ユ</span><span class="m">め</span></div></div>
+<div class="ps" style="background:#515a8a"><small>見本</small>施設名D<div class="w"><span class="m">め</span></div></div>
+<div class="ps" style="background:#8a6d00"><small>見本</small>施設名E<div class="w"><span>ユ</span></div></div>
+<div class="ps add">＋<br>気になる<br>施設を足す</div>
+</div>
+<div class="btn w" style="margin-top:calc(var(--u)*12)">2人とも気になる施設だけ</div>
+</div>
+<div class="tabbar"><span class="on">お気に入り</span><span>マップ</span><span>日程調整</span><span>日記</span><span>店舗一覧</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>お気に入りタブの上に「行った／まだ／気になる」の件数。「気になる」を開くと表紙の格子</span></div><div><i>2</i><span>「＋気になる施設を足す」で名前と公式サイトのURL（または貼ったサウナイキタイのリンク）だけ入れる。足した人のアイコンが付く</span></div><div><i>3</i><span>相手も気になったら同じ表紙にアイコンが並ぶ。2人そろった施設は日程調整の候補にも出す</span></div><div><i>4</i><span>行くと決まったら、施設データ（料金・温度・写真）を公式で確認して正式な施設に昇格させる（ここは作業が要る）</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>15施設を回りきった後も楽しみが続く。SNSで見た施設をその場で残せる</li><li>「どっちが言い出したか」が残るのが2人用らしい</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>正式な施設にするには料金・温度・写真の確認が要る。足すだけ・昇格は別、と分ける</li><li>表紙の写真は公式の写真を勝手に取らない。最初は色と名前だけ</li></ul></div>
+</div>
+<div class="meter">ふたりの楽しさ<div class="bar"><i style="width:84%"></i></div>使う頻度<div class="bar"><i style="width:62%"></i></div>作りやすさ<div class="bar"><i style="width:76%"></i></div></div>
+<button class="pick" data-pick="ゲッターザウナのその次の機能は 4 気になる施設リスト で進めて">4 これにする</button>
+</section>
+
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>施設の変化見張り</h3><p class="tag">料金・営業時間・休館が変わったら、新着と施設カードに印</p></div></div>
+<div class="motif"><b>参考にした型：</b>TradingView のアラート。銘柄の画面から下のシートを開くと、その銘柄に付けたアラートが日時つきで並び、左上の＋で足せる。出典 <a href="https://inspicado.com/journey/60031160-dbcb-4616-bf74-8206271d0c24/e0d0cdd4-80b7-4c1e-8831-4a0620cd04c9" target="_blank" rel="noopener">Alerts の流れ</a>（<a href="https://inspicado.com/apps/1205990992/tradingview" target="_blank" rel="noopener">TradingView（Inspicado）</a>）。<b>取り込む点：</b>施設ごとに見張りを持つ、変化は日時つきの一覧で、シート1枚で完結。</div>
+<div class="mock">
+<div class="phone"><div class="scr m5">
+<div class="gh"><img class="lg" src="img/logo.png" alt="ゲッターザウナ"><span class="gap"></span><span class="pg">見張り</span></div>
+<div class="body">
+<div class="top5"><div class="ph" style="background-image:url(img/s-oimachi.jpg)"></div><div class="in"><b>おふろの王様 大井町店</b><p class="mut" style="font-size:calc(var(--u)*11.5);font-weight:700;margin-top:calc(var(--u)*2)">品川・大井町 · 行った 12/07</p></div></div>
+</div>
+<div class="sh"><div class="gr"></div><h5>王様大井の見張り<span class="pill p-b">＋足す</span></h5>
+<div class="al"><i class="r">!</i><div><b>リニューアル休館 2027/1/12〜4月上旬</b><span>公式で確認 12/06 · 休館前にもう一度行く？</span></div></div>
+<div class="al"><i class="b">¥</i><div><b>料金 平日1,500円・土日祝1,950円</b><span>前回から変化なし · 12/06</span></div></div>
+<div class="al"><i class="g">⏰</i><div><b>営業 9:30〜翌8:30</b><span>前回から変化なし · 12/06</span></div></div>
+</div>
+<div class="tabbar"><span>お気に入り</span><span>マップ</span><span>日程調整</span><span>日記</span><span class="on">店舗一覧</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>お気に入り・候補・2人とも行きたいの施設を自動で見張る（ほかは施設カードの＋で足す）</span></div><div><i>2</i><span>週1回、mini で公式ページを読んで、料金・営業時間・休館の文が前回と違えば差分を残す（AIは要約だけ、値は人が確認してから施設データへ）</span></div><div><i>3</i><span>変化があった施設は新着の一番上と施設カードに赤い印。モックの王様大井の休館予定は今の施設データにある本物の情報</span></div><div><i>4</i><span>休館前の施設は「休館前にもう一度」として次の1軒おすすめにも出す</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>「行ったら値上がりしてた・休館だった」がなくなる。施設データの古さも防げる</li><li>新着タブ（大きな動きだけ）と同じ考え方の延長</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>公式ページの読み取りは mini の夜間ジョブが要る（ブラウザだけでは作れない）。ページの形が変わると誤検知</li><li>2人がアプリを開く理由にはなりにくい（たまに効く保険）</li></ul></div>
+</div>
+<div class="meter">ふたりの楽しさ<div class="bar"><i style="width:66%"></i></div>使う頻度<div class="bar"><i style="width:50%"></i></div>作りやすさ<div class="bar"><i style="width:58%"></i></div></div>
+<button class="pick" data-pick="ゲッターザウナのその次の機能は 5 施設の変化見張り で進めて">5 これにする</button>
+</section>
+
+<div class="final" id="final">
+<h2>推し案は1「ととのいタイマー」。3の持ち物チェックを一緒に</h2>
+<p>推し案は1「ととのいタイマー」。今のアプリは行く前と行った後は揃ったが、サウナにいる2〜3時間には出番がない。タイマーはその時間に毎回開く理由になり、終わったらセット数が今日入れたサ活日記にそのまま入るので、記録の手間も減る。サウナ室にスマホを持ち込めない施設が多いので、休憩スペースで使う形を前提にする。</p>
+<p>すぐ足せるのは3「持ち物チェック」：今の施設データだけで作れて、タオル別料金の施設（おふろの国・スパジャポなど）で毎回効く。2のアウフグース時間割は楽しいが時刻を15施設分表に直す作業がある。5は mini の夜間ジョブが要るので最後。番号を選んでコピーして、チャットに貼ってやぁん。</p>
+</div>
+<footer>ゲッターザウナ その次に足す機能5案 ／ 2026-12-15 ／ 施設写真はアプリ内の公式写真、時刻・料金・休館予定はアプリの施設データ。参考は Inspicado の公開ページ（画面画像は規約により転載していない）。本番は未変更</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ">
+<button type="button" data-plan="p1" class="on"><img src="img/thumb-1.jpg" alt=""><span>1タイマー</span></button>
+<button type="button" data-plan="p2"><img src="img/thumb-2.jpg" alt=""><span>2熱波</span></button>
+<button type="button" data-plan="p3"><img src="img/thumb-3.jpg" alt=""><span>3持ち物</span></button>
+<button type="button" data-plan="p4"><img src="img/thumb-4.jpg" alt=""><span>4気になる</span></button>
+<button type="button" data-plan="p5"><img src="img/thumb-5.jpg" alt=""><span>5見張り</span></button>
+</nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
