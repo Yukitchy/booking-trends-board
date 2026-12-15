@@ -1,11 +1,11 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>レッスンページ ヒーロー5案（日本語を勉強してる感じ）</title>
-<meta name="description" content="animesenseijp.com/lessons/ の一画面目を、日本語を勉強している感じが一目で伝わる絵と動きで。文字が浮かぶ・単語カード・字幕が読める・ノートに書く・吹き出しが日本語に、の5案。">
-<meta property="og:title" content="レッスンページ ヒーロー5案（日本語を勉強してる感じ）">
-<meta property="og:description" content="ひらがなが浮かぶ、単語カードがめくれる、字幕が読めるようになる、ノートに書く、吹き出しが日本語に変わる。一画面目を5案で比べる。">
+<title>レッスンページ ヒーロー5案（アニメ・ゲームのセリフで文法）</title>
+<meta name="description" content="animesenseijp.com/lessons/ の一画面目を、アニメ・ゲームの定番セリフを英訳して文法解説している感じで。セリフ分解・字幕＋文法ポップ・ゲームのセリフ枠・セリフ単語カード・赤ペンノートの5案。">
+<meta property="og:title" content="レッスンページ ヒーロー5案（アニメ・ゲームのセリフで文法）">
+<meta property="og:description" content="「ここは俺に任せて先に行け！」「べ、別に…」「まものが あらわれた！」。オタクなら分かるセリフを英訳と文法で解く一画面目を5案で比べる。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/lessons-hero-5/og-20261215b.jpg">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/lessons-hero-5/og-20261215c.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/lessons-hero-5/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
@@ -89,104 +89,116 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 .mt{position:absolute;left:calc(var(--u)*20);right:calc(var(--u)*20);z-index:6}
 .mt h4{font-size:calc(var(--u)*30);line-height:1.1;margin:calc(var(--u)*5) 0 calc(var(--u)*14)}
 .mt h4 em{font-style:normal;color:#e0342a}
+.scr .art{height:calc(var(--u)*478)}
+.scr .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 76%,#fffaf3 100%)}
+.scr .mt{top:calc(var(--u)*548)}
+.scr{background:#fffaf3}
+.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-weight:800}
 
-/* 1 文字が浮かぶ */
-.m1{background:#fffaf3}
-.m1 .art{height:calc(var(--u)*520)}
-.m1 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 70%,#fffaf3 100%)}
-.m1 .fl{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;opacity:0;animation:rise 7.5s ease-in-out infinite}
-.m1 .fl b{display:grid;place-items:center;width:calc(var(--u)*var(--s,58));height:calc(var(--u)*var(--s,58));border-radius:calc(var(--u)*16);background:#fff;color:#1a1315;font-size:calc(var(--u)*var(--s,58)*.62);font-weight:800;box-shadow:0 calc(var(--u)*5) 0 #e0342a,0 calc(var(--u)*10) calc(var(--u)*24) #e0342a40;line-height:1}
-.m1 .fl i{font-style:normal;margin-top:calc(var(--u)*8);background:#1a1315;color:#fff;font:800 calc(var(--u)*11)/1 ui-monospace,monospace;letter-spacing:.06em;padding:calc(var(--u)*4) calc(var(--u)*7);border-radius:999px}
-.m1 .fl.r b{background:#e0342a;color:#fff;box-shadow:0 calc(var(--u)*5) 0 #b31e17,0 calc(var(--u)*10) calc(var(--u)*24) #e0342a55}
-.m1 .mt{top:calc(var(--u)*540)}
-@keyframes rise{0%{opacity:0;transform:translateY(calc(var(--u)*60)) scale(.7) rotate(var(--r,0deg))}12%{opacity:1;transform:translateY(0) scale(1) rotate(var(--r,0deg))}75%{opacity:1}100%{opacity:0;transform:translateY(calc(var(--u)*-70)) scale(1.05) rotate(calc(var(--r,0deg)*-1))}}
+/* 1 セリフ分解 */
+.m1 .ln{position:absolute;left:calc(var(--u)*16);right:calc(var(--u)*16);top:calc(var(--u)*96);z-index:5;background:#1a1315e0;border-radius:calc(var(--u)*18);padding:calc(var(--u)*14) calc(var(--u)*12) calc(var(--u)*14);box-shadow:0 calc(var(--u)*10) calc(var(--u)*26) #0006;color:#fff}
+.m1 .tagl{font-size:calc(var(--u)*10.5);letter-spacing:.12em;color:#ffc9c4;margin-bottom:calc(var(--u)*8)}
+.m1 .chunks{display:flex;flex-wrap:wrap;gap:calc(var(--u)*6) calc(var(--u)*4);justify-content:center}
+.m1 .ck{display:flex;flex-direction:column;align-items:center;--d:calc(var(--i)*.7s)}
+.m1 .ck b{font-size:calc(var(--u)*25);line-height:1.15;padding:0 calc(var(--u)*3);border-bottom:calc(var(--u)*4) solid #fff3;animation:ckhl 9s infinite;animation-delay:var(--d)}
+.m1 .ck i{font-style:normal;margin-top:calc(var(--u)*6);font-size:calc(var(--u)*10.5);background:#e0342a;color:#fff;border-radius:999px;padding:calc(var(--u)*3) calc(var(--u)*7);white-space:nowrap;opacity:0;transform:translateY(calc(var(--u)*-4));animation:ckgl 9s infinite;animation-delay:var(--d)}
+.m1 .en1{margin-top:calc(var(--u)*12);text-align:center;font-size:calc(var(--u)*15);font-weight:800;color:#ffe45c;opacity:0;animation:fadein 9s infinite;animation-delay:2.9s}
+.m1 .gp{position:absolute;left:calc(var(--u)*28);right:calc(var(--u)*28);top:calc(var(--u)*318);z-index:5;background:#fff;border-radius:calc(var(--u)*14);border-left:calc(var(--u)*8) solid #e0342a;padding:calc(var(--u)*10) calc(var(--u)*13);box-shadow:0 calc(var(--u)*8) calc(var(--u)*20) #0004;opacity:0;animation:popin 9s infinite;animation-delay:3.6s}
+.m1 .gp .h{font-size:calc(var(--u)*10.5);letter-spacing:.12em;color:#b31e17}
+.m1 .gp .f{font-size:calc(var(--u)*17);margin-top:calc(var(--u)*3)}
+.m1 .gp .f em{font-style:normal;color:#e0342a}
+.m1 .gp .x{font-size:calc(var(--u)*12.5);color:#4a3f41;margin-top:calc(var(--u)*3);font-weight:700}
+@keyframes ckhl{0%,2%{border-color:#fff3;color:#fff}6%,84%{border-color:#e0342a;color:#fff}92%,100%{border-color:#fff3}}
+@keyframes ckgl{0%,3%{opacity:0;transform:translateY(calc(var(--u)*-4))}8%,84%{opacity:1;transform:none}92%,100%{opacity:0}}
+@keyframes fadein{0%{opacity:0}6%,70%{opacity:1}80%,100%{opacity:0}}
+@keyframes popin{0%{opacity:0;transform:scale(.85)}5%,62%{opacity:1;transform:none}72%,100%{opacity:0}}
 
-/* 2 単語カード */
-.m2{background:#fffaf3}
-.m2 .art{height:calc(var(--u)*500)}
-.m2 .deck{position:absolute;left:50%;top:calc(var(--u)*170);width:calc(var(--u)*250);height:calc(var(--u)*170);margin-left:calc(var(--u)*-125);z-index:4;perspective:calc(var(--u)*900)}
-.m2 .deck::before,.m2 .deck::after{content:"";position:absolute;inset:0;background:#fff;border-radius:calc(var(--u)*16);box-shadow:0 calc(var(--u)*4) calc(var(--u)*12) #0002}
-.m2 .deck::before{transform:rotate(-5deg) translate(calc(var(--u)*-6),calc(var(--u)*8))}
-.m2 .deck::after{transform:rotate(3deg) translate(calc(var(--u)*6),calc(var(--u)*5))}
-.m2 .card{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;animation:flip 4s ease-in-out infinite}
-.m2 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--u)*16);background:#fff;box-shadow:0 calc(var(--u)*10) calc(var(--u)*26) #0003;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:calc(var(--u)*10) solid #e0342a}
-.m2 .face .w{font-size:calc(var(--u)*64);line-height:1;color:#1a1315}
-.m2 .face .hint{position:absolute;right:calc(var(--u)*12);bottom:calc(var(--u)*10);font:800 calc(var(--u)*10.5)/1 ui-monospace,monospace;color:#b31e17;letter-spacing:.08em}
-.m2 .back{transform:rotateY(180deg);background:#fdeeec}
-.m2 .back .k{font-size:calc(var(--u)*34);color:#1a1315;line-height:1.1}
-.m2 .back .ro{font:800 calc(var(--u)*13)/1 ui-monospace,monospace;color:#b31e17;margin-top:calc(var(--u)*8);letter-spacing:.08em}
-.m2 .back .en{font-size:calc(var(--u)*17);font-weight:800;margin-top:calc(var(--u)*8);color:#1a1315}
-.m2 .cnt{position:absolute;left:50%;top:calc(var(--u)*364);transform:translateX(-50%);z-index:4;background:#1a1315;color:#fff;font:800 calc(var(--u)*12)/1 ui-monospace,monospace;padding:calc(var(--u)*6) calc(var(--u)*12);border-radius:999px;white-space:nowrap}
-.m2 .cnt b{color:#ffc9c4}
-.m2 .stamp{position:absolute;right:calc(var(--u)*34);top:calc(var(--u)*140);z-index:5;width:calc(var(--u)*64);height:calc(var(--u)*64);border-radius:50%;border:calc(var(--u)*3) solid #e0342a;color:#e0342a;display:grid;place-items:center;font-size:calc(var(--u)*15);transform:rotate(12deg) scale(0);animation:stamp 4s ease-in-out infinite;background:#fffc}
-.m2 .mt{top:calc(var(--u)*520)}
-@keyframes flip{0%,35%{transform:rotateY(0)}50%,88%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
-@keyframes stamp{0%,55%{transform:rotate(12deg) scale(0);opacity:0}62%{transform:rotate(12deg) scale(1.25);opacity:1}68%,86%{transform:rotate(12deg) scale(1);opacity:1}94%,100%{opacity:0;transform:rotate(12deg) scale(1)}}
+/* 2 字幕＋文法ポップ */
+.m2 .art>img{animation:kb 18s ease-in-out infinite alternate}
+.m2 .subs{position:absolute;left:calc(var(--u)*14);right:calc(var(--u)*14);top:calc(var(--u)*352);z-index:5;text-align:center}
+.m2 .jp{color:#fff;font-size:calc(var(--u)*23);font-weight:900;-webkit-text-stroke:calc(var(--u)*1.2) #000;paint-order:stroke fill;text-shadow:0 calc(var(--u)*2) 0 #000,0 0 calc(var(--u)*8) #000;line-height:1.45}
+.m2 .jp mark{background:none;color:#fff;border-radius:calc(var(--u)*6);padding:0 calc(var(--u)*2);animation:mk 8s infinite}
+.m2 .en{color:#ffe45c;font-size:calc(var(--u)*14.5);font-weight:800;text-shadow:0 1px 3px #000,0 0 6px #000;margin-top:calc(var(--u)*4)}
+.m2 .pop{position:absolute;left:calc(var(--u)*30);right:calc(var(--u)*30);top:calc(var(--u)*150);z-index:6;background:#fff;border-radius:calc(var(--u)*16);padding:calc(var(--u)*12) calc(var(--u)*14);box-shadow:0 calc(var(--u)*5) 0 #e0342a,0 calc(var(--u)*12) calc(var(--u)*28) #0006;opacity:0;animation:pop2 8s infinite}
+.m2 .pop::after{content:"";position:absolute;left:calc(50% - var(--u)*9);bottom:calc(var(--u)*-16);border:calc(var(--u)*9) solid transparent;border-top:calc(var(--u)*12) solid #fff}
+.m2 .pop .h{font-size:calc(var(--u)*10.5);letter-spacing:.12em;color:#b31e17}
+.m2 .pop .w{font-size:calc(var(--u)*24);line-height:1.2;margin-top:calc(var(--u)*2)}
+.m2 .pop .r{font-size:calc(var(--u)*11.5);color:#b31e17;margin-left:calc(var(--u)*6)}
+.m2 .pop .x{font-size:calc(var(--u)*13);font-weight:700;color:#1a1315;margin-top:calc(var(--u)*4);line-height:1.35}
+.m2 .pop .x b{color:#e0342a}
+.m2 .tap{position:absolute;z-index:7;left:calc(var(--u)*200);top:calc(var(--u)*392);width:calc(var(--u)*34);height:calc(var(--u)*34);border-radius:50%;background:#fff8;border:calc(var(--u)*3) solid #fff;box-shadow:0 0 0 calc(var(--u)*2) #e0342a;opacity:0;animation:tap 8s infinite}
+.m2 .bar2{position:absolute;left:calc(var(--u)*16);right:calc(var(--u)*16);top:calc(var(--u)*468);height:calc(var(--u)*4);border-radius:99px;background:#fff4;z-index:5;overflow:hidden}
+.m2 .bar2 i{display:block;height:100%;width:62%;background:#e0342a}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes mk{0%,24%{background:none;color:#fff}28%,86%{background:#ffe45c;color:#1a1315;-webkit-text-stroke:0;text-shadow:none}92%,100%{background:none}}
+@keyframes tap{0%,12%{opacity:0;transform:scale(1.6)}18%{opacity:1;transform:scale(1)}24%{opacity:1;transform:scale(.8)}32%,100%{opacity:0;transform:scale(.8)}}
+@keyframes pop2{0%,27%{opacity:0;transform:translateY(calc(var(--u)*12)) scale(.9)}33%,86%{opacity:1;transform:none}93%,100%{opacity:0}}
 
-/* 3 字幕が読めるようになる */
-.m3{background:#14101a}
-.m3 .art{height:calc(var(--u)*540)}
-.m3 .art>img{animation:kb 18s ease-in-out infinite alternate;transform-origin:50% 40%}
-.m3 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 55%,#14101ae6 92%,#14101a 100%)}
-.m3 .lv{position:absolute;left:calc(var(--u)*14);top:calc(var(--u)*76);z-index:5;display:flex;gap:calc(var(--u)*5)}
-.m3 .lv span{font:800 calc(var(--u)*10.5)/1 ui-monospace,monospace;letter-spacing:.06em;color:#fff;background:#0008;border:calc(var(--u)*1.5) solid #fff5;padding:calc(var(--u)*5) calc(var(--u)*8);border-radius:999px;animation:lvon 12s infinite}
-.m3 .lv span:nth-child(2){animation-delay:4s}.m3 .lv span:nth-child(3){animation-delay:8s}
-.m3 .subs{position:absolute;left:calc(var(--u)*12);right:calc(var(--u)*12);top:calc(var(--u)*430);height:calc(var(--u)*110);z-index:5}
-.m3 .st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;opacity:0;animation:stg 12s infinite}
-.m3 .st:nth-child(2){animation-delay:4s}.m3 .st:nth-child(3){animation-delay:8s}
-.m3 .jp{color:#fff;font-size:calc(var(--u)*25);font-weight:900;-webkit-text-stroke:calc(var(--u)*1.2) #000;paint-order:stroke fill;text-shadow:0 calc(var(--u)*2) 0 #000,0 0 calc(var(--u)*8) #000;line-height:1.5}
-.m3 .jp rt{font-size:.48em;color:#ffe45c;-webkit-text-stroke:0;text-shadow:0 1px 2px #000}
-.m3 .en{color:#ffe45c;font-size:calc(var(--u)*16);font-weight:800;text-shadow:0 1px 3px #000,0 0 6px #000;margin-top:calc(var(--u)*4)}
-.m3 .ok{display:inline-block;margin-top:calc(var(--u)*6);background:#e0342a;color:#fff;font-size:calc(var(--u)*14);padding:calc(var(--u)*4) calc(var(--u)*12);border-radius:999px;transform:rotate(-3deg)}
-.m3 .mt{top:calc(var(--u)*560);color:#fff}
-.m3 .mt h4 em{color:#ff6a5e}
-.m3 .eb{color:#ffc9c4}
-.m3 .fine{color:#fff9}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
-@keyframes stg{0%{opacity:0;transform:translateY(calc(var(--u)*6))}4%,30%{opacity:1;transform:none}33.3%,100%{opacity:0}}
-@keyframes lvon{0%,33.3%{background:#e0342a;border-color:#e0342a}33.4%,100%{background:#0008;border-color:#fff5}}
+/* 3 ゲームのセリフ枠 */
+.m3 .win{position:absolute;z-index:5;background:#0b0b2acc;border:calc(var(--u)*3) solid #fff;outline:calc(var(--u)*2) solid #0b0b2a;border-radius:calc(var(--u)*8);color:#fff;box-shadow:0 calc(var(--u)*8) calc(var(--u)*20) #0006}
+.m3 .msg{left:calc(var(--u)*16);right:calc(var(--u)*16);top:calc(var(--u)*300);padding:calc(var(--u)*14) calc(var(--u)*16);height:calc(var(--u)*104)}
+.m3 .type{font-size:calc(var(--u)*23);letter-spacing:.06em;white-space:nowrap;overflow:hidden;width:0;animation:type 9s steps(11,end) infinite;line-height:1.3}
+.m3 .type .ga{border-radius:calc(var(--u)*4);animation:gahl 9s infinite}
+.m3 .type .ta{border-radius:calc(var(--u)*4);animation:tahl 9s infinite}
+.m3 .msg .en3{font-size:calc(var(--u)*13.5);color:#ffe45c;margin-top:calc(var(--u)*8);opacity:0;animation:fadein3 9s infinite}
+.m3 .cur{position:absolute;right:calc(var(--u)*14);bottom:calc(var(--u)*8);font-size:calc(var(--u)*12);animation:blink 1s steps(2) infinite}
+.m3 .cmd{right:calc(var(--u)*16);top:calc(var(--u)*196);padding:calc(var(--u)*10) calc(var(--u)*14);font-size:calc(var(--u)*17);line-height:1.6;opacity:0;animation:fadein3 9s infinite;animation-delay:.4s}
+.m3 .cmd small{font-size:calc(var(--u)*10.5);color:#ffe45c;margin-left:calc(var(--u)*6)}
+.m3 .cmd .sel::before{content:"▶";color:#e0342a;margin-right:calc(var(--u)*4)}
+.m3 .cmd .ns{padding-left:calc(var(--u)*20)}
+.m3 .note{position:absolute;z-index:6;background:#fff;color:#1a1315;border-radius:calc(var(--u)*10);padding:calc(var(--u)*6) calc(var(--u)*10);font-size:calc(var(--u)*12);font-weight:800;box-shadow:0 calc(var(--u)*4) 0 #e0342a;white-space:nowrap;opacity:0}
+.m3 .note b{color:#e0342a;font-size:calc(var(--u)*15)}
+.m3 .n1{left:calc(var(--u)*74);top:calc(var(--u)*418);animation:nt1 9s infinite}
+.m3 .n2{left:calc(var(--u)*164);top:calc(var(--u)*452);animation:nt2 9s infinite}
+.m3 .n2::before{left:calc(var(--u)*74)!important}
+.m3 .n1::before,.m3 .n2::before{content:"";position:absolute;top:calc(var(--u)*-8);left:calc(var(--u)*30);border:calc(var(--u)*6) solid transparent;border-bottom:calc(var(--u)*8) solid #fff;border-top:0}
+.m3 .art::after{background:linear-gradient(180deg,#0000 82%,#fffaf3 100%)}
+@keyframes type{0%{width:0;opacity:1}22%,90%{width:calc(var(--u)*300);opacity:1}96%,100%{width:calc(var(--u)*300);opacity:0}}
+@keyframes gahl{0%,30%{background:none}34%,88%{background:#e0342a}}
+@keyframes tahl{0%,44%{background:none}48%,88%{background:#e0342a}}
+@keyframes nt1{0%,30%{opacity:0;transform:translateY(calc(var(--u)*6))}34%,88%{opacity:1;transform:none}94%,100%{opacity:0}}
+@keyframes nt2{0%,44%{opacity:0;transform:translateY(calc(var(--u)*6))}48%,88%{opacity:1;transform:none}94%,100%{opacity:0}}
+@keyframes fadein3{0%,22%{opacity:0}26%,88%{opacity:1}94%,100%{opacity:0}}
+@keyframes blink{50%{opacity:0}}
 
-/* 4 ノートに書く */
-.m4{background:#fffaf3}
-.m4 .art{height:calc(var(--u)*500)}
-.m4 .sheet{position:absolute;z-index:4;display:grid;grid-template-columns:repeat(3,calc(var(--u)*74));gap:calc(var(--u)*24) calc(var(--u)*8)}
-.m4 .box{position:relative;width:calc(var(--u)*74);height:calc(var(--u)*74);background:#fffdf7e6;border:calc(var(--u)*1.5) solid #e0342a88;border-radius:calc(var(--u)*4)}
-.m4 .box::before,.m4 .box::after{content:"";position:absolute;background:repeating-linear-gradient(90deg,#e0342a55 0 calc(var(--u)*3),#0000 calc(var(--u)*3) calc(var(--u)*6))}
-.m4 .box::before{left:0;right:0;top:50%;height:calc(var(--u)*1)}
-.m4 .box::after{top:0;bottom:0;left:50%;width:calc(var(--u)*1);background:repeating-linear-gradient(180deg,#e0342a55 0 calc(var(--u)*3),#0000 calc(var(--u)*3) calc(var(--u)*6))}
-.m4 .box svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
-.m4 .box text{font-size:54px;fill:#1a1315;fill-opacity:0;stroke:#1a1315;stroke-width:1.6;stroke-dasharray:420;stroke-dashoffset:420;animation:write 9s ease-in-out infinite;animation-delay:calc(var(--i)*.75s)}
-.m4 .box em{position:absolute;left:0;right:0;bottom:calc(var(--u)*-17);text-align:center;font:800 calc(var(--u)*10)/1 ui-monospace,monospace;font-style:normal;color:#b31e17;opacity:0;animation:romaji 9s infinite;animation-delay:calc(var(--i)*.75s)}
-.m4 .mt{top:calc(var(--u)*528)}
-@keyframes write{0%{stroke-dashoffset:420;fill-opacity:0}9%{stroke-dashoffset:0;fill-opacity:0}13%,82%{stroke-dashoffset:0;fill-opacity:1}92%,100%{stroke-dashoffset:0;fill-opacity:0;stroke-opacity:0}}
-@keyframes romaji{0%,10%{opacity:0}14%,82%{opacity:1}92%,100%{opacity:0}}
+/* 4 セリフ単語カード */
+.m4 .deck{position:absolute;left:50%;top:calc(var(--u)*150);width:calc(var(--u)*290);height:calc(var(--u)*220);margin-left:calc(var(--u)*-145);z-index:4;perspective:calc(var(--u)*900)}
+.m4 .deck::before,.m4 .deck::after{content:"";position:absolute;inset:0;background:#fff;border-radius:calc(var(--u)*16);box-shadow:0 calc(var(--u)*4) calc(var(--u)*12) #0002}
+.m4 .deck::before{transform:rotate(-5deg) translate(calc(var(--u)*-6),calc(var(--u)*8))}
+.m4 .deck::after{transform:rotate(3deg) translate(calc(var(--u)*6),calc(var(--u)*5))}
+.m4 .card{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;animation:flip 5s ease-in-out infinite}
+.m4 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--u)*16);background:#fff;box-shadow:0 calc(var(--u)*10) calc(var(--u)*26) #0003;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:calc(var(--u)*10) solid #e0342a;padding:calc(var(--u)*12) calc(var(--u)*14)}
+.m4 .src{font-size:calc(var(--u)*10);letter-spacing:.12em;color:#b31e17;position:absolute;left:calc(var(--u)*18);top:calc(var(--u)*12)}
+.m4 .ctx{font-size:calc(var(--u)*15);color:#4a3f41;text-align:center;line-height:1.4;margin-top:calc(var(--u)*8)}
+.m4 .ctx b{color:#e0342a;border-bottom:calc(var(--u)*3) solid #ffe45c}
+.m4 .w{font-size:calc(var(--u)*46);line-height:1.1;color:#1a1315;margin-top:calc(var(--u)*10)}
+.m4 .hint{position:absolute;right:calc(var(--u)*12);bottom:calc(var(--u)*10);font-size:calc(var(--u)*10.5);color:#b31e17;letter-spacing:.08em}
+.m4 .back{transform:rotateY(180deg);background:#fdeeec}
+.m4 .back .k{font-size:calc(var(--u)*30);color:#1a1315;line-height:1.1}
+.m4 .back .ro{font-size:calc(var(--u)*13);color:#b31e17;margin-top:calc(var(--u)*6);letter-spacing:.06em}
+.m4 .back .en{font-size:calc(var(--u)*17);font-weight:800;margin-top:calc(var(--u)*6);color:#1a1315}
+.m4 .back .gr{margin-top:calc(var(--u)*10);background:#fff;border-radius:999px;padding:calc(var(--u)*5) calc(var(--u)*12);font-size:calc(var(--u)*13);font-weight:800;color:#1a1315;border:calc(var(--u)*2) solid #e0342a}
+.m4 .cnt{position:absolute;left:50%;top:calc(var(--u)*398);transform:translateX(-50%);z-index:4;background:#1a1315;color:#fff;font-size:calc(var(--u)*11.5);padding:calc(var(--u)*6) calc(var(--u)*12);border-radius:999px;white-space:nowrap}
+.m4 .cnt b{color:#ffc9c4}
+@keyframes flip{0%,38%{transform:rotateY(0)}50%,88%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
 
-/* 5 吹き出しが日本語に */
-.m5{background:#fffaf3}
-.m5 .art{height:calc(var(--u)*510)}
-.m5 .bub{position:absolute;z-index:5;max-width:calc(var(--u)*190);background:#fff;border:calc(var(--u)*3) solid #1a1315;border-radius:calc(var(--u)*20);padding:calc(var(--u)*9) calc(var(--u)*13);box-shadow:calc(var(--u)*4) calc(var(--u)*4) 0 #e0342a;opacity:0;animation:bubin 10s infinite}
-.m5 .bub::after{content:"";position:absolute;bottom:calc(var(--u)*-14);border:calc(var(--u)*7) solid transparent;border-top:calc(var(--u)*11) solid #1a1315}
-.m5 .bub.l::after{left:calc(var(--u)*24)}.m5 .bub.r::after{right:calc(var(--u)*24)}
-.m5 .bub .e,.m5 .bub .j{display:block}
-.m5 .bub .e{font-size:calc(var(--u)*15);font-weight:800;animation:eout 10s infinite}
-.m5 .bub .j{font-size:calc(var(--u)*18);color:#e0342a;max-height:0;overflow:hidden;opacity:0;animation:jin 10s infinite}
-.m5 .bub .j small{display:block;font:800 calc(var(--u)*9.5)/1.2 ui-monospace,monospace;color:#6b5f61;letter-spacing:.04em}
-.m5 .bub.b2,.m5 .bub.b2 .e,.m5 .bub.b2 .j{animation-delay:1.4s}
-.m5 .mt{top:calc(var(--u)*530)}
-@keyframes bubin{0%{opacity:0;transform:scale(.6)}5%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
-@keyframes eout{0%,32%{opacity:1;max-height:calc(var(--u)*60)}40%,100%{opacity:0;max-height:0}}
-@keyframes jin{0%,34%{opacity:0;max-height:0}44%,88%{opacity:1;max-height:calc(var(--u)*90)}100%{opacity:0}}
+/* 5 赤ペンノート */
+.m5 .pg{position:absolute;left:calc(var(--u)*34);right:calc(var(--u)*34);top:calc(var(--u)*112);height:calc(var(--u)*330);z-index:4;background:#fffdf6ee;border-radius:calc(var(--u)*8);box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) #0002;background-image:repeating-linear-gradient(180deg,#0000 0 calc(var(--u)*39),#9bb7e0 calc(var(--u)*39) calc(var(--u)*40));background-position:0 calc(var(--u)*14)}
+.m5 .pg::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--u)*26);width:calc(var(--u)*1.5);background:#e0342a88}
+.m5 .hw{position:absolute;left:calc(var(--u)*36);font-size:calc(var(--u)*24);color:#1a1315;line-height:1;white-space:nowrap}
+.m5 .l1{top:calc(var(--u)*28)}.m5 .l2{top:calc(var(--u)*108)}
+.m5 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2}
+.m5 svg .pen{fill:none;stroke:#e0342a;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:pen 10s infinite}
+.m5 .rn{position:absolute;color:#e0342a;font-size:calc(var(--u)*13.5);font-weight:800;line-height:1.25;opacity:0;animation:rn 10s infinite;font-family:"Bradley Hand","Segoe Print","Comic Sans MS","Hiragino Maru Gothic ProN","Noto Sans CJK JP",cursive}
+.m5 .stk{position:absolute;z-index:5;right:calc(var(--u)*22);top:calc(var(--u)*412);background:#ffe45c;color:#1a1315;padding:calc(var(--u)*8) calc(var(--u)*10);font-size:calc(var(--u)*13);font-weight:800;transform:rotate(4deg);box-shadow:0 calc(var(--u)*4) calc(var(--u)*10) #0003;opacity:0;animation:stk 10s infinite;line-height:1.3}
+.m5 .stk b{font-size:calc(var(--u)*17)}
+.m5 .tr{position:absolute;left:calc(var(--u)*36);right:calc(var(--u)*16);top:calc(var(--u)*232);font-size:calc(var(--u)*14);font-weight:800;color:#2a4a8a;opacity:0;animation:rn 10s infinite;line-height:1.35}
+@keyframes rn{0%,8%{opacity:0;transform:translateY(calc(var(--u)*4))}14%,86%{opacity:1;transform:none}94%,100%{opacity:0}}
+@keyframes stk{0%,55%{opacity:0;transform:rotate(4deg) scale(.6)}61%,86%{opacity:1;transform:rotate(4deg) scale(1)}94%,100%{opacity:0;transform:rotate(4deg)}}
+@keyframes pendraw{0%{stroke-dashoffset:300;opacity:1}10%,86%{stroke-dashoffset:0;opacity:1}94%,100%{stroke-dashoffset:0;opacity:0}}
+.m5 svg .pen{animation-name:pendraw}
 
-@media (prefers-reduced-motion:reduce){.scr *{animation:none!important}.m1 .fl,.m5 .bub{opacity:1}.m3 .st.s3{opacity:1}.m4 .box text{stroke-dashoffset:0;fill-opacity:1}.m4 .box em{opacity:1}.m2 .stamp{display:none}.m5 .bub .e{display:none}.m5 .bub .j{max-height:none;opacity:1}}
-.m1 .art>img{object-position:50% 0%}
-.m3 .art>img{object-position:50% 20%}
-.m4 .art>img{object-position:50% 30%}
-.m2 .art,.m4 .art,.m5 .art{height:calc(var(--u)*478)}
-.m2 .art::after,.m4 .art::after,.m5 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 78%,#fffaf3 100%)}
-.m2 .mt,.m4 .mt,.m5 .mt{top:calc(var(--u)*548)}
-.m1 .mt{top:calc(var(--u)*548)}
-.m3 .jp.blur{filter:blur(calc(var(--u)*3.2));opacity:.85}
-
+@media (prefers-reduced-motion:reduce){.scr *{animation:none!important}.m1 .ck i,.m1 .en1,.m1 .gp,.m2 .pop,.m3 .note,.m3 .cmd,.m3 .en3,.m5 .rn,.m5 .stk,.m5 .tr{opacity:1}.m3 .type{width:auto}.m5 svg .pen{stroke-dashoffset:0}}
 @media(max-width:820px){
  aside{display:none}
  main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
@@ -225,29 +237,33 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 <aside>
 <a href="#compare">まず比べる</a>
 <a href="#now">今のヒーロー</a>
-<a href="#p1">1 文字が浮かぶ</a>
-<a href="#p2">2 単語カード</a>
-<a href="#p3">3 字幕が読める</a>
-<a href="#p4">4 ノートに書く</a>
-<a href="#p5">5 吹き出しが日本語に</a>
+<a href="#p1">1 セリフ分解</a>
+<a href="#p2">2 字幕＋文法ポップ</a>
+<a href="#p3">3 ゲームのセリフ枠</a>
+<a href="#p4">4 セリフ単語カード</a>
+<a href="#p5">5 赤ペンノート</a>
 <div class="sp"></div>
 <a href="https://www.animesenseijp.com/lessons/" target="_blank" rel="noopener">今のレッスンページ ↗</a>
 </aside>
 <main><div class="col">
-<div class="kicker">LESSONS ＼ 作り直し ／</div>
+<div class="kicker">LESSONS ＼ 作り直し その2 ／</div>
 <h1>レッスンページ<span class="hl">ヒーロー</span>5案</h1>
-<p class="lead">前回の5案（顔写真・通話画面など）は「なんか違う」で差し戻し。今回は<b>開いた瞬間に「日本語を勉強してる」感じが絵と動きだけで伝わる</b>ことを主役にした5案。ひらがな・カタカナ・漢字が浮かぶ、単語カードがめくれる、字幕が読めるようになる、ノートに書く、吹き出しが日本語に変わる。見出し「Study Japanese with your passion for ANIME.」・評価・予約ボタンは全案共通。</p>
-<div class="alert"><b>前提。</b>絵（イラスト）は5枚ともChatGPTの画像生成で新しく描いたもの（Neonは今朝mini側で応答が止まっていたため代替経路）。日本語の文字・カード・字幕・吹き出しと動きだけをコードで載せている（生成画像に文字を描かせると崩れるため）。各案は実機390px幅の一画面目を同じ比率で縮めたモックで、動きはこのページ上で実際に動く。<b>本番のレッスンページはまだ変えていない。</b></div>
+<p class="lead">前回の5案（文字が浮かぶ・単語カードなど）は「日本語の勉強」止まりだった。今回は<b>アニメやゲームでよく聞くセリフを、英訳して文法を解説している</b>様子を一画面目の主役にした5案。アニメの絵そのものは出さず、<b>オタクなら「あの場面ね」と分かる文</b>で伝える。見出し「Study Japanese with your passion for ANIME.」・評価・予約ボタンは全案共通。</p>
+<div class="alert"><b>前提。</b>セリフは特定の作品からの丸写しではなく、アニメ・ゲームで定番の言い回し（「ここは俺に任せて先に行け！」「この戦いが終わったら…」の死亡フラグ、ツンデレの「べ、別に…」、RPGの「〜が あらわれた！」など）にしている。背景の絵は5枚ともChatGPTの画像生成で新しく描いたもの（人物の顔やキャラは入れていない）。日本語の文字・英訳・文法カードと動きだけをコードで載せている。各案は実機390px幅の一画面目を同じ比率で縮めたモックで、動きはこのページ上で実際に動く。<b>本番のレッスンページはまだ変えていない。</b></div>
 
 <h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
-<p class="sub">勉強感＝開いた瞬間「日本語を勉強するページだ」と分かるか。目を引く力＝絵と動きで目が止まるか。アニメ感＝「アニメで学ぶ」という売りまで伝わるか。</p>
+<p class="sub">文法感＝「セリフを文法で分解して教えてくれる」と分かるか。オタク刺さり＝文を見ただけで「あれね」とニヤッとできるか。目を引く力＝開いた瞬間に目が止まるか。</p>
 <div class="tblwrap"><table>
 <colgroup><col style="width:22%"><col style="width:38%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"></colgroup>
-<tr><th>案</th><th>一画面目の主役</th><th>勉強感</th><th>目を引く力</th><th>アニメ感</th><th>総合</th></tr>
-<tr><td>1 文字が浮かぶ</td><td>机で見上げる生徒のまわりに、ひらがな・カタカナ・漢字のタイルがふわふわ浮かんでは消える</td><td>90</td><td>88</td><td>74</td><td><b>85</b></td></tr><tr><td>2 単語カード</td><td>机の真ん中で単語カードが1枚ずつめくれ、表は漢字、裏は読みと意味</td><td>94</td><td>86</td><td>78</td><td><b>88</b></td></tr><tr><td>3 字幕が読める<span class=rec>推奨</span></td><td>アニメの1シーンで、読めない字幕→ふりがな付き→日本語だけ、と字幕が読めるようになっていく</td><td>92</td><td>94</td><td>96</td><td><b>94</b></td></tr><tr><td>4 ノートに書く</td><td>練習ノートのマス目に、日・本・語・あ・い・うが一画ずつ書かれていく</td><td>95</td><td>80</td><td>62</td><td><b>82</b></td></tr><tr><td>5 吹き出しが日本語に</td><td>オンライン通話の先生と生徒の吹き出しが、英語からふっと日本語に変わる</td><td>88</td><td>84</td><td>88</td><td><b>87</b></td></tr>
+<tr><th>案</th><th>一画面目の主役</th><th>文法感</th><th>オタク刺さり</th><th>目を引く力</th><th>総合</th></tr>
+<tr><td>1 セリフ分解</td><td>夕焼けの決戦の空に「ここは俺に任せて先に行け！」。かたまりごとに赤線と英語の意味がつき、最後に文法カード</td><td>95</td><td>88</td><td>86</td><td><b>90</b></td></tr>
+<tr><td>2 字幕＋文法ポップ<span class=rec>推奨</span></td><td>放課後の教室のシーンにツンデレ字幕。「ないんだからね」をタップすると文法カードが開く</td><td>90</td><td>96</td><td>93</td><td><b>93</b></td></tr>
+<tr><td>3 ゲームのセリフ枠</td><td>RPGの草原にセリフ枠「まものが あらわれた！」が1文字ずつ出て、「が」「た」に文法メモ</td><td>86</td><td>92</td><td>90</td><td><b>89</b></td></tr>
+<tr><td>4 セリフ単語カード</td><td>机の上の単語カード。表はセリフの一部、裏は読み・意味・文法。定番セリフが順にめくれる</td><td>88</td><td>84</td><td>82</td><td><b>85</b></td></tr>
+<tr><td>5 赤ペンノート</td><td>ノートに書いた死亡フラグのセリフに、先生の赤ペンで丸・波線・文法メモが書き込まれる</td><td>93</td><td>90</td><td>80</td><td><b>88</b></td></tr>
 </table></div>
 <div class="scorebars" aria-label="総合スコア">
-<div class="sb"><span>3 字幕が読める</span><span class="tr"><i style="width:94%"></i></span><span class="v">94</span></div><div class="sb"><span>2 単語カード</span><span class="tr"><i style="width:88%"></i></span><span class="v">88</span></div><div class="sb"><span>5 吹き出しが日本語に</span><span class="tr"><i style="width:87%"></i></span><span class="v">87</span></div><div class="sb"><span>1 文字が浮かぶ</span><span class="tr"><i style="width:85%"></i></span><span class="v">85</span></div><div class="sb"><span>4 ノートに書く</span><span class="tr"><i style="width:82%"></i></span><span class="v">82</span></div>
+<div class="sb"><span>2 字幕＋文法ポップ</span><span class="tr"><i style="width:93%"></i></span><span class="v">93</span></div><div class="sb"><span>1 セリフ分解</span><span class="tr"><i style="width:90%"></i></span><span class="v">90</span></div><div class="sb"><span>3 ゲームのセリフ枠</span><span class="tr"><i style="width:89%"></i></span><span class="v">89</span></div><div class="sb"><span>5 赤ペンノート</span><span class="tr"><i style="width:88%"></i></span><span class="v">88</span></div><div class="sb"><span>4 セリフ単語カード</span><span class="tr"><i style="width:85%"></i></span><span class="v">85</span></div>
 </div>
 
 <h2 id="now"><span class="bk">＼</span> 今のヒーロー <span class="bk">／</span></h2>
@@ -259,131 +275,152 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 <ul>
 <li>背景の秋葉原写真は白で9割以上つぶされていて、ほぼ見えない</li>
 <li>一画面目は英語の文字と赤いボタンだけ。日本語が1文字も出てこない</li>
-<li>「日本語を勉強するページ」だと分かるのは見出しを読んでから</li>
+<li>「アニメのセリフで日本語が分かるようになる」という中身は、見出しを読んでも想像するしかない</li>
 </ul>
 </div>
 
 <section class="plan" id="p1">
-<div class="hd"><div class="num">01</div><div class="tx"><h3>文字が浮かぶ</h3><p class="tag">机で見上げる生徒のまわりに、ひらがな・カタカナ・漢字のタイルがふわふわ浮かんでは消える</p></div></div>
+<div class="hd"><div class="num">01</div><div class="tx"><h3>セリフ分解</h3><p class="tag">決戦の空に定番セリフ。かたまりごとに赤線と英語の意味がつき、最後に文法カード</p></div></div>
 <div class="mock">
 <div class="phone"><div class="scr m1">
-<div class="art"><img src="img/art-kana.jpg" alt="ヘッドホンの生徒が机で見上げるイラスト"></div>
-<div class="fl" style="left:calc(var(--u)*22);top:calc(var(--u)*120);--s:58;--r:-6deg;animation-delay:0.0s"><b class="jpf">あ</b><i>a</i></div><div class="fl r" style="left:calc(var(--u)*300);top:calc(var(--u)*110);--s:54;--r:7deg;animation-delay:1.2s"><b class="jpf">カ</b><i>ka</i></div><div class="fl" style="left:calc(var(--u)*165);top:calc(var(--u)*105);--s:62;--r:-3deg;animation-delay:2.5s"><b class="jpf">日</b><i>nichi</i></div><div class="fl r" style="left:calc(var(--u)*95);top:calc(var(--u)*140);--s:46;--r:5deg;animation-delay:3.7s"><b class="jpf">ね</b><i>ne</i></div><div class="fl" style="left:calc(var(--u)*300);top:calc(var(--u)*245);--s:58;--r:-7deg;animation-delay:4.9s"><b class="jpf">語</b><i>go</i></div><div class="fl" style="left:calc(var(--u)*236);top:calc(var(--u)*170);--s:44;--r:4deg;animation-delay:6.1s"><b class="jpf">ア</b><i>a</i></div><div class="fl r" style="left:calc(var(--u)*246);top:calc(var(--u)*330);--s:50;--r:6deg;animation-delay:1.9s"><b class="jpf">好</b><i>suki</i></div><div class="fl" style="left:calc(var(--u)*30);top:calc(var(--u)*205);--s:42;--r:-5deg;animation-delay:5.4s"><b class="jpf">ニ</b><i>ni</i></div>
+<div class="art"><img src="img/art3-line.jpg" alt="夕焼けの決戦の空と、遠くに立つ小さな人影のイラスト"></div>
+<div class="ln">
+<div class="tagl mono">ANIME LINE · BREAKDOWN</div>
+<div class="chunks jpf">
+<span class="ck" style="--i:0"><b>ここは</b><i>as for here</i></span><span class="ck" style="--i:1"><b>俺に</b><i>to me</i></span><span class="ck" style="--i:2"><b>任せて</b><i>leave it</i></span><span class="ck" style="--i:3"><b>先に行け！</b><i>go ahead!</i></span>
+</div>
+<div class="en1">“Leave this to me. Go on ahead!”</div>
+</div>
+<div class="gp"><div class="h mono">GRAMMAR</div><div class="f jpf">任せ<em>て</em>、行<em>け</em>！</div><div class="x">て-form links two actions · 〜e ending = a command</div></div>
 <div class="sh disp"><span class="lg">ANIME SENSEI <span>YUUKI</span></span><span class="bkb">Book</span></div>
 <div class="mt"><div class="eb">★ 5.0 · 358 REVIEWS · TOP 1% ON ITALKI</div><h4 class="disp">Study Japanese with your passion for <em>ANIME.</em></h4><div class="btn disp">Book a 30-min trial lesson</div><div class="fine">$13 · Free cancellation up to 12h before</div></div>
 </div></div>
 <div class="flow"><span class="lbl">並び（上から）</span>
-<div><i>1</i><span>ChatGPT画像生成で描いた「ヘッドホンの生徒が机で見上げる」イラストを上半分いっぱいに敷く</span></div><div><i>2</i><span>あ・カ・日・ね・語・ア・好・ニのタイルが下から浮かび上がり、上へ抜けて消える。下に小さく読み（a / ka / nichi…）</span></div><div><i>3</i><span>白タイルと赤タイルを混ぜて、サイトの赤と地続きにする</span></div><div><i>4</i><span>絵の下を生成りに溶かし、評価・見出し・赤い予約ボタン</span></div>
+<div><i>1</i><span>ChatGPT画像生成で描いた「夕焼けの決戦の空と、背中だけの小さな人影」を上半分に敷く</span></div><div><i>2</i><span>黒い帯に「ここは／俺に／任せて／先に行け！」。かたまりごとに赤い下線が引かれ、下に英語の意味（as for here / to me / leave it / go ahead!）が順番に出る</span></div><div><i>3</i><span>英訳「Leave this to me. Go on ahead!」→ 白い文法カード「任せ<b>て</b>、行<b>け</b>！ て形でつなぐ・え段で命令」</span></div><div><i>4</i><span>生成りの地に評価・見出し・赤い予約ボタン</span></div>
 </div></div>
 <div class="grid">
-<div class="cell"><h4>いいところ</h4><ul><li>3種類の文字が同時に目に入るので、「日本語のページだ」が0.5秒で分かる</li><li>明るい生成り×赤で、今のサイトの雰囲気をいちばん崩さない</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>「何をするレッスンか」（会話・字幕・読み書き）までは伝わらない。雰囲気担当</li><li>タイルの数を増やしすぎるとうるさくなる。本番は6〜8個まで</li></ul></div>
+<div class="cell"><h4>いいところ</h4><ul><li>「セリフを分解して意味と文法が分かる」というレッスンの中身が、そのまま一画面に出る。文法感は5案で一番</li><li>「ここは俺に任せて先に行け！」はアニメ・ゲーム好きならまず知っている定番フレーズで、特定作品の引用ではない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>文字情報が多め。分解→英訳→文法カードまで見るのに4秒ほどかかる</li><li>絵は雰囲気担当で、「アニメの場面」感は案2より弱い</li></ul></div>
 </div>
-<div class="meter">勉強感<div class="bar"><i style="width:90%"></i></div>目を引く力<div class="bar"><i style="width:88%"></i></div>アニメ感<div class="bar"><i style="width:74%"></i></div></div>
-<button class="pick" data-pick="レッスンページのヒーローは 1 文字が浮かぶ で作って">1 これにする</button>
+<div class="meter">文法感<div class="bar"><i style="width:95%"></i></div>オタク刺さり<div class="bar"><i style="width:88%"></i></div>目を引く力<div class="bar"><i style="width:86%"></i></div></div>
+<button class="pick" data-pick="レッスンページのヒーローは 1 セリフ分解 で作って">1 これにする</button>
 </section>
 
 <section class="plan" id="p2">
-<div class="hd"><div class="num">02</div><div class="tx"><h3>単語カード</h3><p class="tag">机の真ん中で単語カードが1枚ずつめくれ、表は漢字、裏は読みと意味</p></div></div>
+<div class="hd"><div class="num">02</div><div class="tx"><h3>字幕＋文法ポップ<span class="rec">推奨</span></h3><p class="tag">放課後の教室のシーンにツンデレ字幕。「ないんだからね」をタップすると文法カードが開く</p></div></div>
 <div class="mock">
 <div class="phone"><div class="scr m2">
-<div class="art"><img src="img/art-cards.jpg" alt="単語カードと文房具が並ぶ机のイラスト"></div>
-<div class="deck"><div class="card"><div class="face front"><span class="w jpf">推し</span><span class="hint">TAP ↻</span></div><div class="face back"><span class="k jpf">おし</span><span class="ro">oshi</span><span class="en">your favorite</span></div></div></div>
-<div class="stamp jpf">覚えた</div>
-<div class="cnt">TODAY <b>12</b> / 20 WORDS</div>
+<div class="art"><img src="img/art3-scene.jpg" alt="夕焼けの差し込む放課後の教室のイラスト"></div>
+<div class="pop"><div class="h mono">TAP TO LEARN</div><div class="w jpf">〜んだからね<span class="r mono">n da kara ne</span></div><div class="x">Insisting it's <b>NOT</b> for you. The classic tsundere ending.</div></div>
+<div class="subs"><div class="jp">べ、別にあんたのためじゃ<br><mark>ないんだからね</mark>！</div><div class="en">“I-It's not like I did it for you or anything!”</div></div>
+<div class="tap"></div>
+<div class="bar2"><i></i></div>
 <div class="sh disp"><span class="lg">ANIME SENSEI <span>YUUKI</span></span><span class="bkb">Book</span></div>
 <div class="mt"><div class="eb">★ 5.0 · 358 REVIEWS · TOP 1% ON ITALKI</div><h4 class="disp">Study Japanese with your passion for <em>ANIME.</em></h4><div class="btn disp">Book a 30-min trial lesson</div><div class="fine">$13 · Free cancellation up to 12h before</div></div>
 </div></div>
 <div class="flow"><span class="lbl">並び（上から）</span>
-<div><i>1</i><span>ChatGPT画像生成で描いた「単語帳・鉛筆・お茶・フィギュアが並ぶ机」を上から見たイラストを敷く</span></div><div><i>2</i><span>真ん中に赤い縁の単語カード。表「推し」→くるっとめくれて裏「おし / oshi / your favorite」</span></div><div><i>3</i><span>めくるたびに 推し→猫→夢→友達→頑張る と次の単語へ。めくり終わりに赤い「覚えた」ハンコ</span></div><div><i>4</i><span>カードの下に「TODAY 12 / 20 WORDS」のカウンター、その下に見出しと予約ボタン</span></div>
+<div><i>1</i><span>ChatGPT画像生成で描いた「夕焼けの放課後の教室（人物なし）」を、ゆっくりズームさせて動画の1シーンのように敷く。下に再生バー</span></div><div><i>2</i><span>白フチの日本語字幕「べ、別にあんたのためじゃないんだからね！」＋黄色の英語字幕</span></div><div><i>3</i><span>指のタップが「ないんだからね」に当たると黄色く光り、上に文法カード「〜んだからね / n da kara ne / Insisting it's NOT for you. The classic tsundere ending.」が開く</span></div><div><i>4</i><span>生成りの地に評価・見出し・赤い予約ボタン</span></div>
 </div></div>
 <div class="grid">
-<div class="cell"><h4>いいところ</h4><ul><li>単語帳は世界共通の「勉強してる」記号。英語圏の人にも説明なしで伝わる</li><li>最初の単語を「推し」にして、アニメ好き向けだと一発で分かる</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>「先生と話すレッスン」より「単語アプリ」に見える恐れがある</li><li>カードが毎回めくれるので、長く見ていると少し忙しい</li></ul></div>
+<div class="cell"><h4>いいところ</h4><ul><li>「アニメを見ながら、分からない言い回しをタップで教えてもらえる」感じが一発で伝わる。アニメで勉強したい人の夢そのもの</li><li>ツンデレの定番セリフは、日本語が読めないオタクでも英語字幕で「あれだ」と笑える。オタク刺さりは5案で一番</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>文法の中身は「〜んだからね」1つだけ。分解の細かさは案1・5に負ける</li><li>ツンデレ以外の層（落ち着いた大人の学習者）には少しふざけて見える恐れ。本番はセリフを数本ローテーションにする手もある</li></ul></div>
 </div>
-<div class="meter">勉強感<div class="bar"><i style="width:94%"></i></div>目を引く力<div class="bar"><i style="width:86%"></i></div>アニメ感<div class="bar"><i style="width:78%"></i></div></div>
-<button class="pick" data-pick="レッスンページのヒーローは 2 単語カード で作って">2 これにする</button>
+<div class="meter">文法感<div class="bar"><i style="width:90%"></i></div>オタク刺さり<div class="bar"><i style="width:96%"></i></div>目を引く力<div class="bar"><i style="width:93%"></i></div></div>
+<button class="pick" data-pick="レッスンページのヒーローは 2 字幕＋文法ポップ で作って">2 これにする</button>
 </section>
 
 <section class="plan" id="p3">
-<div class="hd"><div class="num">03</div><div class="tx"><h3>字幕が読める<span class="rec">推奨</span></h3><p class="tag">アニメの1シーンで、読めない字幕→ふりがな付き→日本語だけ、と字幕が読めるようになっていく</p></div></div>
+<div class="hd"><div class="num">03</div><div class="tx"><h3>ゲームのセリフ枠</h3><p class="tag">RPGの草原にセリフ枠「まものが あらわれた！」が1文字ずつ出て、「が」「た」に文法メモ</p></div></div>
 <div class="mock">
 <div class="phone"><div class="scr m3">
-<div class="art"><img src="img/art-subs.jpg" alt="夕焼けの屋上で話すアニメの二人"></div>
-<div class="lv"><span>LESSON 1</span><span>LESSON 10</span><span>LESSON 30</span></div>
-<div class="subs">
-<div class="st s1"><div class="jp blur">明日、ここで会おう。</div><div class="en">"…what are they saying?"</div></div>
-<div class="st s2"><div class="jp"><ruby>明日<rt>あした</rt></ruby>、ここで<ruby>会<rt>あ</rt></ruby>おう。</div><div class="en">"See you here tomorrow."</div></div>
-<div class="st s3"><div class="jp">明日、ここで会おう。</div><div class="ok disp">I can read it!</div></div>
-</div>
+<div class="art"><img src="img/art3-rpg.jpg" alt="RPGのような草原と遠くの城のイラスト"></div>
+<div class="win cmd jpf"><div class="sel">たたかう<small class="mono">fight</small></div><div class="ns">にげる<small class="mono">run</small></div></div>
+<div class="win msg"><div class="type jpf">まもの<span class="ga">が</span> あらわれ<span class="ta">た</span>！</div><div class="en3">“A monster appeared!”</div><span class="cur">▼</span></div>
+<div class="note n1 jpf"><b>が</b> = marks the subject</div>
+<div class="note n2 jpf"><b>〜た</b> = past tense</div>
 <div class="sh disp"><span class="lg">ANIME SENSEI <span>YUUKI</span></span><span class="bkb">Book</span></div>
 <div class="mt"><div class="eb">★ 5.0 · 358 REVIEWS · TOP 1% ON ITALKI</div><h4 class="disp">Study Japanese with your passion for <em>ANIME.</em></h4><div class="btn disp">Book a 30-min trial lesson</div><div class="fine">$13 · Free cancellation up to 12h before</div></div>
 </div></div>
 <div class="flow"><span class="lbl">並び（上から）</span>
-<div><i>1</i><span>ChatGPT画像生成で描いた「夕焼けの屋上で話す二人」のアニメ1シーンを、ゆっくりズームさせて敷く</span></div><div><i>2</i><span>左上に LESSON 1 / 10 / 30 のピル。今の段階が赤く点く</span></div><div><i>3</i><span>字幕が4秒ごとに進化：ぼやけて読めない日本語＋「…なんて言ってるの？」→ ふりがな付き「明日、ここで会おう。」＋英訳 → 日本語だけ＋「I can read it!」</span></div><div><i>4</i><span>下の夜色の地に見出し・評価・赤い予約ボタン</span></div>
+<div><i>1</i><span>ChatGPT画像生成で描いた「RPGのフィールド（草原・道・遠くの城）」を敷く。キャラも敵も描かない</span></div><div><i>2</i><span>紺地に白フチのセリフ枠に「まものが あらわれた！」がカタカタ1文字ずつ出る。下に英訳、右下に▼</span></div><div><i>3</i><span>「が」「た」が順に赤く光り、白い付せんで「が = subject」「〜た = past tense」</span></div><div><i>4</i><span>右上にコマンド枠「▶たたかう fight／にげる run」。生成りの地に評価・見出し・予約ボタン</span></div>
 </div></div>
 <div class="grid">
-<div class="cell"><h4>いいところ</h4><ul><li>「アニメを字幕なしで分かるようになりたい」という生徒の一番の動機を、そのまま絵にしている</li><li>勉強感とアニメ感の両方が一画面で出る。5案で一番このページの売りに近い</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>3段階を読み取るのに4秒×3＝12秒かかる。最初の1段階だけ見て離れる人には伝わりきらない</li><li>夜色の地になり、今の白×赤からは雰囲気が変わる</li></ul></div>
+<div class="cell"><h4>いいところ</h4><ul><li>ゲーム好きには一瞬で「あの画面」と分かる。アニメだけでなくゲーム勢も拾える</li><li>1文字ずつ出る動きが目を止める。短い文なので文法メモ2つでも読み切れる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>見出しは「ANIME」なのに絵がゲーム。見出しを「ANIME &amp; GAMES」にするか要相談</li><li>レトロゲーム寄りの見た目で、サイトの赤×生成りから少し浮く</li></ul></div>
 </div>
-<div class="meter">勉強感<div class="bar"><i style="width:92%"></i></div>目を引く力<div class="bar"><i style="width:94%"></i></div>アニメ感<div class="bar"><i style="width:96%"></i></div></div>
-<button class="pick" data-pick="レッスンページのヒーローは 3 字幕が読める で作って">3 これにする</button>
+<div class="meter">文法感<div class="bar"><i style="width:86%"></i></div>オタク刺さり<div class="bar"><i style="width:92%"></i></div>目を引く力<div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" data-pick="レッスンページのヒーローは 3 ゲームのセリフ枠 で作って">3 これにする</button>
 </section>
 
 <section class="plan" id="p4">
-<div class="hd"><div class="num">04</div><div class="tx"><h3>ノートに書く</h3><p class="tag">練習ノートのマス目に、日・本・語・あ・い・うが一画ずつ書かれていく</p></div></div>
+<div class="hd"><div class="num">04</div><div class="tx"><h3>セリフ単語カード</h3><p class="tag">机の上の単語カード。表はセリフの一部、裏は読み・意味・文法。定番セリフが順にめくれる</p></div></div>
 <div class="mock">
 <div class="phone"><div class="scr m4">
-<div class="art"><img src="img/art-note.jpg" alt="鉛筆とノートが置かれた机のイラスト"></div>
-<div class="sheet" style="left:calc(var(--u)*60);top:calc(var(--u)*130)"><div class="box" style="--i:0"><svg viewBox="0 0 74 74"><text x="37" y="56" text-anchor="middle" class="mincho">日</text></svg><em>ni</em></div><div class="box" style="--i:1"><svg viewBox="0 0 74 74"><text x="37" y="56" text-anchor="middle" class="mincho">本</text></svg><em>hon</em></div><div class="box" style="--i:2"><svg viewBox="0 0 74 74"><text x="37" y="56" text-anchor="middle" class="mincho">語</text></svg><em>go</em></div><div class="box" style="--i:3"><svg viewBox="0 0 74 74"><text x="37" y="56" text-anchor="middle" class="mincho">あ</text></svg><em>a</em></div><div class="box" style="--i:4"><svg viewBox="0 0 74 74"><text x="37" y="56" text-anchor="middle" class="mincho">い</text></svg><em>i</em></div><div class="box" style="--i:5"><svg viewBox="0 0 74 74"><text x="37" y="56" text-anchor="middle" class="mincho">う</text></svg><em>u</em></div></div>
+<div class="art"><img src="img/art3-desk.jpg" alt="単語カードとゲームのコントローラーが置かれた机のイラスト"></div>
+<div class="deck"><div class="card">
+<div class="face front"><span class="src mono">FROM AN ANIME LINE</span><span class="ctx jpf">この戦いが<b>終わったら</b>、俺…</span><span class="w jpf">終わったら</span><span class="hint mono">TAP ↻</span></div>
+<div class="face back"><span class="k jpf">おわったら</span><span class="ro mono">owattara</span><span class="en">once it's over</span><span class="gr jpf">〜たら = when / once</span></div>
+</div></div>
+<div class="cnt mono">TODAY <b>12</b> / 20 LINES</div>
 <div class="sh disp"><span class="lg">ANIME SENSEI <span>YUUKI</span></span><span class="bkb">Book</span></div>
 <div class="mt"><div class="eb">★ 5.0 · 358 REVIEWS · TOP 1% ON ITALKI</div><h4 class="disp">Study Japanese with your passion for <em>ANIME.</em></h4><div class="btn disp">Book a 30-min trial lesson</div><div class="fine">$13 · Free cancellation up to 12h before</div></div>
 </div></div>
 <div class="flow"><span class="lbl">並び（上から）</span>
-<div><i>1</i><span>ChatGPT画像生成で描いた「練習ノートと鉛筆を持つ手」を上から見たイラストを敷く</span></div><div><i>2</i><span>ノートのページに十字線入りのマス目を6つ。日・本・語・あ・い・うが順番に線で書かれて、墨で塗られる</span></div><div><i>3</i><span>書き終わったマスの下に読み（ni / hon / go / a / i / u）</span></div><div><i>4</i><span>生成りの地に評価・見出し・赤い予約ボタン</span></div>
+<div><i>1</i><span>ChatGPT画像生成で描いた「単語カード・コントローラー・ヘッドホン・お茶が並ぶ机」を上から見たイラストを敷く</span></div><div><i>2</i><span>カードの表は、セリフ「この戦いが終わったら、俺…」と、その中の覚える部分「終わったら」</span></div><div><i>3</i><span>くるっとめくれて裏「おわったら / owattara / once it's over / 〜たら = when」。次は「任せて」「別に」「〜ようだな」「あらわれた」と定番セリフが続く</span></div><div><i>4</i><span>カードの下に「TODAY 12 / 20 LINES」、その下に見出しと予約ボタン</span></div>
 </div></div>
 <div class="grid">
-<div class="cell"><h4>いいところ</h4><ul><li>手で書く動きは「ちゃんと勉強してる」感が5案で一番強い。真面目な学習者に刺さる</li><li>明るい生成りで、今のサイトの雰囲気を保てる</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>アニメ感は5案で一番弱い。「アニメで学ぶ」は見出し頼み</li><li>線の書き順までは再現していない（輪郭をなぞる動き）。本番で書き順アニメにするなら手間が増える</li></ul></div>
+<div class="cell"><h4>いいところ</h4><ul><li>単語カードは世界共通の「勉強してる」記号。そこにセリフの文脈が付くので、ただの単語アプリと差が出る</li><li>明るい生成り×赤で、今のサイトの雰囲気を一番崩さない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>前回の案2（単語カード）と見た目が近い。中身がセリフになった版</li><li>カードの文字が小さめで、表の文脈を読む前にめくれてしまうことがある</li></ul></div>
 </div>
-<div class="meter">勉強感<div class="bar"><i style="width:95%"></i></div>目を引く力<div class="bar"><i style="width:80%"></i></div>アニメ感<div class="bar"><i style="width:62%"></i></div></div>
-<button class="pick" data-pick="レッスンページのヒーローは 4 ノートに書く で作って">4 これにする</button>
+<div class="meter">文法感<div class="bar"><i style="width:88%"></i></div>オタク刺さり<div class="bar"><i style="width:84%"></i></div>目を引く力<div class="bar"><i style="width:82%"></i></div></div>
+<button class="pick" data-pick="レッスンページのヒーローは 4 セリフ単語カード で作って">4 これにする</button>
 </section>
 
 <section class="plan" id="p5">
-<div class="hd"><div class="num">05</div><div class="tx"><h3>吹き出しが日本語に</h3><p class="tag">オンライン通話の先生と生徒の吹き出しが、英語からふっと日本語に変わる</p></div></div>
+<div class="hd"><div class="num">05</div><div class="tx"><h3>赤ペンノート</h3><p class="tag">ノートに書いた死亡フラグのセリフに、先生の赤ペンで丸・波線・文法メモが書き込まれる</p></div></div>
 <div class="mock">
 <div class="phone"><div class="scr m5">
-<div class="art"><img src="img/art-chat.jpg" alt="オンラインで話す先生と生徒のイラスト"></div>
-<div class="bub r b1" style="left:calc(var(--u)*14);top:calc(var(--u)*128)"><span class="e">Hi! What anime do you like?</span><span class="j jpf">好きなアニメは？<small>suki na anime wa?</small></span></div>
-<div class="bub l b2" style="right:calc(var(--u)*12);top:calc(var(--u)*330)"><span class="e">I love anime so much!</span><span class="j jpf">アニメが大好き！<small>anime ga daisuki!</small></span></div>
+<div class="art"><img src="img/art3-note.jpg" alt="ノートと赤ペンと携帯ゲーム機が置かれた机のイラスト"></div>
+<div class="pg">
+<div class="hw l1 jpf">この戦いが終わったら、</div>
+<div class="hw l2 jpf">俺…結婚するんだ</div>
+<svg viewBox="0 0 322 330" preserveAspectRatio="none" aria-hidden="true">
+<path class="pen" style="animation-delay:.8s" d="M226 40c0-14 18-20 34-19s30 8 28 20-20 17-36 16-27-7-26-17z"/>
+<path class="pen" style="animation-delay:3s" d="M196 140q6-6 12 0t12 0 12 0 12 0"/>
+<path class="pen" style="animation-delay:4.6s" d="M36 286h250"/>
+</svg>
+<div class="rn" style="left:calc(var(--u)*170);top:calc(var(--u)*66);animation-delay:1.3s">〜たら = once…<br>(when it's done)</div>
+<div class="rn" style="left:calc(var(--u)*120);top:calc(var(--u)*150);animation-delay:3.4s">〜んだ = explaining<br>my feelings</div>
+<div class="tr" style="animation-delay:4.8s">“When this battle is over… I'm getting married.”</div>
+</div>
+<div class="stk jpf"><b>死亡フラグ</b><br>= death flag</div>
 <div class="sh disp"><span class="lg">ANIME SENSEI <span>YUUKI</span></span><span class="bkb">Book</span></div>
 <div class="mt"><div class="eb">★ 5.0 · 358 REVIEWS · TOP 1% ON ITALKI</div><h4 class="disp">Study Japanese with your passion for <em>ANIME.</em></h4><div class="btn disp">Book a 30-min trial lesson</div><div class="fine">$13 · Free cancellation up to 12h before</div></div>
 </div></div>
 <div class="flow"><span class="lbl">並び（上から）</span>
-<div><i>1</i><span>ChatGPT画像生成で描いた「ヘッドホンの先生と生徒が通話で話す」アニメ風イラストを敷く</span></div><div><i>2</i><span>先生の吹き出し「Hi! What anime do you like?」が「好きなアニメは？」に変わる</span></div><div><i>3</i><span>少し遅れて生徒の吹き出し「I love anime so much!」が「アニメが大好き！」に変わる。下に小さくローマ字</span></div><div><i>4</i><span>生成りの地に評価・見出し・赤い予約ボタン</span></div>
+<div><i>1</i><span>ChatGPT画像生成で描いた「ノート・赤ペン・携帯ゲーム機が置かれた机」を敷き、罫線入りのノートページを重ねる</span></div><div><i>2</i><span>手書き風に「この戦いが終わったら、俺…結婚するんだ」</span></div><div><i>3</i><span>赤ペンが「たら」を丸で囲み「〜たら = once…」、「んだ」に波線で「〜んだ = explaining」、英訳に下線。最後に黄色い付せん「死亡フラグ = death flag」</span></div><div><i>4</i><span>生成りの地に評価・見出し・赤い予約ボタン</span></div>
 </div></div>
 <div class="grid">
-<div class="cell"><h4>いいところ</h4><ul><li>「先生と1対1で話すうちに日本語で話せるようになる」というレッスンの中身がそのまま伝わる</li><li>会話の話題がアニメなので、売りまで一緒に出る</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>吹き出しの変化に気づくまで2〜3秒かかる。最初の一瞬は英語のまま</li><li>通話イラストは前回の案2（通話画面）と方向が近い。写真ではなく絵になった版</li></ul></div>
+<div class="cell"><h4>いいところ</h4><ul><li>「先生が添削してくれる」1対1レッスンの感じが一番出る。真面目な学習者にも刺さる</li><li>死亡フラグはオタクなら誰でも知っているネタ。付せんの「death flag」でニヤッとさせられる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>ノートの絵は動きが静かで、開いた瞬間の目を引く力は5案で一番弱い</li><li>赤ペンの書き込みが小さいので、スマホでは文法メモが読みにくくなりやすい</li></ul></div>
 </div>
-<div class="meter">勉強感<div class="bar"><i style="width:88%"></i></div>目を引く力<div class="bar"><i style="width:84%"></i></div>アニメ感<div class="bar"><i style="width:88%"></i></div></div>
-<button class="pick" data-pick="レッスンページのヒーローは 5 吹き出しが日本語に で作って">5 これにする</button>
+<div class="meter">文法感<div class="bar"><i style="width:93%"></i></div>オタク刺さり<div class="bar"><i style="width:90%"></i></div>目を引く力<div class="bar"><i style="width:80%"></i></div></div>
+<button class="pick" data-pick="レッスンページのヒーローは 5 赤ペンノート で作って">5 これにする</button>
 </section>
 
 <div class="final" id="final">
-<h2>推奨は案3「字幕が読める」、明るさを保つなら案2「単語カード」</h2>
-<p>推奨は案3「字幕が読める」。ぼやけて読めない日本語字幕が、ふりがな付き→日本語だけへと4秒ごとに読めるようになっていき、「アニメを字幕なしで分かるようになりたい」という生徒の一番の動機をそのまま絵にしている。勉強感とアニメ感の両方が一画面で出るのはこの案だけ。今の白×赤の明るさを保ちたいなら案2「単語カード」（最初の単語を「推し」にして、アニメ好き向けの単語帳だと一発で分かる）。案1・4は雰囲気や真面目さは強いが「アニメで学ぶ」は見出し頼み、案5はレッスンの中身は伝わるが吹き出しの変化に気づくまで少しかかる。 今のページは https://www.animesenseijp.com/lessons/ 。番号を選んでコピーしてチャットに貼ってやぁん。</p>
+<h2>推奨は案2「字幕＋文法ポップ」、文法を前に出すなら案1「セリフ分解」</h2>
+<p>推奨は案2「字幕＋文法ポップ」。アニメの1シーンのような画面にツンデレの定番字幕が出て、「ないんだからね」をタップすると文法カードが開く。「アニメを見ながら分からない言い回しを教えてもらえる」というこのレッスンの売りが一画面で伝わり、日本語が読めない人でも英語字幕でオタクネタだと分かる。文法を分解して教える感じをもっと前に出したいなら案1「セリフ分解」（定番の「ここは俺に任せて先に行け！」をかたまりごとに英語の意味と文法で解く）。案3はゲーム勢に強いが見出しのANIMEとずれる、案4は前回の単語カードに近い、案5は添削感は一番だが目を引く力が弱い。今のページは https://www.animesenseijp.com/lessons/ 。番号を選んでコピーしてチャットに貼ってやぁん。</p>
 </div>
-<footer>レッスンページ ヒーロー ビジュアル5案（作り直し） ／ 2026-12-15 ／ 絵はChatGPT画像生成、文字と動きはコード。本番ページは未変更</footer>
+<footer>レッスンページ ヒーロー ビジュアル5案（作り直し その2：アニメ・ゲームのセリフで文法） ／ 2026-12-15 ／ 背景の絵はChatGPT画像生成、文字と動きはコード。セリフは定番の言い回しで特定作品の引用ではない。本番ページは未変更</footer>
 </div></main></div>
 
 <nav class="rail" aria-label="案へのジャンプ">
-<button type="button" data-plan="p1" class="on"><img src="img/thumb2-1.jpg" alt=""><span>1浮かぶ</span></button>
-<button type="button" data-plan="p2"><img src="img/thumb2-2.jpg" alt=""><span>2カード</span></button>
-<button type="button" data-plan="p3"><img src="img/thumb2-3.jpg" alt=""><span>3字幕</span></button>
-<button type="button" data-plan="p4"><img src="img/thumb2-4.jpg" alt=""><span>4ノート</span></button>
-<button type="button" data-plan="p5"><img src="img/thumb2-5.jpg" alt=""><span>5吹き出し</span></button>
+<button type="button" data-plan="p1" class="on"><img src="img/thumb3-1.jpg" alt=""><span>1分解</span></button>
+<button type="button" data-plan="p2"><img src="img/thumb3-2.jpg" alt=""><span>2字幕</span></button>
+<button type="button" data-plan="p3"><img src="img/thumb3-3.jpg" alt=""><span>3ゲーム</span></button>
+<button type="button" data-plan="p4"><img src="img/thumb3-4.jpg" alt=""><span>4カード</span></button>
+<button type="button" data-plan="p5"><img src="img/thumb3-5.jpg" alt=""><span>5ノート</span></button>
 </nav>
 <script>
 function jumpPlan(id){
@@ -395,16 +432,20 @@ const planObserver=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
 },{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
-/* 2 単語カード：1枚めくるごとに次の単語へ */
-const WORDS=[["推し","おし","oshi","your favorite (character)"],["猫","ねこ","neko","cat"],["夢","ゆめ","yume","dream"],["友達","ともだち","tomodachi","friend"],["頑張る","がんばる","ganbaru","to do your best"]];
-document.querySelectorAll('.m2').forEach(s=>{
-  let n=0;const card=s.querySelector('.card');const cnt=s.querySelector('.cnt b');
-  const set=()=>{const w=WORDS[n%WORDS.length];s.querySelector('.front .w').textContent=w[0];s.querySelector('.back .k').textContent=w[1];s.querySelector('.back .ro').textContent=w[2];s.querySelector('.back .en').textContent=w[3];cnt.textContent=String(12+n);};
-  /* 表が見えている間に裏を、裏が見えている間に表を差し替える（4秒周期：0〜1.4秒表、2〜3.5秒裏） */
-  const setBack=()=>{const w=WORDS[n%WORDS.length];s.querySelector('.back .k').textContent=w[1];s.querySelector('.back .ro').textContent=w[2];s.querySelector('.back .en').textContent=w[3];};
-  const setFront=()=>{s.querySelector('.front .w').textContent=WORDS[n%WORDS.length][0];cnt.textContent=String(12+n);};
-  const cycle=()=>{setBack();setTimeout(()=>{n++;setFront();},2700);};
-  set();card.addEventListener('animationstart',cycle);card.addEventListener('animationiteration',cycle);
+/* 4 セリフ単語カード：1枚めくるごとに次のセリフへ（5秒周期：0〜1.9秒表、2.5〜4.4秒裏） */
+const LINES=[
+ ["この戦いが<b>終わったら</b>、俺…","終わったら","おわったら","owattara","once it's over","〜たら = when / once"],
+ ["ここは俺に<b>任せて</b>先に行け！","任せて","まかせて","makasete","leave it (to me)","て-form = and / please"],
+ ["<b>別に</b>あんたのためじゃないし！","別に","べつに","betsu ni","not really / not like…","別に〜ない = not really"],
+ ["ついに本気を出す時が<b>来たようだ</b>な","来たようだ","きたようだ","kita yō da","it seems (the time) has come","〜ようだ = it seems"],
+ ["まものが <b>あらわれた</b>！","あらわれた","あらわれた","arawareta","appeared","〜た = past tense"]];
+document.querySelectorAll('.m4').forEach(s=>{
+  let n=0;const cnt=s.querySelector('.cnt b');const card=s.querySelector('.card');
+  const q=c=>s.querySelector(c);
+  const setBack=()=>{const w=LINES[n%LINES.length];q('.back .k').textContent=w[2];q('.back .ro').textContent=w[3];q('.back .en').textContent=w[4];q('.back .gr').textContent=w[5];};
+  const setFront=()=>{const w=LINES[n%LINES.length];q('.front .ctx').innerHTML=w[0];q('.front .w').textContent=w[1];cnt.textContent=String(12+n);};
+  const cycle=()=>{setBack();setTimeout(()=>{n++;setFront();},3300);};
+  card.addEventListener('animationstart',cycle);card.addEventListener('animationiteration',cycle);
 });
 document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
   const t=b.dataset.pick;
