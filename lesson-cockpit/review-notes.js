@@ -93,7 +93,8 @@ const names=()=>{
 /* 直近のレッスンがあるのにノートが無い＝作成待ち */
 function waiting(name){
   const s=stuOf(name),d=DATA[name],latest=d&&d.notes[0]?d.notes[0].date:"";
-  return s.lastE&&!s.until&&s.lastE.date>latest?s.lastE.date:null;
+  const since=MINI&&window.JUGYO_REAL&&window.JUGYO_REAL.notesSince||"";  /* mini：Geminiメモが始まる前のレッスンは待ちにしない */
+  return s.lastE&&!s.until&&s.lastE.date>latest&&s.lastE.date>=since?s.lastE.date:null;
 }
 
 function render(){

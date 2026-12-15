@@ -17,7 +17,8 @@ import karte, notes as N  # noqa: E402
 SRC = N.REPO / "lesson-cockpit"
 SITE = N.SITE
 ACTIVE_DAYS = 120   # 直近この日数にレッスンがあるか、先の予定がある生徒を出す
-ENDED_DAYS = 60     # 先の予定が無く最後のレッスンがこれより前なら「終了」
+ENDED_DAYS = 60
+NOTES_SINCE = "2026-12-11"  # Geminiメモがオンになった日。これより前のレッスンは「作成待ち」にしない     # 先の予定が無く最後のレッスンがこれより前なら「終了」
 PALETTE = ["#2563eb", "#0e9f6e", "#b8860b", "#7c3aed", "#0b2a7a", "#0284c7", "#c2410c", "#be185d",
            "#4d7c0f", "#334155", "#0f766e", "#9333ea", "#c8102e", "#5a7d00"]
 
@@ -77,13 +78,13 @@ def real_data(today):
                           "text": ("復習ノート確認OK・" + ("生徒ページに掲載" if s.get("pub") else "リンク未発行")
                                    if ok else "Geminiメモから復習ノート下書き作成・確認待ち") + "／" + x["title"]})
     have = {(n, x["date"]) for n, s in store.items() for x in s["notes"]}
-    lo14 = (today - dt.timedelta(days=14)).isoformat()
+    lo14 = max((today - dt.timedelta(days=14)).isoformat(), NOTES_SINCE)
     for e in ev:
         if lo14 <= e["date"] < t and (e["name"], e["date"]) not in have and e["kind"] != 4:
             memos.append({"d": e["date"], "date": mdj(e["date"]), "name": e["name"], "status": "missing",
                           "text": "復習ノートなし（Geminiメモ未着か、メモなしのレッスン）"})
     memos.sort(key=lambda m: m["d"], reverse=True)
-    return {"kinds": kinds, "students": studs, "events": events, "memos": memos}
+    return {"kinds": kinds, "students": studs, "events": events, "memos": memos, "notesSince": NOTES_SINCE}
 
 
 def teacher_notes():
