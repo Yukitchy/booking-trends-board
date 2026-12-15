@@ -1,0 +1,203 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>案5 写真ヒーロー＋重ねカード — Private &amp; custom tours 試作</title><meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:"Lilita One";src:url(../fonts/lilita-one-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"M PLUS Rounded 1c";src:url(../fonts/m-plus-rounded-1c-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"M PLUS Rounded 1c";src:url(../fonts/m-plus-rounded-1c-800.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{--bg:#fff;--bg2:#FBF6F5;--txt:#1A1315;--sub:#6C5F61;--line:#EBE1DF;--ac:#DD3328;--acd:#B31E17;--act:#FDEEEC;--ink:#171012;
+--disp:"Lilita One","M PLUS Rounded 1c",-apple-system,sans-serif;--maru:"M PLUS Rounded 1c",-apple-system,"Hiragino Sans",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--txt);font-family:var(--maru);line-height:1.65;font-size:15.5px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:var(--disp);font-weight:400;line-height:1.04;letter-spacing:.01em;text-transform:uppercase}
+h2{font-size:clamp(28px,4.4vw,44px)}h3{font-size:20px}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%;object-fit:cover}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+@media(min-width:821px){.w{padding:0 40px}}
+.sec{padding:44px 0}.sec.t{background:var(--bg2)}
+@media(min-width:821px){.sec{padding:64px 0}}
+.ey{display:flex;align-items:center;gap:8px;font:800 12px/1 var(--maru);letter-spacing:.16em;color:var(--acd);text-transform:uppercase;margin-bottom:10px}
+.ey:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.sh p{color:var(--sub);max-width:520px;font-size:14.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:15px;text-decoration:none;border:0;white-space:nowrap}
+.btn.r{background:var(--ac)}.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.wide{width:100%}
+.muted{color:var(--sub)}.small{font-size:13px;color:var(--sub)}
+.crumbs{font-size:13px;color:var(--sub)}.crumbs a{color:var(--acd)}
+/* header */
+.hd{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.hd .w{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font:400 22px var(--disp);text-decoration:none;letter-spacing:.02em}.logo b{color:var(--ac);font-weight:400}
+.nav{display:none;gap:22px;font-weight:800;font-size:14px}.nav a{text-decoration:none}
+@media(min-width:821px){.nav{display:flex}}
+.hd .btn{min-height:38px;padding:0 16px;font-size:13.5px;background:var(--ac)}
+/* booker (static mock) */
+.bk{display:grid;gap:0;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+@media(min-width:821px){.bk{grid-template-columns:330px 1fr}}
+.bk-l{padding:20px;border-bottom:1.5px solid var(--line)}
+@media(min-width:821px){.bk-l{border-bottom:0;border-right:1.5px solid var(--line)}}
+.bk-l .lab{font-weight:800;font-size:13px;margin:0 0 8px;color:var(--sub)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.seg span{padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);font-weight:800;font-size:13px}
+.seg span.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips{display:flex;gap:6px;margin-bottom:14px}.chips span{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px}
+.chips span.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.bk-price{font:400 30px var(--disp);color:var(--acd)}.bk-price small{font:800 13px var(--maru);color:var(--sub);margin-left:6px}
+.bk-note{font-size:12.5px;color:var(--sub);margin-top:10px;line-height:1.55}
+.bk-note a{color:var(--acd);font-weight:800}
+.cal{padding:18px 20px}
+.cal .mh{display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}
+.cal .g b{color:var(--sub);font-size:11px;padding:4px 0}
+.cal .g span{padding:8px 0;border-radius:9px;color:#b9aeb0}
+.cal .g span.a{background:var(--act);color:var(--acd);font-weight:800}
+.cal .g span.s{background:var(--ac);color:#fff;font-weight:800}
+.cal .slots{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.cal .slots span{padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;font-weight:800;font-size:13px}
+/* in/out */
+.io{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:821px){.io{grid-template-columns:1.6fr 1fr}}
+.io div{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.io h3{font-size:18px;margin-bottom:6px}.io .no h3{color:var(--acd)}
+.io ul{margin:0;padding-left:18px;font-size:14px}.io li{margin:2px 0}
+/* good to know */
+.gtk{display:grid;gap:14px}
+@media(min-width:821px){.gtk{grid-template-columns:1.4fr 1fr;align-items:start}}
+.gtk table{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}
+.gtk caption{text-align:left;font-weight:800;margin-bottom:6px}
+.gtk td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}.gtk tr:last-child td{border:0}
+.gtk td:first-child{color:var(--sub);width:52%}.gtk td:last-child{font-weight:800}
+.gtk ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}
+.gtk li{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px}
+/* ig strip */
+.ig{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:4px}
+.ig img{flex:0 0 auto;width:132px;aspect-ratio:3/4;border-radius:12px}
+@media(min-width:821px){.ig{display:grid;grid-template-columns:repeat(6,1fr)}.ig img{width:100%}}
+/* form */
+.fm{display:grid;gap:22px}
+@media(min-width:821px){.fm{grid-template-columns:330px 1fr;align-items:start}}
+.fm-side img{width:100%;aspect-ratio:1;border-radius:16px}
+.fm-side .rv{display:grid;gap:6px;margin-top:12px;font-size:13.5px;font-weight:800}
+.fm-side .rv span{padding:8px 12px;border:1.5px solid var(--line);border-radius:10px}
+form{display:grid;grid-template-columns:1fr;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px}
+@media(min-width:600px){form{grid-template-columns:1fr 1fr}}
+label{display:grid;gap:5px;font-weight:800;font-size:13px}
+label.f{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;width:100%}
+textarea{min-height:76px}
+form .btn{grid-column:1/-1}
+form .small{grid-column:1/-1}
+/* faq */
+.faq{display:grid;gap:8px}
+@media(min-width:821px){.faq{grid-template-columns:1fr 1fr;align-items:start}}
+details{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:0 16px}
+summary{cursor:pointer;font-weight:800;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+summary:after{content:"+";color:var(--ac);font-size:20px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{padding-bottom:14px;font-size:14px;color:var(--sub)}
+/* ota */
+.ota{display:grid;gap:16px;align-items:center}
+@media(min-width:821px){.ota{grid-template-columns:1fr auto}}
+.ota .lk{display:flex;gap:8px;flex-wrap:wrap}
+.ota .lk a{min-height:42px;font-size:14px}
+.ft{background:var(--ink);color:#fff;padding:26px 0 90px;font-size:13px}
+.ft .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(min-width:821px){.ft{padding-bottom:26px}}
+/* sticky bar mobile */
+.sb{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sb p{font-weight:800;font-size:13.5px;line-height:1.25}.sb p small{display:block;color:var(--sub);font-weight:400;font-size:12px}
+.sb .btn{min-height:44px;padding:0 18px;font-size:14px}
+@media(min-width:821px){.sb{display:none}}
+/* swipe rail generic */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.ph{position:relative;overflow:hidden}.ph>img{position:absolute;inset:0;width:100%;height:100%}
+
+.hero{position:relative;color:#fff;height:clamp(380px,58svh,560px);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-position:50% 28%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.05) 40%,rgba(0,0,0,.6))}
+.hero .w{position:relative;z-index:1;padding-top:18px}
+.hero .crumbs{color:rgba(255,255,255,.85)}.hero .crumbs a{color:#fff}
+.hero h1{font-size:clamp(42px,7.4vw,90px);margin-top:10px;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.hero .rate{display:inline-block;margin-top:12px;background:#fff;color:var(--ink);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}.hero .rate b{color:var(--ac)}
+.over{position:relative;z-index:2;margin-top:-120px}
+.oc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px 6px}
+.oc::-webkit-scrollbar{display:none}
+.card{flex:0 0 78%;scroll-snap-align:start;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(23,16,18,.16);overflow:hidden;display:flex;flex-direction:column}
+.card .ph{position:relative;height:150px}.card .ph img{width:100%;height:100%}
+.card .flag{position:absolute;top:10px;left:10px;background:var(--ac);color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .meta{font-size:12px;font-weight:800;color:var(--sub)}
+.card h3{font-size:19px}
+.card ul{margin:0;padding-left:17px;font-size:13px;flex:1}
+.card .btn{min-height:44px;margin-top:6px}
+@media(min-width:821px){.over{margin-top:-170px}.oc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;overflow:visible;margin:0;padding:0}.card{flex:none}.card .ph{height:190px}}
+.intro{padding:22px 0 6px}
+.intro .w{display:grid;gap:14px}
+@media(min-width:821px){.intro .w{grid-template-columns:1.4fr 1fr;gap:40px}}
+.intro .lead{font-size:14.5px;color:var(--sub)}
+.intro .pr{font-size:15px;margin-top:8px}.intro .pr b{color:var(--acd)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:13px;line-height:1.4;align-content:start}
+.facts b{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--acd);text-transform:uppercase}
+.note{font-size:12.5px;color:var(--sub);grid-column:1/-1}
+.tline{position:relative;display:grid;gap:16px;padding-left:0}
+@media(min-width:821px){.tline{grid-template-columns:repeat(3,1fr);gap:24px}}
+.tline>div{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:start}
+@media(min-width:821px){.tline>div{grid-template-columns:1fr}}
+.tline img{width:76px;height:76px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ac)}
+@media(min-width:821px){.tline img{width:110px;height:110px}}
+.tline .k{font:400 13px var(--disp);color:var(--ac);letter-spacing:.06em}.tline h3{font-size:17px;margin:2px 0 4px}.tline p{font-size:13.5px;color:var(--sub)}
+.samp{display:grid;gap:14px;margin-top:18px;align-items:center;background:var(--bg2);border-radius:18px;padding:14px}
+@media(min-width:821px){.samp{grid-template-columns:1.2fr 1fr;padding:20px;gap:28px}}
+.samp img{width:100%;border-radius:12px}
+.samp ul{margin:8px 0 0;padding-left:18px;font-size:13.5px}
+.exr2{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px 6px}
+.exr2::-webkit-scrollbar{display:none}
+.ex{flex:0 0 84%;scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;color:#fff;min-height:360px;display:flex;align-items:flex-end}
+.ex>img{position:absolute;inset:0;width:100%;height:100%}
+.ex:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.85) 64%)}
+.ex .bd{position:relative;z-index:1;padding:16px}
+.ex .tg{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffc2bd}
+.ex h3{font-size:20px;margin:3px 0 6px}.ex .sell{font-size:12.5px;opacity:.92}
+.ex details{background:transparent;border:0;padding:0;margin-top:8px;border-top:1px solid rgba(255,255,255,.3);border-radius:0}.ex summary{font-size:13px;padding:8px 0;color:#fff}
+.ex ol{margin:0;padding:0;list-style:none;font-size:12.5px}.ex .kv p{font-size:12px;opacity:.85;margin-top:4px}
+@media(min-width:821px){.exr2{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:0}.ex{flex:none;min-height:440px}}
+</style></head><body><header class="hd"><div class="w"><a class="logo" href="#"><b>ANIME</b> SENSEI</a><nav class="nav"><a href="#">Tours</a><a href="#">Learn</a><a href="#">Who's Yuuki?</a><a href="#">Guides</a><a href="#">FAQ</a></nav><a class="btn" href="#form">Plan my trip</a></div></header><section class="hero"><img src="../img/guests-group.webp" alt="Guests with Yuuki in Akihabara"><div class="w"><p class="crumbs"><a href="#">Home</a> / <a href="#">Tours</a> / Private &amp; custom tours</p><h1>Private &amp;<br>custom tours.</h1><span class="rate"><b>★ 4.97</b> · 178 Airbnb reviews</span></div></section>
+<section class="over" id="shapes"><div class="w"><div class="oc"><article class="card"><div class="ph"><img src="../img/step2-shops.webp" alt="Kirby Wall"></div>
+<div class="bd"><p class="meta">3–4 hours · Akihabara</p><h3>Akihabara half-day, private</h3><ul><li><b>¥18,000 per person</b> for 1 to 2 guests</li><li><b>¥45,000 per group</b> for 3 to 6 guests</li></ul><a class="btn r wide" href="#book">Check dates &amp; book</a><p class="small">Instant confirmation. Pay by card.</p></div></article><article class="card"><div class="ph"><img src="../img/first-day-briefing.webp" alt="Lunch Briefing"></div>
+<div class="bd"><p class="meta">4 or 6 hours · anywhere in Tokyo</p><h3>Private Tokyo day</h3><ul><li><b>4 hours ¥45,000</b> per group of 1 to 6</li><li><b>6 hours ¥60,000</b> per group of 1 to 6</li></ul><a class="btn r wide" href="#book">Check dates &amp; book</a><p class="small">Book first, then I send three plan options within 24 hours.</p></div></article><article class="card"><div class="ph"><img src="../img/akiba-street.webp" alt="Akihabara Street"><span class="flag">Most flexible</span></div>
+<div class="bd"><p class="meta">Your dates · whole trip</p><h3>Several days, custom</h3><ul><li>Guided days: <b>¥60,000 per day</b> (6 hours, 1 to 6 guests)</li><li>Plan only, no guiding: <b>¥15,000 per trip</b>, a written itinerary (PDF) for every day you spend on your own</li><li>7 to 10 guests: <b>¥8,000 per extra guest</b></li></ul><a class="btn  wide" href="#form">Send the form</a><p class="small">Plan within 24 hours. Pay by card once you approve it.</p></div></article></div></div></section>
+<section class="intro"><div class="w"><div><p class="lead">Yes, you can book a private anime tour of Akihabara directly with a local guide. I'm Yuuki (Anime Sensei), a Tokyo Japanese teacher who has watched 1,500+ series, rated 4.97 on Airbnb from 178 reviews and 5.0 on Viator from 189 reviews. Every tour is only your group and me. Book a half-day or one-day tour instantly, or send me the form for a longer trip.</p><p class="pr"><b>From ¥18,000 per person, or ¥45,000 per group.</b> Instant booking for half-day and one-day tours.</p></div><div class="facts"><p><b>Duration</b>3 to 4 hours, 4 or 6 hours, or several days</p><p><b>Start time</b>Your choice. Usually 10:00 to 13:00</p><p><b>Group</b>Your group only. 1 to 6 guests, up to 10</p><p><b>Meeting point</b>Your hotel lobby, any station, or the Akihabara meeting point</p><p class="note">All prices are per group unless marked per person. Meals, tickets and train fares are paid as you go.</p></div></div></section>
+<section class="sec" id="book"><div class="w">
+<div class="sh"><div><p class="ey">Pick a date</p><h2>Check dates &amp; book.</h2></div><p>Instant confirmation. Pay by card through Cal.com and Stripe. Times are shown in your own time zone.</p></div>
+<div class="bk"><div class="bk-l"><p class="lab">Your tour</p><div class="seg"><span class="on">Akihabara half-day</span><span>Tokyo day, 4 hours</span><span>Tokyo day, 6 hours</span></div>
+<p class="lab">How many of you?</p><div class="chips"><span>1</span><span class="on">2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+<p class="bk-price">¥36,000<small>total, 2 people (¥18,000 each)</small></p>
+<p class="bk-note">Pay in full when you book. Full refund if you cancel 7 or more days before the start, 50% within 3 to 6 days. Then tell me the series you love and I tailor the route.<br><a href="#form">Several days or 7+ guests? Send the form instead →</a></p></div>
+<div class="cal"><div class="mh"><span>January 2027</span><span class="muted">‹ ›</span></div><div class="g"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b><span></span><span></span><span></span><span></span><span>1</span><span>2</span><span class="a">3</span><span class="a">4</span><span>5</span><span class="a">6</span><span>7</span><span>8</span><span class="a">9</span><span class="s">10</span><span class="a">11</span><span>12</span><span class="a">13</span><span>14</span><span>15</span><span class="a">16</span><span class="a">17</span><span class="a">18</span><span>19</span><span class="a">20</span><span>21</span><span>22</span><span class="a">23</span><span class="a">24</span><span>25</span><span>26</span><span class="a">27</span><span>28</span><span>29</span><span class="a">30</span><span class="a">31</span></div>
+<div class="slots"><span>10:00</span><span>11:00</span><span>13:00</span></div></div></div></div></section><section class="sec t"><div class="w"><div class="sh"><div><p class="ey">The price</p><h2>What's in the price.</h2></div></div>
+<div class="io"><div><h3>Included</h3><ul><li>An itinerary designed with you before the day</li><li>Yuuki as your guide, the same person who planned it, never a substitute</li><li>Translation and ordering at every shop and counter</li><li>A restaurant shortlist, and reservations where needed</li><li>Messages before and after the day, with your questions answered</li></ul></div><div class="no"><h3>Not included</h3><ul><li>Meals and drinks</li><li>Attraction or event tickets</li><li>Train and taxi fares</li><li>Anything you buy</li></ul></div></div></div></section>
+<section class="sec"><div class="w"><div class="sh"><div><p class="ey">How it works</p><h2>Three steps.</h2></div></div>
+<div class="tline"><div><img src="../img/ig-2.webp" alt=""><div><p class="k">Step 1</p><h3>Send the form</h3><p>Three minutes, no account, no deposit. Your dates, your party, the series you love and what you'd hate to miss.</p></div></div><div><img src="../img/ig-4.webp" alt=""><div><p class="k">Step 2</p><h3>Your plan arrives within 24 hours</h3><p>A one-page plan with timeline, map and lunch shortlist. You reply with changes. When you're happy, I send a booking link and you pay by card through Cal.com and Stripe.</p></div></div><div><img src="../img/step1-hello.webp" alt=""><div><p class="k">Step 3</p><h3>I guide you on the day</h3><p>We meet and walk it together. Anything that goes sideways on the day, such as a closed shop, rain or tired kids, I re-route on the spot.</p></div></div></div>
+<div class="samp"><img src="../img/plan-sample.jpg" alt="A sample one-page plan"><div><p class="ey">A sample plan</p><h3>What you receive.</h3><p class="small" style="margin-top:6px">A real one-page plan sent to a guest, with the hotel and personal details removed: timeline, route on a map, opening hours, a lunch shortlist.</p><ul><li>A timeline for the whole day, with how to get from each stop to the next.</li><li>The route on a map, with opening hours for every stop.</li><li>A lunch shortlist you choose from on the day.</li></ul></div></div></div></section>
+<section class="sec t"><div class="w"><div class="sh"><div><p class="ey">Example itineraries</p><h2>What a plan looks like.</h2></div><p>Three real plans I built for guests this year, plus one example of the multi-day shape. Yours will look nothing like these.</p></div>
+<div class="exr2"><article class="ex"><img src="../img/explore-feature.jpg" alt="Shonen Shelves"><div class="bd"><p class="tg">Family of 3 · USA</p><h3>Retro games &amp; shonen</h3><p class="sell">Named: Jujutsu Kaisen, Death Note, Vinland Saga, Demon Slayer, plus console games. Asked for a shrine and a few survival phrases.</p>
+<details><summary>10:00 to 14:30 · see the plan</summary><ol><li>10:00 Meet at Akihabara station</li><li>10:15 Prize-figure floor</li><li>11:00 Retro arcade</li><li>11:45 Second-hand console shops</li><li>12:30 Lunch</li><li>13:30 Anime apparel</li><li>14:00 Kanda Myojin shrine</li><li>14:30 Done</li></ol><div class="kv"><p><b>Food</b> Soba counter, a set-meal restaurant, or yakiniku with a private room for the family</p><p><b>Extra</b> A ten-minute survival-Japanese warm-up at the start, because they asked</p></div></details></div></article><article class="ex"><img src="../img/explore-street.jpg" alt="Animate"><div class="bd"><p class="tg">Family of 3 · Canada · 5 hours</p><h3>Female-oriented fandom + a maid café</h3><p class="sell">Named: Hunter x Hunter, The Promised Neverland, My Hero Academia, Twisted Wonderland, Bungo Stray Dogs, Black Butler, Ouran High School Host Club.</p>
+<details><summary>13:00 to 18:00 · see the plan</summary><ol><li>13:00 Café meeting point</li><li>13:20 Prize figures</li><li>14:00 Fan-art and badge shops</li><li>15:00 Arcade</li><li>15:45 Retro consoles</li><li>16:30 Anime apparel</li><li>17:00 Maid café with live show</li><li>18:00 Done</li></ol><div class="kv"><p><b>Food</b> Set meals, conveyor-belt sushi, or a famous omelette shop</p><p><b>Shape</b> Ending on the café show so the day finishes on a high</p></div></details></div></article><article class="ex"><img src="../img/step3-seichi.jpg" alt="Radio Kaikan"><div class="bd"><p class="tg">Couple · USA · 5 hours</p><h3>One series, one vocaloid, one vegetarian</h3><p class="sell">Named: Jujutsu Kaisen and Hatsune Miku. One of the two eats no meat, which decided every food stop.</p>
+<details><summary>10:00 to 15:00 · see the plan</summary><ol><li>10:00 Meet</li><li>10:15 Figure shops</li><li>11:30 Rhythm-game arcade floor</li><li>12:30 Vegetarian lunch</li><li>14:00 Photo stop at the preserved old station platform</li><li>15:00 Done</li></ol><div class="kv"><p><b>Food</b> Three vetted options that can actually feed a vegetarian, not just “we have salad”</p><p><b>Shape</b> Unhurried, heavy on photos</p></div></details></div></article><article class="ex"><img src="../img/plush-wall.jpg" alt="Plush Wall"><div class="bd"><p class="tg">Couple · 3 days · 1 guided day</p><h3>One guided day, two written plans</h3><p class="sell">One day with me, and a written plan for the two days on your own.</p>
+<details><summary>3 days · see the plan</summary><ol><li>Day 1 Guided Akihabara, 11:00 to 16:00</li><li>Day 2 Written plan: Nakano Broadway and Ikebukuro (Animate flagship, Pokémon Center Mega Tokyo)</li><li>Day 3 Written plan: Ghibli Museum (tickets bought in advance) and Shibuya</li></ol><div class="kv"><p><b>Price</b> ¥60,000 for the guided day, ¥15,000 for the written plans</p></div></details></div></article></div><p class="small" style="margin-top:12px">Details are anonymised: no names, no dates, no booking references. If you'd rather your own plan never appears here even anonymously, just say so in the form.</p></div></section>
+<section class="sec"><div class="w"><div class="sh"><div><p class="ey">Good to know</p><h2>Good to know.</h2></div></div>
+<div class="gtk"><table><caption>Cancellation and changes</caption><tr><td>7 or more days before the start</td><td>Full refund.</td></tr><tr><td>3 to 6 days before the start</td><td>50% refund.</td></tr><tr><td>Within 2 days, or a no-show</td><td>No refund.</td></tr><tr><td>Need a different date</td><td>Free if I'm available. Message me instead of cancelling.</td></tr><tr><td>If I cancel for any reason, illness, typhoon</td><td>Full refund — for a typhoon you can choose a full refund or to reschedule instead.</td></tr></table><ul><li><b>Book 2 to 4 weeks ahead.</b> Popular weeks fill a month ahead.</li><li><b>Kids, strollers, dietary needs and mobility</b> are planned around. Tell me in the form.</li><li><b>You only need English.</b> I translate everything else.</li></ul></div></div></section><section class="sec t"><div class="w"><div class="sh"><div><p class="ey">From the tours</p><h2>Days like these.</h2></div><p>Real days in Akihabara: the finds, the food, the arcade races. <a href="#"><b>Follow @yukianimesensei</b></a></p></div>
+<div class="ig"><img src="../img/ig-1.webp" alt="Guests on a tour in Akihabara"><img src="../img/ig-2.webp" alt="Guests on a tour in Akihabara"><img src="../img/ig-3.webp" alt="Guests on a tour in Akihabara"><img src="../img/ig-4.webp" alt="Guests on a tour in Akihabara"><img src="../img/ig-5.webp" alt="Guests on a tour in Akihabara"><img src="../img/ig-6.webp" alt="Guests on a tour in Akihabara"></div></div></section><section class="sec" id="form"><div class="w"><div class="sh"><div><p class="ey">The only form</p><h2>Tell me about your trip.</h2></div><p>Only your name and email are required. I reply personally, usually within a day. You're writing to me, not to a team, and I'm the one who meets you on the day.</p></div>
+<div class="fm"><div class="fm-side"><img src="../img/sensei.webp" alt="Yuuki, your guide"><div class="rv"><span>★ 4.97 on Airbnb, 178 reviews</span><span>★ 5.0 on Viator, 189 reviews</span><span>Listed on GetYourGuide</span></div></div>
+<form onsubmit="return false"><label>Your name<input></label><label>Email<input></label>
+<label>When<input placeholder="Dates in Japan, even roughly, and how many nights"></label><label>How many<input placeholder="And kids' ages if any"></label>
+<label>Where you're staying<input></label><label>What you want<select><option>Akihabara half-day</option><option>A guided Tokyo day</option><option>Several guided days</option><option>Plan only (written itinerary)</option><option>Not sure yet</option></select></label>
+<label class="f">What do you love?<textarea placeholder="Series, games, food, things you'd hate to miss"></textarea></label>
+<label>Budget per guided day<select><option>Not sure</option><option>Around ¥45,000 to ¥60,000</option><option>¥60,000 to ¥100,000</option><option>¥100,000 and up</option></select></label>
+<label>How did you hear about me<select><option>Choose one</option></select></label>
+<label class="f">Diet, mobility, anything I should know<textarea></textarea></label>
+<button class="btn r wide">Send my trip →</button><p class="small">What happens to what you send is written up in the <a href="#">privacy policy</a>. Forms make you nervous? Just email hello@animesenseijp.com with the same details.</p></form></div></div></section><section class="sec t"><div class="w"><div class="sh"><div><p class="ey">Questions</p><h2>Private tours, answered.</h2></div></div>
+<div class="faq"><details><summary>How much does a custom anime tour cost?</summary><p>There are three shapes. The Akihabara half-day (3 to 4 hours) is ¥18,000 per person for 1 to 2 guests, or ¥45,000 per group for 3 to 6. A private Tokyo day is ¥45,000 for 4 hours or ¥60,000 for 6 hours, per group of 1 to 6. For several days, each guided day is ¥60,000 (6 hours, 1 to 6 guests), and a written plan with no guiding is ¥15,000 per trip. Groups of 7 to 10 pay ¥8,000 per extra guest. Meals, tickets and train fares are paid as you go.</p></details><details><summary>What is the difference between the three shapes?</summary><p>The Akihabara half-day is 3 to 4 hours inside Akihabara, tailored to the series you name, and you can book it instantly. The private Tokyo day is 4 or 6 hours anywhere in Tokyo: anime, food, first-day manners, or a mix. The multi-day shape is for longer trips: I write the whole itinerary for your dates, guide some days, and give you a written plan for the days you spend on your own.</p></details><details><summary>Can you plan for kids, families or dietary needs?</summary><p>Yes. The example plans on this page include a family of three with a ten-minute survival-Japanese warm-up and a couple where one eats no meat, which decided every food stop. Tell me ages, mobility and diet in the form and the route is built around them.</p></details><details><summary>Is the tour in English?</summary><p>Yes, fully in English. I'm a professional Japanese teacher, so I translate shop signs, menus and conversations as we go. You don't need any Japanese.</p></details><details><summary>Can I book on Viator, Airbnb or GetYourGuide instead?</summary><p>Yes — the Akihabara tour is listed on Airbnb, Viator and GetYourGuide if you prefer to pay through a platform you trust. Booking direct here means you plan with me before the day and can move your date free of charge when I'm available. Prices and cancellation terms differ by platform.</p></details><details><summary>What if I need to cancel or change the date?</summary><p>A full refund if you cancel 7 or more days before the start, a 50% refund for 3 to 6 days before, and no refund within 2 days of the start or for a no-show. Need a different date instead? Message me rather than cancelling: if I'm free, moving your booking costs nothing. If I have to cancel for any reason on my side, including severe weather, you get everything back — and for a typhoon, you can choose a full refund or to reschedule instead.</p></details><details><summary>How far ahead should I book?</summary><p>Two to four weeks ahead is comfortable. Popular weeks fill a month ahead. Last-minute dates are sometimes possible, so check the calendar or send me a message.</p></details><details><summary>Will Yuuki personally guide our tour?</summary><p>Yes, always. I plan it and I guide it. I don't hand tours to other guides.</p></details></div>
+<p class="small" style="margin-top:12px">More questions (tipping, cash, rain, toilets, shipping) are answered in the <a href="#">main FAQ</a>.</p></div></section><section class="sec"><div class="w"><div class="ota"><div><p class="ey">Prefer a booking site</p><h2 style="font-size:clamp(24px,3.4vw,34px)">Or book through an OTA.</h2><p class="muted" style="margin-top:8px;max-width:640px;font-size:14px">If you'd rather pay through a platform you already trust, book the standard Akihabara tour there and tell me your wishes afterwards. I'll still tailor the day. Coming direct means we plan the day together before you arrive, and moving your date costs nothing when I'm free.</p></div>
+<div class="lk"><a class="btn o" href="#">Book on Airbnb</a><a class="btn o" href="#">Book on Viator</a><a class="btn o" href="#">Book on GetYourGuide</a></div></div></div></section><footer class="ft"><div class="w"><span>ANIME SENSEI · Private anime tours in Tokyo</span><span>Privacy · Terms</span></div></footer><div class="sb"><p>From ¥18,000 per person<small>Instant confirmation</small></p><a class="btn r" href="#book">Check dates</a></div></body></html>
