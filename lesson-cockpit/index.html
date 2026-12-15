@@ -1038,6 +1038,212 @@ $("workTiles").innerHTML=WORKS.map(w=>`<div class="tile"><b>${w[0]}</b><span>好
    使える項目：date / from（どの授業で出たか・公開ページは仮名）/ level / cat / title / q（聞かれたこと）/ one（ひとことで）
    diagram（図の行）/ table / explain（説明の型）/ examples（[○or×, 日本語, 英語]）/ pitfalls / flow（授業での出し方）/ quiz（[問, 答]） */
 const TIPS=[
+{id:"ikimasen-itteimasen",date:"2026-12-16",from:"12/16 の授業で言い直し（中級）",level:"N5〜N4",cat:"文法の使い分け",
+ title:"〜ません／〜ていません（行かない・行っていない）",
+ q:"「最近、アメリカのライブに行きません」で合ってる？",
+ one:"<b>〜ません</b>＝これから<b>しない・するつもりがない</b>（未来の意志）。<b>〜ていません</b>＝今まで・最近<b>していない状態</b>（経験・習慣の否定）。",
+ table:{head:["形","意味","例"],rows:[
+  ["〜ません","しない（意志・予定の否定）","明日は行きません。"],
+  ["〜ていません","していない（今の状態・最近の習慣）","最近は行っていません。"],
+  ["まだ〜ていません","まだ済んでいない","まだ食べていません。"]
+ ]},
+ explain:[
+  ["「最近は〜」が付いたら、ほぼ〜ていません。最近の状態を言っているから。","With 最近は, use 〜ていません: it describes your current state, not a decision."],
+  ["〜ませんは「決めた」感じが強い。誘いを断る場面なら自然。","〜ません sounds like a decision: 'I won't go.' Good for declining."],
+  ["「まだ〜ません」は×。まだは〜ていませんと組む。","まだ always pairs with 〜ていません, never with 〜ません."]
+ ],
+ examples:[
+  ["○","最近はアメリカのライブに行っていません。","I haven't been to concerts in America recently."],
+  ["○","明日は忙しいので行きません。","I'm busy tomorrow, so I won't go."],
+  ["○","まだ宿題をしていません。","I haven't done my homework yet."],
+  ["×","最近は行きません。","「最近の状態」なので×。→ 最近は行っていません。"],
+  ["×","まだ食べません。","→ まだ食べていません。"]
+ ],
+ pitfalls:[
+  "英語の don't / haven't を両方〜ませんにしてしまう。haven't 系は〜ていません。",
+  "「知りません」は例外でそのまま使う（知っていませんとは言わない）。"
+ ],
+ flow:[
+  "質問1「これからの決めたこと？」→ はい＝〜ません。",
+  "質問2「今の状態・最近の話？」→ はい＝〜ていません。",
+  "「まだ」が出たら自動で〜ていません、と先に約束させる。"
+ ],
+ quiz:[
+  ["最近、ジムに（　）。（行く）","行っていません — 最近の状態"],
+  ["今日は疲れたので、飲み会には（　）。（行く）","行きません — 決めたこと"],
+  ["映画はまだ（　）。（見る）","見ていません — まだ＋ていません"]
+ ]},
+{id:"ta-koto-ga-aru",date:"2026-12-16",from:"12/15・12/16 の授業で使用（中級）",level:"N4",cat:"文法の使い分け",
+ title:"〜たことがある／〜たことがない（経験）",
+ q:"「聞いたことがある」と「来たことがある」、経験の言い方は？",
+ one:"<b>動詞のた形＋ことがある</b>＝今までに<b>経験がある</b>。否定は<b>〜たことがない</b>。動詞を替えるだけで「聞いた／行った／食べた」全部いける。",
+ table:{head:["形","意味","例"],rows:[
+  ["〜たことがある","経験がある","アメリカでライブをしたことがありますか。"],
+  ["〜たことがない","経験がない","まだ行ったことがない。"],
+  ["聞いたことがある","名前・話を知っている","そのバンド、聞いたことがある。"]
+ ]},
+ explain:[
+  ["「こと」は経験を1個の箱にする言葉。た形で箱に入れるイメージ。","ことがある puts a past action in a box called 'experience'."],
+  ["聞いたことがある＝名前を聞いた経験。来たことがある＝自分が来た経験。動詞が経験の中身。","The verb is the experience: 聞いた = heard of it, 来た = have come here."],
+  ["一度・二度を前に付けられる。「一度行ったことがある」。","You can add 一度 / 二度 before it: 'I've been once.'"]
+ ],
+ examples:[
+  ["○","アメリカでライブをしたことがありますか。","Have you ever played a concert in America?"],
+  ["○","そういうイベントには、まだ行ったことがない。","I've never been to that kind of event."],
+  ["○","その名前、聞いたことがある。","I've heard that name before."],
+  ["×","昨日、寿司を食べたことがある。","昨日など決まった時は×。→ 昨日、寿司を食べた。"]
+ ],
+ pitfalls:[
+  "「昨日・先週」など決まった過去の時間とは一緒に使わない（経験の話だから）。",
+  "まだ〜たことがない、の「まだ」を忘れて「行ったことがない」だけでも通じるが、まだがあると自然。"
+ ],
+ flow:[
+  "まず「経験の箱」の絵：た形を箱（こと）に入れる。",
+  "聞いたことがある／行ったことがないを自分の話で1文ずつ作らせる。",
+  "×例（昨日＋ことがある）を見せて、決まった時間とは使えないことを確認。"
+ ],
+ quiz:[
+  ["富士山に登っ（　）。（経験がある）","たことがある"],
+  ["納豆はまだ食べ（　）。（経験がない）","たことがない"],
+  ["その曲、（　）ことがある。（聞く）","聞いた"]
+ ]},
+{id:"tai-tagatteiru",date:"2026-12-15",from:"12/15 の授業で質問（中級）",level:"N4",cat:"文法の使い分け",
+ title:"〜たい／〜たがっている（誰の希望か）",
+ q:"「娘さんはライブに行きたいです」でいい？",
+ one:"<b>〜たい</b>は<b>自分の</b>希望だけ。他の人の希望は、外から見える様子として<b>〜たがっている</b>と言う。",
+ table:{head:["形","誰の希望","例"],rows:[
+  ["〜たい","自分（話し手）","私はライブに行きたい。"],
+  ["〜たがっている","他の人","娘さんはライブに行きたがっている。"],
+  ["〜たいですか","相手に聞く時だけOK","何が食べたいですか。"]
+ ]},
+ explain:[
+  ["人の心の中は見えない。だから他の人は「〜たがっている（様子）」で言う。","You can't see inside other people's hearts, so describe how they look: 〜たがっている."],
+  ["作り方は、ます形（ますを取る）＋たがっている。飲む→飲み＋たがっている。","ます-stem + たがっている: 飲む → 飲みたがっている."],
+  ["質問なら相手にも〜たいですかが使える。答えを聞く形だから。","〜たいですか is fine when asking the person directly."]
+ ],
+ examples:[
+  ["○","娘さんはライブに行きたがっています。","My daughter wants to go to the concert."],
+  ["○","私は日本に行きたいです。","I want to go to Japan."],
+  ["○","何が食べたいですか。","What do you want to eat?"],
+  ["×","彼は水を飲またがっている。","飲む→飲み。→ 飲みたがっている。"],
+  ["×","田中さんは寿司が食べたいです。（報告として）","→ 田中さんは寿司を食べたがっています。"]
+ ],
+ pitfalls:[
+  "ます形の作り間違い（飲またがっている）。ますを取った形に付ける、を先に確認。",
+  "家族など近い人でも、報告する時は〜たがっているが自然。"
+ ],
+ flow:[
+  "質問1「自分の希望？」→ はい＝〜たい。",
+  "質問2「他の人の話？」→ はい＝〜たがっている（様子）。",
+  "例外は質問の〜たいですかだけ、と最後に足す。"
+ ],
+ quiz:[
+  ["弟はゲームをし（　）。（他の人）","たがっている"],
+  ["私は新しいパソコンが買（　）。（自分）","いたい"],
+  ["彼女は水を飲み（　）。（他の人）","たがっている"]
+ ]},
+{id:"te-moraemasu",date:"2026-12-15",from:"12/15 の授業で2回言い直し（中級）",level:"N4",cat:"敬語・丁寧さ",
+ title:"〜てもらえますか（頼み方）",
+ q:"「少し待ってもらいますか？」で合ってる？",
+ one:"頼む時は<b>〜てもらえますか</b>（できる形）。<b>〜てもらいますか</b>は「もらいますか＝受け取りますか」の確認になって、頼みにならない。",
+ table:{head:["形","意味","例"],rows:[
+  ["〜てもらえますか","頼み（ていねい）","少し待ってもらえますか。"],
+  ["〜てもらえますか","頼み（ていねい）","手伝ってもらえますか。"],
+  ["〜てもらいますか","事実の確認（頼みにならない）","× 頼みでは使わない"]
+ ]},
+ explain:[
+  ["もらえる＝「もらうことができる」。できるかどうか聞く形が、そのままていねいな頼みになる。","もらえますか = 'could I receive…?' Asking about possibility makes it a polite request."],
+  ["もっとていねいは〜ていただけますか。目上・店ではこちら。","Even more polite: 〜ていただけますか, for superiors and shops."],
+  ["友達には〜てくれる？／〜てもらえる？と短くなる。","With friends it shortens to 〜てくれる？"]
+ ],
+ examples:[
+  ["○","少し待ってもらえますか。","Could you wait a moment?"],
+  ["○","手伝ってもらえますか。","Could you help me?"],
+  ["○","写真を撮っていただけますか。","Could you take a photo for me?（店・目上）"],
+  ["×","少し待ってもらいますか。","→ 少し待ってもらえますか。"]
+ ],
+ pitfalls:[
+  "もらいます→もらえます、の「え」を落とすのが一番多い間違い。",
+  "〜てくれますかも頼みに使えるが、〜てもらえますかの方が少していねい。"
+ ],
+ flow:[
+  "まず×例を見せて「これは頼みに聞こえる？」と聞く。",
+  "もらえる＝できる形、を板書して「え」を丸で囲む。",
+  "待つ・手伝う・撮るで3文、口で作らせる。"
+ ],
+ quiz:[
+  ["窓を開けて（　）か。（頼み）","もらえます"],
+  ["店員さんに：袋に入れて（　）か。（もっとていねい）","いただけます"],
+  ["友達に：ちょっと待って（　）？","くれる"]
+ ]},
+{id:"aru-iru",date:"2026-12-15",from:"12/15 の授業で言い直し（中級）",level:"N5",cat:"文法の使い分け",
+ title:"ある／いる（存在の言い分け）",
+ q:"「ドンキの中で観光客があります」でいい？",
+ one:"<b>人・動物は「いる」</b>、<b>物・植物は「ある」</b>。場所は「〜に」、いる／あるの主語は「〜が」。",
+ table:{head:["形","何に使う","例"],rows:[
+  ["〜に〜がいる","人・動物","ドンキの中に観光客がいました。"],
+  ["〜に〜がある","物・植物・建物","駅の前にコンビニがある。"],
+  ["〜は〜にある／いる","場所を答える時","トイレは2階にあります。"]
+ ]},
+ explain:[
+  ["自分で動く生き物は「いる」、動かない物は「ある」。","Living things that move on their own: いる. Things: ある."],
+  ["ロボットや人形は物なので「ある」。ペットは家族でも動物なので「いる」。","Robots and dolls take ある; pets take いる."],
+  ["「〜の中で〜があります」ではなく「〜の中に〜がいます」。場所は「に」。","Place takes に: 店の中に人がいます."]
+ ],
+ examples:[
+  ["○","ドンキの中に観光客がたくさんいました。","There were lots of tourists inside Don Quijote."],
+  ["○","机の上に本があります。","There is a book on the desk."],
+  ["○","公園に猫がいます。","There is a cat in the park."],
+  ["×","ドンキの中で観光客があります。","人なので「いる」、場所は「に」。→ ドンキの中に観光客がいました。"]
+ ],
+ pitfalls:[
+  "英語の there is を全部「あります」にしてしまう。人・動物は「います」。",
+  "場所の「で」と「に」の混同。存在は「に」、動作は「で」。"
+ ],
+ flow:[
+  "質問1「生き物？自分で動く？」→ はい＝いる、いいえ＝ある。",
+  "場所は「に」をセットで言わせる（〜に〜がいる／ある）。",
+  "店の中の写真で、人と物を交互に言わせる。"
+ ],
+ quiz:[
+  ["教室に学生が（　）。","います"],
+  ["冷蔵庫にビールが（　）。","あります"],
+  ["庭に犬が（　）。","います"]
+ ]},
+{id:"goka-gokakan",date:"2026-12-15",from:"12/15 の授業で言い直し（中級）",level:"N5〜N4",cat:"数え方",
+ title:"5日／5日間（日にちと期間）",
+ q:"「大阪に5日います」で合ってる？",
+ one:"<b>5日（いつか）</b>はカレンダーの<b>日にち</b>（5日＝the 5th）。<b>5日間</b>は<b>長さ</b>（for 5 days）。長さを言う時は「間」を付ける。",
+ table:{head:["形","意味","例"],rows:[
+  ["5日（いつか）","日にち（5日）","5日に大阪へ行きます。"],
+  ["5日間（いつかかん）","期間（5日間）","大阪に5日間います。"],
+  ["1週間・1か月間","期間の言い方","1週間休みます。／1か月間働きます。"]
+ ]},
+ explain:[
+  ["日にちはカレンダーの点、期間は線の長さ。長さには「間」が付く。","A date is a point on the calendar; a duration is a length, and lengths take 間."],
+  ["読み方注意：1日は「ついたち」（日にち）と「いちにち」（長さ・1日中）で変わる。","1日 reads ついたち for the date, いちにち for one day."],
+  ["時間も同じ：3時（時刻）／3時間（長さ）。","Same pattern: 3時 = 3 o'clock, 3時間 = 3 hours."]
+ ],
+ examples:[
+  ["○","大阪に5日間います。","I'll be in Osaka for five days."],
+  ["○","5日に大阪へ行きます。","I'm going to Osaka on the 5th."],
+  ["○","3時間勉強しました。","I studied for three hours."],
+  ["×","大阪に5日います。","長さなので×。→ 大阪に5日間います。"]
+ ],
+ pitfalls:[
+  "「間」を付け忘れて日にちに聞こえる。for が付く英語なら「間」。",
+  "1週間は「間」なしでも期間（1週間＝for a week）。1か月も同じ。"
+ ],
+ flow:[
+  "質問1「カレンダーの点？」→ はい＝5日。",
+  "質問2「長さ（for）？」→ はい＝5日間。",
+  "3時／3時間も並べて、同じ型だと見せる。"
+ ],
+ quiz:[
+  ["東京に3（　）います。（長さ）","日間"],
+  ["3（　）に東京へ行きます。（日にち）","日"],
+  ["映画は2（　）でした。（長さ）","時間"]
+ ]},
 {id:"chu-aida-nagara",date:"2026-12-15",from:"12/15 の授業で質問（中級）",level:"N4〜N3",cat:"文法の使い分け",
  title:"〜中（ちゅう）／〜間（あいだ・あいだに）／〜ながら",
  q:"「勉強中」「勉強している間」「勉強しながら」は何が違う？",
@@ -1140,10 +1346,17 @@ function openSheetImage(id){
 /* 清書待ちメモ（この端末の localStorage） */
 const MEMO_KEY="jugyo-tips-memo";
 const loadMemo=()=>{try{return JSON.parse(localStorage.getItem(MEMO_KEY))||[]}catch(e){return[]}};
+const CAND_OFF_KEY="jugyo-tips-cand-off";
+const loadCandOff=()=>{try{return JSON.parse(localStorage.getItem(CAND_OFF_KEY))||[]}catch(e){return[]}};
 function renderMemo(){
   const m=loadMemo();
-  $("memoList").innerHTML=m.map((x,i)=>`<div class="memo-row"><div class="note-date">${esc(x.date)}</div><div class="note-main"><b>${esc(x.title)}</b><span>${esc(x.note||"")}</span></div><button type="button" class="del" data-i="${i}">清書済み</button></div>`).join("")||`<p class="count-line">いまは清書待ちなし。</p>`;
-  $("memoList").querySelectorAll(".del").forEach(b=>b.addEventListener("click",()=>{const a=loadMemo();a.splice(+b.dataset.i,1);localStorage.setItem(MEMO_KEY,JSON.stringify(a));renderMemo()}));
+  const off=loadCandOff();
+  const cand=(window.TIPS_CANDIDATES||[]).filter(c=>!off.includes(c.id));
+  const candHTML=cand.map(c=>`<div class="memo-row"><div class="note-date">${esc(c.date)}</div><div class="note-main"><b>${esc(c.title)}</b><span>${esc(c.note||"")}（復習ノートから自動候補）</span></div><button type="button" class="del" data-cand="${esc(c.id)}">清書済み</button></div>`).join("");
+  const memoHTML=m.map((x,i)=>`<div class="memo-row"><div class="note-date">${esc(x.date)}</div><div class="note-main"><b>${esc(x.title)}</b><span>${esc(x.note||"")}</span></div><button type="button" class="del" data-i="${i}">清書済み</button></div>`).join("");
+  $("memoList").innerHTML=(candHTML+memoHTML)||`<p class="count-line">いまは清書待ちなし。</p>`;
+  $("memoList").querySelectorAll("[data-i]").forEach(b=>b.addEventListener("click",()=>{const a=loadMemo();a.splice(+b.dataset.i,1);localStorage.setItem(MEMO_KEY,JSON.stringify(a));renderMemo()}));
+  $("memoList").querySelectorAll("[data-cand]").forEach(b=>b.addEventListener("click",()=>{const a=loadCandOff();a.push(b.dataset.cand);localStorage.setItem(CAND_OFF_KEY,JSON.stringify(a));renderMemo()}));
 }
 $("tipAdd").addEventListener("click",()=>{
   openPanel(`<div class="khead"><div><h3>チップスのメモ</h3><p>授業中は一言でいい。あとで清書してチップスに足す</p></div></div>
