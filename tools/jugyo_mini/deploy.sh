@@ -14,7 +14,7 @@ PORT="${JUGYO_PORT:-8898}"
 git -C "$REPO" pull --rebase --autostash -q
 mkdir -p "$APP" "$HOME/jugyo-log/data" "$HOME/jugyo-log/logs"
 chmod 700 "$HOME/jugyo-log" "$HOME/jugyo-log/data"
-cp "$REPO"/tools/jugyo_mini/*.py "$APP/"
+cp "$REPO"/tools/jugyo_mini/*.py "$REPO"/tools/jugyo_mini/*.mjs "$APP/"
 
 cat > "$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>

@@ -6,6 +6,9 @@
   POST /api/issue           {"name"}                         生徒用リンクを発行（発行済みならそのまま）
   POST /api/rotate          {"name"}                         リンクを作り直す
   POST /api/rebuild         {}                               カルテ・ノートからサイトを作り直す
+  POST /api/notebook        {"name","master"}              復習ノート本体をマスター合言葉で開く（目次）
+  POST /api/notebook-lesson {"name","master","id"}         復習ノート本体の1回分
+  POST /api/notebook-audio  {"name","master","id","n"}     復習ノート本体の音声（mp3）
   どの POST も ヘッダー X-Jugyo: 1 が必要（他のサイトからの勝手な送信を弾く）。
   返事は {"ok":true,"student":{url,issued,notes},"push":"…"}
 
@@ -17,7 +20,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import build_site as B, notes as N  # noqa: E402
+import build_site as B, notebook as NB, notes as N  # noqa: E402
 
 LOCK = threading.Lock()
 
@@ -43,6 +46,14 @@ class H(SimpleHTTPRequestHandler):
         try:
             n = int(self.headers.get("Content-Length") or 0)
             req = json.loads(self.rfile.read(n) or b"{}")
+            if self.path == "/api/notebook-audio":
+                body = NB.audio(req.get("name", ""), req.get("master", ""), req.get("id", ""), req.get("n", ""))
+                self.send_response(200)
+                self.send_header("Content-Type", "audio/mpeg")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
             with LOCK:
                 out = self.handle_api(self.path, req)
             self.reply(200, dict(ok=True, **out))
@@ -63,6 +74,10 @@ class H(SimpleHTTPRequestHandler):
             _, changed = N.issue(name, rotate=(path == "/api/rotate"))
             if changed:
                 push = N.publish()
+        elif path == "/api/notebook":
+            return {"notebook": NB.index(name, req.get("master", ""))}
+        elif path == "/api/notebook-lesson":
+            return {"lesson": NB.lesson(name, req.get("master", ""), req.get("id", ""))}
         elif path == "/api/rebuild":
             B.build()
             return {"push": ""}
