@@ -1,0 +1,157 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>レッスンページ ヒーロー絵柄5テイスト</title>
+<meta name="description" content="同じ場面（夕日の教室のツンデレ）をシンプル系5テイストで描き分けた見比べ。">
+<meta property="og:title" content="レッスンページ ヒーロー絵柄5テイスト">
+<meta property="og:description" content="AI臭くないシンプル系で、同じ場面を5種類に描き分け。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/lessons-hero-taste-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/lessons-hero-taste-5/">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px}.hd .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.hd .tt{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25}.hd .tt span{display:block;font-size:15px;font-weight:700;color:#8a6d00;line-height:1.4}
+.mock img{width:100%;max-width:420px;display:block;margin:0 auto;border-radius:14px}
+.rail{display:none}
+@media(max-width:820px){aside{display:none}.rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:#ffe45c;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px;justify-content:space-between}
+.rail a{flex:1;text-align:center;background:#fff;color:#12275e;text-decoration:none;font-weight:900;border-radius:999px;padding:10px 0}
+main{padding-bottom:110px}h1{font-size:30px}}
+.plan{scroll-margin-top:16px}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}@media(max-width:820px){.cells{grid-template-columns:1fr}table{min-width:0!important}}</style></head><body><div class="wrap">
+<aside><a href="#compare">まず比べる</a>
+<a href="#p01">01 フラットベクター</a><a href="#p02">02 ゆるい線画＋2色</a><a href="#p03">03 切り絵コラージュ</a><a href="#p04">04 リソグラフ2色刷り</a><a href="#p05">05 淡い水彩</a>
+<div class="sp"></div><a href="../lessons-hero-rotate-10/">今の試作 ↗</a></aside>
+<main><div class="col">
+<div class="kicker">レッスンページ ＼ ヒーローの絵柄 ／</div>
+<h1>同じ場面で<span class="hl">5テイスト</span></h1>
+<p class="lead">代表場面「夕日の教室のツンデレ（べ、別にあんたのためじゃないんだからね！）」を、<b>シンプル系5種類</b>で描き分けたやぁん。選んだテイストで残り9場面もそろえるやぁん。</p>
+<div class="alert"><b>決めるのは絵柄だけ。</b> セリフ10本の切り替えと場面ごとの背景はそのまま。テイストが決まってから10枚を作り直す。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<div class="tblwrap"><table><tr><th>案</th><th>狙い</th><th>総合</th></tr><tr><td>01 フラットベクター </td><td>ベタ塗りと大きな形だけ</td><td>88</td></tr><tr><td>02 ゆるい線画＋2色 <span class="rec">推し</span></td><td>手描きの線と余白</td><td>92</td></tr><tr><td>03 切り絵コラージュ </td><td>紙を重ねた手作り感</td><td>84</td></tr><tr><td>04 リソグラフ2色刷り </td><td>紺と蛍光オレンジの印刷感</td><td>86</td></tr><tr><td>05 淡い水彩 </td><td>白い紙に薄くにじむ色</td><td>80</td></tr></table></div>
+
+<section class="plan" id="p01">
+ <div class="hd"><div class="num">01</div><div class="tt">フラットベクター <span>ベタ塗りと大きな形だけ</span></div></div>
+ <div class="mock"><img src="img/taste01-20261215.jpg" alt="フラットベクターで描いた夕日の教室のツンデレ"></div>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>色数を絞ったベタ塗り。文字を重ねても読みやすく、10場面で色をそろえやすい。</p></div>
+ <div class="cell"><h4>気をつける点</h4><p>少し冷たく、ポスターっぽくなりやすい</p></div></div>
+ <div class="meter"><span>総合 88</span><div class="bar"><i style="width:88%"></i></div></div>
+ <button class="pick" onclick="this.textContent='01 これにする ✓';this.style.background='#ffe45c';this.style.color='#0b2a7a'">01 これにする</button>
+</section>
+<section class="plan" id="p02">
+ <div class="hd"><div class="num">02</div><div class="tt">ゆるい線画＋2色 <span class="rec">推し</span><span>手描きの線と余白</span></div></div>
+ <div class="mock"><img src="img/taste02-20261215.jpg" alt="ゆるい線画＋2色で描いた夕日の教室のツンデレ"></div>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>線のゆるさでAI臭さが一番消える。余白が多く、字幕が置きやすい。</p></div>
+ <div class="cell"><h4>気をつける点</h4><p>背景の情報量は少なめ。場面の迫力は弱い</p></div></div>
+ <div class="meter"><span>総合 92</span><div class="bar"><i style="width:92%"></i></div></div>
+ <button class="pick" onclick="this.textContent='02 これにする ✓';this.style.background='#ffe45c';this.style.color='#0b2a7a'">02 これにする</button>
+</section>
+<section class="plan" id="p03">
+ <div class="hd"><div class="num">03</div><div class="tt">切り絵コラージュ <span>紙を重ねた手作り感</span></div></div>
+ <div class="mock"><img src="img/taste03-20261215.jpg" alt="切り絵コラージュで描いた夕日の教室のツンデレ"></div>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>紙の質感で量産感が消え、夕日の光が一番きれい。</p></div>
+ <div class="cell"><h4>気をつける点</h4><p>細部がごちゃつきやすく、10枚そろえる難度は高め</p></div></div>
+ <div class="meter"><span>総合 84</span><div class="bar"><i style="width:84%"></i></div></div>
+ <button class="pick" onclick="this.textContent='03 これにする ✓';this.style.background='#ffe45c';this.style.color='#0b2a7a'">03 これにする</button>
+</section>
+<section class="plan" id="p04">
+ <div class="hd"><div class="num">04</div><div class="tt">リソグラフ2色刷り <span>紺と蛍光オレンジの印刷感</span></div></div>
+ <div class="mock"><img src="img/taste04-20261215.jpg" alt="リソグラフ2色刷りで描いた夕日の教室のツンデレ"></div>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>2色刷りの粒感でレトロな味。ブランドの青×黄とも相性がよい。</p></div>
+ <div class="cell"><h4>気をつける点</h4><p>色が2色に限られ、場面ごとの色分けはしにくい</p></div></div>
+ <div class="meter"><span>総合 86</span><div class="bar"><i style="width:86%"></i></div></div>
+ <button class="pick" onclick="this.textContent='04 これにする ✓';this.style.background='#ffe45c';this.style.color='#0b2a7a'">04 これにする</button>
+</section>
+<section class="plan" id="p05">
+ <div class="hd"><div class="num">05</div><div class="tt">淡い水彩 <span>白い紙に薄くにじむ色</span></div></div>
+ <div class="mock"><img src="img/taste05-20261215.jpg" alt="淡い水彩で描いた夕日の教室のツンデレ"></div>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>やわらかく上品。レッスンの安心感に合う。</p></div>
+ <div class="cell"><h4>気をつける点</h4><p>淡いので小さい画面では弱く見えることがある</p></div></div>
+ <div class="meter"><span>総合 80</span><div class="bar"><i style="width:80%"></i></div></div>
+ <button class="pick" onclick="this.textContent='05 これにする ✓';this.style.background='#ffe45c';this.style.color='#0b2a7a'">05 これにする</button>
+</section>
+<div class="final"><h2>推しは案2「ゆるい線画＋2色」</h2>
+<p>手描きの線と余白でAI臭さが一番消えて、字幕も置きやすい。番号で選んでほしいやぁん。</p></div>
+</div></main></div>
+<nav class="rail"><a href="#p01">01</a><a href="#p02">02</a><a href="#p03">03</a><a href="#p04">04</a><a href="#p05">05</a></nav>
+</body></html>
