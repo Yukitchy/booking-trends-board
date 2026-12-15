@@ -159,11 +159,48 @@
     padding:12px 18px;border-radius:10px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100vw - 32px);text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* 見本入りで開く（?try=1） */
+  .try-only,.try-sample-only{display:none}
+  body.try .try-only{display:block}
+  body.try-sample .try-sample-only{display:block}
+  body.try-sample main{display:flex;flex-direction:column}
+  body.try-sample #guestSec{order:-1;margin-top:20px}
+  body.try-sample #methodsSec,body.try-sample #reviewSec,body.try-sample .lead,body.try-sample #wsNote,body.try-sample #guestTools{display:none!important}
+  body.try-sample{padding-bottom:120px}
+  .try-intro{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:14px var(--pad);margin-bottom:12px}
+  .try-intro b{display:block;font-size:16px;line-height:1.45}
+  .try-intro p{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.65}
+  .g[data-open]{cursor:pointer}
+  .g.hl{background:#fffaf0;box-shadow:inset 0 0 0 2px var(--accent);animation:hlGlow 1.6s ease-in-out infinite}
+  @keyframes hlGlow{50%{box-shadow:inset 0 0 0 4px rgba(200,85,61,.55)}}
+  .tip{padding:10px var(--pad) 2px;background:#fffaf0;border-top:1px solid var(--line)}
+  .tip span{position:relative;display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 12px;margin-left:84px;border-radius:999px;
+    background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap}
+  .tip span::after{content:"";position:absolute;left:18px;bottom:-6px;border:6px solid transparent;border-top-color:var(--accent);border-bottom:0}
+  .tip + .g{border-top:0}
+  .gdetail{margin-top:8px;padding:8px 10px;background:var(--soft);border-radius:8px;font-size:12.5px;line-height:1.7;overflow-wrap:anywhere}
+  .help{margin-top:16px;font-size:12.5px;color:var(--sub);text-align:center}
+  .help a{color:var(--ink);font-weight:700}
+  .trybar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,248,243,.96);border-top:1px solid var(--line);
+    padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom))}
+  body.try-sample .trybar{display:block}
+  .trybar .in{max-width:960px;margin:0 auto;text-align:center}
+  .trybar .btn{width:100%;max-width:480px;height:52px;font-size:16px}
+  .trybar small{display:block;margin-top:6px;font-size:11.5px;color:var(--sub);line-height:1.4}
+  body.try-sample .toast{bottom:112px}
+  .ready{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;width:min(480px,calc(100vw - 24px));background:var(--card);
+    border:2px solid var(--ink);border-radius:14px;padding:16px;box-shadow:0 10px 30px rgba(27,42,74,.18)}
+  .ready b{display:block;font-size:16px}
+  .ready p{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.65}
+  .ready .row{margin-top:12px;flex-wrap:nowrap}
+  .ready .btn{flex:1;min-width:0}
+
   @media (max-width:420px){
     :root{--pad:14px}
     .seg{width:100%}
     .seg button{flex:1;min-width:0;padding:0 8px}
     .g{grid-template-columns:56px 1fr auto;gap:10px}
+    .tip span{margin-left:66px}
     .review-foot .btn{flex:1}
   }
 </style>
@@ -190,7 +227,7 @@
 
 <main>
 
-<section>
+<section id="methodsSec">
   <div class="sec-h"><h2>入れ方を選ぶ</h2><span class="count">5つの方法</span></div>
   <div class="methods" id="methods"></div>
   <div class="panel" id="panel"></div>
@@ -200,10 +237,15 @@
   <div class="panel review" id="review"></div>
 </section>
 
-<section>
+<section id="guestSec">
+  <div class="try-intro try-sample-only">
+    <b>見本の予約を5件入れておきました</b>
+    <p>名前は全部架空です。1件押すと、メモ・人数・経路が見られます。</p>
+  </div>
   <div class="sec-h"><h2>ゲスト一覧</h2><span class="count" id="gcount"></span></div>
   <div class="guests" id="guests"></div>
-  <div class="row" style="margin-top:12px;justify-content:flex-end">
+  <p class="help try-only">困ったときは <a href="https://yukitchy.github.io/booking-trends-board/dandori-guide/#s6" target="_blank" rel="noopener">使い方ガイド（本番編・3ステップ）›</a></p>
+  <div class="row" id="guestTools" style="margin-top:12px;justify-content:flex-end">
     <button type="button" class="btn ghost sm" id="exportJson">バックアップを保存</button>
     <label class="btn ghost sm file">バックアップから戻す<input type="file" id="importJson" accept=".json,application/json"></label>
     <button type="button" class="btn ghost sm" id="clearAll">このワークスペースを空にする</button>
@@ -239,6 +281,17 @@
 </footer>
 
 </main>
+</div>
+
+<div class="trybar"><div class="in">
+  <button type="button" class="btn primary" id="tryStart">自分の予約を入れる →</button>
+  <small>予約メールを貼るだけ · 見本とは混ざりません</small>
+</div></div>
+
+<div class="ready" id="ready" role="dialog" aria-labelledby="readyTitle" hidden>
+  <b id="readyTitle">これで準備完了。</b>
+  <p>バックアップを保存しておく？ 予約はこの端末のブラウザの中だけに入っています。ファイルに保存しておくと、消えても戻せます。</p>
+  <div class="row"><button type="button" class="btn ghost" id="readyLater">あとで</button><button type="button" class="btn primary" id="readySave">バックアップを保存</button></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -392,8 +445,51 @@ function seedYuki(){
   } catch(e){}
 }
 
+/* ---------- 見本入りで開く（渡すリンクに ?try=1） ---------- */
+var TRY = /[?&]try=1(?:&|#|$)/.test(location.search);
+var openId = '';
+function trySample(){ return TRY && state.ws === 'test'; }
+function seedTry(){
+  // 見本5件は1回だけ入れる（2回目以降は入れ直さない）。前の「サンプル」2件は置き換え、自分で入れたお試しデータは残す
+  try {
+    if (localStorage.getItem(key('test', 'trySeeded'))) return;
+    var t = todayStr();
+    function s(n, time, name, people, route, amount, coupon, memo){
+      return {id:uid(), date:addDays(t, n), time:time, name:name, people:people, route:route, amount:amount, coupon:coupon,
+        memo:memo, uid:'', src:'sample', sample:true, sampleLabel:'見本'};
+    }
+    var list = load('test').filter(function(g){ return !g.sample; });
+    list.push(
+      s(3, '10:00', '見本 Emma', 2, 'airbnb', '18000', '', '見本（架空）：Airbnb 経由。ベジタリアン1名・浅草集合'),
+      s(5, '14:00', '見本 Liam', 3, 'gyg', '27000', '', '見本（架空）：GetYourGuide 経由。予約番号 GYG-MIHON01'),
+      s(9, '13:30', '見本 佐藤', 3, 'own', '25650', '紹介', '見本（架空）：自社サイト・紹介クーポン「紹介」利用（紹介料は別途確認）'),
+      s(10, '', '（名前未取得）', '', 'airbnb', '', '', '見本（架空）：Airbnb のカレンダー（iCal）だけだと名前が入らない例。予約メールを貼ると補えます'),
+      s(12, '09:30', '見本 Mia', 1, 'byfood', '9500', '', '見本（架空）：ByFood 経由。朝の市場ツアー')
+    );
+    save('test', list);
+    localStorage.setItem(key('test', 'trySeeded'), '1');
+    localStorage.setItem(key('test', 'seeded'), '1');
+  } catch(e){}
+}
+function mineCount(){ return load('mine').length; }
+function maybeReady(before){
+  // 自分用に1件目が入った時だけ、1回きり
+  if (state.ws !== 'mine' || before > 0 || !mineCount()) return;
+  try { if (localStorage.getItem(NS + '.readyShown')) return; localStorage.setItem(NS + '.readyShown', '1'); } catch(e){ return; }
+  $('#ready').hidden = false;
+}
+function startMine(){
+  setWs('mine');
+  state.method = 'mail'; renderMethods(); renderPanel();
+  var p = $('#panel');
+  if (p.scrollIntoView) p.scrollIntoView({behavior:'smooth', block:'start'});
+  var ta = $('#mailText'); if (ta) ta.focus({preventScroll:true});
+}
+
 /* ---------- workspace ---------- */
 function renderWs(){
+  document.body.classList.toggle('try', TRY);
+  document.body.classList.toggle('try-sample', trySample());
   document.querySelectorAll('[data-ws]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.ws === state.ws ? 'true' : 'false'); });
   $('#wsNote').innerHTML = 'いま <b>' + esc(WS[state.ws].label) + '</b> の箱を見ています。データはワークスペースごとに別の保存場所（<code>' + esc(key(state.ws, 'guests')) +
     '</code>）に入るので、切り替えても混ざりません。保存先はこの端末のブラウザだけです。';
@@ -542,7 +638,7 @@ function commitReview(){
   var picked = list.filter(function(c){ return c.checked; });
   var missing = picked.filter(function(c){ return !c.date; });
   if (missing.length) { $('#revMsg').textContent = '日付が空の行が ' + missing.length + '件あります。日付を入れるか、チェックを外してください。'; return; }
-  var guests = load(state.ws);
+  var guests = load(state.ws), before = guests.length;
   picked.forEach(function(c){
     guests.push({id:uid(), date:c.date, time:c.time, name:c.name || '（名前未取得）', people:c.people ? +c.people : '', route:c.route || 'other',
       amount:c.amount, coupon:c.coupon, memo:c.memo, uid:c.uid, src:c.src, sample:c.sample});
@@ -552,6 +648,7 @@ function commitReview(){
   if (state.pending[state.ws].length) markDups(state.pending[state.ws]);
   renderReview(); renderGuests();
   toast(picked.length + '件をゲスト一覧に入れました');
+  maybeReady(before);
 }
 
 /* ---------- guests ---------- */
@@ -564,16 +661,40 @@ function renderGuests(){
     $('#guests').innerHTML = '<div class="empty"><b>' + esc(WS[state.ws].label) + ' のゲスト一覧はまだ空です。</b><br>上の「入れ方を選ぶ」から取り込むか、<br>「サンプルで試す」で流れを見られます。</div>';
     return;
   }
-  var lastMonth = '', h = '';
-  list.forEach(function(g){
+  var lastMonth = '', h = '', ts = trySample(), tapped = false;
+  try { tapped = !!localStorage.getItem(key('test', 'tryTapped')); } catch(e){}
+  list.forEach(function(g, gi){
     var ym = g.date.slice(0, 7);
     if (ym !== lastMonth) { lastMonth = ym; h += '<div class="month">' + (+ym.slice(0, 4)) + '年' + (+ym.slice(5, 7)) + '月</div>'; }
+    if (ts) {
+      // 見本モード：1行目を光らせて「ここを押してみて」。押すと中身（メモ・人数・経路）が開く
+      var hl = gi === 0 && !tapped, open = openId === g.id;
+      var rl = ROUTE_LABEL[g.route] ? g.route : 'other';
+      var ms = '<span class="badge ' + rl + '">' + esc(ROUTE_LABEL[rl]) + '</span>';
+      if (g.people) ms += '<span class="chip">' + esc(g.people) + '名</span>';
+      if (g.sample) ms += '<span class="chip sample">' + esc(g.sampleLabel || 'サンプル') + '</span>';
+      var det = '';
+      if (open) {
+        det = '<div class="gdetail">経路：' + esc(ROUTE_LABEL[rl]) + '　人数：' + (g.people ? esc(g.people) + '名' : '不明') +
+          (g.time ? '　開始：' + esc(g.time) : '') +
+          (g.amount ? '　金額：¥' + esc(Number(String(g.amount).replace(/[^\d.]/g, '')).toLocaleString('ja-JP')) : '') +
+          (g.coupon ? '　クーポン：' + esc(g.coupon) : '') +
+          (g.memo ? '<br>' + esc(g.memo) : '') + '</div>';
+      }
+      if (hl) h += '<div class="tip" aria-hidden="true"><span>ここを押してみて</span></div>';
+      h += '<div class="g' + (hl ? ' hl' : '') + '" data-open="' + esc(g.id) + '" role="button" tabindex="0" aria-expanded="' + open + '">' +
+        '<div class="gdate"><div class="d">' + (+g.date.slice(5, 7)) + '/' + (+g.date.slice(8, 10)) + '</div><div class="w">' + weekday(g.date) + '曜</div>' +
+        (g.time ? '<div class="t">' + esc(g.time) + '</div>' : '') + '</div>' +
+        '<div class="gmain"><div class="gname">' + esc(g.name) + '</div><div class="gmeta">' + ms + '</div>' + det + '</div>' +
+        '<button type="button" class="del" data-del="' + esc(g.id) + '" aria-label="' + esc(g.name) + ' を削除">×</button></div>';
+      return;
+    }
     var r = ROUTE_LABEL[g.route] ? g.route : 'other';
     var meta = '<span class="badge ' + r + '">' + esc(ROUTE_LABEL[r]) + '</span>';
     if (g.people) meta += '<span class="chip">' + esc(g.people) + '名</span>';
     if (g.coupon) meta += '<span class="chip coupon">クーポン ' + esc(g.coupon) + '</span>';
     if (g.amount) meta += '<span class="chip">¥' + esc(Number(String(g.amount).replace(/[^\d.]/g, '')).toLocaleString('ja-JP')) + '</span>';
-    if (g.sample) meta += '<span class="chip sample">サンプル</span>';
+    if (g.sample) meta += '<span class="chip sample">' + esc(g.sampleLabel || 'サンプル') + '</span>';
     h += '<div class="g"><div class="gdate"><div class="d">' + (+g.date.slice(5, 7)) + '/' + (+g.date.slice(8, 10)) + '</div><div class="w">' + weekday(g.date) + '曜</div>' +
       (g.time ? '<div class="t">' + esc(g.time) + '</div>' : '') + '</div>' +
       '<div class="gmain"><div class="gname">' + esc(g.name) + '</div><div class="gmeta">' + meta + '</div>' +
@@ -671,7 +792,7 @@ function parseMail(text){
   var nm = firstMatch(body, [
     /(?:お名前|氏名|予約者名?|代表者名?|ゲスト名|お客様名)\s*[:：]\s*([^\n]+)/,
     /(?:lead travell?er|main travell?er|guest name|customer name|travell?er name|full name|booked by|name)\s*[:：]\s*([^\n]+)/i,
-    /(?:new booking|new reservation|booking|reservation|request) (?:from|by)\s+([A-Z][\w'.-]+(?:\s+[A-Z][\w'.-]+){0,2})/,
+    /(?:new booking|new reservation|booking|reservation|request) (?:from|by)[ \t]+([A-Z][\w'.-]+(?:[ \t]+[A-Z][\w'.-]+){0,2})/,
     /([A-Z][a-z'-]+(?:\s+[A-Z][a-z'-]+)?)\s+(?:has\s+)?(?:booked|reserved|confirmed)/,
     /^\s*([^\s、。:：]{1,16}(?:\s[^\s、。:：]{1,16})?)\s*様/m
   ]);
@@ -826,9 +947,23 @@ function readFile(input, cb){
 }
 
 /* ---------- events ---------- */
+function toggleOpen(row){
+  openId = openId === row.dataset.open ? '' : row.dataset.open;
+  try { localStorage.setItem(key('test', 'tryTapped'), '1'); } catch(e){}
+  renderGuests();
+}
+document.addEventListener('keydown', function(e){
+  var row = e.target.closest && e.target.closest('[data-open]');
+  if (row && e.target === row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleOpen(row); }
+});
 document.addEventListener('click', function(e){
+  var row = e.target.closest('[data-open]');
+  if (row && !e.target.closest('.del')) { toggleOpen(row); return; }
   var t = e.target.closest('button, [data-ws]');
   if (!t) return;
+  if (t.id === 'tryStart') { startMine(); return; }
+  if (t.id === 'readyLater') { $('#ready').hidden = true; return; }
+  if (t.id === 'readySave') { $('#ready').hidden = true; $('#exportJson').click(); return; }
   if (t.dataset.ws) { setWs(t.dataset.ws); return; }
   if (t.dataset.method) {
     state.method = t.dataset.method; renderMethods(); renderPanel();
@@ -918,17 +1053,23 @@ document.addEventListener('submit', function(e){
   var f = e.target.elements, msg = $('#manualMsg');
   var date = f.date.value, name = f.name.value.trim();
   if (!date || !name) { msg.className = 'msg err'; msg.textContent = '日付と名前は必須です。'; return; }
-  var guests = load(state.ws);
+  var guests = load(state.ws), before = guests.length;
   var dupe = guests.some(function(g){ return g.date === date && normName(g.name) === normName(name); });
   guests.push({id:uid(), date:date, time:f.time.value, name:name, people:+f.people.value || '', route:f.route.value, amount:'', coupon:'', memo:f.memo.value.trim(), uid:'', src:'manual', sample:false});
   save(state.ws, guests); renderGuests();
   msg.className = dupe ? 'msg err' : 'msg';
   msg.textContent = name + ' を追加しました' + (dupe ? '（同じ日・同じ名前の予約がすでにあります。重複していないか確認してください）' : '') + '。';
   f.name.value = ''; f.memo.value = '';
+  maybeReady(before);
 });
 
 /* ---------- init ---------- */
-seedYuki();
+if (TRY) {
+  // 自分用が空でなければ自分用で開く。空なら見本入りの「お試し用」で開く
+  if (mineCount()) state.ws = 'mine';
+  else { seedTry(); state.ws = 'test'; }
+  try { localStorage.setItem(NS + '.currentWs', state.ws); } catch(e){}
+} else seedYuki();
 renderWs(); renderMethods(); renderPanel(); renderReview(); renderGuests();
 })();
 </script>
