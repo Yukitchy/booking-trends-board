@@ -1,0 +1,473 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>じゅぎょうログ 新機能5案（成功アプリの型から）</title>
+<meta name="description" content="じゅぎょうログに足す機能5案。直前ブリーフ・ふりかえりカード・まちがい5分テスト・復習の連続記録・レッスン後10秒メモ。本番は未変更。">
+<meta property="og:title" content="じゅぎょうログ 新機能5案（成功アプリの型から）">
+<meta property="og:description" content="Flighty・Strava・Quizlet・Duolingo・Jobber の型で、貯めたレッスン記録を次のレッスンと復習に使う5案。本番は未変更。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/jugyo-log-features-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/jugyo-log-features-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>授</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b;scroll-margin-top:34px}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert a{color:#2563eb;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.motif{margin-top:14px;background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:14px;padding:11px 15px;font-size:13.5px}
+.motif b{color:#0b2a7a}
+.motif a{color:#2563eb;font-weight:700}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+
+
+/* ───── スマホ画面モック（じゅぎょうログの色：生成り #fffdf4・濃紺 #12275e・青 #2563eb・黄 #ffe45c）1u = 実機390px幅の1px */
+.phone{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:40px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.scr{position:relative;aspect-ratio:390/844;border-radius:31px;overflow:hidden;background:#fffdf4;container-type:inline-size;--u:calc(100cqw/390);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#12275e;line-height:1.3;font-size:11px}
+.scr>*{font-size:calc(var(--u)*14)}
+.dh{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*60);background:#fff;border-bottom:calc(var(--u)*2) solid #dbe6ff;display:flex;align-items:center;padding:0 calc(var(--u)*16);gap:calc(var(--u)*10);z-index:9}
+.dh .lg{height:calc(var(--u)*24);width:auto;display:block}
+.dh .gap{flex:1}
+.dh .pg{font-size:calc(var(--u)*12);font-weight:800;color:#5b6b93}
+.body{position:absolute;left:0;right:0;top:calc(var(--u)*60);bottom:calc(var(--u)*72);padding:calc(var(--u)*12) calc(var(--u)*12) 0;overflow:hidden}
+.card{background:#fff;border:calc(var(--u)*2) solid #dbe6ff;border-radius:calc(var(--u)*18)}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*72);background:#fff;border-top:calc(var(--u)*2) solid #dbe6ff;display:flex;align-items:flex-start;padding-top:calc(var(--u)*8);z-index:8}
+.tabbar span{flex:1;text-align:center;font-size:calc(var(--u)*10.5);font-weight:800;color:#8b98b8;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*3)}
+.tabbar span svg{width:calc(var(--u)*22);height:calc(var(--u)*22)}
+.tabbar span.on{color:#2563eb}
+.av{flex:none;width:calc(var(--u)*38);height:calc(var(--u)*38);border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:calc(var(--u)*16);line-height:1}
+.av.a{background:#2563eb}.av.b{background:#e0548a}.av.c{background:#14a37f}.av.d{background:#f08c00}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);line-height:1;padding:calc(var(--u)*5) calc(var(--u)*9);white-space:nowrap}
+.p-y{background:#ffe45c;color:#12275e}.p-b{background:#eaf0ff;color:#2563eb}.p-r{background:#fde8e8;color:#b91c1c}.p-g{background:#e3f6ee;color:#0f7a5c}
+.mut{color:#5b6b93}
+.k{font-size:calc(var(--u)*11);font-weight:800;color:#8a6d00;letter-spacing:.04em}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:900;font-size:calc(var(--u)*14);line-height:1;height:calc(var(--u)*44);background:#2563eb;color:#fff}
+.btn.y{background:#ffe45c;color:#12275e}.btn.w{background:#fff;color:#2563eb;border:calc(var(--u)*2) solid #2563eb}
+
+/* 1 直前ブリーフ（Flighty） */
+.m1 .live{padding:calc(var(--u)*14) calc(var(--u)*14) calc(var(--u)*12);background:#12275e;color:#fff;border:0}
+.m1 .live .top{display:flex;align-items:center;gap:calc(var(--u)*10)}
+.m1 .live .nm{font-weight:900;font-size:calc(var(--u)*18)}
+.m1 .live .sm{font-size:calc(var(--u)*11.5);color:#b9cdf7;margin-top:calc(var(--u)*2)}
+.m1 .cd{margin-left:auto;text-align:right}
+.m1 .cd small{display:block;font-size:calc(var(--u)*10.5);color:#b9cdf7;font-weight:700}
+.m1 .cd b{display:block;font:900 calc(var(--u)*26)/1 ui-monospace,monospace;color:#ffe45c}
+.m1 .line{position:relative;height:calc(var(--u)*6);background:#2b3f7a;border-radius:99px;margin:calc(var(--u)*12) 0 calc(var(--u)*6)}
+.m1 .line i{position:absolute;left:0;top:0;bottom:0;width:72%;background:#ffe45c;border-radius:99px;animation:m1l 6s linear infinite}
+@keyframes m1l{0%{width:62%}100%{width:82%}}
+.m1 .lb{display:flex;justify-content:space-between;font-size:calc(var(--u)*10);font-weight:800;color:#b9cdf7}
+.m1 .row{display:flex;gap:calc(var(--u)*10);padding:calc(var(--u)*11) calc(var(--u)*13);border-bottom:calc(var(--u)*1.5) solid #eef2fb;align-items:flex-start}
+.m1 .row:last-child{border-bottom:0}
+.m1 .row .ix{flex:none;width:calc(var(--u)*26);height:calc(var(--u)*26);border-radius:50%;background:#ffe45c;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*12);line-height:1}
+.m1 .row .tx{flex:1;min-width:0}
+.m1 .row .tx b{display:block;font-size:calc(var(--u)*13.5);font-weight:900}
+.m1 .row .tx span{display:block;font-size:calc(var(--u)*11.5);color:#5b6b93;margin-top:calc(var(--u)*2)}
+.m1 .sec{display:flex;justify-content:space-between;align-items:center;margin:calc(var(--u)*12) calc(var(--u)*4) calc(var(--u)*6)}
+.m1 .pop{animation:m1p 6s ease-out infinite}
+@keyframes m1p{0%{transform:translateY(calc(var(--u)*-30));opacity:0}10%,100%{transform:none;opacity:1}}
+
+/* 2 ふりかえりカード（Strava） */
+.m2 .sum{padding:calc(var(--u)*14)}
+.m2 .sum .top{display:flex;gap:calc(var(--u)*10);align-items:center}
+.m2 .sum .nm{font-weight:900;font-size:calc(var(--u)*16)}
+.m2 .sum .sm{font-size:calc(var(--u)*11);color:#5b6b93}
+.m2 .ttl{font-weight:900;font-size:calc(var(--u)*19);margin:calc(var(--u)*12) 0 calc(var(--u)*10);line-height:1.3}
+.m2 .st{display:grid;grid-template-columns:repeat(3,1fr);border-top:calc(var(--u)*1.5) solid #eef2fb;border-bottom:calc(var(--u)*1.5) solid #eef2fb;padding:calc(var(--u)*10) 0}
+.m2 .st div{text-align:center}
+.m2 .st div+div{border-left:calc(var(--u)*1.5) solid #eef2fb}
+.m2 .st small{display:block;font-size:calc(var(--u)*10);color:#5b6b93;font-weight:700}
+.m2 .st b{display:block;font:900 calc(var(--u)*21)/1.15 ui-monospace,monospace;color:#2563eb}
+.m2 .hl{margin-top:calc(var(--u)*10);background:#fff8cc;border-radius:calc(var(--u)*12);padding:calc(var(--u)*10) calc(var(--u)*12)}
+.m2 .hl .q{font-weight:900;font-size:calc(var(--u)*15);margin-top:calc(var(--u)*3)}
+.m2 .hl .q2{font-size:calc(var(--u)*11);color:#5b6b93}
+.m2 .wd{display:flex;flex-wrap:wrap;gap:calc(var(--u)*5);margin-top:calc(var(--u)*10)}
+.m2 .pb{margin-top:calc(var(--u)*10);display:flex;align-items:center;gap:calc(var(--u)*8);font-size:calc(var(--u)*11.5);font-weight:800}
+.m2 .pb i{font-style:normal;background:#ffe45c;border-radius:calc(var(--u)*8);padding:calc(var(--u)*4) calc(var(--u)*7);font-size:calc(var(--u)*11)}
+.m2 .send{display:grid;grid-template-columns:1fr 1.5fr;gap:calc(var(--u)*8);margin-top:calc(var(--u)*10)}
+.m2 .send .btn:last-child{animation:m2b 5s infinite}
+@keyframes m2b{0%,55%{background:#2563eb;color:#fff}65%,100%{background:#ffe45c;color:#12275e}}
+.m2 .send .btn:last-child::after{content:"確認して送る";animation:m2t 5s infinite}
+@keyframes m2t{0%,55%{content:"確認して送る"}65%,100%{content:"送った ✓"}}
+
+/* 3 まちがい帳→5分テスト（Quizlet） */
+.m3 .hd3{display:flex;align-items:center;justify-content:space-between;margin:calc(var(--u)*2) calc(var(--u)*4) calc(var(--u)*8)}
+.m3 .hd3 b{font-weight:900;font-size:calc(var(--u)*16)}
+.m3 .prog{height:calc(var(--u)*8);background:#e6edff;border-radius:99px;overflow:hidden;margin:0 calc(var(--u)*2) calc(var(--u)*12)}
+.m3 .prog i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.m3 .fc{position:relative;height:calc(var(--u)*230);perspective:calc(var(--u)*900)}
+.m3 .fc .in{position:absolute;inset:0;transform-style:preserve-3d;animation:m3f 6s ease-in-out infinite}
+@keyframes m3f{0%,40%{transform:none}50%,90%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.m3 .fc .face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--u)*16);gap:calc(var(--u)*8)}
+.m3 .fc .bk{transform:rotateY(180deg);background:#12275e;color:#fff;border-color:#12275e}
+.m3 .fc .q{font-weight:900;font-size:calc(var(--u)*20);line-height:1.45}
+.m3 .fc .q u{text-decoration:none;background:#ffe45c;color:#12275e;border-radius:calc(var(--u)*6);padding:0 calc(var(--u)*6)}
+.m3 .fc .a{font-weight:900;font-size:calc(var(--u)*20);line-height:1.45}
+.m3 .fc .a em{font-style:normal;color:#ffe45c}
+.m3 .fc .bk .mut{color:#b9cdf7;font-size:calc(var(--u)*11.5)}
+.m3 .ox{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8);margin-top:calc(var(--u)*12)}
+.m3 .ox .btn.r{background:#fde8e8;color:#b91c1c}.m3 .ox .btn.g{background:#e3f6ee;color:#0f7a5c}
+.m3 .src{margin-top:calc(var(--u)*10);padding:calc(var(--u)*10) calc(var(--u)*12);font-size:calc(var(--u)*11.5)}
+.m3 .src b{font-weight:900}
+
+/* 4 復習ストリーク（Duolingo） */
+.m4 .rw{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*10) calc(var(--u)*12);border-bottom:calc(var(--u)*1.5) solid #eef2fb}
+.m4 .rw:last-child{border-bottom:0}
+.m4 .rw .tx{flex:1;min-width:0}
+.m4 .rw .tx b{display:block;font-weight:900;font-size:calc(var(--u)*14)}
+.m4 .dots{display:flex;gap:calc(var(--u)*3);margin-top:calc(var(--u)*4)}
+.m4 .dots i{width:calc(var(--u)*13);height:calc(var(--u)*13);border-radius:calc(var(--u)*4);background:#e6edff}
+.m4 .dots i.on{background:#2563eb}.m4 .dots i.td{background:#ffe45c;box-shadow:0 0 0 calc(var(--u)*1.5) #d9a400 inset}
+.m4 .fl{flex:none;text-align:center;min-width:calc(var(--u)*44)}
+.m4 .fl b{display:block;font:900 calc(var(--u)*20)/1 ui-monospace,monospace;color:#2563eb}
+.m4 .fl small{font-size:calc(var(--u)*9.5);color:#5b6b93;font-weight:800}
+.m4 .fl.off b{color:#b91c1c}
+.m4 .nudge{margin-top:calc(var(--u)*10);padding:calc(var(--u)*12);border-color:#2563eb;animation:m4n 6s ease-out infinite}
+@keyframes m4n{0%,25%{opacity:0;transform:translateY(calc(var(--u)*20))}35%,100%{opacity:1;transform:none}}
+.m4 .nudge .msg{margin:calc(var(--u)*6) 0 calc(var(--u)*10);background:#f4f7ff;border-radius:calc(var(--u)*12);padding:calc(var(--u)*9) calc(var(--u)*11);font-size:calc(var(--u)*12);line-height:1.5}
+.m4 .nudge .bb{display:grid;grid-template-columns:1fr 1.4fr;gap:calc(var(--u)*8)}
+.m4 .nudge .btn{height:calc(var(--u)*38);font-size:calc(var(--u)*12.5)}
+.m4 .sum4{display:flex;justify-content:space-between;align-items:center;margin:calc(var(--u)*2) calc(var(--u)*4) calc(var(--u)*8)}
+.m4 .sum4 b{font-weight:900;font-size:calc(var(--u)*16)}
+
+/* 5 10秒メモ（Jobber） */
+.m5 .done5{padding:calc(var(--u)*12) calc(var(--u)*14);display:flex;gap:calc(var(--u)*10);align-items:center}
+.m5 .done5 .tx b{display:block;font-weight:900;font-size:calc(var(--u)*15)}
+.m5 .done5 .tx span{font-size:calc(var(--u)*11);color:#5b6b93}
+.m5 .dim{position:absolute;inset:0;background:#12275e55;z-index:6}
+.m5 .sheet{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*560);background:#fff;border-radius:calc(var(--u)*24) calc(var(--u)*24) 0 0;z-index:10;padding:calc(var(--u)*8) calc(var(--u)*16) 0;animation:m5s 7s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes m5s{0%,8%{transform:translateY(100%)}20%,92%{transform:none}100%{transform:translateY(100%)}}
+.m5 .grab{width:calc(var(--u)*40);height:calc(var(--u)*5);border-radius:99px;background:#dbe6ff;margin:0 auto calc(var(--u)*12)}
+.m5 .sh{font-weight:900;font-size:calc(var(--u)*18)}
+.m5 .lbl5{font-size:calc(var(--u)*11);font-weight:800;color:#8a6d00;margin:calc(var(--u)*12) 0 calc(var(--u)*6)}
+.m5 .chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*6)}
+.m5 .chips span{display:inline-flex;align-items:center;justify-content:center;line-height:1;border:calc(var(--u)*2) solid #dbe6ff;border-radius:999px;padding:calc(var(--u)*7) calc(var(--u)*11);font-weight:800;font-size:calc(var(--u)*12);color:#12275e;background:#fff}
+.m5 .chips span.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.m5 .chips span.t1{animation:m5c 7s infinite}
+@keyframes m5c{0%,38%{background:#fff;border-color:#dbe6ff;color:#12275e}44%,100%{background:#2563eb;border-color:#2563eb;color:#fff}}
+.m5 .mic{display:flex;align-items:center;gap:calc(var(--u)*10);margin-top:calc(var(--u)*14);background:#f4f7ff;border-radius:calc(var(--u)*16);padding:calc(var(--u)*10) calc(var(--u)*12)}
+.m5 .mic .mb{flex:none;width:calc(var(--u)*44);height:calc(var(--u)*44);border-radius:50%;background:#ffe45c;display:grid;place-items:center}
+.m5 .mic .mb svg{width:calc(var(--u)*22);height:calc(var(--u)*22)}
+.m5 .mic .wv{flex:1;display:flex;gap:calc(var(--u)*3);align-items:center;height:calc(var(--u)*30)}
+.m5 .mic .wv i{flex:1;background:#2563eb;border-radius:99px;height:30%;animation:m5w 1.1s ease-in-out infinite}
+.m5 .mic .wv i:nth-child(2n){animation-delay:.2s}.m5 .mic .wv i:nth-child(3n){animation-delay:.45s}
+@keyframes m5w{50%{height:95%}}
+.m5 .mic small{font-size:calc(var(--u)*11);color:#5b6b93;font-weight:700}
+.m5 .sheet .btn{margin-top:calc(var(--u)*14)}
+@media (prefers-reduced-motion:reduce){.scr *{animation:none!important}}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 12%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-ppl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.4 3 5.2"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="#12275e" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+</svg>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 直前ブリーフ</a>
+<a href="#p2">2 ふりかえりカード</a>
+<a href="#p3">3 まちがい5分テスト</a>
+<a href="#p4">4 復習の連続記録</a>
+<a href="#p5">5 レッスン後10秒メモ</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/lesson-cockpit/" target="_blank" rel="noopener">今のじゅぎょうログ ↗</a>
+</aside>
+<main><div class="col">
+<div class="kicker">JUGYO LOG ＼ 機能提案 ／</div>
+<h1>じゅぎょうログ<span class="hl">新機能</span>5案</h1>
+<p class="lead">じゅぎょうログは今、<b>週カレンダー・生徒カルテ・Geminiメモ・教材（復習カード／ふくしゅう文庫／JLPTクイズ）・成長と集計</b>まで揃っている。足りないのは「貯めた記録を、次のレッスンと生徒の復習に<b>使う瞬間</b>」。そこを埋める機能を5つ、それぞれ別の成功アプリの型から持ってきた。</p>
+<div class="alert"><b>前提。</b>本番のじゅぎょうログ（mini限定）は変えていない。モックの名前と数字は仮名・見本。参考は Inspicado の公開ページ（アプリ・操作の流れ・UI部品）で、規約により画面画像は貼らず、各案に出典リンクと「どこを取り込むか」だけを書いた。InspicadoのMCP接続は承認がまだ完了していないため、今回は公開ページからの参照（詳しくは最後の青い箱）。モックは実機390px幅を縮めた絵で、動きはこのページ上で実際に動く。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">毎日の効き目＝ユウキがレッスンのたびに得をするか。生徒の満足＝生徒が「この先生いい」と感じるか。作りやすさ＝今あるデータ（Geminiメモ・カルテ・板書）だけで作れるか。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:22%"><col style="width:38%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"></colgroup>
+<tr><th>案</th><th>何ができるようになるか（参考アプリ）</th><th>毎日の効き目</th><th>生徒の満足</th><th>作りやすさ</th><th>総合</th></tr>
+<tr><td>1 直前ブリーフ<span class=rec>推し</span></td><td>レッスン10分前に、前回の続き・宿題・会話の入口が1枚で出る（Flighty の出発カード）</td><td>96</td><td>82</td><td>90</td><td><b>90</b></td></tr>
+<tr><td>2 ふりかえりカード</td><td>レッスン後、今日の成果を1枚にまとめて生徒へ送る。送る前にユウキが確認（Strava の記録まとめ）</td><td>78</td><td>96</td><td>80</td><td><b>85</b></td></tr>
+<tr><td>3 まちがい5分テスト</td><td>メモに出た間違いだけで次回冒頭の5分テストを自動で組む（Quizlet の単語カード）</td><td>86</td><td>88</td><td>72</td><td><b>82</b></td></tr>
+<tr><td>4 復習の連続記録</td><td>生徒ごとの復習の連続日数を見張り、止まった人へ声かけ文を用意（Duolingo の連続記録）</td><td>68</td><td>84</td><td>55</td><td><b>69</b></td></tr>
+<tr><td>5 レッスン後10秒メモ</td><td>終わった直後にチップを押すだけ・声だけで所感を残す。Geminiメモの穴埋め（Jobber の訪問メモ）</td><td>80</td><td>62</td><td>93</td><td><b>78</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア">
+<div class="sb"><span>1 直前ブリーフ</span><span class="tr"><i style="width:90%"></i></span><span class="v">90</span></div><div class="sb"><span>2 ふりかえり</span><span class="tr"><i style="width:85%"></i></span><span class="v">85</span></div><div class="sb"><span>3 5分テスト</span><span class="tr"><i style="width:82%"></i></span><span class="v">82</span></div><div class="sb"><span>5 10秒メモ</span><span class="tr"><i style="width:78%"></i></span><span class="v">78</span></div><div class="sb"><span>4 連続記録</span><span class="tr"><i style="width:69%"></i></span><span class="v">69</span></div>
+</div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>直前ブリーフ<span class="rec">推し</span></h3><p class="tag">レッスン10分前に「前回の続き・宿題・今日の会話の入口」が1枚で上がってくる</p></div></div>
+<div class="motif"><b>参考にした型：</b>Flighty の出発前カード。濃い帯に「あと何分」を大きく、その下に今やるべきことだけを短く並べる。出典 <a href="https://inspicado.com/apps/1358823008/flighty" target="_blank" rel="noopener">Flighty（Inspicado）</a>、部品は <a href="https://inspicado.com/elements/card" target="_blank" rel="noopener">Card</a>・<a href="https://inspicado.com/elements/status-dot" target="_blank" rel="noopener">Status Dot</a>、通知の出し方は <a href="https://inspicado.com/flows/widgets" target="_blank" rel="noopener">Widgets の流れ</a>。<b>取り込む点：</b>カウントダウンと進み具合の線、1行1項目の短い要点。</div>
+<div class="mock">
+<div class="phone"><div class="scr m1">
+<div class="dh"><img class="lg" src="img/logo.png" alt="じゅぎょうログ"><span class="gap"></span><span class="pg">今日 3レッスン</span></div>
+<div class="body">
+<div class="card live pop">
+<div class="top"><span class="av a">A</span><div><div class="nm">Aさん</div><div class="sm">09:00–09:50 · italki · 18回目</div></div><div class="cd"><small>開始まで</small><b>8:12</b></div></div>
+<div class="line"><i></i></div>
+<div class="lb"><span>準備</span><span>入室</span><span>レッスン</span></div>
+</div>
+<div class="sec"><span class="k">今日のポイント</span><span class="pill p-y">JLPT N3 まで 6か月</span></div>
+<div class="card">
+<div class="row"><span class="ix">1</span><div class="tx"><b>前回の続き：て形の「〜てしまう」</b><span>前回メモの「次のステップ」から</span></div></div>
+<div class="row"><span class="ix">2</span><div class="tx"><b>宿題：単語12語のうち 9語 できた</b><span>苦手 3語 → 冒頭で確認</span></div></div>
+<div class="row"><span class="ix">3</span><div class="tx"><b>会話の入口：ロボットアニメの新作</b><span>好きな作品とメモの雑談から</span></div></div>
+<div class="row"><span class="ix">4</span><div class="tx"><b>注意：は／が を言い直すくせ</b><span>直近3回のメモで出ている</span></div></div>
+</div>
+<div class="btn" style="margin-top:calc(var(--u)*12)">レッスン開始（板書を開く）</div>
+<div class="sec"><span class="k">このあと</span><span class="mut" style="font-size:calc(var(--u)*11)">カレンダー ›</span></div>
+<div class="card"><div class="row"><span class="av b" style="width:calc(var(--u)*30);height:calc(var(--u)*30);font-size:calc(var(--u)*13)">B</span><div class="tx"><b>11:00 Bさん</b><span>ブリーフは10:50に出る</span></div></div><div class="row"><span class="av c" style="width:calc(var(--u)*30);height:calc(var(--u)*30);font-size:calc(var(--u)*13)">C</span><div class="tx"><b>15:30 Cさん</b><span>Geminiメモ 未着あり</span></div></div></div>
+</div>
+<div class="tabbar"><span class="on"><svg><use href="#i-cal"/></svg>カレンダー</span><span><svg><use href="#i-ppl"/></svg>カルテ</span><span><svg><use href="#i-note"/></svg>ノート</span><span><svg><use href="#i-chart"/></svg>集計</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>レッスン10分前に、カレンダーの一番上へ濃い帯のカードがせり出す（スマホには通知も1本）。「開始まで 8:12」が減っていく</span></div><div><i>2</i><span>中身は4行だけ。前回メモの「次のステップ」、宿題の出来、会話の入口（好きな作品×最近の雑談）、くせになっている間違い</span></div><div><i>3</i><span>「レッスン開始」でそのまま板書とカルテが開く。今の＋ボタンのレッスン開始と同じ行き先</span></div><div><i>4</i><span>終わるとカードは「次の生徒」に入れ替わる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>レッスン直前のカルテ読み・メモ探しがゼロになる。1日に何本あっても毎回効く</li><li>材料は全部すでにある（Geminiメモの次のステップ・カルテの目的と作品・宿題）。新しく集めるデータがない</li><li>「前回これ言ってましたよね」が自然に出せて、生徒の満足にもつながる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>Geminiメモの到着が遅れた回は、前回分が空になる（その時は「メモ未着」と正直に出す）</li><li>要点4行の選び方を最初に何回か見て調整する必要がある</li></ul></div>
+</div>
+<div class="meter">毎日の効き目<div class="bar"><i style="width:96%"></i></div>生徒の満足<div class="bar"><i style="width:82%"></i></div>作りやすさ<div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" data-pick="じゅぎょうログの新機能は 1 直前ブリーフ で進めて">1 これにする</button>
+</section>
+
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>ふりかえりカード</h3><p class="tag">レッスン後に今日の成果を1枚にまとめ、ユウキが確認してから生徒へ送る</p></div></div>
+<div class="motif"><b>参考にした型：</b>Strava の運動記録まとめ。大きな数字3つ＋ハイライト1つ＋自己ベストの印で「やった感」を出す。出典 <a href="https://inspicado.com/apps/426826309/strava" target="_blank" rel="noopener">Strava（Inspicado）</a>、流れは <a href="https://inspicado.com/flows/activity" target="_blank" rel="noopener">Activity の流れ</a>、部品は <a href="https://inspicado.com/elements/tile" target="_blank" rel="noopener">Tile</a>・<a href="https://inspicado.com/elements/chip" target="_blank" rel="noopener">Chip</a>。<b>取り込む点：</b>数字3つの横並び、「今日言えた一文」をハイライトに、初めて達成した印。</div>
+<div class="mock">
+<div class="phone"><div class="scr m2">
+<div class="dh"><img class="lg" src="img/logo.png" alt="じゅぎょうログ"><span class="gap"></span><span class="pg">送る前の確認</span></div>
+<div class="body">
+<div class="card sum">
+<div class="top"><span class="av b">B</span><div><div class="nm">Bさん · 12/15 レッスン</div><div class="sm">50分 · 会話中心 · 7回目</div></div></div>
+<div class="ttl">はじめて敬語で<br>注文ができた日</div>
+<div class="st"><div><small>話した時間</small><b>31分</b></div><div><small>新しい単語</small><b>8</b></div><div><small>直せた間違い</small><b>3</b></div></div>
+<div class="hl"><span class="k">今日言えた一文</span><div class="q">「おすすめは何ですか？」</div><div class="q2">お店で使える。次回はこれを使って注文の続きを</div></div>
+<div class="wd"><span class="pill p-b">おすすめ</span><span class="pill p-b">注文</span><span class="pill p-b">お会計</span><span class="pill p-b">ほか5語</span></div>
+<div class="pb"><i>初</i>敬語の注文 はじめてクリア</div>
+</div>
+<div class="send"><div class="btn w">直す</div><div class="btn"></div></div>
+<div class="card" style="margin-top:calc(var(--u)*10);padding:calc(var(--u)*10) calc(var(--u)*13);display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*12)"><span><span class="k">送り先</span>　italki メッセージ</span><span class="pill p-g">文庫にも保存</span></div>
+</div>
+<div class="tabbar"><span><svg><use href="#i-cal"/></svg>カレンダー</span><span class="on"><svg><use href="#i-ppl"/></svg>カルテ</span><span><svg><use href="#i-note"/></svg>ノート</span><span><svg><use href="#i-chart"/></svg>集計</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>Geminiメモが届くと、そこからカードの下書きが自動でできる（見出し1行・数字3つ・今日言えた一文・新しい単語）</span></div><div><i>2</i><span>ユウキに「Bさんのふりかえり 確認待ち」が届く。見て「直す」か「確認して送る」</span></div><div><i>3</i><span>送り先は生徒ごとに選べる（italki のメッセージ・メール・LINE）。カードはそのまま生徒の ふくしゅう文庫 にも貯まる</span></div><div><i>4</i><span><b>ユウキが押すまで送らない</b>。自動送信はしない</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>生徒の満足が一番上がる。「先生がちゃんと見てくれている」が毎回届く</li><li>カードはスクショして SNS に載せたくなる形なので、口コミとリピートの種になる</li><li>ふくしゅう文庫の入口にもなり、復習カードへつながる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>1レッスンごとに確認の手間が1回増える（1件10秒が目標）</li><li>自動のまとめが「していないこと」を書く危険がある。メモにない事実は書かない作りにし、送る前の確認を必ず挟む</li></ul></div>
+</div>
+<div class="meter">毎日の効き目<div class="bar"><i style="width:78%"></i></div>生徒の満足<div class="bar"><i style="width:96%"></i></div>作りやすさ<div class="bar"><i style="width:80%"></i></div></div>
+<button class="pick" data-pick="じゅぎょうログの新機能は 2 ふりかえりカード で進めて">2 これにする</button>
+</section>
+
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>まちがい5分テスト</h3><p class="tag">その生徒のメモに出た間違いだけで、次回冒頭の5分テストを自動で組む</p></div></div>
+<div class="motif"><b>参考にした型：</b>Quizlet の単語カード。表で問い、めくって答え、「できた／まだ」の2択で次に回す。出典 <a href="https://inspicado.com/apps/546473125/quizlet" target="_blank" rel="noopener">Quizlet（Inspicado）</a>、部品は <a href="https://inspicado.com/elements/card" target="_blank" rel="noopener">Card</a>・<a href="https://inspicado.com/elements/progress-indicator" target="_blank" rel="noopener">Progress Indicator</a>。<b>取り込む点：</b>カードをめくる動き、上の進み具合バー、「まだ」の札だけ次回にもう一度出す仕組み。</div>
+<div class="mock">
+<div class="phone"><div class="scr m3">
+<div class="dh"><img class="lg" src="img/logo.png" alt="じゅぎょうログ"><span class="gap"></span><span class="pg">Cさん · 冒頭5分</span></div>
+<div class="body">
+<div class="hd3"><b>まちがい5分テスト</b><span class="pill p-y">2 / 5</span></div>
+<div class="prog"><i></i></div>
+<div class="fc"><div class="in">
+<div class="face card"><span class="k">前回のまちがい · 12/11</span><div class="q">電車<u>　？　</u>乗って<br>学校へ行きます</div><span class="mut" style="font-size:calc(var(--u)*11.5)">押すと答え</span></div>
+<div class="face card bk"><span class="k" style="color:#ffe45c">答え</span><div class="a">電車<em>に</em>乗って</div><span class="mut">前回は「電車を乗って」と言っていた</span></div>
+</div></div>
+<div class="ox"><div class="btn r">まだ</div><div class="btn g">できた</div></div>
+<div class="sec3" style="display:flex;gap:calc(var(--u)*5);flex-wrap:wrap;margin-top:calc(var(--u)*12)"><span class="pill p-g">1 できた</span><span class="pill p-y">2 電車に乗る</span><span class="pill p-b">3 〜てしまう</span><span class="pill p-b">4 数え方</span><span class="pill p-b">5 敬語</span></div>
+<div class="card src"><b>出どころ</b>：Geminiメモ 3回分から 間違い7件 → 重なりを除いて5問。「まだ」は次回もう一度出る</div>
+</div>
+<div class="tabbar"><span><svg><use href="#i-cal"/></svg>カレンダー</span><span><svg><use href="#i-ppl"/></svg>カルテ</span><span class="on"><svg><use href="#i-note"/></svg>ノート</span><span><svg><use href="#i-chart"/></svg>集計</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>Geminiメモの「間違い」から、生徒ごとに次回用の5問を自動で作る（今の「よく出る間違い」集計の生徒別版）</span></div><div><i>2</i><span>レッスン冒頭、画面共有でカードを出す。生徒が答え、ユウキが「できた／まだ」を押す</span></div><div><i>3</i><span>「まだ」は次回もう一度。3回続けて「できた」で卒業し、カルテの成長グラフに1つ積まれる</span></div><div><i>4</i><span>同じカードは ふくしゅう文庫 にも入り、生徒が一人で解ける</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>冒頭5分の準備がゼロになり、しかも毎回その生徒専用</li><li>「前の間違いを覚えている先生」になれる。直った実感が生徒に残る</li><li>今ある復習カード・JLPTクイズの仕組みに乗せられる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>メモの「間違い」の書かれ方がばらつくので、問題に起こす部分の精度づくりが一番の手間</li><li>会話中心の生徒には「テスト感」が強すぎることがある。生徒ごとに入れる／入れないを選べるようにする</li></ul></div>
+</div>
+<div class="meter">毎日の効き目<div class="bar"><i style="width:86%"></i></div>生徒の満足<div class="bar"><i style="width:88%"></i></div>作りやすさ<div class="bar"><i style="width:72%"></i></div></div>
+<button class="pick" data-pick="じゅぎょうログの新機能は 3 まちがい5分テスト で進めて">3 これにする</button>
+</section>
+
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>復習の連続記録</h3><p class="tag">生徒ごとの「復習した日」の連続を見張り、止まった人にだけ声かけ文を用意する</p></div></div>
+<div class="motif"><b>参考にした型：</b>Duolingo の連続記録（ストリーク）。日ごとのマスが埋まっていく気持ちよさと、途切れそうな時のひと声。出典 <a href="https://inspicado.com/apps/570060128/duolingo" target="_blank" rel="noopener">Duolingo（Inspicado）</a>、通知の流れは <a href="https://inspicado.com/flows/notifications" target="_blank" rel="noopener">Notifications の流れ</a>、部品は <a href="https://inspicado.com/elements/badge" target="_blank" rel="noopener">Badge</a>・<a href="https://inspicado.com/elements/avatar" target="_blank" rel="noopener">Avatar</a>。<b>取り込む点：</b>1週間のマス表示、連続日数の大きな数字、止まった人だけを目立たせる並べ方。</div>
+<div class="mock">
+<div class="phone"><div class="scr m4">
+<div class="dh"><img class="lg" src="img/logo.png" alt="じゅぎょうログ"><span class="gap"></span><span class="pg">復習のようす</span></div>
+<div class="body">
+<div class="sum4"><b>今週 復習した人 5 / 8</b><span class="pill p-r">止まった 2</span></div>
+<div class="card">
+<div class="rw"><span class="av c">C</span><div class="tx"><b>Cさん</b><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="td"></i></div></div><div class="fl"><b>23</b><small>日連続</small></div></div>
+<div class="rw"><span class="av a">A</span><div class="tx"><b>Aさん</b><div class="dots"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="td"></i></div></div><div class="fl"><b>4</b><small>日連続</small></div></div>
+<div class="rw"><span class="av b">B</span><div class="tx"><b>Bさん</b><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="td"></i></div></div><div class="fl"><b>2</b><small>日連続</small></div></div>
+<div class="rw"><span class="av d">D</span><div class="tx"><b>Dさん</b><div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="td"></i></div></div><div class="fl off"><b>4</b><small>日止まり</small></div></div>
+<div class="rw"><span class="av c" style="background:#7c5cd6">E</span><div class="tx"><b>Eさん</b><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="td"></i></div></div><div class="fl off"><b>5</b><small>日止まり</small></div></div>
+</div>
+<div class="card nudge"><span class="k">Dさんへの声かけ（下書き）</span><div class="msg">Dさん、この前の「〜てしまう」のカード、3枚だけ残ってます。1分でできるのでぜひ！</div><div class="bb"><div class="btn w">今回はやめる</div><div class="btn">確認して送る</div></div></div>
+</div>
+<div class="tabbar"><span><svg><use href="#i-cal"/></svg>カレンダー</span><span class="on"><svg><use href="#i-ppl"/></svg>カルテ</span><span><svg><use href="#i-note"/></svg>ノート</span><span><svg><use href="#i-chart"/></svg>集計</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>生徒が ふくしゅう文庫・復習カードを開いた日を記録する（ここが新しく要る仕組み）</span></div><div><i>2</i><span>生徒一覧を「止まった人が上」に並べ、1週間のマスと連続日数を出す</span></div><div><i>3</i><span>3日以上止まった人には、残っているカードに合わせた短い声かけ文の下書きを用意</span></div><div><i>4</i><span>送るのはユウキが確認してから。長く続いている人には次のレッスンで褒める一言をブリーフ（案1）に入れる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>レッスンとレッスンの間も学びが続き、続く生徒ほど伸びて辞めにくい</li><li>「23日連続」は生徒自身の自慢になり、褒める材料にもなる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>生徒側の利用を数える仕組みが新しく要り、5案で一番手間が大きい</li><li>声かけが多いと催促に感じられる。回数に上限を置く必要がある</li><li>文庫を使っていない生徒にはそもそも効かない</li></ul></div>
+</div>
+<div class="meter">毎日の効き目<div class="bar"><i style="width:68%"></i></div>生徒の満足<div class="bar"><i style="width:84%"></i></div>作りやすさ<div class="bar"><i style="width:55%"></i></div></div>
+<button class="pick" data-pick="じゅぎょうログの新機能は 4 復習の連続記録 で進めて">4 これにする</button>
+</section>
+
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>レッスン後10秒メモ</h3><p class="tag">終わった直後に下からシートが出る。チップを押すか、声でひとこと残すだけ</p></div></div>
+<div class="motif"><b>参考にした型：</b>Jobber（出張サービス業のアプリ）の訪問後メモ。作業が終わるとすぐ「ひとこと残す」が出て、よく使う言葉は押すだけ。出典 <a href="https://inspicado.com/apps/1014146758/jobber" target="_blank" rel="noopener">Jobber（Inspicado）</a>、流れは <a href="https://inspicado.com/flows/adding-a-note" target="_blank" rel="noopener">Adding a note の流れ</a>、部品は <a href="https://inspicado.com/elements/bottom-sheet" target="_blank" rel="noopener">Bottom Sheet</a>・<a href="https://inspicado.com/elements/chip" target="_blank" rel="noopener">Chip</a>。<b>取り込む点：</b>終わった瞬間に出るシート、定型チップ、声のメモ。</div>
+<div class="mock">
+<div class="phone"><div class="scr m5">
+<div class="dh"><img class="lg" src="img/logo.png" alt="じゅぎょうログ"><span class="gap"></span><span class="pg">今日 3レッスン</span></div>
+<div class="body">
+<div class="card done5"><span class="av d">D</span><div class="tx"><b>Dさん レッスン終了</b><span>10:00–10:50 · Geminiメモ 到着待ち</span></div></div>
+</div>
+<div class="dim"></div>
+<div class="sheet">
+<div class="grab"></div>
+<div class="sh">Dさん、どうだった？</div>
+<div class="lbl5">今日のようす（押すだけ）</div>
+<div class="chips"><span class="on">よく話せた</span><span>元気なかった</span><span class="t1">宿題やってきた</span><span>遅刻</span><span>時間足りない</span></div>
+<div class="lbl5">次回やること</div>
+<div class="chips"><span class="t1">続きから</span><span>復習多め</span><span>作品の話</span><span>JLPT対策</span></div>
+<div class="mic"><span class="mb"><svg><use href="#i-mic"/></svg></span><div style="flex:1;min-width:0"><div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>「来週は旅行の話をしたいって」0:06</small></div></div>
+<div class="btn">カルテに残す</div>
+</div>
+<div class="tabbar"><span class="on"><svg><use href="#i-cal"/></svg>カレンダー</span><span><svg><use href="#i-ppl"/></svg>カルテ</span><span><svg><use href="#i-note"/></svg>ノート</span><span><svg><use href="#i-chart"/></svg>集計</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>カレンダー上のレッスンが終了時刻を過ぎると、下からシートが出る（後で、で閉じられる）</span></div><div><i>2</i><span>「今日のようす」「次回やること」をチップで押す。言いたいことがあればマイクで6秒だけ話す（文字に起こしてカルテへ）</span></div><div><i>3</i><span>Geminiメモが来たら一緒に並び、メモにない「ユウキの感触」が残る</span></div><div><i>4</i><span>次回の直前ブリーフ（案1）の材料にもなる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>5案で一番作りやすい。シート1枚とカルテへの書き込みだけ</li><li>Geminiメモが拾えない「元気なかった」「旅行の話をしたい」のような温度感が残る</li><li>メモが届かなかった回の保険にもなる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>生徒から見える変化はない。単体では満足には効きにくい</li><li>レッスンが続く日はシートが邪魔になりうる。「後で」でまとめて押せるようにする</li></ul></div>
+</div>
+<div class="meter">毎日の効き目<div class="bar"><i style="width:80%"></i></div>生徒の満足<div class="bar"><i style="width:62%"></i></div>作りやすさ<div class="bar"><i style="width:93%"></i></div></div>
+<button class="pick" data-pick="じゅぎょうログの新機能は 5 レッスン後10秒メモ で進めて">5 これにする</button>
+</section>
+
+<div class="final" id="final">
+<h2>推し案は1「直前ブリーフ」。次に2「ふりかえりカード」、5は1の材料として一緒に</h2>
+<p>推し案は1「直前ブリーフ」。じゅぎょうログにはもうGeminiメモ・カルテ・宿題が貯まっているのに、それを一番使いたい「レッスン直前の10分」には自分で探しに行く必要がある。Flighty の出発前カードのように、開始までのカウントダウンと要点4行だけを自動で出せば、毎レッスン確実に効く。材料は全部そろっているので、新しく集めるデータがなく作りやすい。</p>
+<p>次の一歩は2「ふりかえりカード」。生徒の満足が一番上がり、口コミの種にもなる。ただし生徒に届くものなので、送る前のユウキ確認は必ず挟む。5「10秒メモ」は小さく作れて1のブリーフの中身を濃くするので、1と一緒に入れるのがおすすめ。3は1・2の後、4は生徒側の仕組みが要るので最後でいい。</p>
+<p>参考集めについて：Inspicado のMCP接続は承認がまだ完了していない（承認ページ https://yukitchy.github.io/booking-trends-board/inspicado-setup/ のボタンを押してもらえば、次回からは画面と操作の流れを直接引ける）。今回は Inspicado の公開ページ（アプリ・流れ・UI部品）から参照した。番号を選んでコピーして、チャットに貼ってやぁん。</p>
+</div>
+<footer>じゅぎょうログ 機能提案5案 ／ 2026-12-15 ／ 名前と数字は仮名・見本。参考は Inspicado の公開ページ（画面画像は規約により転載していない）。本番のじゅぎょうログは未変更</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ">
+<button type="button" data-plan="p1" class="on"><img src="img/thumb-1.jpg" alt=""><span>1ブリーフ</span></button>
+<button type="button" data-plan="p2"><img src="img/thumb-2.jpg" alt=""><span>2ふりかえり</span></button>
+<button type="button" data-plan="p3"><img src="img/thumb-3.jpg" alt=""><span>3テスト</span></button>
+<button type="button" data-plan="p4"><img src="img/thumb-4.jpg" alt=""><span>4連続</span></button>
+<button type="button" data-plan="p5"><img src="img/thumb-5.jpg" alt=""><span>5メモ</span></button>
+</nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
