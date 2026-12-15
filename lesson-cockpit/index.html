@@ -1,7 +1,7 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>じゅぎょうログ｜レッスン管理</title>
-<meta name="description" content="じゅぎょうログ。週カレンダーを入口に、生徒カルテ・レッスン開始・Geminiメモ・成長グラフをまとめたレッスン管理。公開ページは仮名・見本データのみ。">
+<meta name="description" content="じゅぎょうログ。週カレンダーを入口に、生徒カルテ・レッスン開始・Geminiメモ・成長グラフに、直前ブリーフ・まちがい5分テスト・レッスン後10秒メモを足したレッスン管理。公開ページは仮名・見本データのみ。">
 <meta property="og:title" content="じゅぎょうログ">
 <meta property="og:description" content="週カレンダーが入口のレッスン管理。予定をタップすると生徒カルテ、＋でレッスン開始。仮名・見本データ。">
 <meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/lesson-cockpit/og-20261214.jpg">
@@ -255,6 +255,96 @@ textarea.txt{min-height:84px;resize:vertical;line-height:1.6}
 .tip-sheetbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 14px;padding:12px 14px;font-size:14.5px}
 .tip-sheetbtn .ico{width:20px;height:20px;flex:0 0 20px}
 .sheet-prev{display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--line);background:#fff;margin-top:12px}
+/* ===== 直前ブリーフ（次のレッスンの10分前から強調） ===== */
+.brief{background:var(--navy);color:#fff;border-radius:22px;padding:16px 18px;margin-bottom:14px;box-shadow:0 6px 0 #c9d6f5;min-width:0}
+.brief.hot{box-shadow:0 0 0 3px var(--yellow),0 6px 0 #c9d6f5}
+.brief.pop{animation:bpop .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes bpop{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+.bgrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:18px;align-items:start}
+.bgrid>*{min-width:0}
+.bhead{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;font-weight:900;color:#ffe9a0}
+.bhead .lv{display:inline-flex;align-items:center;gap:6px;background:#22377a;border-radius:999px;padding:3px 10px;line-height:1.3}
+.bhead .lv::before{content:"";width:8px;height:8px;border-radius:50%;background:#7c8cc0}
+.brief.hot .bhead .lv::before{background:var(--yellow);box-shadow:0 0 0 3px rgba(255,228,92,.3)}
+.btop{display:flex;align-items:center;gap:12px;min-width:0}
+.btop .avatar{border:3px solid rgba(255,255,255,.22);cursor:pointer}
+.bwho{flex:1 1 auto;min-width:0;background:none;border:0;color:inherit;text-align:left;padding:0}
+.bwho b{display:block;font-size:19px;font-weight:900;line-height:1.3}
+.bwho span{display:block;font-size:12.5px;color:#b9cdf7;font-weight:700;overflow-wrap:anywhere}
+.bcd{flex:0 0 auto;text-align:right}
+.bcd small{display:block;font-size:11.5px;color:#b9cdf7;font-weight:800}
+.bcd b{display:block;font:900 30px/1.05 ui-monospace,SFMono-Regular,monospace;color:var(--yellow);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bcd b.long{font-size:21px;line-height:1.25}
+.bline{position:relative;height:6px;background:#2b3f7a;border-radius:99px;margin:14px 0 6px;overflow:hidden}
+.bline i{position:absolute;left:0;top:0;bottom:0;background:var(--yellow);border-radius:99px;transition:width 1s linear}
+.bline em{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.65)}
+.blb{display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:800;color:#b9cdf7;font-variant-numeric:tabular-nums}
+.bbtns{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:14px}
+.bbtns.one{grid-template-columns:1fr}
+.bbtns .btn{padding:13px 8px;font-size:14px;line-height:1.3}
+.bbtns .btn.dk{background:#22377a;color:#fff;box-shadow:inset 0 0 0 2px #3b54a0}
+.bnext{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:12px;color:#b9cdf7;font-weight:800}
+.bnext button{background:#22377a;border:0;color:#fff;border-radius:999px;padding:4px 11px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.bsec{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 8px;font-size:12px;font-weight:900;color:#ffe9a0;min-width:0}
+.bsec .gp{background:var(--yellow);color:var(--deep);border-radius:999px;padding:3px 10px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brows{background:#fff;color:var(--navy);border-radius:16px;overflow:hidden}
+.brow{display:flex;gap:10px;padding:10px 13px;border-top:1.5px solid #eef2fb;align-items:flex-start;min-width:0}
+.brow:first-child{border-top:0}
+.brow .ix{flex:0 0 26px;height:26px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12.5px;line-height:1;color:var(--deep);margin-top:1px}
+.brow.warn .ix{background:#fee2e2;color:#991b1b}
+.brow.feel .ix{background:#dcfce7;color:#166534}
+.brow .tx{flex:1 1 auto;min-width:0}
+.brow .tx b{display:block;font-size:14.5px;font-weight:900;overflow-wrap:anywhere;line-height:1.45}
+.brow .tx span{display:block;font-size:12.5px;color:var(--mut);font-weight:700;overflow-wrap:anywhere;line-height:1.5}
+/* ===== 10秒メモ ===== */
+.alert .memo-wait{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1.5px dashed var(--line);font-size:12.5px;font-weight:900;color:#8a6d00}
+.alert .memo-wait button{background:var(--yellow);border:0;border-radius:999px;padding:4px 11px;font-weight:900;font-size:12.5px;color:var(--deep)}
+.qchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.qchips button{border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;line-height:1}
+.qchips button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.qmic{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 10px 8px 8px;margin-top:6px;min-width:0}
+.qmic .mb{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--yellow);border:0;display:flex;align-items:center;justify-content:center;color:var(--deep)}
+.qmic .mb .ico{width:24px;height:24px}
+.qmic .mb.rec{background:#dc2626;color:#fff;animation:qpulse 1s ease-in-out infinite}
+@keyframes qpulse{50%{box-shadow:0 0 0 7px rgba(220,38,38,.18)}}
+.qmic input{flex:1 1 auto;min-width:0;border:0;background:transparent;font-size:16px;font-family:inherit;color:var(--navy);outline:0}
+.qhint{font-size:12px;color:var(--mut);font-weight:700;margin-top:5px}
+.qbtns{display:grid;grid-template-columns:1fr 1.7fr;gap:8px;margin-top:16px}
+.qbtns .btn{padding:14px 8px;font-size:15px}
+/* ===== まちがい5分テスト ===== */
+.tbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.tbar .badge{font-size:13px;padding:4px 12px}
+.ttime{font:800 14px ui-monospace,SFMono-Regular,monospace;color:var(--mut);font-variant-numeric:tabular-nums}
+.ttime.over{color:#b91c1c}
+.tprog{height:8px;background:#e6edff;border-radius:99px;overflow:hidden;margin:10px 0 14px}
+.tprog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#38bdf8);border-radius:99px;transition:width .3s}
+.fc{position:relative;height:250px;perspective:1100px;cursor:pointer;outline:0}
+.fc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:2px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:10px;box-shadow:0 6px 0 #eaf0ff}
+.fc:focus-visible .face{border-color:var(--blue)}
+.fc .back{transform:rotateY(180deg);background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 0 #c9d6f5}
+.fc .q,.fc .a{font-weight:900;font-size:22px;line-height:1.55;overflow-wrap:anywhere}
+.fc .q u{text-decoration:none;background:var(--yellow);border-radius:8px;padding:0 10px;margin:0 2px}
+.fc .a em{font-style:normal;color:var(--yellow)}
+.fc small{font-size:12.5px;font-weight:800;color:#8a6d00;line-height:1.5}
+.fc .back small{color:#b9cdf7}
+.fc .tap2{font-size:12px;color:var(--mut);font-weight:800}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ox .btn{padding:15px;font-size:16px;font-weight:900}
+.ox .ng{background:#fee2e2;color:#991b1b}
+.ox .ok{background:#dcfce7;color:#166534}
+.tsrc{font-size:12.5px;color:var(--mut);font-weight:700;margin-top:12px;line-height:1.6}
+.tsrc b{color:var(--deep)}
+.tscore{text-align:center;margin:16px 0 6px}
+.tscore b{display:block;font:900 54px/1 ui-monospace,SFMono-Regular,monospace;color:var(--blue)}
+.tscore span{font-weight:800;color:var(--mut);font-size:13.5px}
+.tlist{list-style:none;padding:0;margin:0}
+.tlist li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid #eef3ff;font-size:14px;font-weight:700}
+.tlist li:first-child{border-top:0}
+.tlist .badge{flex:0 0 auto}
+.tgl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;margin-top:10px;cursor:pointer}
+.tgl input{width:20px;height:20px;accent-color:var(--blue)}
 .tabbar{display:none}
 @media(max-width:860px){
 :root{--gutter:30px}
@@ -297,6 +387,14 @@ th,td{padding:8px 6px}
 .tip-body{padding:0 14px 16px}
 .tl-row{grid-template-columns:70px minmax(0,1fr);gap:8px}
 .tl-row>b{font-size:13px}
+.brief{padding:14px 14px 15px;border-radius:20px;margin:0 0 12px}
+.bgrid{grid-template-columns:minmax(0,1fr);gap:14px}
+.bwho b{font-size:17px}
+.bcd b{font-size:26px}
+.bcd b.long{font-size:17px}
+.ktabs button{font-size:12.5px}
+.fc{height:230px}
+.fc .q,.fc .a{font-size:20px}
 .tabbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:2px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabbar .tab{min-width:0;border:0;background:none;color:#7d8bb0;height:52px;margin:0 3px;border-radius:16px;display:flex;align-items:center;justify-content:center;transition:background .18s,color .18s}
 .tabbar .tab .ico{width:30px;height:30px;transition:transform .18s}
@@ -331,6 +429,7 @@ th,td{padding:8px 6px}
 
 <!-- 01 カレンダー（トップ） -->
 <section class="screen on" id="screen-calendar">
+<div id="brief" aria-live="polite"></div>
 <div class="alert" id="todayAlert"></div>
 <div class="panel calpanel">
 <div class="calbar">
@@ -617,7 +716,10 @@ function renderTodayAlert(){
   const list=BYDATE[TODAY]||[];
   $("todayAlert").innerHTML=`<b>今日 ${NOW.getMonth()+1}/${NOW.getDate()}（${DOWJ[NOW.getDay()]}） ${list.length}レッスン</b>（見本）`+
     (list.length?`<div class="today-list">${list.map(e=>`<button type="button" data-st="${e.st}"><span class="dot" style="background:${STUDENTS[e.st].color}"></span>${hm(e.start)} ${esc(STUDENTS[e.st].name)}</button>`).join("")}</div>`:"");
+  const pend=pendingMemos();
+  if(pend.length)$("todayAlert").insertAdjacentHTML("beforeend",`<div class="memo-wait"><span>10秒メモ待ち</span>${pend.map((e,i)=>`<button type="button" data-qm="${i}">✎ ${hm(e.start)} ${esc(STUDENTS[e.st].name)}</button>`).join("")}</div>`);
   $("todayAlert").querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>openKarte(+b.dataset.st)));
+  $("todayAlert").querySelectorAll("[data-qm]").forEach(b=>b.addEventListener("click",()=>openQuickMemo(pend[+b.dataset.qm])));
 }
 $("calPrev").addEventListener("click",()=>{calMode==="week"?anchor.setDate(anchor.getDate()-7):anchor.setMonth(anchor.getMonth()-1,1);renderCal()});
 $("calNext").addEventListener("click",()=>{calMode==="week"?anchor.setDate(anchor.getDate()+7):anchor.setMonth(anchor.getMonth()+1,1);renderCal()});
@@ -629,7 +731,7 @@ let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(rend
 /* ===== シート ===== */
 let timer=null,sec=0;
 function openPanel(html){const p=$("spanel");p.innerHTML=`<button class="close" type="button" aria-label="閉じる">×</button>`+html;p.scrollTop=0;$("sheet").classList.add("on");document.body.classList.add("lock");p.querySelector(".close").addEventListener("click",closeSheet)}
-function closeSheet(){$("sheet").classList.remove("on");document.body.classList.remove("lock");clearInterval(timer)}
+function closeSheet(){$("sheet").classList.remove("on");document.body.classList.remove("lock");clearInterval(timer);stopRec();testKeys=null}
 $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 
@@ -655,6 +757,8 @@ function karteTab(s,name){
   }
   if(name==="quiz")return quizFor(s).map(q=>`<div class="quiz"><span class="kind">${q.kind}</span><div>${esc(q.q)}</div><div class="ans">${esc(q.a)}</div><div class="tap">タップで答え方を表示</div></div>`).join("")+
     `<div class="btnrow"><button type="button" class="btn sub2" data-act="regen">クイズを量産し直す</button><button type="button" class="btn ghost" data-act="copy">文面をコピー</button></div>`;
+  if(name==="test")return testTab(s);
+  if(name==="memo")return memoTab(s);
   if(name==="board")return `<b>今復習すると効くもの</b><ul style="padding-left:1.2em"><li>${esc(s.mistakes.join("と"))}（最近の間違い）</li><li>宿題: ${esc(s.homework)}</li><li>最近のテーマ: ${esc(s.recent)}</li></ul><b style="display:block;margin-top:8px">単語リスト</b><div class="chips" style="margin-top:4px">${s.words.map(w=>`<span class="chip blue">${esc(w)}</span>`).join("")}</div><p class="count-line">板書ドキュメント連携は本体側でつなぐ（見本）。</p>`;
   return `連絡履歴の連携は未接続。italki・自社とも、送信は文面を確認してから。<b style="display:block;margin-top:8px">聞くと面白い質問</b><ul style="padding-left:1.2em"><li>『${esc(s.works[0])}』のどこが一番好きですか</li><li>目的「${esc(s.goal)}」で、できるようになったら一番嬉しいことは何ですか</li></ul>`;
 }
@@ -663,13 +767,14 @@ function openKarte(i){
   openPanel(`<div class="khead"><div class="avatar" style="background:${s.color}">${esc(s.name[0])}</div><div style="min-width:0"><h3>${esc(s.name)}</h3><p>${esc(s.srcLabel)}予約・${esc(s.level)}・${esc(s.goal)}</p></div></div>
   <div class="chips">${s.works.map(w=>`<span class="chip blue">${esc(w)}</span>`).join("")}</div>
   <div class="kv"><div><small>次回</small><b>${s.next}</b></div><div><small>全期間レッスン</small><b>${s.count}回</b></div><div><small>前回</small><b>${s.last}</b></div><div><small>予約経路</small><b>${esc(s.srcLabel)}</b></div></div>
-  <div class="ktabs"><button type="button" class="on" data-k="hist">履歴</button><button type="button" data-k="quiz">クイズ</button><button type="button" data-k="board">板書</button><button type="button" data-k="contact">連絡</button></div>
+  <div class="ktabs"><button type="button" class="on" data-k="hist">履歴</button><button type="button" data-k="test">テスト</button><button type="button" data-k="memo">メモ</button><button type="button" data-k="quiz">クイズ</button><button type="button" data-k="board">板書</button><button type="button" data-k="contact">連絡</button></div>
   <div class="kbody" id="kbody">${karteTab(s,"hist")}</div>
   <button class="btn wide" type="button" id="kStart">＋ この生徒でレッスン開始</button>`);
   const p=$("spanel");
   const bind=()=>{
     p.querySelectorAll(".quiz").forEach(q=>q.addEventListener("click",()=>q.classList.toggle("show")));
     const r=p.querySelector('[data-act="regen"]');if(r)r.addEventListener("click",()=>{seed++;$("kbody").innerHTML=karteTab(s,"quiz");bind()});
+    bindKarteExtras(p,s);
     const c=p.querySelector('[data-act="copy"]');if(c)c.addEventListener("click",()=>{
       const text=`${s.name} 復習クイズ\n`+quizFor(s).map((q,i)=>`${i+1}. (${q.kind}) ${q.q}`).join("\n")+`\n単語: ${s.words.join("、")}`;
       if(navigator.clipboard)navigator.clipboard.writeText(text).catch(()=>{});toast("クイズの文面をコピーした")});
@@ -700,8 +805,10 @@ function startLesson(i){
   $("addV").addEventListener("click",add);
   $("vocab").addEventListener("keydown",e=>{if(e.key==="Enter")add()});
   $("finish").addEventListener("click",()=>{clearInterval(timer);
-    openPanel(`<div class="khead"><div><h3>おつかれさま</h3><p>${esc(s.name)}・${Math.max(1,Math.round(sec/60))}分・板書 ${items.length}件</p></div></div><div class="kbody" style="margin-top:14px">まとめ・復習カード・次回案内の下書きを作った想定。<br>送信は内容を確認してから。</div><button class="btn wide" type="button" id="saveD">下書きを保存</button>`);
-    $("saveD").addEventListener("click",()=>{closeSheet();toast("下書きを保存した（見本）")})});
+    /* 終わった直後に10秒メモ。今日の予定に合うレッスンがあればそれに付ける */
+    const mins=Math.max(1,Math.round(sec/60)),n=liveNow();
+    const cand=(BYDATE[n.ds]||[]).filter(e=>e.st===i).sort((a,b)=>Math.abs(a.start-(n.m-mins))-Math.abs(b.start-(n.m-mins)))[0];
+    openQuickMemo(cand||{st:i,date:n.ds,start:Math.max(0,n.m-mins),dur:mins},`${mins}分・板書 ${items.length}件`)});
   clearInterval(timer);timer=setInterval(()=>{sec++;const t=$("timer");if(t)t.textContent=pad(Math.floor(sec/60))+":"+pad(sec%60)},1000);
 }
 
@@ -891,7 +998,234 @@ $("tipAdd").addEventListener("click",()=>{
 });
 renderTips();renderMemo();
 
+/* ===== いまの時刻（開きっぱなしでも進む） ===== */
+function liveNow(){const d=new Date();return {ds:iso(d),m:d.getHours()*60+d.getMinutes(),s:d.getHours()*3600+d.getMinutes()*60+d.getSeconds()}}
+const MIC_ICON=`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>`;
+
+/* ===== 案3 まちがい5分テスト =====
+   生徒のメモに出た間違いの種類（STUDENTS.mistakes）から、次回冒頭の5問を組む。
+   q の「＿」が空欄、a の [ ] が答えの部分、w は前回どう言っていたか。記録はこの端末の localStorage。
+   「まだ」は次回もう一度、3回続けて「できた」で卒業。 */
+const BANK={
+"カタカナ読み":[{q:"「コーヒー」はどう読む？",a:"[こーひー]（ー はのばす）",w:"前回は「コヒー」と短く読んでいた"},{q:"「チケット」はどう読む？",a:"[ちけっと]（小さい ッ で一拍止める）",w:"前回は「チケト」と読んでいた"},{q:"「シ」と「ツ」、tsu はどっち？",a:"[ツ]（点を上に並べる）",w:"前回は「シャツ」を「シャシ」と読んでいた"}],
+"ひらがな読み書き":[{q:"「ぬ」と「め」、nu はどっち？",a:"[ぬ]（最後にくるっと丸）",w:"前回は2つを取り違えていた"},{q:"「わ」「れ」「ね」の中で re は？",a:"[れ]",w:"前回は「ね」と読んでいた"},{q:"「き」と「さ」、ki はどっち？",a:"[き]（横線が2本）",w:"前回は「さ」と書いていた"}],
+"動詞の活用":[{q:"昨日、映画を＿（見る・ていねいな過去）",a:"昨日、映画を[見ました]",w:"前回は「見るました」と言っていた"},{q:"日本へ＿たいです（行く）",a:"日本へ[行き]たいです",w:"前回は「行くたい」と言っていた"},{q:"まだ宿題を＿（する・まだ〜ていない）",a:"まだ宿題を[していません]",w:"前回は「まだしません」と言っていた"}],
+"語彙不足で言い換え":[{q:"最後に予想と逆になる展開：最後に＿があった",a:"最後に[どんでん返し]があった",w:"前回は「最後が違うのがあった」と言い換えていた"},{q:"キャラの声を演じる人は？",a:"[声優]",w:"前回は「キャラの声の人」と言い換えていた"},{q:"次の話がすごく楽しみ：続きが＿",a:"続きが[待ち遠しい]",w:"前回は「早く次が見たい」をくり返していた"}],
+"助詞（は/が）":[{q:"（自己紹介で）私＿マリアです",a:"私[は]マリアです",w:"前回は「私がマリアです」と言っていた"},{q:"誰が来ましたか。— 田中さん＿来ました",a:"田中さん[が]来ました",w:"前回は「田中さんは来ました」と言っていた（誰が？の答えは が）"},{q:"私は猫＿好きです",a:"私は猫[が]好きです",w:"前回は「猫を好きです」と言っていた"}],
+"長音・促音":[{q:"「おばさん」と「おばあさん」、grandmother は？",a:"[おばあさん]（あ をのばす）",w:"前回はのばさずに言っていた"},{q:"「きて」と「きって」、stamp は？",a:"[きって]（小さい っ で一拍止める）",w:"前回は「きて」と言っていた"},{q:"「ここ」と「こうこう」、high school は？",a:"[こうこう]",w:"前回は「ここ」に聞こえていた"}],
+"敬語・丁寧さ":[{q:"（上司に）資料を＿か（見る・尊敬）",a:"資料を[ご覧になります]か",w:"前回は「見ますか」と言っていた"},{q:"（自分が）明日、御社に＿（行く・謙譲）",a:"明日、御社に[伺います]",w:"前回は「行きます」と言っていた"},{q:"「わかりました」をていねいに：＿",a:"[承知しました]／[かしこまりました]",w:"前回は会議で「わかった」と言っていた"}],
+"文の組み立て":[{q:"報告の順番：結論 →＿→ 次の予定",a:"結論 → [理由] → 次の予定",w:"前回は経緯から長く話していた"},{q:"電車が止まった＿、遅れます",a:"電車が止まった[ので]、遅れます",w:"前回は2つの文に切っていた"},{q:"この案がいい＿",a:"この案がいい[と思います]",w:"前回は「思います、この案がいい」と順番が逆だった"}],
+"助詞（を/に）":[{q:"電車＿乗って学校へ行きます",a:"電車[に]乗って",w:"前回は「電車を乗って」と言っていた"},{q:"駅で友達＿会います",a:"駅で友達[に]会います",w:"前回は「友達を会います」と言っていた"},{q:"駅で切符＿買います",a:"駅で切符[を]買います",w:"前回は「切符に買います」と言っていた"}],
+"て形":[{q:"ちょっと＿ください（待つ）",a:"ちょっと[待って]ください",w:"前回は「待ちて」と言っていた"},{q:"京都へ＿きました（行く）",a:"京都へ[行って]きました",w:"前回は「行きて」と言っていた（行く は例外）"},{q:"今、本を＿います（読む）",a:"今、本を[読んで]います",w:"前回は「読みて」と言っていた"}],
+"数え方":[{q:"紙が3＿あります",a:"紙が3[枚]あります",w:"前回は「3つ」と言っていた"},{q:"ペンが3本あります。3本の読み方は？",a:"[さんぼん]",w:"前回は「さんほん」と読んでいた"},{q:"猫が1＿います",a:"猫が[1匹（いっぴき）]います",w:"前回は「1つ」と言っていた"}],
+"くだけた言い方":[{q:"「食べてしまった」を友達ことばで：＿",a:"[食べちゃった]",w:"前回は友達との会話でかたいままだった"},{q:"「行かなければならない」を友達ことばで：＿",a:"[行かなきゃ]",w:"前回は「行かなければなりません」と言っていた"},{q:"「本当ですか」を友達に：＿",a:"[マジで？]／[ほんと？]",w:"前回は友達相手に「本当ですか」と言っていた"}],
+"語尾":[{q:"同意を求める：今日、暑い＿",a:"今日、暑い[ね]",w:"前回は「暑いよ」で押しつけ気味だった"},{q:"相手が知らないことを教える：あの店、安い＿",a:"あの店、安い[よ]",w:"前回は「安いね」と言っていた"}],
+"専門語彙":[{q:"アニメの絵の出来のこと：＿がきれい",a:"[作画]がきれい",w:"前回は「絵の動きがきれい」と言い換えていた"},{q:"あとで回収される前ぶれ：＿",a:"[伏線]",w:"前回は「あとでわかるヒント」と言い換えていた"},{q:"カメラの動きや見せ方：＿がうまい",a:"[演出]がうまい",w:"前回は「見せ方」と言っていた"}],
+"聞き取り速度":[{q:"台詞の「しなきゃ」、もとの形は？",a:"[しなければ]",w:"前回は速い台詞で聞き取れなかった"},{q:"台詞の「見てる」、もとの形は？",a:"[見ている]",w:"前回は「見てる」を別の言葉と聞いていた"},{q:"「〜じゃん」はどんな意味？",a:"[〜じゃないか]（でしょ？に近い）",w:"前回は否定だと思っていた"}],
+"文法の使い分け":[{q:"子ども＿、難しい言葉をよく知っている",a:"子ども[にしては]",w:"前回は「子どものわりで」と言っていた"},{q:"準備ができ＿、始めます",a:"準備ができ[次第]、始めます",w:"前回は「できたら次第」と言っていた"},{q:"買った＿、まだ一度も使っていない",a:"買った[ものの]、まだ一度も使っていない",w:"前回は「買ったけども」で止まっていた"}],
+"読解速度":[{q:"「しかし」の前と後ろ、筆者が言いたいのは？",a:"[しかし の後ろ]",w:"前回は前半を結論と読んでいた"},{q:"「つまり」の後ろには何が来る？",a:"[言い換え・まとめ]（そこが要点）",w:"前回は「つまり」の後ろを読み飛ばしていた"}]
+};
+const TEST_KEY="jugyo-mistake-test",TEST_OFF_KEY="jugyo-mistake-test-off";
+const loadJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const fmtQ=q=>esc(q).replace(/＿/g,"<u>？</u>");
+const fmtA=a=>esc(a).replace(/\[(.+?)\]/g,"<em>$1</em>");
+function cardsFor(st){return STUDENTS[st].mistakes.flatMap((m,ci)=>(BANK[m]||[]).map((c,i)=>({...c,id:m+"#"+i,cat:m,ord:i*10+ci})))}
+const testRec=st=>loadJ(TEST_KEY,{})[st]||{};
+const testOn=st=>!loadJ(TEST_OFF_KEY,[]).includes(st);
+function buildDeck(st){
+  const rec=testRec(st),rank=c=>{const r=rec[c.id];return !r?1:r.last==="no"?0:2+r.ok};
+  return cardsFor(st).filter(c=>!(rec[c.id]&&rec[c.id].ok>=3)).sort((a,b)=>rank(a)-rank(b)||a.ord-b.ord).slice(0,5);
+}
+function testStats(st){const rec=testRec(st),all=cardsFor(st),grad=all.filter(c=>rec[c.id]&&rec[c.id].ok>=3).length;
+  return {on:testOn(st),deck:buildDeck(st).length,no:all.filter(c=>rec[c.id]&&rec[c.id].last==="no").length,grad,left:all.length-grad}}
+let testKeys=null;
+document.addEventListener("keydown",e=>{if(!testKeys||e.target.closest("input,textarea"))return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();testKeys.flip()}else if(e.key==="ArrowLeft")testKeys.mark(false);else if(e.key==="ArrowRight")testKeys.mark(true)});
+function openTest(st,deck){
+  const s=STUDENTS[st];deck=deck||buildDeck(st);
+  if(!deck.length){toast(s.name+"のまちがいテストは全部卒業済み");return}
+  let i=0;const res=[],t0=Date.now();
+  const head=sub=>`<div class="khead"><div class="avatar" style="background:${s.color}">${esc(s.name[0])}</div><div style="min-width:0"><h3>まちがい5分テスト</h3><p>${esc(s.name)}・${sub}</p></div></div>`;
+  const draw=()=>{
+    if(i>=deck.length)return done();
+    const c=deck[i];
+    openPanel(head(esc(c.cat))+`<div class="tbar"><span class="badge pending">${i+1} / ${deck.length}</span><span class="ttime" id="tTime"></span></div>
+<div class="tprog"><i style="width:${i/deck.length*100}%"></i></div>
+<div class="fc" id="fc" tabindex="0" role="button" aria-label="カードをめくる"><div class="in">
+<div class="face"><small>前回のまちがい・${esc(c.cat)}</small><div class="q">${fmtQ(c.q)}</div><span class="tap2">押すと答え</span></div>
+<div class="face back"><small>答え</small><div class="a">${fmtA(c.a)}</div><small>${esc(c.w)}</small></div>
+</div></div>
+<div class="ox"><button type="button" class="btn ng" id="tNo">まだ</button><button type="button" class="btn ok" id="tOk">できた</button></div>
+<p class="tsrc"><b>出どころ</b>：メモに出た間違い「${s.mistakes.map(esc).join("」「")}」から${deck.length}問。「まだ」は次回もう一度、3回続けて「できた」で卒業。PCは スペース＝めくる・←まだ・→できた。</p>`);
+    tick();
+    $("fc").addEventListener("click",()=>$("fc").classList.toggle("flip"));
+    $("tNo").addEventListener("click",()=>mark(false));$("tOk").addEventListener("click",()=>mark(true));
+    testKeys={flip:()=>$("fc")&&$("fc").classList.toggle("flip"),mark};
+  };
+  const mark=ok=>{const c=deck[i];if(!c)return;
+    const all=loadJ(TEST_KEY,{}),rec=all[st]=all[st]||{},r=rec[c.id]||{ok:0,seen:0};
+    rec[c.id]={ok:ok?r.ok+1:0,seen:r.seen+1,last:ok?"ok":"no"};localStorage.setItem(TEST_KEY,JSON.stringify(all));
+    res.push({c,ok,grad:ok&&rec[c.id].ok>=3});i++;draw()};
+  const tick=()=>{const el=$("tTime");if(!el)return;const left=300-Math.floor((Date.now()-t0)/1000);
+    el.textContent=left>=0?"残り "+Math.floor(left/60)+":"+pad(left%60):"5分すぎた +"+Math.floor(-left/60)+":"+pad(-left%60);el.classList.toggle("over",left<0)};
+  const done=()=>{clearInterval(timer);testKeys=null;
+    const ok=res.filter(r=>r.ok),ng=res.filter(r=>!r.ok),gr=res.filter(r=>r.grad);
+    openPanel(head("おわり")+`<div class="tscore"><b>${ok.length} / ${res.length}</b><span>できた（${Math.max(1,Math.round((Date.now()-t0)/60000))}分）</span></div>
+<div class="kbody"><ul class="tlist">${res.map(r=>`<li><span class="badge ${r.grad?"next":r.ok?"done":"missing"}">${r.grad?"卒業":r.ok?"できた":"まだ"}</span><span>${fmtA(r.c.a)}</span></li>`).join("")}</ul></div>
+<p class="tsrc">${ng.length?`「まだ」の${ng.length}問は次回の5分テストにもう一度出る。`:"全部できた。"}${gr.length?`卒業 ${gr.length}問はもう出さない。`:""}</p>
+<div class="btnrow">${ng.length?`<button type="button" class="btn sub2" id="tAgain">「まだ」だけもう一度</button>`:""}<button type="button" class="btn" id="tGo">このままレッスン開始</button><button type="button" class="btn ghost" id="tClose">閉じる</button></div>`);
+    if(ng.length)$("tAgain").addEventListener("click",()=>openTest(st,ng.map(r=>r.c)));
+    $("tGo").addEventListener("click",()=>startLesson(st));$("tClose").addEventListener("click",closeSheet);
+    renderBrief(true)};
+  draw();clearInterval(timer);timer=setInterval(tick,1000);
+}
+function testTab(s){
+  const ts=testStats(s.idx),deck=buildDeck(s.idx);
+  return `<b>次回の5問</b><ol style="padding-left:1.3em;margin:4px 0 0">${deck.map(c=>`<li>${fmtQ(c.q).replace(/<u>/g,'<u style="text-decoration:none;background:var(--yellow);border-radius:5px;padding:0 5px">')} <span style="color:var(--mut);font-size:12px">${esc(c.cat)}</span></li>`).join("")||"<li>全部卒業済み</li>"}</ol>
+<p class="count-line">卒業 ${ts.grad}問／残り ${ts.left}問・前回「まだ」${ts.no}問（間違いの種類「${s.mistakes.map(esc).join("」「")}」から）</p>
+<label class="tgl"><input type="checkbox" data-act="toff" ${ts.on?"checked":""}> 直前ブリーフに5分テストを出す（会話中心の生徒は外せる）</label>
+<div class="btnrow"><button type="button" class="btn" data-act="test">5分テストを始める</button><button type="button" class="btn ghost" data-act="treset">記録をリセット</button></div>`;
+}
+
+/* ===== 案5 レッスン後10秒メモ =====
+   レッスンが終わると下からシートが出る。チップを押すか、声でひとこと。記録はこの端末の localStorage。
+   直前ブリーフ（案1）の「前回の感触」と「会話の入口」の材料になる。 */
+const QM_KEY="jugyo-quick-memo";
+const MOOD=["よく話せた","元気なかった","宿題やってきた","宿題まだ","遅刻","時間足りない","質問が多かった"];
+const NEXTDO=["続きから","復習多め","作品の話","JLPT対策","5分テスト","宿題チェック"];
+const loadQM=()=>loadJ(QM_KEY,{});
+const qmId=e=>e.st+"@"+e.date+"@"+e.start;
+const memosFor=st=>Object.values(loadQM()).filter(m=>m.st===st).sort((a,b)=>(b.date+pad(b.start).padStart(4,"0")).localeCompare(a.date+pad(a.start).padStart(4,"0")));
+const lastMemoFor=st=>memosFor(st)[0]||null;
+function pendingMemos(){const n=liveNow(),q=loadQM();return (BYDATE[n.ds]||[]).filter(e=>e.start+e.dur<=n.m&&!q[qmId(e)])}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null;
+function stopRec(){if(rec){try{rec.stop()}catch(e){}rec=null}}
+function openQuickMemo(e,extra){
+  const s=STUDENTS[e.st],cur=loadQM()[qmId(e)]||{mood:[],next:[],voice:""};
+  const chips=(g,list,on)=>`<div class="qchips" data-g="${g}">${list.map(c=>`<button type="button" class="${on.includes(c)?"on":""}" aria-pressed="${on.includes(c)}">${c}</button>`).join("")}</div>`;
+  openPanel(`<div class="khead"><div class="avatar" style="background:${s.color}">${esc(s.name[0])}</div><div style="min-width:0"><h3>${esc(s.name)}、どうだった？</h3><p>${md(e.date)} ${hm(e.start)}–${hm(e.start+e.dur)}${extra?"・"+esc(extra):""}・押すだけで残る</p></div></div>
+<span class="field">今日のようす</span>${chips("mood",MOOD,cur.mood)}
+<span class="field">次回やること</span>${chips("next",NEXTDO,cur.next)}
+<span class="field">ひとこと（声でも文字でも）</span>
+<div class="qmic"><button type="button" class="mb" id="qMic" aria-label="声で残す">${MIC_ICON}</button><input id="qVoice" maxlength="80" placeholder="例：来週は旅行の話をしたいって" value="${esc(cur.voice)}" enterkeyhint="done"></div>
+<p class="qhint" id="qHint">${SR?"マイクを押して話すと文字になる（10秒で自動で止まる）":"この端末では声の入力が使えないので、文字でひとこと"}</p>
+<div class="qbtns"><button type="button" class="btn ghost" id="qLater">後で</button><button type="button" class="btn" id="qSave">カルテに残す</button></div>`);
+  const p=$("spanel");
+  p.querySelectorAll(".qchips button").forEach(b=>b.addEventListener("click",()=>{b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"))}));
+  $("qMic").addEventListener("click",()=>{
+    if(!SR){$("qVoice").focus();return}
+    if(rec){stopRec();return}
+    const r=new SR();r.lang="ja-JP";r.interimResults=true;r.maxAlternatives=1;rec=r;
+    const base=$("qVoice").value?$("qVoice").value+" ":"",btn=$("qMic");btn.classList.add("rec");$("qHint").textContent="聞いてる…もう一度押すと止まる";
+    r.onresult=ev=>{let t="";for(const x of ev.results)t+=x[0].transcript;const v=$("qVoice");if(v)v.value=(base+t).slice(0,80)};
+    r.onend=r.onerror=()=>{btn.classList.remove("rec");const h=$("qHint");if(h)h.textContent="直したいところは文字で直せる";if(rec===r)rec=null};
+    try{r.start();setTimeout(()=>{if(rec===r)stopRec()},10000)}catch(err){btn.classList.remove("rec");rec=null}
+  });
+  $("qVoice").addEventListener("keydown",ev=>{if(ev.key==="Enter")$("qSave").click()});
+  $("qLater").addEventListener("click",()=>{closeSheet();toast("カレンダー上の「10秒メモ待ち」からあとで残せる")});
+  $("qSave").addEventListener("click",()=>{
+    const pick=g=>[...p.querySelectorAll(`[data-g="${g}"] .on`)].map(b=>b.textContent);
+    const q=loadQM();q[qmId(e)]={st:e.st,date:e.date,start:e.start,dur:e.dur,mood:pick("mood"),next:pick("next"),voice:$("qVoice").value.trim(),at:Date.now()};
+    localStorage.setItem(QM_KEY,JSON.stringify(q));
+    closeSheet();toast(s.name+"のカルテに残した");renderTodayAlert();renderBrief(true);
+  });
+}
+function memoTab(s){
+  const ms=memosFor(s.idx);
+  return (ms.length?ms.slice(0,20).map(m=>`<div class="memo-row"><div class="note-date">${md(m.date)}<br>${hm(m.start)}</div><div class="note-main"><b>${m.mood.map(esc).join("・")||"（ようすは未選択）"}</b><span>${m.next.length?"次回："+m.next.map(esc).join("・"):""}${m.voice?(m.next.length?"<br>":"")+"「"+esc(m.voice)+"」":""}</span></div><button type="button" class="del" data-qmedit="${esc(qmId(m))}">直す</button></div>`).join("")
+    :`<p>まだ10秒メモがない。レッスンが終わると下からシートが出る。</p>`)+
+    `<div class="btnrow"><button type="button" class="btn sub2" data-act="qmnew">前回レッスンのメモを残す</button></div><p class="count-line">10秒メモはこの端末に保存。Geminiメモにない「感触」を残す欄。</p>`;
+}
+function bindKarteExtras(p,s){
+  const q=sel=>p.querySelector(sel);
+  if(q('[data-act="test"]'))q('[data-act="test"]').addEventListener("click",()=>openTest(s.idx));
+  if(q('[data-act="toff"]'))q('[data-act="toff"]').addEventListener("change",ev=>{
+    const off=loadJ(TEST_OFF_KEY,[]).filter(x=>x!==s.idx);if(!ev.target.checked)off.push(s.idx);
+    localStorage.setItem(TEST_OFF_KEY,JSON.stringify(off));renderBrief(true);toast(ev.target.checked?"ブリーフに5分テストを出す":"この生徒は5分テストを出さない")});
+  if(q('[data-act="treset"]'))q('[data-act="treset"]').addEventListener("click",()=>{
+    const all=loadJ(TEST_KEY,{});delete all[s.idx];localStorage.setItem(TEST_KEY,JSON.stringify(all));
+    $("kbody").innerHTML=testTab(s);bindKarteExtras(p,s);renderBrief(true);toast("テストの記録をリセットした")});
+  if(q('[data-act="qmnew"]'))q('[data-act="qmnew"]').addEventListener("click",()=>{
+    const e=s.lastE||{st:s.idx,date:TODAY,start:liveNow().m,dur:60};openQuickMemo(e)});
+  p.querySelectorAll("[data-qmedit]").forEach(b=>b.addEventListener("click",()=>{const m=loadQM()[b.dataset.qmedit];if(m)openQuickMemo(m)}));
+}
+
+/* ===== 案1 直前ブリーフ =====
+   カレンダーの一番上に、次のレッスンの「前回の続き・宿題・会話の入口・注意」を1枚で出す。
+   開始10分前から黄色い枠で強調し、カウントダウンが秒で進む。材料はカルテ・Geminiメモ・10秒メモ・5分テスト。 */
+const NOTE_MISSING=new Set(NOTES.filter(n=>n.status==="missing").map(n=>n.name));
+function briefTarget(){
+  const n=liveNow(),today=(BYDATE[n.ds]||[]).filter(e=>e.start+e.dur>n.m);
+  if(today.length)return {e:today[0],rest:today.slice(1),today:true};
+  const fut=EVENTS.find(e=>e.date>n.ds);
+  return fut?{e:fut,rest:[],today:false}:null;
+}
+function briefState(t){
+  const n=liveNow(),e=t.e,st=e.start*60,en=(e.start+e.dur)*60,pre=st-600,span=en-pre;
+  const mark=100*600/span;
+  if(!t.today){const d=new Date(e.date+"T00:00:00");return {label:"次のレッスン",value:md(e.date)+"（"+DOWJ[d.getDay()]+"）",pct:0,mark,phase:"later"}}
+  if(n.s>=st)return {label:"レッスン中・残り",value:Math.ceil((en-n.s)/60)+"分",pct:100*(n.s-pre)/span,mark,phase:"live"};
+  const d=st-n.s;
+  return {label:"開始まで",value:d>=3600?Math.floor(d/3600)+"時間"+pad(Math.floor(d%3600/60))+"分":Math.floor(d/60)+":"+pad(d%60),pct:Math.max(0,100*(n.s-pre)/span),mark,phase:d<=600?"soon":"wait"};
+}
+let briefSig="";
+function renderBrief(force){
+  const box=$("brief"),t=briefTarget();
+  if(!t){box.innerHTML="";briefSig="";return}
+  const S=briefState(t),e=t.e,sig=e.st+"@"+evKey(e)+"@"+S.phase+"@"+t.rest.length;
+  if(!force&&sig===briefSig){
+    const v=box.querySelector("[data-cd]");if(v){v.textContent=S.value;v.classList.toggle("long",S.value.length>5)}
+    const l=box.querySelector("[data-cdl]");if(l)l.textContent=S.label;
+    const b=box.querySelector(".bline i");if(b)b.style.width=Math.min(100,S.pct)+"%";
+    return;
+  }
+  const becameHot=S.phase==="soon"&&briefSig.startsWith(e.st+"@"+evKey(e)+"@wait");
+  briefSig=sig;
+  const s=STUDENTS[e.st],qm=lastMemoFor(e.st),ts=testStats(e.st),hot=S.phase==="soon"||S.phase==="live";
+  const nth=EVENTS.filter(x=>x.st===e.st&&evKey(x)<=evKey(e)).length;
+  const rows=[
+    ["","前回の続き："+s.recent,NOTE_MISSING.has(s.name)?"前回のGeminiメモは未着。カルテの最近のテーマから":"前回 "+s.last+" のメモの「次のステップ」から"],
+    ["","宿題："+s.homework,ts.on&&ts.deck?`冒頭の5分テスト ${ts.deck}問を用意${ts.no?`（前回「まだ」${ts.no}問）`:""}`:"冒頭で出来を確認"],
+    ["","会話の入口：『"+s.works[0]+"』",qm&&qm.voice?`前回のひとこと「${qm.voice}」`:"好きな作品と最近の話題「"+s.recent+"」から"],
+    ["warn","注意："+s.mistakes[0]+" のくせ","直近のメモで続けて出ている"]
+  ];
+  if(qm&&(qm.mood.length||qm.next.length))rows.splice(3,0,["feel","前回の感触："+(qm.mood.join("・")||"—"),(qm.next.length?"次回やること："+qm.next.join("・"):"10秒メモから")+"（"+md(qm.date)+"）"]);
+  const showTest=ts.on&&ts.deck>0;
+  box.className="brief"+(hot?" hot":"")+(becameHot||force==="pop"?" pop":"");
+  box.innerHTML=`<div class="bgrid"><div>
+<div class="bhead"><span class="lv">直前ブリーフ</span><span>${t.today?(hot?"もうすぐ・今のうちに確認":"開始10分前から強調"):"今日のレッスンはおわり"}</span></div>
+<div class="btop"><div class="avatar" style="background:${s.color}" data-bk>${esc(s.name[0])}</div><button type="button" class="bwho" data-bk><b>${esc(s.name)}</b><span>${t.today?"":md(e.date)+" "}${hm(e.start)}–${hm(e.start+e.dur)} · ${esc(e.src)} · ${nth}回目</span></button><div class="bcd"><small data-cdl>${S.label}</small><b data-cd class="${S.value.length>5?"long":""}">${S.value}</b></div></div>
+<div class="bline"><i style="width:${Math.min(100,S.pct)}%"></i><em style="left:${S.mark}%"></em></div>
+<div class="blb"><span>準備 ${hm(e.start-10)}</span><span>開始 ${hm(e.start)}</span><span>終了 ${hm(e.start+e.dur)}</span></div>
+<div class="bbtns${showTest?"":" one"}"><button type="button" class="btn sub2" data-bstart>レッスン開始（板書を開く）</button>${showTest?`<button type="button" class="btn dk" data-btest>冒頭5分テスト</button>`:""}</div>
+${t.rest.length?`<div class="bnext"><span>このあと</span>${t.rest.map(x=>`<button type="button" data-st="${x.st}"><span class="dot" style="background:${STUDENTS[x.st].color}"></span>${hm(x.start)} ${esc(STUDENTS[x.st].name)}</button>`).join("")}</div>`:""}
+</div><div>
+<div class="bsec"><span>今日のポイント</span><span class="gp">${esc(s.goal)}・${esc(s.level)}</span></div>
+<div class="brows">${rows.map((r,i)=>`<div class="brow ${r[0]}"><span class="ix">${r[0]==="warn"?"!":i+1}</span><div class="tx"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></div>`).join("")}</div>
+</div></div>`;
+  box.querySelectorAll("[data-bk]").forEach(b=>b.addEventListener("click",()=>openKarte(e.st)));
+  box.querySelector("[data-bstart]").addEventListener("click",()=>startLesson(e.st));
+  const bt=box.querySelector("[data-btest]");if(bt)bt.addEventListener("click",()=>openTest(e.st));
+  box.querySelectorAll(".bnext [data-st]").forEach(b=>b.addEventListener("click",()=>openKarte(+b.dataset.st)));
+  if(becameHot)toast(s.name+"のブリーフ：開始10分前");
+}
+
+/* ===== 毎秒の見張り（ブリーフの数字・メモ待ち・終わった直後のシート） ===== */
+const QM_AUTO="jugyo-quick-memo-auto";
+let pendSig=null;
+function watch(){
+  renderBrief(false);
+  const pend=pendingMemos(),sig=pend.map(qmId).join();
+  if(sig!==pendSig){pendSig=sig;renderTodayAlert()}
+  if($("sheet").classList.contains("on"))return;
+  const n=liveNow(),shown=loadJ(QM_AUTO,[]);
+  const just=pend.find(e=>n.m-(e.start+e.dur)<=30&&!shown.includes(qmId(e)));
+  if(just){shown.push(qmId(just));localStorage.setItem(QM_AUTO,JSON.stringify(shown.slice(-50)));openQuickMemo(just)}
+}
+
 /* ===== 初期表示（トップは週カレンダー。#students などにも対応） ===== */
 renderTodayAlert();renderDay();renderStudents();
 switchTab(location.hash.replace("#","")||"calendar");
+renderBrief("pop");setInterval(watch,1000);
 </script></body></html>
