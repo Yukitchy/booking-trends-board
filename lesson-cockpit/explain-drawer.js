@@ -40,7 +40,7 @@ const CATS=Object.keys(CAT_TAGS);
 const NOISE=new Set(["と","and","vs","や","／","/"]);
 
 /* 見本（板書・10秒メモから切り出した想定。仮名）。ev は切り出し時点の証拠：t=test は次の5分テスト ok/n、t=memo は10秒メモの一言 */
-const SEED=MINI?[]:[
+const SEED=MINI?(window.JUGYO_EXPLAIN||[]):[
 {id:"s1",st:"Bさん",cat:"助詞（は/が）",text:"[は]はスポットライト、[が]は新しく出てきたもの。",ex:"ピカチュウ[が]出てきた。ピカチュウ[は]電気タイプ。",src:"板書",d:17,ev:{t:"test",ok:3,n:3}},
 {id:"s2",st:"Fさん",cat:"助詞（は/が）",text:"質問の答えは[が]：誰[が]来た？→田中さん[が]来た。",ex:"誰[が]作った？→宮崎監督[が]作った。",src:"板書",d:13,ev:{t:"memo",txt:"わかった顔"}},
 {id:"s3",st:"Jさん",cat:"助詞（は/が）",text:"主語と主題の違い（文法用語で説明）",ex:"",src:"板書",d:30,ev:{t:"test",ok:0,n:3}},
@@ -239,7 +239,7 @@ function render(){
     :`<div class="empty">「${esc(q)}」の説明はまだ引き出しにない。授業で説明したら「＋ 入れる」かレッスン中の「板書から入れる」で残す。</div>`;
   bindCards($("xdList"));
   const n=all(),mine=n.filter(x=>!x.seed).length;
-  $("xdCount").textContent=MINI?`${n.length}件（この端末で入れた説明）`:`${t.length||catOn?L.length+"件ヒット・":""}全${n.length}件（見本${n.length-mine}件は板書と10秒メモから切り出した想定の仮名データ${mine?`、この端末で入れた${mine}件`:""}）`;
+  $("xdCount").textContent=MINI?`${t.length||catOn?L.length+"件ヒット・":""}全${n.length}件（復習ノートの「今日の文法・言い直し」から自動で入れた分${mine?`＋この端末で入れた${mine}件`:""}）`:`${t.length||catOn?L.length+"件ヒット・":""}全${n.length}件（見本${n.length-mine}件は板書と10秒メモから切り出した想定の仮名データ${mine?`、この端末で入れた${mine}件`:""}）`;
 }
 function bindCards(root){
   root.querySelectorAll(".xd-card").forEach(c=>{const id=c.dataset.id,x=all().find(y=>y.id===id);if(!x)return;
