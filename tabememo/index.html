@@ -117,6 +117,61 @@
   .ynrow{display:flex;gap:7px;margin-top:11px}
   .ynrow button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 0;font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;line-height:1}
   .ynrow button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+  /* ===== 玉152 リデザイン＋追加案1・4 ===== */
+  body{background:radial-gradient(900px 420px at 85% -80px,#FBE9D8 0,rgba(251,233,216,0) 60%),var(--bg)}
+  header{max-width:1180px;margin:0 auto}
+  .hero,.card,.card2,.setrow{box-shadow:0 1px 2px rgba(90,60,20,.05),0 10px 28px -18px rgba(90,60,20,.28)}
+  .band{height:128px}
+  .shelf{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:14px 16px 0;padding:14px;box-shadow:0 1px 2px rgba(90,60,20,.05),0 10px 28px -18px rgba(90,60,20,.28)}
+  .shelf h4{font-size:14.5px;display:flex;align-items:baseline;gap:8px}
+  .shelf h4 small{color:var(--mut);font-size:11px;font-weight:700}
+  .shelf .store{margin-top:12px}
+  .shelf .store b{font-size:12.5px}
+  .shelf .store .tot{float:right;color:var(--acc);font-weight:700;font-size:12.5px}
+  .shelfitems{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .shelfitems button{border:1px solid var(--line);background:#FFFDF8;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;line-height:1;cursor:pointer}
+  .shelfitems button small{color:var(--mut);margin-left:6px;font-weight:700}
+  .shelfitems button:hover{border-color:var(--acc);color:var(--acc)}
+  .slotpick{display:flex;gap:6px;margin-top:10px;align-items:center;font-size:11.5px;color:var(--mut);font-weight:700}
+  .slotpick button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;line-height:1;cursor:pointer}
+  .slotpick button.on{background:#111;color:#fff;border-color:#111}
+  .recent{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:14px 16px 0;padding:14px;box-shadow:0 1px 2px rgba(90,60,20,.05),0 10px 28px -18px rgba(90,60,20,.28)}
+  .recent h4{font-size:14.5px}
+  .recent .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+  .recent .strip button{border:none;padding:0;border-radius:11px;overflow:hidden;cursor:pointer;background:var(--line);aspect-ratio:1}
+  .recent .strip img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero .sl{font-size:12.5px;font-weight:700}
+  .slhint{font-size:11.5px;color:var(--acc);font-weight:700;margin-top:7px}
+  @media (min-width:900px){
+    body{padding-bottom:40px}
+    header{padding:20px 28px 4px}
+    header img{height:32px}
+    header .dt{font-size:17px}
+    .tabbar{left:auto;right:28px;top:16px;bottom:auto;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:5px 8px;align-items:center;box-shadow:0 10px 28px -18px rgba(90,60,20,.35)}
+    .tabbar button{flex-direction:row;width:auto;padding:7px 12px;border-radius:999px;font-size:12px;gap:5px}
+    .tabbar button.on{background:#FFF3E8}
+    .tabbar button .ic{font-size:14px}
+    .tabbar .plus{width:38px;height:38px;font-size:20px;margin-top:0}
+    #v-diary.on{display:grid;grid-template-columns:380px 1fr;gap:0 22px;max-width:1180px;margin:0 auto;padding:0 28px;align-items:start}
+    #v-diary .hero{grid-column:1;margin:14px 0 0;padding:20px}
+    #v-diary #watch{grid-column:1}
+    #v-diary .watch{margin:14px 0 0}
+    #v-diary #shelfbox{grid-column:1}
+    #v-diary #recentbox{grid-column:1}
+    #v-diary .shelf,#v-diary .recent{margin:14px 0 0}
+    #v-diary #meals{grid-column:2;grid-row:1/span 6;margin:14px 0 0}
+    #v-diary .addmeal{grid-column:2;width:100%;margin:14px 0 0}
+    header .chip{display:none}
+    .band{height:190px}
+    .band .s,.band .k{font-size:16px}
+    .entry{font-size:13.5px;padding:8px 0}
+    .hero .row b{font-size:22px}
+    #v-cal,#v-set{max-width:880px;margin:0 auto;padding:0 28px}
+    #v-graph{max-width:760px;margin:0 auto;padding:0 28px}
+    #v-graph h3{margin:18px 0 8px}
+    #v-graph .card2{margin:0 0 6px}
+  }
 </style>
 </head>
 <body>
@@ -137,6 +192,8 @@
   </div>
   <div id="watch"></div>
   <div class="card" id="meals"></div>
+  <div id="shelfbox"></div>
+  <div id="recentbox"></div>
   <dialog id="addsheet"></dialog>
   <button class="addmeal" id="addmeal">＋ 食事を記録</button>
 </div>
@@ -156,6 +213,8 @@
   <div class="card2" id="pace"></div>
   <h3>週の振り返りカード</h3>
   <div class="card2 review" id="review"></div>
+  <h3>睡眠と翌日の食欲</h3>
+  <div class="card2" id="sleepcard"></div>
   <h3>体重の推移</h3>
   <div class="card2" id="wlist"></div>
 </div>
@@ -350,6 +409,110 @@ function renderPaceReview(){
   rev.appendChild(yn);
 }
 
+
+// ===== 玉152 追加案1 コンビニ棚メモ／案4 睡眠と翌日の食欲 =====
+let shelfSlot="夜";
+const STORE_RE=/セブン|ファミリーマート|ファミマ|ローソン|ミニストップ|デイリーヤマザキ|オーケー|スーパー|コンビニ|イオン|まいばすけっと|成城石井/;
+function shelves(){
+  const byStore=new Map();
+  for(const d of Object.values(db.days||{})){
+    for(const s of SLOTS){
+      const place=(d.places||{})[s]; if(!place||!STORE_RE.test(place)) continue;
+      const m=byStore.get(place)||new Map();
+      for(const e of ((d.meals||{})[s]||[])){
+        if(!e.n||!(+e.k>0)) continue;
+        const key=e.n+"|"+e.k, c=m.get(key)||{n:e.n,k:+e.k,c:0}; c.c++; m.set(key,c);
+      }
+      if(m.size) byStore.set(place,m);
+    }
+  }
+  return [...byStore.entries()].map(([store,m])=>({store,items:[...m.values()].sort((a,b)=>b.c-a.c||a.k-b.k).slice(0,6)}))
+    .sort((a,b)=>b.items.length-a.items.length).slice(0,3);
+}
+function renderShelf(d){
+  const box=document.getElementById("shelfbox"); if(!box) return; box.innerHTML="";
+  const sh=shelves(); if(!sh.length) return;
+  const el=document.createElement("div"); el.className="shelf";
+  el.innerHTML="<h4>コンビニ棚メモ <small>買う前に見る・タップで記録</small></h4>";
+  const pick=document.createElement("div"); pick.className="slotpick"; pick.innerHTML="<span>入れる欄</span>";
+  ["朝","昼","夜","間食"].forEach(s=>{
+    const b=document.createElement("button"); b.textContent=s; if(s===shelfSlot)b.className="on";
+    b.onclick=()=>{shelfSlot=s;render();}; pick.appendChild(b);
+  });
+  el.appendChild(pick);
+  sh.forEach(({store,items})=>{
+    const tot=items.reduce((a,e)=>a+e.k,0);
+    const st=document.createElement("div"); st.className="store";
+    st.innerHTML="<b></b><span class='tot'>全部で "+fmt(tot)+" kcal</span>";
+    st.querySelector("b").textContent=store+"のいつもの棚";
+    const row=document.createElement("div"); row.className="shelfitems";
+    items.forEach(it=>{
+      const b=document.createElement("button");
+      b.textContent=it.n; const sm=document.createElement("small"); sm.textContent=fmt(it.k); b.appendChild(sm);
+      b.onclick=()=>{ if(addEntry(d.meals[shelfSlot],it.n,it.k)){ save(); render(); } };
+      row.appendChild(b);
+    });
+    st.appendChild(row); el.appendChild(st);
+  });
+  const note=document.createElement("p"); note.className="note"; note.style.padding="10px 0 0";
+  note.textContent="記録の場所から自動で作っています。店名が付いていない分は棚に入りません。";
+  el.appendChild(note); box.appendChild(el);
+}
+function renderRecent(){
+  const box=document.getElementById("recentbox"); if(!box) return; box.innerHTML="";
+  const pics=[];
+  for(const k of Object.keys(db.days||{}).sort().reverse()){
+    const ph=db.days[k].photos||{};
+    for(const s of SLOTS) if(ph[s]&&!String(ph[s]).startsWith("data:")) pics.push([k,s,ph[s]]);
+    if(pics.length>=6) break;
+  }
+  if(!pics.length) return;
+  const el=document.createElement("div"); el.className="recent";
+  el.innerHTML="<h4>最近の食事</h4>";
+  const strip=document.createElement("div"); strip.className="strip";
+  pics.slice(0,6).forEach(([k,s,src])=>{
+    const b=document.createElement("button"); b.title=k+" "+s;
+    const im=document.createElement("img"); im.src=src; im.alt=k+" "+s; im.loading="lazy"; b.appendChild(im);
+    b.onclick=()=>{ cur=new Date(k+"T00:00:00"); openSlots=new Set(); showPicker=false; render(); window.scrollTo(0,0); };
+    strip.appendChild(b);
+  });
+  el.appendChild(strip); box.appendChild(el);
+}
+function sleepPairs(){
+  const keys=Object.keys(db.days||{}).sort(); const pairs=[];
+  for(const k of keys){
+    const sl=db.days[k].sleep; if(sl==null||!(+sl>0)) continue;
+    const nd=new Date(k+"T00:00:00"); nd.setDate(nd.getDate()+1);
+    const nk=dstr(nd), rec=db.days[nk];
+    if(rec&&total(rec)>0) pairs.push({sleep:+sl,next:total(rec),k,nk});
+  }
+  return pairs;
+}
+function renderSleep(){
+  const el=document.getElementById("sleepcard"); if(!el) return;
+  const pairs=sleepPairs();
+  const grp=(label,fn)=>{ const g=pairs.filter(fn); return {label,n:g.length,avg:g.length?g.reduce((a,p)=>a+p.next,0)/g.length:null}; };
+  const gs=[grp("6時間未満の翌日",p=>p.sleep<6),grp("6〜7時間の翌日",p=>p.sleep>=6&&p.sleep<7),grp("7時間以上の翌日",p=>p.sleep>=7)];
+  let html=gs.map(g=>'<div class="pace"><span>'+g.label+(g.n?'（'+g.n+'日）':'')+'</span><b>'+(g.avg!=null?"平均 "+fmt(g.avg)+" kcal":"記録なし")+'</b></div>').join("");
+  const short=gs[0], long=gs[2];
+  if(short.avg!=null&&long.avg!=null&&short.n>=2&&long.n>=2){
+    const diff=Math.round(short.avg-long.avg);
+    html+='<div class="pace"><span>差</span><b>'+(diff>0?"寝不足の翌日が約 "+fmt(diff)+" kcal 多い傾向":"大きな差は見えていません")+'</b></div>';
+  } else {
+    html+='<p class="note" style="padding:8px 0 0">睡眠を記録した日の翌日と並べて比べます。あと数日分たまると差が見えてきます（今は '+pairs.length+' 日分）。</p>';
+  }
+  html+='<p class="note" style="padding:8px 0 0">相関の目安です。食べ過ぎた日を意志のせいにせず、睡眠の材料として見てください。</p>';
+  el.innerHTML=html;
+}
+function sleepHint(d){
+  const old=document.getElementById("slhint"); if(old) old.remove();
+  const y=new Date(cur); y.setDate(y.getDate()-1);
+  const rec=db.days[dstr(y)]; if(!rec||rec.sleep==null||!(+rec.sleep>0)) return;
+  const h=document.createElement("div"); h.className="slhint"; h.id="slhint";
+  h.textContent=+rec.sleep<6?("昨夜は "+rec.sleep+"時間。今日は食べ過ぎやすいかも、目安は少し緩めで大丈夫です"):("昨夜は "+rec.sleep+"時間、よく寝られています");
+  document.querySelector(".hero").appendChild(h);
+}
+
 function render(){
   const d=day(), t=total(d), bn=burnTotal(d), g=db.settings.goal, rest=Math.max(g-t,0);
   document.getElementById("dlabel").textContent=(cur.getMonth()+1)+"月"+cur.getDate()+"日（"+WD[cur.getDay()]+"）";
@@ -425,7 +588,7 @@ function render(){
   const iw=document.createElement("input"); iw.type="number"; iw.inputMode="decimal"; iw.step="0.1"; iw.placeholder="記録"; iw.value=d.weight??"";
   iw.onchange=()=>{ d.weight=iw.value?+iw.value:null; save(); render(); };
   wb.appendChild(iw); card.appendChild(wb);
-  renderWatch(d); renderCal(); renderGraph(); renderPaceReview();
+  renderWatch(d); renderShelf(d); renderRecent(); sleepHint(d); renderCal(); renderGraph(); renderPaceReview(); renderSleep();
 }
 function latestWeight(){ const ks=Object.keys(db.days).sort(); for(let i=ks.length-1;i>=0;i--){ if(db.days[ks[i]].weight) return db.days[ks[i]].weight; } return null; }
 function renderCal(){
