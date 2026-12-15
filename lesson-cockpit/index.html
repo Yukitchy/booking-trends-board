@@ -252,6 +252,9 @@ tr:nth-child(even) td{background:#f8faff}
 .memo-row .del{flex:0 0 auto;border:2px solid var(--line);background:#fff;color:var(--mut);border-radius:999px;font-weight:800;font-size:12px;padding:4px 10px}
 .field{display:block;font-weight:900;font-size:13px;color:var(--deep);margin-top:12px}
 textarea.txt{min-height:84px;resize:vertical;line-height:1.6}
+.tip-sheetbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 14px;padding:12px 14px;font-size:14.5px}
+.tip-sheetbtn .ico{width:20px;height:20px;flex:0 0 20px}
+.sheet-prev{display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--line);background:#fff;margin-top:12px}
 .tabbar{display:none}
 @media(max-width:860px){
 :root{--gutter:30px}
@@ -469,6 +472,8 @@ th,td{padding:8px 6px}
 </nav>
 <div class="sheet" id="sheet"><div class="spanel" id="spanel" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
+<script src="tips-en.js"></script>
+<script src="tip-sheet.js"></script>
 <script>
 /* ===== 共通 ===== */
 const $=id=>document.getElementById(id);
@@ -826,6 +831,7 @@ function tipHTML(t,open){
 <div class="tip-chips"><span class="chip">${esc(t.from)}</span><span class="chip blue">${esc(t.level)}</span></div>
 ${t.q?`<div class="tip-q"><small>聞かれたこと</small>${esc(t.q)}</div>`:""}
 ${t.one?`<div class="tip-one">${t.one}</div>`:""}
+${window.TIPS_EN&&TIPS_EN[t.id]?`<button type="button" class="btn tip-sheetbtn" data-sheet="${t.id}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg> 生徒向け英語1枚を画像で保存</button>`:""}
 ${sec("図で見せる",t.diagram&&`<div class="tl">${t.diagram.map(d=>`<div class="tl-row"><b>${d[0]}<small>${d[1]}</small></b><div class="tl-track">${d[2]}</div></div>`).join("")}</div>`)}
 ${sec("違いの表",t.table&&`<div class="table-wrap tip-table"><table><thead><tr>${t.table.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${t.table.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`)}
 ${sec("こう言うと通じる",t.explain&&`<ul>${t.explain.map(e=>`<li>${e[0]}<span class="en">${e[1]||""}</span></li>`).join("")}</ul>`)}
@@ -845,8 +851,24 @@ function renderTips(){
   $("tipList").innerHTML=rows.map((t,i)=>tipHTML(t,i===0)).join("")||`<div class="empty">「${esc(q)}」のチップスはまだない。授業で出たら「＋ メモ」で残す。</div>`;
   $("tipList").querySelectorAll(".tip-head").forEach(h=>h.addEventListener("click",()=>{const a=h.parentElement;a.classList.toggle("open");h.setAttribute("aria-expanded",a.classList.contains("open"))}));
   $("tipList").querySelectorAll(".quiz").forEach(z=>z.addEventListener("click",()=>z.classList.toggle("show")));
+  $("tipList").querySelectorAll("[data-sheet]").forEach(b=>b.addEventListener("click",()=>openSheetImage(b.dataset.sheet)));
 }
 $("tipQ").addEventListener("input",renderTips);
+/* 生徒向け英語1枚画像（中身は tips-en.js、描画は tip-sheet.js）。宛名なし・事実だけ。
+   見せ方は SHEET_STYLE を差し替えるだけで変わる：phone / print / wide / diagram / worksheet */
+const SHEET_STYLE="phone";
+function openSheetImage(id){
+  const d=TIPS_EN[id];if(!d)return;
+  const cv=TipSheet.render(d,SHEET_STYLE);
+  openPanel(`<div class="khead"><div><h3>生徒向け英語1枚</h3><p>宛名なし・事実だけ。どの生徒にもそのまま渡せる</p></div></div>
+<button class="btn wide" type="button" id="sheetSave">画像を保存</button>
+<img class="sheet-prev" alt="生徒向け英語1枚のプレビュー" src="${cv.toDataURL("image/png")}">`);
+  const fileP=TipSheet.fileOf(cv,id,SHEET_STYLE);let file=null;fileP.then(f=>file=f);
+  $("sheetSave").addEventListener("click",async()=>{
+    const r=await TipSheet.saveFile(file||await fileP);
+    if(r==="downloaded")toast("画像を保存した");else if(r==="shared")toast("共有シートから保存できる");
+  });
+}
 /* 清書待ちメモ（この端末の localStorage） */
 const MEMO_KEY="jugyo-tips-memo";
 const loadMemo=()=>{try{return JSON.parse(localStorage.getItem(MEMO_KEY))||[]}catch(e){return[]}};
