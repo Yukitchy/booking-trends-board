@@ -1,0 +1,493 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ゲッターザウナ 追加機能5案＋今のダメ出し</title>
+<meta name="description" content="ゲッターザウナに足す機能5案（サ活日記カード・サウナ帳スタンプ・ふたりのサ活まとめ・次の1軒おすすめ・決まったらLINEで一発）と、今動いているアプリのダメ出し7つと直し方。">
+<meta property="og:title" content="ゲッターザウナ 追加機能5案＋今のダメ出し">
+<meta property="og:description" content="Letterboxd・Duolingo・AllTrails・Beli・TimeTree の型で、記録・制覇・まとめ・おすすめ・共有の5案。日程調整タブの長さや料金表示のずれなど、今のアプリの直すところも7つ。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/gettersauna-features-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/gettersauna-features-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>湯</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert a{color:#2563eb;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+/* ダメ出し */
+.fixes{display:grid;gap:12px}
+.fx{background:#fff;border:2px solid #dbe6ff;border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start}
+.fx>*:not(.no){grid-column:2;min-width:0}
+.fx .no{grid-row:1/span 6;width:44px;height:44px;border-radius:50%;background:#12275e;color:#ffe45c;font:900 18px/44px ui-monospace,monospace;text-align:center}
+.fx.big .no{background:#b91c1c;color:#fff}
+.fx h3{font-size:17px;font-weight:900;color:#0b2a7a;line-height:1.4}
+.fx h3 .lv{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;background:#eaf0ff;color:#2563eb;white-space:nowrap}
+.fx.big h3 .lv{background:#fde8e8;color:#b91c1c}
+.fx p{font-size:14px}
+.fx .fix{background:#fffbe0;border:1.5px solid #f0e3a8;border-radius:12px;padding:9px 12px;font-size:14px;margin-top:6px}
+.fx .fix b{color:#8a6d00}
+.fx .shot{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.fx .shot img{display:block;max-width:100%;border:1.5px solid #dbe6ff;border-radius:10px;background:#fff}
+.fx .shot .cap{font-size:12px;color:#5b6b93;font-weight:700;max-width:340px}
+.side{display:flex;gap:16px;align-items:flex-start}.side .fix{flex:1;margin-top:8px}
+.longwrap{display:flex;gap:14px;align-items:flex-end}
+.longwrap figure{text-align:center;font-size:11.5px;font-weight:800;color:#5b6b93}
+.longwrap img{width:44px;height:auto}
+.longwrap .one{width:44px;aspect-ratio:390/844;border:1.5px dashed #2563eb;border-radius:8px;background:#eaf0ff}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.motif{margin-top:14px;background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:14px;padding:11px 15px;font-size:13.5px}
+.motif b{color:#0b2a7a}
+.motif a{color:#2563eb;font-weight:700}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+.final a{color:#ffe45c}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+
+/* ───── スマホ画面モック（ゲッターザウナの色：青 #0067e5・生成り #f6ecc8・濃紺 #000f2e・黄 #fed200）1u = 実機390px幅の1px */
+.phone{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:40px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.scr{position:relative;aspect-ratio:390/844;border-radius:31px;overflow:hidden;background:#f6ecc8;container-type:inline-size;--u:calc(100cqw/390);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#000f2e;line-height:1.3;font-size:11px}
+.scr>*{font-size:calc(var(--u)*14)}
+.gh{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*64);background:#0067e5;display:flex;align-items:center;padding:0 calc(var(--u)*16);gap:calc(var(--u)*10);z-index:9}
+.gh .lg{height:calc(var(--u)*34);width:auto;display:block}
+.gh .gap{flex:1}
+.gh .pg{font-size:calc(var(--u)*12);font-weight:800;color:#fff;background:rgba(255,255,255,.18);border-radius:999px;padding:calc(var(--u)*6) calc(var(--u)*11)}
+.body{position:absolute;left:0;right:0;top:calc(var(--u)*64);bottom:calc(var(--u)*72);padding:calc(var(--u)*12) calc(var(--u)*12) 0;overflow:hidden}
+.card{background:#fcfaf2;border-radius:calc(var(--u)*18)}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*72);background:#000f2e;display:flex;align-items:flex-start;padding-top:calc(var(--u)*12);z-index:8}
+.tabbar span{flex:1;text-align:center;font-size:calc(var(--u)*10.5);font-weight:800;color:#9aa3c7}
+.tabbar span.on{color:#fed200}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);line-height:1;padding:calc(var(--u)*5) calc(var(--u)*9);white-space:nowrap}
+.p-y{background:#fed200;color:#000f2e}.p-b{background:#e3ecff;color:#0067e5}.p-n{background:#000f2e;color:#fff}.p-g{background:#ece5cf;color:#515a8a}
+.mut{color:#515a8a}
+.k{font-size:calc(var(--u)*11);font-weight:800;color:#515a8a;letter-spacing:.04em}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:900;font-size:calc(var(--u)*14);line-height:1;height:calc(var(--u)*44);background:#0067e5;color:#fff}
+.btn.y{background:#fed200;color:#000f2e}.btn.w{background:#fff;color:#0067e5;border:calc(var(--u)*2) solid #0067e5}
+.scr .sec{display:flex;justify-content:space-between;align-items:center;margin:calc(var(--u)*12) calc(var(--u)*4) calc(var(--u)*6)}
+.scr .bb{display:grid;grid-template-columns:1fr 1.4fr;gap:calc(var(--u)*8);margin-top:calc(var(--u)*10)}
+.scr .h1{font-size:calc(var(--u)*22);font-weight:900;margin:calc(var(--u)*2) calc(var(--u)*4) calc(var(--u)*8)}
+.st{color:#fed200;letter-spacing:.02em}.st i{font-style:normal;color:#c9c2a6}
+/* 1 サ活日記カード（Letterboxd） */
+.n1 .ent{overflow:hidden;margin-bottom:calc(var(--u)*10)}
+.n1 .ent .ph{height:calc(var(--u)*96);background-size:cover;background-position:center;position:relative}
+.n1 .ent .ph .pill{position:absolute;left:calc(var(--u)*10);top:calc(var(--u)*10)}
+.n1 .ent .in{padding:calc(var(--u)*10) calc(var(--u)*13) calc(var(--u)*11)}
+.n1 .ent .tt{display:flex;justify-content:space-between;align-items:baseline}
+.n1 .ent .tt b{font-weight:900;font-size:calc(var(--u)*16)}
+.n1 .ent .tt span{font:800 calc(var(--u)*11) ui-monospace,monospace;color:#0067e5}
+.n1 .who{display:flex;gap:calc(var(--u)*8);align-items:flex-start;margin-top:calc(var(--u)*7);font-size:calc(var(--u)*12);line-height:1.45}
+.n1 .av{flex:none;width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:calc(var(--u)*11);line-height:1}
+.n1 .av.y{background:#0067e5}.n1 .av.m{background:#e0548a}
+.n1 .who .st{font-size:calc(var(--u)*12)}
+.n1 .ent.sm{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*9)}
+.n1 .ent.sm .th{flex:none;width:calc(var(--u)*54);height:calc(var(--u)*54);border-radius:calc(var(--u)*12);background-size:cover;background-position:center}
+.n1 .ent.sm .tx{flex:1;min-width:0}
+.n1 .ent.sm b{display:block;font-weight:900;font-size:calc(var(--u)*14)}
+.n1 .ent.sm span{display:block;font-size:calc(var(--u)*11);color:#515a8a;font-weight:700}
+.n1 .sheet{position:absolute;left:0;right:0;bottom:calc(var(--u)*72);background:#fff;border-radius:calc(var(--u)*22) calc(var(--u)*22) 0 0;box-shadow:0 calc(var(--u)*-6) calc(var(--u)*20) rgba(0,15,46,.18);padding:calc(var(--u)*10) calc(var(--u)*16) calc(var(--u)*14);z-index:7;animation:n1s 7s ease-in-out infinite}
+.n1 .sheet .gr{width:calc(var(--u)*40);height:calc(var(--u)*5);border-radius:99px;background:#d9d3bd;margin:0 auto calc(var(--u)*8)}
+.n1 .sheet .row3{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:calc(var(--u)*11);font-weight:800;color:#515a8a;margin:calc(var(--u)*6) 0}
+.n1 .sheet .row3 b{display:block;font-size:calc(var(--u)*20);color:#0067e5}
+.n1 .sheet .big{font-size:calc(var(--u)*28);text-align:center;color:#fed200;letter-spacing:.06em;line-height:1.2}
+@keyframes n1s{0%,30%{transform:translateY(100%)}42%,86%{transform:none}100%{transform:translateY(100%)}}
+/* 2 サウナ帳（Duolingo の月バッジ） */
+.n2 .hdr{display:flex;align-items:center;gap:calc(var(--u)*12);padding:calc(var(--u)*12) calc(var(--u)*14);background:#000f2e;color:#fff;border-radius:calc(var(--u)*18)}
+.n2 .hdr b{font:900 calc(var(--u)*34)/1 ui-monospace,monospace;color:#fed200}
+.n2 .hdr span{font-size:calc(var(--u)*12);font-weight:700;line-height:1.45}
+.n2 .bd{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*8) calc(var(--u)*6);margin-top:calc(var(--u)*12)}
+.n2 .bd div{text-align:center;font-size:calc(var(--u)*10.5);font-weight:800;line-height:1.25}
+.n2 .bd i{display:block;width:calc(var(--u)*58);height:calc(var(--u)*58);margin:0 auto calc(var(--u)*4);border-radius:50%;background-size:cover;background-position:center;border:calc(var(--u)*4) solid #0067e5;box-shadow:0 calc(var(--u)*3) 0 #003f8f}
+.n2 .bd .no i{filter:grayscale(1) brightness(1.25) contrast(.55);border-color:#d9d3bd;box-shadow:0 calc(var(--u)*3) 0 #c4bda4}
+.n2 .bd .no{color:#9a9478}
+.n2 .bd .new i{animation:n2p 4s ease-in-out infinite}
+@keyframes n2p{0%,35%{filter:grayscale(1) brightness(1.25) contrast(.55);border-color:#d9d3bd;transform:scale(1)}50%{transform:scale(1.12)}60%,100%{filter:none;border-color:#fed200;transform:scale(1)}}
+/* 3 ふたりのサ活まとめ（AllTrails の記録） */
+.n3 .hero{background:#0067e5;color:#fff;border-radius:calc(var(--u)*20);padding:calc(var(--u)*14) calc(var(--u)*16);text-align:center}
+.n3 .hero small{display:block;font-size:calc(var(--u)*11.5);font-weight:800;color:#cfe0ff}
+.n3 .hero b{display:block;font:900 calc(var(--u)*64)/1.05 ui-monospace,monospace;color:#fed200}
+.n3 .hero span{font-size:calc(var(--u)*12.5);font-weight:800}
+.n3 .tl{display:flex;gap:calc(var(--u)*4);align-items:flex-end;height:calc(var(--u)*54);margin:calc(var(--u)*10) calc(var(--u)*4) 0}
+.n3 .tl div{flex:1;text-align:center;font-size:calc(var(--u)*9.5);font-weight:800;color:#515a8a}
+.n3 .tl i{display:block;background:#0067e5;border-radius:calc(var(--u)*4) calc(var(--u)*4) 0 0;margin-bottom:calc(var(--u)*3)}
+.n3 .tl .z i{background:#ddd5b8}
+.n3 .gr2{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8);margin-top:calc(var(--u)*10)}
+.n3 .gr2 .card{padding:calc(var(--u)*10) calc(var(--u)*12)}
+.n3 .gr2 .card b{display:block;font-weight:900;font-size:calc(var(--u)*17);line-height:1.2;margin-top:calc(var(--u)*3)}
+.n3 .gr2 .card span{display:block;font-size:calc(var(--u)*10.5);color:#515a8a;font-weight:700;margin-top:calc(var(--u)*2)}
+/* 4 次の1軒おすすめ（Beli） */
+.n4 .likes{padding:calc(var(--u)*10) calc(var(--u)*12)}
+.n4 .likes .ln{display:flex;gap:calc(var(--u)*6);align-items:center;flex-wrap:wrap;margin-top:calc(var(--u)*5)}
+.n4 .likes .ln b{font-size:calc(var(--u)*11.5);font-weight:900;width:calc(var(--u)*56)}
+.n4 .rk{display:flex;gap:calc(var(--u)*10);align-items:center;padding:calc(var(--u)*9);margin-top:calc(var(--u)*8)}
+.n4 .rk .th{flex:none;width:calc(var(--u)*58);height:calc(var(--u)*58);border-radius:calc(var(--u)*12);background-size:cover;background-position:center}
+.n4 .rk .tx{flex:1;min-width:0}
+.n4 .rk .tx b{display:block;font-weight:900;font-size:calc(var(--u)*14)}
+.n4 .rk .tx span{display:block;font-size:calc(var(--u)*10.5);color:#515a8a;font-weight:700;line-height:1.45}
+.n4 .rk .sc{flex:none;width:calc(var(--u)*46);height:calc(var(--u)*46);border-radius:50%;display:grid;place-items:center;font:900 calc(var(--u)*16) ui-monospace,monospace;background:#0067e5;color:#fff}
+.n4 .rk.top{box-shadow:0 0 0 calc(var(--u)*3) #fed200}
+.n4 .rk.top .sc{background:#fed200;color:#000f2e;animation:n4p 2.4s infinite}
+@keyframes n4p{50%{box-shadow:0 0 0 calc(var(--u)*6) #fed20055}}
+/* 5 決まったらLINEで一発（TimeTree） */
+.n5 .dec{background:#000f2e;color:#fff;border-radius:calc(var(--u)*18);padding:calc(var(--u)*12) calc(var(--u)*14)}
+.n5 .dec small{display:block;font-size:calc(var(--u)*11);font-weight:800;color:#fed200}
+.n5 .dec b{display:block;font-size:calc(var(--u)*19);font-weight:900;margin-top:calc(var(--u)*2)}
+.n5 .dec span{display:block;font-size:calc(var(--u)*12);color:#cfd6f0;font-weight:700}
+.n5 .tabs{display:flex;gap:calc(var(--u)*6);margin:calc(var(--u)*12) 0 calc(var(--u)*8)}
+.n5 .tabs .pill{font-size:calc(var(--u)*11.5);padding:calc(var(--u)*7) calc(var(--u)*11)}
+.n5 .line{background:#8cabd8;border-radius:calc(var(--u)*16);padding:calc(var(--u)*12)}
+.n5 .bub{background:#fff;border-radius:calc(var(--u)*16);padding:calc(var(--u)*10) calc(var(--u)*12);font-size:calc(var(--u)*12);line-height:1.55;position:relative}
+.n5 .bub .mp{display:flex;align-items:center;gap:calc(var(--u)*8);margin-top:calc(var(--u)*7);background:#f6ecc8;border-radius:calc(var(--u)*10);padding:calc(var(--u)*6)}
+.n5 .bub .mp i{flex:none;width:calc(var(--u)*38);height:calc(var(--u)*38);border-radius:calc(var(--u)*8);background-size:cover;background-position:center}
+.n5 .bub .mp span{font-size:calc(var(--u)*10.5);font-weight:800;color:#515a8a;line-height:1.35}
+.n5 .bb .btn.ln{background:#06c755;color:#fff}
+.n5 .cp{animation:n5c 6s infinite}
+@keyframes n5c{0%,55%{background:#fff;color:#0067e5}65%,100%{background:#0067e5;color:#fff}}
+@media (prefers-reduced-motion:reduce){.scr *{animation:none!important}.n1 .sheet{transform:none}}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .fx{grid-template-columns:36px minmax(0,1fr);padding:14px 12px;gap:4px 10px}
+ .fx .no{width:36px;height:36px;font-size:15px;line-height:36px}
+ .fx h3{font-size:16px}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 12%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+</style></head><body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#fixes">今のダメ出し7つ</a>
+<a href="#p1">1 サ活日記カード</a>
+<a href="#p2">2 サウナ帳スタンプ</a>
+<a href="#p3">3 ふたりのサ活まとめ</a>
+<a href="#p4">4 次の1軒おすすめ</a>
+<a href="#p5">5 決まったらLINEで一発</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/mina-gettersauna-01/app/" target="_blank" rel="noopener">今のゲッターザウナ ↗</a>
+</aside>
+<main><div class="col">
+<h1 id="top" style="scroll-margin-top:34px">ゲッターザウナ<span class="hl">追加機能</span>5案</h1>
+<p class="lead">今のゲッターザウナは「探す（店舗一覧・マップ・お気に入り）」と「決める（日程調整）」が揃っている。手薄なのは<b>行ったあと</b>。記録・制覇・まとめ・次のおすすめ・決まったあとの共有を、それぞれ別の成功アプリの型で埋める5案。その前に、<b>今動いているもののダメ出し7つ</b>と直し方を置いた。</p>
+<div class="alert"><b>前提。</b>本番のゲッターザウナは今回変えていない。ダメ出しは公開中のアプリ（リポジトリ最新 bfc9a05 と同じ中身）をスマホ幅390pxで全タブ開いて確かめたもの。参考は Inspicado の公開ページで、規約により画面画像は貼らず、各案に出典リンクと「どこを取り込むか」だけを書いた（参考画面は全件こちらで開いて中身を見た）。モックの施設写真はアプリに入っている公式写真、行った記録はアプリの初期データ（12/07 王様大井・11/09 松本湯・10/12 スパジャポ・09/10 黄金湯）。<b>モックの星・ひとこと・時間帯・相性の点・センターの決定日は見本</b>で、2人が書いたものではない。温度・料金・住所は施設データ（公式で確認済みの値）。</div>
+
+<h2 id="fixes"><span class="bk">＼</span> 今のダメ出し7つ <span class="bk">／</span></h2>
+<p class="sub">使う人への影響が大きい順。赤い番号は「今すぐ直したい」、紺は「次に手を入れる時に一緒に」。</p>
+<div class="fixes">
+<div class="fx big"><div class="no">1</div>
+<h3>日程調整タブが長すぎる（スマホ約5画面分以上）<span class="lv">今すぐ</span></h3>
+<p>下の「行った記録」4件それぞれに、感想フォーム（名前・星5つ・行った日ボタン4つ・日付・時間帯ボタン5つ・入力欄）が<b>開いたまま</b>並ぶ。タブ全体が約4,460px。記録が増えるほど伸び、候補日と投票にたどり着く前に疲れる。「決める場所」と「振り返る場所」が1つのタブに同居しているのが根っこ。</p>
+<div class="shot"><img src="img/now-plan-strip.jpg" alt="今の日程調整タブをスマホ1画面ずつに切って横に並べた図。6画面分ある" style="width:100%;max-width:960px"><span class="cap">今の日程調整タブを、スマホ1画面ずつ切って横に並べたもの（左から順に下へ続く）。3画面目から先はずっと感想フォーム。</span></div>
+<div class="fix"><b>直し方：</b>行った記録は日程調整から外し、カレンダー（または案1の日記）へ移す。感想フォームは常に閉じておき、「感想を書く」を押した時だけ下からシート1枚で出す。</div>
+</div>
+<div class="fx big"><div class="no">2</div>
+<h3>料金の見出しがずれて、コースの名前が消えている<span class="lv">今すぐ</span></h3>
+<p>例：サウナ&amp;カプセルホテル北欧。データは「3時間コース／早朝3時間／ナイト」の3コース×平日・休前日なのに、詳細では3枚とも「休前日・土日祝」と出て、2,200円・1,800円・3,900円の違いが分からない。「早朝3時間 平日¥1,600」「ナイト 平日¥3,600」は小さい注記の中に埋もれ、注記は「12:00〜21:50入館）」と括弧の途中から始まる。料金文を「／」だけで区切っているのが原因。</p>
+<div class="shot"><img src="img/now-price.jpg" alt="北欧の料金カード。3枚とも休前日・土日祝と表示されている" style="width:340px"></div>
+<div class="fix"><b>直し方：</b>料金をデータ側で「コース名・平日・休日・入館時間」の組に分けて持ち（saunas.json に price_rows を足す）、表示はコースごとに1行（コース名｜平日｜休日）。15施設とも同じ形で見直す。</div>
+</div>
+<div class="fx"><div class="no">3</div>
+<h3>下の真ん中の黄色い「日程調整」が、どのタブにいても一番目立つ<span class="lv">次に一緒に</span></h3>
+<p>店舗一覧を見ていても、真ん中の大きな黄色い丸と黄色い文字が「今ここ」に見える。本当の現在地（白文字＋小さな下線）は負けている。さらに上の帯の「日程調整を開く」も同じ行き先で、入口が2つある。</p>
+<div class="shot"><img src="img/now-nav.jpg" alt="店舗一覧タブなのに真ん中の日程調整が黄色く目立つ下のメニュー" style="width:340px"></div>
+<div class="fix"><b>直し方：</b>真ん中の丸は形だけ残し、黄色は「日程調整を開いている時」だけにする。上の帯は次の予定が決まったら「12/20 14:00 鶯谷」の表示に変わり、未定の時だけボタンにする。</div>
+</div>
+<div class="fx"><div class="no">4</div>
+<h3>候補サウナの表が「–」だらけの15行</h3>
+<p>まだ誰も○△×を付けていない15施設が全部並び、ボタンは全部「–」。どこから押せばいいか分からない。列見出しの「めしあぴ」は2行に折れている。</p>
+<div class="shot"><img src="img/now-votes.jpg" alt="候補サウナの表。全部の行が – のまま" style="width:340px"></div>
+<div class="fix"><b>直し方：</b>表に出すのは「どちらかが行きたいを付けた施設」と「お気に入り」だけ。残りは一番下の「ほかの施設を足す」で開く。列見出しはアイコン2つ（ユ／め）にして折り返しをなくす。</div>
+</div>
+<div class="fx"><div class="no">5</div>
+<h3>右下のフィルタボタンがカードのボタンに重なる</h3>
+<p>店舗一覧で、黄色い丸のフィルタがカード下の「✓行った登録」や料金カードの3枚目の上にかぶる。スクロールの位置によっては押し間違える。</p>
+<div class="fix"><b>直し方：</b>「店舗一覧」見出しの横に「絞り込む」チップを置き、浮かぶボタンはやめる（または一覧の下にボタンの高さ分の余白を足す）。</div>
+</div>
+<div class="fx"><div class="no">6</div>
+<h3>営業時間が長い文のまま特大の太字で5行</h3>
+<p>北欧の営業時間は「24時間（10:00〜12:00と4:00〜5:00は清掃で…）／12:00〜21:59は完全予約制…」の全文が約30pxの太字で出る。下の時間バーは良いのに、文が強すぎて読む気がなくなる。</p>
+<div class="fix"><b>直し方：</b>大きく出すのは「24時間」など一言だけ。清掃・予約制の時間は時間バーの上に色の帯で示し、文章は小さい字の注記へ。</div>
+</div>
+<div class="fx"><div class="no">7</div>
+<h3>空の星「☆☆☆☆☆」が記録ごとに2人分並ぶ</h3>
+<p>行った記録の見出しに「ユウキ ☆☆☆☆☆ めしあぴ ☆☆☆☆☆」が並び、まだ書いていないのに評価があるように見える。</p>
+<div class="fix"><b>直し方：</b>未入力は「まだ」の小さなチップ1つにして、書いた人の星だけ出す（案1のモックの形）。</div>
+</div>
+</div>
+<p class="sub" style="margin-top:10px">確認できなかったこと：マップタブの地図は、こちらの確認環境では地図の画像が外から読めず白いままだった。本物の端末で地図が出るかは未確認（ピンの数・絞り込みボタンは表示を確認）。</p>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">ふたりの楽しさ＝ユウキとめしあぴが開きたくなるか。使う頻度＝サ活のたびに必ず触るか。作りやすさ＝今あるデータ（施設15件・行った記録・○△×・お気に入り・招待コードの同期）で作れるか。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:22%"><col style="width:38%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"></colgroup>
+<tr><th>案</th><th>何ができるようになるか（参考アプリ）</th><th>ふたりの楽しさ</th><th>使う頻度</th><th>作りやすさ</th><th>総合</th></tr>
+<tr><td>1 サ活日記カード<span class=rec>推し</span></td><td>行ったサ活が写真つきの1枚になり、2人の星とひとことが並ぶ。書くのは下から出るシート1枚（Letterboxd の「観た」記録）</td><td>90</td><td>88</td><td>84</td><td><b>87</b></td></tr>
+<tr><td>2 サウナ帳スタンプ</td><td>15施設が丸いスタンプで並び、行った所だけ色がつく。新しく行くとその場で色がつく（Duolingo の月のバッジ）</td><td>88</td><td>70</td><td>86</td><td><b>81</b></td></tr>
+<tr><td>3 ふたりのサ活まとめ</td><td>月・年ごとの回数、行った施設、一番よかった所、一番冷たかった水風呂（AllTrails の記録）</td><td>84</td><td>55</td><td>80</td><td><b>73</b></td></tr>
+<tr><td>4 次の1軒おすすめ</td><td>2人の好み（熱さ・水風呂・外気浴）を最初に聞き、まだ行っていない施設を相性順に出す（Beli の好み設定）</td><td>76</td><td>72</td><td>70</td><td><b>73</b></td></tr>
+<tr><td>5 決まったらLINEで一発</td><td>次回サ活が決まったら、日時・施設・住所・料金・地図の入ったLINE文とカレンダー予定をすぐ作る（TimeTree の招待）</td><td>70</td><td>84</td><td>90</td><td><b>80</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア">
+<div class="sb"><span>1 サ活日記カード</span><span class="tr"><i style="width:87%"></i></span><span class="v">87</span></div><div class="sb"><span>2 サウナ帳</span><span class="tr"><i style="width:81%"></i></span><span class="v">81</span></div><div class="sb"><span>5 LINEで一発</span><span class="tr"><i style="width:80%"></i></span><span class="v">80</span></div><div class="sb"><span>3 サ活まとめ</span><span class="tr"><i style="width:73%"></i></span><span class="v">73</span></div><div class="sb"><span>4 次の1軒</span><span class="tr"><i style="width:73%"></i></span><span class="v">73</span></div>
+</div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>サ活日記カード<span class="rec">推し</span></h3><p class="tag">行ったサ活が写真つきの1枚になる。書くのは下から出るシート1枚だけ</p></div></div>
+<div class="motif"><b>参考にした型：</b>Letterboxd の「観た」記録。作品ページから出るシート1枚に、観た・好き・星・レビューがまとまり、Done で閉じる。書いた記録は1件ずつのページになる。出典 <a href="https://inspicado.com/journey/ec84d734-3511-40aa-b815-12253cc888b1/c1c66ef2-d12e-4938-8a78-a7e3f7af3d65" target="_blank" rel="noopener">Marking a film as watched の流れ</a>・<a href="https://inspicado.com/journey/ec84d734-3511-40aa-b815-12253cc888b1/ac0cad83-fe75-41a2-872b-a68c711df872" target="_blank" rel="noopener">Review detail の流れ</a>（<a href="https://inspicado.com/apps/1054271011/letterboxd" target="_blank" rel="noopener">Letterboxd（Inspicado）</a>）。<b>取り込む点：</b>入力は1枚のシートに集めて普段は隠す、星は大きく1列、記録は写真が主役のカード。</div>
+<div class="mock">
+<div class="phone"><div class="scr n1">
+<div class="gh"><img class="lg" src="img/logo.png" alt="ゲッターザウナ"><span class="gap"></span><span class="pg">サ活日記</span></div>
+<div class="body">
+<div class="card ent"><div class="ph" style="background-image:url(img/s-oimachi.jpg)"><span class="pill p-y">12/07 · 夕方</span></div>
+<div class="in"><div class="tt"><b>おふろの王様 大井町店</b><span>98℃ / 15℃</span></div>
+<div class="who"><span class="av y">ユ</span><div><span class="st">★★★★<i>★</i></span><br>炎の間のロウリュ、映像がすごかった</div></div>
+<div class="who"><span class="av m">め</span><div><span class="pill p-g">まだ書いてない</span></div></div></div></div>
+<div class="card ent sm"><span class="th" style="background-image:url(img/s-matsumoto.jpg)"></span><div class="tx"><b>松本湯</b><span>11/09 · 2人とも書いた</span></div></div>
+<div class="card ent sm"><span class="th" style="background-image:url(img/s-spajapo.jpg)"></span><div class="tx"><b>スパジアムジャポン</b><span>10/12 · 水風呂 12℃</span></div></div>
+</div>
+<div class="sheet"><div class="gr"></div><div class="k" style="text-align:center">めしあぴ · 王様大井 12/07</div><div class="big">★★★★★</div><div class="row3"><span><b>3</b>セット</span><span><b>夕方</b>時間帯</span><span><b>◎</b>また行く</span></div><div class="btn y">ひとこと書いて閉じる</div></div>
+<div class="tabbar"><span>お気に入り</span><span>マップ</span><span>日程調整</span><span class="on">日記</span><span>店舗一覧</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>店舗一覧の「✓行った登録」か、次回サ活の翌日に出る「行った？」で記録が1件できる（日付と時間帯はそこで決まる）</span></div><div><i>2</i><span>日記タブ（今のカレンダーの中、または新タブ）に、施設写真が主役のカードで新しい順に並ぶ</span></div><div><i>3</i><span>「感想を書く」で下からシート1枚：星・セット数・また行くか・ひとこと。閉じたらカードに2人分並ぶ</span></div><div><i>4</i><span>相手がまだなら「まだ書いてない」が出るだけ。招待コードの同期でお互いの分がそろう</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>ダメ出し1・7がそのまま直る。日程調整は「決める」だけの短いタブに戻る</li><li>今ある記録データと同期の仕組みに乗るだけで作れる</li><li>カードが2・3・4案の材料（行った施設・星・水風呂の温度）になる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>下の5つのタブのどこに置くか決める必要がある（カレンダーの中に入れるのが一番動きが少ない）</li><li>自分で撮った写真を載せる形にすると保存場所が要る。最初は施設写真だけで始める</li></ul></div>
+</div>
+<div class="meter">ふたりの楽しさ<div class="bar"><i style="width:90%"></i></div>使う頻度<div class="bar"><i style="width:88%"></i></div>作りやすさ<div class="bar"><i style="width:84%"></i></div></div>
+<button class="pick" data-pick="ゲッターザウナの追加機能は 1 サ活日記カード で進めて">1 これにする</button>
+</section>
+
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>サウナ帳スタンプ</h3><p class="tag">15施設が丸いスタンプで並び、行った所だけ色がつく</p></div></div>
+<div class="motif"><b>参考にした型：</b>Duolingo の月のバッジ。取った月はカラー、まだの月はグレーで、年ごとに並ぶ。出典 <a href="https://inspicado.com/journey/688f6e68-12be-4b63-80b7-8377c8482911/e3cdfe45-0f2c-4164-b063-73ac9e829263" target="_blank" rel="noopener">Monthly badges の流れ</a>（Duolingo）、ほかの例は <a href="https://inspicado.com/flows/achievements" target="_blank" rel="noopener">Achievements の流れ一覧</a>。<b>取り込む点：</b>丸いスタンプを格子に並べる、まだの所もグレーで見せて「埋めたくなる」、取った瞬間に色がつく。</div>
+<div class="mock">
+<div class="phone"><div class="scr n2">
+<div class="gh"><img class="lg" src="img/logo.png" alt="ゲッターザウナ"><span class="gap"></span><span class="pg">サウナ帳</span></div>
+<div class="body">
+<div class="hdr"><b>5/15</b><span>ふたりで行った施設<br>制覇まであと10</span></div>
+<div class="bd">
+<div><i style="background-image:url(img/s-kogane.jpg)"></i>黄金湯</div>
+<div><i style="background-image:url(img/s-spajapo.jpg)"></i>スパジャポ</div>
+<div><i style="background-image:url(img/s-matsumoto.jpg)"></i>松本湯</div>
+<div><i style="background-image:url(img/s-oimachi.jpg)"></i>王様大井</div>
+<div class="new"><i style="background-image:url(img/s-center.jpg)"></i>センター</div>
+<div class="no"><i style="background-image:url(img/s-edoyu.jpg)"></i>江戸遊</div>
+<div class="no"><i style="background-image:url(img/s-hokuo.jpg)"></i>北欧</div>
+<div class="no"><i style="background-image:url(img/s-karumaru.jpg)"></i>かるまる</div>
+<div class="no"><i style="background-image:url(img/s-kairyo.jpg)"></i>改良湯</div>
+<div class="no"><i style="background-image:url(img/s-saunas.jpg)"></i>SAUNAS</div>
+<div class="no"><i style="background-image:url(img/s-bunka.jpg)"></i>文化浴泉</div>
+<div class="no"><i style="background-image:url(img/s-rooftop.jpg)"></i>ROOFTOP</div>
+<div class="no"><i style="background-image:url(img/s-marushin.jpg)"></i>マルシン</div>
+<div class="no"><i style="background-image:url(img/s-skyspa.jpg)"></i>スカイスパ</div>
+<div class="no"><i style="background-image:url(img/s-ofuronokuni.jpg)"></i>おふろの国</div>
+</div>
+<div class="btn w" style="margin-top:calc(var(--u)*14)">エリア別に見る</div>
+</div>
+<div class="tabbar"><span class="on">お気に入り</span><span>マップ</span><span>日程調整</span><span>カレンダー</span><span>店舗一覧</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>お気に入りタブの一番上（または設定の横）に「サウナ帳 4/15」を置く。押すとスタンプの格子</span></div><div><i>2</i><span>行った記録がある施設はカラー、まだはグレー。押すとその施設のカードへ飛ぶ</span></div><div><i>3</i><span>新しく行った記録をつけると、次に開いた時にそのスタンプだけ色がつく動き（モックの「センター」）</span></div><div><i>4</i><span>施設が増えたらグレーのスタンプが1つ増えるだけ。エリアごとの「上野・秋葉原 制覇」も同じ仕組みで出せる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>次にどこへ行くかの話のきっかけになる。グレーが目に入る</li><li>施設写真と行った記録だけで作れる。一番軽い</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>15施設だと1年で埋まりきる。施設を足す運用とセット</li><li>サ活のたびに開くものではない（たまに眺める画面）</li></ul></div>
+</div>
+<div class="meter">ふたりの楽しさ<div class="bar"><i style="width:88%"></i></div>使う頻度<div class="bar"><i style="width:70%"></i></div>作りやすさ<div class="bar"><i style="width:86%"></i></div></div>
+<button class="pick" data-pick="ゲッターザウナの追加機能は 2 サウナ帳スタンプ で進めて">2 これにする</button>
+</section>
+
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>ふたりのサ活まとめ</h3><p class="tag">月・年ごとの回数、一番よかった所、一番冷たかった水風呂</p></div></div>
+<div class="motif"><b>参考にした型：</b>AllTrails の記録。プロフィールに「トレイル日記」があり、月・年・全期間の自分の記録が大きな数字で出る。出典 <a href="https://inspicado.com/journey/66ac61f7-f9ea-4c45-b512-b2fadf7e027b/5108b90f-1e63-4ca6-aeed-9469edec04d8" target="_blank" rel="noopener">Profile (Free) の流れ</a>（<a href="https://inspicado.com/apps/405075943/alltrails" target="_blank" rel="noopener">AllTrails（Inspicado）</a>）。<b>取り込む点：</b>大きな数字1つを主役に、月の棒グラフ、その下に小さな記録を2列。</div>
+<div class="mock">
+<div class="phone"><div class="scr n3">
+<div class="gh"><img class="lg" src="img/logo.png" alt="ゲッターザウナ"><span class="gap"></span><span class="pg">2026年のまとめ</span></div>
+<div class="body">
+<div class="hero"><small>ユウキとめしあぴ · 2026年</small><b>4</b><span>回のサ活 · 4施設</span></div>
+<div class="tl"><div class="z"><i style="height:3px"></i>7</div><div class="z"><i style="height:3px"></i>8</div><div><i style="height:22px"></i>9</div><div><i style="height:22px"></i>10</div><div><i style="height:22px"></i>11</div><div><i style="height:22px"></i>12</div></div>
+<div class="gr2">
+<div class="card"><span class="k">一番よかった</span><b>王様大井</b><span>2人の星の平均 4.5</span></div>
+<div class="card"><span class="k">一番冷たい水風呂</span><b>12℃</b><span>スパジアムジャポン</span></div>
+<div class="card"><span class="k">一番熱いサウナ</span><b>98℃</b><span>王様大井</span></div>
+<div class="card"><span class="k">よく行く時間帯</span><b>夕方</b><span>4回中3回</span></div>
+</div>
+<div class="btn y" style="margin-top:calc(var(--u)*12)">1年のまとめを画像で保存</div>
+<p class="mut" style="text-align:center;font-size:calc(var(--u)*10.5);font-weight:700;margin-top:calc(var(--u)*6)">温度は施設データ（公式の数字）から</p>
+</div>
+<div class="tabbar"><span>お気に入り</span><span>マップ</span><span>日程調整</span><span class="on">カレンダー</span><span>店舗一覧</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>カレンダーの月の見出し「行った 1回」を押すと、その月のまとめ。年の切り替えもここ</span></div><div><i>2</i><span>回数・施設数・月の棒は行った記録から、温度は施設データ（公式の数字）から自動で出す</span></div><div><i>3</i><span>「一番よかった」「よく行く時間帯」は案1の星と時間帯が入ると出る（無い時は出さない）</span></div><div><i>4</i><span>12月の最後のサ活のあとに「1年のまとめ」を1枚の画像で保存できる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>年末に2人で見返す1枚になる。サ活の思い出が数字で残る</li><li>カレンダーの見出しにある「行った N回」の先として自然</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>記録が4件だとまだ寂しい。案1で星と時間帯がたまってからの方が中身が濃い</li><li>月1〜2回しか開かない</li></ul></div>
+</div>
+<div class="meter">ふたりの楽しさ<div class="bar"><i style="width:84%"></i></div>使う頻度<div class="bar"><i style="width:55%"></i></div>作りやすさ<div class="bar"><i style="width:80%"></i></div></div>
+<button class="pick" data-pick="ゲッターザウナの追加機能は 3 ふたりのサ活まとめ で進めて">3 これにする</button>
+</section>
+
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>次の1軒おすすめ</h3><p class="tag">2人の好みを最初に聞いて、まだ行っていない施設を相性順に出す</p></div></div>
+<div class="motif"><b>参考にした型：</b>Beli の最初の設定。「よく食べる街」「苦手な料理」を先に聞き、そこからおすすめを出す。友だちと行き先を決める機能もある。出典 <a href="https://inspicado.com/journey/069fd013-2fd2-48df-8cc7-017084e8510c/bf32f945-5507-4a2c-acac-578856b13f42" target="_blank" rel="noopener">Onboarding の流れ</a>（<a href="https://inspicado.com/apps/1478375386/beli" target="_blank" rel="noopener">Beli（Inspicado）</a>）。<b>取り込む点：</b>好みは選ぶだけの短い質問、「苦手」も聞く、おすすめには理由を1行添える。</div>
+<div class="mock">
+<div class="phone"><div class="scr n4">
+<div class="gh"><img class="lg" src="img/logo.png" alt="ゲッターザウナ"><span class="gap"></span><span class="pg">次の1軒</span></div>
+<div class="body">
+<div class="card likes"><span class="k">ふたりの好み（設定で変えられる）</span>
+<div class="ln"><b>ユウキ</b><span class="pill p-b">水風呂は冷たく</span><span class="pill p-b">熱め</span></div>
+<div class="ln"><b>めしあぴ</b><span class="pill p-b">外気浴は必須</span><span class="pill p-g">混雑は苦手</span></div></div>
+<div class="sec"><span class="k">まだ行っていない · 相性順</span></div>
+<div class="card rk top"><span class="th" style="background-image:url(img/s-center.jpg)"></span><div class="tx"><b>サウナセンター鶯谷本店</b><span>96℃ · 水風呂13℃ · 外気浴席あり</span></div><span class="sc">92</span></div>
+<div class="card rk"><span class="th" style="background-image:url(img/s-marushin.jpg)"></span><div class="tx"><b>天空のアジト マルシンスパ</b><span>100℃ · 水風呂15℃</span></div><span class="sc">84</span></div>
+<div class="card rk"><span class="th" style="background-image:url(img/s-ofuronokuni.jpg)"></span><div class="tx"><b>おふろの国</b><span>95℃ · 川風の外気浴 · 水風呂17℃</span></div><span class="sc">78</span></div>
+<div class="bb"><div class="btn w">好みを変える</div><div class="btn">上の3軒を候補に</div></div>
+</div>
+<div class="tabbar"><span>お気に入り</span><span>マップ</span><span class="on">日程調整</span><span>カレンダー</span><span>店舗一覧</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>設定に「好み」を足す。熱さ・水風呂・外気浴・ロウリュ・遠さを、2人それぞれ選ぶだけ（苦手も選べる）</span></div><div><i>2</i><span>施設データ（サウナ・水風呂の温度、外気浴、ロウリュ）と照らして、まだ行っていない施設に相性の点をつける</span></div><div><i>3</i><span>日程調整の候補サウナの一番上に「おすすめ3軒」。理由を1行添える。押すと候補に入る</span></div><div><i>4</i><span>案1の星がたまったら、星が高かった施設に似た所を上げる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>ダメ出し4（–だらけの表）の入口になる。「どこから押すか」が決まる</li><li>施設を増やした時、2人に合う所がすぐ分かる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>施設データに空欄（温度が null など）があり、点がぶれる。空欄の施設は「情報不足」と出す</li><li>混雑はデータが無い。好みの選択肢に出すかは要相談</li></ul></div>
+</div>
+<div class="meter">ふたりの楽しさ<div class="bar"><i style="width:76%"></i></div>使う頻度<div class="bar"><i style="width:72%"></i></div>作りやすさ<div class="bar"><i style="width:70%"></i></div></div>
+<button class="pick" data-pick="ゲッターザウナの追加機能は 4 次の1軒おすすめ で進めて">4 これにする</button>
+</section>
+
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>決まったらLINEで一発</h3><p class="tag">次回サ活が決まったら、LINEに貼る文とカレンダー予定をすぐ作る</p></div></div>
+<div class="motif"><b>参考にした型：</b>TimeTree のメンバー招待。送り先（メール・LINE・X・リンク）を上のアイコンで切り替えると、そのまま送れる文面が下に出て、送る／コピーを押すだけ。出典 <a href="https://inspicado.com/journey/033bc947-4b41-41a9-be68-3154cce8aba7/181cfc06-5612-4ac7-adc0-0017b069e53e" target="_blank" rel="noopener">Inviting members の流れ</a>（<a href="https://inspicado.com/apps/952578473/timetree" target="_blank" rel="noopener">TimeTree（Inspicado）</a>）。<b>取り込む点：</b>送り先ごとに文面を用意、送る前に全文を見せる、コピーしたら「コピーした」と出る。</div>
+<div class="mock">
+<div class="phone"><div class="scr n5">
+<div class="gh"><img class="lg" src="img/logo.png" alt="ゲッターザウナ"><span class="gap"></span><span class="pg">次回サ活</span></div>
+<div class="body">
+<div class="dec"><small>決まった！ 2人とも○</small><b>12/20（土）14:00</b><span>サウナセンター鶯谷本店</span></div>
+<div class="tabs"><span class="pill p-n">LINE</span><span class="pill p-g">カレンダー</span><span class="pill p-g">リンク</span></div>
+<div class="line"><div class="bub">次のサ活決定🔥<br>12/20（土）14:00〜<br>サウナセンター鶯谷本店<br>3時間 土日祝 2,300円（タオル・館内着込み）<br>水風呂13℃・アウフグースあり
+<div class="mp"><i style="background-image:url(img/s-center.jpg)"></i><span>台東区下谷2-4-7<br>地図を開く</span></div></div></div>
+<div class="bb"><div class="btn w cp">文をコピー</div><div class="btn ln">LINEで送る</div></div>
+<div class="card" style="margin-top:calc(var(--u)*10);padding:calc(var(--u)*11) calc(var(--u)*13);display:flex;align-items:center;gap:calc(var(--u)*8)"><div style="flex:1;font-size:calc(var(--u)*12.5);font-weight:800">iPhoneのカレンダーに入れる<br><span class="mut" style="font-size:calc(var(--u)*10.5)">12/19（金）21:00 に通知</span></div><span class="pill p-b">入れる</span></div>
+<p class="mut" style="text-align:center;font-size:calc(var(--u)*10.5);font-weight:700;margin-top:calc(var(--u)*8)">料金・時間は行く前に公式で再確認</p>
+</div>
+<div class="tabbar"><span>お気に入り</span><span>マップ</span><span class="on">日程調整</span><span>カレンダー</span><span>店舗一覧</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>日程調整で「これで決定」を押すと、このシートが開く</span></div><div><i>2</i><span>LINE：日時・施設名・料金・水風呂・住所・Googleマップのリンクが入った文。<b>送るのは自分で押す</b>（LINEの共有画面を開くだけ）</span></div><div><i>3</i><span>カレンダー：予定ファイルを作り、iPhoneのカレンダーに1回で入る（前日夜の通知つき）</span></div><div><i>4</i><span>リンク：今ある「施設を共有」のリンク（?sauna=）をそのまま使う</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>決めたあとに毎回やっている「LINEで送る・カレンダーに入れる」がなくなる</li><li>今ある共有リンクと施設データだけで作れる。一番早くできる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>料金・時間は変わるので、文の最後に「公式で再確認」を入れる</li><li>2人とも同じアプリを見ているので、LINEより「相手の画面に決定が出る」だけで足りる回もある</li></ul></div>
+</div>
+<div class="meter">ふたりの楽しさ<div class="bar"><i style="width:70%"></i></div>使う頻度<div class="bar"><i style="width:84%"></i></div>作りやすさ<div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" data-pick="ゲッターザウナの追加機能は 5 決まったらLINEで一発 で進めて">5 これにする</button>
+</section>
+
+<div class="final" id="final">
+<h2>推し案は1「サ活日記カード」。ダメ出し1・2と一緒に直す</h2>
+<p>推し案は1「サ活日記カード」。今いちばん困るのは、行った記録が日程調整タブに開きっぱなしで並び、タブが約5画面分に伸びていること（ダメ出し1）。日記カードはその記録を写真が主役の1枚にまとめ、書く時だけシートを出す形なので、新しい楽しみを足しながら一番の問題も消える。星・時間帯・セット数がたまると、2のサウナ帳・3のまとめ・4のおすすめの材料にもなる。</p>
+<p>あわせて、料金表示のずれ（ダメ出し2）はデータの直しなので今すぐ別でやるのがいい。次に足すなら5「決まったらLINEで一発」：一番早く作れて、決まるたびに必ず使う。2のサウナ帳は日記と同じデータで作れるので、1のあとすぐ足せる。</p>
+<p>参考集めについて：Inspicado のMCPツールはこの環境でまだ使う許可が出ていなかったため、Inspicado の公開ページから参照し、参考画面は全件開いて中身を見た。番号を選んでコピーして、チャットに貼ってやぁん。</p>
+</div>
+<footer>ゲッターザウナ 追加機能5案＋今のダメ出し ／ 2026-12-15 ／ 施設写真はアプリ内の公式写真、行った記録はアプリの初期データ。参考は Inspicado の公開ページ（画面画像は規約により転載していない）。本番は未変更</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ">
+<button type="button" data-plan="p1" class="on"><img src="img/thumb-1.jpg" alt=""><span>1日記</span></button>
+<button type="button" data-plan="p2"><img src="img/thumb-2.jpg" alt=""><span>2サウナ帳</span></button>
+<button type="button" data-plan="p3"><img src="img/thumb-3.jpg" alt=""><span>3まとめ</span></button>
+<button type="button" data-plan="p4"><img src="img/thumb-4.jpg" alt=""><span>4おすすめ</span></button>
+<button type="button" data-plan="p5"><img src="img/thumb-5.jpg" alt=""><span>5LINE</span></button>
+</nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
