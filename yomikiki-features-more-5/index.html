@@ -1,0 +1,564 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>よみきき さらに足す機能5案（ポッドキャスト確認コックピット）</title>
+<meta name="description" content="よみききにさらに足す機能5案。判断待ちをまとめて振り分け・全回まとめて探す・どこでやめたかを取る・概要文の章をそろえる・ゲスト確認を外から開ける。">
+<meta property="og:title" content="よみきき さらに足す機能5案（ポッドキャスト確認コックピット）">
+<meta property="og:description" content="判断待ちをまとめて振り分け・全回まとめて探す・どこでやめたかを取る・概要文の章をそろえる・ゲスト確認を外から開けるの5案。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/yomikiki-features-more-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/yomikiki-features-more-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>聴</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b;scroll-margin-top:34px}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert a{color:#2563eb;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.motif{margin-top:14px;background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:14px;padding:11px 15px;font-size:13.5px}
+.motif b{color:#0b2a7a}
+.motif a{color:#2563eb;font-weight:700}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+
+
+/* ───── スマホ画面モック（よみききの色：地 #F7F5F3・墨 #111・赤 #B3261E・黄 #FFE228・灰 #6A6559・罫 #E2E2E2）1u = 実機390px幅の1px */
+.phone{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:40px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.scr{position:relative;aspect-ratio:390/844;border-radius:31px;overflow:hidden;background:#F7F5F3;container-type:inline-size;--u:calc(100cqw/390);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#111;line-height:1.3;font-size:11px}
+.scr>*{font-size:calc(var(--u)*14)}
+.dh{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*58);background:#fff;border-bottom:calc(var(--u)*1.5) solid #E2E2E2;display:flex;align-items:center;padding:0 calc(var(--u)*14);gap:calc(var(--u)*10);z-index:9}
+.dh .lg{height:calc(var(--u)*30);width:auto;display:block}
+.dh .gap{flex:1}
+.dh .pg{font-size:calc(var(--u)*11.5);font-weight:800;color:#6A6559}
+.tabs{position:absolute;left:0;right:0;top:calc(var(--u)*58);height:calc(var(--u)*56);background:#fff;border-bottom:calc(var(--u)*1.5) solid #E2E2E2;display:flex;align-items:center;gap:calc(var(--u)*9);padding:0 calc(var(--u)*12);z-index:8}
+.tabs i{position:relative;flex:none;width:calc(var(--u)*38);height:calc(var(--u)*38);border-radius:calc(var(--u)*10);display:grid;place-items:center;color:#fff;font:900 calc(var(--u)*15)/1 inherit;font-style:normal}
+.tabs i.on{box-shadow:0 0 0 calc(var(--u)*2.5) #F7F5F3,0 0 0 calc(var(--u)*5) #111}
+.tabs i b{position:absolute;right:calc(var(--u)*-5);top:calc(var(--u)*-5);min-width:calc(var(--u)*17);height:calc(var(--u)*17);border-radius:99px;background:#B3261E;color:#fff;font-size:calc(var(--u)*10);display:grid;place-items:center;padding:0 calc(var(--u)*4)}
+.s1{background:#B3261E}.s2{background:#2f6f4f}.s3{background:#1f4e9c}.s4{background:#c77d00}.s5{background:#6b3fa0}.s6{background:#333}.s7{background:#a8326e}
+.body{position:absolute;left:0;right:0;top:calc(var(--u)*114);bottom:calc(var(--u)*76);padding:calc(var(--u)*12) calc(var(--u)*12) 0;overflow:hidden}
+.body.full{top:calc(var(--u)*58)}
+.card{background:#fff;border:calc(var(--u)*1.5) solid #E2E2E2;border-radius:calc(var(--u)*14)}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*76);background:#111;color:#fff;display:flex;align-items:center;gap:calc(var(--u)*10);padding:0 calc(var(--u)*14) calc(var(--u)*8);z-index:8}
+.pbar .pl{flex:none;width:calc(var(--u)*40);height:calc(var(--u)*40);border-radius:50%;background:#FFE228;display:grid;place-items:center}
+.pbar .pl::before{content:"";margin-left:calc(var(--u)*3);border-left:calc(var(--u)*13) solid #111;border-top:calc(var(--u)*8) solid transparent;border-bottom:calc(var(--u)*8) solid transparent}
+.pbar .tx{flex:1;min-width:0}
+.pbar .tx b{display:block;font-size:calc(var(--u)*13);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar .tx span{display:block;font:700 calc(var(--u)*11) ui-monospace,monospace;color:#bdb8ae}
+.pbar .sp{font:900 calc(var(--u)*13) ui-monospace,monospace;color:#FFE228}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);line-height:1;padding:calc(var(--u)*5) calc(var(--u)*9);white-space:nowrap}
+.p-y{background:#FFE228;color:#111}.p-r{background:#F8E4E2;color:#B02117}.p-g{background:#e3f1e8;color:#2f6f4f}.p-k{background:#ecebe8;color:#6A6559}.p-d{background:#111;color:#fff}
+.mut{color:#6A6559}
+.k{font-size:calc(var(--u)*11);font-weight:800;color:#6A6559;letter-spacing:.04em}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:900;font-size:calc(var(--u)*14);line-height:1;height:calc(var(--u)*44);background:#111;color:#fff}
+.btn.y{background:#FFE228;color:#111}.btn.w{background:#fff;color:#111;border:calc(var(--u)*1.5) solid #111}.btn.off{background:#E2E2E2;color:#8f897d}
+.scr .sec{display:flex;justify-content:space-between;align-items:center;margin:calc(var(--u)*12) calc(var(--u)*4) calc(var(--u)*6)}
+.scr .row{display:flex;gap:calc(var(--u)*10);align-items:center;padding:calc(var(--u)*10) calc(var(--u)*12)}
+.scr .row .tx{flex:1;min-width:0}
+.scr .row .tx b{display:block;font-weight:900;font-size:calc(var(--u)*13.5);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr .row .tx span{display:block;font-size:calc(var(--u)*11);color:#6A6559;font-weight:700;line-height:1.45}
+.scr .ln{border-top:calc(var(--u)*1.5) solid #efede9}
+.scr .ep{padding:calc(var(--u)*11) calc(var(--u)*13)}
+.scr .ep .h{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*6)}
+.scr .ep .h .k{white-space:nowrap}
+.scr .ep b.t{display:block;font-weight:900;font-size:calc(var(--u)*15.5);line-height:1.35;margin-top:calc(var(--u)*4)}
+.ic{flex:none;width:calc(var(--u)*34);height:calc(var(--u)*34);border-radius:calc(var(--u)*9);display:grid;place-items:center;color:#fff;font-weight:900;font-size:calc(var(--u)*14);line-height:1}
+.bb{display:grid;grid-template-columns:1fr 1.6fr;gap:calc(var(--u)*8);margin-top:calc(var(--u)*10)}
+/* 1 GO前の点検表 */
+.r1 .ck{margin-top:calc(var(--u)*8);padding:calc(var(--u)*10) calc(var(--u)*12)}
+.r1 .ck .top{display:flex;align-items:center;gap:calc(var(--u)*8);margin-bottom:calc(var(--u)*6)}
+.r1 .ck .top b{font-weight:900;font-size:calc(var(--u)*13.5)}
+.r1 .ck .top .gb{flex:1;height:calc(var(--u)*8);background:#ecebe8;border-radius:99px;overflow:hidden}
+.r1 .ck .top .gb i{display:block;height:100%;width:83%;background:#2f6f4f;border-radius:99px}
+.r1 .ck .top em{font:900 calc(var(--u)*13) ui-monospace,monospace;font-style:normal}
+.r1 .it{display:flex;align-items:center;gap:calc(var(--u)*9);padding:calc(var(--u)*6.5) 0;border-top:calc(var(--u)*1) solid #f1efeb}
+.r1 .it .c{flex:none;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;background:#2f6f4f;position:relative}
+.r1 .it .c::after{content:"";position:absolute;left:34%;top:18%;width:24%;height:44%;border:solid #fff;border-width:0 calc(var(--u)*2.4) calc(var(--u)*2.4) 0;transform:rotate(45deg)}
+.r1 .it.ng .c{background:#B3261E;animation:r1n 2.4s ease-in-out infinite}
+.r1 .it.ng .c::after{left:44%;top:20%;width:0;height:38%;border-width:0 calc(var(--u)*2.6) 0 0;transform:none}
+.r1 .it.ng .c::before{content:"";position:absolute;left:42%;bottom:18%;width:calc(var(--u)*3);height:calc(var(--u)*3);background:#fff;border-radius:50%}
+@keyframes r1n{0%,60%,100%{box-shadow:none}30%{box-shadow:0 0 0 calc(var(--u)*4) #F8E4E2}}
+.r1 .it .tx{flex:1;min-width:0;font-size:calc(var(--u)*12.5);font-weight:800;line-height:1.3}
+.r1 .it .tx small{display:block;font-size:calc(var(--u)*10.5);color:#6A6559;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r1 .it.ng .tx{color:#B02117}
+.r1 .it .go{font-size:calc(var(--u)*11);font-weight:900;border-bottom:calc(var(--u)*1.5) solid currentColor;white-space:nowrap}
+.r1 .gobtn{margin-top:calc(var(--u)*10)}
+.r1 .gobtn .btn{flex-direction:column;gap:calc(var(--u)*3);height:calc(var(--u)*50)}
+.r1 .gobtn .btn small{font-size:calc(var(--u)*10.5);font-weight:800}
+.r1 .dots{display:flex;gap:calc(var(--u)*3)}
+.r1 .dots i{width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:#2f6f4f}
+.r1 .dots i.n{background:#E2E2E2}.r1 .dots i.r{background:#B3261E}
+/* 2 聴いた範囲 */
+.r2 .hr{padding:calc(var(--u)*11) calc(var(--u)*13)}
+.r2 .strip{position:relative;height:calc(var(--u)*22);border-radius:calc(var(--u)*6);background:repeating-linear-gradient(135deg,#FFE228 0 calc(var(--u)*4),#fff3a0 calc(var(--u)*4) calc(var(--u)*8));overflow:hidden;margin:calc(var(--u)*8) 0 calc(var(--u)*4)}
+.r2 .strip i{position:absolute;top:0;bottom:0;background:#111}
+.r2 .strip .hd2{position:absolute;top:calc(var(--u)*-2);bottom:calc(var(--u)*-2);width:calc(var(--u)*3);background:#B3261E;left:61%;animation:r2h 6s linear infinite}
+@keyframes r2h{0%{left:61%}100%{left:69%}}
+.r2 .ax{display:flex;justify-content:space-between;font:700 calc(var(--u)*10) ui-monospace,monospace;color:#6A6559}
+.r2 .lg2{display:flex;gap:calc(var(--u)*10);margin-top:calc(var(--u)*6);font-size:calc(var(--u)*10.5);font-weight:800;color:#6A6559}
+.r2 .lg2 s{display:inline-block;width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:calc(var(--u)*2);vertical-align:-1px;margin-right:calc(var(--u)*3);text-decoration:none}
+.r2 .gap2{display:flex;align-items:center;gap:calc(var(--u)*8);padding:calc(var(--u)*9) calc(var(--u)*12)}
+.r2 .gap2 .tm{font:900 calc(var(--u)*12) ui-monospace,monospace;background:#FFE228;border-radius:calc(var(--u)*6);padding:calc(var(--u)*4) calc(var(--u)*6);white-space:nowrap}
+.r2 .gap2 .tx{flex:1;min-width:0;font-size:calc(var(--u)*11.5);font-weight:700;color:#6A6559;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r2 .gap2 .go{font-size:calc(var(--u)*11);font-weight:900;white-space:nowrap}
+.r2 .rest{display:inline-flex;align-items:center;gap:calc(var(--u)*4);font-weight:900;font-size:calc(var(--u)*11);color:#B02117;background:#F8E4E2;border-radius:999px;padding:calc(var(--u)*4) calc(var(--u)*8);white-space:nowrap}
+.r2 .rest::before{content:"";width:0;height:0;border-left:calc(var(--u)*6) solid currentColor;border-top:calc(var(--u)*4) solid transparent;border-bottom:calc(var(--u)*4) solid transparent}
+.r2 .ring{flex:none;width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:50%;background:conic-gradient(#111 var(--p),#E2E2E2 0);display:grid;place-items:center}
+.r2 .ring::after{content:"";width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;background:#fff}
+/* 3 無音を詰める */
+.r3 .tr{padding:calc(var(--u)*11) calc(var(--u)*13);font-size:calc(var(--u)*13);font-weight:700;line-height:1.75}
+.r3 .tr .now{background:#FFE228}
+.r3 .tr .sil{display:inline-flex;align-items:center;gap:calc(var(--u)*3);font:800 calc(var(--u)*10) ui-monospace,monospace;color:#6A6559;background:#ecebe8;border-radius:999px;padding:calc(var(--u)*2) calc(var(--u)*7);vertical-align:1px;text-decoration:line-through}
+.r3 .tr .tc{font:800 calc(var(--u)*10.5) ui-monospace,monospace;color:#6A6559;margin-right:calc(var(--u)*4)}
+.r3 .sheet{position:absolute;left:0;right:0;bottom:calc(var(--u)*76);background:#fff;border-radius:calc(var(--u)*22) calc(var(--u)*22) 0 0;box-shadow:0 calc(var(--u)*-6) calc(var(--u)*24) rgba(0,0,0,.14);padding:calc(var(--u)*10) calc(var(--u)*16) calc(var(--u)*14);z-index:7}
+.r3 .sheet .grab{width:calc(var(--u)*40);height:calc(var(--u)*5);border-radius:99px;background:#E2E2E2;margin:0 auto calc(var(--u)*10)}
+.r3 .sheet h5{font-size:calc(var(--u)*14);font-weight:900;margin-bottom:calc(var(--u)*8)}
+.r3 .spd{display:flex;gap:calc(var(--u)*6)}
+.r3 .spd span{flex:1;height:calc(var(--u)*36);border-radius:999px;border:calc(var(--u)*1.5) solid #E2E2E2;display:grid;place-items:center;font:900 calc(var(--u)*13) ui-monospace,monospace}
+.r3 .spd span.on{background:#111;color:#FFE228;border-color:#111}
+.r3 .tg{display:flex;align-items:center;gap:calc(var(--u)*10);margin-top:calc(var(--u)*12);padding:calc(var(--u)*10) calc(var(--u)*12);border-radius:calc(var(--u)*14);background:#fffbe0;border:calc(var(--u)*1.5) solid #e9d56a}
+.r3 .tg .tx{flex:1;min-width:0}
+.r3 .tg .tx b{display:block;font-weight:900;font-size:calc(var(--u)*14)}
+.r3 .tg .tx span{display:block;font-size:calc(var(--u)*11);font-weight:700;color:#6A6559}
+.r3 .sw{flex:none;width:calc(var(--u)*48);height:calc(var(--u)*28);border-radius:99px;background:#2f6f4f;position:relative}
+.r3 .sw::after{content:"";position:absolute;right:calc(var(--u)*3);top:calc(var(--u)*3);width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:50%;background:#fff}
+.r3 .save{display:flex;justify-content:space-between;align-items:baseline;margin-top:calc(var(--u)*12)}
+.r3 .save b{font:900 calc(var(--u)*22) ui-monospace,monospace}
+.r3 .save b s{font-size:calc(var(--u)*13);color:#8f897d;font-weight:800;margin-right:calc(var(--u)*6)}
+.r3 .save em{font-style:normal;font-weight:900;font-size:calc(var(--u)*12);color:#2f6f4f}
+.r3 .note{margin-top:calc(var(--u)*8);font-size:calc(var(--u)*10.5);color:#6A6559;font-weight:700;line-height:1.45}
+/* 4 公開カレンダー */
+.r4 .seg{display:flex;background:#ecebe8;border-radius:999px;padding:calc(var(--u)*3)}
+.r4 .seg span{flex:1;text-align:center;font-weight:900;font-size:calc(var(--u)*12.5);padding:calc(var(--u)*7) 0;border-radius:999px;color:#6A6559}
+.r4 .seg span.on{background:#fff;color:#111;box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.12)}
+.r4 .wkh{display:flex;justify-content:space-between;align-items:baseline;margin:calc(var(--u)*10) calc(var(--u)*4) calc(var(--u)*6)}
+.r4 .wkh b{font-weight:900;font-size:calc(var(--u)*15)}
+.r4 .day{display:flex;gap:calc(var(--u)*8);align-items:flex-start;padding:calc(var(--u)*7) calc(var(--u)*10);border-top:calc(var(--u)*1) solid #f1efeb}
+.r4 .day:first-child{border-top:0}
+.r4 .day .d{flex:0 0 calc(var(--u)*44);font-weight:900;font-size:calc(var(--u)*12.5);padding-top:calc(var(--u)*5);line-height:1.1}
+.r4 .day .d small{display:block;font:700 calc(var(--u)*10) ui-monospace,monospace;color:#6A6559}
+.r4 .day.today .d{color:#B3261E}
+.r4 .day .ev{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*5)}
+.r4 .e{display:flex;align-items:center;gap:calc(var(--u)*7);border-radius:calc(var(--u)*9);padding:calc(var(--u)*5) calc(var(--u)*7);font-size:calc(var(--u)*11.5);font-weight:800;min-width:0}
+.r4 .e .ic{width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:calc(var(--u)*6);font-size:calc(var(--u)*11)}
+.r4 .e .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r4 .e em{font-style:normal;font:800 calc(var(--u)*10) ui-monospace,monospace;color:#6A6559}
+.r4 .e.ok{background:#e3f1e8}.r4 .e.wait{background:#fff6b8}.r4 .e.dr{background:#ecebe8}
+.r4 .e.hole{border:calc(var(--u)*1.5) dashed #B3261E;color:#B02117;background:#fff;animation:r4h 3s ease-in-out infinite}
+@keyframes r4h{0%,100%{background:#fff}50%{background:#F8E4E2}}
+.r4 .lgd{display:flex;gap:calc(var(--u)*6);margin-top:calc(var(--u)*8);flex-wrap:wrap}
+/* 5 言っちゃダメ見張り */
+.r5 .sum{display:flex;gap:calc(var(--u)*6);flex-wrap:wrap}
+.r5 .sum .pill{font-size:calc(var(--u)*11);padding:calc(var(--u)*7) calc(var(--u)*10)}
+.r5 .hit{padding:calc(var(--u)*10) calc(var(--u)*12)}
+.r5 .hit .h{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*6)}
+.r5 .hit .h .tc{font:800 calc(var(--u)*11) ui-monospace,monospace;color:#6A6559}
+.r5 .hit p{font-size:calc(var(--u)*12.5);font-weight:700;line-height:1.55;margin-top:calc(var(--u)*5)}
+.r5 .hit p u{text-decoration:none;background:#F8E4E2;color:#B02117;font-weight:900;border-bottom:calc(var(--u)*2) solid #B3261E;padding:0 calc(var(--u)*2)}
+.r5 .hit .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(var(--u)*6);margin-top:calc(var(--u)*8)}
+.r5 .hit .acts span{height:calc(var(--u)*32);border-radius:999px;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*11.5);border:calc(var(--u)*1.5) solid #E2E2E2;background:#fff}
+.r5 .hit .acts span.bp{background:#111;color:#fff;border-color:#111}
+.r5 .hit.done{opacity:.5}
+.r5 .hit.done p u{background:#ecebe8;color:#6A6559;border-color:#8f897d}
+.r5 .hit.cur{border-color:#111;box-shadow:0 0 0 calc(var(--u)*3) #FFE228}
+@media (prefers-reduced-motion:reduce){.scr *{animation:none!important}}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 12%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+/* next-5 モック */
+.n1 .ent{display:flex;align-items:center;gap:calc(var(--u)*8);padding:calc(var(--u)*9) calc(var(--u)*12)}
+.n1 .ent s{color:#B02117;font-weight:800;font-size:calc(var(--u)*12.5);text-decoration:line-through;text-decoration-thickness:calc(var(--u)*1.5)}
+.n1 .ent .ar{color:#8f897d;font-weight:900}
+.n1 .ent b{font-weight:900;font-size:calc(var(--u)*13)}
+.n1 .ent em{margin-left:auto;font-style:normal;font:800 calc(var(--u)*10.5) ui-monospace,monospace;color:#6A6559;white-space:nowrap}
+.n1 .sug{padding:calc(var(--u)*10) calc(var(--u)*12);border-color:#111;box-shadow:0 0 0 calc(var(--u)*3) #FFE228}
+.n1 .sug p{font-size:calc(var(--u)*12);font-weight:700;line-height:1.55;margin:calc(var(--u)*4) 0 calc(var(--u)*8)}
+.n1 .sug p u{text-decoration:none;background:#F8E4E2;color:#B02117;font-weight:900;padding:0 calc(var(--u)*2)}
+.n1 .sug .in{display:flex;gap:calc(var(--u)*6);align-items:center}
+.n1 .sug .in span{flex:1;height:calc(var(--u)*34);border:calc(var(--u)*1.5) solid #111;border-radius:calc(var(--u)*9);display:flex;align-items:center;padding:0 calc(var(--u)*10);font-weight:900;font-size:calc(var(--u)*13)}
+.n1 .sug .in i{font-style:normal;height:calc(var(--u)*34);padding:0 calc(var(--u)*12);border-radius:999px;background:#111;color:#fff;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*12)}
+.n1 .to{display:flex;flex-wrap:wrap;gap:calc(var(--u)*5);margin-top:calc(var(--u)*8)}
+.n1 .to span{font-size:calc(var(--u)*10.5);font-weight:800;padding:calc(var(--u)*4) calc(var(--u)*8);border-radius:999px;background:#E3F1E7;color:#1d7a3a}
+.n2 .gh{padding:calc(var(--u)*14);background:#12275e;color:#fff;border-radius:calc(var(--u)*14)}
+.n2 .gh small{display:block;font-size:calc(var(--u)*10.5);color:#ffe45c;font-weight:800}
+.n2 .gh b{display:block;font-size:calc(var(--u)*15);font-weight:900;line-height:1.4;margin-top:calc(var(--u)*3)}
+.n2 .gh span{display:block;font-size:calc(var(--u)*11);color:#c9d3f0;margin-top:calc(var(--u)*4);font-weight:700}
+.n2 .chs .row{padding:calc(var(--u)*8) calc(var(--u)*12)}
+.n2 .chs .tc{font:800 calc(var(--u)*10.5) ui-monospace,monospace;color:#6A6559;width:calc(var(--u)*34)}
+.n2 .chs .fl{font-size:calc(var(--u)*10.5);font-weight:900;color:#B02117;white-space:nowrap}
+.n2 .flag{padding:calc(var(--u)*10) calc(var(--u)*12);border-color:#B3261E;background:#fff8f7}
+.n2 .flag b{font-size:calc(var(--u)*12);font-weight:900;color:#B02117}
+.n2 .flag p{font-size:calc(var(--u)*12);font-weight:700;margin-top:calc(var(--u)*4);line-height:1.5}
+.n3{color:#fff}.n3 .ls{position:absolute;inset:0;background:linear-gradient(160deg,#2b3f7a,#12275e 55%,#0b1633);color:#fff}
+.n3 .clk{position:absolute;left:0;right:0;top:calc(var(--u)*80);text-align:center}
+.n3 .clk small{display:block;font-size:calc(var(--u)*15);font-weight:700;opacity:.85}
+.n3 .clk b{display:block;font-size:calc(var(--u)*84);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.n3 .np{position:absolute;left:calc(var(--u)*14);right:calc(var(--u)*14);top:calc(var(--u)*330);background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border-radius:calc(var(--u)*22);padding:calc(var(--u)*14)}
+.n3 .np .top{display:flex;gap:calc(var(--u)*10);align-items:center}
+.n3 .np .art{width:calc(var(--u)*52);height:calc(var(--u)*52);border-radius:calc(var(--u)*10);background:#FFE228;color:#111;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*20)}
+.n3 .np .tt b{display:block;font-size:calc(var(--u)*14.5);font-weight:900;line-height:1.35}
+.n3 .np .tt span{display:block;font-size:calc(var(--u)*11.5);opacity:.8;font-weight:700}
+.n3 .np .sk{position:relative;height:calc(var(--u)*6);border-radius:99px;background:rgba(255,255,255,.25);margin:calc(var(--u)*14) 0 calc(var(--u)*4);display:flex;gap:calc(var(--u)*3)}
+.n3 .np .sk i{flex:1;background:rgba(255,255,255,.35);border-radius:99px}.n3 .np .sk i.d{background:#fff}.n3 .np .sk i.h{background:linear-gradient(90deg,#fff 40%,rgba(255,255,255,.35) 40%)}
+.n3 .np .tm{display:flex;justify-content:space-between;font:700 calc(var(--u)*10.5) ui-monospace,monospace;opacity:.8}
+.n3 .np .ct{display:flex;justify-content:space-around;align-items:center;margin-top:calc(var(--u)*10)}
+.n3 .np .ct span{font-size:calc(var(--u)*11);font-weight:900;text-align:center;line-height:1.2}
+.n3 .np .ct span big{display:block;font-size:calc(var(--u)*26)}
+.n3 .np .ct .pp{width:calc(var(--u)*54);height:calc(var(--u)*54);border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:calc(var(--u)*20)}
+.n3 .tip{position:absolute;left:calc(var(--u)*14);right:calc(var(--u)*14);top:calc(var(--u)*600);background:#FFE228;color:#111;border-radius:calc(var(--u)*14);padding:calc(var(--u)*10) calc(var(--u)*12);font-size:calc(var(--u)*12);font-weight:800;line-height:1.5}
+.n4 .kp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(var(--u)*6)}
+.n4 .kp div{background:#fff;border:calc(var(--u)*1.5) solid #E2E2E2;border-radius:calc(var(--u)*12);padding:calc(var(--u)*8)}
+.n4 .kp small{display:block;font-size:calc(var(--u)*10);color:#6A6559;font-weight:800}
+.n4 .kp b{display:block;font:900 calc(var(--u)*18) ui-monospace,monospace}
+.n4 .curve{padding:calc(var(--u)*10) calc(var(--u)*12)}
+.n4 .curve svg{display:block;width:100%;height:auto;margin-top:calc(var(--u)*6)}
+.n4 .curve .lg{display:flex;justify-content:space-between;font:700 calc(var(--u)*10) ui-monospace,monospace;color:#6A6559}
+.n4 .ins{padding:calc(var(--u)*10) calc(var(--u)*12);font-size:calc(var(--u)*12);font-weight:800;line-height:1.5}
+.n4 .ins u{text-decoration:none;background:#FFE228;padding:0 calc(var(--u)*2)}
+.n4 .bars .row{padding:calc(var(--u)*7) calc(var(--u)*12)}
+.n4 .bars .bt{flex:1;height:calc(var(--u)*8);background:#ecebe8;border-radius:99px;overflow:hidden}.n4 .bars .bt i{display:block;height:100%;background:#12275e;border-radius:99px}
+.n4 .bars .nm{width:calc(var(--u)*120);font-size:calc(var(--u)*11.5);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n4 .bars .v{font:800 calc(var(--u)*11) ui-monospace,monospace;width:calc(var(--u)*34);text-align:right}
+.n5 .cand{padding:calc(var(--u)*10) calc(var(--u)*12)}
+.n5 .cand.on{border-color:#111;box-shadow:0 0 0 calc(var(--u)*3) #FFE228}
+.n5 .cand .h{display:flex;justify-content:space-between;align-items:center}
+.n5 .cand .h .tc{font:800 calc(var(--u)*10.5) ui-monospace,monospace;color:#6A6559}
+.n5 .cand p{font-size:calc(var(--u)*12);font-weight:700;line-height:1.5;margin-top:calc(var(--u)*4)}
+.n5 .wf{display:flex;align-items:center;gap:calc(var(--u)*1.5);height:calc(var(--u)*34);margin-top:calc(var(--u)*8);position:relative}
+.n5 .wf{justify-content:space-between}.n5 .wf i{flex:none;width:calc(var(--u)*7);background:#cfcabd;border-radius:99px}.n5 .wf i.s{background:#12275e}
+.n5 .prev{display:flex;gap:calc(var(--u)*10);align-items:center}
+.n5 .v916{flex:none;width:calc(var(--u)*92);aspect-ratio:9/16;border-radius:calc(var(--u)*10);background:linear-gradient(170deg,#12275e,#2563eb);color:#fff;position:relative;overflow:hidden}
+.n5 .v916 .lg{position:absolute;top:calc(var(--u)*10);left:0;right:0;text-align:center;font-size:calc(var(--u)*9);font-weight:900;color:#ffe45c}
+.n5 .v916 .cap{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);bottom:calc(var(--u)*26);background:#fff;color:#111;border-radius:calc(var(--u)*5);font-size:calc(var(--u)*9.5);font-weight:900;line-height:1.35;padding:calc(var(--u)*4);text-align:center}
+.n5 .v916 .bars2{position:absolute;left:calc(var(--u)*10);right:calc(var(--u)*10);top:calc(var(--u)*60);display:flex;gap:calc(var(--u)*2);align-items:center;height:calc(var(--u)*40)}
+.n5 .v916 .bars2 i{flex:1;background:#ffe45c;border-radius:99px}
+.n5 .prev .tx b{display:block;font-size:calc(var(--u)*13);font-weight:900}
+.n5 .prev .tx span{display:block;font-size:calc(var(--u)*11);color:#6A6559;font-weight:700;line-height:1.5}
+/* さらに足す5案のモック部品 */
+.scr mark{background:#FFE228;color:#111;padding:0 .1em}
+.m1top{display:flex;justify-content:space-between;align-items:center;margin:calc(var(--u)*2) calc(var(--u)*4) calc(var(--u)*6)}.m1top b{font:900 calc(var(--u)*14) ui-monospace,monospace}
+.m1prog{height:calc(var(--u)*8);background:#ecebe8;border-radius:99px;overflow:hidden;margin:0 calc(var(--u)*4) calc(var(--u)*12)}.m1prog i{display:block;height:100%;background:#2f6f4f;border-radius:99px}
+.m1card{padding:calc(var(--u)*14);box-shadow:0 calc(var(--u)*6) 0 #ecebe8}
+.m1kind{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*12);font-weight:800}
+.m1card p{font-size:calc(var(--u)*16);font-weight:800;line-height:1.55;margin:calc(var(--u)*12) 0}
+.m1wave{display:flex;align-items:center;gap:calc(var(--u)*3);height:calc(var(--u)*34)}.m1wave i{flex:1;background:#111;border-radius:99px;height:40%}
+.m1wave i:nth-child(3n){height:80%}.m1wave i:nth-child(4n){height:60%}.m1wave i:nth-child(5n){height:95%}.m1wave i:nth-child(n+8):nth-child(-n+11){background:#B3261E}
+.m1auto{font-size:calc(var(--u)*11);font-weight:700;margin:calc(var(--u)*6) 0 calc(var(--u)*12)}
+.m1btns{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8)}.m1btns .btn{background:#B3261E}.m1btns .btn.w{background:#fff}.m1btns small{margin-left:calc(var(--u)*5);opacity:.7}
+.m1more{display:flex;justify-content:space-between;margin-top:calc(var(--u)*10);font-size:calc(var(--u)*11.5);font-weight:800;color:#6A6559}
+.m1next{display:flex;gap:calc(var(--u)*8);align-items:center;margin:calc(var(--u)*16) calc(var(--u)*4) 0;font-size:calc(var(--u)*12);font-weight:700;color:#6A6559}
+.m2q{display:flex;align-items:center;gap:calc(var(--u)*8);background:#fff;border:calc(var(--u)*2) solid #111;border-radius:calc(var(--u)*12);padding:calc(var(--u)*10) calc(var(--u)*12);font-size:calc(var(--u)*15)}.m2q b{flex:1}.m2q .mut{font-size:calc(var(--u)*11.5);font-weight:800}
+.m2chips{display:flex;gap:calc(var(--u)*6);margin:calc(var(--u)*10) 0;flex-wrap:wrap}
+.m2note{font-size:calc(var(--u)*11);font-weight:700;margin:calc(var(--u)*10) calc(var(--u)*4)}
+.m3c{padding:calc(var(--u)*12)}.m3t{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*6);margin:calc(var(--u)*10) 0}
+.m3t div{background:#f7f5f3;border-radius:calc(var(--u)*10);padding:calc(var(--u)*6) calc(var(--u)*8)}.m3t small{display:block;font-size:calc(var(--u)*10);color:#6A6559;font-weight:700}.m3t b{font:900 calc(var(--u)*18) ui-monospace,monospace}
+.m3svg{display:block;width:100%;height:auto}
+.m3ins{font-size:calc(var(--u)*12);font-weight:700;line-height:1.5;margin-top:calc(var(--u)*8);background:#FFF8D2;border-radius:calc(var(--u)*10);padding:calc(var(--u)*8) calc(var(--u)*10)}.m3ins b{color:#B3261E}
+.m4h{display:flex;justify-content:space-between;align-items:center;margin:calc(var(--u)*2) calc(var(--u)*4) calc(var(--u)*8)}
+.m4r{display:flex;gap:calc(var(--u)*8);align-items:center;padding:calc(var(--u)*9) calc(var(--u)*10);font-size:calc(var(--u)*12.5);font-weight:700}
+.m4r i{font:800 calc(var(--u)*11.5) ui-monospace,monospace;font-style:normal;min-width:calc(var(--u)*72);color:#6A6559}.m4r span{flex:1;min-width:0}
+.m4r s{color:#B3261E}.m4r b{background:#FFE228;padding:0 .15em}
+.m4r em{font-style:normal;font-size:calc(var(--u)*10);font-weight:900;padding:calc(var(--u)*3) calc(var(--u)*7);border-radius:99px;background:#F8E4E2;color:#B02117;white-space:nowrap}.m4r em.ok{background:#e3f1e8;color:#2f6f4f}
+.m4r.add{background:#FFFBE0}
+.m4b{margin-top:calc(var(--u)*12)}.m4n{font-size:calc(var(--u)*11);font-weight:700;margin:calc(var(--u)*8) calc(var(--u)*4)}
+.m5c{padding:calc(var(--u)*12)}.m5h{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*14.5)}
+.m5st{display:flex;gap:calc(var(--u)*6);margin:calc(var(--u)*10) 0}
+.m5msg{background:#e3f1e8;border-radius:calc(var(--u)*14) calc(var(--u)*14) calc(var(--u)*14) calc(var(--u)*4);padding:calc(var(--u)*10) calc(var(--u)*12);font-size:calc(var(--u)*12.5);line-height:1.6;margin:calc(var(--u)*6) 0 calc(var(--u)*12);word-break:break-all}
+.m5b{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8)}.m5b .btn{font-size:calc(var(--u)*12.5)}
+.m5foot{font-size:calc(var(--u)*11);font-weight:700;margin:calc(var(--u)*10) calc(var(--u)*4);line-height:1.5}
+</style></head><body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 まとめて振り分け</a>
+<a href="#p2">2 全回まとめて探す</a>
+<a href="#p3">3 どこでやめたか</a>
+<a href="#p4">4 概要文の章をそろえる</a>
+<a href="#p5">5 ゲスト確認を外へ</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/compare-hub/" target="_blank" rel="noopener">比較ハブ ↗</a>
+</aside>
+<main><div class="col">
+<h1 id="top" style="scroll-margin-top:34px">よみきき<span class="hl">さらに足す機能</span>5案</h1>
+<p class="lead">12/15に<b>聞き違い直し辞書・ゲスト確認リンク・ロック画面で章送り・公開後の聴かれ方・告知クリップ</b>の5つを本番に入れた。実際に全回へ通してみて見えた「次に詰まる所」から5つ考えた。軸は前回と同じで、<b>毎回の確認がもっと楽になること</b>と、<b>公開した後に番組が良くなること</b>。</p>
+<div class="alert"><b>前提。</b>本番のよみきき（mini 4288）は今回の5案では変えていない。モックの回の名前・人名・数字は見本（一部は今日の実データの傾向から）。参考の出典リンクは、今回も Inspicado への接続許可が出なかったため、前回までのボードで実在を確認済みのリンクだけを使った（画面画像は貼っていない）。自動投稿＝Spotifyの予約公開ボタンの位置と動きは、5案とも変えない。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">確認が楽になる＝1本確認するたびの手間・迷いが減るか。番組が良くなる＝公開される中身・反応が良くなるか。作りやすさ＝今ある記録と仕組みだけで足せるか。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:22%"><col style="width:38%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"></colgroup>
+<tr><th>案</th><th>何ができるようになるか（参考）</th><th>確認が楽</th><th>番組が良く</th><th>作りやすさ</th><th>総合</th></tr>
+<tr><td>1 判断待ちをまとめて振り分け<span class=rec>推し</span></td><td>怪しい語・ノイズ候補・言っちゃダメ・ゲストからを1つの束にし、カード1枚ずつ前後を自動再生して「ピー／問題なし／辞書へ」を振り分ける（再生済みにするスワイプ・カード）</td><td>92</td><td>62</td><td>84</td><td><b>79</b></td></tr>
+<tr><td>2 全回まとめて探す</td><td>全番組・全回の書き起こしを言葉で探し、その瞬間から再生（Otter の検索の絞り込み）</td><td>72</td><td>64</td><td>80</td><td><b>72</b></td></tr>
+<tr><td>3 どこでやめたかを取る</td><td>毎朝の再生数取得に「回ごとの聴かれた長さ」を足し、章立てに重ねる。前回の聴かれ方の仕上げ（統計の流れ）</td><td>36</td><td>92</td><td>50</td><td><b>59</b></td></tr>
+<tr><td>4 概要文の章をそろえる</td><td>概要文の「0:00 章名」の行を、よみききの章立て（辞書で直した見出し）と見比べて、ずれをワンタップで直す（Spotify の章表示）</td><td>74</td><td>80</td><td>82</td><td><b>78</b></td></tr>
+<tr><td>5 ゲスト確認を外から開ける</td><td>ゲスト確認リンクを外から開ける置き場所に出し、LINEに貼る送り文の下書きまで作る（承認に回す流れ・共有の流れ）</td><td>58</td><td>84</td><td>62</td><td><b>68</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア">
+<div class="sb"><span>1 まとめて振り分け</span><span class="tr"><i style="width:79%"></i></span><span class="v">79</span></div><div class="sb"><span>4 章をそろえる</span><span class="tr"><i style="width:78%"></i></span><span class="v">78</span></div><div class="sb"><span>2 全回まとめて探す</span><span class="tr"><i style="width:72%"></i></span><span class="v">72</span></div><div class="sb"><span>5 ゲスト確認を外へ</span><span class="tr"><i style="width:68%"></i></span><span class="v">68</span></div><div class="sb"><span>3 どこでやめたか</span><span class="tr"><i style="width:59%"></i></span><span class="v">59</span></div>
+</div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>判断待ちをまとめて振り分け<span class="rec">推し</span></h3><p class="tag">4つのパネルに散った「判断待ち」を、1枚ずつ聴いて片付ける</p></div></div>
+<div class="motif"><b>参考にした型：</b>Apple Podcasts の「再生済みにする」（行を横に払って1つずつ片付ける）と、カードを1枚ずつ出して判断させる形。出典 <a href="https://inspicado.com/reference/e5c1c85e-f05c-450c-a546-873f624a2a63/66519244-f30a-4891-867e-928812eb6b89" target="_blank" rel="noopener">Apple Podcasts · 再生済みにする</a>、部品は <a href="https://inspicado.com/elements/card" target="_blank" rel="noopener">Card</a>・<a href="https://inspicado.com/elements/progress-indicator" target="_blank" rel="noopener">Progress Indicator</a>。<b>取り込む点：</b>1枚に1つだけ判断を出し、押したら次が自動で出る所。よみききでは出た瞬間にその前後を自動で再生する。</div>
+<div class="mock">
+<div class="phone"><div class="scr">
+<div class="dh"><img class="lg" src="img/logo.png" alt="ヨミキキ"><span class="gap"></span><span class="pg">まとめて振り分け</span></div>
+<div class="tabs"><i class="s1">体</i><i class="s2">み</i><i class="s3 on">厚</i><i class="s4">メ</i><i class="s5">素</i><i class="s6">ア</i></div>
+<div class="body">
+<div class="m1top"><span class="k">厚木トーク #114 · 判断待ち</span><b>7 / 19</b></div>
+<div class="m1prog"><i style="width:37%"></i></div>
+<div class="card m1card"><div class="m1kind"><span class="pill p-r">言っちゃダメ · 人の名前</span><span class="mut">12:40</span></div>
+<p>…この前<mark>アオヤギさん</mark>のお店で聞いたんですけど…</p>
+<div class="m1wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mut m1auto">▶ 4秒前から自動で再生中</div>
+<div class="m1btns"><span class="btn w">問題なし<small>←</small></span><span class="btn">ピーで消す<small>→</small></span></div>
+<div class="m1more"><span>聞き違いなので辞書へ ↑</span><span>あとで ↓</span></div>
+</div>
+<div class="m1next"><span class="pill p-k">次</span><span>ノイズ候補 · 17:02 咳・鼻すすり</span></div>
+</div>
+<div class="pbar"><span class="pl"></span><div class="tx"><b>厚木トーク #114</b><span>12:36 / 38:20</span></div><span class="sp">1.0x</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>点検表の「あと○つ」を押すと、怪しい語・ノイズ候補・言っちゃダメ・ゲストからの判断待ちが<b>1つの束</b>になって、時刻順にカードで出る</span></div><div><i>2</i><span>カードが出た瞬間にその4秒前から自動で再生。聴いたら「問題なし（←）」「ピーで消す（→）」「辞書へ（↑）」「あとで（↓）」。PCは矢印キー、スマホは払う</span></div><div><i>3</i><span>押すと次のカードへ。押した結果は今の各パネルと同じ記録に入るので、点検表・反映ボタンもそのまま動く</span></div><div><i>4</i><span>最後まで行くと「変更 N件を反映」が出る。1回の確認で、散らばった判断を上から下へ一気に片付けられる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>今日全回に通したら、1回あたり怪しい語8・ノイズ候補最大12・言っちゃダメ最大60件。パネルを開いて探して聴いて押す往復が、1枚ずつの連続になる</li><li>新しい記録は作らない。今ある判断の入れ物をそのまま使うので壊しにくい</li><li>ロック画面の章送りと同じく、片手で進められる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>払う操作は誤爆しやすいので、払った後3秒は「元に戻す」を出す（今の「消す」と同じ形）</li><li>言っちゃダメの名前は同じ人が何度も出る。1人1回の判断で残りにも当てる「この人は全部OK」を付ける</li></ul></div>
+</div>
+<div class="meter">確認が楽になる<div class="bar"><i style="width:92%"></i></div>番組が良くなる<div class="bar"><i style="width:62%"></i></div>作りやすさ<div class="bar"><i style="width:84%"></i></div></div>
+<button class="pick" data-pick="よみきき さらに足す機能5案は 1 判断待ちをまとめて振り分け で進めて">1 これにする</button>
+</section>
+
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>全回まとめて探す</h3><p class="tag">「あの話どの回だっけ」を、言葉で探してその瞬間から聴く</p></div></div>
+<div class="motif"><b>参考にした型：</b>Otter の検索（会議をまたいで言葉で探し、出た所から再生。期間や人で絞り込む）。出典 <a href="https://inspicado.com/reference/b77988bb-9126-4f08-a3a3-440be63e102e/c994a212-6201-4778-83a5-8686d96666d3" target="_blank" rel="noopener">Otter · 検索の絞り込み</a>、部品は <a href="https://inspicado.com/elements/search-bar" target="_blank" rel="noopener">Search Bar</a>・<a href="https://inspicado.com/elements/chip" target="_blank" rel="noopener">Chip</a>。<b>取り込む点：</b>結果は「番組・回・時刻・前後の文」を1行で出し、番組のチップで絞る所。</div>
+<div class="mock">
+<div class="phone"><div class="scr">
+<div class="dh"><img class="lg" src="img/logo.png" alt="ヨミキキ"><span class="gap"></span><span class="pg">全回を探す</span></div>
+<div class="body full">
+<div class="m2q"><span>🔍</span><b>インボイス</b><span class="mut">23件</span></div>
+<div class="m2chips"><span class="pill p-d">すべて</span><span class="pill p-k">体験ツアー 14</span><span class="pill p-k">みんらじ 6</span><span class="pill p-k">素人AI 3</span></div>
+<div class="card">
+<div class="row"><span class="ic s1">体</span><div class="tx"><b>#153 個人ガイド必見！インボイス…</b><span>04:12　…<mark>インボイス</mark>の登録番号って、ガイド個人でも…</span></div></div>
+<div class="row ln"><span class="ic s1">体</span><div class="tx"><b>#153 個人ガイド必見！インボイス…</b><span>18:40　…OTA側が<mark>インボイス</mark>対応してないと…</span></div></div>
+<div class="row ln"><span class="ic s2">み</span><div class="tx"><b>#158 民泊の確定申告どうする？</b><span>22:05　…清掃費の<mark>インボイス</mark>をもらってない時は…</span></div></div>
+<div class="row ln"><span class="ic s5">素</span><div class="tx"><b>#19 AIで経理を楽にする</b><span>09:31　…<mark>インボイス</mark>の読み取りはAIに任せて…</span></div></div>
+</div>
+<div class="m2note mut">公開済みの回も含む · 辞書で直した表記でも見つかる</div>
+</div>
+<div class="pbar"><span class="pl"></span><div class="tx"><b>体験ツアー #153</b><span>04:12 / 35:48</span></div><span class="sp">1.0x</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>ヘッダーに虫めがね。言葉を入れると、全番組・全回（公開待ちも公開済みも）の書き起こしから探す</span></div><div><i>2</i><span>結果は番組・回・時刻・前後の文の1行。番組のチップで絞れる。<b>辞書で直した表記でも見つかる</b>（「Claude」で「クロード」と聞き違えた所も出る）</span></div><div><i>3</i><span>行を押すとその回を開き、その2秒前から再生</span></div><div><i>4</i><span>次の回の企画（前に話した内容の確認）や、ゲストに「前回この話しましたよね」を言う下調べにも使える</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>書き起こしは全回ぶんもうある。毎回その場で探すだけなので、新しい解析は要らない</li><li>番組を10本持っていると「どこで話したか」が一番迷う。そこが一発になる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>全回の書き起こしは量が多い。初回に検索用の小さな索引を作り、新しい回が来たら足す形にする（毎回全部読むと遅い）</li><li>公開済みの回は今のよみききの一覧に出ないので、結果から開く専用の画面が要る</li></ul></div>
+</div>
+<div class="meter">確認が楽になる<div class="bar"><i style="width:72%"></i></div>番組が良くなる<div class="bar"><i style="width:64%"></i></div>作りやすさ<div class="bar"><i style="width:80%"></i></div></div>
+<button class="pick" data-pick="よみきき さらに足す機能5案は 2 全回まとめて探す で進めて">2 これにする</button>
+</section>
+
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>どこでやめたかを取る</h3><p class="tag">聴かれ方の線を章立てに重ね、落ちた章を一文で言う</p></div></div>
+<div class="motif"><b>参考にした型：</b>統計画面の流れ（数字のタイル＋時間の線＋気づきの一文）と、Spotify の回ごとの統計。出典 <a href="https://inspicado.com/flows/statistics" target="_blank" rel="noopener">Statistics の流れ</a>・<a href="https://inspicado.com/apps/324684580/spotify" target="_blank" rel="noopener">Spotify（Inspicado）</a>。<b>取り込む点：</b>線の下に章の区切りを敷き、落ち込みが大きい章だけを赤で言う所。</div>
+<div class="mock">
+<div class="phone"><div class="scr">
+<div class="dh"><img class="lg" src="img/logo.png" alt="ヨミキキ"><span class="gap"></span><span class="pg">聴かれ方</span></div>
+<div class="tabs"><i class="s1 on">体</i><i class="s2">み</i><i class="s3">厚</i><i class="s4">メ</i><i class="s5">素</i><i class="s6">ア</i></div>
+<div class="body">
+<div class="card m3c"><div class="k">#153 個人ガイド必見！インボイス制度の全貌</div>
+<div class="m3t"><div><small>公開7日</small><b>29</b></div><div><small>最後まで</small><b>38%</b></div><div><small>平均で聴かれた</small><b>21分</b></div></div>
+<svg viewBox="0 0 300 120" class="m3svg"><rect x="0" y="0" width="300" height="100" fill="#f7f5f3"/><rect x="118" y="0" width="58" height="100" fill="#F8E4E2"/><path d="M0 8 L30 14 L60 20 L90 26 L118 30 L135 50 L150 58 L176 62 L210 66 L240 70 L270 74 L300 78" fill="none" stroke="#111" stroke-width="3"/><g stroke="#cfcac0" stroke-width="1"><line x1="60" y1="0" x2="60" y2="100"/><line x1="118" y1="0" x2="118" y2="100"/><line x1="176" y1="0" x2="176" y2="100"/><line x1="240" y1="0" x2="240" y2="100"/></g><g font-size="11" font-weight="800" fill="#6A6559"><text x="24" y="116">章1</text><text x="82" y="116">章2</text><text x="138" y="116" fill="#B3261E">章3</text><text x="200" y="116">章4</text><text x="262" y="116">章5</text></g></svg>
+<p class="m3ins">章3「インボイス番号の取り方」で<b>20%</b>がやめた。手続きの説明が長い所。次は手順を概要文へ回して短く話す</p></div>
+<div class="sec"><span class="k">この番組の最近 · 最後まで聴かれた割合</span></div>
+<div class="card"><div class="row"><div class="tx"><b>#153 インボイス制度</b><span>最後まで 38% · 章3で落ちる</span></div></div><div class="row ln"><div class="tx"><b>#152 年末のお金の整理</b><span>最後まで 51% · 大きな落ちなし</span></div></div></div>
+</div>
+<div class="pbar"><span class="pl"></span><div class="tx"><b>体験ツアー #153</b><span>14:02 / 35:48</span></div><span class="sp">1.0x</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>毎朝6:40の再生数取得（mini の専用Chrome）で、公開して8日たった回だけ、Spotify for Creators の<b>回ごとの統計画面</b>も開いて「聴かれた長さ」の線を読む（1日数回ぶんだけ）</span></div><div><i>2</i><span>線をよみききの章立ての時刻に重ね、章ごとの落ち方を計算</span></div><div><i>3</i><span>今の「聴かれ方」の回を開くと、線・章の区切り・一番落ちた章の一文が出る</span></div><div><i>4</i><span>次の回の章立てを作る時の材料にする（長い説明は概要文へ回す等）</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>今日入れた「聴かれ方」で取れていない最後の1枚。どの話で離れたかが章単位で分かり、編集の判断が数字でできる</li><li>表示側（章立て・聴かれ方の画面）はもう出来ているので、増えるのは取得の部分だけ</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>回ごとの線がSpotifyの画面に本当に出るかを、まず1番組・1回で確かめる（出なければこの案は止める）</li><li>mini の専用Chromeはクッキーがメモリだけで、再起動するとSpotifyのログインが切れる。m2のChromeは使わない</li><li>画面を読む回数が増えるので、1日に開く回は公開8日目の回だけに絞る</li></ul></div>
+</div>
+<div class="meter">確認が楽になる<div class="bar"><i style="width:36%"></i></div>番組が良くなる<div class="bar"><i style="width:92%"></i></div>作りやすさ<div class="bar"><i style="width:50%"></i></div></div>
+<button class="pick" data-pick="よみきき さらに足す機能5案は 3 どこでやめたかを取る で進めて">3 これにする</button>
+</section>
+
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>概要文の章をそろえる</h3><p class="tag">概要文の「0:00 章名」を、よみききの章立てと突き合わせて直す</p></div></div>
+<div class="motif"><b>参考にした型：</b>Spotify の章表示（概要文に「0:00 見出し」を並べると再生画面で章として出る）と、1行ずつ並べて違う所だけ色を付ける比べ方。出典 <a href="https://inspicado.com/apps/324684580/spotify" target="_blank" rel="noopener">Spotify（Inspicado）</a>、部品は <a href="https://inspicado.com/elements/stacked-list" target="_blank" rel="noopener">Stacked List</a>・<a href="https://inspicado.com/elements/badge" target="_blank" rel="noopener">Badge</a>。<b>取り込む点：</b>左に今の概要文の行、右によみききの章、違う所だけ黄色で示す所。</div>
+<div class="mock">
+<div class="phone"><div class="scr">
+<div class="dh"><img class="lg" src="img/logo.png" alt="ヨミキキ"><span class="gap"></span><span class="pg">概要文の章</span></div>
+<div class="tabs"><i class="s1">体</i><i class="s2">み</i><i class="s3 on">厚</i><i class="s4">メ</i><i class="s5">素</i><i class="s6">ア</i></div>
+<div class="body">
+<div class="m4h"><span class="k">厚木トーク #114 · 概要文の章 6行</span><span class="pill p-r">ずれ 3</span></div>
+<div class="card m4">
+<div class="m4r"><i>0:00</i><span>オープニング</span><em class="ok">一致</em></div>
+<div class="m4r ln"><i>3:12</i><span><s>タンゲ建造</s> <b>丹下健三</b>の建築の話</span><em>辞書</em></div>
+<div class="m4r ln"><i><s>11:40</s> <b>11:52</b></i><span>本厚木の古本屋めぐり</span><em>時刻</em></div>
+<div class="m4r ln"><i>19:05</i><span>ゴジラの話</span><em class="ok">一致</em></div>
+<div class="m4r ln add"><i>24:30</i><span><b>グアテマラのコーヒー</b></span><em>章が無い</em></div>
+<div class="m4r ln"><i>31:10</i><span>エンディング</span><em class="ok">一致</em></div>
+</div>
+<div class="btn y m4b">3か所を直す（概要文に当てる）</div>
+<div class="mut m4n">点検表に「概要文の章」が増える · 予約済みの回は触らない</div>
+</div>
+<div class="pbar"><span class="pl"></span><div class="tx"><b>厚木トーク #114</b><span>11:52 / 34:08</span></div><span class="sp">1.0x</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>概要文から「0:00 見出し」の行を拾い、よみききの章立て（辞書で直した見出し）と並べる</span></div><div><i>2</i><span>時刻のずれ・見出しの聞き違い・概要文に無い章を、1行ずつ黄色で出す</span></div><div><i>3</i><span>「N か所を直す」で概要文の章の行だけを書き換える（それ以外の文は触らない。元の文はキットに残す）</span></div><div><i>4</i><span>点検表に「概要文の章」を足す。ずれが残っていると「あと1つ」になる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>公開される概要文の章は、Spotifyの再生画面にそのまま出る。見出しの誤字・時刻ずれを出す前に止められる</li><li>今日の辞書の「この回に当てる」と同じ仕組みの延長で作れる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>概要文の章とよみききの章は作り手が別（キット作成時と章立て生成）。わざと章をまとめた所を「ずれ」と言わないよう、時刻差が20秒以内は一致扱いにする</li><li>予約済みの回はSpotify側とずれるので触らない（今の辞書と同じ）</li></ul></div>
+</div>
+<div class="meter">確認が楽になる<div class="bar"><i style="width:74%"></i></div>番組が良くなる<div class="bar"><i style="width:80%"></i></div>作りやすさ<div class="bar"><i style="width:82%"></i></div></div>
+<button class="pick" data-pick="よみきき さらに足す機能5案は 4 概要文の章をそろえる で進めて">4 これにする</button>
+</section>
+
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>ゲスト確認を外から開ける</h3><p class="tag">今日作ったゲスト確認リンクを、ゲストのスマホから開けるようにする</p></div></div>
+<div class="motif"><b>参考にした型：</b>投稿を承認に回す流れ（下書きを相手に送り、返事が来るまで予約しない）と、リンクを渡す共有の流れ。出典 <a href="https://inspicado.com/journey/8055f5e2-ee64-4133-9c41-bc595548cb29/8d1df175-b92f-4ac4-afc9-6a7412950145" target="_blank" rel="noopener">投稿を承認に回す</a>・<a href="https://inspicado.com/flows/sharing" target="_blank" rel="noopener">Sharing の流れ</a>。<b>取り込む点：</b>送る文面の下書きまで用意して、送るボタンは押さない所。</div>
+<div class="mock">
+<div class="phone"><div class="scr">
+<div class="dh"><img class="lg" src="img/logo.png" alt="ヨミキキ"><span class="gap"></span><span class="pg">ゲスト確認</span></div>
+<div class="tabs"><i class="s1 on">体</i><i class="s2">み</i><i class="s3">厚</i><i class="s4">メ</i><i class="s5">素</i><i class="s6">ア</i></div>
+<div class="body">
+<div class="card m5c"><div class="m5h"><b>ゲスト確認リンク</b><span class="pill p-g">外から開ける</span></div>
+<div class="m5st"><span class="pill p-k">期限 12/18（金）</span><span class="pill p-k">まだ開かれていない</span></div>
+<div class="k">LINEに貼る文（下書き・送らない）</div>
+<div class="m5msg">ゆうまさん、収録ありがとうございました！公開前の音ができたので、もし出してほしくない所があれば https://guest.example/g/Xk3… こちらから時刻つきで教えてください。12/18（金）までに返事がなければ、このまま公開します。</div>
+<div class="m5b"><span class="btn w">文をコピー</span><span class="btn">リンクだけコピー</span></div>
+</div>
+<div class="m5foot mut">外に出すのは /g/ の確認ページだけ。よみききの本体は今まで通りTailscaleの中だけ</div>
+</div>
+<div class="pbar"><span class="pl"></span><div class="tx"><b>体験ツアー #156</b><span>00:00 / 40:48</span></div><span class="sp">1.0x</span></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>mini で動いている外向けの入口（だんどりーの公開ページと同じ方式）に、よみききの <b>/g/ の確認ページだけ</b>を通す。よみきき本体の画面・APIは外に出さない</span></div><div><i>2</i><span>「ゲストに確認を頼む」を押すと、外から開けるURLと、LINEに貼る送り文の下書き（URLは文の途中に入れる）ができる</span></div><div><i>3</i><span>送るのはユウキが自分でコピーして貼る。<b>自動では送らない</b></span></div><div><i>4</i><span>返事は今日入れた仕組みのまま、言っちゃダメ見張りに「ゲストから」で並ぶ</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>今日の時点ではTailscaleの中でしか開けず、実際のゲストには送れない。ここを通すとゲスト確認が初めて使える</li><li>送り文の決まり（URLは文中に埋める等）を毎回守れる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>公開前の音を外に出す。リンクは推測できない長さ・期限つき・止められる形（実装済み）だが、外に出す入口の設定はユウキの許可を取ってから</li><li>入口は /g/ だけに絞る設定を、外から本体のURLを叩いて開けないことで必ず確かめる</li></ul></div>
+</div>
+<div class="meter">確認が楽になる<div class="bar"><i style="width:58%"></i></div>番組が良くなる<div class="bar"><i style="width:84%"></i></div>作りやすさ<div class="bar"><i style="width:62%"></i></div></div>
+<button class="pick" data-pick="よみきき さらに足す機能5案は 5 ゲスト確認を外から開ける で進めて">5 これにする</button>
+</section>
+
+<div class="final" id="final">
+<h2>推し案は1「判断待ちをまとめて振り分け」。次に4「概要文の章をそろえる」</h2>
+<p>推し案は1。今日5機能を全回に通したら、1回の確認で判断するものが、怪しい語・ノイズ候補・言っちゃダメ・ゲストからの4つのパネルに散らばった。カードで1枚ずつ前後を自動再生して振り分ければ、探す・開く・聴く・押すの往復が消える。新しい記録は作らず、今の判断の入れ物をそのまま使える。</p>
+<p>次は4。概要文の章はSpotifyの再生画面にそのまま出るので、辞書で直した見出し・時刻のずれを公開前に止められる。5「ゲスト確認を外へ」は実際にゲストへ送るには必須だが、外に出す入口の許可が先。2「全回まとめて探す」は索引づくりから。3「どこでやめたか」はSpotifyの画面に回ごとの線が出るかの確認から。</p>
+<p>番号を選んでコピーして、チャットに貼ってやぁん。</p>
+</div>
+<footer>よみきき さらに足す機能5案 ／ 2026-12-15 ／ 回の名前・人名・数字は見本。参考リンクは前回までに Inspicado で実在を確認したもの（画面画像は転載していない）。本番は今回の5案では未変更、自動投稿・予約公開は一切押していない</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ">
+<button type="button" data-plan="p1" class="on"><img src="img/thumb-1.jpg" alt=""><span>1振り分け</span></button>
+<button type="button" data-plan="p2"><img src="img/thumb-2.jpg" alt=""><span>2全回検索</span></button>
+<button type="button" data-plan="p3"><img src="img/thumb-3.jpg" alt=""><span>3やめた所</span></button>
+<button type="button" data-plan="p4"><img src="img/thumb-4.jpg" alt=""><span>4章そろえ</span></button>
+<button type="button" data-plan="p5"><img src="img/thumb-5.jpg" alt=""><span>5外へ</span></button>
+</nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
+
