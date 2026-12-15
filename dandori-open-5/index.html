@@ -1,0 +1,531 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>だんどりーをユウキ以外も使えるようにする5案</title>
+<meta name="description" content="サーバー・AI環境の違い・安心して使い始める方法の3つを解く5案：端末だけ版＋AIはコピー（推し）・4段で少しずつ開ける・自分のGoogleで動く・AIは持ち込み式・ユウキが運営するクラウド。本番は未変更。">
+<meta property="og:title" content="だんどりーをユウキ以外も使えるようにする5案">
+<meta property="og:description" content="サーバーを持つか・相手のAIが違っても動くか・怖くなく始められるか。Inspicadoの操作の流れを参考にした5案。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/dandori-open-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/dandori-open-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>段</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b;scroll-margin-top:34px}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert a{color:#2563eb;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.motif{margin-top:14px;background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:14px;padding:11px 15px;font-size:13.5px}
+.motif b{color:#0b2a7a}
+.motif a{color:#2563eb;font-weight:700}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font-family:inherit;font-weight:800;font-size:16px;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+.nowgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:20px}
+.nowgrid figure{margin:0;min-width:0}
+.nowgrid figcaption{font-size:12.5px;color:#5b6b93;text-align:center;margin-top:8px;font-weight:700}
+.issues{margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:18px 22px}
+.issues ol{padding-left:22px;font-size:14.5px}.issues li{margin:5px 0}
+.issues li b{color:#0b2a7a}
+.issues .to{display:inline-block;background:#eaf0ff;color:#2563eb;font-size:11.5px;font-weight:900;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+
+/* ───── スマホ画面モック（だんどりー実物の色：生成り #ede6d6・白カード・墨 #1d1d1f・赤 #e60012・WhatsApp緑・Viator深緑・Airbnb赤）1u = 実機390px幅の1px */
+.phone{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:40px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.scr{position:relative;aspect-ratio:390/844;border-radius:31px;overflow:hidden;background:#ede6d6;container-type:inline-size;--u:calc(100cqw/390);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#1d1d1f;line-height:1.3;font-size:11px}
+.scr>*{font-size:calc(var(--u)*14)}
+.scr img{display:block}
+.scr .shot{width:100%;height:100%;object-fit:cover;object-position:top}
+.nowgrid .scr{background:#fff}
+.dh{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*64);background:#fbfaf7;border-bottom:1px solid #e3ded2;display:flex;align-items:center;padding:0 calc(var(--u)*14);gap:calc(var(--u)*10);z-index:9}
+.dh .lg{height:calc(var(--u)*22);width:auto}
+.dh .gap{flex:1}
+.ic{width:calc(var(--u)*36);height:calc(var(--u)*36);border-radius:50%;display:grid;place-items:center;color:#444}
+.ic svg{width:calc(var(--u)*21);height:calc(var(--u)*21)}
+.newb{background:#1d1d1f;color:#fff;border-radius:999px;font-weight:800;font-size:calc(var(--u)*14);padding:calc(var(--u)*9) calc(var(--u)*14);white-space:nowrap}
+.body{position:absolute;left:0;right:0;top:calc(var(--u)*64);bottom:0;padding:calc(var(--u)*12) calc(var(--u)*12) 0;overflow:hidden}
+.card{background:#fff;border-radius:calc(var(--u)*18);box-shadow:0 1px 0 #0000000d}
+.tabbar{position:absolute;left:calc(var(--u)*10);right:calc(var(--u)*10);bottom:calc(var(--u)*12);height:calc(var(--u)*62);background:#fff;border-radius:calc(var(--u)*32);box-shadow:0 calc(var(--u)*2) calc(var(--u)*10) #0002;display:flex;align-items:center;padding:0 calc(var(--u)*6);z-index:8}
+.tabbar span{flex:1;text-align:center;font-size:calc(var(--u)*10.5);font-weight:800;color:#555;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*6) 0;border-radius:calc(var(--u)*24)}
+.tabbar span svg{width:calc(var(--u)*19);height:calc(var(--u)*19)}
+.tabbar span.on{background:#1d1d1f;color:#fff}
+.tabbar span .bd{position:absolute;margin:calc(var(--u)*-4) 0 0 calc(var(--u)*18);background:#e60012;color:#fff;font-size:calc(var(--u)*9.5);border-radius:999px;padding:0 calc(var(--u)*5);line-height:1.5}
+.tabbar span{position:relative}
+.ch{flex:none;width:calc(var(--u)*34);height:calc(var(--u)*34);border-radius:calc(var(--u)*9);display:grid;place-items:center;color:#fff;font-weight:900;font-size:calc(var(--u)*15)}
+.ch.wa{background:#25d366}.ch.vi{background:#0b8a6a}.ch.ab{background:#ff385c}.ch.ml{background:#3367c4}
+.ch svg{width:62%;height:62%}
+.pill{display:inline-block;border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);padding:calc(var(--u)*2) calc(var(--u)*8);white-space:nowrap}
+.p-red{background:#e60012;color:#fff}.p-rs{background:#fde8e8;color:#c8102e}.p-gr{background:#e6f5ea;color:#1c7c3a}.p-be{background:#efe9db;color:#7a6a4a}.p-or{background:#fff1dc;color:#a65f00}
+.mut{color:#777}
+.ttl{font-weight:900;font-size:calc(var(--u)*15)}
+.sec{font-size:calc(var(--u)*12);font-weight:800;color:#7a6a4a;margin:calc(var(--u)*12) calc(var(--u)*4) calc(var(--u)*6);display:flex;justify-content:space-between}
+.sec b{color:#e60012}
+
+/* 共通追加 */
+.bk2{display:flex;align-items:center;gap:calc(var(--u)*8);padding:0 calc(var(--u)*14);height:calc(var(--u)*64);position:absolute;left:0;right:0;top:0;background:#fbfaf7;border-bottom:1px solid #e3ded2;z-index:9;font-weight:900;font-size:calc(var(--u)*16)}
+.bk2 .bkl{font-weight:800;color:#7a6a4a;font-size:calc(var(--u)*13)}
+.bk2 .gap{flex:1}
+.livep{display:inline-flex;align-items:center;gap:calc(var(--u)*5);background:#e60012;color:#fff;border-radius:999px;font-weight:800;font-size:calc(var(--u)*11);padding:calc(var(--u)*3) calc(var(--u)*9)}
+.livep i{width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+
+.still .scr *{animation:none!important}
+/* 共通の小部品 */
+.kk{font-size:calc(var(--u)*11);font-weight:800;color:#7a6a4a;margin-bottom:calc(var(--u)*6);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*6)}
+.em{font-style:normal;background:#fff1dc;color:#a65f00;border-radius:calc(var(--u)*4);padding:0 calc(var(--u)*2);font-weight:800}
+.bs{display:flex;gap:calc(var(--u)*8);margin-top:calc(var(--u)*9)}
+.bs span{flex:1;text-align:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*12);padding:calc(var(--u)*8) 0;background:#f1ece1}
+.bs span.pr{flex:1.6;background:#1d1d1f;color:#fff}
+.acts{position:absolute;left:calc(var(--u)*12);right:calc(var(--u)*12);bottom:calc(var(--u)*86);display:flex;gap:calc(var(--u)*8);z-index:7}
+.acts span{flex:1;height:calc(var(--u)*46);display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*13);background:#fff;box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) #0002}
+.acts span.pr{flex:1.3;background:#1d1d1f;color:#fff}
+.lst .r{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*9) calc(var(--u)*12);border-bottom:1px solid #f0ebe0}
+.lst .r:last-child{border-bottom:0}
+.lst .tx{flex:1;min-width:0}
+.lst b{display:block;font-size:calc(var(--u)*12.5)}
+.lst small{color:#777;font-size:calc(var(--u)*10.5)}
+.lst .d{width:calc(var(--u)*34);color:#7a6a4a;font-weight:800;font-size:calc(var(--u)*12);font-variant-numeric:tabular-nums;flex:none}
+.dot{flex:none;width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%}
+.d-gr{background:#1c7c3a}.d-or{background:#f5a623}.d-rd{background:#e60012}.d-be{background:#c9bfa8}
+/* 軸の早見（各案の3つの答え） */
+.axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.axes div{background:#fff;border:2px solid #dbe6ff;border-radius:14px;padding:10px 13px;font-size:13.5px;min-width:0}
+.axes b{display:block;font-size:11.5px;letter-spacing:.08em;color:#2563eb;font-weight:900;margin-bottom:2px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.three div{background:#fff;border:2px solid #dbe6ff;border-radius:18px;padding:15px 17px;font-size:14px}
+.three h4{font-size:15px;color:#0b2a7a;font-weight:900;margin-bottom:4px}
+.three h4 i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;margin-right:6px;vertical-align:1px}
+
+/* 共通：段の小部品 */
+.badge{display:inline-flex;align-items:center;gap:calc(var(--u)*5);border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);padding:calc(var(--u)*3) calc(var(--u)*9);background:#e6f5ea;color:#1c7c3a}
+.badge svg{width:calc(var(--u)*12);height:calc(var(--u)*12)}
+.pad{padding:calc(var(--u)*11) calc(var(--u)*14)}
+.mt{margin-top:calc(var(--u)*8)}
+.stp{display:flex;align-items:center;gap:calc(var(--u)*8);font-weight:900;font-size:calc(var(--u)*13)}
+.stp .n{flex:none;width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:50%;background:#1d1d1f;color:#fff;display:grid;place-items:center;font-size:calc(var(--u)*11)}
+.stp .n.ok{background:#1c7c3a}
+.box{margin-top:calc(var(--u)*7);background:#fbfaf7;border:calc(var(--u)*1.5) solid #e3ded2;border-radius:calc(var(--u)*10);padding:calc(var(--u)*7) calc(var(--u)*9);font-size:calc(var(--u)*10.5);line-height:1.45;color:#444;font-family:ui-monospace,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*5);margin-top:calc(var(--u)*7)}
+.chips span{border-radius:999px;font-size:calc(var(--u)*10.5);font-weight:800;padding:calc(var(--u)*2) calc(var(--u)*8);background:#f1ece1;color:#555}
+.chips span.ok{background:#e6f5ea;color:#1c7c3a}
+.chips span.wn{background:#fff1dc;color:#a65f00}
+.chips span.dk{background:#1d1d1f;color:#fff}
+
+/* M1 端末だけ版＋コピー橋 */
+.m1 .cp{animation:cp 5s infinite}
+@keyframes cp{0%,30%{background:#1d1d1f}38%,60%{background:#1c7c3a}70%,100%{background:#1d1d1f}}
+.m1 .cp::after{content:"コピー";}
+.m1 .bk{display:flex;align-items:center;gap:calc(var(--u)*10)}
+.m1 .bk .tx{flex:1;min-width:0}
+.m1 .bk b{display:block;font-size:calc(var(--u)*12.5)}
+.m1 .bk small{color:#a65f00;font-size:calc(var(--u)*10.5);font-weight:800}
+
+/* M2 4段で開ける */
+.m2 .lad .rw{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*8) 0;border-bottom:1px solid #f0ebe0}
+.m2 .lad .rw:last-child{border-bottom:0}
+.m2 .lad .tx{flex:1;min-width:0}
+.m2 .lad b{display:block;font-size:calc(var(--u)*12.5)}
+.m2 .lad small{color:#777;font-size:calc(var(--u)*10.5)}
+.m2 .lad .ck{flex:none;width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*11);background:#efe9db;color:#7a6a4a}
+.m2 .lad .dn .ck{background:#1c7c3a;color:#fff}
+.m2 .lad .nw{background:#fff8e6;margin:0 calc(var(--u)*-14);padding-left:calc(var(--u)*14);padding-right:calc(var(--u)*14)}
+.m2 .lad .nw .ck{background:#1d1d1f;color:#fff;animation:nxp 5s infinite}
+.m2 .lad .lk{opacity:.55}
+@keyframes nxp{0%,40%{transform:none}50%{transform:scale(1.15)}60%,100%{transform:none}}
+.m2 .prg{display:flex;gap:calc(var(--u)*4);margin-top:calc(var(--u)*6)}
+.m2 .prg i{flex:1;height:calc(var(--u)*6);border-radius:99px;background:#efe9db}
+.m2 .prg i.on{background:#1c7c3a}
+.m2 .prg i.nw{background:#f5a623}
+
+/* M3 自分のGoogleで動く */
+.m3 .gd{display:flex;align-items:center;gap:calc(var(--u)*10)}
+.m3 .gd .lg{flex:none;width:calc(var(--u)*36);height:calc(var(--u)*36);border-radius:calc(var(--u)*9);background:#e6f5ea;color:#1c7c3a;display:grid;place-items:center}
+.m3 .gd .lg svg{width:62%;height:62%}
+.m3 .gd .tx{flex:1;min-width:0}
+.m3 .gd b{display:block;font-size:calc(var(--u)*13)}
+.m3 .gd small{color:#777;font-size:calc(var(--u)*10.5)}
+.m3 .sy{display:inline-flex;align-items:center;gap:calc(var(--u)*5);font-size:calc(var(--u)*10.5);font-weight:800;color:#1c7c3a}
+.m3 .sy i{width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:#1c7c3a;animation:blink 1.6s infinite}
+.m3 .pm .rw{display:flex;gap:calc(var(--u)*8);font-size:calc(var(--u)*11.5);padding:calc(var(--u)*4) 0;align-items:flex-start}
+.m3 .pm .rw span:first-child{flex:none;width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*10)}
+.m3 .pm .y span:first-child{background:#e6f5ea;color:#1c7c3a}
+.m3 .pm .n span:first-child{background:#fde8e8;color:#c8102e}
+.m3 .dv{display:flex;gap:calc(var(--u)*8);margin-top:calc(var(--u)*6)}
+.m3 .dv span{flex:1;background:#f6f3ec;border-radius:calc(var(--u)*10);padding:calc(var(--u)*7);text-align:center;font-size:calc(var(--u)*10.5);font-weight:800;color:#555}
+.m3 .dv span b{display:block;font-size:calc(var(--u)*15);color:#1d1d1f}
+
+/* M4 AIは持ち込み式 */
+.m4 .ai .rw{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*8) calc(var(--u)*12);border-bottom:1px solid #f0ebe0}
+.m4 .ai .rw:last-child{border-bottom:0}
+.m4 .ai .rd{flex:none;width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:50%;border:calc(var(--u)*2) solid #c9bfa8}
+.m4 .ai .on .rd{border:calc(var(--u)*5.5) solid #1d1d1f}
+.m4 .ai .tx{flex:1;min-width:0}
+.m4 .ai b{display:block;font-size:calc(var(--u)*12.5)}
+.m4 .ai small{color:#777;font-size:calc(var(--u)*10.5)}
+.m4 .ai .on{background:#fbfaf7}
+.m4 .key{display:flex;align-items:center;gap:calc(var(--u)*8);margin-top:calc(var(--u)*7);background:#f6f3ec;border-radius:calc(var(--u)*10);padding:calc(var(--u)*8) calc(var(--u)*10);font-family:ui-monospace,monospace;font-size:calc(var(--u)*11);color:#555}
+.m4 .key span{flex:1}
+.m4 .key em{font-style:normal;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#1d1d1f;color:#fff;border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);padding:calc(var(--u)*4) calc(var(--u)*9)}
+.m1 .tg{flex:none;width:calc(var(--u)*40);height:calc(var(--u)*24);border-radius:999px;background:#1c7c3a;position:relative}
+.m1 .tg::after{content:"";position:absolute;right:calc(var(--u)*3);top:calc(var(--u)*3);width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:50%;background:#fff}
+.m4 .prg4{height:calc(var(--u)*7);background:#efe9db;border-radius:99px;overflow:hidden;margin-top:calc(var(--u)*4)}
+.m4 .prg4 i{display:block;height:100%;background:#1c7c3a;border-radius:99px}
+.m4 .res{margin-top:calc(var(--u)*7);font-size:calc(var(--u)*11);font-weight:800;color:#1c7c3a;animation:fillin 6s infinite}
+@keyframes fillin{0%,15%{opacity:.15}30%,100%{opacity:1}}
+
+/* M5 ユウキが運営するクラウド版 */
+.m5 .lg2{text-align:center;padding:calc(var(--u)*18) calc(var(--u)*14) calc(var(--u)*12)}
+.m5 .lg2 img{height:calc(var(--u)*30);width:auto;margin:0 auto calc(var(--u)*8)}
+.m5 .lg2 b{display:block;font-size:calc(var(--u)*16);font-weight:900}
+.m5 .lg2 small{color:#777;font-size:calc(var(--u)*11)}
+.m5 .in{margin:calc(var(--u)*7) 0 0;background:#f6f3ec;border-radius:calc(var(--u)*12);padding:calc(var(--u)*10) calc(var(--u)*12);font-size:calc(var(--u)*12);color:#999;text-align:left}
+.m5 .go{margin-top:calc(var(--u)*9);background:#1d1d1f;color:#fff;border-radius:999px;font-weight:800;font-size:calc(var(--u)*13);padding:calc(var(--u)*10);text-align:center}
+.m5 .ws{display:flex;align-items:center;gap:calc(var(--u)*10)}
+.m5 .ws .av{flex:none;width:calc(var(--u)*34);height:calc(var(--u)*34);border-radius:calc(var(--u)*9);background:#3367c4;color:#fff;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*14)}
+.m5 .ws .tx{flex:1;min-width:0}
+.m5 .ws b{display:block;font-size:calc(var(--u)*12.5)}
+.m5 .ws small{color:#777;font-size:calc(var(--u)*10.5)}
+.m5 .op{border-left:calc(var(--u)*5) solid #e60012}
+.m5 .op b{display:block;font-size:calc(var(--u)*12.5)}
+.m5 .op small{display:block;color:#777;font-size:calc(var(--u)*10.5);margin-top:calc(var(--u)*2);line-height:1.45}
+@media(max-width:820px){.axes,.three{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){.scr *{animation:none!important}}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .nowgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 8px}
+ .nowgrid .phone{border-radius:18px;padding:4px}
+ .nowgrid .scr{border-radius:14px}
+ .nowgrid figcaption{font-size:11px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 12%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-ppl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.4 3 5.2"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="i-srch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H10l-4 4v-4H4z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.2c.3 2.6 2.6 5 5.3 5.6l1.2-1.3-1.8-1-.8.7c-1-.5-2-1.5-2.4-2.4l.7-.8-1-1.8z" fill="#fff" stroke="none"/></symbol>
+<symbol id="i-yen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8M12 12v8M7 13h10M7 17h10"/></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A4 4 0 0 1 17 15H7z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="currentColor"/><circle cx="15" cy="14" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol></svg>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 端末だけ版＋AIはコピー</a><a href="#p2">2 4段で少しずつ開ける</a><a href="#p3">3 自分のGoogleで動く</a><a href="#p4">4 AIは持ち込み式</a><a href="#p5">5 クラウドで運営</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/dandori-guide/">今のお試し版の使い方 ↗</a>
+<a href="https://yukitchy.github.io/booking-trends-board/dandori-overview/">だんどりー概要 ↗</a>
+</aside>
+<main><div class="col">
+<h1>だんどりーを<span class="hl">他の人へ</span>渡す5案</h1>
+<p class="lead">今の本番のだんどりーは、m2・Claude Code・Immich・ユウキのGoogleがそろって初めて動く「ユウキ専用機」。ほかのツアーガイドや民泊の人に渡すには、<b>①どこで動かすか（サーバー）</b>、<b>②相手のAIが違っても同じように動くか</b>、<b>③怖くなく、迷わず使い始められるか</b>の3つを解く必要がある。その解き方を5通り並べた。</p>
+<div class="alert"><b>前提。</b>本番のだんどりーもお試し版も変えていない。モックの名前・数字は見本。参考は Inspicado（今回はMCPがつながったので、操作の流れを実際に1件ずつ読んだ）。規約で画面画像は転載できないので、各案には参考にした流れの Inspicado ページへのリンクだけを付けた（例 https://inspicado.com/journey/0daa3543-a916-489d-af3d-207306ebc4ef/bbe9399b-4c4e-4f21-a397-b614e71f627c ）。<b>どの案でも、ゲストへの送信・公開・支払いは使う人本人が押す</b>。自動では送らない。</div>
+
+<h2><span class="bk">＼</span> 解く問題は3つ <span class="bk">／</span></h2>
+<div class="three">
+<div><h4><i>1</i>サーバー</h4>本番は m2 で動いていて、他人を入れると m2 の負荷・安全・故障の責任がユウキに来る。他人の<b>ゲストの個人情報をユウキが預かる</b>かどうかが一番の分かれ目。</div>
+<div><h4><i>2</i>AIの環境</h4>ChatGPT無料版の人、Claude有料の人、AIを使っていない人がいる。<b>AIなしでも芯の機能は動き、AIは足すと楽になる</b>形でないと、人によって動いたり動かなかったりする。</div>
+<div><h4><i>3</i>安心と分かりやすさ</h4>予約は仕事の生命線なので、最初の1週間に一度でも「消えた」「勝手に送られた」が起きたら終わり。<b>見本で練習→自分の1件→少しずつ任せる</b>の順が要る。</div>
+</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">サーバーの心配＝ユウキが預かる・保守するものの少なさ（高いほど安心）。AIの違い＝相手のAI環境が違っても同じに動くか。安心・分かりやすさ＝初めての人が怖くなく迷わないか。総合は作りやすさ（今のお試し版からの手間の軽さ）も加えて出した。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:21%"><col style="width:35%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"></colgroup>
+<tr><th>案</th><th>どう解くか（参考にした流れ）</th><th>サーバーの心配</th><th>AIの違い</th><th>安心・分かりやすさ</th><th>総合</th></tr>
+<tr><td>1 端末だけ版＋AIはコピー<span class=rec>推し</span></td><td>今のお試し版（ファイル1つ・データは端末の中）を育てる。AIは「渡す文をコピー→自分のAIに貼る→返事を貼り戻す」で、どのAIでも同じに使える（Recime の貼り付け取り込み・Finch の手動バックアップ）</td><td>96</td><td>92</td><td>78</td><td><b>88</b></td></tr>
+<tr><td>2 4段で少しずつ開ける</td><td>見本で練習→自分の予約を読むだけ→下書きを作る→送る、の4段。次の一歩はチェックリスト、AIの下書きは「承認待ち」に並ぶ（Klaviyo の見本データ・Shopify のチェックリスト・Sprout Social の承認）</td><td>82</td><td>78</td><td>95</td><td><b>84</b></td></tr>
+<tr><td>3 自分のGoogleで動く</td><td>台帳を本人のGoogleドライブのスプレッドシートに置き、予約メールを自動で台帳へ。ユウキは何も預からない（Typeform の Google シート連携）</td><td>86</td><td>66</td><td>60</td><td><b>70</b></td></tr>
+<tr><td>4 AIは持ち込み式</td><td>設定で「使うAI」を選ぶ（なし／コピー／ChatGPT・Claude・Gemini の合鍵／自分のPCのAI）。「試しに1件」で動作を確かめてから使う（Braintrust・StackAI のAI接続画面）</td><td>84</td><td>90</td><td>52</td><td><b>74</b></td></tr>
+<tr><td>5 ユウキが運営するクラウド</td><td>ログインするだけで全部動く。AIはユウキ側で用意するので全員同じ品質。ただし個人情報・費用・障害がユウキに集中（Lovable のワークスペース作成）</td><td>30</td><td>96</td><td>90</td><td><b>66</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア">
+<div class="sb"><span>1 端末だけ＋コピー</span><span class="tr"><i style="width:88%"></i></span><span class="v">88</span></div><div class="sb"><span>2 4段で開ける</span><span class="tr"><i style="width:84%"></i></span><span class="v">84</span></div><div class="sb"><span>4 AIは持ち込み</span><span class="tr"><i style="width:74%"></i></span><span class="v">74</span></div><div class="sb"><span>3 自分のGoogle</span><span class="tr"><i style="width:70%"></i></span><span class="v">70</span></div><div class="sb"><span>5 クラウド運営</span><span class="tr"><i style="width:66%"></i></span><span class="v">66</span></div>
+</div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>端末だけ版＋AIはコピーで橋渡し<span class="rec">推し</span></h3><p class="tag">サーバーを持たない。AIは相手が普段使っているものを、コピーと貼り付けでつなぐ</p></div></div>
+<div class="axes"><div><b>サーバー</b>なし。今のお試し版と同じくファイル1つ（GitHub Pagesで配るだけ）。データは使う人の端末の中</div><div><b>AIの違い</b>だんどりーが「AIに渡す文」を作り、相手が自分のAI（無料版でも）に貼る。返事の形はだんどりーが検査する</div><div><b>安心</b>どこにも送信しない。月1回「バックアップを保存」を声かけ。AIを使わなくても全部動く</div></div>
+<div class="motif"><b>参考にした流れ：</b>Recime の <a href="https://inspicado.com/journey/eee85ab6-2c9f-46d4-b7c2-0955dd4d3360/66b4096a-07b0-448d-aa7c-d870b982b23e" target="_blank" rel="noopener">文を貼って取り込む</a>（「1行ずつ分けると読みやすい」のコツを貼る欄の上に出す）、Finch の <a href="https://inspicado.com/journey/62797eb5-a84b-44de-8b68-e00178a8bc60/75e6c14e-4dcc-4f91-9199-82e84895a984" target="_blank" rel="noopener">手動バックアップ</a>（クラウドは「オフ」のまま、端末に保存と読み込みを並べる）。</div>
+<div class="mock">
+<div class="phone"><div class="scr m1">
+<div class="bk2"><span class="bkl">‹</span>AIに頼む<span class="gap"></span><span class="badge"><svg><use href="#i-lock"/></svg>この端末だけ</span></div>
+<div class="body">
+<div class="card pad">
+<div class="stp"><span class="n">1</span>AIに渡す文をコピー</div>
+<div class="box">次の予約メールから、日付・時刻・人数・名前を下の形で返して。わからない欄は空のまま…<br>（予約メール 1件）</div>
+<div class="bs"><span>中身を見る</span><span class="pr cp"></span></div>
+<div class="chips"><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>どれでもOK</span></div>
+</div>
+<div class="card pad mt">
+<div class="stp"><span class="n">2</span>AIの返事を貼る</div>
+<div class="box">日付: 1/9　時刻: 11:00<br>人数: 2　名前: Emma</div>
+<div class="chips"><span class="ok">日付 ✓</span><span class="ok">時刻 ✓</span><span class="ok">人数 ✓</span><span class="wn">名前 確認して</span></div>
+<div class="bs"><span>やり直す</span><span class="pr">確認画面へ</span></div>
+</div>
+<div class="card pad mt bk"><div class="tx"><b>名前を伏せてAIに渡す</b><small style="color:#777">Emma → ゲストA に置きかえて渡す</small></div><span class="tg"></span></div>
+<div class="card pad mt bk"><div class="tx"><b>最後のバックアップ 12日前</b><small>端末を替える前に保存しておこう</small></div><span class="pill p-be">保存</span></div>
+</div>
+<div class="tabbar"><span><svg><use href="#i-cal"/></svg>予定</span><span><svg><use href="#i-ppl"/></svg>ゲスト</span><span class="on"><svg><use href="#i-chat"/></svg>AIに頼む</span><span><svg><use href="#i-gear"/></svg>設定</span></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>メール貼り付け・iCal・CSV・手入力の4つの入れ方は今のまま。AIを使わなくても、取り込み・一覧・重複警告・テンプレは全部動く</span></div><div><i>2</i><span>AIを使いたい所（予約メールの読み取り、返信の下書き、レビュー返信）に「AIに頼む」を置く。押すと、AIに渡す文（指示＋その予約の中身）が出る</span></div><div><i>3</i><span>相手は自分のAIに貼って、返事をだんどりーに貼り戻す。だんどりーは返事の欄（日付・時刻・人数）がそろっているかを検査し、確認画面に進む</span></div><div><i>4</i><span>保存先は端末のまま。月1回のバックアップ声かけと、新しい端末への「バックアップから戻す」を一番目立つ所に</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>ユウキは他人のゲスト情報を一切預からない。サーバー代・障害対応・漏えいの責任が生まれない</li><li>AIの指示文をだんどりーが持つので、ChatGPT無料版でもClaudeでも、同じ指示・同じ答えの形になる</li><li>今のお試し版の延長なので、作る量が一番少ない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>コピーと貼り付けが2回いる。毎日何十件も来る人には手間</li><li>予約メールを自動で拾う仕組み（本番の自動取り込み）は無い。スマホとPCで同じ台帳を見るのもバックアップ頼み</li><li>相手がAIに予約メールを貼る＝そのAI会社にゲスト情報が渡る。「名前を伏せて渡す」ボタンを付けたい</li></ul></div>
+</div>
+<div class="meter">サーバーの心配<div class="bar"><i style="width:96%"></i></div>AIの違い<div class="bar"><i style="width:92%"></i></div>安心・分かりやすさ<div class="bar"><i style="width:78%"></i></div></div>
+<button class="pick" data-pick="だんどりーを他の人に使ってもらう形は 1 端末だけ版＋AIはコピー で進めて">1 これにする</button>
+</section>
+
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>4段で少しずつ開ける</h3><p class="tag">練習→読むだけ→下書き→送る。任せる範囲を1段ずつ広げ、怖さと事故をなくす</p></div></div>
+<div class="axes"><div><b>サーバー</b>どの形にも乗る入口（案1・3・5のどれでも使える）。単体ではサーバーの答えにならない</div><div><b>AIの違い</b>AIの出番は3段目から。それまではAIなしで価値が出るので、AIを持っていない人も途中で止まらない</div><div><b>安心</b>見本の箱で練習、AIの下書きは「承認待ち」に並ぶだけ。送る段は本人がオンにするまで鍵</div></div>
+<div class="motif"><b>参考にした流れ：</b>Klaviyo の <a href="https://inspicado.com/journey/c175ec2c-324d-4c32-8579-6735c8b85882/7c3a6c6c-1941-439b-91ec-5abbb1b8bddb" target="_blank" rel="noopener">見本データを入れる</a>、Shopify の <a href="https://inspicado.com/journey/5ef645d5-1d9b-411e-a06a-e9757b310964/5765019a-6165-4113-bf57-46cb6d0b2b6e" target="_blank" rel="noopener">開店準備チェックリスト</a>（ホーム最上部に「次にやること」を並べ、終わると消える）、Sprout Social の <a href="https://inspicado.com/journey/8055f5e2-ee64-4133-9c41-bc595548cb29/8d1df175-b92f-4ac4-afc9-6a7412950145" target="_blank" rel="noopener">投稿を承認に回す</a>（作った物は「承認待ち」の札付きで止まる）。</div>
+<div class="mock">
+<div class="phone"><div class="scr m2">
+<div class="dh"><img class="lg" src="img/brand-logo-final.png" alt="Dandori"><span class="gap"></span><span class="pill p-or">2 / 4 段</span></div>
+<div class="body">
+<div class="card pad">
+<div class="kk">はじめの4段<span>次は3段目</span></div>
+<div class="prg"><i class="on"></i><i class="on"></i><i class="nw"></i><i></i></div>
+<div class="lad mt">
+<div class="rw dn"><span class="ck">✓</span><div class="tx"><b>見本で練習</b><small>お試し用の箱で、架空の予約3件</small></div></div>
+<div class="rw dn"><span class="ck">✓</span><div class="tx"><b>自分の予約を読むだけ</b><small>直近の1件を入れた。一覧に並んだ</small></div></div>
+<div class="rw nw"><span class="ck">3</span><div class="tx"><b>下書きを作ってもらう</b><small>返信・リマインドの下書き。送らない</small></div><span class="pill p-red">始める</span></div>
+<div class="rw lk"><span class="ck"><svg width="12" height="12"><use href="#i-lock"/></svg></span><div class="tx"><b>送る・公開する</b><small>本人がオンにするまで鍵</small></div></div>
+</div>
+</div>
+<div class="sec">承認待ち<b>3件</b></div>
+<div class="card lst">
+<div class="r"><span class="ch wa"><svg><use href="#i-wa"/></svg></span><div class="tx"><b>Emma さんへ前日リマインド</b><small>下書き · あなたが押すまで送らない</small></div><span class="pill p-or">承認待ち</span></div>
+<div class="r"><span class="ch ml"><svg><use href="#i-mail"/></svg></span><div class="tx"><b>Ben さん一家へ集合案内</b><small>下書き · 集合場所は予約から</small></div><span class="pill p-or">承認待ち</span></div>
+</div>
+</div>
+<div class="tabbar"><span class="on"><svg><use href="#i-cal"/></svg>予定</span><span><svg><use href="#i-ppl"/></svg>ゲスト</span><span><svg><use href="#i-chat"/></svg>下書き</span><span><svg><use href="#i-gear"/></svg>設定</span></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>初回はお試し用の箱に見本の予約3件が入った状態で開く。「見本」の札付きで、自分の箱とは混ざらない（今のお試し版の仕組みを使う）</span></div><div><i>2</i><span>ホームの一番上に「はじめの4段」。終わった段は緑、次の段だけ「始める」を出す。全部済んだら札ごと消える</span></div><div><i>3</i><span>3段目からAIが下書きを作る。下書きは「承認待ち」に並ぶだけで、本人が見て直して押すまで外へ出ない</span></div><div><i>4</i><span>4段目「送る・公開」は設定で本人がオンにする。オンにしても毎回の最後のボタンは本人。取り消しのきかない操作の前は確認を1回挟む</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>初めての人が「何をすればいいか」「どこまで任せていいか」で迷わない</li><li>勝手に送られる・消える事故が設計上起きにくい。ユウキが本番で積み上げた「送信はユウキのGOだけ」の決まりをそのまま製品の形にできる</li><li>どの段で止まったかが分かるので、つまずき所を直せる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>これだけでは「どこで動かすか」「AIをどうつなぐか」は決まらない。案1か3と組み合わせて使う前提</li><li>慣れた人には段が邪魔。「段を飛ばす」を設定に置く</li></ul></div>
+</div>
+<div class="meter">サーバーの心配<div class="bar"><i style="width:82%"></i></div>AIの違い<div class="bar"><i style="width:78%"></i></div>安心・分かりやすさ<div class="bar"><i style="width:95%"></i></div></div>
+<button class="pick" data-pick="だんどりーを他の人に使ってもらう形は 2 4段で少しずつ開ける で進めて">2 これにする</button>
+</section>
+
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>自分のGoogleで動く</h3><p class="tag">台帳は本人のGoogleドライブ。予約メールの自動取り込みも、本人のGoogleの中で回す</p></div></div>
+<div class="axes"><div><b>サーバー</b>本人のGoogle（スプレッドシート＋Googleの中で動く小さなプログラム）。ユウキは何も預からず、置き場の費用もかからない</div><div><b>AIの違い</b>Googleに付いているGeminiを使うか、案1のコピー方式。ClaudeやChatGPTに直接つなぐには合鍵が要る</div><div><b>安心</b>スマホとPCで同じ台帳、Googleが自動で保存。ただし最初にGoogleの許可画面が出る</div></div>
+<div class="motif"><b>参考にした流れ：</b>Typeform の <a href="https://inspicado.com/journey/2145ba7c-942d-49b5-af62-2284d1cb60a9/27d133d5-d6d3-4138-8dc1-a377d40b7750" target="_blank" rel="noopener">Google シートとつなぐ</a>（Googleアカウントにつなぐ→「新しいシートを作る／今あるシートを使う」を選ぶ→「連携をオンにする」で保存、の3手）。</div>
+<div class="mock">
+<div class="phone"><div class="scr m3">
+<div class="bk2"><span class="bkl">‹</span>台帳の置き場所<span class="gap"></span><span class="sy"><i></i>2分前に同期</span></div>
+<div class="body">
+<div class="card pad gd"><span class="lg"><svg><use href="#i-doc"/></svg></span><div class="tx"><b>あなたのGoogleドライブ</b><small>だんどりー台帳（自分用）· 予約 48件</small></div><span class="pill p-gr">つながり中</span></div>
+<div class="card pad mt">
+<div class="kk">スマホとPCで同じ台帳</div>
+<div class="dv"><span><b>48</b>この端末</span><span><b>48</b>PC</span><span><b>48</b>台帳</span></div>
+</div>
+<div class="card pad mt pm">
+<div class="kk">だんどりーが見るもの・見ないもの</div>
+<div class="rw y"><span>✓</span><span>件名に「予約」「Booking」が入ったメールだけ</span></div>
+<div class="rw y"><span>✓</span><span>台帳のスプレッドシート1つだけ</span></div>
+<div class="rw n"><span>×</span><span>それ以外のメール・ファイルは見ない</span></div>
+<div class="rw n"><span>×</span><span>ユウキのところには何も送らない</span></div>
+</div>
+<div class="card pad mt"><div class="kk">AIの読み取り<span class="pill p-be">Gemini ／ コピー</span></div><div class="chips"><span class="ok">日付 ✓</span><span class="ok">時刻 ✓</span><span class="ok">人数 ✓</span></div></div>
+<div class="card pad mt"><div class="kk">新しい予約メール<span class="pill p-or">確認待ち 2</span></div><div class="chips"><span class="ok">Airbnb 1/11</span><span class="ok">Viator 1/15</span><span class="dk">確認する</span></div></div>
+</div>
+<div class="tabbar"><span><svg><use href="#i-cal"/></svg>予定</span><span><svg><use href="#i-ppl"/></svg>ゲスト</span><span><svg><use href="#i-mail"/></svg>メール</span><span class="on"><svg><use href="#i-gear"/></svg>設定</span></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>「台帳をつくる」を押すと、本人のGoogleドライブに台帳のコピーができる（新しく作る／今ある台帳を使う、の2択）</span></div><div><i>2</i><span>Googleの許可画面の前に、だんどりー側で「見るもの・見ないもの」を先に見せる。許可画面だけで怖がらせない</span></div><div><i>3</i><span>予約メールは本人のGoogleの中で定期的に読まれ、「確認待ち」に入る。台帳へ入れるのは本人が確認してから</span></div><div><i>4</i><span>スマホでもPCでも同じ台帳。バックアップ忘れの心配がなくなる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>案1の弱点（自動取り込みなし・端末間で台帳がずれる）が消える</li><li>データの持ち主は本人のGoogle。ユウキは預からないのにクラウドの便利さがある</li><li>台帳がスプレッドシートなので、だんどりーをやめても中身は残る</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>メールを読む許可は、Googleの審査を通すまで「このアプリは確認されていません」の警告が出る。審査は手間と時間がかかる</li><li>Googleを使っていない人（Outlook・iCloudメール）は使えない</li><li>本番の仕組みとは作りが別になり、作る量は多め</li></ul></div>
+</div>
+<div class="meter">サーバーの心配<div class="bar"><i style="width:86%"></i></div>AIの違い<div class="bar"><i style="width:66%"></i></div>安心・分かりやすさ<div class="bar"><i style="width:60%"></i></div></div>
+<button class="pick" data-pick="だんどりーを他の人に使ってもらう形は 3 自分のGoogleで動く で進めて">3 これにする</button>
+</section>
+
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>AIは持ち込み式</h3><p class="tag">使うAIを本人が選ぶ設定画面。つなぐ前に「試しに1件」で動くか確かめる</p></div></div>
+<div class="axes"><div><b>サーバー</b>案1か3の上に乗る。合鍵は本人の端末の中だけに置き、ユウキのところを通さない</div><div><b>AIの違い</b>AIなし／コピー／ChatGPT・Claude・Geminiの合鍵（APIキー）／自分のPCのAI（Ollama）から選ぶ。どれでも同じ指示と答えの形</div><div><b>安心</b>「試しに1件」で見本の予約メールを読ませ、3項目そろえば合格。合鍵の取り方は画面つき手順へ</div></div>
+<div class="motif"><b>参考にした流れ：</b>Braintrust の <a href="https://inspicado.com/journey/0daa3543-a916-489d-af3d-207306ebc4ef/bbe9399b-4c4e-4f21-a397-b614e71f627c" target="_blank" rel="noopener">AIプロバイダを追加</a>（会社を選ぶ→合鍵を貼る→「Test key」→保存。合鍵の守り方を入力欄の下に一文で書く）、StackAI の <a href="https://inspicado.com/journey/ae5fba4d-5423-448b-9b97-01dae86b63d2/6a6e3f2e-09bb-4c4b-a370-23e4350261e2" target="_blank" rel="noopener">AIプロバイダを切り替える</a>。</div>
+<div class="mock">
+<div class="phone"><div class="scr m4">
+<div class="bk2"><span class="bkl">‹</span>使うAI<span class="gap"></span><span class="badge"><svg><use href="#i-lock"/></svg>端末だけに保存</span></div>
+<div class="body">
+<div class="card ai">
+<div class="rw"><span class="rd"></span><div class="tx"><b>AIなし</b><small>取り込み・一覧・テンプレは全部動く</small></div></div>
+<div class="rw"><span class="rd"></span><div class="tx"><b>コピーで橋渡し</b><small>いつものAIに貼る · 合鍵いらない</small></div><span class="pill p-gr">おすすめ</span></div>
+<div class="rw on"><span class="rd"></span><div class="tx"><b>Claude の合鍵</b><small>月の上限を自分で決められる</small></div></div>
+<div class="rw"><span class="rd"></span><div class="tx"><b>ChatGPT ／ Gemini の合鍵</b><small>同じ指示・同じ答えの形</small></div></div>
+<div class="rw"><span class="rd"></span><div class="tx"><b>自分のPCのAI（Ollama）</b><small>外に出さない · 少し遅い</small></div></div>
+</div>
+<div class="card pad mt">
+<div class="kk">Claude の合鍵<span>合鍵の取り方 ›</span></div>
+<div class="key"><span>sk-ant-••••••••3f9a</span><em>試しに1件</em></div>
+<div class="res">✓ 見本の予約メールを読めた（日付・時刻・人数 3/3）</div>
+</div>
+<div class="card pad mt"><div class="kk">今月のAI代（Claude の画面で上限を設定）<span>¥120 / ¥500</span></div><div class="prg4"><i style="width:24%"></i></div></div>
+</div>
+<div class="tabbar"><span><svg><use href="#i-cal"/></svg>予定</span><span><svg><use href="#i-ppl"/></svg>ゲスト</span><span><svg><use href="#i-chat"/></svg>AIに頼む</span><span class="on"><svg><use href="#i-gear"/></svg>設定</span></div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>設定に「使うAI」。初期値は「コピーで橋渡し」。合鍵を持っている人だけが上の段を選ぶ</span></div><div><i>2</i><span>合鍵を貼ったら「試しに1件」。見本の予約メールを読ませて、日付・時刻・人数がそろえば合格、ダメなら何が違うかを出す</span></div><div><i>3</i><span>だんどりーが持つ指示文と答えの形は、どのAIでも同じ。答えは毎回検査し、形が崩れたら確認画面で止める</span></div><div><i>4</i><span>合鍵は端末の中だけ。月の上限（例 500円）を自分のAI会社の画面で決める手順も添える</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>AIに詳しい人は、コピー無しで本番に近い「自動で下書き」まで行ける</li><li>AIの費用は本人持ち。ユウキの枠も財布も減らない</li><li>自分のPCのAIを選べば、ゲスト情報が外のAI会社に一切出ない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>「合鍵（APIキー）」は一般の人にはハードルが高い。ここで離れる人が一番多い</li><li>ブラウザに置いた合鍵は、その端末を他人が触れば使われうる。共用PCでは使わない注意が要る</li><li>AI会社ごとに答えのクセが違うので、検査と手直しの仕組みを続けて保守する必要がある</li></ul></div>
+</div>
+<div class="meter">サーバーの心配<div class="bar"><i style="width:84%"></i></div>AIの違い<div class="bar"><i style="width:90%"></i></div>安心・分かりやすさ<div class="bar"><i style="width:52%"></i></div></div>
+<button class="pick" data-pick="だんどりーを他の人に使ってもらう形は 4 AIは持ち込み式 で進めて">4 これにする</button>
+</section>
+
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>ユウキが運営するクラウド</h3><p class="tag">ログインするだけで本番に近い形が全部動く。ただし重さは全部ユウキに乗る</p></div></div>
+<div class="axes"><div><b>サーバー</b>ユウキがクラウド（m2ではなく別の場所）に置き、全員分を運営。障害・保守・バックアップもユウキ</div><div><b>AIの違い</b>AIはユウキ側で用意するので、相手が何を持っていても全員同じ品質</div><div><b>安心</b>使う人にとっては一番わかりやすい。でも他人のゲスト情報をユウキが預かる</div></div>
+<div class="motif"><b>参考にした流れ：</b>Lovable の <a href="https://inspicado.com/journey/ddefb8c8-715e-4dec-bc56-9bb4b99d4f15/1e851eb9-bc69-41c2-b903-a0f2bf94615e" target="_blank" rel="noopener">ワークスペースを作る</a>（名前を入れる→プランを選ぶ、の2手。ワークスペースごとにAIの使用量を表示）。</div>
+<div class="mock">
+<div class="phone"><div class="scr m5">
+<div class="body" style="top:0;padding-top:calc(var(--u)*30)">
+<div class="card lg2"><img src="img/brand-logo-final.png" alt="Dandori"><b>だんどりーにログイン</b><small>メールに届く6桁のコードで入れます</small>
+<div class="in">you@example.com</div><div class="go">コードを送る</div></div>
+<div class="card pad mt ws"><span class="av">S</span><div class="tx"><b>サクラ・ツアーズ</b><small>1人 · AI込みプラン · 今月の下書き 38件</small></div><span class="pill p-gr">利用中</span></div>
+<div class="card pad mt op"><b>運営する側に乗るもの</b><small>全員のゲスト情報の保管と漏えい時の報告・夜中の障害対応・AIとサーバーの費用・解約時のデータ返却</small></div>
+</div>
+</div></div>
+<div class="flow"><span class="lbl">並び（上から）</span>
+<div><i>1</i><span>メールのコードでログイン。パスワードは持たない</span></div><div><i>2</i><span>最初にワークスペース名を入れて、プランを選ぶ。予約サイトのカレンダーや予約メールの転送先をつなぐ</span></div><div><i>3</i><span>自動取り込み・下書き・写真ページまで、本番と同じ流れがそのまま使える。AIの費用は月額に込み</span></div><div><i>4</i><span>m2 の本番とは切り離す。他人の操作でユウキの本番が止まらないよう、別の置き場で動かす</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>使う人は何も用意しなくていい。説明も「ここにログイン」で終わる</li><li>AIの品質・動きが全員同じなので、サポートが楽</li><li>月額をもらう商売の形にしやすい</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>他人のゲストの名前・連絡先をユウキが預かる。漏えいしたら個人情報保護委員会への報告や本人への通知が要る</li><li>サーバーとAIの費用が人数に比例して増える。無料のお試しは難しくなる</li><li>夜中に止まったら直すのはユウキ。今の本番づくりと並行するのは重い</li></ul></div>
+</div>
+<div class="meter">サーバーの心配<div class="bar"><i style="width:30%"></i></div>AIの違い<div class="bar"><i style="width:96%"></i></div>安心・分かりやすさ<div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" data-pick="だんどりーを他の人に使ってもらう形は 5 ユウキが運営するクラウド で進めて">5 これにする</button>
+</section>
+
+<div class="final" id="final">
+<h2>推し案は1「端末だけ版＋AIはコピーで橋渡し」。入口に2「4段で少しずつ開ける」を付ける</h2>
+<p>推し案は1。サーバーを持たないので、ユウキが他人のゲスト情報を預からず、費用も障害対応も生まれない。AIは「だんどりーが指示文と答えの形を持ち、相手は自分のAIに貼るだけ」にすれば、ChatGPT無料版でもClaudeでも同じ指示・同じ答えの形になり、AIが無い人でも芯の機能は全部動く。今のお試し版（ファイル1つ・端末の中だけ）の延長なので、作る量も一番少ない。</p>
+<p>そこに2の「はじめの4段」と「承認待ち」を入口として付けると、初めての人が怖くなく始められて、勝手に送られる事故も起きない。本番で決めてきた「送信は本人のGOだけ」がそのまま製品の決まりになる。使ってくれる人が増えて「スマホとPCで同じ台帳がほしい」「メールを自動で拾ってほしい」が出てきたら3（自分のGoogle）、AIに詳しい人向けには4を設定の奥に足す順番。5のクラウド運営は、月額をもらう商売にすると決めた時まで取っておく。番号を選んでコピーして、チャットに貼ってやぁん。</p>
+</div>
+<footer>だんどりーをユウキ以外も使えるようにする5案 ／ 2026-12-15 ／ モックの名前・数字はすべて見本。参考は Inspicado の操作の流れ（画面画像は規約により転載していない）。本番のだんどりーとお試し版は未変更</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ">
+<button type="button" data-plan="p1" class="on"><img src="img/thumb-1.jpg" alt=""><span>1端末だけ</span></button><button type="button" data-plan="p2"><img src="img/thumb-2.jpg" alt=""><span>2四段</span></button><button type="button" data-plan="p3"><img src="img/thumb-3.jpg" alt=""><span>3Google</span></button><button type="button" data-plan="p4"><img src="img/thumb-4.jpg" alt=""><span>4持ち込み</span></button><button type="button" data-plan="p5"><img src="img/thumb-5.jpg" alt=""><span>5クラウド</span></button>
+</nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
