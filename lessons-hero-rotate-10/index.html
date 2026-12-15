@@ -50,6 +50,14 @@ h2 .bk{color:#d9a400}
 .tl button.done .seg i{width:100%}
 .tl button.on{color:#0b2a7a}
 .tl button.on .seg{box-shadow:0 0 0 2px #ffe45c}
+.pick{margin-top:16px}
+.pick .lb{font-size:13px;font-weight:800;color:#8a6d00;margin-bottom:6px}
+.pick .row{display:grid;grid-template-columns:44px repeat(10,minmax(0,1fr)) 44px;gap:5px}
+.pick button{height:42px;border:2px solid #dbe6ff;background:#fff;color:#12275e;border-radius:12px;font:900 16px/1 ui-monospace,monospace;cursor:pointer;padding:0;min-width:0;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
+.pick button:hover{border-color:#2563eb}
+.pick button.on{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 0 0 3px #ffe45c}
+.pick button svg{display:block}
+.pick button.ar{background:#ffe45c;border-color:#ffe45c;color:#0b2a7a;font-size:20px}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
 .ctrl .lb{font-size:13px;font-weight:800;color:#8a6d00;margin-right:2px}
 .ctrl button{border:2px solid #dbe6ff;background:#fff;color:#12275e;border-radius:999px;padding:7px 14px;font:800 13.5px inherit;cursor:pointer}
@@ -142,6 +150,9 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
  .nowline .tt{font-size:17px}
  .lines,.grid{grid-template-columns:1fr}
  .tl button{font-size:9.5px}
+ .pick .row{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ .pick button.ar.prev{grid-column:1;grid-row:1}
+ .pick button.ar.next{grid-column:6;grid-row:2}
 }
 </style></head><body>
 <div class="wrap">
@@ -160,7 +171,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 <div class="alert"><b>本番のレッスンページはまだ変えていない。</b>このページ上で実際に動く試作。背景の3枚は前回ChatGPTの画像生成で描いたものをそのまま使い、字幕・文法カード・動きだけをコードで載せている。セリフは特定作品の丸写しではなく、アニメ・ゲームで定番の言い回し。下のボタンで1本あたりの秒数（5秒／6秒／8秒）を試せる。</div>
 
 <h2 id="demo"><span class="bk">＼</span> 動く試作 <span class="bk">／</span></h2>
-<p class="sub">実機390px幅の一画面目を同じ比率で縮めたモック。下の帯や一覧を押すと、そのセリフから再生できる。</p>
+<p class="sub">実機390px幅の一画面目を同じ比率で縮めたモック。右の1〜10ボタン（スマホでは画面の下）を押すと、待たずにそのセリフへ切り替わる。</p>
 <div class="demo" id="demobox">
 <div class="phone"><div class="scr" id="scr">
 <div class="art">
@@ -179,6 +190,7 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 
 <div class="panel">
 <div class="nowline"><div class="big" id="bigno">01<small>/10</small></div><div class="tt" id="nowtt"></div></div>
+<div class="pick"><div class="lb">セリフを選ぶ（押すとすぐ切り替わる）</div><div class="row" id="pick"><button type="button" class="ar prev" id="prevb" aria-label="前のセリフ"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3.5 6 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ar next" id="nextb" aria-label="次のセリフ"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 <div class="clock"><span>1周の中の位置 <b id="tsec">0.0</b> 秒 / <span id="tall">60</span> 秒</span><span>このセリフ <b id="lsec">0.0</b> 秒目</span></div>
 <div class="tl" id="tl"></div>
 <div class="ctrl"><span class="lb">1本あたり</span><button data-d="5">5秒</button><button data-d="6" class="on">6秒</button><button data-d="8">8秒</button><span style="flex:1"></span><button id="pp">一時停止</button></div>
@@ -234,7 +246,14 @@ const q=s=>scr.querySelector(s);
 const tl=document.getElementById('tl'),list=document.getElementById('lineList');
 let D=6000,base=performance.now(),paused=false,pausedAt=0,cur=-1;
 
+const pick=document.getElementById('pick'),nextb=document.getElementById('nextb');
+/* 一時停止中に押したときは、字幕とカードが見えている位置（1本の45%）で止めて見せる */
+function go(i){i=(i%N+N)%N;if(paused){pausedAt=i*D+D*.45;cur=-1;}else jump(i);}
+document.getElementById('prevb').addEventListener('click',()=>go((cur<0?0:cur)-1));
+nextb.addEventListener('click',()=>go((cur<0?0:cur)+1));
 LINES.forEach((l,i)=>{
+  const p=document.createElement('button');p.type='button';p.textContent=i+1;p.setAttribute('aria-label','セリフ'+(i+1)+'：'+l[6]);p.title=l[6];
+  p.addEventListener('click',()=>go(i));pick.insertBefore(p,nextb);
   const b=document.createElement('button');b.type='button';b.dataset.i=i;
   b.innerHTML='<span class="seg"><i></i></span><span class="st"></span>';
   b.addEventListener('click',()=>jump(i));tl.appendChild(b);
@@ -276,6 +295,7 @@ function show(i,phaseMs){
   document.getElementById('bigno').innerHTML=String(i+1).padStart(2,'0')+'<small>/'+N+'</small>';
   document.getElementById('nowtt').innerHTML=l[0].replace(/<br>|<\/?mark>/g,'')+'<span>'+l[2]+' ／ 背景：'+BGNAME[l[5]]+'</span>';
   list.querySelectorAll('.ln').forEach((c,k)=>c.classList.toggle('on',k===i));
+  pick.querySelectorAll('button:not(.ar)').forEach((c,k)=>c.classList.toggle('on',k===i));
 }
 
 function elapsed(){return paused?pausedAt:performance.now()-base}
