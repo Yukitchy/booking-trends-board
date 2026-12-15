@@ -99,13 +99,28 @@ function waiting(name){
   return s.lastE&&!s.until&&s.lastE.date>latest&&s.lastE.date>=since?s.lastE.date:null;
 }
 
+/* 並び順：直近レッスン／ノート更新の新しい順。どちらも無い生徒は後ろ */
+function recentKey(name){
+  const s=stuOf(name),d=DATA[name],ar=ARCH[name];
+  const cand=[];
+  if(s.lastE&&s.lastE.date)cand.push(s.lastE.date+String(s.lastE.start||0).padStart(4,"0"));
+  if(d)d.notes.forEach(x=>{if(x.date)cand.push(x.date+"9999")});
+  if(ar&&ar.latest)cand.push(ar.latest+"9999");
+  return cand.sort().pop()||"";
+}
+const byRecent=(a,b)=>{
+  const ka=recentKey(a),kb=recentKey(b);
+  if(ka!==kb)return ka>kb?-1:1;
+  return a.localeCompare(b,"ja");
+};
+
 function render(){
   if(cur)return renderArchive(cur);
   const all=names().filter(n=>{
     if(!q)return true;const s=stuOf(n),d=DATA[n];
     return (n+s.goal+(s.works||[]).join("")+(d?d.notes.map(x=>x.title+x.title_en).join(""):"")).toLowerCase().includes(q.toLowerCase());
   });
-  const active=all.filter(n=>!stuOf(n).until),ended=all.filter(n=>stuOf(n).until);
+  const active=all.filter(n=>!stuOf(n).until).sort(byRecent),ended=all.filter(n=>stuOf(n).until).sort(byRecent);
   const total=Object.values(DATA).reduce((a,d)=>a+d.notes.length,0);
   const wait=names().filter(waiting).length;
   sec.innerHTML=`
