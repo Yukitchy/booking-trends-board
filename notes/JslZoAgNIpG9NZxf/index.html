@@ -105,30 +105,60 @@ details.omk .nx{margin-top:10px}
 <div class="ic">帳</div>
 <h1>Japanese Lessons with Yuuki<small>Your Review Notebook</small></h1>
 <p>合言葉を入れてください。<br>Please enter your password.</p>
-<form id="f" autocomplete="off"><input id="pw" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nihongo-XXXX-XXXX-XXXX-XXXX" aria-label="password"><button id="ok" type="submit">ひらく · Open</button><div class="err" id="err"></div></form>
+<form id="f"><input type="text" name="username" autocomplete="username" value="review-notebook" readonly hidden aria-hidden="true" tabindex="-1"><input id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nihongo-XXXX-XXXX-XXXX-XXXX" aria-label="password"><button id="ok" type="submit">ひらく · Open</button><div class="err" id="err"></div></form>
 <div class="rem">一度入れると、この端末では次から入力なしで開きます。<br>Once entered, this device will remember it.</div>
 </div></div>
 <div id="app"></div>
 <script>
-const SALT="ZeZIamAwKVht0czT9Q3YUQ==",ITER=600000,LS="rn:JslZoAgNIpG9NZxf",V="mxo9jjl3";
+const SALT="ZeZIamAwKVht0czT9Q3YUQ==",ITER=600000,MSALT="jsUeBBc3nlIE8J6bavWHVw==",MITER=600000,LS="rn:JslZoAgNIpG9NZxf",MLS="rn:masterkey",V="mxp8eval";
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const ub64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
 let KEY=null,DATA=null;
-async function get(name){const r=await fetch("d/"+name+"?v="+V,{cache:"no-cache"});if(!r.ok)throw new Error("fetch "+name);return new Uint8Array(await r.arrayBuffer());}
+// 保持は localStorage と Cookie の両方に書く（アプリ内ブラウザ等で片方が消えても残るように）。
+// どちらも使えない環境でも、入力直後の表示は止めない。
+const store={
+ get(k){try{const v=localStorage.getItem(k);if(v)return v;}catch(e){}
+  try{const m=document.cookie.match(new RegExp("(?:^|; )"+k.replace(":","_")+"=([^;]*)"));if(m)return decodeURIComponent(m[1]);}catch(e){}
+  return null;},
+ set(k,v){try{localStorage.setItem(k,v);}catch(e){}
+  try{document.cookie=k.replace(":","_")+"="+encodeURIComponent(v)+"; Max-Age=31536000; Path=/; SameSite=Lax; Secure";}catch(e){}},
+ del(k){try{localStorage.removeItem(k);}catch(e){}
+  try{document.cookie=k.replace(":","_")+"=; Max-Age=0; Path=/; SameSite=Lax; Secure";}catch(e){}}
+};
+async function get(name){const r=await fetch("d/"+name+"?v="+V,{cache:"no-cache"});if(!r.ok){const e=new Error("fetch "+name);e.fetch=true;throw e;}return new Uint8Array(await r.arrayBuffer());}
 async function dec(buf,k=KEY){return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},k,buf.slice(12)));}
-async function derive(pw){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
- return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},true,["decrypt"]);}
+async function derive(pw,salt=SALT,iter=ITER){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(salt),iterations:iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},true,["decrypt"]);}
 async function tryKey(k){const buf=await get("index.bin");return JSON.parse(new TextDecoder().decode(await dec(buf,k)));}
+async function saveKey(k){try{store.set(LS,ub64(await crypto.subtle.exportKey("raw",k)));}catch(e){}}
+async function openWith(k){DATA=await tryKey(k);KEY=k;await saveKey(k);open_();}
+// マスター鍵（ユウキ専用）で内容鍵を取り出す
+async function unwrapMaster(mk){const raw=await dec(await get("master.bin"),mk);
+ return crypto.subtle.importKey("raw",raw,"AES-GCM",true,["decrypt"]);}
+async function tryMasterPass(pw){const mk=await derive(pw,MSALT,MITER);const k=await unwrapMaster(mk);
+ try{store.set(MLS,ub64(await crypto.subtle.exportKey("raw",mk)));}catch(e){}
+ await openWith(k);}
 async function boot(){
- const saved=localStorage.getItem(LS);
- if(saved){try{const k=await crypto.subtle.importKey("raw",b64(saved),"AES-GCM",true,["decrypt"]);DATA=await tryKey(k);KEY=k;return open_();}catch(e){localStorage.removeItem(LS);}}
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+ // 秘密リンク ?master=合言葉 で一度開けば、この端末では以後どの生徒ページも入力なし
+ const mp=new URLSearchParams(location.search).get("master");
+ if(mp){try{await tryMasterPass(mp.trim());history.replaceState(null,"",location.pathname+location.hash);return;}
+  catch(e){history.replaceState(null,"",location.pathname+location.hash);if(e.fetch){document.getElementById("err").textContent="読み込めませんでした。もう一度開いてください · Could not load. Please reopen.";}}}
+ const saved=store.get(LS);
+ if(saved){try{await openWith(await crypto.subtle.importKey("raw",b64(saved),"AES-GCM",true,["decrypt"]));return;}
+  catch(e){if(!e.fetch)store.del(LS);}} // 通信失敗では保存を消さない
+ const msaved=store.get(MLS);
+ if(msaved){try{const mk=await crypto.subtle.importKey("raw",b64(msaved),"AES-GCM",true,["decrypt"]);
+   await openWith(await unwrapMaster(mk));return;}
+  catch(e){if(!e.fetch)store.del(MLS);}}
  document.getElementById("pw").focus();
 }
 document.getElementById("f").onsubmit=async e=>{e.preventDefault();
  const pw=document.getElementById("pw").value.trim(),err=document.getElementById("err"),ok=document.getElementById("ok");
  if(!pw)return;ok.disabled=true;err.textContent="";ok.textContent="ひらいています… · Opening…";
- try{const k=await derive(pw);DATA=await tryKey(k);KEY=k;localStorage.setItem(LS,ub64(await crypto.subtle.exportKey("raw",k)));open_();}
- catch(x){err.textContent="合言葉がちがいます · Wrong password";}
+ try{await openWith(await derive(pw));}
+ catch(x){try{await tryMasterPass(pw);}
+  catch(y){err.textContent=(x.fetch||y.fetch)?"読み込めませんでした。通信を確認してもう一度 · Could not load. Check connection and retry.":"合言葉がちがいます · Wrong password";}}
  ok.disabled=false;ok.textContent="ひらく · Open";};
 function open_(){document.getElementById("notecss").textContent=DATA.css;document.body.classList.add("open");route();}
 window.addEventListener("hashchange",()=>{if(DATA)route();});
@@ -140,7 +170,7 @@ function wire(){
  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
  const tf=$('#tfuri');if(tf)tf.onclick=e=>{const on=document.body.classList.toggle('nofuri');tf.setAttribute('aria-pressed',!on)};
  const tn=$('#ten');if(tn)tn.onclick=e=>{const open=tn.getAttribute('aria-pressed')!=='true';$$('details.en').forEach(d=>d.open=open);tn.setAttribute('aria-pressed',open)};
- $('#forget').onclick=()=>{localStorage.removeItem(LS);location.hash="";location.reload();};
+ $('#forget').onclick=()=>{store.del(LS);store.del(MLS);location.hash="";location.reload();};
 }
 function no(i){return DATA.entries.length-i;}
 function top_(){

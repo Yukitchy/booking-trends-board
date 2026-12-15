@@ -10,6 +10,10 @@
 //   note.css      ノートの見た目
 //   lessons/<YYYY-MM-DD>/meta.json, body.html, audio/<n>.mp3
 //
+// マスターアクセス：生徒フォルダの親にある master.json {passphrase, salt, iterations}
+// （リポジトリ外・ユウキ専用）で、この生徒の内容鍵を包んだ d/master.bin を追加する。
+// ユウキはマスター合言葉を一度入れれば、どの生徒ページも生徒合言葉なしで開ける。
+// 生徒側は従来どおり自分の合言葉が必須（弱めない）。
 // 出力：notes/<token>/index.html（合言葉の入力画面＋表示プログラム。生徒名なし）
 //       notes/<token>/d/*.bin       （AES-GCM で暗号化した中身。読める文は残らない）
 // 1回分を足すときは lessons/ に日付フォルダを足して、next.html を差し替えて、もう一度実行するだけ。
@@ -32,18 +36,29 @@ const D = path.join(OUT, "d");
 fs.rmSync(D, { recursive: true, force: true });
 fs.mkdirSync(D, { recursive: true });
 
-const salt = Buffer.from(cfg.salt, "base64");
-const base = await wc.subtle.importKey("raw", new TextEncoder().encode(cfg.passphrase), "PBKDF2", false, ["deriveKey"]);
-const key = await wc.subtle.deriveKey(
-  { name: "PBKDF2", salt, iterations: cfg.iterations, hash: "SHA-256" },
-  base, { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
-async function enc(file, bytes) {
+const masterPath = path.join(SRC, "..", "master.json");
+if (!fs.existsSync(masterPath)) {
+  console.error("master.json が無い: " + masterPath + "（マスターアクセス用。生徒フォルダの親に置く）");
+  process.exit(1);
+}
+const master = JSON.parse(fs.readFileSync(masterPath, "utf8"));
+async function deriveKey(passphrase, saltB64, iterations, usages) {
+  const base = await wc.subtle.importKey("raw", new TextEncoder().encode(passphrase), "PBKDF2", false, ["deriveKey"]);
+  return wc.subtle.deriveKey(
+    { name: "PBKDF2", salt: Buffer.from(saltB64, "base64"), iterations, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, true, usages);
+}
+const key = await deriveKey(cfg.passphrase, cfg.salt, cfg.iterations, ["encrypt"]);
+async function enc(file, bytes, k = key) {
   const iv = wc.getRandomValues(new Uint8Array(12));
-  const ct = new Uint8Array(await wc.subtle.encrypt({ name: "AES-GCM", iv }, key, bytes));
+  const ct = new Uint8Array(await wc.subtle.encrypt({ name: "AES-GCM", iv }, k, bytes));
   const out = new Uint8Array(12 + ct.length);
   out.set(iv); out.set(ct, 12);
   fs.writeFileSync(path.join(D, file), out);
 }
+// 内容鍵そのものをマスター鍵で包む（マスター合言葉で開ける第二の入口）
+const masterKey = await deriveKey(master.passphrase, master.salt, master.iterations, ["encrypt"]);
+await enc("master.bin", new Uint8Array(await wc.subtle.exportKey("raw", key)), masterKey);
 const te = (s) => new TextEncoder().encode(s);
 
 const ids = fs.readdirSync(path.join(SRC, "lessons")).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort().reverse();
@@ -66,6 +81,8 @@ const tpl = fs.readFileSync(path.join(ROOT, "tools", "review_archive.tpl.html"),
 const html = tpl
   .replaceAll("{{SALT}}", cfg.salt)
   .replaceAll("{{ITER}}", String(cfg.iterations))
+  .replaceAll("{{MSALT}}", master.salt)
+  .replaceAll("{{MITER}}", String(master.iterations))
   .replaceAll("{{TOKEN}}", cfg.token)
   .replaceAll("{{V}}", v)
   .replaceAll("{{URL}}", `https://yukitchy.github.io/booking-trends-board/notes/${cfg.token}/`);
