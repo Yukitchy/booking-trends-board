@@ -1,0 +1,219 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Japanese Lessons with Yuuki — Your Review Notebook</title>
+<meta name="description" content="Your Japanese lesson notes. Enter the password to open.">
+<meta property="og:title" content="Japanese Lessons with Yuuki — Your Review Notebook">
+<meta property="og:description" content="Your Japanese lesson notes — a new entry after every lesson.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/notes/1XqSLzx9hht9smU3/og-notebook4-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/notes/1XqSLzx9hht9smU3/?v=nb4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>帳</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.7}
+#gate{min-height:100dvh;display:grid;place-items:center;padding:24px 18px}
+#gate .box{width:100%;max-width:420px;background:#fff;border:2px solid #dbe6ff;border-radius:24px;padding:28px 22px;box-shadow:0 6px 0 #eaf0ff;text-align:center}
+#gate .ic{width:64px;height:64px;border-radius:16px;background:#2563eb;color:#ffe45c;font-weight:900;font-size:36px;display:grid;place-items:center;margin:0 auto 14px;line-height:1}
+#gate h1{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.3}
+#gate h1 small{display:block;font-size:13px;color:#5b6b93;font-weight:700;margin-top:4px}
+#gate p{font-size:14px;color:#5b6b93;margin-top:12px}
+#gate form{margin-top:18px;display:grid;gap:10px}
+#gate input{width:100%;font:700 17px ui-monospace,monospace;text-align:center;border:2px solid #dbe6ff;border-radius:14px;padding:13px 10px;color:#12275e;background:#fffdf4}
+#gate input:focus{outline:0;border-color:#2563eb}
+#gate button{border:0;background:#2563eb;color:#fff;font:800 16px inherit;font-family:inherit;border-radius:999px;padding:14px;cursor:pointer}
+#gate button:disabled{opacity:.6}
+#gate .err{color:#b91c1c;font-weight:800;font-size:13.5px;min-height:1.4em}
+#gate .rem{font-size:12px;color:#8b98b8;margin-top:6px}
+#app{display:none}
+body.open #gate{display:none}
+body.open #app{display:block}
+/* トップ：いちばん新しい回の大きなカード＋月ごとアーカイブ */
+.hero{display:block;text-decoration:none;background:#12275e;color:#fff;border-radius:22px;padding:20px 20px 18px;margin-top:18px;box-shadow:0 6px 0 #b9cdf7}
+.hero:active{transform:translateY(2px);box-shadow:0 4px 0 #b9cdf7}
+.hero .no{display:block;font:900 13px/1.3 ui-monospace,monospace;color:#ffe45c;letter-spacing:.06em}
+.hero .h{font-weight:900;font-size:24px;line-height:1.35;margin-top:8px;text-wrap:balance;word-break:auto-phrase}
+.hero .m{font-size:13.5px;color:#b9cdf7;margin-top:6px;font-weight:700}
+.hero .bt{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1;background:#ffe45c;color:#12275e;font-weight:900;font-size:16.5px;border-radius:999px;padding:15px 0;margin-top:16px}
+.lbl2{display:block;font-size:12.5px;font-weight:900;color:#8a6d00;letter-spacing:.06em;margin-top:30px}
+.mo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;color:#0b2a7a;margin:16px 0 4px;line-height:1.3}
+.mo::after{content:"";flex:1;height:2px;background:#e6edff;order:3}
+.mo small{font:800 13px/1 ui-monospace,monospace;color:#2563eb;order:2}
+.ln{display:flex;align-items:center;gap:12px;text-decoration:none;background:#fff;border:2px solid #dbe6ff;border-radius:18px;padding:12px 14px;margin-top:9px;box-shadow:0 4px 0 #eaf0ff}
+.ln:active{transform:translateY(2px);box-shadow:0 2px 0 #eaf0ff}
+.ln .d{flex:none;width:52px;text-align:center;font:900 26px/1 ui-monospace,monospace;color:#2563eb}
+.ln .d small{display:block;font-size:11.5px;color:#7d8db5;margin-top:4px}
+.ln .h{flex:1;min-width:0;font-weight:900;font-size:16px;line-height:1.4;color:#0b2a7a;text-wrap:balance;word-break:auto-phrase}
+.ln .h small{display:block;font-weight:700;font-size:12.5px;color:#7d8db5;margin-top:2px}
+.ln .ar{flex:none;width:40px;height:40px;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;line-height:1;padding-bottom:2px}
+.ghost{border:2px dashed #b9cdf7;border-radius:16px;padding:14px;color:#7d8db5;font-size:13px;font-weight:700;text-align:center;margin-top:12px}
+details.omk{margin-top:28px}
+details.omk summary{list-style:none;display:flex;align-items:center;gap:9px;background:#fff8cc;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:800;line-height:1.3;color:#5b4a00;cursor:pointer}
+details.omk summary::-webkit-details-marker{display:none}
+details.omk summary i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center;font-size:13px;line-height:1}
+details.omk summary span{flex:1}
+details.omk summary em{font-style:normal;color:#8a6d00}
+details.omk summary b{transition:transform .2s}
+details.omk[open] summary b{transform:rotate(180deg)}
+details.omk .nx{margin-top:10px}
+/* 回のページ */
+.lbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.lbar .back{margin:0}
+.lbar .cnt{font:800 13px/1 ui-monospace,monospace;color:#2563eb}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.pn a,.pn span{display:block;text-decoration:none;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px;font-size:12.5px;font-weight:700;color:#5b6b93;line-height:1.4;background:#fff}
+.pn a{box-shadow:0 4px 0 #eaf0ff}
+.pn a b{display:block;color:#0b2a7a;font-size:14.5px;margin-top:2px}
+.pn span{border-style:dashed;color:#9fb0d6;background:transparent}
+.pn span b{display:block;font-size:13.5px;margin-top:2px}
+.pn>*:last-child{text-align:right}
+.pn .up{grid-column:1/-1;text-align:center !important;color:#2563eb;font-weight:800;font-size:14px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:#2563eb;text-decoration:none;margin-bottom:12px}
+/* 回のページ上部：案5 大きな日付と数字 */
+.lesson h3{scroll-margin-top:12px}
+.lesson .ent::before{display:none}
+.lbar .back{font-size:14px}
+.tg2{display:flex;gap:6px}
+.tg2 button{display:inline-flex;align-items:center;justify-content:center;line-height:1;height:34px;min-width:34px;padding:0 10px;border-radius:999px;font:800 13px/1 inherit;font-family:inherit;border:2px solid #dbe6ff;background:#fff;color:#12275e;cursor:pointer}
+.tg2 button[aria-pressed=true]{background:#2563eb;border-color:#2563eb;color:#fff}
+.hd5{margin-bottom:6px}
+.hd5 .hero5{display:flex;gap:14px;align-items:stretch}
+.hd5 .cal{flex:0 0 78px;background:#2563eb;border-radius:16px;color:#fff;text-align:center;padding:10px 0 9px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hd5 .cal small{font-weight:800;font-size:11.5px;color:#ffe45c;line-height:1}
+.hd5 .cal b{font:900 36px/1 ui-monospace,monospace;margin-top:6px}
+.hd5 .cal span{font-weight:800;font-size:11.5px;opacity:.85;line-height:1;margin-top:6px}
+.hd5 .tt{align-self:center;min-width:0}
+.hd5 .tt small{display:block;font-weight:800;font-size:12.5px;line-height:1.3;color:#8a6d00;letter-spacing:.04em}
+.hd5 .tt h2{display:block;font-size:20px;font-weight:900;color:#0b2a7a;line-height:1.35;margin:3px 0 0}
+.hd5 .stats5{display:flex;margin-top:14px;border-top:2px solid #12275e;border-bottom:2px solid #12275e}
+.hd5 .stats5 div{flex:1;text-align:center;padding:9px 0;border-left:1.5px solid #dbe6ff}
+.hd5 .stats5 div:first-child{border-left:0}
+.hd5 .stats5 b{display:block;font:900 19px/1.1 ui-monospace,monospace;color:#2563eb}
+.hd5 .stats5 span{display:block;font-size:11px;font-weight:800;color:#5b6b93;margin-top:4px;line-height:1.2}
+.toc5{display:flex;gap:4px;margin-top:8px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent);padding-right:32px}
+.toc5::-webkit-scrollbar{display:none}
+.toc5 a{display:inline-flex;align-items:baseline;gap:5px;line-height:1;white-space:nowrap;font-size:13px;font-weight:800;color:#12275e;text-decoration:none;padding:9px 6px}
+.toc5 a i{font:900 11px ui-monospace,monospace;color:#2563eb;font-style:normal}
+@media(min-width:700px){.toc5{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none;padding-right:0}.hd5 .tt h2{font-size:24px}}
+
+.loading{padding:40px 0;text-align:center;color:#5b6b93;font-weight:700}
+.forget{background:none;border:0;color:#8b98b8;text-decoration:underline;font:inherit;font-size:12px;cursor:pointer;margin-top:8px}
+</style><style id="notecss"></style></head><body>
+<div id="gate"><div class="box">
+<div class="ic">帳</div>
+<h1>Japanese Lessons with Yuuki<small>Your Review Notebook</small></h1>
+<p>合言葉を入れてください。<br>Please enter your password.</p>
+<form id="f"><input type="text" name="username" autocomplete="username" value="review-notebook" readonly hidden aria-hidden="true" tabindex="-1"><input id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nihongo-XXXX-XXXX-XXXX-XXXX" aria-label="password"><button id="ok" type="submit">ひらく · Open</button><div class="err" id="err"></div></form>
+<div class="rem">一度入れると、この端末では次から入力なしで開きます。<br>Once entered, this device will remember it.</div>
+</div></div>
+<div id="app"></div>
+<script>
+const SALT="wUSqNzZ4muDKAgWr81QuHg==",ITER=600000,MSALT="jsUeBBc3nlIE8J6bavWHVw==",MITER=600000,LS="rn:1XqSLzx9hht9smU3",MLS="rn:masterkey",V="mxpayyht";
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ub64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+let KEY=null,DATA=null;
+// 保持は localStorage と Cookie の両方に書く（アプリ内ブラウザ等で片方が消えても残るように）。
+// どちらも使えない環境でも、入力直後の表示は止めない。
+const store={
+ get(k){try{const v=localStorage.getItem(k);if(v)return v;}catch(e){}
+  try{const m=document.cookie.match(new RegExp("(?:^|; )"+k.replace(":","_")+"=([^;]*)"));if(m)return decodeURIComponent(m[1]);}catch(e){}
+  return null;},
+ set(k,v){try{localStorage.setItem(k,v);}catch(e){}
+  try{document.cookie=k.replace(":","_")+"="+encodeURIComponent(v)+"; Max-Age=31536000; Path=/; SameSite=Lax; Secure";}catch(e){}},
+ del(k){try{localStorage.removeItem(k);}catch(e){}
+  try{document.cookie=k.replace(":","_")+"=; Max-Age=0; Path=/; SameSite=Lax; Secure";}catch(e){}}
+};
+async function get(name){const r=await fetch("d/"+name+"?v="+V,{cache:"no-cache"});if(!r.ok){const e=new Error("fetch "+name);e.fetch=true;throw e;}return new Uint8Array(await r.arrayBuffer());}
+async function dec(buf,k=KEY){return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},k,buf.slice(12)));}
+async function derive(pw,salt=SALT,iter=ITER){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(salt),iterations:iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},true,["decrypt"]);}
+async function tryKey(k){const buf=await get("index.bin");return JSON.parse(new TextDecoder().decode(await dec(buf,k)));}
+async function saveKey(k){try{store.set(LS,ub64(await crypto.subtle.exportKey("raw",k)));}catch(e){}}
+async function openWith(k){DATA=await tryKey(k);KEY=k;await saveKey(k);open_();}
+// マスター鍵（ユウキ専用）で内容鍵を取り出す
+async function unwrapMaster(mk){const raw=await dec(await get("master.bin"),mk);
+ return crypto.subtle.importKey("raw",raw,"AES-GCM",true,["decrypt"]);}
+async function tryMasterPass(pw){const mk=await derive(pw,MSALT,MITER);const k=await unwrapMaster(mk);
+ try{store.set(MLS,ub64(await crypto.subtle.exportKey("raw",mk)));}catch(e){}
+ await openWith(k);}
+async function boot(){
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+ // 秘密リンク ?master=合言葉 で一度開けば、この端末では以後どの生徒ページも入力なし
+ const mp=new URLSearchParams(location.search).get("master");
+ if(mp){try{await tryMasterPass(mp.trim());history.replaceState(null,"",location.pathname+location.hash);return;}
+  catch(e){history.replaceState(null,"",location.pathname+location.hash);if(e.fetch){document.getElementById("err").textContent="読み込めませんでした。もう一度開いてください · Could not load. Please reopen.";}}}
+ const saved=store.get(LS);
+ if(saved){try{await openWith(await crypto.subtle.importKey("raw",b64(saved),"AES-GCM",true,["decrypt"]));return;}
+  catch(e){if(!e.fetch)store.del(LS);}} // 通信失敗では保存を消さない
+ const msaved=store.get(MLS);
+ if(msaved){try{const mk=await crypto.subtle.importKey("raw",b64(msaved),"AES-GCM",true,["decrypt"]);
+   await openWith(await unwrapMaster(mk));return;}
+  catch(e){if(!e.fetch)store.del(MLS);}}
+ document.getElementById("pw").focus();
+}
+document.getElementById("f").onsubmit=async e=>{e.preventDefault();
+ const pw=document.getElementById("pw").value.trim(),err=document.getElementById("err"),ok=document.getElementById("ok");
+ if(!pw)return;ok.disabled=true;err.textContent="";ok.textContent="ひらいています… · Opening…";
+ try{await openWith(await derive(pw));}
+ catch(x){try{await tryMasterPass(pw);}
+  catch(y){err.textContent=(x.fetch||y.fetch)?"読み込めませんでした。通信を確認してもう一度 · Could not load. Check connection and retry.":"合言葉がちがいます · Wrong password";}}
+ ok.disabled=false;ok.textContent="ひらく · Open";};
+function open_(){document.getElementById("notecss").textContent=DATA.css;document.body.classList.add("open");route();}
+window.addEventListener("hashchange",()=>{if(DATA)route();});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const app=document.getElementById("app");
+function tools(){const f=!document.body.classList.contains('nofuri');return `<div class="tg2"><button id="tfuri" aria-pressed="${f}" title="ふりがな · Furigana" aria-label="ふりがな · Furigana">あ</button><button id="ten" aria-pressed="false" title="English ぜんぶ開く · Show all English" aria-label="English">EN</button></div>`;}
+function foot(){return `<footer>ユウキ先生のレッスンの記録から作りました。まちがいがあったら、次のレッスンで教えてください。<br>Made from our lesson notes. If anything is wrong, please tell me in the next lesson. — Yuuki<br>このページはあなた専用です。リンクと合言葉は他の人に送らないでください。 · This page is only for you. Please don't share the link or password.<br><button class="forget" id="forget">この端末の合言葉を消す · Forget password on this device</button></footer>`;}
+function wire(){
+ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+ const tf=$('#tfuri');if(tf)tf.onclick=e=>{const on=document.body.classList.toggle('nofuri');tf.setAttribute('aria-pressed',!on)};
+ const tn=$('#ten');if(tn)tn.onclick=e=>{const open=tn.getAttribute('aria-pressed')!=='true';$$('details.en').forEach(d=>d.open=open);tn.setAttribute('aria-pressed',open)};
+ $('#forget').onclick=()=>{store.del(LS);store.del(MLS);location.hash="";location.reload();};
+}
+function no(i){return DATA.entries.length-i;}
+function top_(){
+ const E=DATA.entries,L0=E[0];
+ const hero=L0?`<a class="hero" href="#${L0.id}"><span class="no">いちばん新しい回 · 第${no(0)}回 · ${esc(L0.date_label)}</span><div class="h">${esc(L0.title)}</div><div class="m">${L0.minutes}分 · 読み物 ${esc(L0.audio_total)} · 単語 ${L0.words}</div><div class="bt">この回をひらく · Open ▶</div></a>`:'';
+ const months=[];E.forEach((m,i)=>{const k=m.id.slice(0,7);let g=months.find(x=>x.k===k);if(!g)months.push(g={k,items:[]});g.items.push([m,i]);});
+ const arch=months.map(g=>{const [y,mo]=g.k.split('-').map(Number);
+  return `<div class="mo">${y}年${mo}月<small>${g.items.length}回</small></div>`+g.items.map(([m,i])=>{const d=+m.id.slice(8);
+   return `<a class="ln" href="#${m.id}"><div class="d">${d}<small>${mo}月</small></div><div class="h">${esc(m.title)}<small>第${no(i)}回 · ${m.minutes}分 · 読み物 ${esc(m.audio_total)}</small></div><div class="ar" aria-hidden="true">›</div></a>`;}).join('');}).join('');
+ const nq=(DATA.next.match(/<li/g)||[]).length;
+ app.innerHTML=`<div class="page"><header><h1>${esc(DATA.title)}<small>${esc(DATA.title_en)}</small></h1><div class="meta">毎回ここに足していきます<br>いちばん新しい回が上</div></header>${hero}<span class="lbl2">レッスンのアーカイブ · Lesson archive</span>${arch}<div class="ghost">次の回はここに増えます · Next lesson goes here</div><details class="omk"><summary><i>？</i><span>おまけ：次のレッスンで聞きたいこと${nq?` <em>${nq}つ</em>`:''}</span><b>▾</b></summary>${DATA.next}</details><p class="howto" style="margin-top:22px">${esc(DATA.start)}</p>${foot()}</div>`;
+ wire();window.scrollTo(0,0);
+}
+let cur=null,chain=false;
+async function lesson(id){
+ const m=DATA.entries.find(x=>x.id===id);if(!m)return top_();
+ app.innerHTML=`<div class="page"><div class="loading">ひらいています… · Opening…</div></div>`;
+ const L=JSON.parse(new TextDecoder().decode(await dec(await get(id+".bin"))));
+ const i=DATA.entries.indexOf(m),T=DATA.entries.length,pv=DATA.entries[i+1],nx=DATA.entries[i-1];
+ const pn=`<nav class="pn">${pv?`<a href="#${pv.id}">← 前の回 · Previous<b>第${no(i+1)}回 ${esc(pv.date_label)}</b></a>`:`<span>← 前の回<b>なし（第1回）</b></span>`}${nx?`<a href="#${nx.id}">次の回 → · Next<b>第${no(i-1)}回 ${esc(nx.date_label)}</b></a>`:`<span>次の回 →<b>次のレッスンのあとに</b></span>`}<a class="up" href="#">↑ アーカイブにもどる · Back to archive</a></nav>`;
+ app.innerHTML=`<div class="page lesson"><div class="lbar"><a class="back" href="#">← アーカイブ</a>${tools()}</div><article class="ent">${L.body}</article>${pn}${foot()}</div>`;
+ const hs=[...app.querySelectorAll('article h3')];
+ // 上部（案5）：日めくり＋題＋数字の帯＋番号つき目次1行。本文の日付・題・文法チップはここへまとめる
+ const art=app.querySelector('article'),eh=art.querySelector('.eh');
+ const ttl=eh?eh.innerHTML:esc(m.title);[art.querySelector('.dt'),eh,art.querySelector('.chips')].forEach(x=>x&&x.remove());
+ const [,mo,dd]=m.id.split('-').map(Number);
+ const st=[[m.audio_total,'読み物'],[m.words,'ことば'],[m.fixes,'言い直し'],[(m.chips||[]).length||'','文法']].filter(x=>x[0]!==undefined&&x[0]!==''&&x[0]!==null);
+ const hd=document.createElement('div');hd.className='hd5';
+ hd.innerHTML=`<div class="hero5"><div class="cal"><small>${mo}月</small><b>${dd}</b><span>${m.minutes}分</span></div><div class="tt"><small>第${no(i)}回 / 全${T}回</small><h2>${ttl}</h2></div></div>`+(st.length?`<div class="stats5">${st.map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>`:'')+`<nav class="toc5" id="toc">${hs.map((h,k)=>{h.id='s'+k;const c=(h.querySelector('span')||h).cloneNode(true);c.querySelectorAll('rt').forEach(r=>r.remove());return `<a href="#${id}" data-s="s${k}"><i>${String(k+1).padStart(2,'0')}</i>${esc(c.textContent.trim())}</a>`}).join('')}</nav>`;
+ art.prepend(hd);
+ app.querySelectorAll('#toc a').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.s).scrollIntoView({behavior:'smooth',block:'start'});});
+ wire();window.scrollTo(0,0);
+ const $=s=>app.querySelector(s),$$=s=>[...app.querySelectorAll(s)];
+ // 音声は先に全部ほどいておく（タップした瞬間に鳴らすため）
+ await Promise.all(L.audio.map(async n=>{const a=$('#a'+n);if(!a)return;const u=await dec(await get(`${id}-a${n}.bin`));a.src=URL.createObjectURL(new Blob([u],{type:"audio/mpeg"}));}));
+ function stop(){if(cur){cur.pause();}$$('.play,.pall').forEach(b=>b.classList.remove('on'));$$('.ch').forEach(c=>c.classList.remove('reading'));}
+ function play(i,isChain){const a=$('#a'+i);if(!a)return;stop();chain=!!isChain;cur=a;a.currentTime=0;a.play();
+  $(`.play[data-i="${i}"]`).classList.add('on');$('#ch'+i).classList.add('reading');if(chain)$('#pall').classList.add('on');
+  a.onended=()=>{const nx=$('#a'+(i+1));if(chain&&nx){play(i+1,true);$('#ch'+(i+1)).scrollIntoView({behavior:'smooth',block:'center'})}else stop();};}
+ $$('.play').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(b.classList.contains('on')){stop();return}play(i,false)});
+ const pa=$('#pall');if(pa)pa.onclick=()=>{if(pa.classList.contains('on')){stop();return}play(1,true)};
+}
+function route(){if(cur){cur.pause();cur=null;}const id=location.hash.slice(1);if(id)lesson(id).catch(()=>top_());else top_();}
+boot();
+</script>
+</body></html>
