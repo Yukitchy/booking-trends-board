@@ -167,17 +167,24 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 </aside>
 <main><div class="col">
 <h1>ヒーロー案2に<span class="hl">セリフ10本</span>を流す試作</h1>
-<p class="lead">5案ボードの案2「字幕＋文法ポップ」を土台に、アニメ・ゲームの定番セリフを<b>10本</b>用意し、<b>1本6秒・1周60秒</b>の決まったタイミングで順番に切り替わるようにした。各セリフで「字幕が出る→指がタップ→その部分が黄色く光る→文法カードが開く→消えて次へ」が毎回同じ秒数で起きる。背景はセリフに合わせて「放課後の教室」「夕焼けの決戦の空」「RPGの草原」の3枚を切り替える。</p>
-<div class="alert"><b>本番のレッスンページはまだ変えていない。</b>このページ上で実際に動く試作。背景の3枚は前回ChatGPTの画像生成で描いたものをそのまま使い、字幕・文法カード・動きだけをコードで載せている。セリフは特定作品の丸写しではなく、アニメ・ゲームで定番の言い回し。下のボタンで1本あたりの秒数（5秒／6秒／8秒）を試せる。</div>
+<p class="lead">5案ボードの案2「字幕＋文法ポップ」を土台に、アニメ・ゲームの定番セリフを<b>10本</b>用意し、<b>1本6秒・1周60秒</b>の決まったタイミングで順番に切り替わるようにした。各セリフで「字幕が出る→指がタップ→その部分が黄色く光る→文法カードが開く→消えて次へ」が毎回同じ秒数で起きる。背景はセリフ1本ごとに、その場面に合わせた絵を10枚別々に用意し、セリフと一緒に切り替わる。</p>
+<div class="alert"><b>本番のレッスンページはまだ変えていない。</b>このページ上で実際に動く試作。背景の10枚はセリフごとに画像生成で別々に描き、字幕・文法カード・動きだけをコードで載せている。セリフは特定作品の丸写しではなく、アニメ・ゲームで定番の言い回し。下のボタンで1本あたりの秒数（5秒／6秒／8秒）を試せる。</div>
 
 <h2 id="demo"><span class="bk">＼</span> 動く試作 <span class="bk">／</span></h2>
 <p class="sub">実機390px幅の一画面目を同じ比率で縮めたモック。右の1〜10ボタン（スマホでは画面の下）を押すと、待たずにそのセリフへ切り替わる。</p>
 <div class="demo" id="demobox">
 <div class="phone"><div class="scr" id="scr">
 <div class="art">
-<img data-bg="scene" src="img/art3-scene.jpg" alt="夕焼けの差し込む放課後の教室のイラスト">
-<img data-bg="line" src="img/art3-line.jpg" alt="夕焼けの決戦の空と小さな人影のイラスト">
-<img data-bg="rpg" src="img/art3-rpg.jpg" alt="RPGのような草原と遠くの城のイラスト">
+<img data-bg="bg01" src="img/bg01-20261215b.jpg" alt="夕日の教室で腕組みしてそっぽを向くツンデレな女子生徒のイラスト">
+<img data-bg="bg02" src="img/bg02-20261215b.jpg" alt="崩れた橋で敵に立ちはだかる剣士の少年のイラスト">
+<img data-bg="bg03" src="img/bg03-20261215b.jpg" alt="焚き火のそばで微笑む兵士と遠くの教会のイラスト">
+<img data-bg="bg04" src="img/bg04-20261215b.jpg" alt="草原で魔物が現れた瞬間の勇者のイラスト">
+<img data-bg="bg05" src="img/bg05-20261215b.jpg" alt="朝の住宅街をトーストをくわえて走る女子生徒のイラスト">
+<img data-bg="bg06" src="img/bg06-20261215b.jpg" alt="雨のスタジアムで立ち上がる熱血少年のイラスト">
+<img data-bg="bg07" src="img/bg07-20261215b.jpg" alt="図書室で先輩を見つめる後輩の女子生徒のイラスト">
+<img data-bg="bg08" src="img/bg08-20261215b.jpg" alt="RPGの宿屋の受付とおばさんのイラスト">
+<img data-bg="bg09" src="img/bg09-20261215b.jpg" alt="オーラを爆発させる格闘家のイラスト">
+<img data-bg="bg10" src="img/bg10-20261215b.jpg" alt="夕方の河原で肩をすくめる青年のイラスト">
 </div>
 <div class="pop"><div class="h mono">TAP TO LEARN</div><div class="w jpf"><span class="pw"></span><span class="r mono"></span></div><div class="x"></div></div>
 <div class="subs"><div class="jp"></div><div class="en"></div></div>
@@ -222,24 +229,24 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 </ol>
 <p>この形で良ければ、本番のレッスンページ https://www.animesenseijp.com/lessons/ の一画面目に入れる作業へ進む。まだ本番は変えていない。</p>
 </div>
-<footer>レッスンページ ヒーロー案2 セリフ10本ローテーション試作 ／ 2026-12-15 ／ 背景の絵はChatGPT画像生成（前回の5案ボードと同じ3枚）、文字と動きはコード。本番ページは未変更</footer>
+<footer>レッスンページ ヒーロー案2 セリフ10本ローテーション試作 ／ 2026-12-15 ／ 背景の絵は画像生成でセリフごとに10枚、文字と動きはコード。本番ページは未変更</footer>
 </div></main></div>
 
 <script>
 /* [日本語字幕(HTML・<mark>が覚える部分), 英語字幕, カードの見出し, ローマ字, カードの説明, 背景, 一覧用の短い名前] */
 const LINES=[
- ["べ、別にあんたのためじゃ<br><mark>ないんだからね</mark>！","“I-It's not like I did it for you or anything!”","〜んだからね","n da kara ne","Insisting it's <b>NOT</b> for you. The classic tsundere ending.","scene","ツンデレ"],
- ["ここは俺に<mark>任せて</mark><br>先に行け！","“Leave this to me. Go on ahead!”","任せて","makasete","て-form links two actions: <b>leave it</b> to me, and go!","line","任せて先に行け"],
- ["この戦いが<mark>終わったら</mark>、<br>俺…結婚するんだ","“When this battle is over… I'm getting married.”","〜たら","tara","<b>Once / when</b> it's over… a textbook death flag.","line","死亡フラグ"],
- ["まものが <mark>あらわれた</mark>！","“A monster appeared!”","〜た","ta","た = <b>past tense</b>. It just appeared!","rpg","RPGの戦闘開始"],
- ["やばい、このままじゃ<br>遅刻<mark>しちゃう</mark>〜！","“Oh no, at this rate I'm gonna be late!”","〜ちゃう","chau","Short for てしまう: <b>end up</b> doing it (oops!).","scene","遅刻ダッシュ"],
- ["俺は絶対に<br><mark>諦めない</mark>！","“I will never give up!”","〜ない","nai","ない = <b>not</b>. The plain negative: I won't give up.","line","熱血"],
- ["先輩、いつになったら<br>気づいて<mark>くれない</mark>かな…","“Senpai… when will you ever notice me?”","〜てくれない？","te kurenai","Wishing someone would do it <b>for you</b>. Soft and shy.","scene","先輩"],
- ["宿屋に <mark>泊まりますか</mark>？","“Would you like to stay at the inn?”","〜ますか","masu ka","Polite <b>question</b>. Every innkeeper talks like this.","rpg","RPGの宿屋"],
- ["俺の本気を<br><mark>見せてやる</mark>！","“I'll show you my true power!”","〜てやる","te yaru","I'll do it — <b>tough-guy</b> style, aimed right at you.","line","本気を見せる"],
- ["やれやれ…<br><mark>仕方ない</mark>な","“Good grief… I guess it can't be helped.”","仕方ない","shikata nai","“It <b>can't be helped</b>.” Sigh included.","scene","やれやれ系"]
+ ["べ、別にあんたのためじゃ<br><mark>ないんだからね</mark>！","“I-It's not like I did it for you or anything!”","〜んだからね","n da kara ne","Insisting it's <b>NOT</b> for you. The classic tsundere ending.","bg01","ツンデレ"],
+ ["ここは俺に<mark>任せて</mark><br>先に行け！","“Leave this to me. Go on ahead!”","任せて","makasete","て-form links two actions: <b>leave it</b> to me, and go!","bg02","任せて先に行け"],
+ ["この戦いが<mark>終わったら</mark>、<br>俺…結婚するんだ","“When this battle is over… I'm getting married.”","〜たら","tara","<b>Once / when</b> it's over… a textbook death flag.","bg03","死亡フラグ"],
+ ["まものが <mark>あらわれた</mark>！","“A monster appeared!”","〜た","ta","た = <b>past tense</b>. It just appeared!","bg04","RPGの戦闘開始"],
+ ["やばい、このままじゃ<br>遅刻<mark>しちゃう</mark>〜！","“Oh no, at this rate I'm gonna be late!”","〜ちゃう","chau","Short for てしまう: <b>end up</b> doing it (oops!).","bg05","遅刻ダッシュ"],
+ ["俺は絶対に<br><mark>諦めない</mark>！","“I will never give up!”","〜ない","nai","ない = <b>not</b>. The plain negative: I won't give up.","bg06","熱血"],
+ ["先輩、いつになったら<br>気づいて<mark>くれない</mark>かな…","“Senpai… when will you ever notice me?”","〜てくれない？","te kurenai","Wishing someone would do it <b>for you</b>. Soft and shy.","bg07","先輩"],
+ ["宿屋に <mark>泊まりますか</mark>？","“Would you like to stay at the inn?”","〜ますか","masu ka","Polite <b>question</b>. Every innkeeper talks like this.","bg08","RPGの宿屋"],
+ ["俺の本気を<br><mark>見せてやる</mark>！","“I'll show you my true power!”","〜てやる","te yaru","I'll do it — <b>tough-guy</b> style, aimed right at you.","bg09","本気を見せる"],
+ ["やれやれ…<br><mark>仕方ない</mark>な","“Good grief… I guess it can't be helped.”","仕方ない","shikata nai","“It <b>can't be helped</b>.” Sigh included.","bg10","やれやれ系"]
 ];
-const BGNAME={scene:"教室",line:"決戦の空",rpg:"RPGの草原"};
+const BGNAME={bg01:"夕日の教室",bg02:"崩れた橋",bg03:"戦いの前夜",bg04:"魔物出現",bg05:"遅刻ダッシュ",bg06:"雨のスタジアム",bg07:"放課後の図書室",bg08:"RPGの宿屋",bg09:"本気のオーラ",bg10:"夕方の河原"};
 const N=LINES.length;
 const scr=document.getElementById('scr');
 const q=s=>scr.querySelector(s);
