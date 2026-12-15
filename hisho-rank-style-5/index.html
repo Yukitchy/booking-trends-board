@@ -1,0 +1,462 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>秘書室 デザイン5案（順位表の見た目に寄せる）</title>
+<meta name="description" content="秘書室を順位表ダッシュボードの見た目（生成り地・黒インク・赤アクセント・数字が主役）に寄せる5案。本番は未変更。">
+<meta property="og:title" content="秘書室 デザイン5案（順位表の見た目に寄せる）">
+<meta property="og:description" content="旧い紺の秘書室を、順位表と同じ『数字が主役・赤は今やる1件だけ』の見た目にする5案。本番は未変更。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/hisho-rank-style-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/hisho-rank-style-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>秘</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b;scroll-margin-top:34px}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.ref{margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ref figure{background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:10px;min-width:0}
+.ref img{width:100%;display:block;border-radius:10px;border:1px solid #e6edff}
+.ref figcaption{font-size:13px;font-weight:800;color:#0b2a7a;margin-top:8px}
+.ref figcaption span{font-weight:500;color:#5b6b93}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.mock.ph{grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+
+/* ───── 順位表の見た目（モック内だけ）：生成り #f2f1ec・黒 #191919・赤 #e0342b・Archivo数字・白カード */
+.web{border-radius:14px;overflow:hidden;border:2px solid #dbe6ff;background:#f2f1ec;container-type:inline-size;--u:calc(100cqw/1000);box-shadow:0 6px 0 #dbe6ff}
+.wb{height:calc(var(--u)*30);background:#e7e5de;display:flex;align-items:center;gap:calc(var(--u)*7);padding:0 calc(var(--u)*14)}
+.wb i{width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:50%;background:#cfccc4}
+.wb span{margin-left:calc(var(--u)*12);background:#fff;border-radius:99px;font:500 calc(var(--u)*11)/1 "Archivo",sans-serif;color:#8a867e;padding:calc(var(--u)*5) calc(var(--u)*14)}
+.rk{font-family:"Zen Kaku Gothic New","Noto Sans CJK JP",sans-serif;color:#191919;line-height:1.5;font-size:calc(var(--u)*13);padding:calc(var(--u)*18) calc(var(--u)*22) calc(var(--u)*22)}
+.phone .rk{padding:calc(var(--u)*14) calc(var(--u)*12)}
+.rk .n{font-family:"Archivo","Zen Kaku Gothic New",sans-serif;font-weight:900}
+.rk .hdr{display:flex;align-items:baseline;justify-content:space-between;gap:calc(var(--u)*10);margin-bottom:calc(var(--u)*12)}
+.rk .hdr h4{font-size:calc(var(--u)*24);font-weight:900;letter-spacing:.03em}
+.rk .hdr .mt{font-size:calc(var(--u)*11);color:#6d6a63}
+.rk .hdr .mt u{color:#191919}
+.rk .cd{background:#fff;border-radius:calc(var(--u)*14);box-shadow:0 1px 3px rgba(20,20,20,.07),0 4px 14px rgba(20,20,20,.05);padding:calc(var(--u)*14) calc(var(--u)*16)}
+.rk .cd h5{display:flex;align-items:center;gap:calc(var(--u)*8);font-size:calc(var(--u)*15);font-weight:900;margin-bottom:calc(var(--u)*6)}
+.rk .cnt{background:#191919;color:#fff;font:700 calc(var(--u)*11)/1 "Archivo",sans-serif;padding:calc(var(--u)*4) calc(var(--u)*8);border-radius:999px}
+.rk .cnt.red{background:#e0342b;color:#fff}
+.rk h5 .nt{margin-left:auto;font-size:calc(var(--u)*10.5);font-weight:500;color:#a19d95}
+.rk .mv{display:flex;align-items:center;gap:calc(var(--u)*18);border-left:calc(var(--u)*6) solid #e0342b}
+.rk .mv .lb{font-size:calc(var(--u)*11);font-weight:900;color:#e0342b;letter-spacing:.12em;display:block}
+.rk .mv .kw{font-size:calc(var(--u)*22);font-weight:900;line-height:1.25}
+.rk .mv .ms{font-size:calc(var(--u)*12);color:#6d6a63;white-space:nowrap}
+.rk .mv .ms b{color:#191919;font:900 calc(var(--u)*16) "Archivo",sans-serif}
+.rk .sec{margin-left:auto;display:flex;align-items:center;gap:calc(var(--u)*10);background:#f7f6f2;border-radius:calc(var(--u)*10);padding:calc(var(--u)*8) calc(var(--u)*12);max-width:calc(var(--u)*400)}
+.rk .av{flex:none;width:calc(var(--u)*38);height:calc(var(--u)*38);border-radius:50%;background:#191919;color:#fff;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*16);line-height:1}
+.rk .sec p{font-size:calc(var(--u)*11.5);color:#55534e;line-height:1.5}
+.rk .sec p b{display:block;color:#191919;font-size:calc(var(--u)*11)}
+.rk .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*12);margin-top:calc(var(--u)*12)}
+.rk .kp .cd{padding:calc(var(--u)*11) calc(var(--u)*16) calc(var(--u)*10)}
+.rk .kp small{display:block;font-size:calc(var(--u)*10.5);color:#8a867e;font-weight:700;letter-spacing:.1em}
+.rk .kp b{display:block;font:900 calc(var(--u)*30)/1.15 "Archivo",sans-serif}
+.rk .kp b.red,.rk .red{color:#e0342b}
+.rk .kp span{font-size:calc(var(--u)*11);color:#6d6a63}
+.rk .g2{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*12);margin-top:calc(var(--u)*12)}
+.rk .rw{display:flex;align-items:center;gap:calc(var(--u)*9);padding:calc(var(--u)*7) 0;border-bottom:1px solid #f0eee9;min-width:0}
+.rk .rw:last-child{border-bottom:0}
+.rk .rw .mn{min-width:0;flex:1}
+.rk .rw .mn b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .rw .mn span{display:block;color:#a19d95;font-size:calc(var(--u)*11);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .go{flex:none;display:inline-block;background:#e0342b;color:#fff;font-size:calc(var(--u)*10);font-weight:900;padding:calc(var(--u)*2) calc(var(--u)*7);border-radius:calc(var(--u)*4)}
+.rk .tg{flex:none;display:inline-block;background:#f0eee9;color:#55534e;font-size:calc(var(--u)*10);font-weight:700;padding:calc(var(--u)*2) calc(var(--u)*7);border-radius:calc(var(--u)*4)}
+.rk .ob{flex:none;border:calc(var(--u)*2) solid #191919;border-radius:999px;font-weight:900;font-size:calc(var(--u)*11);padding:calc(var(--u)*5) calc(var(--u)*12);background:#fff;line-height:1.2}
+.rk .ob.blk{background:#191919;color:#fff}
+.rk .ob.r{background:#e0342b;border-color:#e0342b;color:#fff}
+.rk .faded{opacity:.42}
+
+/* 2 一件ずつ（スマホ） */
+.phone{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:40px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.phone .scr{position:relative;aspect-ratio:390/844;border-radius:31px;overflow:hidden;background:#f2f1ec;container-type:inline-size;--u:calc(100cqw/390)}
+.phone .rk{font-size:calc(var(--u)*13)}
+.m2 .hdr h4{font-size:calc(var(--u)*22)}
+.m2 .prog{display:flex;justify-content:space-between;font-size:calc(var(--u)*11.5);color:#6d6a63;font-weight:700}
+.m2 .prog b{font:900 calc(var(--u)*14) "Archivo",sans-serif;color:#191919}
+.m2 .pb{height:calc(var(--u)*6);background:#e3e1db;border-radius:99px;margin:calc(var(--u)*6) 0 calc(var(--u)*12);overflow:hidden}
+.m2 .pb i{display:block;height:100%;width:37%;background:#191919;border-radius:99px;animation:m2p 6s ease-in-out infinite}
+@keyframes m2p{0%,40%{width:37%}60%,100%{width:41%}}
+.m2 .big{border-left:calc(var(--u)*6) solid #e0342b;padding:calc(var(--u)*14)}
+.m2 .big .lb{font-size:calc(var(--u)*11);font-weight:900;color:#e0342b;letter-spacing:.12em}
+.m2 .big .kw{font-size:calc(var(--u)*21);font-weight:900;line-height:1.3;margin:calc(var(--u)*4) 0 calc(var(--u)*8)}
+.m2 .big .why{font-size:calc(var(--u)*12);color:#55534e;background:#f7f6f2;border-radius:calc(var(--u)*10);padding:calc(var(--u)*9) calc(var(--u)*11)}
+.m2 .big .st{display:grid;grid-template-columns:1fr 1fr 1fr;margin:calc(var(--u)*10) 0;border-top:1px solid #f0eee9;border-bottom:1px solid #f0eee9;padding:calc(var(--u)*8) 0;text-align:center}
+.m2 .big .st small{display:block;font-size:calc(var(--u)*10);color:#8a867e;font-weight:700}
+.m2 .big .st b{font:900 calc(var(--u)*19)/1.2 "Archivo",sans-serif}
+.m2 .bt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:calc(var(--u)*6)}
+.m2 .bt span{display:flex;align-items:center;justify-content:center;height:calc(var(--u)*42);border-radius:999px;font-weight:900;font-size:calc(var(--u)*12.5);border:calc(var(--u)*2) solid #191919;background:#fff;line-height:1}
+.m2 .bt span:first-child{background:#e0342b;border-color:#e0342b;color:#fff}
+.m2 .nx{font-size:calc(var(--u)*11);font-weight:900;color:#8a867e;letter-spacing:.1em;margin:calc(var(--u)*14) calc(var(--u)*2) calc(var(--u)*4)}
+.m2 .big{animation:m2c 6s ease-in-out infinite}
+@keyframes m2c{0%,42%{transform:none;opacity:1}50%{transform:translateX(-110%);opacity:0}51%{transform:translateX(30%);opacity:0}60%,100%{transform:none;opacity:1}}
+
+/* 3 待ち日数ランキング */
+.m3 .lst .rw{gap:calc(var(--u)*14);padding:calc(var(--u)*9) 0}
+.m3 .dn{flex:none;width:calc(var(--u)*64);font:900 calc(var(--u)*24)/1 "Archivo",sans-serif;text-align:right}
+.m3 .dn small{font-size:calc(var(--u)*11);color:#a19d95;margin-left:calc(var(--u)*2)}
+.m3 .dv{display:flex;align-items:center;gap:calc(var(--u)*10);font-size:calc(var(--u)*11);color:#a19d95;font-weight:700;letter-spacing:.1em;margin:calc(var(--u)*8) 0 calc(var(--u)*2)}
+.m3 .dv:after{content:"";flex:1;border-top:1px dashed #d8d5cd}
+.m3 .sg{display:flex;border:calc(var(--u)*2) solid #191919;border-radius:999px;overflow:hidden;margin-left:auto}
+.m3 .sg span{font-weight:900;font-size:calc(var(--u)*11.5);padding:calc(var(--u)*4) calc(var(--u)*12);background:#fff}
+.m3 .sg span.on{background:#191919;color:#fff}
+
+/* 4 文字だけのトレカ */
+.m4 .tc{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*12);margin-top:calc(var(--u)*12)}
+.m4 .card4{background:#fff;border-radius:calc(var(--u)*14);box-shadow:0 1px 3px rgba(20,20,20,.07),0 4px 14px rgba(20,20,20,.05);padding:calc(var(--u)*14) calc(var(--u)*13);display:flex;flex-direction:column;min-width:0;position:relative;overflow:hidden}
+.m4 .card4.hot{box-shadow:inset 0 calc(var(--u)*5) 0 #e0342b,0 4px 14px rgba(20,20,20,.05)}
+.m4 .card4 small{font-size:calc(var(--u)*11);font-weight:900;letter-spacing:.08em;color:#6d6a63}
+.m4 .card4 .big{font:900 calc(var(--u)*64)/1 "Archivo",sans-serif;margin:calc(var(--u)*8) 0 calc(var(--u)*2)}
+.m4 .card4 .old{font-size:calc(var(--u)*11);color:#6d6a63}
+.m4 .card4 .old b{font-family:"Archivo",sans-serif;color:#191919}
+.m4 .card4 ul{list-style:none;padding:0;margin:calc(var(--u)*10) 0;border-top:1px solid #f0eee9;font-size:calc(var(--u)*11.5)}
+.m4 .card4 li{padding:calc(var(--u)*5) 0;border-bottom:1px solid #f0eee9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m4 .card4 .ob{margin-top:auto;text-align:center}
+.m4 .card4.quiet{opacity:.5}
+.m4 .card4:nth-child(2){animation:m4f 5s ease-in-out infinite}
+@keyframes m4f{0%,70%,100%{transform:none}80%{transform:translateY(calc(var(--u)*-6))}}
+
+/* 5 推移グラフ＋区分スイッチ */
+.m5 .ch{margin-top:calc(var(--u)*12)}
+.m5 .lg{display:flex;gap:calc(var(--u)*14);font-size:calc(var(--u)*11);color:#6d6a63;margin-bottom:calc(var(--u)*4)}
+.m5 .lg i{display:inline-block;width:calc(var(--u)*14);height:calc(var(--u)*3);border-radius:2px;margin-right:calc(var(--u)*5);vertical-align:middle}
+.m5 svg{display:block;width:100%;height:auto}
+.m5 .line{stroke-dasharray:900;stroke-dashoffset:900;animation:m5d 4s ease-out infinite}
+@keyframes m5d{70%,100%{stroke-dashoffset:0}}
+.m5 .fl{display:flex;gap:calc(var(--u)*6);margin:calc(var(--u)*4) 0 calc(var(--u)*6);flex-wrap:wrap}
+.m5 .fl span{border:calc(var(--u)*2) solid #191919;border-radius:999px;font-weight:900;font-size:calc(var(--u)*11.5);padding:calc(var(--u)*3) calc(var(--u)*11);background:#fff}
+.m5 .fl span.on{background:#191919;color:#fff}
+.m5 .fl span b{font-family:"Archivo",sans-serif;margin-left:calc(var(--u)*4)}
+.m5 .fl span.on b{color:#ff8d86}
+
+@media (prefers-reduced-motion:reduce){.web *,.phone *{animation:none!important}}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .ref{grid-template-columns:1fr}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock,.mock.ph{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 0;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+</style></head><body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 順位表まるごと</a>
+<a href="#p2">2 一件ずつ集中</a>
+<a href="#p3">3 待ち日数ランキング</a>
+<a href="#p4">4 文字だけのトレカ</a>
+<a href="#p5">5 推移グラフ＋切替</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+</aside>
+<main><div class="col">
+<div class="kicker">HISHO ROOM ＼ 見た目5案 ／</div>
+<h1>秘書室を<span class="hl">順位表の見た目</span>に寄せる5案</h1>
+<p class="lead">秘書室は今も<b>紺地の旧デザイン</b>のまま（Podcast・BOT異常・PJ積み残し・SEO担当・音声の5区画が縦に長く続く）。一方の順位表は<b>生成り地・黒インク・赤は「今日の1手」だけ・数字が主役</b>で、ひと目で「今日どれをやるか」が分かる。この順位表の型を秘書室にどう移すかを5通り並べた。</p>
+<div class="alert"><b>前提。</b>本番の秘書室・順位表は変えていない。モックの件数は 12/15 10:05 の秘書室の実数（判断待ち32件：Podcast 5・BOT異常 8・PJ積み残し 5・SEO担当 13・音声 1）で、中身は一部ぼかした。配色・文字（Archivo＋Zen Kaku Gothic New）・カードの角丸と影は、今の順位表から値をそのまま写している。</div>
+<div class="ref">
+<figure><img src="img/rank-current.jpg" alt="今の順位表の上半分" loading="lazy"><figcaption>寄せる元：今の順位表 <span>（今日の1手＋KPI4枚＋白カード）</span></figcaption></figure>
+<figure><img src="img/hisho-current.jpg" alt="今の秘書室の上半分" loading="lazy"><figcaption>今の秘書室 <span>（紺地・区画が縦に続く旧デザイン）</span></figcaption></figure>
+</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">順位表との揃い＝並べて開いたとき同じ道具に見えるか。片付けの速さ＝開いてから1件目に着手するまでの短さ。作りやすさ＝今の collect.py の出力（区画ごとの項目リスト）だけで描けるか。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:22%"><col style="width:38%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"></colgroup>
+<tr><th>案</th><th>どう見えるか</th><th>順位表との揃い</th><th>片付けの速さ</th><th>作りやすさ</th><th>総合</th></tr>
+<tr><td>1 順位表まるごと<span class=rec>推し</span></td><td>「今やる1件」の赤罫カード＋KPI4枚＋区画ごとの白カード2列。順位表と骨格が同じ</td><td>96</td><td>82</td><td>90</td><td><b>89</b></td></tr>
+<tr><td>2 一件ずつ集中</td><td>スマホ向け。大きな1件だけを出し、着手・あとで・静音で次の1件へ送る</td><td>72</td><td>94</td><td>84</td><td><b>83</b></td></tr>
+<tr><td>3 待ち日数ランキング</td><td>順位の数字の代わりに「待ち日数」を大きく。古い順に1本の表、静音候補は薄く</td><td>86</td><td>84</td><td>88</td><td><b>86</b></td></tr>
+<tr><td>4 文字だけのトレカ</td><td>5区画を5枚のカードに。件数を特大の数字で、急ぎの区画だけ上端が赤</td><td>90</td><td>70</td><td>86</td><td><b>82</b></td></tr>
+<tr><td>5 推移グラフ＋切替</td><td>判断待ちの件数を日／週／月で線グラフに。下で区画を切り替えて一覧</td><td>88</td><td>68</td><td>70</td><td><b>75</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア">
+<div class="sb"><span>1 まるごと</span><span class="tr"><i style="width:89%"></i></span><span class="v">89</span></div><div class="sb"><span>3 待ち日数</span><span class="tr"><i style="width:86%"></i></span><span class="v">86</span></div><div class="sb"><span>2 一件ずつ</span><span class="tr"><i style="width:83%"></i></span><span class="v">83</span></div><div class="sb"><span>4 トレカ</span><span class="tr"><i style="width:82%"></i></span><span class="v">82</span></div><div class="sb"><span>5 推移グラフ</span><span class="tr"><i style="width:75%"></i></span><span class="v">75</span></div>
+</div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>順位表まるごと<span class="rec">推し</span></h3><p class="tag">順位表の骨格をそのまま移す。赤は「今やる1件」だけ、あとは黒と白で静かに</p></div></div>
+<div class="mock">
+<div class="web" id="mk1"><div class="wb"><i></i><i></i><i></i><span>hisho.html</span></div>
+<div class="rk m1">
+<div class="hdr"><h4>秘書室</h4><span class="mt">12/15 10:05 生成 ／ 判断待ち 32件 ／ 出典：承認タイム集計 ／ <u>メール室 →</u></span></div>
+<div class="cd mv"><div><span class="lb">今やる1件</span><div class="kw">レッスン二重売りの穴（12/20 20:00）</div></div><div class="ms">待ち <b>1</b>日<br>区画 <b>PJ</b></div>
+<div class="sec"><span class="av">秘</span><p><b>秘書より</b>片方で予約済み。もう片方の枠を閉じれば終わり、1分で済みます。</p><span class="ob r">着手させる</span></div></div>
+<div class="kp">
+<div class="cd"><small>判断待ち</small><b class="red">32</b><span>きのう 35 ／ −3</span></div>
+<div class="cd"><small>一番古い</small><b>22<small style="display:inline;font-size:calc(var(--u)*13)">日</small></b><span>BOT みまもり</span></div>
+<div class="cd"><small>けさ片付け</small><b>12</b><span>承認タイム 8:00</span></div>
+<div class="cd"><small>確認待ち</small><b>16</b><span>取り消せない操作</span></div>
+</div>
+<div class="g2">
+<div class="cd"><h5>BOT異常 <span class="cnt red">8件</span><span class="nt">全部診る →</span></h5>
+<div class="rw"><span class="go">22日</span><div class="mn"><b>approval-morning のログが止まっている</b><span>期待 ≦26時間</span></div><span class="ob">診る</span></div>
+<div class="rw"><span class="tg">3時間</span><div class="mn"><b>login-watch のログが止まっている</b><span>期待 ≦25分</span></div><span class="ob">診る</span></div>
+<div class="rw"><span class="tg">今朝</span><div class="mn"><b>shokunin-sync で同期エラー</b><span>請求書フォルダの権限</span></div><span class="ob">診る</span></div>
+</div>
+<div class="cd"><h5>SEO担当 <span class="cnt">13件</span><span class="nt">全部やる →</span></h5>
+<div class="rw"><span class="tg">Viator</span><div class="mn"><b>商品タイトルと説明冒頭の差し替え</b><span>文面あり・貼るだけ</span></div><span class="ob">承認</span></div>
+<div class="rw"><span class="tg">SNS</span><div class="mn"><b>tips記事の告知投稿 3本</b><span>下書きあり</span></div><span class="ob">承認</span></div>
+<div class="rw"><span class="tg">広告</span><div class="mn"><b>広告出稿の文面</b><span>支払い止まりの解消後</span></div><span class="ob">承認</span></div>
+</div>
+<div class="cd"><h5>Podcast <span class="cnt">5件</span><span class="nt">検聴／GO待ち</span></h5>
+<div class="rw"><span class="tg">北坂戸</span><div class="mn"><b>大場先生の目と70万円のICL</b><span>聴き所11・2倍速で12:05</span></div><span class="ob">検聴</span></div>
+<div class="rw"><span class="tg">北坂戸</span><div class="mn"><b>同窓会やろうよ</b><span>聴き所6・2倍速で12:06</span></div><span class="ob">検聴</span></div>
+</div>
+<div class="cd"><h5>PJ積み残し <span class="cnt">5件</span><span class="nt">全部やる →</span></h5>
+<div class="rw"><span class="go">急ぎ</span><div class="mn"><b>広告の支払い止まりを解消</b><span>カード更新→未払いを支払う</span></div><span class="ob">着手</span></div>
+<div class="rw"><span class="tg">ギフト</span><div class="mn"><b>渡し忘れ？ ぬいぐるみ → 生徒さん</b><span>ギフト蔵 11/10</span></div><span class="ob">着手</span></div>
+</div>
+</div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>開くと一番上に赤罫の「今やる1件」。秘書が急ぎ×短さで1件だけ選び、右の吹き出しで「何をすれば終わるか」をひとこと</span></div><div><i>2</i><span>その下にKPI4枚（判断待ち・一番古い・けさ片付け・確認待ち）。きのうとの差で溜まり具合が分かる</span></div><div><i>3</i><span>区画は白カードの2列。件数のピルは黒、BOT異常など急ぎが混じる区画だけ赤</span></div><div><i>4</i><span>行の右端の丸ボタン（診る／承認／着手）は今の「Claudeに着手させる」と同じ動き。詳しくは行をタップで開く</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>順位表と並べて開いても同じ道具に見える。色・文字・角丸がまったく同じ</li><li>赤が「今やる1件」と急ぎだけに絞られ、32件あっても最初の1件で迷わない</li><li>今の collect.py の区画分けをそのまま使えて、作り直しが小さい</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>スマホでは2列が1列になり、今と同じく縦に長くなる（2の一件ずつを スマホ表示に組み合わせると解消）</li><li>「今やる1件」の選び方（急ぎ×短さ）を最初に何日か見て調整する</li></ul></div>
+</div>
+<div class="meter">順位表との揃い<div class="bar"><i style="width:96%"></i></div>片付けの速さ<div class="bar"><i style="width:82%"></i></div>作りやすさ<div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" data-pick="秘書室のデザインは 1 順位表まるごと で進めて">1 これにする</button>
+</section>
+
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>一件ずつ集中</h3><p class="tag">スマホで開いたら大きな1件だけ。片付けると次の1件がせり出す</p></div></div>
+<div class="mock ph">
+<div class="phone" id="mk2"><div class="scr"><div class="rk m2">
+<div class="hdr"><h4>秘書室</h4><span class="mt">10:05</span></div>
+<div class="prog"><span>けさ <b>12</b> 件片付け</span><span>のこり <b>20</b> 件</span></div>
+<div class="pb"><i></i></div>
+<div class="cd big"><span class="lb">次の1件　1 / 20</span><div class="kw">レッスン二重売りの穴（12/20 20:00）</div>
+<div class="why">片方で予約済みなのに、もう片方の客には空きに見えている。もう片方の枠を閉じれば終わり。</div>
+<div class="st"><div><small>待ち</small><b>1日</b></div><div><small>手間</small><b>1分</b></div><div><small>区画</small><b>PJ</b></div></div>
+<div class="bt"><span>着手させる</span><span>あとで</span><span>静音</span></div>
+</div>
+<div class="nx">このあと</div>
+<div class="cd" style="padding:calc(var(--u)*4) calc(var(--u)*12)">
+<div class="rw"><span class="go">急ぎ</span><div class="mn"><b>広告の支払い止まり</b></div><span class="tg">PJ</span></div>
+<div class="rw"><span class="tg">22日</span><div class="mn"><b>approval-morning ログ止まり</b></div><span class="tg">BOT</span></div>
+<div class="rw faded"><span class="tg">9日</span><div class="mn"><b>大場先生の目と70万円のICL</b></div><span class="tg">Podcast</span></div>
+<div class="rw faded"><span class="tg">5日</span><div class="mn"><b>Viator商品ページの差し替え</b></div><span class="tg">SEO</span></div>
+</div>
+</div></div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>上に「けさ12件片付け・のこり20件」と黒い進み具合の線</span></div><div><i>2</i><span>真ん中に次の1件だけを大きく。何が起きていて何をすれば終わるかを2行で、待ち日数・手間・区画を数字で</span></div><div><i>3</i><span>「着手させる」でClaudeが動き、カードが左へ抜けて次の1件がせり出す。「あとで」は列の後ろへ、「静音」は mute に入れる</span></div><div><i>4</i><span>下の「このあと」は3〜4件だけ。先のものほど薄くして、目は真ん中の1件に集める</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>片付けが一番速い。開いて親指1回で1件目に着手できる</li><li>32件の長いページを読まなくていい。朝のスマホ確認に向く</li><li>進み具合の線で「今日はここまで」の区切りがつく</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>全体の見渡しは弱い。区画ごとにまとめて見る日には向かない</li><li>順位表とは配色は同じでも骨格が違う（PC表示は1と組み合わせる想定）</li></ul></div>
+</div>
+<div class="meter">順位表との揃い<div class="bar"><i style="width:72%"></i></div>片付けの速さ<div class="bar"><i style="width:94%"></i></div>作りやすさ<div class="bar"><i style="width:84%"></i></div></div>
+<button class="pick" data-pick="秘書室のデザインは 2 一件ずつ集中 で進めて">2 これにする</button>
+</section>
+
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>待ち日数ランキング</h3><p class="tag">順位の数字の代わりに「何日待たせているか」を大きく。古い順に1本の表</p></div></div>
+<div class="mock">
+<div class="web" id="mk3"><div class="wb"><i></i><i></i><i></i><span>hisho.html</span></div>
+<div class="rk m3">
+<div class="hdr"><h4>秘書室</h4><span class="mt">12/15 10:05 生成 ／ 判断待ち 32件 ／ <u>メール室 →</u></span></div>
+<div class="cd mv"><div><span class="lb">今やる1件</span><div class="kw">レッスン二重売りの穴（12/20 20:00）</div></div><div class="ms">待ち <b>1</b>日 ・ 手間 <b>1</b>分</div><span class="ob r" style="margin-left:auto">着手させる</span></div>
+<div class="cd" style="margin-top:calc(var(--u)*12)">
+<h5>待たせている順 <span class="cnt">32件</span><span class="m3 sg" style="margin-left:auto"><span class="on">全部</span><span>BOT</span><span>SEO</span><span>Podcast</span><span>PJ</span></span></h5>
+<div class="lst">
+<div class="rw"><span class="dn red">1<small>日</small></span><div class="mn"><b>広告の支払い止まりを解消</b><span>サービス停止中 ・ 急ぎ</span></div><span class="go">急ぎ</span><span class="ob">着手</span></div>
+<div class="rw"><span class="dn">35<small>日</small></span><div class="mn"><b>渡し忘れ？ ぬいぐるみ → 生徒さん</b><span>ギフト蔵 ・ 11/10</span></div><span class="tg">PJ</span><span class="ob">着手</span></div>
+<div class="rw"><span class="dn">22<small>日</small></span><div class="mn"><b>approval-morning のログが止まっている</b><span>みまもり ・ 期待 ≦26時間</span></div><span class="tg">BOT</span><span class="ob">診る</span></div>
+<div class="rw"><span class="dn">9<small>日</small></span><div class="mn"><b>北坂戸ラジオ「大場先生の目と70万円のICL」</b><span>聴き所11 ・ 2倍速で12:05</span></div><span class="tg">Podcast</span><span class="ob">検聴</span></div>
+<div class="rw"><span class="dn">5<small>日</small></span><div class="mn"><b>Viator商品タイトルと説明冒頭の差し替え</b><span>文面あり ・ 貼るだけ</span></div><span class="tg">SEO</span><span class="ob">承認</span></div>
+</div>
+<div class="dv">静音候補（長く放置でも困っていないもの）</div>
+<div class="lst faded">
+<div class="rw"><span class="dn">165<small>日</small></span><div class="mn"><b>meta-dm-watch のログが止まっている</b><span>使っていない可能性</span></div><span class="tg">BOT</span><span class="ob">静音</span></div>
+<div class="rw"><span class="dn">211<small>語</small></span><div class="mn"><b>赤ペン台帳に未確認の候補</b><span>判断が要る語</span></div><span class="tg">音声</span><span class="ob">見る</span></div>
+</div>
+</div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>順位表の「8.4」のような大きな数字の位置に、待ち日数を置く。数字を目で追うだけで「放置しているもの」が分かる</span></div><div><i>2</i><span>区画で分けず1本の表。上の切替（全部・BOT・SEO…）は順位表の「日・週・月」と同じ黒い切替部品</span></div><div><i>3</i><span>急ぎは日数が小さくても赤で上に。100日超えなど困っていないものは下の「静音候補」に薄く落とす（順位表の圏外と同じ扱い）</span></div><div><i>4</i><span>静音ボタンで mute へ。薄い段が減るほど表が締まる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>「ずっと放置している物」が一番目立つ。溜まりの原因が見える</li><li>順位表の「数字が主役・圏外は薄く」をそのまま移せる</li><li>1本の表なので collect.py の出力を日付で並べ替えるだけで描ける</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>区画ごとの「全部やる」「全部診る」が切替の中に隠れる</li><li>待ち日数を取れない項目（作られた日が残っていない物）は日付の記録を足す必要がある</li></ul></div>
+</div>
+<div class="meter">順位表との揃い<div class="bar"><i style="width:86%"></i></div>片付けの速さ<div class="bar"><i style="width:84%"></i></div>作りやすさ<div class="bar"><i style="width:88%"></i></div></div>
+<button class="pick" data-pick="秘書室のデザインは 3 待ち日数ランキング で進めて">3 これにする</button>
+</section>
+
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>文字だけのトレカ</h3><p class="tag">5区画を5枚のカードに。件数を特大の数字で並べ、急ぎの区画だけ上端が赤</p></div></div>
+<div class="mock">
+<div class="web" id="mk4"><div class="wb"><i></i><i></i><i></i><span>hisho.html</span></div>
+<div class="rk m4">
+<div class="hdr"><h4>秘書室</h4><span class="mt">12/15 10:05 生成 ／ 判断待ち <b class="n">32</b>件 ／ <u>メール室 →</u></span></div>
+<div class="cd mv"><div><span class="lb">今やる1件</span><div class="kw">レッスン二重売りの穴（12/20 20:00）</div></div><div class="sec"><span class="av">秘</span><p><b>秘書より</b>赤い2枚（BOT・PJ）から先に。SEOは貼るだけの物が多いので午後でも。</p></div></div>
+<div class="tc">
+<div class="card4 hot"><small>BOT異常</small><div class="big red">8</div><div class="old">一番古い <b>22</b>日</div><ul><li>approval-morning 止まり</li><li>login-watch 止まり</li><li>shokunin-sync エラー</li></ul><span class="ob blk">全部診る</span></div>
+<div class="card4 hot"><small>PJ積み残し</small><div class="big red">5</div><div class="old">一番古い <b>35</b>日</div><ul><li>二重売りの穴</li><li>広告の支払い止まり</li><li>ギフト渡し忘れ？</li></ul><span class="ob blk">全部やる</span></div>
+<div class="card4"><small>SEO担当</small><div class="big">13</div><div class="old">一番古い <b>5</b>日</div><ul><li>Viator 文面差し替え</li><li>tips告知 3本</li><li>広告文面</li></ul><span class="ob">全部やる</span></div>
+<div class="card4"><small>Podcast</small><div class="big">5</div><div class="old">一番古い <b>9</b>日</div><ul><li>大場先生の目とICL</li><li>同窓会やろうよ</li><li>103万円の壁</li></ul><span class="ob">検聴する</span></div>
+<div class="card4 quiet"><small>音声</small><div class="big">1</div><div class="old">赤ペン候補 <b>211</b>語</div><ul><li>赤ペン台帳の確認</li><li>&nbsp;</li><li>&nbsp;</li></ul><span class="ob">見る</span></div>
+</div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>順位表のモチーフ「文字だけのトレカ・数字が主役」をそのまま。5枚が横一列で、件数が一番大きい字</span></div><div><i>2</i><span>急ぎが混じる区画だけカード上端に赤い帯。今日は BOT と PJ の2枚</span></div><div><i>3</i><span>カードには上位3件だけ。押すとそのカードが開いて全件が出る。ボタンは今の「全部診る」「全部やる」</span></div><div><i>4</i><span>件数が少ない・急ぎでない区画は薄く（今日は音声）</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>5区画の溜まり具合が横一列で一瞬で比べられる</li><li>見た目が一番すっきりして、順位表のモチーフにも一番近い</li><li>区画ごとの「全部やる」がそのまま使える</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>1件ずつの中身はカードを開くまで見えない。片付けの速さは落ちる</li><li>スマホでは5枚が縦に並ぶので、横スクロールのカード送りにする必要がある</li></ul></div>
+</div>
+<div class="meter">順位表との揃い<div class="bar"><i style="width:90%"></i></div>片付けの速さ<div class="bar"><i style="width:70%"></i></div>作りやすさ<div class="bar"><i style="width:86%"></i></div></div>
+<button class="pick" data-pick="秘書室のデザインは 4 文字だけのトレカ で進めて">4 これにする</button>
+</section>
+
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>推移グラフ＋区分切替</h3><p class="tag">判断待ちの件数を日・週・月の線グラフに。溜まっているのか減っているのかを見る</p></div></div>
+<div class="mock">
+<div class="web" id="mk5"><div class="wb"><i></i><i></i><i></i><span>hisho.html</span></div>
+<div class="rk m5">
+<div class="hdr"><h4>秘書室</h4><span class="mt">12/15 10:05 生成 ／ 判断待ち 32件 ／ <u>メール室 →</u></span></div>
+<div class="kp">
+<div class="cd"><small>判断待ち</small><b class="red">32</b><span>きのう 35 ／ −3</span></div>
+<div class="cd"><small>7日で増えた</small><b>41</b><span>1日 5.9件</span></div>
+<div class="cd"><small>7日で片付け</small><b>48</b><span>1日 6.9件</span></div>
+<div class="cd"><small>空になるまで</small><b>32<small style="display:inline;font-size:calc(var(--u)*13)">日</small></b><span>今のペースなら</span></div>
+</div>
+<div class="cd ch"><h5>判断待ちの推移 <span class="m3 sg" style="margin-left:auto;display:flex;border:calc(var(--u)*2) solid #191919;border-radius:999px;overflow:hidden"><span class="on" style="font-weight:900;font-size:calc(var(--u)*11.5);padding:calc(var(--u)*4) calc(var(--u)*12);background:#191919;color:#fff">日</span><span style="font-weight:900;font-size:calc(var(--u)*11.5);padding:calc(var(--u)*4) calc(var(--u)*12);background:#fff">週</span><span style="font-weight:900;font-size:calc(var(--u)*11.5);padding:calc(var(--u)*4) calc(var(--u)*12);background:#fff">月</span></span></h5>
+<div class="lg"><span><i style="background:#191919"></i>判断待ち</span><span><i style="background:#e0342b"></i>片付けた数</span></div>
+<svg viewBox="0 0 720 150" aria-hidden="true">
+<g stroke="#f0eee9"><line x1="30" y1="20" x2="710" y2="20"/><line x1="30" y1="65" x2="710" y2="65"/><line x1="30" y1="110" x2="710" y2="110"/></g>
+<g fill="#e0342b" opacity=".85"><rect x="52" y="104" width="14" height="16"/><rect x="149" y="98" width="14" height="22"/><rect x="246" y="108" width="14" height="12"/><rect x="343" y="92" width="14" height="28"/><rect x="440" y="100" width="14" height="20"/><rect x="537" y="96" width="14" height="24"/><rect x="634" y="88" width="14" height="32"/></g>
+<path class="line" d="M59 52 L156 40 L253 30 L350 44 L447 38 L544 50 L641 60" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
+<g font-family="Archivo,sans-serif" font-size="11" fill="#8a867e" text-anchor="middle"><text x="59" y="140">12/9</text><text x="156" y="140">12/10</text><text x="253" y="140">12/11</text><text x="350" y="140">12/12</text><text x="447" y="140">12/13</text><text x="544" y="140">12/14</text><text x="641" y="140">12/15</text></g>
+<g font-family="Archivo,sans-serif" font-size="11" fill="#a19d95" text-anchor="end"><text x="24" y="24">50</text><text x="24" y="69">30</text><text x="24" y="114">10</text></g>
+</svg>
+</div>
+<div class="cd" style="margin-top:calc(var(--u)*12)">
+<div class="fl"><span class="on">全部<b>32</b></span><span>BOT<b>8</b></span><span>SEO<b>13</b></span><span>Podcast<b>5</b></span><span>PJ<b>5</b></span><span>音声<b>1</b></span></div>
+<div class="rw"><span class="go">急ぎ</span><div class="mn"><b>レッスン二重売りの穴（12/20 20:00）</b><span>PJ ・ 1分</span></div><span class="ob r">着手させる</span></div>
+<div class="rw"><span class="tg">22日</span><div class="mn"><b>approval-morning のログが止まっている</b><span>BOT ・ みまもり</span></div><span class="ob">診る</span></div>
+</div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>KPI4枚は「判断待ち・7日で増えた・7日で片付け・空になるまで」。ペースが数字で出る</span></div><div><i>2</i><span>順位表のクリック推移と同じ部品で、判断待ち（黒の線）と片付けた数（赤の棒）を日・週・月で切り替え</span></div><div><i>3</i><span>下は区画の切替ピル（件数つき）＋一覧。順位表の「日・週・月」と同じ黒い切替</span></div><div><i>4</i><span>毎朝の承認タイムの集計を日別に貯めて線にする</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>「最近溜まり気味か」が週単位で分かる。BOTを減らす・静音を増やす判断の材料になる</li><li>順位表のグラフ部品・切替部品をそのまま使い回せる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>毎日の件数の記録が今は無い。貯め始めてから2週間ほどは線が短い</li><li>グラフが上に来る分、1件目への着手は一番遠い</li></ul></div>
+</div>
+<div class="meter">順位表との揃い<div class="bar"><i style="width:88%"></i></div>片付けの速さ<div class="bar"><i style="width:68%"></i></div>作りやすさ<div class="bar"><i style="width:70%"></i></div></div>
+<button class="pick" data-pick="秘書室のデザインは 5 推移グラフ＋区分切替 で進めて">5 これにする</button>
+</section>
+
+<div class="final" id="final">
+<h2>推し案は1「順位表まるごと」。スマホ表示だけ2「一件ずつ集中」に</h2>
+<p>推し案は1「順位表まるごと」。順位表と同じ骨格（赤罫の「今やる1件」＋KPI4枚＋白カード2列）なので、2つを並べて開いても同じ道具に見える。赤が「今やる1件」と急ぎの区画だけに絞られ、32件あっても最初の1件で迷わない。今の collect.py の区画分けをそのまま使えるので作り直しも小さい。</p>
+<p>弱いのはスマホで縦に長くなる点なので、スマホ幅のときだけ2「一件ずつ集中」の表示に切り替える組み合わせがおすすめ。3「待ち日数ランキング」の大きな日数表示は、1の各行の左バッジ（22日など）として小さく取り込んである。5のグラフは毎日の件数を貯め始めてからでも遅くない。番号を選んでコピーして、チャットに貼ってやぁん。</p>
+</div>
+<footer>秘書室 デザイン5案（順位表の見た目に寄せる） ／ 2026-12-15 ／ 件数は 12/15 10:05 の実数、中身は一部ぼかし。本番の秘書室・順位表は未変更</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ">
+<button type="button" data-plan="p1" class="on"><img src="img/thumb-1.jpg" alt=""><span>1まるごと</span></button>
+<button type="button" data-plan="p2"><img src="img/thumb-2.jpg" alt=""><span>2一件ずつ</span></button>
+<button type="button" data-plan="p3"><img src="img/thumb-3.jpg" alt=""><span>3待ち日数</span></button>
+<button type="button" data-plan="p4"><img src="img/thumb-4.jpg" alt=""><span>4トレカ</span></button>
+<button type="button" data-plan="p5"><img src="img/thumb-5.jpg" alt=""><span>5グラフ</span></button>
+</nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
