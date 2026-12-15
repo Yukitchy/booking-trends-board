@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensei Desk 配色5案</title>
+<meta name="description" content="ロゴ案1「机とノート」の濃紺と黄に合わせた、Sensei Deskのサイト配色5案。PCとスマホのモックつき。">
+<meta property="og:title" content="Sensei Desk 配色5案">
+<meta property="og:description" content="生成りノート、白い机、夜の机、淡い藍、二色だけの5案。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/sensei-desk-color-5/og-20261216.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/sensei-desk-color-5/">
+<link rel="icon" href="img/logo1.png">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.plan{scroll-margin-top:16px}
+.hd{display:flex;align-items:center;gap:16px}
+.hd .num{flex:0 0 auto}
+.hd .ttl{font-weight:900;color:#0b2a7a;font-size:24px;line-height:1.25}
+.hd .tag{color:#8a6d00;font-weight:700;font-size:15px;line-height:1.4}
+.mocks{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin:16px 0}
+.mocklabel{font-size:12px;font-weight:800;color:#5b6b93;margin:0 0 6px;letter-spacing:.08em}
+.mockui{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:14px;font-size:13px;line-height:1.5}
+.mockui.phone{max-width:230px;margin:0 auto;width:100%}
+.mhead{display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:10px}
+.mhead img{width:30px;height:30px;object-fit:contain}
+.mnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.mnav span{border:1.5px solid var(--line);background:var(--sf);border-radius:999px;padding:4px 12px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;min-height:28px}
+.mnav span.on{background:var(--ac);color:#1B1555;border-color:var(--ac)}
+.mcards{display:grid;gap:10px}
+.mcard{background:var(--sf);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mtag{background:var(--ac);color:#1B1555;font-weight:900;border-radius:999px;padding:2px 10px;font-size:12px;display:inline-flex;align-items:center;min-height:24px}
+.msub{color:var(--sub);font-size:12px;font-weight:700}
+.mline{color:var(--sub);margin-top:4px}
+.mbtn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;background:var(--btn);color:var(--btnink);font-weight:800;border-radius:999px;padding:6px 16px;margin-top:10px;font-size:12.5px}
+.mbottom{display:flex;justify-content:space-around;border-top:1.5px solid var(--line);margin-top:12px;padding-top:10px;font-weight:700;font-size:12px;color:var(--sub)}
+.mbottom span{display:inline-flex;align-items:center;min-height:26px;padding:2px 8px;border-radius:999px}
+.mbottom span.on{background:var(--ac);color:#1B1555}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}
+.sw{border:1.5px solid #dbe6ff;border-radius:12px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px}
+.sw b{font-size:12.5px;line-height:1.3}
+.sw span{font:700 11px ui-monospace,monospace;line-height:1.3}
+.contrast{font-size:13px;color:#5b6b93;margin:0 0 6px}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.cell{background:#fff8d6;border-radius:14px;padding:12px 14px;font-size:13.5px}
+.cell b{color:#0b2a7a}
+.meter{height:10px;background:#e6edff;border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#7aa7ff)}
+.score{font:900 13px ui-monospace,monospace;color:#2563eb;margin-top:6px}
+.jumprail{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:2px solid #dbe6ff;display:none;z-index:9;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.jumprail a{flex:1;text-align:center;text-decoration:none;color:#12275e;font-weight:800;font-size:12px;padding:8px 2px;border-radius:10px;background:#f4f7ff}
+.jumprail a b{display:block;font:900 16px ui-monospace,monospace;color:#2563eb}
+@media(max-width:820px){
+  .mocks{grid-template-columns:1fr}
+  .cells{grid-template-columns:1fr}
+  .swatches{grid-template-columns:repeat(3,1fr)}
+  .jumprail{display:flex;gap:6px}
+  main{padding-bottom:110px}
+  h1{white-space:nowrap;font-size:clamp(24px,7.2vw,34px)}
+}
+</style></head><body>
+<div class="wrap">
+<aside>
+  <a href="#compare">まず比べる</a>
+  <a href="#plan1">1 生成りノート</a><a href="#plan2">2 白い机</a><a href="#plan3">3 夜の机</a><a href="#plan4">4 淡い藍</a><a href="#plan5">5 二色だけ</a>
+  <div class="sp"></div>
+  <a href="https://yukitchy.github.io/booking-trends-board/sensei-desk-logo-5/">ロゴ5案 ↗</a>
+  <a href="https://yukitchy.github.io/booking-trends-board/lesson-cockpit/">今の画面 ↗</a>
+</aside>
+<main>
+  <p class="kicker">SENSEI DESK ＼ 配色 ／</p>
+  <h1>ロゴの色で、<span class="hl">サイト配色5案</span></h1>
+  <p class="lead">ロゴ案1「机とノート」の実物から色を拾ったやぁん。机と鉛筆の濃紺 <b>#1B1555</b> と、ノートの黄 <b>#FEC756</b>。この2色から外れない範囲で、地の色と黄の使い方を変えた5案やぁん。モックは実画面の型で、生徒名は仮名やぁん。</p>
+  <div class="alert"><b>本番はまだ変えてないやぁん。</b>名前とロゴの本番反映が並行して走ってるから、配色は選んでもらってから入れるやぁん。</div>
+
+  <h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+  <p class="sub">同じ物差しで5案。推しは案1「生成りノート」やぁん。</p>
+  <div class="tblwrap"><table>
+    <tr><th>案</th><th>狙い</th><th>総合</th></tr>
+    <tr><td>1 生成りノート <span class="rec">推し</span></td><td>ロゴのノート色を薄めた生成りが地。毎日開いても目が疲れず、濃紺の文字が一番読みやすい。</td><td>90</td></tr><tr><td>2 白い机</td><td>白い机の上にロゴを置いた明るい型。押すボタンが全部黄で、次の一手が目に入る。</td><td>84</td></tr><tr><td>3 夜の机</td><td>ロゴの机の濃紺をそのまま地にした暗い型。夜のレッスン前後に眩しくない。</td><td>86</td></tr><tr><td>4 淡い藍</td><td>濃紺を水で薄めたような淡い藍が地。黄は少し濃い蜂蜜色にして、小さい印でも見えるようにした。</td><td>82</td></tr><tr><td>5 二色だけ</td><td>地も文字もほぼ無彩色で、黄はロゴと今日の印だけ。色数を絞って洗練させる型。</td><td>80</td></tr>
+  </table></div>
+  <div class="scorebar"><div class="brow"><span>1 生成りノート</span><div class="bbar"><i style="width:90%"></i></div><em>90</em></div><div class="brow"><span>3 夜の机</span><div class="bbar"><i style="width:86%"></i></div><em>86</em></div><div class="brow"><span>2 白い机</span><div class="bbar"><i style="width:84%"></i></div><em>84</em></div><div class="brow"><span>4 淡い藍</span><div class="bbar"><i style="width:82%"></i></div><em>82</em></div><div class="brow"><span>5 二色だけ</span><div class="bbar"><i style="width:80%"></i></div><em>80</em></div></div>
+
+  <h2><span class="bk">＼</span> 5案 <span class="bk">／</span></h2>
+  <p class="sub">下へスクロールすると順に見られるやぁん。各案、色見本とPC・スマホのモックつきやぁん。</p>
+  
+<section class="plan" id="plan1">
+  <div class="hd"><div class="num">01</div><div>
+    <div class="ttl">生成りノート <span class="rec">推し</span></div>
+    <div class="tag">ノートの紙色を地にして、濃紺で締める</div>
+  </div></div>
+  <div class="swatches"><div class="sw" style="background:#FFF8E8;color:#1B1555"><b>地</b><span>#FFF8E8</span></div><div class="sw" style="background:#FFFFFF;color:#1B1555"><b>面</b><span>#FFFFFF</span></div><div class="sw" style="background:#1B1555;color:#FFFFFF"><b>文字</b><span>#1B1555</span></div><div class="sw" style="background:#5A5578;color:#FFFFFF"><b>補助文字</b><span>#5A5578</span></div><div class="sw" style="background:#FEC756;color:#1B1555"><b>アクセント</b><span>#FEC756</span></div><div class="sw" style="background:#1B1555;color:#FFFFFF"><b>ボタン</b><span>#1B1555</span></div></div>
+  <p class="contrast">読みやすさ：文字と地のコントラスト 15.4：1 ／ ボタン文字 16.3：1（どちらも基準4.5：1以上）</p>
+  <div class="mocks">
+    <div><p class="mocklabel">PC</p><div class="mockui" style="--bg:#FFF8E8;--sf:#FFFFFF;--ink:#1B1555;--sub:#5A5578;--ac:#FEC756;--btn:#1B1555;--btnink:#FFFFFF;--line:#EADFC2">
+      <div class="mhead"><img src="img/logo1.png" alt=""><b>Sensei Desk</b></div>
+      <div class="mnav"><span class="on">カレンダー</span><span>生徒カルテ</span><span>復習ノート</span><span>教え方チップス</span></div><div class="mcards">
+      <div class="mcard"><div class="mrow"><b>今日のレッスン</b><span class="mtag">19:00</span></div>
+      <div class="mline">Aさん ・ 60分 ・ Google Meet</div>
+      <div class="mbtn">カルテを開く</div></div>
+      <div class="mcard"><div class="mrow"><b>復習ノート</b><span class="msub">前回 12/9</span></div>
+      <div class="mline">〜中／〜間・〜間に／〜ながら の言い直し</div></div>
+      <div class="mcard"><div class="mrow"><b>生徒カルテ</b><span class="msub">38人</span></div>
+      <div class="mline">Bさん ・ 次回 12/18 ・ N3対策</div>
+      <div class="mline">Cさん ・ 次回 12/19 ・ 会話中心</div></div></div></div></div>
+    <div><p class="mocklabel">スマホ</p><div class="mockui phone" style="--bg:#FFF8E8;--sf:#FFFFFF;--ink:#1B1555;--sub:#5A5578;--ac:#FEC756;--btn:#1B1555;--btnink:#FFFFFF;--line:#EADFC2">
+      <div class="mhead"><img src="img/logo1.png" alt=""><b>Sensei Desk</b></div>
+      <div class="mcards">
+      <div class="mcard"><div class="mrow"><b>今日のレッスン</b><span class="mtag">19:00</span></div>
+      <div class="mline">Aさん ・ 60分 ・ Google Meet</div>
+      <div class="mbtn">カルテを開く</div></div>
+      <div class="mcard"><div class="mrow"><b>復習ノート</b><span class="msub">前回 12/9</span></div>
+      <div class="mline">〜中／〜間・〜間に／〜ながら の言い直し</div></div></div><div class="mbottom"><span class="on">今日</span><span>カルテ</span><span>復習</span><span>教材</span></div></div></div>
+  </div>
+  <div class="cells">
+    <div class="cell"><b>いいところ</b><br>ロゴと地続きで一番自然。黄は見出しのマーカーと今日の印だけに使うのでうるさくない。</div>
+    <div class="cell"><b>気をつける点</b><br>生成りが強すぎると古く見えるので、カードは白で抜くのが条件。</div>
+  </div>
+  <div class="meter"><i style="width:90%"></i></div>
+  <div class="score">総合 90</div>
+</section>
+<section class="plan" id="plan2">
+  <div class="hd"><div class="num">02</div><div>
+    <div class="ttl">白い机</div>
+    <div class="tag">白地に黄ボタンを主役にする</div>
+  </div></div>
+  <div class="swatches"><div class="sw" style="background:#FFFFFF;color:#1B1555"><b>地</b><span>#FFFFFF</span></div><div class="sw" style="background:#F3F1FA;color:#1B1555"><b>面</b><span>#F3F1FA</span></div><div class="sw" style="background:#1B1555;color:#FFFFFF"><b>文字</b><span>#1B1555</span></div><div class="sw" style="background:#5A5578;color:#FFFFFF"><b>補助文字</b><span>#5A5578</span></div><div class="sw" style="background:#FEC756;color:#1B1555"><b>アクセント</b><span>#FEC756</span></div><div class="sw" style="background:#FEC756;color:#1B1555"><b>ボタン</b><span>#FEC756</span></div></div>
+  <p class="contrast">読みやすさ：文字と地のコントラスト 16.3：1 ／ ボタン文字 10.5：1（どちらも基準4.5：1以上）</p>
+  <div class="mocks">
+    <div><p class="mocklabel">PC</p><div class="mockui" style="--bg:#FFFFFF;--sf:#F3F1FA;--ink:#1B1555;--sub:#5A5578;--ac:#FEC756;--btn:#FEC756;--btnink:#1B1555;--line:#E2DEF2">
+      <div class="mhead"><img src="img/logo1.png" alt=""><b>Sensei Desk</b></div>
+      <div class="mnav"><span class="on">カレンダー</span><span>生徒カルテ</span><span>復習ノート</span><span>教え方チップス</span></div><div class="mcards">
+      <div class="mcard"><div class="mrow"><b>今日のレッスン</b><span class="mtag">19:00</span></div>
+      <div class="mline">Aさん ・ 60分 ・ Google Meet</div>
+      <div class="mbtn">カルテを開く</div></div>
+      <div class="mcard"><div class="mrow"><b>復習ノート</b><span class="msub">前回 12/9</span></div>
+      <div class="mline">〜中／〜間・〜間に／〜ながら の言い直し</div></div>
+      <div class="mcard"><div class="mrow"><b>生徒カルテ</b><span class="msub">38人</span></div>
+      <div class="mline">Bさん ・ 次回 12/18 ・ N3対策</div>
+      <div class="mline">Cさん ・ 次回 12/19 ・ 会話中心</div></div></div></div></div>
+    <div><p class="mocklabel">スマホ</p><div class="mockui phone" style="--bg:#FFFFFF;--sf:#F3F1FA;--ink:#1B1555;--sub:#5A5578;--ac:#FEC756;--btn:#FEC756;--btnink:#1B1555;--line:#E2DEF2">
+      <div class="mhead"><img src="img/logo1.png" alt=""><b>Sensei Desk</b></div>
+      <div class="mcards">
+      <div class="mcard"><div class="mrow"><b>今日のレッスン</b><span class="mtag">19:00</span></div>
+      <div class="mline">Aさん ・ 60分 ・ Google Meet</div>
+      <div class="mbtn">カルテを開く</div></div>
+      <div class="mcard"><div class="mrow"><b>復習ノート</b><span class="msub">前回 12/9</span></div>
+      <div class="mline">〜中／〜間・〜間に／〜ながら の言い直し</div></div></div><div class="mbottom"><span class="on">今日</span><span>カルテ</span><span>復習</span><span>教材</span></div></div></div>
+  </div>
+  <div class="cells">
+    <div class="cell"><b>いいところ</b><br>一番明るく清潔。黄ボタンの上の濃紺文字はコントラスト十分。</div>
+    <div class="cell"><b>気をつける点</b><br>黄が多い分、警告や今日の印など別の色の出番が減る。</div>
+  </div>
+  <div class="meter"><i style="width:84%"></i></div>
+  <div class="score">総合 84</div>
+</section>
+<section class="plan" id="plan3">
+  <div class="hd"><div class="num">03</div><div>
+    <div class="ttl">夜の机</div>
+    <div class="tag">濃紺の地に、ノートの黄を灯りにする</div>
+  </div></div>
+  <div class="swatches"><div class="sw" style="background:#14103E;color:#FFFFFF"><b>地</b><span>#14103E</span></div><div class="sw" style="background:#211B5E;color:#FFFFFF"><b>面</b><span>#211B5E</span></div><div class="sw" style="background:#FFF6DE;color:#1B1555"><b>文字</b><span>#FFF6DE</span></div><div class="sw" style="background:#C9C3E8;color:#1B1555"><b>補助文字</b><span>#C9C3E8</span></div><div class="sw" style="background:#FEC756;color:#1B1555"><b>アクセント</b><span>#FEC756</span></div><div class="sw" style="background:#FEC756;color:#1B1555"><b>ボタン</b><span>#FEC756</span></div></div>
+  <p class="contrast">読みやすさ：文字と地のコントラスト 16.6：1 ／ ボタン文字 10.5：1（どちらも基準4.5：1以上）</p>
+  <div class="mocks">
+    <div><p class="mocklabel">PC</p><div class="mockui" style="--bg:#14103E;--sf:#211B5E;--ink:#FFF6DE;--sub:#C9C3E8;--ac:#FEC756;--btn:#FEC756;--btnink:#1B1555;--line:#3A3380">
+      <div class="mhead"><img src="img/logo1-dark.png" alt=""><b>Sensei Desk</b></div>
+      <div class="mnav"><span class="on">カレンダー</span><span>生徒カルテ</span><span>復習ノート</span><span>教え方チップス</span></div><div class="mcards">
+      <div class="mcard"><div class="mrow"><b>今日のレッスン</b><span class="mtag">19:00</span></div>
+      <div class="mline">Aさん ・ 60分 ・ Google Meet</div>
+      <div class="mbtn">カルテを開く</div></div>
+      <div class="mcard"><div class="mrow"><b>復習ノート</b><span class="msub">前回 12/9</span></div>
+      <div class="mline">〜中／〜間・〜間に／〜ながら の言い直し</div></div>
+      <div class="mcard"><div class="mrow"><b>生徒カルテ</b><span class="msub">38人</span></div>
+      <div class="mline">Bさん ・ 次回 12/18 ・ N3対策</div>
+      <div class="mline">Cさん ・ 次回 12/19 ・ 会話中心</div></div></div></div></div>
+    <div><p class="mocklabel">スマホ</p><div class="mockui phone" style="--bg:#14103E;--sf:#211B5E;--ink:#FFF6DE;--sub:#C9C3E8;--ac:#FEC756;--btn:#FEC756;--btnink:#1B1555;--line:#3A3380">
+      <div class="mhead"><img src="img/logo1-dark.png" alt=""><b>Sensei Desk</b></div>
+      <div class="mcards">
+      <div class="mcard"><div class="mrow"><b>今日のレッスン</b><span class="mtag">19:00</span></div>
+      <div class="mline">Aさん ・ 60分 ・ Google Meet</div>
+      <div class="mbtn">カルテを開く</div></div>
+      <div class="mcard"><div class="mrow"><b>復習ノート</b><span class="msub">前回 12/9</span></div>
+      <div class="mline">〜中／〜間・〜間に／〜ながら の言い直し</div></div></div><div class="mbottom"><span class="on">今日</span><span>カルテ</span><span>復習</span><span>教材</span></div></div></div>
+  </div>
+  <div class="cells">
+    <div class="cell"><b>いいところ</b><br>ロゴが一番映える。黄が灯りのように効いて、5案で一番個性がある。</div>
+    <div class="cell"><b>気をつける点</b><br>長文の復習ノートは暗地だと読み疲れしやすい。本文だけ明るい面にする手もある。</div>
+  </div>
+  <div class="meter"><i style="width:86%"></i></div>
+  <div class="score">総合 86</div>
+</section>
+<section class="plan" id="plan4">
+  <div class="hd"><div class="num">04</div><div>
+    <div class="ttl">淡い藍</div>
+    <div class="tag">濃紺を薄めた藍の地で、静かに整える</div>
+  </div></div>
+  <div class="swatches"><div class="sw" style="background:#E9EBF7;color:#1B1555"><b>地</b><span>#E9EBF7</span></div><div class="sw" style="background:#FFFFFF;color:#1B1555"><b>面</b><span>#FFFFFF</span></div><div class="sw" style="background:#1B1555;color:#FFFFFF"><b>文字</b><span>#1B1555</span></div><div class="sw" style="background:#4E4A75;color:#FFFFFF"><b>補助文字</b><span>#4E4A75</span></div><div class="sw" style="background:#E8A81C;color:#1B1555"><b>アクセント</b><span>#E8A81C</span></div><div class="sw" style="background:#1B1555;color:#FFFFFF"><b>ボタン</b><span>#1B1555</span></div></div>
+  <p class="contrast">読みやすさ：文字と地のコントラスト 13.8：1 ／ ボタン文字 16.3：1（どちらも基準4.5：1以上）</p>
+  <div class="mocks">
+    <div><p class="mocklabel">PC</p><div class="mockui" style="--bg:#E9EBF7;--sf:#FFFFFF;--ink:#1B1555;--sub:#4E4A75;--ac:#E8A81C;--btn:#1B1555;--btnink:#FFFFFF;--line:#C9CDE8">
+      <div class="mhead"><img src="img/logo1.png" alt=""><b>Sensei Desk</b></div>
+      <div class="mnav"><span class="on">カレンダー</span><span>生徒カルテ</span><span>復習ノート</span><span>教え方チップス</span></div><div class="mcards">
+      <div class="mcard"><div class="mrow"><b>今日のレッスン</b><span class="mtag">19:00</span></div>
+      <div class="mline">Aさん ・ 60分 ・ Google Meet</div>
+      <div class="mbtn">カルテを開く</div></div>
+      <div class="mcard"><div class="mrow"><b>復習ノート</b><span class="msub">前回 12/9</span></div>
+      <div class="mline">〜中／〜間・〜間に／〜ながら の言い直し</div></div>
+      <div class="mcard"><div class="mrow"><b>生徒カルテ</b><span class="msub">38人</span></div>
+      <div class="mline">Bさん ・ 次回 12/18 ・ N3対策</div>
+      <div class="mline">Cさん ・ 次回 12/19 ・ 会話中心</div></div></div></div></div>
+    <div><p class="mocklabel">スマホ</p><div class="mockui phone" style="--bg:#E9EBF7;--sf:#FFFFFF;--ink:#1B1555;--sub:#4E4A75;--ac:#E8A81C;--btn:#1B1555;--btnink:#FFFFFF;--line:#C9CDE8">
+      <div class="mhead"><img src="img/logo1.png" alt=""><b>Sensei Desk</b></div>
+      <div class="mcards">
+      <div class="mcard"><div class="mrow"><b>今日のレッスン</b><span class="mtag">19:00</span></div>
+      <div class="mline">Aさん ・ 60分 ・ Google Meet</div>
+      <div class="mbtn">カルテを開く</div></div>
+      <div class="mcard"><div class="mrow"><b>復習ノート</b><span class="msub">前回 12/9</span></div>
+      <div class="mline">〜中／〜間・〜間に／〜ながら の言い直し</div></div></div><div class="mbottom"><span class="on">今日</span><span>カルテ</span><span>復習</span><span>教材</span></div></div></div>
+  </div>
+  <div class="cells">
+    <div class="cell"><b>いいところ</b><br>落ち着いて事務的に見える。生徒カルテの一覧など情報が多い画面と相性がいい。</div>
+    <div class="cell"><b>気をつける点</b><br>淡い藍＋白は量産感が出やすい。黄の差し色を切らさないのが条件。</div>
+  </div>
+  <div class="meter"><i style="width:82%"></i></div>
+  <div class="score">総合 82</div>
+</section>
+<section class="plan" id="plan5">
+  <div class="hd"><div class="num">05</div><div>
+    <div class="ttl">二色だけ</div>
+    <div class="tag">ほぼ無彩色に、ロゴの黄を一点だけ差す</div>
+  </div></div>
+  <div class="swatches"><div class="sw" style="background:#FAFAF8;color:#1B1555"><b>地</b><span>#FAFAF8</span></div><div class="sw" style="background:#FFFFFF;color:#1B1555"><b>面</b><span>#FFFFFF</span></div><div class="sw" style="background:#17142F;color:#FFFFFF"><b>文字</b><span>#17142F</span></div><div class="sw" style="background:#5C5A6E;color:#FFFFFF"><b>補助文字</b><span>#5C5A6E</span></div><div class="sw" style="background:#FEC756;color:#1B1555"><b>アクセント</b><span>#FEC756</span></div><div class="sw" style="background:#17142F;color:#FFFFFF"><b>ボタン</b><span>#17142F</span></div></div>
+  <p class="contrast">読みやすさ：文字と地のコントラスト 17.1：1 ／ ボタン文字 17.8：1（どちらも基準4.5：1以上）</p>
+  <div class="mocks">
+    <div><p class="mocklabel">PC</p><div class="mockui" style="--bg:#FAFAF8;--sf:#FFFFFF;--ink:#17142F;--sub:#5C5A6E;--ac:#FEC756;--btn:#17142F;--btnink:#FFFFFF;--line:#E4E2DA">
+      <div class="mhead"><img src="img/logo1.png" alt=""><b>Sensei Desk</b></div>
+      <div class="mnav"><span class="on">カレンダー</span><span>生徒カルテ</span><span>復習ノート</span><span>教え方チップス</span></div><div class="mcards">
+      <div class="mcard"><div class="mrow"><b>今日のレッスン</b><span class="mtag">19:00</span></div>
+      <div class="mline">Aさん ・ 60分 ・ Google Meet</div>
+      <div class="mbtn">カルテを開く</div></div>
+      <div class="mcard"><div class="mrow"><b>復習ノート</b><span class="msub">前回 12/9</span></div>
+      <div class="mline">〜中／〜間・〜間に／〜ながら の言い直し</div></div>
+      <div class="mcard"><div class="mrow"><b>生徒カルテ</b><span class="msub">38人</span></div>
+      <div class="mline">Bさん ・ 次回 12/18 ・ N3対策</div>
+      <div class="mline">Cさん ・ 次回 12/19 ・ 会話中心</div></div></div></div></div>
+    <div><p class="mocklabel">スマホ</p><div class="mockui phone" style="--bg:#FAFAF8;--sf:#FFFFFF;--ink:#17142F;--sub:#5C5A6E;--ac:#FEC756;--btn:#17142F;--btnink:#FFFFFF;--line:#E4E2DA">
+      <div class="mhead"><img src="img/logo1.png" alt=""><b>Sensei Desk</b></div>
+      <div class="mcards">
+      <div class="mcard"><div class="mrow"><b>今日のレッスン</b><span class="mtag">19:00</span></div>
+      <div class="mline">Aさん ・ 60分 ・ Google Meet</div>
+      <div class="mbtn">カルテを開く</div></div>
+      <div class="mcard"><div class="mrow"><b>復習ノート</b><span class="msub">前回 12/9</span></div>
+      <div class="mline">〜中／〜間・〜間に／〜ながら の言い直し</div></div></div><div class="mbottom"><span class="on">今日</span><span>カルテ</span><span>復習</span><span>教材</span></div></div></div>
+  </div>
+  <div class="cells">
+    <div class="cell"><b>いいところ</b><br>一番シュッと見える。写真や教材の色がそのまま主役になる。</div>
+    <div class="cell"><b>気をつける点</b><br>地味になりやすい。濃紺は見出しとボタンだけに残してロゴとのつながりを保つ。</div>
+  </div>
+  <div class="meter"><i style="width:80%"></i></div>
+  <div class="score">総合 80</div>
+</section>
+
+  <div class="final">
+    <h2>推しは案1「生成りノート」やぁん</h2>
+    <p>ノートの紙色が地で、濃紺の文字が一番読みやすく、黄は印だけに効くから毎日開いても疲れへんやぁん。夜に使うことが多ければ案3「夜の机」も捨てがたいやぁん。番号で選んでほしいやぁん。</p>
+  </div>
+</main>
+</div>
+<nav class="jumprail"><a href="#plan1"><b>1</b>生成りノート</a><a href="#plan2"><b>2</b>白い机</a><a href="#plan3"><b>3</b>夜の机</a><a href="#plan4"><b>4</b>淡い藍</a><a href="#plan5"><b>5</b>二色だけ</a></nav>
+</body></html>
