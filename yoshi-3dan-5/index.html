@@ -1,0 +1,370 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ヨシさんページ 3行図の見せ方5案</title>
+<meta name="description" content="ヨシさんの12/21 MTG準備「進め方」の3段の図解（はじめに／今日中に閉じる2つ／時間があれば2つ）が、スマホで約720pxの縦長になる。見せ方5案：3段の帯・番号つきリスト・主役を大きく・やること→持ち帰りの2列・図とやることリストを一体化。本番は未変更。">
+<meta property="og:title" content="ヨシさんページ 3行図の見せ方5案">
+<meta property="og:description" content="はじめに／今日中に閉じる／時間があれば の3段の図を、スマホで短く分かりやすくする5案。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/yoshi-3dan-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/yoshi-3dan-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>図</text></svg>">
+<style>
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert a{color:#2563eb;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.nowbox{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:20px;margin-top:14px}
+.nowbox figure{margin:0;min-width:0}
+.nowbox img{width:100%;display:block;border:1.5px solid #dbe6ff;border-radius:12px}
+.nowbox figcaption{font-size:12.5px;color:#5b6b93;text-align:center;margin-top:8px;font-weight:700}
+.nowbox ol{padding-left:20px;font-size:14px;margin-top:14px}.nowbox li{margin:4px 0}
+.nowbox li b{color:#0b2a7a}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:380px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow>div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow>div>i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+.nw{white-space:nowrap}
+
+
+.nw{white-space:nowrap}
+/* ───── スマホ画面モック：ヨシさんページ実物の色（白パネル・墨 #161616・紺 #1e3a8a・青 #2563eb・薄青 #bfdbfe・黄 #ffe45c）を実寸 px で */
+.phone{width:380px;margin:0 auto;background:#111;border-radius:38px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.scr{border-radius:30px;overflow:hidden;background:#fff;color:#161616;font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;line-height:1.75;font-size:16px;padding:18px 0 20px}
+.scr .in{width:100%;padding:0 14px}
+.sh{display:flex;align-items:center;gap:10px;border-bottom:3px solid #161616;padding-bottom:7px;margin-bottom:14px}
+.sh .n{background:#2563eb;color:#fff;font-weight:900;font-size:17px;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.sh b{font-size:17px;color:#1e3a8a;line-height:1.4}
+.fade{color:#9aa6bd;font-size:13px;margin-top:14px;border-top:2px dashed #dbe6ff;padding-top:8px}
+.lb{display:inline-flex;align-items:center;justify-content:center;height:26px;border-radius:999px;background:#eef6ff;border:2px solid #bfdbfe;color:#1e3a8a;font-weight:900;font-size:12px;line-height:1;padding:0 10px;white-space:nowrap}
+.lb.must{background:#2563eb;border-color:#2563eb;color:#fff}
+.lb.opt{background:#fff;border-style:dashed;color:#52627a}
+.tg{font-style:normal;display:inline-flex;align-items:center;height:18px;background:#ffe45c;border:1.5px solid #161616;border-radius:5px;padding:0 5px;font-size:10px;font-weight:900;line-height:1;margin-right:5px;flex:none}
+.dn{display:block;width:0;height:0;margin:6px auto;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid #2563eb}
+/* 案1 3段の帯 */
+.b1 .row{border-radius:14px;padding:9px 10px 10px}
+.b1 .row.must{background:#eef6ff}
+.b1 .hd1{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.b1 .hd1 small{font-size:11.5px;color:#52627a;font-weight:700}
+.b1 .cs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.b1 .c{background:#fff;border:2px solid #bfdbfe;border-radius:11px;padding:7px 9px;min-width:0}
+.b1 .must .c{border-color:#161616;box-shadow:3px 3px 0 #ffe45c}
+.b1 .opt .c{border-style:dashed}
+.b1 .c b{display:block;font-size:13.5px;font-weight:900;color:#1e3a8a;line-height:1.4}
+.b1 .c>span{display:block;font-size:11.5px;font-weight:800;line-height:1.45;margin-top:5px}
+.b1 .c>span .tg{display:flex;width:max-content;margin:0 0 2px}
+.b1 .one{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:900;color:#1e3a8a}
+.b1 .one small{font-weight:700;color:#52627a;font-size:11.5px}
+/* 案2 番号つきリスト */
+.b2 .gh{display:flex;align-items:center;gap:8px;margin:10px 0 2px}
+.b2 .gh:first-child{margin-top:0}
+.b2 .gh small{font-size:11.5px;color:#52627a;font-weight:700}
+.b2 ol{list-style:none;padding:0;margin:0}
+.b2 li{display:flex;gap:10px;align-items:flex-start;padding:7px 2px;border-bottom:2px dotted #bfdbfe}
+.b2 li:last-child{border-bottom:0}
+.b2 .k{flex:none;width:24px;height:24px;border-radius:50%;background:#2563eb;color:#fff;font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.b2 .o .k{background:#fff;color:#52627a;border:2px dashed #94a3b8}
+.b2 .t{min-width:0}
+.b2 .t b{display:block;font-size:14px;color:#1e3a8a;line-height:1.45}
+.b2 .t span{display:block;font-size:12px;font-weight:700;color:#3a3a3a;line-height:1.5}
+.b2 .t span i{font-style:normal;color:#8a6d00;font-weight:900}
+/* 案3 主役を大きく */
+.b3 .strip{display:flex;align-items:center;gap:8px;border:2px solid #bfdbfe;border-radius:999px;padding:4px 12px 4px 4px;font-size:13px;font-weight:900;color:#1e3a8a}
+.b3 .big{border:3px solid #161616;border-radius:18px;box-shadow:5px 5px 0 #ffe45c;padding:10px 12px 12px;margin:2px 0}
+.b3 .bigh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.b3 .bigh small{font-size:11.5px;font-weight:800;color:#2563eb}
+.b3 .it{padding:8px 0;border-top:2px dotted #bfdbfe}
+.b3 .it:first-of-type{border-top:0;padding-top:2px}
+.b3 .it b{display:block;font-size:16px;font-weight:900;color:#1e3a8a;line-height:1.4}
+.b3 .it small{display:block;font-size:12.5px;font-weight:700;color:#52627a;line-height:1.5}
+.b3 .it span{display:flex;align-items:center;font-size:12.5px;font-weight:900;margin-top:5px}
+.b3 .later{border:2px dashed #bfdbfe;border-radius:14px;padding:7px 12px;font-size:12.5px;color:#52627a;font-weight:700;line-height:1.6}
+.b3 .later b{color:#1e3a8a;font-weight:900}
+.b3 .later .lb{height:22px;font-size:11px;margin-right:6px;vertical-align:1px}
+/* 案4 やること→持ち帰りの2列 */
+.b4{border:2px solid #bfdbfe;border-radius:14px;overflow:hidden}
+.b4 .th{display:grid;grid-template-columns:1fr 1fr;background:#1e3a8a;color:#fff;font-size:11.5px;font-weight:900;padding:6px 10px;gap:10px}
+.b4 .th span:last-child:before{content:"→ "}
+.b4 .gr{background:#eef6ff;padding:5px 10px;font-size:11.5px;font-weight:900;color:#1e3a8a;border-top:2px solid #bfdbfe;display:flex;justify-content:space-between}
+.b4 .gr.must{background:#2563eb;color:#fff}
+.b4 .gr.opt{background:#fff;color:#52627a;border-top-style:dashed}
+.b4 .gr small{font-weight:700;font-size:11px}
+.b4 .r{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 10px;border-top:1.5px dotted #bfdbfe;align-items:start}
+.b4 .r b{font-size:13.5px;font-weight:900;color:#1e3a8a;line-height:1.45}
+.b4 .r span{font-size:12.5px;font-weight:900;line-height:1.45;background:linear-gradient(transparent 58%,#ffe45c 58%)}
+.b4 .r.o b,.b4 .r.o span{opacity:.72}
+/* 案5 図とやることリストを一体化 */
+.b5 .row{margin-bottom:2px}
+.b5 .gh{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.b5 .gh small{font-size:11.5px;color:#52627a;font-weight:700}
+.b5 .c{border:2px solid #bfdbfe;border-radius:12px;margin-bottom:6px;overflow:hidden}
+.b5 .must .c{border-color:#161616}
+.b5 .opt .c{border-style:dashed}
+.b5 .ch{display:flex;align-items:center;gap:8px;padding:7px 10px}
+.b5 .ch b{flex:1;min-width:0;font-size:13.5px;font-weight:900;color:#1e3a8a;line-height:1.4}
+.b5 .ch .cnt{flex:none;font-size:11px;font-weight:900;color:#2563eb;background:#eef6ff;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.b5 .ch .cnt.done{background:#2563eb;color:#fff}
+.b5 .ch .ar{flex:none;color:#2563eb;font-weight:900;font-size:12px;width:12px;text-align:center}
+.b5 .body{border-top:2px dotted #bfdbfe;padding:4px 10px 8px;background:#fbfdff}
+.b5 .body label{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.5;padding:3px 0;font-weight:600}
+.b5 .body label i{flex:none;width:15px;height:15px;border:2px solid #2563eb;border-radius:4px;margin-top:2px;display:flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-size:10px;font-weight:900;line-height:1}
+.b5 .body label.ok i{background:#2563eb}
+.b5 .body label.ok span{color:#94a3b8;text-decoration:line-through}
+.b5 .body .out{display:flex;align-items:center;margin-top:5px;font-size:12px;font-weight:900}
+@media(max-width:820px){
+ .nowbox .pcfig{display:none}
+ .meter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px}
+ .meter .bar{min-width:0}
+}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(120px + env(safe-area-inset-bottom))}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .nowbox{grid-template-columns:minmax(0,1fr);padding:14px}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:minmax(0,1fr);padding:14px 8px;gap:14px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 0;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+
+</style></head><body><div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#now">今の図</a>
+<a href="#p1">1 3段の帯</a><a href="#p2">2 番号リスト</a><a href="#p3">3 主役を大きく</a><a href="#p4">4 持ち帰りの2列</a><a href="#p5">5 リストと一体化</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/kenichi-today-5/#yoshi" target="_blank" rel="noopener">今のヨシさんタブ ↗</a>
+</aside>
+<main><div class="col">
+<p class="kicker">ヨシさんページ ＼ 12/21 MTGの進め方 ／</p>
+<h1><span class="hl">3行図</span>の見せ方5案</h1>
+<p class="lead">ヨシさんの12/21 MTG準備「進め方」に入った図解（<b>はじめに → 今日中に閉じる2つ → 時間があれば2つ</b>、それぞれ持ち帰り付き）。PCでは3段がそのまま見えるが、スマホではカード5枚が縦に積まれて<b>図だけで約720px</b>、その下のやることリスト（15項目・約710px）と合わせると2画面半ほど続く。どこが今日の本題かを短く伝える見せ方を5案で比べる。</p>
+<div class="alert"><b>前提。</b>本番のページ（AI相談室のヨシさんタブ・ヨシさん本人用ページ）は変えていない。モックの議題・説明・持ち帰りは今の図の文そのまま（案2・4・5は説明か持ち帰りの片方だけを使う）。案5のチェックの状態は見本。どの案もPCは今の形のまま残し、スマホ（幅560px以下）だけ切り替えることもできる。今回はInspicadoが未認証で参考画面を開けなかったため、参考の型は名前だけで示した（リンクなし）。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">分かりやすさ＝ひと目で「今日はこの2つ」と分かるか。短さ＝スマホでの縦の長さ（今は図だけで約720px）。作りやすさ＝今のページの作り（build-share.pyで本人用ページも出す）からの手間の軽さ。総合は「分かりやすさ」を2倍で計算。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:24%"><col style="width:40%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"></colgroup>
+<tr><th>案</th><th>スマホでどう見せるか（参考の型）</th><th>分かりやすさ</th><th>短さ</th><th>作りやすさ</th><th>総合</th></tr>
+<tr><td>1 3段の帯<span class=rec>推し</span></td><td>3段を残し、2つの議題はスマホでも横に2枚並べる。説明を外して議題名と持ち帰りだけ（料金プランの比較帯）</td><td>88</td><td>86</td><td>90</td><td><b>88</b></td></tr>
+<tr><td>2 番号つきリスト</td><td>①〜⑤の番号リストに段の見出しを挟む。持ち帰りは議題名の下に1行（記事の目次）</td><td>80</td><td>84</td><td>94</td><td><b>85</b></td></tr>
+<tr><td>3 主役を大きく</td><td>「今日中に閉じる」だけ太枠で大きく、はじめにと時間があればは細い帯に（ダッシュボードの主役カード）</td><td>86</td><td>84</td><td>80</td><td><b>84</b></td></tr>
+<tr><td>4 やること→持ち帰りの2列</td><td>左に議題、右に持ち帰りの2列表。段は区切り行で示す（請求書の明細）</td><td>82</td><td>92</td><td>84</td><td><b>86</b></td></tr>
+<tr><td>5 リストと一体化</td><td>図のカードを押すと、そのカードのやることが開く。下の別リストは無くす（ToDoアプリのたたみ）</td><td>84</td><td>94</td><td>62</td><td><b>81</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア"><div class="sb"><span>1 3段の帯</span><span class="tr"><i style="width:88%"></i></span><span class="v">88</span></div><div class="sb"><span>4 持ち帰り2列</span><span class="tr"><i style="width:86%"></i></span><span class="v">86</span></div><div class="sb"><span>2 番号リスト</span><span class="tr"><i style="width:85%"></i></span><span class="v">85</span></div><div class="sb"><span>3 主役を大きく</span><span class="tr"><i style="width:84%"></i></span><span class="v">84</span></div><div class="sb"><span>5 リストと一体化</span><span class="tr"><i style="width:81%"></i></span><span class="v">81</span></div></div>
+
+<h2 id="now"><span class="bk">＼</span> 今の図 <span class="bk">／</span></h2>
+<p class="sub">ヨシさん本人用ページを幅390px（iPhone）と1280px（PC）で開いたところ。</p>
+<div class="nowbox">
+<figure><img src="img/now-sp-20261215.png" alt="スマホでは5枚のカードが縦に積まれた3段の図"><figcaption>スマホ（390px）：図だけで約720px</figcaption></figure>
+<div><figure class="pcfig"><img src="img/now-pc-20261215.png" alt="PCでは3段が左に段の名前、右にカードで並ぶ図"><figcaption>PC（1280px）：3段がそのまま見える</figcaption></figure>
+<ol><li><b>縦に長い。</b>2枚並びのカードがスマホでは1枚ずつになり、5枚が全部同じ幅で積まれる</li><li><b>本題が埋もれる。</b>「今日中に閉じる」の2つと「時間があれば」の2つが、枠線の違い（実線／点線）でしか区別できない</li><li><b>下のやることリストと話が重なる。</b>同じ5つの議題を、図とリストで2回読むことになる</li></ol></div>
+</div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>3段の帯<span class="rec">推し</span></h3><p class="tag">3段は残し、2つの議題はスマホでも横に2枚。議題名と持ち帰りだけ</p></div></div>
+<div class="mock"><div class="phone"><div class="scr"><div class="in">
+<div class="sh"><span class="n">1</span><b>進め方｜やることリストと図解</b></div>
+<div class="b1">
+<div class="row"><div class="one"><span class="lb">はじめに</span>近況と今日のゴール</div></div>
+<span class="dn"></span>
+<div class="row must"><div class="hd1"><span class="lb must">今日中に閉じる</span></div>
+<div class="cs"><div class="c"><b>M2 写真の<span class="nw">自動取り込み</span></b><span><i class="tg">持ち帰り</i>本番で1回通った状態</span></div><div class="c"><b>1月の夜ツアー</b><span><i class="tg">持ち帰り</i>確定した日程とルート</span></div></div></div>
+<span class="dn"></span>
+<div class="row opt"><div class="hd1"><span class="lb opt">時間があれば</span><small>押したらLINEで続き</small></div>
+<div class="cs"><div class="c"><b>計測とM1の効果</b><span><i class="tg">持ち帰り</i>毎月見る数字1つ</span></div><div class="c"><b>ラジオと次の一手</b><span><i class="tg">持ち帰り</i>収録日と次の発注候補</span></div></div></div>
+</div>
+<p class="fade">今日中に閉じる ／ □ 近況を聞き… （やることリスト）</p>
+</div></div></div>
+<div class="flow"><span class="lbl">並び（上から）</span><div><i>1</i><span>「はじめに」は1行の帯に縮める（段の名前＋議題名だけ）</span></div><div><i>2</i><span>「今日中に閉じる」は薄い青の帯で囲み、2枚のカードをスマホでも横に並べる</span></div><div><i>3</i><span>カードは議題名と持ち帰りだけにし、説明の1行（「ヨシさんのiPhoneで本番を1回通す」など）は下のやることリストに任せる</span></div><div><i>4</i><span>「時間があれば」は点線のまま、段の名前の横に「押したらLINEで続き」</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>今の図の形（3段・持ち帰り・黄色の札）をそのまま残せる</li><li>縦は約半分（約370px）。1画面に3段とも入る</li><li>CSSの切り替えと、カードの説明行を隠すだけで足りる</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>カード幅が約140pxになり、議題名が2行に折れるものがある</li><li>説明の1行が図から消える（下のやることリストには同じ内容がある）</li></ul></div></div>
+<div class="meter">分かりやすさ<div class="bar"><i style="width:88%"></i></div>短さ<div class="bar"><i style="width:86%"></i></div>作りやすさ<div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" data-pick="ヨシさんページの3行図は 1 3段の帯 で進めて">1 これにする</button>
+</section><section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>番号つきリスト</h3><p class="tag">①〜⑤の番号リストに段の見出しを挟み、持ち帰りは議題の下に1行</p></div></div>
+<div class="mock"><div class="phone"><div class="scr"><div class="in">
+<div class="sh"><span class="n">1</span><b>進め方｜やることリストと図解</b></div>
+<div class="b2">
+<div class="gh"><span class="lb">はじめに</span></div>
+<ol><li><span class="k">1</span><span class="t"><b>近況と今日のゴール</b><span>決めたいことを2つにしぼる</span></span></li></ol>
+<div class="gh"><span class="lb must">今日中に閉じる</span></div>
+<ol><li><span class="k">2</span><span class="t"><b>M2 写真の自動取り込み</b><span><i>持ち帰り</i> 本番で1回通った状態</span></span></li><li><span class="k">3</span><span class="t"><b>1月の夜ツアー</b><span><i>持ち帰り</i> 確定した日程とルート</span></span></li></ol>
+<div class="gh"><span class="lb opt">時間があれば</span><small>押したらLINEで続き</small></div>
+<ol><li class="o"><span class="k">4</span><span class="t"><b>計測とM1の効果</b><span><i>持ち帰り</i> 毎月見る数字1つ</span></span></li><li class="o"><span class="k">5</span><span class="t"><b>ラジオと次の一手</b><span><i>持ち帰り</i> 収録日と次の発注候補</span></span></li></ol>
+</div>
+<p class="fade">今日中に閉じる ／ □ 近況を聞き… （やることリスト）</p>
+</div></div></div>
+<div class="flow"><span class="lbl">並び（上から）</span><div><i>1</i><span>カードの枠をやめ、①〜⑤の番号つきの行にする</span></div><div><i>2</i><span>段の名前（はじめに／今日中に閉じる／時間があれば）は行の間の見出しに</span></div><div><i>3</i><span>今日中に閉じる②③は青い番号、時間があれば④⑤は点線の番号で区別</span></div><div><i>4</i><span>各行は議題名＋持ち帰り1行（はじめにだけは持ち帰りが無いので説明）</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>番号で「今②」と言える。MTG中に話しやすい</li><li>いちばん作りが軽い。PCとスマホで同じ形のままでもよい</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>図というより目次になり、3段の形は見出しでしか伝わらない</li><li>縦は約370pxで案1と同じくらい。ただ番号と行が並ぶだけなので、どれが本題かは見出しの色頼み</li></ul></div></div>
+<div class="meter">分かりやすさ<div class="bar"><i style="width:80%"></i></div>短さ<div class="bar"><i style="width:84%"></i></div>作りやすさ<div class="bar"><i style="width:94%"></i></div></div>
+<button class="pick" data-pick="ヨシさんページの3行図は 2 番号つきリスト で進めて">2 これにする</button>
+</section><section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>主役を大きく</h3><p class="tag">「今日中に閉じる」だけ太枠で大きく、前後の段は細い帯に</p></div></div>
+<div class="mock"><div class="phone"><div class="scr"><div class="in">
+<div class="sh"><span class="n">1</span><b>進め方｜やることリストと図解</b></div>
+<div class="b3">
+<div class="strip"><span class="lb">はじめに</span>近況と今日のゴール</div>
+<span class="dn"></span>
+<div class="big"><div class="bigh"><span class="lb must">今日中に閉じる</span><small>この2つは必ず</small></div>
+<div class="it"><b>M2 写真の自動取り込み</b><small>ヨシさんのiPhoneで本番を1回通す</small><span><i class="tg">持ち帰り</i>本番で1回通った状態</span></div>
+<div class="it"><b>1月の夜ツアー</b><small>日程・ルート・夕食の有無を決める</small><span><i class="tg">持ち帰り</i>確定した日程とルート</span></div>
+</div>
+<span class="dn"></span>
+<div class="later"><span class="lb opt">時間があれば</span><b>計測とM1の効果</b>・<b>ラジオと次の一手</b><br>押したらLINEで続きにします</div>
+</div>
+<p class="fade">今日中に閉じる ／ □ 近況を聞き… （やることリスト）</p>
+</div></div></div>
+<div class="flow"><span class="lbl">並び（上から）</span><div><i>1</i><span>「はじめに」は1行の帯</span></div><div><i>2</i><span>「今日中に閉じる」は太い黒枠＋黄色の影で1つの大きな箱にし、2つの議題を説明・持ち帰りごと入れる。右上に「この2つは必ず」</span></div><div><i>3</i><span>「時間があれば」は点線の小さな箱に議題名だけ。持ち帰りは下のやることリストに任せる</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>今日の本題がどれか、見た瞬間に分かる</li><li>本題の2つは説明も持ち帰りも削らずに済む</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>縦は約380px。本題の説明を残す分、案1・2よりわずかに長い</li><li>時間があればの2つの持ち帰りが図から消える</li></ul></div></div>
+<div class="meter">分かりやすさ<div class="bar"><i style="width:86%"></i></div>短さ<div class="bar"><i style="width:84%"></i></div>作りやすさ<div class="bar"><i style="width:80%"></i></div></div>
+<button class="pick" data-pick="ヨシさんページの3行図は 3 主役を大きく で進めて">3 これにする</button>
+</section><section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>やること→持ち帰りの2列</h3><p class="tag">左に議題、右に持ち帰り。段は区切りの行で示す</p></div></div>
+<div class="mock"><div class="phone"><div class="scr"><div class="in">
+<div class="sh"><span class="n">1</span><b>進め方｜やることリストと図解</b></div>
+<div class="b4">
+<div class="th"><span>話すこと</span><span>持ち帰り</span></div>
+<div class="gr">はじめに</div>
+<div class="r"><b>近況と今日のゴール</b><span>決めたいこと2つ</span></div>
+<div class="gr must">今日中に閉じる</div>
+<div class="r"><b>M2 写真の自動取り込み</b><span>本番で1回通った状態</span></div>
+<div class="r"><b>1月の夜ツアー</b><span>確定した日程とルート</span></div>
+<div class="gr opt">時間があれば<small>押したらLINEで続き</small></div>
+<div class="r o"><b>計測とM1の効果</b><span>毎月見る数字1つ</span></div>
+<div class="r o"><b>ラジオと次の一手</b><span>収録日と次の発注候補</span></div>
+</div>
+<p class="fade">今日中に閉じる ／ □ 近況を聞き… （やることリスト）</p>
+</div></div></div>
+<div class="flow"><span class="lbl">並び（上から）</span><div><i>1</i><span>見出し行「話すこと → 持ち帰り」</span></div><div><i>2</i><span>段の名前は全幅の区切り行（今日中に閉じるは青地）</span></div><div><i>3</i><span>各行は左に議題名、右に持ち帰り（黄色のマーカー）。時間があればの行は少し薄く</span></div><div><i>4</i><span>はじめにの持ち帰りは「決めたいこと2つ」とする（今の図には無いので見本）</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>「2時間で何を持って帰るか」が右の列だけで読める</li><li>PCでもスマホでも同じ表のまま使える</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>縦は約320pxで、図だけなら一番短い。ただし説明の1行は図から消える</li><li>表なので、図らしい流れ（▼）は弱くなる</li></ul></div></div>
+<div class="meter">分かりやすさ<div class="bar"><i style="width:82%"></i></div>短さ<div class="bar"><i style="width:92%"></i></div>作りやすさ<div class="bar"><i style="width:84%"></i></div></div>
+<button class="pick" data-pick="ヨシさんページの3行図は 4 やること→持ち帰りの2列 で進めて">4 これにする</button>
+</section><section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>リストと一体化</h3><p class="tag">図のカードを押すとそのやることが開く。下の別リストは無くす</p></div></div>
+<div class="mock"><div class="phone"><div class="scr"><div class="in">
+<div class="sh"><span class="n">1</span><b>進め方｜やることリストと図解</b></div>
+<div class="b5">
+<div class="row"><div class="gh"><span class="lb">はじめに</span></div>
+<div class="c"><div class="ch"><b>近況と今日のゴール</b><span class="cnt done">1/1</span><span class="ar">▸</span></div></div></div>
+<div class="row must"><div class="gh"><span class="lb must">今日中に閉じる</span></div>
+<div class="c"><div class="ch"><b>M2 写真の自動取り込み</b><span class="cnt">1/5</span><span class="ar">▾</span></div>
+<div class="body"><label class="ok"><i>✓</i><span>A2デプロイを確認する</span></label><label><i></i><span>iPhoneからテスト送信する</span></label><label><i></i><span>確認メールを見て、1タップで公開する</span></label><label><i></i><span>手動送信の入口からも送れるか確かめる</span></label><label><i></i><span>止まったら、箇所と直す人を決める</span></label><div class="out"><i class="tg">持ち帰り</i>本番で1回通った状態</div></div></div>
+<div class="c"><div class="ch"><b>1月の夜ツアー</b><span class="cnt">0/4</span><span class="ar">▸</span></div></div></div>
+<div class="row opt"><div class="gh"><span class="lb opt">時間があれば</span><small>押したらLINEで続き</small></div>
+<div class="c"><div class="ch"><b>計測とM1の効果</b><span class="cnt">0/2</span><span class="ar">▸</span></div></div>
+<div class="c"><div class="ch"><b>ラジオと次の一手</b><span class="cnt">0/3</span><span class="ar">▸</span></div></div></div>
+</div>
+<p class="fade">（下のやることリストは無くなる）</p>
+</div></div></div>
+<div class="flow"><span class="lbl">並び（上から）</span><div><i>1</i><span>3段の形はそのまま、カードは議題名＋「済み数／項目数」の1行に畳む</span></div><div><i>2</i><span>カードを押すと、そのカードのやること（今のリストの項目）が□つきで開き、最後に持ち帰り</span></div><div><i>3</i><span>□を押すと済み数が進む。今の図の下にある15項目のリストは、この中に入るので無くす</span></div><div><i>4</i><span>モックはM2を開いて1つ済みにした見本</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>図＋リストで約1430pxあったのが、畳んだ状態で約330pxになる。ページ全体ではいちばん短い</li><li>同じ議題を2回読まずに済み、当日はこの1か所だけ見ればよい</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>開け閉めとチェック数の数え直しにJSが要る。今の作りからの変更が一番大きい</li><li>□の印は端末ごとで、ユウキとヨシさんの画面では共有されない（今のリストと同じ）</li></ul></div></div>
+<div class="meter">分かりやすさ<div class="bar"><i style="width:84%"></i></div>短さ<div class="bar"><i style="width:94%"></i></div>作りやすさ<div class="bar"><i style="width:62%"></i></div></div>
+<button class="pick" data-pick="ヨシさんページの3行図は 5 リストと一体化 で進めて">5 これにする</button>
+</section>
+
+<div class="final" id="final">
+<h2>推し案は1「3段の帯」</h2>
+<p>今の図の良さ（3段で優先度が分かる・持ち帰りの黄色い札）はそのままに、スマホでカードを2枚ずつ横に並べて説明の行を外すだけで、図は約720pxから約370pxになる。説明の中身は下のやることリストに同じものがあるので、情報は減らない。</p>
+<p>図をとにかく短くするなら4「やること→持ち帰りの2列」（約320px、総合2位）。ページ全体を短くしたいなら5「リストと一体化」。図とリストを1つにまとめるので、2画面半が1画面に収まる。ただ作りの変更が一番大きいので、MTGまでに入れるなら1が確実。番号を選んでコピーして、チャットに貼ってやぁん。</p>
+</div>
+<footer>ヨシさんページ 3行図の見せ方5案 ／ 2026-12-15 ／ モックの文は今の図とやることリスト（2026-12-15 17:38版）から。案4のはじめにの持ち帰りと案5の済みの状態は見本。参考の型は名前のみ（Inspicado 未認証）。本番のページは未変更</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ"><button type="button" data-plan="p1" class=on><img src="img/thumb-1.jpg" alt=""><span>1 帯</span></button><button type="button" data-plan="p2"><img src="img/thumb-2.jpg" alt=""><span>2 リスト</span></button><button type="button" data-plan="p3"><img src="img/thumb-3.jpg" alt=""><span>3 主役</span></button><button type="button" data-plan="p4"><img src="img/thumb-4.jpg" alt=""><span>4 2列</span></button><button type="button" data-plan="p5"><img src="img/thumb-5.jpg" alt=""><span>5 一体化</span></button></nav>
+<script>
+function fitPhones(){document.querySelectorAll('.phone').forEach(ph=>{ph.style.zoom=1;const pe=ph.parentElement;const cs=getComputedStyle(pe);const a=pe.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);ph.style.zoom=Math.min(1,a/380);});}
+fitPhones();addEventListener('resize',fitPhones);
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.b5 .body label').forEach(l=>l.addEventListener('click',()=>{
+  l.classList.toggle('ok');l.querySelector('i').textContent=l.classList.contains('ok')?'✓':'';
+  const c=l.closest('.c');const all=c.querySelectorAll('.body label').length;const ok=c.querySelectorAll('.body label.ok').length;
+  const n=c.querySelector('.cnt');n.textContent=ok+'/'+all;n.classList.toggle('done',ok===all);
+}));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
