@@ -1,0 +1,327 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>食べメモ 追加の改善5案</title>
+<meta name="description" content="案1・3・4・5を実装した食べメモへの追加改善5案。推しは案1「コンビニ棚メモ」。">
+<meta property="og:title" content="食べメモ 追加の改善5案">
+<meta property="og:description" content="コンビニ棚メモ／レシートで記録／たんぱく質ひと目／睡眠と翌日の食欲／ごほうび棚。推しは案1。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tabememo-improve-more-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tabememo-improve-more-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>食</text></svg>">
+<style>
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert a{color:#2563eb;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+/* ダメ出し */
+.fixes{display:grid;gap:12px}
+.fx{background:#fff;border:2px solid #dbe6ff;border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start}
+.fx>*:not(.no){grid-column:2;min-width:0}
+.fx .no{grid-row:1/span 6;width:44px;height:44px;border-radius:50%;background:#12275e;color:#ffe45c;font:900 18px/44px ui-monospace,monospace;text-align:center}
+.fx.big .no{background:#b91c1c;color:#fff}
+.fx h3{font-size:17px;font-weight:900;color:#0b2a7a;line-height:1.4}
+.fx h3 .lv{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;background:#eaf0ff;color:#2563eb;white-space:nowrap}
+.fx.big h3 .lv{background:#fde8e8;color:#b91c1c}
+.fx p{font-size:14px}
+.fx .fix{background:#fffbe0;border:1.5px solid #f0e3a8;border-radius:12px;padding:9px 12px;font-size:14px;margin-top:6px}
+.fx .fix b{color:#8a6d00}
+.fx .shot{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.fx .shot img{display:block;max-width:100%;border:1.5px solid #dbe6ff;border-radius:10px;background:#fff}
+.fx .shot .cap{font-size:12px;color:#5b6b93;font-weight:700;max-width:340px}
+.side{display:flex;gap:16px;align-items:flex-start}.side .fix{flex:1;margin-top:8px}
+.longwrap{display:flex;gap:14px;align-items:flex-end}
+.longwrap figure{text-align:center;font-size:11.5px;font-weight:800;color:#5b6b93}
+.longwrap img{width:44px;height:auto}
+.longwrap .one{width:44px;aspect-ratio:390/844;border:1.5px dashed #2563eb;border-radius:8px;background:#eaf0ff}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.motif{margin-top:14px;background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:14px;padding:11px 15px;font-size:13.5px}
+.motif b{color:#0b2a7a}
+.motif a{color:#2563eb;font-weight:700}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+.final a{color:#ffe45c}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+
+/* ───── スマホ画面モック（ゲッターザウナの色：青 #0067e5・生成り #f6ecc8・濃紺 #000f2e・黄 #fed200）1u = 実機390px幅の1px */
+.phone{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:40px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.scr{position:relative;aspect-ratio:390/844;border-radius:31px;overflow:hidden;background:#f6ecc8;container-type:inline-size;--u:calc(100cqw/390);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#000f2e;line-height:1.3;font-size:11px}
+.scr>*{font-size:calc(var(--u)*14)}
+.gh{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*64);background:#0067e5;display:flex;align-items:center;padding:0 calc(var(--u)*16);gap:calc(var(--u)*10);z-index:9}
+.gh .lg{height:calc(var(--u)*34);width:auto;display:block}
+.gh .gap{flex:1}
+.gh .pg{font-size:calc(var(--u)*12);font-weight:800;color:#fff;background:rgba(255,255,255,.18);border-radius:999px;padding:calc(var(--u)*6) calc(var(--u)*11)}
+.body{position:absolute;left:0;right:0;top:calc(var(--u)*64);bottom:calc(var(--u)*72);padding:calc(var(--u)*12) calc(var(--u)*12) 0;overflow:hidden}
+.card{background:#fcfaf2;border-radius:calc(var(--u)*18)}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*72);background:#000f2e;display:flex;align-items:flex-start;padding-top:calc(var(--u)*12);z-index:8}
+.tabbar span{flex:1;text-align:center;font-size:calc(var(--u)*10.5);font-weight:800;color:#9aa3c7}
+.tabbar span.on{color:#fed200}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);line-height:1;padding:calc(var(--u)*5) calc(var(--u)*9);white-space:nowrap}
+.p-y{background:#fed200;color:#000f2e}.p-b{background:#e3ecff;color:#0067e5}.p-n{background:#000f2e;color:#fff}.p-g{background:#ece5cf;color:#515a8a}
+.mut{color:#515a8a}
+.k{font-size:calc(var(--u)*11);font-weight:800;color:#515a8a;letter-spacing:.04em}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:900;font-size:calc(var(--u)*14);line-height:1;height:calc(var(--u)*44);background:#0067e5;color:#fff}
+.btn.y{background:#fed200;color:#000f2e}.btn.w{background:#fff;color:#0067e5;border:calc(var(--u)*2) solid #0067e5}
+.scr .sec{display:flex;justify-content:space-between;align-items:center;margin:calc(var(--u)*12) calc(var(--u)*4) calc(var(--u)*6)}
+.scr .bb{display:grid;grid-template-columns:1fr 1.4fr;gap:calc(var(--u)*8);margin-top:calc(var(--u)*10)}
+.scr .h1{font-size:calc(var(--u)*22);font-weight:900;margin:calc(var(--u)*2) calc(var(--u)*4) calc(var(--u)*8)}
+.st{color:#fed200;letter-spacing:.02em}.st i{font-style:normal;color:#c9c2a6}
+@media (prefers-reduced-motion:reduce){.scr *{animation:none!important}.n1 .sheet{transform:none}}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .fx{grid-template-columns:36px minmax(0,1fr);padding:14px 12px;gap:4px 10px}
+ .fx .no{width:36px;height:36px;font-size:15px;line-height:36px}
+ .fx h3{font-size:16px}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 12%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+
+/* 1 ととのいタイマー（Hevy） */
+.m1 .stp{display:flex;gap:calc(var(--u)*6);margin-bottom:calc(var(--u)*10)}
+.m1 .stp span{flex:1;text-align:center;border-radius:999px;padding:calc(var(--u)*7) 0;font-weight:900;font-size:calc(var(--u)*12);background:#ece5cf;color:#515a8a}
+.m1 .stp span.on{background:#0067e5;color:#fff}.m1 .stp span.ok{background:#000f2e;color:#fed200}
+.m1 .clk{background:#000f2e;color:#fff;border-radius:calc(var(--u)*24);padding:calc(var(--u)*18) calc(var(--u)*14) calc(var(--u)*16);text-align:center}
+.m1 .clk small{display:block;font-size:calc(var(--u)*12);font-weight:800;color:#fed200}
+.m1 .clk b{display:block;font:900 calc(var(--u)*72)/1 ui-monospace,monospace;letter-spacing:-.02em;margin:calc(var(--u)*6) 0}
+.m1 .clk span{font-size:calc(var(--u)*12);font-weight:700;color:#cfd6f0}
+.m1 .ring{height:calc(var(--u)*8);background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-top:calc(var(--u)*12)}
+.m1 .ring i{display:block;height:100%;width:62%;background:#fed200;border-radius:99px;animation:m1r 6s linear infinite}
+@keyframes m1r{from{width:30%}to{width:95%}}
+.m1 .sets{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*6);margin-top:calc(var(--u)*10)}
+.m1 .sets div{background:#fcfaf2;border-radius:calc(var(--u)*14);padding:calc(var(--u)*8);text-align:center;font-size:calc(var(--u)*11);font-weight:800;color:#515a8a;line-height:1.35}
+.m1 .sets b{display:block;font:900 calc(var(--u)*15) ui-monospace,monospace;color:#000f2e}
+.m1 .sets .now{box-shadow:0 0 0 calc(var(--u)*2.5) #0067e5}
+.m1 .bar2{position:absolute;left:calc(var(--u)*12);right:calc(var(--u)*12);bottom:calc(var(--u)*80);background:#fff;border-radius:calc(var(--u)*16);padding:calc(var(--u)*10) calc(var(--u)*14);display:flex;align-items:center;gap:calc(var(--u)*8);box-shadow:0 calc(var(--u)*4) calc(var(--u)*14) rgba(0,15,46,.18);font-size:calc(var(--u)*12);font-weight:800}
+.m1 .bar2>span:first-child{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* 2 アウフグース時間割（Peloton） */
+.m2 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:calc(var(--u)*4);text-align:center;margin-bottom:calc(var(--u)*8)}
+.m2 .days div{font-size:calc(var(--u)*10);font-weight:800;color:#515a8a;padding:calc(var(--u)*5) 0;border-radius:calc(var(--u)*12)}
+.m2 .days b{display:block;font:900 calc(var(--u)*15) ui-monospace,monospace;color:#000f2e}
+.m2 .days .on{background:#000f2e;color:#fed200}.m2 .days .on b{color:#fff}
+.m2 .flt{display:flex;gap:calc(var(--u)*6);margin-bottom:calc(var(--u)*8)}
+.m2 .it{display:flex;align-items:center;gap:calc(var(--u)*10);background:#fcfaf2;border-radius:calc(var(--u)*14);padding:calc(var(--u)*9) calc(var(--u)*12);margin-bottom:calc(var(--u)*6)}
+.m2 .it .t{font:900 calc(var(--u)*15) ui-monospace,monospace;width:calc(var(--u)*52)}
+.m2 .it .x{flex:1;min-width:0;font-size:calc(var(--u)*12);font-weight:800;line-height:1.35}
+.m2 .it .x small{display:block;font-size:calc(var(--u)*10.5);color:#515a8a;font-weight:700}
+.m2 .it .ck{flex:none;width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:50%;border:calc(var(--u)*2) solid #c9c2a6}
+.m2 .it .ck.on{background:#0067e5;border-color:#0067e5;box-shadow:inset 0 0 0 calc(var(--u)*4) #fcfaf2}
+.m2 .it.past{opacity:.45}
+.m2 .it.nx{box-shadow:0 0 0 calc(var(--u)*2.5) #fed200}
+/* 3 持ち物チェック（Notion） */
+.m3 .hd3{display:flex;gap:calc(var(--u)*10);align-items:center;background:#fcfaf2;border-radius:calc(var(--u)*16);padding:calc(var(--u)*8)}
+.m3 .hd3 i{flex:none;width:calc(var(--u)*52);height:calc(var(--u)*52);border-radius:calc(var(--u)*12);background-size:cover;background-position:center}
+.m3 .hd3 b{display:block;font-size:calc(var(--u)*14);font-weight:900;line-height:1.3}.m3 .hd3 span{font-size:calc(var(--u)*11);color:#515a8a;font-weight:700}
+.m3 .grp{margin-top:calc(var(--u)*10);background:#fcfaf2;border-radius:calc(var(--u)*16);padding:calc(var(--u)*6) calc(var(--u)*12)}
+.m3 .grp p{font-size:calc(var(--u)*10.5);font-weight:800;color:#8a6d00;margin:calc(var(--u)*6) 0 calc(var(--u)*2)}
+.m3 .li{display:flex;align-items:flex-start;gap:calc(var(--u)*9);padding:calc(var(--u)*6) 0;font-size:calc(var(--u)*12.5);font-weight:800;line-height:1.4;border-top:1px solid #ece5cf}
+.m3 .li:first-of-type{border-top:0}
+.m3 .li i{flex:none;width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:calc(var(--u)*5);border:calc(var(--u)*2) solid #515a8a;margin-top:calc(var(--u)*1)}
+.m3 .li.d i{background:#0067e5;border-color:#0067e5}.m3 .li.d span{color:#9a9478;text-decoration:line-through}
+.m3 .li small{display:block;font-size:calc(var(--u)*10.5);color:#0067e5;font-weight:800;text-decoration:none}
+/* 4 気になる施設リスト（Letterboxd） */
+.m4 .cnt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(var(--u)*6);margin-bottom:calc(var(--u)*10)}
+.m4 .cnt div{background:#000f2e;color:#cfd6f0;border-radius:calc(var(--u)*14);padding:calc(var(--u)*8);text-align:center;font-size:calc(var(--u)*10.5);font-weight:800}
+.m4 .cnt b{display:block;font:900 calc(var(--u)*22)/1.1 ui-monospace,monospace;color:#fed200}
+.m4 .grd{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*7)}
+.m4 .ps{aspect-ratio:3/4;border-radius:calc(var(--u)*12);padding:calc(var(--u)*7);display:flex;flex-direction:column;justify-content:space-between;color:#fff;font-weight:900;font-size:calc(var(--u)*12);line-height:1.3}
+.m4 .ps small{font-size:calc(var(--u)*9.5);font-weight:800;opacity:.9}
+.m4 .ps .w{display:flex;gap:calc(var(--u)*3)}
+.m4 .ps .w span{width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:50%;display:grid;place-items:center;font-size:calc(var(--u)*9.5);background:#fff;color:#0067e5}
+.m4 .ps .w span.m{color:#e0548a}
+.m4 .add{border:calc(var(--u)*2) dashed #b9b29a;color:#515a8a;align-items:center;justify-content:center;text-align:center}
+/* 5 施設の変化見張り（TradingView） */
+.m5 .top5{background:#fcfaf2;border-radius:calc(var(--u)*18);overflow:hidden}
+.m5 .top5 .ph{height:calc(var(--u)*92);background-size:cover;background-position:center}
+.m5 .top5 .in{padding:calc(var(--u)*10) calc(var(--u)*14)}
+.m5 .top5 b{font-size:calc(var(--u)*16);font-weight:900}
+.m5 .sh{position:absolute;left:0;right:0;bottom:calc(var(--u)*72);background:#fff;border-radius:calc(var(--u)*22) calc(var(--u)*22) 0 0;box-shadow:0 calc(var(--u)*-6) calc(var(--u)*20) rgba(0,15,46,.18);padding:calc(var(--u)*10) calc(var(--u)*16) calc(var(--u)*14)}
+.m5 .sh .gr{width:calc(var(--u)*40);height:calc(var(--u)*5);border-radius:99px;background:#d9d3bd;margin:0 auto calc(var(--u)*8)}
+.m5 .sh h5{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*14);font-weight:900;margin-bottom:calc(var(--u)*4)}
+.m5 .al{display:flex;gap:calc(var(--u)*10);align-items:flex-start;padding:calc(var(--u)*9) 0;border-top:1px solid #ece5cf;font-size:calc(var(--u)*12);line-height:1.45}
+.m5 .al i{flex:none;width:calc(var(--u)*26);height:calc(var(--u)*26);border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:calc(var(--u)*12)}
+.m5 .al .r{background:#fde8e8;color:#b91c1c}.m5 .al .b{background:#e3ecff;color:#0067e5}.m5 .al .g{background:#ece5cf;color:#515a8a}
+.m5 .al b{display:block;font-weight:900;font-size:calc(var(--u)*13)}.m5 .al span{color:#515a8a;font-weight:700}
+
+.phone2{width:min(300px,100%);margin:0 auto;background:#fff;border:2px solid #12275e;border-radius:26px;padding:16px;box-shadow:0 6px 0 #eaf0ff}
+.phone2 .ph{font-weight:900;color:#0b2a7a;font-size:15px;margin-bottom:10px}
+.phone2 .big{font-size:34px;font-weight:900;color:#0b2a7a;line-height:1.15}
+.phone2 .mut{color:#687892;font-size:12px;font-weight:700}
+.phone2 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #e6edff;font-size:13px;font-weight:700}
+.phone2 .chip{display:inline-flex;align-items:center;justify-content:center;background:#ffe45c;color:#12275e;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:900;line-height:1}
+.phone2 .chip.b{background:#2563eb;color:#fff}
+.phone2 .prog{height:12px;background:#eaf0ff;border-radius:999px;overflow:hidden;margin:8px 0}
+.phone2 .prog i{display:block;height:100%;background:#2563eb;border-radius:999px}
+.phone2 .cta{display:flex;align-items:center;justify-content:center;background:#2563eb;color:#fff;font-weight:900;border-radius:999px;padding:12px;margin-top:12px;font-size:14px;line-height:1}
+.phone2 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.phone2 .tile{border:2px solid #dbe6ff;border-radius:14px;padding:10px;font-size:13px;font-weight:800;line-height:1.45}
+.phone2 .tile b{color:#0b2a7a}
+.rail{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,244,.96);border-top:2px solid #dbe6ff;display:none;z-index:9}
+.rail a{flex:1;text-align:center;padding:10px 2px calc(10px + env(safe-area-inset-bottom));font-size:12px;font-weight:900;color:#0b2a7a;text-decoration:none;line-height:1.2}
+.rail a b{display:block;font-size:16px;color:#2563eb}
+@media(max-width:820px){.rail{display:flex}body{padding-bottom:64px}}
+</style></head><body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 コンビニ棚メモ</a><a href="#p2">2 レシートで記録</a><a href="#p3">3 たんぱく質ひと目</a><a href="#p4">4 睡眠と翌日の食欲</a><a href="#p5">5 ごほうび棚</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/tabememo/" target="_blank" rel="noopener">今の食べメモ ↗</a>
+</aside>
+<main><div class="col">
+<h1 id="top" style="scroll-margin-top:34px">食べメモ<span class="hl">追加の改善</span>5案</h1>
+<p class="lead">前回の案1「送るだけで入る」・案3「よく食べるもの1タップ」・案4「体重とセットで見る」・案5「週の振り返りカード」は採用され、本番へ実装済み。こちらはそれと重ならない<b>追加の5案</b>で、推しは案1「コンビニ棚メモ」。目標は<b>2027年2月末までに65kg</b>のまま。</p>
+<div class="alert"><b>前提。</b>モックの数字は見本。参考はInspicadoで前回までに実在確認した出典リンクだけを使い、画面画像は貼っていない（VM側のInspicado認証はトークン失効のまま）。選ぶときはチャットで番号で答えてください。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">続けやすさ＝毎日の手間が減るか。使う頻度＝毎食・毎日触るか。作りやすさ＝今の写真送信・sync.json・履歴で作れるか。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:22%"><col style="width:38%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"></colgroup>
+<tr><th>案</th><th>誰のどんな問題を解決するか</th><th>続けやすさ</th><th>使う頻度</th><th>作りやすさ</th><th>総合</th></tr>
+<tr><td>1 コンビニ棚メモ<span class=rec>推し</span></td><td>コンビニやスーパーで、買う前に迷って結局カロリーの高い方を手に取る問題をなくす案。</td><td>86</td><td>78</td><td>84</td><td><b>84</b></td></tr>
+<tr><td>2 レシートで記録</td><td>食べ終わってから気づく・写真を撮れない場面で記録が途切れる問題をなくす案。</td><td>82</td><td>70</td><td>68</td><td><b>76</b></td></tr>
+<tr><td>3 たんぱく質ひと目</td><td>カロリーだけ減らして筋肉まで落とし、体重が減っても締まらない問題を防ぐ案。</td><td>78</td><td>84</td><td>72</td><td><b>79</b></td></tr>
+<tr><td>4 睡眠と翌日の食欲</td><td>理由の分からない食べ過ぎの日を、意志の弱さでなく睡眠の材料として扱えるようにする案。</td><td>74</td><td>52</td><td>80</td><td><b>69</b></td></tr>
+<tr><td>5 ごほうび棚</td><td>2月末まで長い減量で、途中の達成感が無くて続かなくなる問題をなくす案。</td><td>80</td><td>48</td><td>86</td><td><b>71</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア"><div class="sb"><span>1 コンビニ棚</span><span class="tr"><i style="width:84%"></i></span><span class="v">84</span></div><div class="sb"><span>3 たんぱく質</span><span class="tr"><i style="width:79%"></i></span><span class="v">79</span></div><div class="sb"><span>2 レシート</span><span class="tr"><i style="width:76%"></i></span><span class="v">76</span></div><div class="sb"><span>5 ごほうび棚</span><span class="tr"><i style="width:71%"></i></span><span class="v">71</span></div><div class="sb"><span>4 睡眠と食欲</span><span class="tr"><i style="width:69%"></i></span><span class="v">69</span></div></div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>コンビニ棚メモ<span class="rec">推し</span></h3><p class="tag">よく買う店の「いつもの棚」を先に用意して、迷わず選べる</p></div></div>
+<p class="sub"><b>誰のどんな問題を解決するか：</b>コンビニやスーパーで、買う前に迷って結局カロリーの高い方を手に取る問題をなくす案。</p>
+<div class="motif">参考にした型：チップとカード（出典 <a href="https://inspicado.com/elements/chip" target="_blank" rel="noopener">Inspicado チップ</a>、<a href="https://inspicado.com/elements/card" target="_blank" rel="noopener">カード</a>）。取り込む点：選択肢を買う前に並べ、判断を店頭で終わらせる。</div>
+<div class="mock"><div class="phone2"><div class="ph">セブンのいつもの棚</div><div class="grid2"><div class="tile"><b>サラダチキン</b><br>145 kcal</div><div class="tile"><b>ゆでたまご</b><br>65 kcal</div><div class="tile"><b>オイコス</b><br>90 kcal</div><div class="tile"><b>味噌汁</b><br>35 kcal</div></div><div class="row"><span>この組み合わせ</span><b>335 kcal</b></div><div class="cta">買う前に見る</div></div>
+<div class="flow"><span class="lbl">流れ</span><div><i>1</i><span>記録の履歴から店ごとに買ったものを集め、棚として並べる</span></div><div><i>2</i><span>店に入る前に棚を開くと、合計kcalつきの組み合わせが出る</span></div><div><i>3</i><span>買ったらそのまま1タップで当日の欄へ（案3と接続）</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>買う前の判断ができ、後悔が減る</li><li>履歴だけで作れ、新しい入力が要らない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>店の記録（場所）が付いていない分は棚に入らない</li><li>棚が古くなったら手入れが要る</li></ul></div></div>
+<div class="meter">続けやすさ<div class="bar"><i style="width:86%"></i></div>使う頻度<div class="bar"><i style="width:78%"></i></div>作りやすさ<div class="bar"><i style="width:84%"></i></div></div>
+<p class="sub" style="text-align:center;font-weight:900;color:#0b2a7a">この案がよければ、チャットで「1」と答えてください</p>
+</section>
+
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>レシートで記録</h3><p class="tag">写真を撮り忘れた日は、レシートやメニューの写真で後から入れる</p></div></div>
+<p class="sub"><b>誰のどんな問題を解決するか：</b>食べ終わってから気づく・写真を撮れない場面で記録が途切れる問題をなくす案。</p>
+<div class="motif">参考にした型：写真の並べ方と食事を記録する流れ（出典 <a href="https://inspicado.com/elements/gallery" target="_blank" rel="noopener">Inspicado 写真の並べ方</a>、<a href="https://inspicado.com/flows/logging-a-meal" target="_blank" rel="noopener">食事を記録する流れ</a>）。取り込む点：入口を写真1枚に寄せ、後追いでも同じ形で入る。</div>
+<div class="mock"><div class="phone2"><div class="ph">レシートを送るだけ</div><div class="row"><span>品名を読み取り</span><span class="chip">候補3件</span></div><div class="row"><span>合計</span><b>推定 640 kcal</b></div><div class="row"><span>違ったら</span><span class="mut">候補をタップして直す</span></div><div class="cta">後からでも記録完了</div></div>
+<div class="flow"><span class="lbl">流れ</span><div><i>1</i><span>レシートやメニューの写真をいつものチャットへ送る</span></div><div><i>2</i><span>品名と金額から候補が出て、カロリー推定つきで当日の欄へ入る</span></div><div><i>3</i><span>読めなかった分だけ候補タップで直す</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>撮り忘れの日でも記録が途切れない</li><li>金額が残るので、外食費の振り返りにも使える</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>読み取りが外れることがあるので、直しやすさが前提</li><li>レシートに無い分（シェアした料理）は拾えない</li></ul></div></div>
+<div class="meter">続けやすさ<div class="bar"><i style="width:82%"></i></div>使う頻度<div class="bar"><i style="width:70%"></i></div>作りやすさ<div class="bar"><i style="width:68%"></i></div></div>
+<p class="sub" style="text-align:center;font-weight:900;color:#0b2a7a">この案がよければ、チャットで「2」と答えてください</p>
+</section>
+
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>たんぱく質ひと目</h3><p class="tag">PFC全部でなく、たんぱく質だけを1日の帯で見る</p></div></div>
+<p class="sub"><b>誰のどんな問題を解決するか：</b>カロリーだけ減らして筋肉まで落とし、体重が減っても締まらない問題を防ぐ案。</p>
+<div class="motif">参考にした型：進み具合の表示（出典 <a href="https://inspicado.com/elements/progress-indicator" target="_blank" rel="noopener">Inspicado 進み具合の表示</a>）。取り込む点：数字を1つに絞り、帯の伸びだけで分かる形にする。</div>
+<div class="mock"><div class="phone2"><div class="ph">今日のたんぱく質</div><div class="big">82<span style="font-size:16px"> g</span></div><div class="prog"><i style="width:74%"></i></div><div class="row"><span>目安</span><b>110 g</b></div><div class="row"><span>あと</span><span class="chip">サラダチキン1つ分</span></div><div class="cta">夜に1品足すだけ</div></div>
+<div class="flow"><span class="lbl">流れ</span><div><i>1</i><span>記録のたびに、たんぱく質の推定も一緒に付く</span></div><div><i>2</i><span>日記の一番上に帯1本だけ出る（細かいPFCは出さない）</span></div><div><i>3</i><span>足りない日は「あと何を1つ」だけ提案する</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>減量の質が上がり、65kgで締まった体になりやすい</li><li>見る数字が1つ増えるだけなので続けやすい</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>推定の誤差がカロリーより大きい。目安として扱う</li><li>目安のグラム数は体重に合わせて決める必要がある</li></ul></div></div>
+<div class="meter">続けやすさ<div class="bar"><i style="width:78%"></i></div>使う頻度<div class="bar"><i style="width:84%"></i></div>作りやすさ<div class="bar"><i style="width:72%"></i></div></div>
+<p class="sub" style="text-align:center;font-weight:900;color:#0b2a7a">この案がよければ、チャットで「3」と答えてください</p>
+</section>
+
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>睡眠と翌日の食欲</h3><p class="tag">寝不足の翌日は食べ過ぎやすい、を自分の記録で見せる</p></div></div>
+<p class="sub"><b>誰のどんな問題を解決するか：</b>理由の分からない食べ過ぎの日を、意志の弱さでなく睡眠の材料として扱えるようにする案。</p>
+<div class="motif">参考にした型：日付の切り替えとカード（出典 <a href="https://inspicado.com/elements/date-picker" target="_blank" rel="noopener">Inspicado 日付の切り替え</a>、<a href="https://inspicado.com/elements/card" target="_blank" rel="noopener">カード</a>）。取り込む点：日をまたいだ関係を1枚のカードで見せる。</div>
+<div class="mock"><div class="phone2"><div class="ph">睡眠と翌日の摂取</div><div class="row"><span>6時間未満の翌日</span><b>平均 2,480 kcal</b></div><div class="row"><span>7時間以上の翌日</span><b>平均 1,960 kcal</b></div><div class="row"><span>差</span><span class="chip">約 520 kcal</span></div><div class="cta">寝る前に見る</div></div>
+<div class="flow"><span class="lbl">流れ</span><div><i>1</i><span>今ある睡眠記録と翌日の摂取を自動で並べる</span></div><div><i>2</i><span>差がはっきりした週だけ、振り返りカードに1行出る</span></div><div><i>3</i><span>寝不足の日は翌日の目安を先に緩める提案もできる</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>食べ過ぎの原因が見え、対策が睡眠側に打てる</li><li>材料は今ある睡眠・摂取の記録だけで作れる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>相関であって断定ではない。言い方を弱くする</li><li>睡眠記録が無い日が多いと材料不足になる</li></ul></div></div>
+<div class="meter">続けやすさ<div class="bar"><i style="width:74%"></i></div>使う頻度<div class="bar"><i style="width:52%"></i></div>作りやすさ<div class="bar"><i style="width:80%"></i></div></div>
+<p class="sub" style="text-align:center;font-weight:900;color:#0b2a7a">この案がよければ、チャットで「4」と答えてください</p>
+</section>
+
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>ごほうび棚</h3><p class="tag">68kg・66kg・65kgで開く、小さなごほうびを先に決めておく</p></div></div>
+<p class="sub"><b>誰のどんな問題を解決するか：</b>2月末まで長い減量で、途中の達成感が無くて続かなくなる問題をなくす案。</p>
+<div class="motif">参考にした型：進み具合の表示と通知の流れ（出典 <a href="https://inspicado.com/elements/progress-indicator" target="_blank" rel="noopener">Inspicado 進み具合の表示</a>、<a href="https://inspicado.com/flows/notifications" target="_blank" rel="noopener">通知の流れ</a>）。取り込む点：節目までの距離と、開くものを先に見せる。</div>
+<div class="mock"><div class="phone2"><div class="ph">ごほうび棚</div><div class="row"><span>68kg</span><span class="chip b">開いた ✓</span></div><div class="row"><span>66kg</span><span class="mut">あと 2.4kg</span></div><div class="row"><span>65kg</span><span class="mut">本命のごほうび</span></div><div class="cta">節目を先に決める</div></div>
+<div class="flow"><span class="lbl">流れ</span><div><i>1</i><span>節目の体重とごほうびを先に3つ決めて棚に置く</span></div><div><i>2</i><span>週平均が節目を切ったら、棚が開いてお祝いが出る</span></div><div><i>3</i><span>開いた棚は残り、続けた証拠として溜まる</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>長い目標が3つの小さな目標に割れて続けやすい</li><li>食べ物でないごほうびにすれば減量と喧嘩しない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>ごほうびの中身はユウキが決める必要がある</li><li>体重の上下で開いたり閉じたりしないよう週平均で判定する</li></ul></div></div>
+<div class="meter">続けやすさ<div class="bar"><i style="width:80%"></i></div>使う頻度<div class="bar"><i style="width:48%"></i></div>作りやすさ<div class="bar"><i style="width:86%"></i></div></div>
+<p class="sub" style="text-align:center;font-weight:900;color:#0b2a7a">この案がよければ、チャットで「5」と答えてください</p>
+</section>
+
+<div class="final" id="final"><h2>推しは案1「コンビニ棚メモ」</h2>
+<p>買う前の判断は、食べた後の記録より効く。案3「たんぱく質ひと目」は減量の質を上げる次点。番号で選んでもらえたら、その案の実装に進む（複数採用も可）。</p>
+<p><a href="https://yukitchy.github.io/booking-trends-board/tabememo/">今の食べメモを開く ↗</a></p></div>
+</div></main></div>
+<nav class="rail"><a href="#p1"><b>1</b>コンビニ棚</a><a href="#p2"><b>2</b>レシート</a><a href="#p3"><b>3</b>たんぱく質</a><a href="#p4"><b>4</b>睡眠と食欲</a><a href="#p5"><b>5</b>ごほうび棚</a></nav>
+</body></html>

@@ -97,6 +97,26 @@
   .setrow input[type=range]{width:100%;accent-color:var(--acc)}
   .savebtn{background:#111;color:#fff;border:none;border-radius:999px;padding:12px 0;width:calc(100% - 32px);margin:6px 16px;font-size:14px;font-weight:700}
   .note{font-size:11px;color:var(--mut);padding:8px 16px;line-height:1.6}
+  .watch{background:#FFF3E8;border:1px solid #f0c9a8;border-radius:16px;margin:14px 16px 0;padding:12px 14px;font-size:13px}
+  .watch b{color:var(--acc)}
+  .watch .wb{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .watch button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;line-height:1}
+  .watch button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+  .synced{font-size:10px;font-weight:700;color:var(--grnd);background:#EAF5EC;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .favgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+  .fav{border:1px solid var(--line);background:#FFFDF8;border-radius:12px;padding:9px 10px;text-align:left;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.35}
+  .fav small{display:block;color:var(--mut);font-weight:700;margin-top:2px}
+  .amtrow{display:flex;gap:6px;margin-top:10px;align-items:center;font-size:12px;color:var(--mut);font-weight:700}
+  .amtrow button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;line-height:1}
+  .amtrow button.on{background:#111;color:#fff;border-color:#111}
+  .pace{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:3px 0;font-size:13px}
+  .pace b{font-size:15px}
+  .pace .ok{color:var(--grnd);font-weight:700}.pace .ng{color:var(--acc);font-weight:700}
+  .review .pace{border-bottom:1px dashed var(--line)}
+  .review .pace:last-of-type{border-bottom:none}
+  .ynrow{display:flex;gap:7px;margin-top:11px}
+  .ynrow button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 0;font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;line-height:1}
+  .ynrow button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -115,6 +135,7 @@
     <div class="row sub"><span>体重 <b id="h-w">—</b></span><span class="acc" id="h-rest2"></span></div>
     <div class="sl">睡眠 <input type="number" id="in-sleep" inputmode="decimal" step="0.5" placeholder="時間"> <button id="btn-sleep">記録</button><span id="sl-val"></span></div>
   </div>
+  <div id="watch"></div>
   <div class="card" id="meals"></div>
   <dialog id="addsheet"></dialog>
   <button class="addmeal" id="addmeal">＋ 食事を記録</button>
@@ -131,6 +152,10 @@
 <div class="view" id="v-graph">
   <h3>直近14日の摂取kcal</h3>
   <div class="card2"><div class="grow" id="bars"></div><p class="note" style="padding:8px 0 0">赤い棒は目標を超えた日です。</p></div>
+  <h3>今週のペース（体重とセット）</h3>
+  <div class="card2" id="pace"></div>
+  <h3>週の振り返りカード</h3>
+  <div class="card2 review" id="review"></div>
   <h3>体重の推移</h3>
   <div class="card2" id="wlist"></div>
 </div>
@@ -185,7 +210,7 @@ function pmHandler(items){ return ev=>{ const v=+ev.target.dataset.pm; if(items.
 function photoHandler(d,s){ return ev=>{ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ shrink(r.result,v=>{ d.photos[s]=v; save(); render(); }); }; r.readAsDataURL(f); }; }
 function entryRow(e,i,items){
   const row=document.createElement("div"); row.className="entry";
-  const nm=document.createElement("span"); nm.textContent=e.n;
+  const nm=document.createElement("span"); nm.textContent=e.n; if(e.id){ const bd=document.createElement("span"); bd.className="synced"; bd.textContent="入った ✓"; nm.appendChild(document.createTextNode(" ")); nm.appendChild(bd); }
   const rt=document.createElement("span"); rt.innerHTML=fmt(e.k)+" kcal ";
   const x=document.createElement("button"); x.className="x"; x.textContent="✕";
   x.onclick=()=>{ items.splice(i,1); save(); render(); };
@@ -196,15 +221,135 @@ function addRow(items,ph){
   ar.innerHTML='<input class="nm" placeholder="'+(ph||"食べたもの")+'"><input class="kc" type="number" inputmode="numeric" placeholder="kcal"><button>追加</button>';
   ar.querySelector("button").onclick=()=>{
     const n=ar.querySelector(".nm").value.trim(), k=+ar.querySelector(".kc").value;
-    if(n&&k>0){ items.push({n,k}); save(); render(); }
+    if(n&&k>0){ if(addEntry(items,n,k)){ save(); render(); } }
   };
   return ar;
 }
 function openSheet(slot,items){
   const dlg=document.getElementById("addsheet"); dlg.innerHTML="<b>"+slot+"を記録</b>";
+  let amt=1;
+  const favs=favorites();
+  if(favs.length){
+    const fh=document.createElement("p"); fh.className="note"; fh.style.padding="10px 0 0"; fh.textContent="よく食べるもの（タップで入ります）";
+    dlg.appendChild(fh);
+    const amtRow=document.createElement("div"); amtRow.className="amtrow"; amtRow.innerHTML="<span>量</span>";
+    [[0.5,"半分"],[1,"普通"],[1.5,"大盛り"]].forEach(([v,label])=>{
+      const b=document.createElement("button"); b.textContent=label; if(v===1) b.className="on";
+      b.onclick=()=>{ amt=v; amtRow.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); };
+      amtRow.appendChild(b);
+    });
+    dlg.appendChild(amtRow);
+    const grid=document.createElement("div"); grid.className="favgrid";
+    favs.forEach(f=>{
+      const b=document.createElement("button"); b.className="fav";
+      b.innerHTML=""; b.textContent=f.n;
+      const sm=document.createElement("small"); sm.textContent=fmt(f.k)+" kcal・"+f.c+"回"; b.appendChild(sm);
+      b.onclick=()=>{ if(addEntry(items,f.n,Math.round(f.k*amt))){ save(); render(); dlg.close(); } };
+      grid.appendChild(b);
+    });
+    dlg.appendChild(grid);
+  }
   const n0=items.length, ar=addRow(items); ar.querySelector("button").addEventListener("click",()=>{ if(items.length!==n0) dlg.close(); });
-  dlg.appendChild(ar); dlg.onclick=e=>{ if(e.target===dlg) dlg.close(); }; dlg.showModal(); ar.querySelector(".nm").focus();
+  dlg.appendChild(ar); dlg.onclick=e=>{ if(e.target===dlg) dlg.close(); }; dlg.showModal();
 }
+
+// ===== 玉152 採用案1・3・4・5 =====
+function isDup(items,n,k){ return items.some(x=>x.n===n && +x.k===+k); }
+function addEntry(items,n,k){
+  if(isDup(items,n,k)){ if(!confirm("同じ記録がもう入っています。二重に入れますか？\n"+n+" "+fmt(k)+" kcal")) return false; }
+  items.push({n,k}); return true;
+}
+function favorites(){
+  const m=new Map();
+  for(const d of Object.values(db.days||{})) for(const s of SLOTS) for(const e of ((d.meals||{})[s]||[])){
+    if(!e.n||!(+e.k>0)||e.n==="（手入力）") continue;
+    const key=e.n+"|"+e.k, cur=m.get(key)||{n:e.n,k:+e.k,c:0};
+    cur.c++; m.set(key,cur);
+  }
+  return [...m.values()].sort((a,b)=>b.c-a.c||a.n.length-b.n.length).slice(0,8);
+}
+function lastNDays(n){
+  const out=[]; const base=new Date(); base.setHours(0,0,0,0);
+  for(let i=n-1;i>=0;i--){ const dt=new Date(base); dt.setDate(dt.getDate()-i); out.push([dstr(dt),dt]); }
+  return out;
+}
+function renderWatch(d){
+  const box=document.getElementById("watch"); box.innerHTML="";
+  const todayK=dstr(new Date()); if(dstr(cur)!==todayK) return;
+  const h=new Date().getHours();
+  const due=[["朝",11],["昼",15],["夜",21]];
+  const skipped=(db.skipped||{})[todayK]||[];
+  const missing=due.filter(([s,hh])=>h>=hh && !d.meals[s].length && !d.photos[s] && !skipped.includes(s)).map(([s])=>s);
+  if(!missing.length) return;
+  const w=document.createElement("div"); w.className="watch";
+  w.innerHTML="<b>未記録の見張り</b><br>今日は "+missing.join("・")+" がまだ入っていません。写真＋「これ食べた」を送るか、ここから記録できます。";
+  const wb=document.createElement("div"); wb.className="wb";
+  missing.forEach(s=>{
+    const b=document.createElement("button"); b.className="pri"; b.textContent=s+"を記録";
+    b.onclick=()=>openSheet(s,d.meals[s]); wb.appendChild(b);
+    const x=document.createElement("button"); x.textContent=s+"は食べなかった";
+    x.onclick=()=>{ db.skipped=db.skipped||{}; db.skipped[todayK]=[...new Set([...(db.skipped[todayK]||[]),s])]; save(); render(); };
+    wb.appendChild(x);
+  });
+  w.appendChild(wb); box.appendChild(w);
+}
+function renderPaceReview(){
+  const pace=document.getElementById("pace"), rev=document.getElementById("review");
+  if(!pace||!rev) return;
+  const days=lastNDays(7);
+  const recs=days.map(([k])=>db.days[k]).filter(Boolean);
+  const recorded=days.filter(([k])=>db.days[k]&&total(db.days[k])>0);
+  const avgIn=recorded.length?recorded.reduce((a,[k])=>a+total(db.days[k]),0)/recorded.length:0;
+  const ws=recs.filter(d=>d.weight).map(d=>+d.weight);
+  const wAvg=ws.length?ws.reduce((a,b)=>a+b,0)/ws.length:null;
+  const target=db.settings.targetW||65;
+  const goalDate=new Date(2027,1,28); const now=new Date(); now.setHours(0,0,0,0);
+  const remainDays=Math.max(Math.round((goalDate-now)/86400000),0);
+  // ペース線: 最初の体重記録から目標日まで直線で引いた今日の目安
+  const wKeys=Object.keys(db.days).sort().filter(k=>db.days[k].weight);
+  let paceTxt="体重を記録するとペースが出ます", paceCls="";
+  if(wAvg!=null && wKeys.length){
+    const firstK=wKeys[0], firstW=+db.days[firstK].weight;
+    const fd=new Date(firstK+"T00:00:00");
+    const span=Math.max((goalDate-fd)/86400000,1), done=Math.min(Math.max((now-fd)/86400000,0),span);
+    const expect=firstW+(target-firstW)*(done/span);
+    const diff=wAvg-expect;
+    paceCls=diff<=0.3?"ok":"ng";
+    paceTxt=(diff<=0.3?"ペース内":"ペースより +"+diff.toFixed(1)+"kg")+"（今日の目安 "+expect.toFixed(1)+"kg）";
+  }
+  pace.innerHTML=
+    '<div class="pace"><span>週平均の体重</span><b>'+(wAvg!=null?wAvg.toFixed(1)+" kg":"—")+'</b></div>'+
+    '<div class="pace"><span>目標 '+target+'kg まで</span><b>'+(wAvg!=null?"あと "+Math.max(wAvg-target,0).toFixed(1)+" kg":"—")+'</b></div>'+
+    '<div class="pace"><span>今週の平均摂取（記録した日）</span><b>'+(recorded.length?fmt(avgIn)+" kcal":"—")+'</b></div>'+
+    '<div class="pace"><span>2027年2月末まで</span><b>あと '+remainDays+' 日</b></div>'+
+    '<div class="pace"><span>ペース</span><span class="'+paceCls+'">'+paceTxt+'</span></div>'+
+    '<p class="note" style="padding:8px 0 0">ペース線は目安です。体重は週1回の計測で十分です。</p>';
+  // 週の振り返り（事実だけから1手）
+  let maxK=null,maxT=0;
+  for(const [k] of recorded){ const t=total(db.days[k]); if(t>maxT){maxT=t;maxK=k;} }
+  const nightAvg=(()=>{ const ns=recorded.map(([k])=>(db.days[k].meals["夜"]||[]).reduce((a,e)=>a+(+e.k||0),0)); return ns.length?ns.reduce((a,b)=>a+b,0)/ns.length:0; })();
+  let move;
+  if(recorded.length<5) move="写真＋「これ食べた」を送るだけを続ける（記録した日を増やす）";
+  else if(nightAvg>900) move="夜を少し軽くする（今週の夜は平均 "+fmt(nightAvg)+" kcal）";
+  else if(avgIn>db.settings.goal) move="昼か夜のどちらか1食をそば・定食の軽い方にする";
+  else move="今のペースをそのまま続ける";
+  const wk=days[6][0];
+  const ans=(db.reviewAns||{})[wk];
+  rev.innerHTML=
+    '<div class="pace"><span>記録した日</span><b>'+recorded.length+' / 7日</b></div>'+
+    '<div class="pace"><span>平均摂取（記録した日）</span><b>'+(recorded.length?fmt(avgIn)+" kcal":"—")+'</b></div>'+
+    '<div class="pace"><span>一番多かった日</span><b>'+(maxK?maxK.slice(5).replace("-","/")+" "+fmt(maxT)+" kcal":"—")+'</b></div>'+
+    '<div class="pace"><span>週平均の体重</span><b>'+(wAvg!=null?wAvg.toFixed(1)+" kg":"—")+'</b></div>'+
+    '<div class="pace"><span>来週の1手</span><b style="text-align:right">'+move+'</b></div>';
+  const yn=document.createElement("div"); yn.className="ynrow";
+  [["やる","yes"],["やらない","no"]].forEach(([label,v])=>{
+    const b=document.createElement("button"); b.textContent=label; if(ans===v) b.className="on";
+    b.onclick=()=>{ db.reviewAns=db.reviewAns||{}; db.reviewAns[wk]=v; save(); render(); };
+    yn.appendChild(b);
+  });
+  rev.appendChild(yn);
+}
+
 function render(){
   const d=day(), t=total(d), bn=burnTotal(d), g=db.settings.goal, rest=Math.max(g-t,0);
   document.getElementById("dlabel").textContent=(cur.getMonth()+1)+"月"+cur.getDate()+"日（"+WD[cur.getDay()]+"）";
@@ -280,7 +425,7 @@ function render(){
   const iw=document.createElement("input"); iw.type="number"; iw.inputMode="decimal"; iw.step="0.1"; iw.placeholder="記録"; iw.value=d.weight??"";
   iw.onchange=()=>{ d.weight=iw.value?+iw.value:null; save(); render(); };
   wb.appendChild(iw); card.appendChild(wb);
-  renderCal(); renderGraph();
+  renderWatch(d); renderCal(); renderGraph(); renderPaceReview();
 }
 function latestWeight(){ const ks=Object.keys(db.days).sort(); for(let i=ks.length-1;i>=0;i--){ if(db.days[ks[i]].weight) return db.days[ks[i]].weight; } return null; }
 function renderCal(){
