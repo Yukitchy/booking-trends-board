@@ -1,7 +1,7 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>じゅぎょうログ｜レッスン管理</title>
-<meta name="description" content="じゅぎょうログ。週カレンダーを入口に、生徒カルテ・レッスン開始・Geminiメモ・成長グラフに、直前ブリーフ・まちがい5分テスト・レッスン後10秒メモを足したレッスン管理。公開ページは仮名・見本データのみ。">
+<meta name="description" content="じゅぎょうログ。週カレンダーを入口に、生徒カルテ・レッスン開始・Geminiメモ・成長グラフに、直前ブリーフ・まちがい5分テスト・レッスン後10秒メモ・話した割合メーター・目的までの道のり・今月のまとめを足したレッスン管理。公開ページは仮名・見本データのみ。">
 <meta property="og:title" content="じゅぎょうログ">
 <meta property="og:description" content="週カレンダーが入口のレッスン管理。予定をタップすると生徒カルテ、＋でレッスン開始。仮名・見本データ。">
 <meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/lesson-cockpit/og-20261214.jpg">
@@ -345,6 +345,139 @@ textarea.txt{min-height:84px;resize:vertical;line-height:1.6}
 .tlist .badge{flex:0 0 auto}
 .tgl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;margin-top:10px;cursor:pointer}
 .tgl input{width:20px;height:20px;accent-color:var(--blue)}
+/* ===== 話した割合メーター ===== */
+.tm{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px 10px;margin:0 0 12px;min-width:0}
+.tmhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:900;color:var(--deep)}
+.tmhead span{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:999px;padding:1px 10px;font-size:11.5px;color:#713f12}
+.tmband{position:relative;display:flex;height:16px;border-radius:999px;overflow:hidden;background:#eef3ff;margin-top:8px}
+.tmband i{display:block;height:100%;transition:width .5s}
+.tmband .s{background:var(--yellow)}
+.tmband .t{background:var(--blue)}
+.tmband em{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;background:var(--navy);border-radius:2px}
+.tmband.live{height:22px}
+.tmband.sm{height:10px;margin:0}
+.tmband.story{height:14px;margin:12px 0;background:#2b3f7a}
+.tmnum{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:13px;font-weight:800;color:var(--mut)}
+.tmnum b{font:900 20px/1 ui-monospace,SFMono-Regular,monospace;color:var(--deep);font-variant-numeric:tabular-nums}
+.tmnum small{font-size:12px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:0}
+.sw.s{background:var(--yellow);box-shadow:inset 0 0 0 1.5px #d9a400}.sw.t{background:var(--blue)}
+.tmbtns{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin-top:10px}
+.tmbtns button{border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:11px 8px;font-weight:900;font-size:14px;line-height:1.2}
+.tmbtns button[data-who="stu"].on{background:var(--yellow);border-color:#d9a400;color:var(--deep)}
+.tmbtns button[data-who="tea"].on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tmbtns .x{padding:11px 13px;color:var(--mut);font-size:12.5px}
+.tmbars{display:flex;align-items:flex-end;gap:4px;height:46px;margin-top:4px;border-bottom:1.5px solid var(--line);position:relative;padding-bottom:1px}
+.tmbars span{flex:0 0 18px;height:100%;display:flex;align-items:flex-end;background:var(--blue);border-radius:4px 4px 0 0;overflow:hidden}
+.tmbars span i{display:block;width:100%;background:var(--yellow)}
+.tmbars span.z{background:#dbe6ff}
+.tmbars small{position:absolute;left:0;bottom:-17px;font-size:10.5px;color:var(--mut);font-weight:800}
+.tmlg{font-size:11.5px;color:var(--mut);font-weight:800;margin-top:10px}
+.tmlg .sw{width:8px;height:8px;margin:0 3px 0 4px}
+.tmhint{font-size:12px;color:var(--mut);font-weight:700;margin-top:20px;line-height:1.55}
+.tmhint.warn{background:#fff8d6;border-radius:10px;padding:7px 10px;color:#713f12}
+.tmhint.warn b{color:#991b1b}
+.tkv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tkv div{background:#f8faff;border-radius:12px;padding:8px 10px;min-width:0}
+.tkv small{display:block;font-size:11.5px;color:var(--mut);font-weight:800}
+.tkv b{display:block;font-size:16px;color:var(--deep);font-variant-numeric:tabular-nums}
+.tkrows{display:grid;gap:7px;margin-top:12px}
+.tkrow{display:grid;grid-template-columns:44px minmax(0,1fr) 40px 36px;align-items:center;gap:8px;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.tkrow .d{color:var(--mut)}
+.tkrow b{text-align:right;color:var(--deep)}
+.smp{display:inline-block;font-size:10.5px;font-weight:900;color:var(--mut);background:#eef3ff;border-radius:999px;padding:1px 7px;line-height:1.5;text-align:center}
+.smp.real{background:#dcfce7;color:#166534}
+select.txt{appearance:auto}
+.tkaggs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px}
+.tkagg{display:grid;grid-template-columns:76px minmax(0,1fr) 42px;align-items:center;gap:10px;background:none;border:0;padding:6px 2px;text-align:left;color:inherit;font-size:13.5px;font-weight:800;min-width:0}
+.tkagg .nm{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tkagg b{text-align:right;font-variant-numeric:tabular-nums;color:var(--deep)}
+.tkagg b.lo{color:#b91c1c}
+/* ===== 目的までの道のり ===== */
+.kroad{display:flex;align-items:center;gap:9px;width:100%;margin-top:10px;background:#fff8d6;border:2px solid #f2d24b;border-radius:14px;padding:9px 12px;text-align:left;color:var(--deep);font:inherit;min-width:0}
+.kroad .lbl{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#8a6d00}
+.kroad b{flex:1 1 auto;min-width:0;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kroad .mini{flex:0 0 70px;height:8px;background:#fff;border-radius:99px;overflow:hidden;box-shadow:inset 0 0 0 1.5px #f2d24b}
+.kroad .mini i{display:block;height:100%;background:var(--blue)}
+.kroad .pc{flex:0 0 auto;font:900 13px ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}
+.kroad .go{flex:0 0 auto;color:var(--blue);font-weight:900}
+.road{min-width:0}
+.rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.rhead small{display:block;font-size:12px;color:#8a6d00;font-weight:800}
+.rhead b{display:block;font-size:16px;font-weight:900;color:var(--deep);line-height:1.4}
+.rhead span{display:block;font-size:12.5px;color:var(--mut);font-weight:700}
+.rhead .rst{flex:0 0 auto;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:900;color:#166534;background:#dcfce7}
+.rhead .rst.slow{background:#fff8d6;color:#713f12}
+.rpath{list-style:none;padding:0;margin:0;position:relative}
+.rpath li{position:relative;display:flex;gap:12px;align-items:flex-start;padding:0 0 14px;min-width:0}
+.rpath li::before{content:"";position:absolute;left:14px;top:30px;bottom:0;border-left:3px dotted #b9cdf7}
+.rpath li:last-child{padding-bottom:0}.rpath li:last-child::before{display:none}
+.rpath li.done::before{border-left:3px solid var(--blue)}
+.rpath .rn{flex:0 0 31px;height:31px;border-radius:50%;background:#fff;border:2.5px solid #b9cdf7;color:var(--mut);font-weight:900;font-size:13.5px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;line-height:1}
+.rpath li.done .rn{background:var(--blue);border-color:var(--blue);color:#fff}
+.rpath li.now .rn{background:var(--yellow);border-color:var(--navy);color:var(--deep);box-shadow:0 0 0 4px rgba(255,228,92,.45)}
+.rpath li>div{flex:1 1 auto;min-width:0;padding-top:4px}
+.rpath li b{display:block;font-size:14.5px;font-weight:900;color:var(--deep);line-height:1.35;overflow-wrap:anywhere}
+.rpath li span{display:block;font-size:12px;color:var(--mut);font-weight:700;line-height:1.5}
+.rpath li:not(.done):not(.now){opacity:.55}
+.rpath li.now>div{background:#fffbe0;border:2px solid var(--navy);border-radius:14px;padding:8px 11px;margin-top:-2px}
+.rpath li.now small{font:900 12px ui-monospace,SFMono-Regular,monospace;color:var(--deep)}
+.rbar{height:8px;background:#fff;border-radius:99px;overflow:hidden;margin-top:6px;box-shadow:inset 0 0 0 1.5px #e3d48a}
+.rbar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.road.big .rhead b{font-size:20px}
+.road.big .rpath li b{font-size:17px}
+.road.big .rpath .rn{flex-basis:38px;height:38px;font-size:15px}
+.road.big .rpath li::before{left:17.5px;top:38px}
+.road.big{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+.rbtns{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;margin-top:14px}
+.rbtns .btn{padding:11px 6px;font-size:13.5px}
+/* ===== 今月のまとめ ===== */
+.rchead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.rchead .sub{margin-bottom:10px}
+.rcsum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--deep);margin-bottom:10px}
+.rclist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rcrow{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:9px 12px;text-align:left;color:inherit;font:inherit;min-width:0;width:100%}
+.rcrow .m{flex:1 1 auto;min-width:0}
+.rcrow .m b{display:block;font-size:14.5px;color:var(--deep)}
+.rcrow .m span{display:block;font-size:12px;color:var(--mut);font-weight:700;overflow-wrap:anywhere}
+.rcrow .m i{font-style:normal;white-space:nowrap}
+.rcrow .go{color:var(--blue);font-weight:900}
+.rcrow.off{opacity:.55;border-style:dashed}
+.avatar.sm{width:34px;height:34px;flex:0 0 34px;font-size:14px}
+.story{position:relative;margin:14px auto 0;max-width:340px;aspect-ratio:9/14;background:linear-gradient(165deg,var(--navy),var(--deep) 70%,#1d3fa0);border-radius:24px;color:#fff;overflow:hidden;box-shadow:0 8px 0 #c9d6f5}
+.sprog{position:absolute;left:14px;right:14px;top:12px;display:flex;gap:5px;z-index:2}
+.sprog i{flex:1 1 0;height:4px;border-radius:99px;background:rgba(255,255,255,.28)}
+.sprog i.f{background:#fff}.sprog i.c{background:var(--yellow)}
+.stc{position:absolute;inset:0;padding:40px 24px 24px;display:flex;flex-direction:column;justify-content:center;animation:bpop .35s ease}
+.stc small{display:block;font-size:12.5px;font-weight:900;color:#ffe9a0;letter-spacing:.04em}
+.stc .hl{font-size:26px;font-weight:900;line-height:1.35;margin:10px 0 18px}
+.stc .hl mark{background:none;color:var(--yellow)}
+.stc .big{font:900 64px/1 ui-monospace,SFMono-Regular,monospace;color:var(--yellow);margin:8px 0 10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stc .big span{font:900 18px/1 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#fff;margin-left:6px}
+.stc p{font-size:14px;font-weight:700;color:#dbe6ff;line-height:1.6;margin-top:4px}
+.stc p b{color:#fff}
+.stc .schips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.stc .schips span{background:rgba(255,255,255,.14);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:800}
+.stc .schips.w span{background:var(--yellow);color:var(--deep)}
+.stc .said{font-size:24px;font-weight:900;line-height:1.5;margin:12px 0 6px;overflow-wrap:anywhere}
+.stc .src{font-size:12px;color:#b9cdf7}
+.stc .nx{margin-top:18px;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 14px}
+.stc .nx b{display:block;font-size:15px;margin:2px 0 8px}
+.stc .nx b:last-child{margin-bottom:0}
+.stc .smp{margin-top:12px;align-self:flex-start}
+.snav{position:absolute;top:0;bottom:0;width:40%;background:none;border:0;z-index:1}
+.snav.l{left:0}.snav.r{right:0}
+@media(max-width:860px){
+.ktabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ktabs::-webkit-scrollbar{display:none}
+.ktabs button{flex:1 0 auto;padding:8px 11px}
+.tkaggs,.rclist{grid-template-columns:1fr}
+.rchead{flex-direction:column;gap:0}
+.rchead .seg{margin-bottom:10px}
+.tmbtns button{font-size:13px;padding:11px 4px}
+.rbtns .btn{font-size:13px}
+.stc .big{font-size:56px}
+}
 .tabbar{display:none}
 @media(max-width:860px){
 :root{--gutter:30px}
@@ -493,6 +626,16 @@ th,td{padding:8px 6px}
 
 <!-- 04 成長と集計 -->
 <section class="screen" id="screen-growth">
+<div class="panel" id="recapPanel">
+<div class="rchead"><div><h3>今月のまとめ</h3><p class="sub">生徒ごとの1か月を4枚のストーリーに。1人ずつめくって確認し、確認済みにしたものだけ文面をコピーして送る（ここからは送らない）。</p></div><div class="seg" id="recapSeg" aria-label="月の切り替え"></div></div>
+<div class="rcsum" id="recapHead"></div>
+<div class="rclist" id="recapList"></div>
+</div>
+<div class="panel">
+<h3>話した割合（直近4回）</h3>
+<p class="sub">生徒が話した割合と目標（紺の縦線）。目標から遠い人が上。押すとカルテの「話す量」へ。過去分は見本の数字、レッスン中に数えた回は記録で置き換わる。</p>
+<div class="tkaggs" id="talkAgg"></div>
+</div>
 <div class="panel">
 <h3>月別レッスン数とスピーキング到達度</h3>
 <p class="sub">棒が月ごとのレッスン数、線が全生徒の平均スピーキング到達度（見本）。メモが貯まるほど線が本物になる。</p>
@@ -718,6 +861,9 @@ function renderTodayAlert(){
     (list.length?`<div class="today-list">${list.map(e=>`<button type="button" data-st="${e.st}"><span class="dot" style="background:${STUDENTS[e.st].color}"></span>${hm(e.start)} ${esc(STUDENTS[e.st].name)}</button>`).join("")}</div>`:"");
   const pend=pendingMemos();
   if(pend.length)$("todayAlert").insertAdjacentHTML("beforeend",`<div class="memo-wait"><span>10秒メモ待ち</span>${pend.map((e,i)=>`<button type="button" data-qm="${i}">✎ ${hm(e.start)} ${esc(STUDENTS[e.st].name)}</button>`).join("")}</div>`);
+  const rk=NOW.getDate()>=25?curYm:NOW.getDate()<=7?prevYm(curYm):null;
+  if(rk){const w=recapRows(rk).filter(D=>D.n>=2&&!D.ok).length;if(w)$("todayAlert").insertAdjacentHTML("beforeend",`<div class="memo-wait"><span>今月のまとめ</span><button type="button" data-recap="${rk}">${monthLabel(rk)}のまとめ ${w}人分 確認待ち ›</button></div>`)}
+  $("todayAlert").querySelectorAll("[data-recap]").forEach(b=>b.addEventListener("click",()=>{recapYm=b.dataset.recap;switchTab("growth");renderRecapList()}));
   $("todayAlert").querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>openKarte(+b.dataset.st)));
   $("todayAlert").querySelectorAll("[data-qm]").forEach(b=>b.addEventListener("click",()=>openQuickMemo(pend[+b.dataset.qm])));
 }
@@ -731,7 +877,7 @@ let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(rend
 /* ===== シート ===== */
 let timer=null,sec=0;
 function openPanel(html){const p=$("spanel");p.innerHTML=`<button class="close" type="button" aria-label="閉じる">×</button>`+html;p.scrollTop=0;$("sheet").classList.add("on");document.body.classList.add("lock");p.querySelector(".close").addEventListener("click",closeSheet)}
-function closeSheet(){$("sheet").classList.remove("on");document.body.classList.remove("lock");clearInterval(timer);stopRec();testKeys=null}
+function closeSheet(){$("sheet").classList.remove("on");document.body.classList.remove("lock");clearInterval(timer);stopRec();testKeys=null;talkKeys=null;recapKeys=null}
 $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 
@@ -759,28 +905,34 @@ function karteTab(s,name){
     `<div class="btnrow"><button type="button" class="btn sub2" data-act="regen">クイズを量産し直す</button><button type="button" class="btn ghost" data-act="copy">文面をコピー</button></div>`;
   if(name==="test")return testTab(s);
   if(name==="memo")return memoTab(s);
+  if(name==="talk")return talkTab(s);
+  if(name==="road")return roadTab(s);
   if(name==="board")return `<b>今復習すると効くもの</b><ul style="padding-left:1.2em"><li>${esc(s.mistakes.join("と"))}（最近の間違い）</li><li>宿題: ${esc(s.homework)}</li><li>最近のテーマ: ${esc(s.recent)}</li></ul><b style="display:block;margin-top:8px">単語リスト</b><div class="chips" style="margin-top:4px">${s.words.map(w=>`<span class="chip blue">${esc(w)}</span>`).join("")}</div><p class="count-line">板書ドキュメント連携は本体側でつなぐ（見本）。</p>`;
   return `連絡履歴の連携は未接続。italki・自社とも、送信は文面を確認してから。<b style="display:block;margin-top:8px">聞くと面白い質問</b><ul style="padding-left:1.2em"><li>『${esc(s.works[0])}』のどこが一番好きですか</li><li>目的「${esc(s.goal)}」で、できるようになったら一番嬉しいことは何ですか</li></ul>`;
 }
-function openKarte(i){
-  const s=STUDENTS[i];
+function openKarte(i,tab){
+  const s=STUDENTS[i];tab=tab||"hist";
   openPanel(`<div class="khead"><div class="avatar" style="background:${s.color}">${esc(s.name[0])}</div><div style="min-width:0"><h3>${esc(s.name)}</h3><p>${esc(s.srcLabel)}予約・${esc(s.level)}・${esc(s.goal)}</p></div></div>
   <div class="chips">${s.works.map(w=>`<span class="chip blue">${esc(w)}</span>`).join("")}</div>
   <div class="kv"><div><small>次回</small><b>${s.next}</b></div><div><small>全期間レッスン</small><b>${s.count}回</b></div><div><small>前回</small><b>${s.last}</b></div><div><small>予約経路</small><b>${esc(s.srcLabel)}</b></div></div>
-  <div class="ktabs"><button type="button" class="on" data-k="hist">履歴</button><button type="button" data-k="test">テスト</button><button type="button" data-k="memo">メモ</button><button type="button" data-k="quiz">クイズ</button><button type="button" data-k="board">板書</button><button type="button" data-k="contact">連絡</button></div>
-  <div class="kbody" id="kbody">${karteTab(s,"hist")}</div>
+  <button type="button" class="kroad" data-k2="road">${kRoadHTML(s)}</button>
+  <div class="ktabs">${[["hist","履歴"],["road","道のり"],["talk","話す量"],["test","テスト"],["memo","メモ"],["quiz","クイズ"],["board","板書"],["contact","連絡"]].map(([k,l])=>`<button type="button" class="${k===tab?"on":""}" data-k="${k}">${l}</button>`).join("")}</div>
+  <div class="kbody" id="kbody">${karteTab(s,tab)}</div>
   <button class="btn wide" type="button" id="kStart">＋ この生徒でレッスン開始</button>`);
   const p=$("spanel");
   const bind=()=>{
     p.querySelectorAll(".quiz").forEach(q=>q.addEventListener("click",()=>q.classList.toggle("show")));
     const r=p.querySelector('[data-act="regen"]');if(r)r.addEventListener("click",()=>{seed++;$("kbody").innerHTML=karteTab(s,"quiz");bind()});
-    bindKarteExtras(p,s);
+    bindKarteExtras(p,s);bindRoad(p,s);
+    const tg=p.querySelector("#tkTgt");if(tg)tg.addEventListener("change",()=>{const all=loadJ(TALK_TGT_KEY,{});all[s.idx]=+tg.value;localStorage.setItem(TALK_TGT_KEY,JSON.stringify(all));$("kbody").innerHTML=karteTab(s,"talk");bind();renderTalkAgg();toast("目標を生徒"+tg.value+"%にした")});
     const c=p.querySelector('[data-act="copy"]');if(c)c.addEventListener("click",()=>{
       const text=`${s.name} 復習クイズ\n`+quizFor(s).map((q,i)=>`${i+1}. (${q.kind}) ${q.q}`).join("\n")+`\n単語: ${s.words.join("、")}`;
       if(navigator.clipboard)navigator.clipboard.writeText(text).catch(()=>{});toast("クイズの文面をコピーした")});
   };
-  p.querySelectorAll(".ktabs button").forEach(b=>b.addEventListener("click",()=>{
-    p.querySelectorAll(".ktabs button").forEach(x=>x.classList.toggle("on",x===b));$("kbody").innerHTML=karteTab(s,b.dataset.k);bind()}));
+  const go=k=>{p.querySelectorAll(".ktabs button").forEach(x=>x.classList.toggle("on",x.dataset.k===k));$("kbody").innerHTML=karteTab(s,k);bind();
+    const on=p.querySelector(".ktabs .on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"nearest"})};
+  p.querySelectorAll(".ktabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.k)));
+  p.querySelector(".kroad").addEventListener("click",()=>go("road"));
   $("kStart").addEventListener("click",()=>startLesson(i));
   bind();
 }
@@ -793,23 +945,26 @@ function openStart(){
   $("spanel").querySelectorAll(".pickrow").forEach(b=>b.addEventListener("click",()=>startLesson(+b.dataset.st)));
 }
 function startLesson(i){
-  const s=STUDENTS[i];sec=0;
+  const s=STUDENTS[i];sec=0;const TM=talkMeter(i);
   openPanel(`<div class="khead"><div class="avatar" style="background:${s.color}">${esc(s.name[0])}</div><div><h3>${esc(s.name)} レッスン中</h3><p>${esc(s.goal)}・前回 ${s.last}</p></div></div>
   <div class="timer" id="timer">00:00</div>
+  ${TM.html}
   <input class="txt" id="vocab" placeholder="単語・メモを入れて追加" enterkeyhint="done">
   <button class="btn ghost wide" type="button" id="addV">板書に追加</button>
   <div class="kbody board" id="board" style="margin-top:12px">板書メモがここに溜まる。</div>
   <button class="btn wide" type="button" id="finish">レッスン終了・まとめを作る</button>`);
   const items=[];
   const add=()=>{const v=$("vocab");if(!v.value.trim())return;items.push(v.value.trim());$("board").innerHTML=items.map(x=>"・<mark>"+esc(x)+"</mark>").join("<br>");v.value=""};
+  TM.bind();talkKeys=TM;
   $("addV").addEventListener("click",add);
   $("vocab").addEventListener("keydown",e=>{if(e.key==="Enter")add()});
   $("finish").addEventListener("click",()=>{clearInterval(timer);
     /* 終わった直後に10秒メモ。今日の予定に合うレッスンがあればそれに付ける */
     const mins=Math.max(1,Math.round(sec/60)),n=liveNow();
     const cand=(BYDATE[n.ds]||[]).filter(e=>e.st===i).sort((a,b)=>Math.abs(a.start-(n.m-mins))-Math.abs(b.start-(n.m-mins)))[0];
-    openQuickMemo(cand||{st:i,date:n.ds,start:Math.max(0,n.m-mins),dur:mins},`${mins}分・板書 ${items.length}件`)});
-  clearInterval(timer);timer=setInterval(()=>{sec++;const t=$("timer");if(t)t.textContent=pad(Math.floor(sec/60))+":"+pad(sec%60)},1000);
+    const ev=cand||{st:i,date:n.ds,start:Math.max(0,n.m-mins),dur:mins},tr=TM.save(ev);talkKeys=null;
+    openQuickMemo(ev,`${mins}分・板書 ${items.length}件`+(tr?`・生徒 ${talkPct(tr)}%`:""));renderTalkAgg()});
+  clearInterval(timer);timer=setInterval(()=>{sec++;const t=$("timer");if(t)t.textContent=pad(Math.floor(sec/60))+":"+pad(sec%60);TM.tick(sec)},1000);
 }
 
 /* ===== 生徒一覧（検索＋絞り込み。次回が近い順、未定は前回が新しい順） ===== */
@@ -1064,7 +1219,7 @@ function openTest(st,deck){
   };
   const mark=ok=>{const c=deck[i];if(!c)return;
     const all=loadJ(TEST_KEY,{}),rec=all[st]=all[st]||{},r=rec[c.id]||{ok:0,seen:0};
-    rec[c.id]={ok:ok?r.ok+1:0,seen:r.seen+1,last:ok?"ok":"no"};localStorage.setItem(TEST_KEY,JSON.stringify(all));
+    rec[c.id]={ok:ok?r.ok+1:0,seen:r.seen+1,last:ok?"ok":"no"};if(rec[c.id].ok>=3)rec[c.id].gradAt=r.gradAt||liveNow().ds;localStorage.setItem(TEST_KEY,JSON.stringify(all));
     res.push({c,ok,grad:ok&&rec[c.id].ok>=3});i++;draw()};
   const tick=()=>{const el=$("tTime");if(!el)return;const left=300-Math.floor((Date.now()-t0)/1000);
     el.textContent=left>=0?"残り "+Math.floor(left/60)+":"+pad(left%60):"5分すぎた +"+Math.floor(-left/60)+":"+pad(-left%60);el.classList.toggle("over",left<0)};
@@ -1211,6 +1366,222 @@ ${t.rest.length?`<div class="bnext"><span>このあと</span>${t.rest.map(x=>`<b
   if(becameHot)toast(s.name+"のブリーフ：開始10分前");
 }
 
+/* ===== 案2 話した割合メーター =====
+   レッスン中、話している側（生徒／先生）を数えて2色の帯で見せる。Meet字幕の話者別の受け口（mini）につなぐまでは、
+   話している側をタップ（PCは S＝生徒・T＝先生・X＝止める）。終わると割合・一番長い発話がカルテと集計に残る。
+   記録はこの端末の localStorage。過去のレッスンの数字は見本（仮名）。 */
+const TALK_KEY="jugyo-talk",TALK_TGT_KEY="jugyo-talk-target";
+const ym=ds=>ds.slice(0,7);
+const hsh=(...a)=>{let h=7;a.join("|").split("").forEach(c=>h=(h*31+c.charCodeAt(0))%100003);return h};
+const fmtDur=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+"時間"+(m?m+"分":""):m+"分"};
+const talkTarget=st=>{const t=loadJ(TALK_TGT_KEY,{})[st];if(t)return t;const s=STUDENTS[st];return s.level==="入門"?40:/JLPT/.test(s.goal)?50:60};
+const LV_BASE={"入門":33,"初級":43,"中級":53,"上級":60};
+const pastOf=st=>EVENTS.filter(e=>e.st===st&&isPast(e));
+function talkSample(e){
+  const s=STUDENTS[e.st],past=pastOf(e.st),k=past.indexOf(e),n=Math.max(1,past.length),h=hsh(e.st,e.date,e.start);
+  const ratio=Math.max(18,Math.min(82,Math.round((LV_BASE[s.level]||50)+(k/n)*9-4+(h%11)-5)));
+  const talk=e.dur*60*(.84+(h%7)/100),stu=Math.round(talk*ratio/100);
+  return {st:e.st,date:e.date,start:e.start,dur:e.dur,stu,tea:Math.round(talk-stu),longest:14+(h%34)+(s.level==="上級"?22:s.level==="中級"?12:0),sample:true};
+}
+const talkReal=()=>loadJ(TALK_KEY,{});
+const talkOf=e=>talkReal()[qmId(e)]||(isPast(e)&&e.date<TODAY?talkSample(e):null);
+const talkPct=r=>r&&(r.stu+r.tea)?Math.round(100*r.stu/(r.stu+r.tea)):0;
+function talkList(st,n){const real=talkReal();
+  const extra=Object.values(real).filter(r=>r.st===st&&!EVENTS.some(e=>qmId(e)===qmId(r)));
+  return pastOf(st).map(talkOf).filter(Boolean).concat(extra).sort((a,b)=>(a.date+pad(a.start).padStart(4,"0")).localeCompare(b.date+pad(b.start).padStart(4,"0"))).slice(-n)}
+const bandHTML=(pct,tgt,cls)=>`<div class="tmband ${cls||""}"><i class="s" style="width:${pct}%"></i><i class="t" style="width:${100-pct}%"></i>${tgt?`<em style="left:${tgt}%" title="目標 生徒${tgt}%"></em>`:""}</div>`;
+/* レッスン画面に差し込むメーター。tick は毎秒 startLesson のタイマーから呼ぶ */
+function talkMeter(st){
+  const T={stu:0,tea:0,cur:null,run:0,longest:0,b:[],win:[]},tgt=talkTarget(st);
+  const html=`<div class="tm" id="tm">
+<div class="tmhead"><b>話した割合</b><span>目標 生徒${tgt}%</span></div>
+${bandHTML(50,tgt,"live")}
+<div class="tmnum"><span><i class="sw s"></i>生徒 <b id="tmS">—</b> <small id="tmSs">0分</small></span><span><i class="sw t"></i>先生 <b id="tmT">—</b></span></div>
+<div class="tmbtns"><button type="button" data-who="stu">生徒が話してる</button><button type="button" data-who="tea">先生が話してる</button><button type="button" data-who="" class="x" aria-label="止める">止める</button></div>
+<div class="tmlg"><span>5分ごと（<i class="sw s"></i>生徒・<i class="sw t"></i>先生）</span></div><div class="tmbars" id="tmBars" aria-label="5分ごとの割合"></div>
+<p class="tmhint" id="tmHint">話している側をタップ。Meetの字幕（話者別）につながったら自動で数える。PCは S＝生徒・T＝先生・X＝止める</p>
+</div>`;
+  const set=w=>{T.cur=w||null;if(T.cur!=="stu")T.run=0;document.querySelectorAll("#tm [data-who]").forEach(b=>b.classList.toggle("on",(b.dataset.who||null)===T.cur&&!!T.cur))};
+  const draw=()=>{const tot=T.stu+T.tea,p=tot?Math.round(100*T.stu/tot):50,el=$("tm");if(!el)return;
+    el.querySelector(".tmband .s").style.width=p+"%";el.querySelector(".tmband .t").style.width=(100-p)+"%";
+    $("tmS").textContent=tot?p+"%":"—";$("tmT").textContent=tot?(100-p)+"%":"—";$("tmSs").textContent=fmtDur(T.stu);
+    $("tmBars").innerHTML=T.b.map((x,i)=>{const t=x[0]+x[1],q=t?Math.round(100*x[0]/t):0;return `<span class="${t?"":"z"}" title="${i*5}〜${i*5+5}分 生徒${q}%"><i style="height:${t?q:0}%"></i></span>`}).join("")+`<small>0分</small>`;
+    const w=T.win.filter(Boolean),wt=w.filter(x=>x==="t").length;
+    const hint=$("tmHint");if(w.length>=180&&wt/w.length>.7){hint.innerHTML=`<b>ここ5分は${wt/w.length>=.95?"ほぼ先生だけ":"先生が"+Math.round(10*wt/w.length)+"割"}。</b>次は「今の文で1つ質問を作って」と生徒に渡すと戻りやすい`;hint.classList.add("warn")}
+    else if(hint.classList.contains("warn")){hint.classList.remove("warn");hint.textContent="いい感じ。話している側が変わったらタップ"}
+  };
+  const tick=sec=>{const k=Math.floor(sec/300);while(T.b.length<=k)T.b.push([0,0]);
+    if(T.cur==="stu"){T.stu++;T.b[k][0]++;T.run++;T.longest=Math.max(T.longest,T.run)}else if(T.cur==="tea"){T.tea++;T.b[k][1]++}
+    T.win.push(T.cur==="stu"?"s":T.cur==="tea"?"t":null);if(T.win.length>300)T.win.shift();draw()};
+  const bind=()=>{document.querySelectorAll("#tm [data-who]").forEach(b=>b.addEventListener("click",()=>set(b.dataset.who)));draw()};
+  const save=e=>{if(T.stu+T.tea<30)return null;const all=talkReal();
+    all[qmId(e)]={st:e.st,date:e.date,start:e.start,dur:e.dur,stu:T.stu,tea:T.tea,longest:T.longest,b:T.b,at:Date.now()};
+    localStorage.setItem(TALK_KEY,JSON.stringify(all));return all[qmId(e)]};
+  return {html,tick,bind,set,save,T};
+}
+let talkKeys=null;
+document.addEventListener("keydown",e=>{if(!talkKeys||e.target.closest("input,textarea")||e.metaKey||e.ctrlKey)return;
+  const k=e.key.toLowerCase();if(k==="s")talkKeys.set("stu");else if(k==="t")talkKeys.set("tea");else if(k==="x")talkKeys.set("")});
+function talkTab(s){
+  const L=talkList(s.idx,10),tgt=talkTarget(s.idx);
+  if(!L.length)return `<p>まだ記録がない。レッスン中に「話した割合」をタップすると残る。</p>`;
+  const last=L[L.length-1],avg=Math.round(L.slice(-4).reduce((a,r)=>a+talkPct(r),0)/Math.min(4,L.length));
+  return `<div class="tkv"><div><small>前回 ${md(last.date)}</small><b>生徒 ${talkPct(last)}%</b></div><div><small>直近4回の平均</small><b>${avg}%</b></div><div><small>一番長い発話</small><b>${Math.max(...L.map(r=>r.longest||0))}秒</b></div></div>
+${bandHTML(talkPct(last),tgt)}
+<div class="tkrows">${L.slice().reverse().map(r=>`<div class="tkrow"><span class="d">${md(r.date)}</span>${bandHTML(talkPct(r),tgt,"sm")}<b>${talkPct(r)}%</b>${r.sample?`<span class="smp">見本</span>`:`<span class="smp real">記録</span>`}</div>`).join("")}</div>
+<label class="field" for="tkTgt">目標（生徒が話す割合）</label>
+<select class="txt" id="tkTgt">${[30,40,50,60,70].map(v=>`<option value="${v}" ${v===tgt?"selected":""}>生徒 ${v}%${v===60?"（会話中心）":v<=40?"（説明・文法の回）":""}</option>`).join("")}</select>
+<p class="count-line">紺の縦線が目標。会話中心の生徒は60%、文法の説明が多い回は下げる。録音・字幕を使うのは生徒の了承が前提。</p>`;
+}
+
+/* ===== 案4 目的までの道のり =====
+   カルテの目的ごとに段階の雛形を用意し、今どこかを1本の道で見せる。5分テストの卒業で今の段階が少しずつ進む。
+   月1回、レッスンの最初に画面共有で一緒に見る想定。記録はこの端末の localStorage。 */
+const ROAD_KEY="jugyo-road";
+const JLPT_DATE=(()=>{const lim=new Date(NOW);lim.setDate(lim.getDate()+60);
+  for(let y=NOW.getFullYear();y<NOW.getFullYear()+3;y++)for(const m of [6,11]){const d=new Date(y,m,1);d.setDate(1+(7-d.getDay())%7);if(d>lim)return d}})();
+function roadSteps(s){
+  const m=s.goal.match(/JLPT N(\d)/);
+  if(m){const n=+m[1],ex=(JLPT_DATE.getMonth()+1)+"月";
+    return [[`N${n+1}の文法`,"土台の確認"],[`${s.mistakes[0]}を直す`,"5分テストで3回連続できたら卒業"],[`N${n}の語彙`,n<=2?"1000語":"600語"],[`N${n}の文法`,"よく出る形から"],[`N${n}の読解と聴解`,"長文と会話の聞き取り"],["模試2回","本番と同じ時間で"],["本番",ex+"の試験"]]}
+  return ({
+    "旅行で話せる":[["ひらがな・カタカナ","読めれば駅と店で困らない"],["あいさつと数字・時刻","値段と時間が聞ける"],["駅と電車","切符・乗り換えを聞く"],["店で注文する","おすすめを聞く・会計"],["ホテルと道を聞く","チェックイン・道案内"],["困った時のひとこと","落とし物・体調"],["旅行の本番","通しのロールプレイ"]],
+    "字幕なしでアニメ":[["よく出る話し言葉","〜じゃん・〜っす など"],["名場面を日本語字幕で","好きな作品で1場面"],["速さに慣れる","シャドーイング"],["日本語字幕だけで1話","知ってる作品から"],["字幕なしで1話","見たことある話"],["字幕なしで新しい1話","初見で7割わかる"]],
+    "仕事で使える":[["丁寧語の土台","です・ます・ください"],["敬語（尊敬・謙譲）","いらっしゃる・伺う"],["メールの型","お礼・依頼・おわび"],["報告・連絡・相談","短く結論から"],["会議で話す","意見と質問"],["仕事の本番","面接・商談のロールプレイ"]],
+    "日本の友達と話す":[["くだけた言い方","〜てる・〜ちゃう"],["相づちと語尾","へー・そうなんだ・〜よね"],["雑談のネタ","週末・作品・食べ物"],["速い会話を聞く","友達どうしの会話"],["友達と30分話す","止まらずに続ける"]]
+  })[s.goal]||[["土台","基本の形"],["慣れる","よく使う言い方"],["使ってみる","実際の場面で"],["本番","目的の場面"]];
+}
+function roadState(s){
+  const steps=roadSteps(s),saved=loadJ(ROAD_KEY,{})[s.idx];
+  const months=s.from?Math.max(0,(NOW-new Date(s.from+"T00:00:00"))/2592e6):0,h=hsh("road",s.idx);
+  const lv={"入門":0,"初級":1,"中級":2,"上級":3}[s.level]||0;
+  let cur=Math.min(steps.length-2,Math.max(0,lv-1+Math.floor(months/6))),pct=15+h%55;
+  if(saved){cur=Math.min(steps.length-1,saved.cur);pct=saved.pct}
+  const bonus=saved&&saved.cur!==undefined?0:Math.min(30,testStats(s.idx).grad*6);
+  return {steps,cur,pct:Math.min(100,pct+bonus),soft:saved?!!saved.soft:false,share:saved?!!saved.share:false,custom:!!saved}
+}
+function roadPace(s,R){
+  const left=R.steps.length-1-R.cur-R.pct/100;
+  if(!/JLPT/.test(s.goal))return {txt:`あと ${Math.ceil(left)}段階`,sub:"目安の日付は決めていない目的",ok:true};
+  const mLeft=Math.max(.5,(JLPT_DATE-NOW)/2592e6),done=R.cur+R.pct/100,mDone=s.from?Math.max(1,(NOW-new Date(s.from+"T00:00:00"))/2592e6):6;
+  const ok=done/mDone*mLeft>=left;
+  return {txt:`${JLPT_DATE.getFullYear()}年${JLPT_DATE.getMonth()+1}月の試験まで あと${Math.round(mLeft)}か月`,sub:ok?"このペースなら間に合う":"少しペースを上げると間に合う",ok}
+}
+function roadHTML(s,big){
+  const R=roadState(s),P=roadPace(s,R);
+  return `<div class="road${big?" big":""}">
+<div class="rhead"><div><small>${esc(s.goal)} まで</small><b>${esc(P.txt)}</b><span>${esc(P.sub)}</span></div><span class="rst ${P.ok?"ok":"slow"}">${P.ok?"順調":R.soft?"ゆっくり":"ペース注意"}</span></div>
+<ol class="rpath">${R.steps.map((st,i)=>{const c=i<R.cur?"done":i===R.cur?"now":"";const last=i===R.steps.length-1;
+  return `<li class="${c}${last?" goal":""}"><span class="rn">${i<R.cur?"✓":last?"★":i+1}</span><div><b>${esc(st[0])}</b><span>${esc(st[1])}</span>${i===R.cur?`<div class="rbar"><i style="width:${R.pct}%"></i></div><small>${R.pct}%</small>`:""}</div></li>`}).join("")}</ol>
+</div>`;
+}
+function roadTab(s){
+  const R=roadState(s);
+  return roadHTML(s)+`<div class="rbtns"><button type="button" class="btn ghost" data-road="-10">−10%</button><button type="button" class="btn ghost" data-road="+10">＋10%</button><button type="button" class="btn sub2" data-road="next">この段階を終えた</button></div>
+<div class="btnrow"><button type="button" class="btn" data-road="show">生徒と一緒に見る（画面共有用）</button>${R.cur>0?`<button type="button" class="btn ghost" data-road="back">1つ戻す</button>`:""}</div>
+<label class="tgl"><input type="checkbox" data-road="soft" ${R.soft?"checked":""}> 遅れても「ゆっくり」と出す（重荷にしたくない生徒向け）</label>
+<label class="tgl"><input type="checkbox" data-road="share" ${R.share?"checked":""}> 生徒のふくしゅう文庫にも同じ道を出す</label>
+<p class="count-line">5分テストを卒業するたびに今の段階が少し進む（手で直すとそれが優先）。文庫への表示は本体側でつなぐ（見本）。</p>`;
+}
+function roadSave(s,f){const all=loadJ(ROAD_KEY,{}),R=roadState(s);all[s.idx]=f({cur:R.cur,pct:R.pct,soft:R.soft,share:R.share});localStorage.setItem(ROAD_KEY,JSON.stringify(all))}
+function bindRoad(p,s){
+  p.querySelectorAll("[data-road]").forEach(b=>b.addEventListener(b.type==="checkbox"?"change":"click",()=>{
+    const a=b.dataset.road,n=roadSteps(s).length;
+    if(a==="show"){openRoadShare(s);return}
+    roadSave(s,r=>{if(a==="+10")r.pct=Math.min(100,r.pct+10);if(a==="-10")r.pct=Math.max(0,r.pct-10);
+      if(a==="next"&&r.cur<n-1){r.cur++;r.pct=0}if(a==="back"&&r.cur>0){r.cur--;r.pct=80}
+      if(a==="soft")r.soft=b.checked;if(a==="share")r.share=b.checked;return r});
+    if(a==="next")toast("次の段階へ進めた");
+    $("kbody").innerHTML=roadTab(s);bindRoad(p,s);refreshKRoad(s)}));
+}
+function openRoadShare(s){
+  openPanel(`<div class="khead"><div class="avatar" style="background:${s.color}">${esc(s.name[0])}</div><div style="min-width:0"><h3>${esc(s.name)}の道のり</h3><p>画面共有でこのまま見せる</p></div></div>${roadHTML(s,true)}
+<button class="btn ghost wide" type="button" id="rsBack">カルテに戻る</button>`);
+  $("rsBack").addEventListener("click",()=>openKarte(s.idx,"road"));
+}
+function kRoadHTML(s){const R=roadState(s);return `<span class="lbl">道のり</span><b>${R.cur+1}/${R.steps.length} ${esc(R.steps[R.cur][0])}</b><span class="mini"><i style="width:${R.pct}%"></i></span><span class="pc">${R.pct}%</span><span class="go">›</span>`}
+function refreshKRoad(s){const k=document.querySelector("#spanel .kroad");if(k)k.innerHTML=kRoadHTML(s)}
+
+/* ===== 案5 今月のまとめ =====
+   その月のレッスン・話した時間・卒業したまちがい・言えた一文を、生徒ごとに4枚のめくるストーリーにする。
+   ユウキが1人ずつめくって「確認済み」にするまで外に出さない（ここからは送らない。文面コピーまで）。
+   レッスン1回だけの月は出さない。メモにない一文は作らない（見本は見本と表示）。 */
+const RECAP_KEY="jugyo-recap";
+const SAID_SAMPLE=["駅までの道を教えてください","この写真、撮ってもいいですか","ライブで一番感動したのは最後の曲です","模試の聴解が前より聞き取れました","来週までに資料を確認しておきます","おすすめのラーメンはどれですか","推しキャラの好きなところを3つ言えます","ひらがなで名前が書けました","て形で道案内ができました","週末は友達と映画を見に行くつもり","台詞の意味が字幕なしでわかった","お忙しいところ恐縮ですが","にしては、で比べる文が作れた"];
+const monthLabel=k=>(+k.slice(5,7))+"月";
+const prevYm=k=>{const d=new Date(+k.slice(0,4),+k.slice(5,7)-2,1);return d.getFullYear()+"-"+pad(d.getMonth()+1)};
+function recapData(st,k){
+  const s=STUDENTS[st],evs=pastOf(st).filter(e=>ym(e.date)===k);
+  const tl=evs.map(talkOf).filter(Boolean),stu=tl.reduce((a,r)=>a+r.stu,0),all=tl.reduce((a,r)=>a+r.stu+r.tea,0);
+  const pv=pastOf(st).filter(e=>ym(e.date)===prevYm(k)).map(talkOf).filter(Boolean),pAll=pv.reduce((a,r)=>a+r.stu+r.tea,0);
+  const pct=all?Math.round(100*stu/all):0,ppct=pAll?Math.round(100*pv.reduce((a,r)=>a+r.stu,0)/pAll):null;
+  const rec=testRec(st),realGrad=cardsFor(st).filter(c=>rec[c.id]&&rec[c.id].ok>=3&&rec[c.id].gradAt&&ym(rec[c.id].gradAt)===k);
+  const grad=realGrad.length?{n:realGrad.length,cats:[...new Set(realGrad.map(c=>c.cat))],sample:false}:{n:evs.length>1?1+hsh("g",st,k)%Math.min(6,evs.length):0,cats:s.mistakes.slice(0,1+hsh("c",st,k)%2),sample:true};
+  const memo=memosFor(st).filter(m=>ym(m.date)===k&&m.voice)[0];
+  const ed=loadJ(RECAP_KEY,{})[st+"@"+k]||{};
+  const said=ed.said?{t:ed.said,src:"直した文"}:memo?{t:memo.voice,src:md(memo.date)+"の10秒メモ"}:{t:SAID_SAMPLE[st%SAID_SAMPLE.length],src:"見本"};
+  const R=roadState(s),goal=ed.goal||(R.pct+30>=100&&R.steps[R.cur+1]?`「${R.steps[R.cur][0]}」を終えて「${R.steps[R.cur+1][0]}」へ`:`「${R.steps[R.cur][0]}」を${Math.min(100,R.pct+30)}%まで`);
+  const longest=Math.max(0,...tl.map(r=>r.longest||0)),mins=evs.reduce((a,e)=>a+e.dur,0);
+  const head=ppct!==null&&pct>=ppct+3?"よく話した":grad.n>=3?"まちがいを卒業した":evs.length>=6?"たくさん来た":"コツコツ続けた";
+  return {s,k,evs,n:evs.length,mins,stu,pct,ppct,longest,grad,said,goal,head,ok:!!ed.ok,talkSample:tl.some(r=>r.sample)};
+}
+function recapCards(D){
+  const s=D.s,tag=x=>x?`<span class="smp">見本</span>`:"";
+  return [
+    `<small>${esc(s.name)}の${monthLabel(D.k)}</small><div class="hl">今月は<br><mark>${D.head}</mark><br>月でした</div><div class="big">${D.n}<span>レッスン</span></div><p>${fmtDur(D.mins*60)}いっしょに勉強した</p>`,
+    `<small>話した時間</small><div class="big">${fmtDur(D.stu)}</div><p>生徒が話した割合 <b>${D.pct}%</b>${D.ppct!==null?`（先月 ${D.ppct}%）`:""}</p>${bandHTML(D.pct,0,"story")}<p>一番長く話し続けたのは <b>${D.longest}秒</b> ${tag(D.talkSample)}</p>`,
+    `<small>卒業したまちがい</small><div class="big">${D.grad.n}<span>問</span></div><div class="schips">${D.grad.cats.map(c=>`<span>${esc(c)}</span>`).join("")}</div><small style="margin-top:14px">板書に出た単語</small><div class="schips w">${s.words.map(w=>`<span>${esc(w)}</span>`).join("")}</div>${tag(D.grad.sample)}`,
+    `<small>今月はじめて言えた一文</small><div class="said">「${esc(D.said.t)}」</div><p class="src">出どころ：${esc(D.said.src)}</p><div class="nx"><small>来月の目標</small><b>${esc(D.goal)}</b>${s.nextE?`<small>次のレッスン</small><b>${s.next}</b>`:""}</div>`
+  ];
+}
+function recapText(D){return `${D.s.name}の${monthLabel(D.k)}のまとめ\n・レッスン ${D.n}回（${fmtDur(D.mins*60)}）\n・話した時間 ${fmtDur(D.stu)}（話した割合 ${D.pct}%）\n・卒業したまちがい ${D.grad.n}問：${D.grad.cats.join("・")}\n・今月言えた一文「${D.said.t}」\n来月の目標：${D.goal}${D.s.nextE?"\n次のレッスン："+D.s.next:""}`}
+function openRecap(st,k,i){
+  const D=recapData(st,k),cards=recapCards(D);i=i||0;
+  const draw=()=>{
+    openPanel(`<div class="khead"><div class="avatar" style="background:${D.s.color}">${esc(D.s.name[0])}</div><div style="min-width:0"><h3>${esc(D.s.name)}の${monthLabel(k)}</h3><p>${D.ok?"確認済み":"送る前の確認"}・押すまで外に出さない</p></div></div>
+<div class="story" id="story"><div class="sprog">${cards.map((_,j)=>`<i class="${j<i?"f":j===i?"c":""}"></i>`).join("")}</div><div class="stc">${cards[i]}</div><button type="button" class="snav l" aria-label="前へ"></button><button type="button" class="snav r" aria-label="次へ"></button></div>
+<p class="tsrc">左右をタップでめくる（PCは ← →）。数字は記録から。メモにない一文は書かない。<span class="smp">見本</span>は公開ページ用の仮の数字。</p>
+<div class="rbtns"><button type="button" class="btn ghost" id="rcEdit">直す</button><button type="button" class="btn ghost" id="rcCopy">文面をコピー</button><button type="button" class="btn${D.ok?" sub2":""}" id="rcOk">${D.ok?"確認済み ✓":"確認した"}</button></div>`);
+    const p=$("spanel");
+    p.querySelector(".snav.l").addEventListener("click",()=>{if(i>0){i--;draw()}});
+    p.querySelector(".snav.r").addEventListener("click",()=>{if(i<cards.length-1){i++;draw()}});
+    $("rcCopy").addEventListener("click",()=>{if(navigator.clipboard)navigator.clipboard.writeText(recapText(D)).catch(()=>{});toast("まとめの文面をコピーした（送るのは自分で）")});
+    $("rcOk").addEventListener("click",()=>{const all=loadJ(RECAP_KEY,{}),key=st+"@"+k;all[key]={...(all[key]||{}),ok:!(all[key]||{}).ok};localStorage.setItem(RECAP_KEY,JSON.stringify(all));
+      renderRecapList();renderTodayAlert();openRecap(st,k,i);toast(all[key].ok?D.s.name+"のまとめを確認済みにした":"確認済みを外した")});
+    $("rcEdit").addEventListener("click",()=>{
+      openPanel(`<div class="khead"><div><h3>${esc(D.s.name)}の${monthLabel(k)}を直す</h3><p>直した内容が優先される</p></div></div>
+<label class="field" for="rcSaid">今月はじめて言えた一文（メモ：${esc(D.said.src)}）</label><input class="txt" id="rcSaid" value="${esc(D.said.t)}" maxlength="60">
+<label class="field" for="rcGoal">来月の目標</label><input class="txt" id="rcGoal" value="${esc(D.goal)}" maxlength="60">
+<button class="btn wide" type="button" id="rcSave">直して戻る</button>`);
+      $("rcSave").addEventListener("click",()=>{const all=loadJ(RECAP_KEY,{}),key=st+"@"+k;all[key]={...(all[key]||{}),said:$("rcSaid").value.trim(),goal:$("rcGoal").value.trim()};
+        localStorage.setItem(RECAP_KEY,JSON.stringify(all));openRecap(st,k,3)})});
+    recapKeys=dir=>{if(dir<0&&i>0){i--;draw()}else if(dir>0&&i<cards.length-1){i++;draw()}};
+  };
+  draw();
+}
+let recapKeys=null;
+document.addEventListener("keydown",e=>{if(!recapKeys||!$("story")||e.target.closest("input,textarea"))return;if(e.key==="ArrowLeft")recapKeys(-1);else if(e.key==="ArrowRight")recapKeys(1)});
+const curYm=ym(TODAY);
+let recapYm=NOW.getDate()>=25?curYm:prevYm(curYm);
+function recapRows(k){return STUDENTS.map(s=>recapData(s.idx,k)).filter(D=>D.n>0).sort((a,b)=>b.n-a.n)}
+function renderRecapList(){
+  const box=$("recapList");if(!box)return;
+  const rows=recapRows(recapYm),use=rows.filter(D=>D.n>=2),wait=use.filter(D=>!D.ok).length;
+  $("recapSeg").innerHTML=[prevYm(curYm),curYm].map(k=>`<button type="button" data-ym="${k}" class="${k===recapYm?"on":""}">${monthLabel(k)}${k===curYm&&NOW.getDate()<25?"（途中）":""}</button>`).join("");
+  $("recapSeg").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{recapYm=b.dataset.ym;renderRecapList()}));
+  $("recapHead").innerHTML=`<b>${monthLabel(recapYm)}のまとめ ${use.length}人分</b>${wait?`<span class="badge pending">確認待ち ${wait}</span>`:`<span class="badge done">全員確認済み</span>`}`;
+  box.innerHTML=rows.map(D=>D.n<2?`<div class="rcrow off"><span class="avatar sm" style="background:${D.s.color}">${esc(D.s.name[0])}</span><span class="m"><b>${esc(D.s.name)}</b><span>${D.n}回だけの月は出さない</span></span></div>`
+    :`<button type="button" class="rcrow" data-rc="${D.s.idx}"><span class="avatar sm" style="background:${D.s.color}">${esc(D.s.name[0])}</span><span class="m"><b>${esc(D.s.name)}</b><span><i>${D.n}レッスン</i>・<i>話した ${fmtDur(D.stu)}</i>・<i>卒業 ${D.grad.n}問</i></span></span><span class="badge ${D.ok?"done":"pending"}">${D.ok?"確認済み":"確認待ち"}</span><span class="go">›</span></button>`).join("")||`<div class="empty">この月のレッスンはまだない</div>`;
+  box.querySelectorAll("[data-rc]").forEach(b=>b.addEventListener("click",()=>openRecap(+b.dataset.rc,recapYm)));
+}
+/* 話した割合の集計（成長と集計） */
+function renderTalkAgg(){
+  const box=$("talkAgg");if(!box)return;
+  const rows=STUDENTS.map(s=>{const L=talkList(s.idx,4);return {s,n:L.length,p:L.length?Math.round(L.reduce((a,r)=>a+talkPct(r),0)/L.length):0,t:talkTarget(s.idx)}}).filter(r=>r.n).sort((a,b)=>(a.p-a.t)-(b.p-b.t));
+  box.innerHTML=rows.map(r=>`<button type="button" class="tkagg" data-st="${r.s.idx}"><span class="nm"><span class="dot" style="background:${r.s.color}"></span>${esc(r.s.name)}</span>${bandHTML(r.p,r.t,"sm")}<b class="${r.p<r.t-5?"lo":""}">${r.p}%</b></button>`).join("");
+  box.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>openKarte(+b.dataset.st,"talk")));
+}
+
 /* ===== 毎秒の見張り（ブリーフの数字・メモ待ち・終わった直後のシート） ===== */
 const QM_AUTO="jugyo-quick-memo-auto";
 let pendSig=null;
@@ -1225,7 +1596,7 @@ function watch(){
 }
 
 /* ===== 初期表示（トップは週カレンダー。#students などにも対応） ===== */
-renderTodayAlert();renderDay();renderStudents();
+renderTodayAlert();renderDay();renderStudents();renderRecapList();renderTalkAgg();
 switchTab(location.hash.replace("#","")||"calendar");
 renderBrief("pop");setInterval(watch,1000);
 </script></body></html>
