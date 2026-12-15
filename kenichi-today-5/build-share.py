@@ -58,6 +58,25 @@ PERSONS = {
         "lane_sub": {"#chihori-problems": "chihori-problems",
                      "#chihori-previous": "chihori-previous"},
     },
+    "yoshi": {
+        "token": "50d4737fc6d14b735323bab6",
+        "name": "ヨシさん",
+        "role": "Japan Local Experience",
+        "role_long": "Japan Local Experience 代表",
+        "face": "yoshi-face-20261215.jpg",
+        "og": "og-yoshi-20261215.jpg",
+        "desc": "ヨシさんの12/21ミーティングの事前準備・抱えている問題・これまでをまとめた本人用ページ。",
+        "pill": "12/21 MTG準備・問題・これまで",
+        "default_sub": "yoshi-mtg",
+        "hash_sub": {"#yoshi-problems": "yoshi-problems",
+                     "#yoshi-history": "yoshi-history"},
+        "section_map": {
+            "yoshi-agenda": "#yoshi-agenda", "yoshi-m2": "#yoshi-agenda",
+            "yoshi-prep": "#yoshi-prep", "yoshi-links": "#yoshi-links",
+        },
+        "lane_sub": {"#yoshi-problems": "yoshi-problems",
+                     "#yoshi-history": "yoshi-history"},
+    },
 }
 
 NAVY = (11, 42, 122)
@@ -193,7 +212,7 @@ SHARE_JS = """
 
 
 def build_page(person, cfg, src):
-    other = [p for p in PERSONS if p != person][0]
+    others = [p for p in PERSONS if p != person]
     html = src
 
     # --- head: 本人専用OGP ---
@@ -209,17 +228,13 @@ def build_page(person, cfg, src):
                   f'<meta property="og:image" content="{BASE}{cfg["og"]}">', html)
     html = re.sub(r"<title>[^<]*</title>", f"<title>{title}</title>", html)
 
-    # --- 他方の相手ボタン・メニュー・本文を丸ごと除去 ---
-    html = re.sub(r'<button type="button" class="person-btn[^"]*" data-person="'
-                  + other + r'"[^>]*>.*?</button>\n?', "", html, flags=re.S)
-    html = re.sub(r'<nav class="navgroup" data-navgroup="' + other + r'"[^>]*>.*?</nav>\n?',
-                  "", html, flags=re.S)
-    if other == "chihori":
-        html = re.sub(r'<section class="person-panel" id="person-chihori".*?(?=\n<script>)',
+    # --- 他の相手のボタン・メニュー・本文を丸ごと除去 ---
+    for other in others:
+        html = re.sub(r'<button type="button" class="person-btn[^"]*" data-person="'
+                      + other + r'"[^>]*>.*?</button>\n?', "", html, flags=re.S)
+        html = re.sub(r'<nav class="navgroup" data-navgroup="' + other + r'"[^>]*>.*?</nav>\n?',
                       "", html, flags=re.S)
-    else:
-        html = re.sub(r'<section class="person-panel" id="person-kenichi".*?'
-                      r'(?=<section class="person-panel" id="person-chihori")',
+        html = re.sub(r'<section class="person-panel" id="person-' + other + r'".*?</section>\n?',
                       "", html, flags=re.S)
 
     # 本人側の hidden を外し、切替・共有ボタンは出さない
@@ -242,11 +257,12 @@ def build_page(person, cfg, src):
         "__CFG__", json.dumps(js_cfg, ensure_ascii=False)) + "\n", html, flags=re.S)
 
     # --- 漏れ検査 ---
-    other_cfg = PERSONS[other]
     # 注: 置き場所のスラッグ kenichi-today-5 はURLに残る（名前・内容・合言葉は残さない）
-    for needle in (other_cfg["name"], other_cfg["token"], other_cfg["face"],
-                   f'data-person="{other}"', f'person-{other}'):
-        assert needle not in html, f"{person}: '{needle}' が残っている"
+    for other in others:
+        other_cfg = PERSONS[other]
+        for needle in (other_cfg["name"], other_cfg["token"], other_cfg["face"],
+                       f'data-person="{other}"', f'person-{other}'):
+            assert needle not in html, f"{person}: '{needle}' が残っている"
     assert cfg["name"] in html and cfg["og"] in html
 
     out = HERE / "share" / f"{person}-{cfg['token']}" / "index.html"

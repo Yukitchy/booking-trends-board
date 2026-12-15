@@ -108,6 +108,7 @@ body.share-mode .share-ico{display:none}
 .profile .ava.initial{display:grid;place-items:center;color:#fff;font-size:30px;font-weight:900}
 .state-table td:first-child{white-space:normal}
 .checklist{margin:4px 0;padding-left:1.25em}
+.timetbl td:first-child small{display:block;font-size:12px;font-weight:700;color:#52627a}
 @media(max-height:860px){aside{padding-top:12px}.service-name{font-size:19px;margin-bottom:8px}.person-switch{margin-bottom:10px}.person-btn{padding:8px 11px;font-size:15px}.lane{padding:7px 10px}.lane small{display:none}.navgroup{gap:6px}}
 @media(max-width:720px){
   /* スマホ案2 横スクロールピル：タイトル左上小さく、段落は下固定メニュー */
@@ -158,6 +159,7 @@ body.share-mode .share-ico{display:none}
 <div class="person-btns" role="tablist" aria-label="相手の切り替え">
 <button type="button" class="person-btn on" data-person="kenichi" role="tab" aria-selected="true" aria-haspopup="true" aria-expanded="false" title="押すと相手を切り替えられます">けんいちさん<small>民泊 × 体験ツアー</small></button>
 <button type="button" class="person-btn" data-person="chihori" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" title="押すと相手を切り替えられます">ちほりさん<small>toaru・金沢</small></button>
+<button type="button" class="person-btn" data-person="yoshi" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" title="押すと相手を切り替えられます">ヨシさん<small>Japan Local Experience</small></button>
 </div>
 </div>
 <nav class="navgroup" data-navgroup="kenichi" aria-label="けんいちさんのメニュー">
@@ -179,6 +181,14 @@ body.share-mode .share-ico{display:none}
 <a class="lane" href="#chihori-previous" data-tablink="chihori-previous">前回<small>2026.11.26・第2回</small></a>
 <a class="lane" href="#chihori-next" data-tablink="chihori-now">次の一手<small>再開時の順番</small></a>
 <a class="lane" href="#chihori-links" data-tablink="chihori-now">資料リンク<small>相談記録・提案</small></a>
+</nav>
+<nav class="navgroup" data-navgroup="yoshi" aria-label="ヨシさんのメニュー" hidden>
+<a class="lane on" href="#yoshi-mtg" data-tablink="yoshi-mtg">12/21 MTG準備<small>15:00〜17:00・2時間</small></a>
+<a class="lane" href="#yoshi-agenda" data-tablink="yoshi-mtg">進め方<small>5つの議題と時間割</small></a>
+<a class="lane" href="#yoshi-prep" data-tablink="yoshi-mtg">事前準備<small>当日までにそろえる物</small></a>
+<a class="lane" href="#yoshi-problems" data-tablink="yoshi-problems">抱えている問題<small>診断カルテ</small></a>
+<a class="lane" href="#yoshi-history" data-tablink="yoshi-history">これまで<small>M1・M2・ツアー</small></a>
+<a class="lane" href="#yoshi-links" data-tablink="yoshi-mtg">資料リンク<small>リポジトリ・ルート案</small></a>
 </nav>
 </aside>
 <main>
@@ -439,11 +449,94 @@ body.share-mode .share-ico{display:none}
 </div>
 
 </section>
+<section class="person-panel" id="person-yoshi" data-person-panel="yoshi" hidden>
+<div class="profile" id="yoshi-top"><button type="button" class="share-ico" aria-label="本人用リンクをコピー" title="本人用リンクをコピー">🔗</button><div class="ava"><img src="yoshi-face-20261215.jpg" alt="ヨシさんのアイコン"></div><div class="pbody">
+<p class="pname">ヨシさん</p>
+<p class="prole">Japan Local Experience 代表</p>
+<p class="pdesc">東京のローカル体験ツアーを手配する会社の代表で、「ゼロからの体験ツアーガイドラジオ」の相方。ツアー後のフォローページ（M1）は公開済みで、今の山場は<b class="mark">写真の自動取り込み（M2）を本番で動かすこと</b>です。</p>
+<div class="plinks"><a href="https://www.japanlocalexperience.com/">公式サイト ↗</a><a href="https://www.instagram.com/japanlocalexperience">Instagram ↗</a><a href="https://yukitchy.github.io/akiba-evening-walk/">1月夜ツアーのルート案 ↗</a></div>
+</div></div>
+<div class="tabs" role="tablist" aria-label="ヨシさんの表示切替"><button type="button" class="on" data-tab="yoshi-mtg" role="tab" aria-selected="true">12/21 MTG準備</button><button type="button" data-tab="yoshi-problems" role="tab" aria-selected="false">抱えている問題</button><button type="button" data-tab="yoshi-history" role="tab" aria-selected="false">これまで</button></div>
+
+<div class="tabpanel" id="tab-yoshi-mtg" data-subpanel="yoshi-mtg">
+<p class="lead0" id="yoshi-mtg">2026年12月21日（月）15:00〜17:00のミーティングの事前準備です。2時間で<b class="mark">M2を本番で1回通すことと、1月の夜ツアーの日程を決めること</b>を持ち帰りにします。</p>
+<div class="meta"><span class="hot">12/21（月）15:00〜17:00</span><span class="y">リベ新宿西口オフィス</span><span>M2 写真の自動取り込み</span><span>1月夜ツアー</span><span>計測</span><span>ラジオ</span></div>
+<div class="sum"><p>M2は設定の大半が終わり、残りは受け口のデプロイ（A2）とiPhoneでの実機テストです。顔を合わせる2時間は、画面を並べて一気に通すのに一番向いています。</p>
+<p>1月の夜ツアーは1月9日（土）17:00〜20:00を仮押さえ中。ゲストの東京10日間の工程が固まっていれば、日程とルートをこの場で確定できます。</p>
+<p>残り時間で、ツアー後ページの効果を見る数字（GA4）とラジオの段取りをそろえます。</p></div>
+
+<div class="sec" id="yoshi-agenda"><div class="sec-head"><span class="n">1</span><h2>進め方｜5つの議題と時間割</h2><span class="tag">AGENDA</span></div>
+<div class="tblwrap"><table class="timetbl">
+<tr><th>時間</th><th>議題</th><th>やること</th><th>持ち帰り</th></tr>
+<tr><td>15:00<small>10分</small></td><td data-label="議題">近況と今日のゴール</td><td data-label="やること">12月のツアー状況、今日決めたいことを2つにしぼる</td><td data-label="持ち帰り">今日のゴール2つ</td></tr>
+<tr><td>15:10<small>45分</small></td><td data-label="議題"><b>M2 写真の自動取り込み</b></td><td data-label="やること">A2デプロイの確認→ヨシさんのiPhoneでテスト送信→確認メール→1タップ公開→手動送信の入口まで通す</td><td data-label="持ち帰り">本番で1回通った状態、または止まった箇所と直す人</td></tr>
+<tr><td>15:55<small>30分</small></td><td data-label="議題"><b>1月の夜ツアー</b></td><td data-label="やること">ゲスト工程の確認、日程（1/9仮押さえ）とルート（B「夜ネオン」）、夕食あり・なしを決める</td><td data-label="持ち帰り">確定日程とルート、またはゲストへの確認事項</td></tr>
+<tr><td>16:25<small>20分</small></td><td data-label="議題">計測とM1の効果</td><td data-label="やること">GA4のtour_date登録の状況、フォローページで見る数字を1つ決める</td><td data-label="持ち帰り">毎月見る数字1つと見る場所</td></tr>
+<tr><td>16:45<small>15分</small></td><td data-label="議題">ラジオと次の一手</td><td data-label="やること">12/24・12/31の収録をどうするか、#152カット版の確認、次に頼みたい作業</td><td data-label="持ち帰り">収録日程と、次の発注候補</td></tr>
+</table></div>
+<p class="note">時間が押したら、議題4・5はLINEで続きにします。M2と夜ツアーの2つだけは今日中に閉じます。</p></div>
+
+<div class="sec" id="yoshi-m2"><div class="sec-head"><span class="n">2</span><h2>M2｜当日のテストの流れ</h2><span class="tag">M2 TEST</span></div>
+<p class="lead">設計どおり、ツアーの夜に撮った写真だけが受け口に届き、ヨシさんが1タップで確認してから公開される流れを、本物の環境で1回通します。動画は対象外、写真ページは推測できないURL・検索に出さない設定・30日で削除です。</p>
+<div class="flow"><div class="box">テスト用の予定<small>iPhoneカレンダーに「新宿居酒屋ツアー」</small></div><div class="arr">›</div><div class="box">写真を数枚撮る<small>17:30〜21:00の扱いで</small></div><div class="arr">›</div><div class="box hot">充電をつなぐ<small>ショートカットが送信</small></div><div class="arr">›</div><div class="box">確認メール<small>プレビューを見る</small></div><div class="arr">›</div><div class="box">1タップで公開<small>写真ページが開く</small></div></div>
+<div class="grid">
+<div class="mini"><h3>確かめること</h3><ul><li>受け口（photos.japanlocalexp.com）が応答する</li><li>同じ写真を2回送っても二重にならない</li><li>失敗したときに通知メールが届く</li><li>手動送信の入口からも送れる</li></ul></div>
+<div class="mini"><h3>テスト時間を短くするコツ</h3><ul><li>テスト中だけ時間帯の条件を今の時刻に合わせる</li><li>写真は3〜5枚にしぼる</li><li>終わったらテスト用の予定と写真ページを消す</li></ul></div>
+<div class="mini"><h3>止まったら</h3><p>その場で直せるものは直し、Cloudflareの設定などヨシさんのアカウントでしか触れないものは、手順と担当を書いて持ち帰ります。完了報告と手順書の最新版は、通ったあとにまとめて渡します。</p></div>
+</div></div>
+
+<div class="sec" id="yoshi-prep"><div class="sec-head"><span class="n">3</span><h2>事前準備｜当日までにそろえる物</h2><span class="tag">PREP</span></div>
+<div class="grid">
+<div class="mini"><h3>ユウキ側</h3><ul class="checklist"><li>M2の手順書と未実装一覧を最新にして、その場で開ける状態に</li><li>受け口が外から応答するかを前日に確認</li><li>テスト用の写真と予定名をメモ</li><li>夜ツアーのルート案（B「夜ネオン」）と所要時間（夕食なし約3時間・あり約4時間）</li><li>12/24・12/31の収録をどうするかの案</li></ul></div>
+<div class="mini"><h3>ヨシさんにお願いしたい物</h3><ul class="checklist"><li>iPhone（ショートカットを入れる本体）と充電ケーブル</li><li>CloudflareとGoogleドライブにログインできる状態</li><li>A2デプロイが済んでいるかどうか</li><li>1月のゲストの東京10日間の工程（分かる範囲で）</li></ul></div>
+<div class="mini"><h3>今日決めること</h3><ul class="checklist"><li>M2を本番運用に入れる日</li><li>1月夜ツアーの日程・ルート・夕食の有無</li><li>フォローページで毎月見る数字1つ</li><li>年末のラジオ収録日</li></ul></div>
+</div></div>
+
+<div class="sec" id="yoshi-links"><div class="sec-head"><h2>資料リンク</h2></div>
+<div class="links">
+<a class="main" href="https://github.com/gentleyoshi-png/jle-after-tour/issues/12">M2の発注（GitHub Issue #12）<small>写真の自動取り込みの条件。GitHubにログインして開きます</small></a>
+<a href="https://github.com/gentleyoshi-png/jle-after-tour/issues/13">設定前の確認と回答（Issue #13）<small>別ドメイン・原本保管・月額費用・手動送信の入口</small></a>
+<a href="https://yukitchy.github.io/akiba-evening-walk/">1月夜ツアーのルート案<small>3ルート、B「夜ネオン」を選択済み</small></a>
+<a href="https://bunko.yuukipodcast.com/tourguide/ep74/">体験ツアーガイドラジオ 第74回<small>読み物版「ガイドの現場道具6選」</small></a>
+</div></div>
+<p class="foot">ヨシさん 12/21 MTG準備 ／ 2026.12.15</p>
+</div>
+
+<div class="tabpanel" id="tab-yoshi-problems" data-subpanel="yoshi-problems" hidden>
+<p class="prob-lead" id="yoshi-problems">考え方は「いいアイデアは複数の問題を一気に解決する」。ヨシさんの結論は、<b class="mark">ツアーの中身と手配は回っている。詰まりやすいのは、作った仕組みを本番で回し切るところ</b>です。</p>
+<p class="note">根拠は2026年11月〜12月のGitHubとLINEでのやり取りです。状態は12月15日時点で、当日の冒頭で確認し直します。</p>
+<div class="tblwrap"><table class="ptbl">
+<tr><th>問題</th><th>誰が困る</th><th>証拠（実物・記録）</th><th>放置すると</th></tr>
+<tr><td><b>M2が本番で動いていない</b></td><td data-label="誰が困る">写真を待つゲスト、手で送るヨシさん</td><td data-label="証拠（実物・記録）">12/3に準備4点と設定の大半が完了。残りはA2デプロイと実機テスト</td><td data-label="放置すると">ツアーのたびに写真の手作業が残る</td></tr>
+<tr><td><b>フォローページの効果が見えない</b></td><td data-label="誰が困る">ヨシさん、次の改善を考えるユウキ</td><td data-label="証拠（実物・記録）">GA4のtour_date登録は11/19以降に対応予定のまま、結果は未確認</td><td data-label="放置すると">ページが効いているか分からず、次の投資を決められない</td></tr>
+<tr><td><b>1月の夜ツアーが未確定</b></td><td data-label="誰が困る">ゲスト、ガイドの手配</td><td data-label="証拠（実物・記録）">1/9 17:00〜20:00を仮押さえ。ゲスト工程の相談中で提案待ち</td><td data-label="放置すると">直前の確定で、他の予約枠と重なる</td></tr>
+<tr><td><b>連絡の場所が分かれている</b></td><td data-label="誰が困る">ヨシさん、ユウキ</td><td data-label="証拠（実物・記録）">LINE・Messenger・GitHub Issue・メールに話が分かれている</td><td data-label="放置すると">決まったことを探し直す時間が増える</td></tr>
+<tr><td><b>収録の記録が残りにくい</b></td><td data-label="誰が困る">番組の2人、リスナー</td><td data-label="証拠（実物・記録）">11/12の文字起こしが英語設定のまま途中で切れた。#152カット版は確認待ち</td><td data-label="放置すると">話したネタと公開が止まる</td></tr>
+</table></div>
+<p class="note" style="margin-top:14px">M2を本番で通すと、写真の手作業・ゲストへの約束・フォローページの中身の3つが同時に片づくので、12/21の最初の議題にしています。</p>
+</div>
+
+<div class="tabpanel" id="tab-yoshi-history" data-subpanel="yoshi-history" hidden>
+<p class="prob-lead" id="yoshi-history">ここまでの流れです。M1は検収済み、M2は設定の最終段階、ツアーは12月10日のご家族ツアーを実施しました。</p>
+<div class="tblwrap"><table class="state-table">
+<tr><th>時期</th><th>できごと</th><th>状態</th></tr>
+<tr><td>11月</td><td data-label="できごと">ツアー後フォローページ（M1）を制作。content.jsonの形チェックを入れ、壊れた版は公開されない形に</td><td data-label="状態">11/28 検収完了</td></tr>
+<tr><td>11/28</td><td data-label="できごと">M2「写真の自動取り込み」を発注（Issue #12）</td><td data-label="状態">設計・ショートカット仕様・手順書・作業計画がそろう</td></tr>
+<tr><td>12/2〜3</td><td data-label="できごと">設定前の確認4点に回答（Issue #13）。ヨシさん側で保管場所・削除ルール・有料プラン申込などが完了</td><td data-label="状態">残りはA2デプロイと実機テスト</td></tr>
+<tr><td>12/10</td><td data-label="できごと">ご家族3名のプライベートツアー（神楽坂〜池袋）</td><td data-label="状態">実施済み</td></tr>
+<tr><td>1月</td><td data-label="できごと">夜ツアー（16:00〜21:00の枠）の依頼。3ルート案を送付</td><td data-label="状態">1/9を仮押さえ、ゲスト工程の確認待ち</td></tr>
+</table></div>
+<p class="foot">ヨシさん これまで ／ 2026.12.15</p>
+</div>
+
+</section>
 
 <script>
 (function(){
   var personBtns=document.querySelectorAll('.person-btn[data-person]');
-  var titles={kenichi:'ユウキのAI相談室｜けんいちさん',chihori:'ユウキのAI相談室｜ちほりさん'};
+  var titles={kenichi:'ユウキのAI相談室｜けんいちさん',chihori:'ユウキのAI相談室｜ちほりさん',yoshi:'ユウキのAI相談室｜ヨシさん'};
+  var defaultSub={kenichi:'previous',chihori:'chihori-now',yoshi:'yoshi-mtg'};
+  var scrollSub={kenichi:'today',chihori:'chihori-now',yoshi:'yoshi-mtg'};
   var currentPerson='kenichi', currentSub='previous';
   function setActiveLane(person,href){
     var nav=document.querySelector('[data-navgroup="'+person+'"]');
@@ -457,7 +550,8 @@ body.share-mode .share-ico{display:none}
   }
   function syncLaneToSub(person,name){
     if(person==='kenichi') setActiveLane(person,name==='previous'?'#previous':(name==='previous2'?'#previous2':'#kenichi-top'));
-    else setActiveLane(person,name==='chihori-problems'?'#chihori-problems':(name==='chihori-previous'?'#chihori-previous':'#chihori-now'));
+    else if(person==='chihori') setActiveLane(person,name==='chihori-problems'?'#chihori-problems':(name==='chihori-previous'?'#chihori-previous':'#chihori-now'));
+    else setActiveLane(person,'#'+name);
   }
   function setHash(hash){ if(location.hash!==hash) history.replaceState(null,'',hash); }
   function showSub(person,name,updateHash){
@@ -471,7 +565,8 @@ body.share-mode .share-ico{display:none}
     currentSub=name; syncLaneToSub(person,name);
     if(updateHash){
       if(person==='kenichi') setHash(name==='previous'?'#previous':(name==='previous2'?'#previous2':'#kenichi'));
-      else setHash(name==='chihori-problems'?'#chihori-problems':(name==='chihori-previous'?'#chihori-previous':'#chihori'));
+      else if(person==='chihori') setHash(name==='chihori-problems'?'#chihori-problems':(name==='chihori-previous'?'#chihori-previous':'#chihori'));
+      else setHash(name==='yoshi-mtg'?'#yoshi':'#'+name);
     }
   }
   function showPerson(person,sub,updateHash){
@@ -483,7 +578,7 @@ body.share-mode .share-ico{display:none}
     document.querySelectorAll('[data-person-panel]').forEach(function(p){ p.hidden=p.getAttribute('data-person-panel')!==person; });
     document.querySelectorAll('[data-navgroup]').forEach(function(n){ n.hidden=n.getAttribute('data-navgroup')!==person; });
     document.title=titles[person]||document.title;
-    showSub(person,sub||(person==='chihori'?'chihori-now':'previous'),updateHash);
+    showSub(person,sub||defaultSub[person],updateHash);
   }
   var personSwitch=document.querySelector('.person-switch');
   function setSwitchOpen(open){
@@ -510,14 +605,14 @@ body.share-mode .share-ico{display:none}
     nav.querySelectorAll('.lane').forEach(function(a){
       a.addEventListener('click',function(){
         var target=a.getAttribute('data-tablink');
-        if(!target) target=(person==='kenichi'?'today':'chihori-now');
+        if(!target) target=scrollSub[person];
         showPerson(person,target,false);
         setActiveLane(person,a.getAttribute('href'));
-        if(target!=='today'&&target!=='chihori-now'){ window.scrollTo({top:0,behavior:'smooth'}); }
+        if(target!==scrollSub[person]){ window.scrollTo({top:0,behavior:'smooth'}); }
       });
     });
   });
-  var sectionMap={ 'kenichi-top':'#kenichi-top','p1':'#p1','problems':'#problems','p2':'#p2','p3':'#p3','p4':'#p4','p5':'#p5','links':'#links','chihori-state':'#chihori-now','chihori-next':'#chihori-next','chihori-links':'#chihori-links' };
+  var sectionMap={ 'kenichi-top':'#kenichi-top','p1':'#p1','problems':'#problems','p2':'#p2','p3':'#p3','p4':'#p4','p5':'#p5','links':'#links','chihori-state':'#chihori-now','chihori-next':'#chihori-next','chihori-links':'#chihori-links','yoshi-agenda':'#yoshi-agenda','yoshi-m2':'#yoshi-agenda','yoshi-prep':'#yoshi-prep','yoshi-links':'#yoshi-links' };
   if('IntersectionObserver' in window){
     var observer=new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
@@ -527,8 +622,7 @@ body.share-mode .share-ico{display:none}
         if(!panel||panel.hidden||(sub&&sub.hidden)) return;
         var person=panel.getAttribute('data-person-panel');
         if(person!==currentPerson) return;
-        if(person==='kenichi'&&currentSub!=='today') return;
-        if(person==='chihori'&&currentSub!=='chihori-now') return;
+        if(currentSub!==scrollSub[person]) return;
         var href=sectionMap[entry.target.id];
         if(href) setActiveLane(person,href);
       });
@@ -536,8 +630,8 @@ body.share-mode .share-ico{display:none}
     Object.keys(sectionMap).forEach(function(id){ var el=document.getElementById(id); if(el) observer.observe(el); });
   }
 
-  var shareTokens={kenichi:'550f77186cf2b6764b555da3',chihori:'af71765f6d1583a772c1faba'};
-  var shareNames={kenichi:'けんいちさん',chihori:'ちほりさん'};
+  var shareTokens={kenichi:'550f77186cf2b6764b555da3',chihori:'af71765f6d1583a772c1faba',yoshi:'50d4737fc6d14b735323bab6'};
+  var shareNames={kenichi:'けんいちさん',chihori:'ちほりさん',yoshi:'ヨシさん'};
   var toast=document.createElement('div'); toast.className='share-toast'; document.body.appendChild(toast);
   var toastTimer=null;
   function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toast.classList.remove('show');},2200); }
@@ -549,7 +643,7 @@ body.share-mode .share-ico{display:none}
     else window.prompt('本人用リンク',url);
   }); });
   var shareParam=new URLSearchParams(location.search).get('share')||'';
-  var shareMatch=shareParam.match(/^(kenichi|chihori)-([0-9a-f]+)$/);
+  var shareMatch=shareParam.match(/^(kenichi|chihori|yoshi)-([0-9a-f]+)$/);
   if(shareMatch&&shareTokens[shareMatch[1]]===shareMatch[2]){
     var basePath=location.pathname.replace(/index\.html$/,'');
     location.replace(basePath+'share/'+shareMatch[1]+'-'+shareMatch[2]+'/'+location.hash);
@@ -563,6 +657,10 @@ body.share-mode .share-ico{display:none}
     }
     else if(hash==='#chihori-problems') showPerson('chihori','chihori-problems',false);
     else if(hash==='#chihori-previous') showPerson('chihori','chihori-previous',false);
+    else if(hash==='#yoshi'||hash==='#yoshi-mtg') showPerson('yoshi','yoshi-mtg',false);
+    else if(hash==='#yoshi-agenda'||hash==='#yoshi-m2'||hash==='#yoshi-prep'||hash==='#yoshi-links'){ showPerson('yoshi','yoshi-mtg',false); var ye=document.getElementById(hash.slice(1)); if(ye) ye.scrollIntoView(); setActiveLane('yoshi',hash==='#yoshi-m2'?'#yoshi-agenda':hash); }
+    else if(hash==='#yoshi-problems') showPerson('yoshi','yoshi-problems',false);
+    else if(hash==='#yoshi-history') showPerson('yoshi','yoshi-history',false);
     else if(hash==='#problems'){ showPerson('kenichi','today',false); var pe=document.getElementById('problems'); if(pe) pe.scrollIntoView(); setActiveLane('kenichi','#problems'); }
     else if(hash==='#previous') showPerson('kenichi','previous',false);
     else if(hash==='#previous2') showPerson('kenichi','previous2',false);
