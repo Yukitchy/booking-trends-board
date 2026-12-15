@@ -1,0 +1,462 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>クラウド版だんどりー 次の5案と直すところ</title>
+<meta name="description" content="始め方5案の1・2・4を実装に回した。その次に足す5案（止まったら知らせる見張り・毎朝の控えと月1の戻しテスト（推し）・画面の中の困ったボタン・使った量の上限・持ち出しと全部消す）と、1・2・4を組むと出てくる直すところ12個。">
+<meta property="og:title" content="クラウド版だんどりー 次の5案と直すところ">
+<meta property="og:description" content="1・2・4を実装に回した次の一手と、組み合わせると出てくる直すところ12個。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/dandori-cloud-next-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/dandori-cloud-next-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>段</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b;scroll-margin-top:34px}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert a{color:#2563eb;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.motif{margin-top:14px;background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:14px;padding:11px 15px;font-size:13.5px}
+.motif b{color:#0b2a7a}
+.motif a{color:#2563eb;font-weight:700}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font-family:inherit;font-weight:800;font-size:16px;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+.nowgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:20px}
+.nowgrid figure{margin:0;min-width:0}
+.nowgrid figcaption{font-size:12.5px;color:#5b6b93;text-align:center;margin-top:8px;font-weight:700}
+.issues{margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:18px 22px}
+.issues ol{padding-left:22px;font-size:14.5px}.issues li{margin:5px 0}
+.issues li b{color:#0b2a7a}
+.issues .to{display:inline-block;background:#eaf0ff;color:#2563eb;font-size:11.5px;font-weight:900;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+
+/* ───── スマホ画面モック（だんどりー実物の色：生成り #ede6d6・白カード・墨 #1d1d1f・赤 #e60012・WhatsApp緑・Viator深緑・Airbnb赤）1u = 実機390px幅の1px */
+.phone{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:40px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.scr{position:relative;aspect-ratio:390/844;border-radius:31px;overflow:hidden;background:#ede6d6;container-type:inline-size;--u:calc(100cqw/390);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#1d1d1f;line-height:1.3;font-size:11px}
+.scr>*{font-size:calc(var(--u)*14)}
+.scr img{display:block}
+.scr .shot{width:100%;height:100%;object-fit:cover;object-position:top}
+.nowgrid .scr{background:#fff}
+.dh{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*64);background:#fbfaf7;border-bottom:1px solid #e3ded2;display:flex;align-items:center;padding:0 calc(var(--u)*14);gap:calc(var(--u)*10);z-index:9}
+.dh .lg{height:calc(var(--u)*22);width:auto}
+.dh .gap{flex:1}
+.ic{width:calc(var(--u)*36);height:calc(var(--u)*36);border-radius:50%;display:grid;place-items:center;color:#444}
+.ic svg{width:calc(var(--u)*21);height:calc(var(--u)*21)}
+.newb{background:#1d1d1f;color:#fff;border-radius:999px;font-weight:800;font-size:calc(var(--u)*14);padding:calc(var(--u)*9) calc(var(--u)*14);white-space:nowrap}
+.body{position:absolute;left:0;right:0;top:calc(var(--u)*64);bottom:0;padding:calc(var(--u)*12) calc(var(--u)*12) 0;overflow:hidden}
+.card{background:#fff;border-radius:calc(var(--u)*18);box-shadow:0 1px 0 #0000000d}
+.tabbar{position:absolute;left:calc(var(--u)*10);right:calc(var(--u)*10);bottom:calc(var(--u)*12);height:calc(var(--u)*62);background:#fff;border-radius:calc(var(--u)*32);box-shadow:0 calc(var(--u)*2) calc(var(--u)*10) #0002;display:flex;align-items:center;padding:0 calc(var(--u)*6);z-index:8}
+.tabbar span{flex:1;text-align:center;font-size:calc(var(--u)*10.5);font-weight:800;color:#555;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*6) 0;border-radius:calc(var(--u)*24)}
+.tabbar span svg{width:calc(var(--u)*19);height:calc(var(--u)*19)}
+.tabbar span.on{background:#1d1d1f;color:#fff}
+.tabbar span .bd{position:absolute;margin:calc(var(--u)*-4) 0 0 calc(var(--u)*18);background:#e60012;color:#fff;font-size:calc(var(--u)*9.5);border-radius:999px;padding:0 calc(var(--u)*5);line-height:1.5}
+.tabbar span{position:relative}
+.ch{flex:none;width:calc(var(--u)*34);height:calc(var(--u)*34);border-radius:calc(var(--u)*9);display:grid;place-items:center;color:#fff;font-weight:900;font-size:calc(var(--u)*15)}
+.ch.wa{background:#25d366}.ch.vi{background:#0b8a6a}.ch.ab{background:#ff385c}.ch.ml{background:#3367c4}
+.ch svg{width:62%;height:62%}
+.pill{display:inline-block;border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);padding:calc(var(--u)*2) calc(var(--u)*8);white-space:nowrap}
+.p-red{background:#e60012;color:#fff}.p-rs{background:#fde8e8;color:#c8102e}.p-gr{background:#e6f5ea;color:#1c7c3a}.p-be{background:#efe9db;color:#7a6a4a}.p-or{background:#fff1dc;color:#a65f00}
+.mut{color:#777}
+.ttl{font-weight:900;font-size:calc(var(--u)*15)}
+.sec{font-size:calc(var(--u)*12);font-weight:800;color:#7a6a4a;margin:calc(var(--u)*12) calc(var(--u)*4) calc(var(--u)*6);display:flex;justify-content:space-between}
+.sec b{color:#e60012}
+
+/* 共通追加 */
+.bk2{display:flex;align-items:center;gap:calc(var(--u)*8);padding:0 calc(var(--u)*14);height:calc(var(--u)*64);position:absolute;left:0;right:0;top:0;background:#fbfaf7;border-bottom:1px solid #e3ded2;z-index:9;font-weight:900;font-size:calc(var(--u)*16)}
+.bk2 .bkl{font-weight:800;color:#7a6a4a;font-size:calc(var(--u)*13)}
+.bk2 .gap{flex:1}
+.livep{display:inline-flex;align-items:center;gap:calc(var(--u)*5);background:#e60012;color:#fff;border-radius:999px;font-weight:800;font-size:calc(var(--u)*11);padding:calc(var(--u)*3) calc(var(--u)*9)}
+.livep i{width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+
+.still .scr *{animation:none!important}
+/* 共通の小部品 */
+.kk{font-size:calc(var(--u)*11);font-weight:800;color:#7a6a4a;margin-bottom:calc(var(--u)*6);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*6)}
+.em{font-style:normal;background:#fff1dc;color:#a65f00;border-radius:calc(var(--u)*4);padding:0 calc(var(--u)*2);font-weight:800}
+.bs{display:flex;gap:calc(var(--u)*8);margin-top:calc(var(--u)*9)}
+.bs span{flex:1;text-align:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*12);padding:calc(var(--u)*8) 0;background:#f1ece1}
+.bs span.pr{flex:1.6;background:#1d1d1f;color:#fff}
+.acts{position:absolute;left:calc(var(--u)*12);right:calc(var(--u)*12);bottom:calc(var(--u)*86);display:flex;gap:calc(var(--u)*8);z-index:7}
+.acts span{flex:1;height:calc(var(--u)*46);display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*13);background:#fff;box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) #0002}
+.acts span.pr{flex:1.3;background:#1d1d1f;color:#fff}
+.lst .r{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*9) calc(var(--u)*12);border-bottom:1px solid #f0ebe0}
+.lst .r:last-child{border-bottom:0}
+.lst .tx{flex:1;min-width:0}
+.lst b{display:block;font-size:calc(var(--u)*12.5)}
+.lst small{color:#777;font-size:calc(var(--u)*10.5)}
+.lst .d{width:calc(var(--u)*34);color:#7a6a4a;font-weight:800;font-size:calc(var(--u)*12);font-variant-numeric:tabular-nums;flex:none}
+.dot{flex:none;width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%}
+.d-gr{background:#1c7c3a}.d-or{background:#f5a623}.d-rd{background:#e60012}.d-be{background:#c9bfa8}
+/* 軸の早見（各案の3つの答え） */
+.axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.axes div{background:#fff;border:2px solid #dbe6ff;border-radius:14px;padding:10px 13px;font-size:13.5px;min-width:0}
+.axes b{display:block;font-size:11.5px;letter-spacing:.08em;color:#2563eb;font-weight:900;margin-bottom:2px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.three div{background:#fff;border:2px solid #dbe6ff;border-radius:18px;padding:15px 17px;font-size:14px}
+.three h4{font-size:15px;color:#0b2a7a;font-weight:900;margin-bottom:4px}
+.three h4 i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;margin-right:6px;vertical-align:1px}
+
+/* 共通：段の小部品 */
+.badge{display:inline-flex;align-items:center;gap:calc(var(--u)*5);border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);padding:calc(var(--u)*3) calc(var(--u)*9);background:#e6f5ea;color:#1c7c3a}
+.badge svg{width:calc(var(--u)*12);height:calc(var(--u)*12)}
+.pad{padding:calc(var(--u)*11) calc(var(--u)*14)}
+.mt{margin-top:calc(var(--u)*8)}
+.stp{display:flex;align-items:center;gap:calc(var(--u)*8);font-weight:900;font-size:calc(var(--u)*13)}
+.stp .n{flex:none;width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:50%;background:#1d1d1f;color:#fff;display:grid;place-items:center;font-size:calc(var(--u)*11)}
+.stp .n.ok{background:#1c7c3a}
+.box{margin-top:calc(var(--u)*7);background:#fbfaf7;border:calc(var(--u)*1.5) solid #e3ded2;border-radius:calc(var(--u)*10);padding:calc(var(--u)*7) calc(var(--u)*9);font-size:calc(var(--u)*10.5);line-height:1.45;color:#444;font-family:ui-monospace,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*5);margin-top:calc(var(--u)*7)}
+.chips span{border-radius:999px;font-size:calc(var(--u)*10.5);font-weight:800;padding:calc(var(--u)*2) calc(var(--u)*8);background:#f1ece1;color:#555}
+.chips span.ok{background:#e6f5ea;color:#1c7c3a}
+.chips span.wn{background:#fff1dc;color:#a65f00}
+.chips span.dk{background:#1d1d1f;color:#fff}
+
+@media(max-width:820px){.axes,.three{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){.scr *{animation:none!important}}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .nowgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 8px}
+ .nowgrid .phone{border-radius:18px;padding:4px}
+ .nowgrid .scr{border-radius:14px}
+ .nowgrid figcaption{font-size:11px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 12%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+
+/* 共通：一覧の行 */
+.rows .rw{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*9) calc(var(--u)*12);border-bottom:1px solid #f0ebe0}
+.rows .rw:last-child{border-bottom:0}
+.rows .tx{flex:1;min-width:0}
+.rows b{display:block;font-size:calc(var(--u)*12.5)}
+.rows small{display:block;color:#777;font-size:calc(var(--u)*10.5);line-height:1.4}
+.av{flex:none;width:calc(var(--u)*32);height:calc(var(--u)*32);border-radius:calc(var(--u)*9);color:#fff;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*13)}
+.av.a1{background:#3367c4}.av.a2{background:#0b8a6a}.av.a3{background:#c9bfa8}
+.mk{flex:none;width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*11)}
+.mk.y{background:#e6f5ea;color:#1c7c3a}.mk.n{background:#fde8e8;color:#c8102e}.mk.t{background:#fff1dc;color:#a65f00}.mk.k{background:#1d1d1f;color:#fff}.mk.g{background:#efe9db;color:#7a6a4a}
+.big{font-weight:900;font-size:calc(var(--u)*24);line-height:1.1}
+.big small{font-size:calc(var(--u)*12);color:#777;font-weight:800;margin-left:calc(var(--u)*4)}
+.prgb{height:calc(var(--u)*8);background:#efe9db;border-radius:99px;overflow:hidden;margin-top:calc(var(--u)*7)}
+.prgb i{display:block;height:100%;background:#1c7c3a;border-radius:99px}
+.lnk{display:flex;align-items:center;gap:calc(var(--u)*8);margin-top:calc(var(--u)*7);background:#f6f3ec;border-radius:calc(var(--u)*10);padding:calc(var(--u)*7) calc(var(--u)*8) calc(var(--u)*7) calc(var(--u)*11);font-family:ui-monospace,monospace;font-size:calc(var(--u)*11);color:#555}
+.lnk span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnk em{font-style:normal;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#1d1d1f;color:#fff;border-radius:999px;font-weight:800;font-size:calc(var(--u)*10.5);padding:calc(var(--u)*4) calc(var(--u)*10)}
+.note{font-size:calc(var(--u)*10.5);color:#777;margin-top:calc(var(--u)*6);line-height:1.45}
+.go2{margin-top:calc(var(--u)*10);background:#1d1d1f;color:#fff;border-radius:999px;font-weight:800;font-size:calc(var(--u)*13);padding:calc(var(--u)*11);text-align:center}
+.go2.pulse{animation:gp 4s infinite}
+@keyframes gp{0%,60%,100%{transform:none}70%{transform:scale(1.03)}80%{transform:none}}
+.fl{font-size:calc(var(--u)*11);font-weight:800;color:#7a6a4a;margin:calc(var(--u)*9) 0 calc(var(--u)*4)}
+.fl:first-child{margin-top:0}
+.ta{background:#f6f3ec;border-radius:calc(var(--u)*10);padding:calc(var(--u)*8) calc(var(--u)*10);font-size:calc(var(--u)*11);color:#999;min-height:calc(var(--u)*40)}
+/* N2 引っ越しの段 */
+.n2 .cmp{display:flex;gap:calc(var(--u)*8);margin-top:calc(var(--u)*8)}
+.n2 .cmp span{flex:1;background:#f6f3ec;border-radius:calc(var(--u)*10);padding:calc(var(--u)*7);text-align:center;font-size:calc(var(--u)*10.5);font-weight:800;color:#555}
+.n2 .cmp span b{display:block;font-size:calc(var(--u)*16);color:#1d1d1f}
+.n2 .cmp span.eq{background:#e6f5ea;color:#1c7c3a}
+.n2 .cmp span.eq b{color:#1c7c3a}
+.n2 .now{background:#fff8e6}
+.n2 .now .mk{animation:nxp 5s infinite}
+@keyframes nxp{0%,40%{transform:none}50%{transform:scale(1.15)}60%,100%{transform:none}}
+/* N3 待ちリスト */
+.n3 .hero{text-align:center;padding:calc(var(--u)*14) calc(var(--u)*14) calc(var(--u)*12)}
+.n3 .hero img{height:calc(var(--u)*26);width:auto;margin:0 auto calc(var(--u)*6)}
+.n3 .hero b{display:block;font-size:calc(var(--u)*16);font-weight:900}
+.n3 .hero small{color:#777;font-size:calc(var(--u)*11)}
+.n3 .cnt{display:flex;align-items:center;gap:calc(var(--u)*10)}
+.n3 .cnt .tx{flex:1;min-width:0}
+/* N4 預かるもの */
+.n4 .tg{flex:none;width:calc(var(--u)*40);height:calc(var(--u)*24);border-radius:999px;background:#1c7c3a;position:relative}
+.n4 .tg::after{content:"";position:absolute;right:calc(var(--u)*3);top:calc(var(--u)*3);width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:50%;background:#fff}
+.n4 .dng{color:#c8102e}
+/* N5 プラン */
+.n5 .pl{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*11) calc(var(--u)*12);border:calc(var(--u)*2) solid #e3ded2;border-radius:calc(var(--u)*14);background:#fff;margin-top:calc(var(--u)*8)}
+.n5 .pl.on{border-color:#1d1d1f}
+.n5 .pl .rd{flex:none;width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:50%;border:calc(var(--u)*2) solid #c9bfa8}
+.n5 .pl.on .rd{border:calc(var(--u)*5.5) solid #1d1d1f}
+.n5 .pl .tx{flex:1;min-width:0}
+.n5 .pl b{display:block;font-size:calc(var(--u)*13)}
+.n5 .pl small{display:block;color:#777;font-size:calc(var(--u)*10.5);line-height:1.4}
+.n5 .pl .pr{font-weight:900;font-size:calc(var(--u)*14);white-space:nowrap}
+.n5 .pl .pr small{display:inline;font-size:calc(var(--u)*10)}
+.steps{margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:18px 22px}
+.steps ol{padding-left:22px;font-size:14.5px}.steps li{margin:6px 0}
+.steps li b{color:#0b2a7a}
+
+.impl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.impl div{background:#fff;border:2px solid #dbe6ff;border-radius:18px;padding:15px 17px;font-size:14px;min-width:0}
+.impl h4{font-size:15px;color:#0b2a7a;font-weight:900;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.impl h4 code{flex:none;display:inline-grid;place-items:center;height:24px;padding:0 8px;border-radius:999px;background:#2563eb;color:#fff;font:800 12px/1 ui-monospace,monospace}
+.impl small{display:block;color:#5b6b93;font-size:12.5px;margin-top:6px}
+.fix{counter-reset:fx;display:grid;gap:10px;margin-top:12px}
+.fx{background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px 16px 14px 60px;position:relative;font-size:14px;min-width:0}
+.fx::before{counter-increment:fx;content:counter(fx);position:absolute;left:14px;top:13px;width:32px;height:32px;border-radius:50%;background:#ffe45c;color:#12275e;display:grid;place-items:center;font:900 15px/1 ui-monospace,monospace}
+.fx h4{font-size:15.5px;color:#0b2a7a;font-weight:900;margin-bottom:3px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.fx .why{color:#33415f}
+.fx .how{margin-top:6px;background:#f4f7ff;border-radius:10px;padding:8px 11px;font-size:13.5px}
+.fx .how b{color:#0b2a7a}
+.st{display:inline-flex;align-items:center;height:22px;border-radius:999px;padding:0 9px;font-size:11.5px;font-weight:900;line-height:1;white-space:nowrap}
+.st.ok{background:#e6f5ea;color:#1c7c3a}.st.tm{background:#fde8e8;color:#b91c1c}.st.bt{background:#fff1dc;color:#a65f00}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:#5b6b93;margin-top:4px;align-items:center}
+@media(max-width:820px){.impl{grid-template-columns:1fr}.fx{padding:13px 13px 13px 54px}.fx::before{left:11px;width:30px;height:30px}}
+/* 次5案のモック部品 */
+.stat{display:flex;align-items:center;gap:calc(var(--u)*10)}
+.stat .dotl{flex:none;width:calc(var(--u)*14);height:calc(var(--u)*14);border-radius:50%;background:#1c7c3a;box-shadow:0 0 0 calc(var(--u)*5) #e6f5ea;animation:blink 2.4s infinite}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:calc(var(--u)*3);margin-top:calc(var(--u)*9)}
+.days i{height:calc(var(--u)*22);border-radius:calc(var(--u)*4);background:#1c7c3a}
+.days i.w{background:#f0b44c}.days i.r{background:#e60012}
+.dlab{display:flex;justify-content:space-between;font-size:calc(var(--u)*10);color:#999;margin-top:calc(var(--u)*4)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:calc(var(--u)*22) calc(var(--u)*22) 0 0;box-shadow:0 calc(var(--u)*-4) calc(var(--u)*18) #0002;padding:calc(var(--u)*10) calc(var(--u)*16) calc(var(--u)*20);z-index:12}
+.sheet .grab{width:calc(var(--u)*40);height:calc(var(--u)*5);border-radius:99px;background:#ddd;margin:0 auto calc(var(--u)*10)}
+.dim{position:absolute;inset:0;background:#0005;z-index:11}
+.fab{position:absolute;right:calc(var(--u)*14);bottom:calc(var(--u)*90);z-index:10;background:#e60012;color:#fff;border-radius:999px;font-weight:900;font-size:calc(var(--u)*12);padding:calc(var(--u)*9) calc(var(--u)*13)}
+.mtr{margin-top:calc(var(--u)*9)}
+.mtr .lb{display:flex;justify-content:space-between;font-size:calc(var(--u)*11);font-weight:800;color:#555}
+.mtr .tr{height:calc(var(--u)*10);background:#efe9db;border-radius:99px;overflow:hidden;margin-top:calc(var(--u)*4)}
+.mtr .tr i{display:block;height:100%;background:#1c7c3a;border-radius:99px}
+.mtr .tr i.w{background:#f0b44c}
+.bt2{margin-top:calc(var(--u)*8);border-radius:999px;font-weight:800;font-size:calc(var(--u)*12.5);padding:calc(var(--u)*10);text-align:center;background:#f1ece1;color:#1d1d1f}
+.bt2.dng{background:#fde8e8;color:#c8102e}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-ppl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.4 3 5.2"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="i-srch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H10l-4 4v-4H4z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.2c.3 2.6 2.6 5 5.3 5.6l1.2-1.3-1.8-1-.8.7c-1-.5-2-1.5-2.4-2.4l.7-.8-1-1.8z" fill="#fff" stroke="none"/></symbol>
+<symbol id="i-yen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8M12 12v8M7 13h10M7 17h10"/></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A4 4 0 0 1 17 15H7z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="currentColor"/><circle cx="15" cy="14" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol></svg>
+<div class="wrap">
+<aside>
+<a href="#impl">実装に回したもの</a>
+<a href="#fix">直すところ12</a>
+<a href="#compare">次の5案を比べる</a>
+<a href="#p1">1 見張り</a><a href="#p2">2 控えと戻しテスト</a><a href="#p3">3 困ったボタン</a><a href="#p4">4 上限</a><a href="#p5">5 持ち出しと消す</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/dandori-cloud-start-5/">始め方5案（1・2・4採用） ↗</a>
+<a href="https://yukitchy.github.io/booking-trends-board/conoha-r2-ops/">ConoHa＋R2 運用設計 ↗</a>
+</aside>
+<main><div class="col">
+<h1>クラウド版だんどりー<br><span class="hl">次の5案</span>と直すところ</h1>
+<p class="lead">始め方5案は<b>1 知り合い3人</b>・<b>2 ユウキが1人目</b>・<b>4 預かる量を減らす</b>を採用し、セイ経由でカエデの部屋へ実装に回した。組み方は <b>4（土台）→2（引っ越し）→1（招待）</b>。このページは、その次に足す5案と、3つを組み合わせたら出てきた直すところ12個をまとめたもの。</p>
+<div class="alert"><b>前提。</b>本番のだんどりー（mini:8795）は変えていない。クラウド版は mini の中の別の箱（8797・外へは出さない）で作り、ConoHa を契約するまではそこで試す。ゲストへの送信・招待リンクの送信・契約・支払いはしない。モックの名前・金額・件数は見本。参考は前回までのボードで使った操作の流れで、画面画像は転載していない。</div>
+
+<h2 id="impl"><span class="bk">＼</span> 実装に回したもの <span class="bk">／</span></h2>
+<p class="sub">セイ受付 req505 → 担当判別のあと、カエデの部屋の gui-runner に1案1本で入る（前に16本が並んでいるので順番待ち）。</p>
+<div class="impl">
+<div><h4><code>997</code>案4 預かるものの決まり</h4>クラウド版の置き場（本番と同じ仕組みの別ブランチ・別データ・8797）を作り、「使う人」ごとにデータを分ける。預かるもの表（最小／フル）、メール・電話を保存前に落とす、90日で消える、メールのコードでログイン、プライバシーポリシーと規約の下書き。<small>土台なので最初。Docker の設定は書くだけ</small></div>
+<div><h4><code>998</code>案2 ユウキが1人目</h4>本番を読むだけで書き出し→クラウド版に読み込み→件数と中身の差。毎朝の比べ合わせ、依存の棚卸し表、鍵つきの「切り替える」ボタン（差0が7日・ConoHa契約済み・レッスンとツアーのない日・ユウキが押す）。<small>このジョブでは切り替えない</small></div>
+<div><h4><code>999</code>案1 知り合い3人</h4>「お試しの3人」の管理画面、1回だけ使える招待リンク（文面に無料期間の終わりの日付）、機能は取り込み・一覧・下書きだけ、AI代の上限、毎週の聞き取りと8週後の記録欄。<small>招待は送らない。本物の招待は案2の鍵が開くまで作れない</small></div>
+</div>
+
+<h2 id="fix"><span class="bk">＼</span> 直すところ12 <span class="bk">／</span></h2>
+<p class="sub">1・2・4を組み合わせると、ボードのままではぶつかる所・動かない所が出る。洗い出して、依頼に直し方まで入れたもの・ユウキが決めるもの・別に対応が要るものに分けた。</p>
+<div class="legend"><span class="st ok">依頼に入れた</span>997〜999の仕様に直し方まで入れた<span class="st bt">ユウキの玉</span>決めてほしい<span class="st tm">要対応</span>依頼の外で手当てが要る</div>
+<div class="fix"><div class="fx"><h4>案4と案2がぶつかる <span class="st bt">ユウキの玉</span></h4><div class="why">ユウキの本番は名前・連絡先・過去の予約を使っている（前にも来た人の目印・年のまとめ・催促の下書き）。案4の「予定と人数だけ・90日で消える」をユウキにもかけると、これらが壊れる。</div><div class="how"><b>直し方：</b>「預かるもの」を使う人ごとに持つ。ユウキ本人は「フル」（今の本番と同じ）、招待した人は「最小」が既定。997に入れた。<b>ユウキに確認：</b>この分け方でいいか。</div></div><div class="fx"><h4>案4と案1がぶつかる <span class="st ok">依頼に入れた</span></h4><div class="why">案1の「返信の下書き」には相手のメッセージ本文が要る。案4は日時と人数しか預からない。</div><div class="how"><b>直し方：</b>下書きのために貼った本文は、下書きを作ったらその場で捨てて保存しない。997・999に入れた。</div></div><div class="fx"><h4>案4の「カレンダーから人数を取り込む」はそのままでは無理 <span class="st ok">依頼に入れた</span></h4><div class="why">Airbnb の宿のカレンダー書き出し（iCal）には人数・名前が入らない（入るのは塞がりと予約URL・電話の下4桁ていど）。Airbnb 体験・Viator・GYG は書き出しがあるかどうか自体が未確認。</div><div class="how"><b>直し方：</b>人数は手入力の欄を必ず付ける。電話の下4桁は保存しない。予約メールの貼り付けも入口にする。各販路の書き出しの有無は997で実物を確かめる。</div></div><div class="fx"><h4>案2の引っ越しは丸ごとは移らない <span class="st ok">依頼に入れた</span></h4><div class="why">今の本番は Gmail取り込みのトークン、カレンダーのトークン、秘書BOTの枠設定、OTA見回りのブラウザ操作、Immich、Claude Code、Ollama に頼っている。クラウドの箱には載らない物が多い。</div><div class="how"><b>直し方：</b>引っ越しの前に「そのまま動く／作り直し／mini に残す」の棚卸し表を作る。998の最初の仕事にした。</div></div><div class="fx"><h4>二重運転で取り込みが二重に走る <span class="st ok">依頼に入れた</span></h4><div class="why">本番とクラウド版の両方で見回り・おまかせ下書き・カレンダー書き込みが動くと、「送る時間です」が2回出たり、枠を閉じた記録が二重になる。</div><div class="how"><b>直し方：</b>クラウド版は SANDBOX（取り込み・見回り・おまかせ・書き込みなし）で読むだけ。比べる前に本番から読み直す形にした（998）。</div></div><div class="fx"><h4>写真ページと Immich はクラウドから見えない <span class="st ok">依頼に入れた</span></h4><div class="why">写真は mini の Immich と外付けにある。案2の「全部移す」に入れると一番重い。</div><div class="how"><b>直し方：</b>最初は写真ページを mini に残す。R2 へ移すのは切り替えの後（conoha-r2-ops の設計どおり）。</div></div><div class="fx"><h4>Gmail取り込みは他の人には使えない <span class="st ok">依頼に入れた</span></h4><div class="why">今の取り込みはユウキの Gmail のトークン前提。招待した人のメールは読めない（読めるようにすると預かる量も跳ね上がる）。</div><div class="how"><b>直し方：</b>招待した人の入口は「予約メールの貼り付け」と「カレンダーのURL」だけ（999）。</div></div><div class="fx"><h4>前のボードの「m2 の本番」は古い <span class="st ok">依頼に入れた</span></h4><div class="why">始め方5案のボードは「m2 の本番とは別の置き場」「m2 の台帳を書き出す」と書いているが、だんどりーの本番は mini:8795 に移っている。</div><div class="how"><b>直し方：</b>依頼では mini に読み替えるよう明記した。前のボードの先頭にも決定と注記を足した。</div></div><div class="fx"><h4>案1は早くて約2か月後になる <span class="st bt">ユウキの玉</span></h4><div class="why">案2の決まり「他の人を入れるのは切り替えて1か月たってから」を守ると、3人が入れるのは、二重運転で差0が7日続く→ConoHa契約→切り替え→1か月、のあと。8週間のお試しが終わるのは3〜4か月後。</div><div class="how"><b>ユウキに決めてほしい：</b>このまま（4→2→1・安全寄り）か、クラウド版はユウキの本番と別の箱なので、3人だけ先に入れる（4→1→2・速い）か。今は鍵ありで作っていて、鍵は後から外せる。</div></div><div class="fx"><h4>ConoHa がまだ契約されていない <span class="st bt">ユウキの玉</span></h4><div class="why">クラウドの箱そのものが無い。目安は月2,552円〜（VPS 4GB 2,189円＋自動バックアップ363円、12/12時点）。</div><div class="how"><b>ユウキの玉：</b>契約と支払い。それまでは mini の中の別の箱（8797・外へは出さない）で作って試す。Docker の設定ファイルは書くだけにした。</div></div><div class="fx"><h4>招待の前に書類が要る <span class="st bt">ユウキの玉</span></h4><div class="why">3人でも他人のゲスト情報を預かる。プライバシーポリシー・利用規約・漏えい時の連絡手順（個人情報保護委員会への報告と本人への通知）が要る。</div><div class="how"><b>直し方：</b>997で預かるもの表と同じ中身の下書きページを作る。<b>ユウキに確認：</b>法的な最終確認と、連絡先の欄。</div></div><div class="fx"><h4>ジョブ番号が1000になると順番が狂う <span class="st tm">要対応</span></h4><div class="why">gui-runner は queue/*.job を文字の順に回すので、1000.job が 971.job より先に走る。今回は997〜999で収めたが、次に投げるジョブから当たる。</div><div class="how"><b>直し方の案：</b>runner.sh の並びを数の順にする（zsh の glob に n を足す）か、番号を4桁でそろえる。配線（ツムギ）に回すかどうか、ユウキに決めてほしい。</div></div></div>
+
+<h2 id="compare"><span class="bk">＼</span> 次の5案を比べる <span class="bk">／</span></h2>
+<p class="sub">1・2・4が入ったあと、ユウキの本番をクラウドに乗せ、3人を招く前に足したいもの。手間の少なさ＝作る手間と毎月の手入れの少なさ。安心＝止まる・消える・漏れるの防ぎ。今すぐ要る＝案2の切り替え前に要るか。総合は安心を重めに出した。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:21%"><col style="width:35%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"></colgroup>
+<tr><th>案</th><th>何をするか</th><th>手間の少なさ</th><th>安心</th><th>今すぐ要る</th><th>総合</th></tr>
+<tr><td>1 止まったら知らせる見張り</td><td>mini から5分ごとにクラウド版を確かめ、止まったらユウキのLINEへ。使う人には「いまの状態」ページ</td><td>88</td><td>80</td><td>90</td><td><b>86</b></td></tr><tr><td>2 毎朝の控えと月1の戻しテスト<span class=rec>推し</span></td><td>毎朝 R2 へ控えを出し、月1回は空の箱へ実際に戻して「ログイン→ゲスト一覧」まで自動で確かめる</td><td>80</td><td>96</td><td>92</td><td><b>90</b></td></tr><tr><td>3 画面の中の「困った」ボタン</td><td>お試しの3人がその場で押すと、どの画面で・何をしようとしたかがユウキに届く</td><td>84</td><td>60</td><td>70</td><td><b>72</b></td></tr><tr><td>4 使った量と上限のメーター</td><td>使う人ごとに AI代・保存量・件数を数え、上限に近づいたら知らせ、超えたら止める</td><td>74</td><td>76</td><td>66</td><td><b>71</b></td></tr><tr><td>5 持ち出しと全部消す</td><td>使う人がいつでも書き出し・退会して全部消すを押せる。ユウキが中を見た時は記録が残る</td><td>72</td><td>88</td><td>62</td><td><b>74</b></td></tr>
+</table></div>
+<div class="scorebars"><div class="sb"><span>2 控えと戻しテスト</span><div class="tr"><i style="width:90%"></i></div><span class="v">90</span></div><div class="sb"><span>1 見張り</span><div class="tr"><i style="width:86%"></i></div><span class="v">86</span></div><div class="sb"><span>5 持ち出しと消す</span><div class="tr"><i style="width:74%"></i></div><span class="v">74</span></div><div class="sb"><span>3 困ったボタン</span><div class="tr"><i style="width:72%"></i></div><span class="v">72</span></div><div class="sb"><span>4 上限</span><div class="tr"><i style="width:71%"></i></div><span class="v">71</span></div></div>
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>止まったら知らせる見張り</h3><p class="tag">mini から5分ごとにクラウド版を確かめ、止まったらユウキのLINEへ。使う人には「いまの状態」ページ</p></div></div>
+<div class="axes"><div><b>いつ要るか</b>案2で切り替える前。ユウキの本番がクラウドに乗った瞬間から要る</div><div><b>何をする</b>5分ごとにログイン画面と一覧の表示を確かめる。2回続けて失敗したらLINE、戻ったら「戻った」もLINE</div><div><b>重さの抑え方</b>見張りは mini に置く（クラウドが落ちても見張りは生きる）。新しい有料サービスは使わない</div></div>
+<div class="motif"><b>参考にした流れ：</b>外の見張りサービスの「いまの状態」ページ（緑の帯が日ごとに並び、止まった日だけ色が変わる）。だんどりーでは mini の見張りとLINE通知（秘書BOTの通知チャネル）で同じことをする。</div>
+<div class="mock">
+<div class="phone"><div class="scr "><div class="bk2"><span class="bkl">‹ 設定</span>いまの状態<span class="gap"></span><span class="pill p-gr">正常</span></div><div class="body"><div class="card pad"><div class="stat"><span class="dotl"></span><div><b style="font-size:calc(var(--u)*15)">ぜんぶ動いています</b><div class="note" style="margin-top:0">最後に確かめた 06:35 · 5分ごと</div></div></div><div class="days"><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i></i><i></i><i></i></div><div class="dlab"><span>14日前</span><span>今日</span></div></div><div class="card rows mt"><div class="rw"><span class="mk n">!</span><div class="tx"><b>12/11 02:14 止まった（18分）</b><small>メモリ不足で再起動 · LINEで知らせた</small></div></div><div class="rw"><span class="mk t">△</span><div class="tx"><b>12/05 表示が遅い（平均 3.2秒）</b><small>止まってはいない</small></div></div></div><div class="card pad mt"><div class="kk"><span>知らせる先</span></div><div class="rows"><div class="rw" style="padding:0"><span class="mk y">✓</span><div class="tx"><b>ユウキのLINE</b><small>2回続けて失敗したら · 戻ったら「戻った」</small></div></div></div></div></div></div></div>
+<div class="flow"><span class="lbl">始める順番</span>
+<div><i>1</i><span>mini に見張りを置く。5分ごとにクラウド版のログイン画面と一覧を開き、表示までの秒数も記録</span></div><div><i>2</i><span>2回続けて失敗したら秘書BOTのLINEでユウキへ。戻ったら「戻った・何分止まった」も送る</span></div><div><i>3</i><span>使う人向けに「いまの状態」ページ（14日の帯・止まった記録）。お試しの3人はここを見れば自分のせいか分かる</span></div><div><i>4</i><span>月1回、止まった回数と平均の表示秒数を並べ、ConoHa のプランを上げるか（conoha-r2-ops の「80%超が続いたら」）の判断に使う</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>夜中に止まっても朝まで気づかない、が無くなる。ユウキの本番が乗った後は一番効く</li><li>見張りは mini なので、クラウド側が丸ごと落ちても知らせが届く</li><li>「止まった記録」が残るので、プランを上げる判断を感覚でしなくて済む</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>mini 自体が止まると見張りも止まる。mini が止まった時は「見張りが黙った」ことを別で知る仕組み（毎朝の生存LINEなど）が要る</li><li>LINEの通知が多すぎると見なくなる。知らせるのは「止まった・戻った」だけに絞る</li><li>表示が遅いだけの日は知らせない。月のまとめで見る</li></ul></div>
+</div>
+<div class="meter">手間の少なさ<div class="bar"><i style="width:88%"></i></div>安心<div class="bar"><i style="width:80%"></i></div>今すぐ要る<div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" data-pick="クラウド版だんどりー 次の5案は 1 止まったら知らせる見張り で進めて">1 これにする</button>
+</section><section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>毎朝の控えと月1の戻しテスト<span class="rec">推し</span></h3><p class="tag">毎朝 R2 へ控えを出し、月1回は空の箱へ実際に戻して「ログイン→ゲスト一覧」まで自動で確かめる</p></div></div>
+<div class="axes"><div><b>いつ要るか</b>案2の二重運転を始める前。ユウキの本番データがクラウドに入る日から</div><div><b>何をする</b>毎朝 06:00 に台帳の控えを R2 へ。月1回、控えから空の箱へ戻し、件数と画面表示を確かめる</div><div><b>重さの抑え方</b>R2 は10GBまで無料。戻しテストは mini の中の使い捨ての箱でやる</div></div>
+<div class="motif"><b>参考にした流れ：</b>前のボードの Finch の手動バックアップ（保存と読み込みを並べ、移す前に必ず保存させる）。だんどりーでは「保存」を毎朝の自動にして、「読み込めるか」を月1回の自動テストにする。</div>
+<div class="mock">
+<div class="phone"><div class="scr n2"><div class="bk2"><span class="bkl">‹ 設定</span>控えと戻しテスト<span class="gap"></span><span class="pill p-gr">今月 OK</span></div><div class="body"><div class="card pad"><div class="kk"><span>今月の戻しテスト</span><span>12/01 04:00</span></div><div class="n2"><div class="cmp"><span>控え<b>482</b></span><span>戻した箱<b>482</b></span><span class="eq">差<b>0</b></span></div></div><div class="note">ログイン→ゲスト一覧の表示まで確認 · 所要 4分</div></div><div class="card rows mt"><div class="rw"><span class="mk y">✓</span><div class="tx"><b>12/15 06:00 控え</b><small>R2 · 3.2MB · 予約 486件</small></div></div><div class="rw"><span class="mk y">✓</span><div class="tx"><b>12/14 06:00 控え</b><small>R2 · 3.2MB · 予約 485件</small></div></div><div class="rw"><span class="mk y">✓</span><div class="tx"><b>12/13 06:00 控え</b><small>R2 · 3.1MB · 予約 484件</small></div></div></div><div class="card pad mt"><div class="kk"><span>戻す</span></div><div class="note" style="margin-top:0">日付を選ぶと、その朝の状態を別の箱に戻して見比べられる（本番は上書きしない）</div></div></div></div></div>
+<div class="flow"><span class="lbl">始める順番</span>
+<div><i>1</i><span>毎朝 06:00、台帳（予約・ゲスト・設定）の控えを R2 へ。30日ぶん残し、それより古いのは週1つだけ残す</span></div><div><i>2</i><span>控えた件数を前日と比べ、急に減っていたら（消えた疑い）LINEで知らせる</span></div><div><i>3</i><span>月1回、控えを mini の使い捨ての箱へ戻し、件数・ログイン・ゲスト一覧の表示まで自動で確かめる</span></div><div><i>4</i><span>戻しテストの結果を「控えと戻しテスト」画面に出す。失敗した月は案2の切り替えも案1の招待も止める</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>「控えはあるけど戻せなかった」という一番怖い事故を、本番で困る前に見つけられる</li><li>ユウキの本番を引っ越す案2の安心材料になる。ConoHa が丸ごと落ちても R2 から別の箱に戻せる</li><li>急に件数が減った朝に気づけるので、消えた・壊れたを早く止められる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>R2 のキーが漏れると控えごと読まれる。キーは控え専用に絞り、控えは暗号化して置く</li><li>ConoHa の自動バックアップ（月363円）とは別物。どちらか片方だけにしない（conoha-r2-ops の3層）</li><li>戻しテストで使う箱は終わったら消す。消し忘れると mini の容量を食う</li></ul></div>
+</div>
+<div class="meter">手間の少なさ<div class="bar"><i style="width:80%"></i></div>安心<div class="bar"><i style="width:96%"></i></div>今すぐ要る<div class="bar"><i style="width:92%"></i></div></div>
+<button class="pick" data-pick="クラウド版だんどりー 次の5案は 2 毎朝の控えと月1の戻しテスト で進めて">2 これにする</button>
+</section><section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>画面の中の「困った」ボタン</h3><p class="tag">お試しの3人がその場で押すと、どの画面で・何をしようとしたかがユウキに届く</p></div></div>
+<div class="axes"><div><b>いつ要るか</b>案1の招待を始める時。毎週15分の聞き取りの「ネタ帳」になる</div><div><b>何をする</b>右下の「困った」→どこで困ったかを選ぶ→ひとこと。画面の名前と直前の操作だけ添えて届く</div><div><b>重さの抑え方</b>ゲストの名前・本文は添えない（案4の決まり）。届く先はユウキの受信箱1か所</div></div>
+<div class="motif"><b>参考にした流れ：</b>前のボードの「報告・意見を送る流れ」（選ぶだけの質問を先に並べ、自由に書く欄は最後に1つだけ）。困った瞬間に押せる場所に置くのが違い。</div>
+<div class="mock">
+<div class="phone"><div class="scr "><div class="bk2"><span class="bkl">‹ ホーム</span>予約の一覧<span class="gap"></span></div><div class="body"><div class="card rows"><div class="rw"><span class="mk g">12</span><div class="tx"><b>T.K さん · 2名</b><small>12/20 10:00 · Airbnb</small></div></div><div class="rw"><span class="mk g">14</span><div class="tx"><b>M.R さん · 4名</b><small>12/22 13:00 · Viator</small></div></div></div></div><div class="dim"></div><div class="sheet"><div class="grab"></div><b style="font-size:calc(var(--u)*15)">どこで困った？</b><div class="chips"><span class="dk">予約を入れる</span><span>下書き</span><span>一覧の見方</span><span>ログイン</span><span>その他</span></div><div class="ta" style="margin-top:calc(var(--u)*9);color:#555">予約メールのどこを貼ればいいか分からない</div><div class="note">添えるもの：画面の名前「予約の一覧」・直前の操作「貼り付けを開いた」。ゲストの名前や本文は送らない</div><div class="go2">ユウキに送る</div></div></div></div>
+<div class="flow"><span class="lbl">始める順番</span>
+<div><i>1</i><span>お試しの人の画面の右下に小さな「困った」。押すと、どこで困ったかを選ぶチップとひとこと欄</span></div><div><i>2</i><span>画面の名前と直前の操作（ボタン名だけ）を自動で添える。入力中の中身・ゲスト情報は添えない</span></div><div><i>3</i><span>届いたものはユウキの受信箱に「困った」として並ぶ。同じ画面の困ったが3件たまったら上に出す</span></div><div><i>4</i><span>毎週15分の聞き取りは、たまった困ったを見ながら話す。直したら「直した」を押すと本人にも出る</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>困った瞬間のことは1週間後には忘れている。その場で拾えるので、聞き取りの中身が濃くなる</li><li>どの画面でつまずく人が多いかが数で分かる。3人でも偏りは見える</li><li>「直した」が本人に返るので、言っても無駄、にならない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>知り合いは遠慮して押さないことがある。初日に「1回押してみて」と練習してもらう</li><li>直前の操作を記録しすぎると監視っぽくなる。添えるのはボタン名だけ、と画面に書く</li><li>ユウキの受信箱に新しい種類が増える。今日の球に混ぜるか別にするかは決めが要る</li></ul></div>
+</div>
+<div class="meter">手間の少なさ<div class="bar"><i style="width:84%"></i></div>安心<div class="bar"><i style="width:60%"></i></div>今すぐ要る<div class="bar"><i style="width:70%"></i></div></div>
+<button class="pick" data-pick="クラウド版だんどりー 次の5案は 3 画面の中の「困った」ボタン で進めて">3 これにする</button>
+</section><section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>使った量と上限のメーター</h3><p class="tag">使う人ごとに AI代・保存量・件数を数え、上限に近づいたら知らせ、超えたら止める</p></div></div>
+<div class="axes"><div><b>いつ要るか</b>案1の招待の前。「AI代は1人月500円まで」を本当に守るために要る</div><div><b>何をする</b>AI の呼び出し回数と目安額、保存量、予約件数を毎日数える。80%で知らせ、100%で下書きを止める</div><div><b>重さの抑え方</b>運営側には全員分の合計と「今月の持ち出し」を1枚で。超えても勝手に請求はしない</div></div>
+<div class="motif"><b>参考にした流れ：</b>前のボードの Lovable のワークスペース作成（プランごとにAIの使用量の上限が見える）。だんどりーでは値段の代わりに「お試しの上限」として見せる。</div>
+<div class="mock">
+<div class="phone"><div class="scr "><div class="bk2"><span class="bkl">‹ 管理</span>使った量<span class="gap"></span><span class="pill p-be">12月</span></div><div class="body"><div class="card pad"><div class="kk"><span>今月の持ち出し（3人ぶん）</span></div><div class="big">1,140<small>円 / 上限 1,500円</small></div><div class="note">サーバー代は別（月2,552円）</div></div><div class="card pad mt"><div class="kk"><span>サクラ・ツアーズ</span><span class="pill p-or">82%</span></div><div class="mtr"><div class="lb"><span>AI代</span><span>410 / 500円</span></div><div class="tr"><i class="w" style="width:82%"></i></div></div><div class="mtr"><div class="lb"><span>保存量</span><span>18 / 200MB</span></div><div class="tr"><i style="width:9%"></i></div></div><div class="note">80%を超えたので本人とユウキに知らせた</div></div><div class="card pad mt"><div class="kk"><span>山田さんの民泊</span><span class="pill p-gr">31%</span></div><div class="mtr"><div class="lb"><span>AI代</span><span>155 / 500円</span></div><div class="tr"><i style="width:31%"></i></div></div></div></div></div></div>
+<div class="flow"><span class="lbl">始める順番</span>
+<div><i>1</i><span>AI を呼ぶ所を1か所に通し、使う人ごとに回数とトークン数から目安額を数える</span></div><div><i>2</i><span>保存量と予約件数も毎日数える。上限は設定で決め、初期値は AI代 月500円・保存 200MB（見本・ユウキ確認待ち）</span></div><div><i>3</i><span>80%で本人とユウキに知らせ、100%で下書きだけ止めて「今月はここまで」。一覧と取り込みは止めない</span></div><div><i>4</i><span>管理には全員分の合計と今月の持ち出し。8週後に「いくらなら払うか」と並べて、月額を決める材料にする</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>無料のお試しで、知らないうちにユウキの財布から出ていく、を止められる</li><li>誰がどれだけ使うかが数で出るので、後で月額の上限を決める根拠になる</li><li>止めるのは下書きだけなので、上限を超えても予約が見られなくなることはない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>目安額はAIの料金表から計算した推計で、請求額とぴったりは合わない。月末に実際の請求と見比べる</li><li>上限で止まると、本人には「壊れた」に見える。止めた理由を画面にはっきり出す</li><li>3人のうちは手で見ても足りる。作る手間に見合うかは人数次第</li></ul></div>
+</div>
+<div class="meter">手間の少なさ<div class="bar"><i style="width:74%"></i></div>安心<div class="bar"><i style="width:76%"></i></div>今すぐ要る<div class="bar"><i style="width:66%"></i></div></div>
+<button class="pick" data-pick="クラウド版だんどりー 次の5案は 4 使った量と上限のメーター で進めて">4 これにする</button>
+</section><section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>持ち出しと全部消す</h3><p class="tag">使う人がいつでも書き出し・退会して全部消すを押せる。ユウキが中を見た時は記録が残る</p></div></div>
+<div class="axes"><div><b>いつ要るか</b>案1の招待の前。プライバシーポリシーに書く約束を、画面で守れるようにする</div><div><b>何をする</b>予約の書き出し（CSV）・「退会して全部消す」・消した日時の控え。運営者（ユウキ）が中を開いたら本人に記録が見える</div><div><b>重さの抑え方</b>消すのは本人が押した時だけ。消す前に書き出しを勧め、7日間は取り消せる</div></div>
+<div class="motif"><b>参考にした流れ：</b>前のボードの Airbnb の Connect a calendar（何が渡り・何が渡らないかを先に見せる）。出ていく時も同じく「何が消えるか」を先に見せる。</div>
+<div class="mock">
+<div class="phone"><div class="scr "><div class="bk2"><span class="bkl">‹ 設定</span>データと退会<span class="gap"></span></div><div class="body"><div class="card pad"><div class="kk"><span>預けているもの</span><span>案4の決まり</span></div><div class="note" style="margin-top:0">予約 17件（日時・人数・頭文字）· 下書き 0件（作ったら捨てる）· 連絡先 なし</div><div class="bt2">予約を書き出す（CSV）</div></div><div class="card rows mt"><div class="rw"><span class="mk g">👁</span><div class="tx"><b>12/12 21:40 運営者が中を見た</b><small>理由：問い合わせ「下書きが出ない」の確認</small></div></div><div class="rw"><span class="mk g">🗑</span><div class="tx"><b>終わった予約 3件を自動で消した</b><small>12/10 · 90日すぎ</small></div></div></div><div class="card pad mt"><div class="kk"><span>退会</span></div><div class="note" style="margin-top:0">押すと7日後に全部消える。7日以内なら取り消せる。消えたら控えにも残らない</div><div class="bt2 dng">退会して全部消す</div></div></div></div></div>
+<div class="flow"><span class="lbl">始める順番</span>
+<div><i>1</i><span>設定に「データと退会」。預けているものの件数を案4の表と同じ言葉で出す</span></div><div><i>2</i><span>書き出しはいつでも。予約・下書きの記録を CSV で</span></div><div><i>3</i><span>「退会して全部消す」は7日の取り消し期間のあと、台帳・控え（R2 の30日ぶんも）から消し、消した日時を本人のメールに控えとして残す</span></div><div><i>4</i><span>ユウキが問い合わせ対応で中を開く時は理由を1行入れ、本人の画面に記録が出る</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>「預けたら出せない・消せない」の怖さが無くなり、知り合いでも頼みやすい</li><li>プライバシーポリシーの約束を画面で守れる。漏えい時の範囲も小さくなる</li><li>ユウキが中を見た記録が本人に見えるので、信頼の貯金になる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>控え（R2）からも消すので、消した後に「やっぱり戻して」はできない。7日の取り消し期間で受ける</li><li>ユウキの本番（フル）には付けない。誤って押すと仕事が止まる</li><li>記録を本人に見せる分、ユウキが気軽に中を見にくくなる。問い合わせ対応の手順を決めておく</li></ul></div>
+</div>
+<div class="meter">手間の少なさ<div class="bar"><i style="width:72%"></i></div>安心<div class="bar"><i style="width:88%"></i></div>今すぐ要る<div class="bar"><i style="width:62%"></i></div></div>
+<button class="pick" data-pick="クラウド版だんどりー 次の5案は 5 持ち出しと全部消す で進めて">5 これにする</button>
+</section>
+<div class="final" id="final">
+<h2>推し案は2「毎朝の控えと月1の戻しテスト」。1の見張りと一緒に、切り替えの前に入れる</h2>
+<p>案2でユウキの本番がクラウドに乗ると、消えた・戻せないが一番の事故になる。毎朝の控えだけでは「戻せるか」は分からないので、月1回は実際に空の箱へ戻して画面まで確かめる。1の見張りは軽く作れて、夜中に止まったのを朝まで知らない、を無くせる。この2つは998の「切り替える」ボタンの鍵の条件に足すのがいい。</p>
+<p>3の困ったボタン・4の上限・5の持ち出しと全部消すは、案1で3人を招く前に要るもの。とくに5はプライバシーポリシーに書く約束を画面で守る部品なので、招待の鍵が開く前にそろえたい。</p>
+<div class="steps" style="background:#fff;color:#12275e"><ol>
+<li><b>いま：</b>997〜999が順番に走る。終わったら項目ごとに突き合わせて報告する</li>
+<li><b>切り替えの前：</b>2の控えと戻しテスト＋1の見張りを足し、「切り替える」の鍵の条件に入れる</li>
+<li><b>招待の前：</b>5の持ち出しと全部消す、4の上限、3の困ったボタン</li>
+<li><b>ユウキが決めること：</b>直すところの「ユウキの玉」4つ（預かるものの分け方・順番・ConoHa契約・規約の確認）とジョブ番号の直し方</li>
+</ol></div>
+<p style="margin-top:14px">番号を選んでコピーして、チャットに貼ってやぁん。いくつ選んでもいい。</p>
+</div>
+<footer>クラウド版だんどりー 次の5案と直すところ ／ 2026-12-15 ／ モックの名前・金額・件数はすべて見本。本番のだんどりーは未変更</footer>
+</div></main></div>
+<nav class="rail" aria-label="案へのジャンプ">
+<button type="button" data-plan="p1" class="on"><img src="img/thumb-1.jpg" alt=""><span>1見張り</span></button><button type="button" data-plan="p2"><img src="img/thumb-2.jpg" alt=""><span>2控え</span></button><button type="button" data-plan="p3"><img src="img/thumb-3.jpg" alt=""><span>3困った</span></button><button type="button" data-plan="p4"><img src="img/thumb-4.jpg" alt=""><span>4上限</span></button><button type="button" data-plan="p5"><img src="img/thumb-5.jpg" alt=""><span>5消す</span></button>
+</nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
