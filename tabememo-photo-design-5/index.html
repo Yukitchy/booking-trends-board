@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>食べメモ リデザイン5案（写真主役）</title>
+<meta name="description" content="食べメモの間延びを直す、写真を主役にしたリデザイン5案。実データ・実写真のモックで比べる。">
+<meta property="og:title" content="食べメモ リデザイン5案（写真主役）">
+<meta property="og:description" content="文字ばっかりで間延びする食べメモを、写真を組み合わせた見た目へ。5案を実写真モックで比較。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tabememo-photo-design-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tabememo-photo-design-5/">
+<meta name="twitter:card" content="summary_large_image">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px}.hd .num{flex:0 0 auto}
+.mock{display:block;padding:16px}
+.mrow{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.pc{flex:1 1 460px;min-width:min(460px,100%);background:#faf6ec;border:1.5px solid #e8ddc4;border-radius:16px;padding:14px;color:#3a2c1c}
+.sp{flex:0 1 230px;min-width:min(230px,100%);background:#faf6ec;border:1.5px solid #e8ddc4;border-radius:22px;padding:12px;color:#3a2c1c}
+.mlabel{font:800 11px ui-monospace,monospace;letter-spacing:.14em;color:#a07c2c;margin-bottom:10px}
+.pc img,.sp img{display:block;width:100%;object-fit:cover}
+.sum{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;margin-bottom:10px;gap:10px;flex-wrap:wrap}.sum b{white-space:nowrap}
+.sum b{font-size:22px}.sum span{color:#c7512c;font-size:13px}
+.kcal{font-weight:900;white-space:nowrap}
+.pill{color:#7a5a14;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e3d5b8;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;line-height:1.5}
+.nophoto{background:repeating-linear-gradient(45deg,#f3ead6,#f3ead6 10px,#efe3c8 10px,#efe3c8 20px);border:1.5px dashed #cbb27a;border-radius:12px;display:grid;place-items:center;color:#8a6d2f;font-weight:800;font-size:12px;text-align:center;padding:10px}
+/* 案1 写真カード */
+.c1grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c1{border-radius:16px;overflow:hidden;background:#fff}.c1 .phw{position:relative}
+.c1 img{height:170px}.c1 .ov{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,12,4,.82));color:#fff;padding:26px 12px 10px}
+.c1 .ov b{font-size:15px}.c1 .ov div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.c1 .items{font-size:12px;padding:8px 12px;color:#6b5636}
+.sp .c1 img{height:120px}.sp .c1 .ov b{font-size:13px}.sp .c1grid{grid-template-columns:1fr}
+/* 案2 タイムライン */
+.tl{display:grid;grid-template-columns:118px 1fr;gap:0 14px}
+.tl .ph{border-radius:14px;overflow:hidden;margin-bottom:12px}.tl .ph img{height:118px}
+.tl .bd{border-left:3px solid #ecd9ac;padding:2px 0 14px 14px;position:relative}
+.tl .bd:before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:#c7512c;border:3px solid #faf6ec}
+.tl h5{font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.tl p{font-size:12.5px;color:#6b5636}
+.sp .tl{grid-template-columns:74px 1fr}.sp .tl .ph img{height:74px}
+/* 案3 雑誌 */
+.mag .hero{position:relative;border-radius:18px;overflow:hidden}
+.mag .hero img{height:250px}
+.mag .hero .ov{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,12,4,.85));color:#fff;padding:40px 16px 14px}
+.mag .hero .ov b{font-size:24px;line-height:1.3}
+.mag .sub{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.mag .sub figure{border-radius:12px;overflow:hidden;background:#fff}
+.mag .sub img{height:86px}.mag .sub figcaption{font-size:11px;font-weight:800;padding:6px 8px;display:flex;justify-content:space-between;gap:6px}
+.sp .mag .hero img{height:160px}.sp .mag .hero .ov b{font-size:17px}.sp .mag .sub{grid-template-columns:1fr 1fr}
+/* 案4 アルバム */
+.alb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.alb figure{position:relative;border-radius:12px;overflow:hidden;background:#fff}
+.alb img{height:104px}
+.alb figcaption{position:absolute;left:6px;bottom:6px;background:rgba(20,12,4,.78);color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;line-height:1.6}
+.alb .day{grid-column:1/-1;font-weight:900;font-size:14px;display:flex;justify-content:space-between;margin-top:4px}
+.sp .alb{grid-template-columns:repeat(3,1fr)}.sp .alb img{height:64px}
+/* 案5 コンパクト表 */
+.tbl5{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #eadfc6}
+.tbl5 .r{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid #f0e6cf;font-size:13.5px}
+.tbl5 .r:last-child{border-bottom:0}
+.tbl5 img{width:54px;height:54px;border-radius:10px;flex:none}
+.tbl5 .nm{flex:1;min-width:0}.tbl5 .nm small{display:block;color:#8a7550;font-size:11.5px}
+.tbl5 .hd5{background:#f6ecd4;font-weight:900}
+.sp .tbl5 img{width:42px;height:42px}.sp .tbl5 .r{font-size:12.5px;padding:7px 9px}
+@media(max-width:820px){.pc,.sp{flex-basis:100%}.c1grid{grid-template-columns:1fr}.alb{grid-template-columns:repeat(3,1fr)}.mag .sub{grid-template-columns:1fr 1fr}}
+/* スマホ比較表スコアバー */
+.scorebars{display:none}
+@media(max-width:820px){.tblwrap{display:none}.scorebars{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px 16px}
+.scorebars .sr{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #e6edff;font-size:13.5px;font-weight:800}
+.scorebars .sr:last-child{border-bottom:0}.scorebars .bar{flex:1}}
+</style></head><body><div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#p1">案1 写真カード型</a><a href="#p2">案2 タイムライン型</a><a href="#p3">案3 雑誌型</a><a href="#p4">案4 アルバム型</a><a href="#p5">案5 コンパクト表型</a><div class="sp"></div>
+<a href="../tabememo/">今の食べメモ ↗</a></aside>
+<main>
+<div class="kicker">TABEMEMO ＼ リデザイン ／</div>
+<h1>写真を<span class="hl">主役</span>にする5案</h1>
+<p class="lead">今の食べメモは<b>文字ばっかりで縦に間延び</b>してる。せっかく食事写真がたまってるから、写真を組み合わせた見た目に変える5案やぁん。モックは全部<b>実データ・実写真</b>（12/13・12/14・12/15）で、PCとスマホ両方の見え方を並べた。写真が無い食事の見せ方も各案に入れてある。</p>
+<div class="alert"><b>決めること：</b>どの型で本番を直すか。組み合わせも可（例：日記は案1、カレンダーは案4）。選ぶときはチャットで番号で答えてほしいやぁん。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">同じ物差しで比べた表。推しは案1、次点は案3。</p>
+<div class="tblwrap"><table><tr><th>案</th><th>写真の使い方</th><th>総合</th></tr><tr><td>案1 写真カード型<span class=rec>推し</span></td><td>食事ごとに大きな写真、品名とkcalは写真に重ねる</td><td>88</td></tr><tr><td>案2 タイムライン型</td><td>左に写真の帯、右に品目。1日の流れが縦に読める</td><td>84</td></tr><tr><td>案3 雑誌型</td><td>今日のベスト1枚を大きく、残りは小さい格子</td><td>86</td></tr><tr><td>案4 アルバム型</td><td>日付ごとに写真格子が主、文字はピルだけ</td><td>78</td></tr><tr><td>案5 コンパクト表型</td><td>小さい写真サムネイル付きで密度を上げる</td><td>82</td></tr></table></div>
+<div class="scorebars"><div class="sr"><span>案1 写真カード型</span><div class="bar"><i style="width:88%"></i></div><span>88</span></div><div class="sr"><span>案3 雑誌型</span><div class="bar"><i style="width:86%"></i></div><span>86</span></div><div class="sr"><span>案2 タイムライン型</span><div class="bar"><i style="width:84%"></i></div><span>84</span></div><div class="sr"><span>案5 コンパクト表型</span><div class="bar"><i style="width:82%"></i></div><span>82</span></div><div class="sr"><span>案4 アルバム型</span><div class="bar"><i style="width:78%"></i></div><span>78</span></div></div>
+
+<section class="plan" id="p1">
+ <div class="hd"><div class="num">01</div><div><h3>写真カード型</h3><div class="tag">食事ごとに大きな写真、品名とkcalは写真に重ねる</div></div></div>
+ <div class="mock"><div class="mrow"><div class="pc"><div class="mlabel">PC</div><div class="sum"><b>12月14日（日）</b><span>摂取 2,090 / 2,100 kcal・あと10</span></div>
+    <div class="c1grid">
+     <div class="c1"><div class="phw"><img src="../tabememo/img/20261214-lunch.jpg" alt="ソウルドンセット"><div class="ov"><div><b>昼 ソウルドンセット</b><span class="kcal">1,050</span></div></div></div><div class="items">ソウル市場</div></div>
+     <div class="c1"><div class="phw"><img src="../tabememo/img/20261214-dinner.jpg" alt="ミニのり弁と温そば"><div class="ov"><div><b>夜 ミニのり弁＋温そば</b><span class="kcal">880</span></div></div></div><div class="items">ミニのり弁 560・温そば 320</div></div>
+     <div class="c1"><div class="phw"><img src="../tabememo/img/20261214-drink.jpg" alt="フルーツデタジャン" style="object-position:50% 78%"><div class="ov"><div><b>飲酒 フルーツデタジャン</b><span class="kcal">160</span></div></div></div><div class="items">350ml・5%</div></div>
+     <div class="c1"><div class="nophoto" style="height:170px">12/15 夜は写真なし<br>油淋鶏弁当ほか 1,160<br><span class="pill">＋写真を足す</span></div><div class="items">写真なしでもカードの高さは同じ。空欄が間延びしない</div></div>
+    </div></div><div class="sp"><div class="mlabel">スマホ</div><div class="sum"><b>12月14日（日）</b><span>摂取 2,090 / 2,100 kcal・あと10</span></div>
+    <div class="c1grid">
+     <div class="c1"><div class="phw"><img src="../tabememo/img/20261214-lunch.jpg" alt="ソウルドンセット"><div class="ov"><div><b>昼 ソウルドンセット</b><span class="kcal">1,050</span></div></div></div><div class="items">ソウル市場</div></div>
+     <div class="c1"><div class="phw"><img src="../tabememo/img/20261214-dinner.jpg" alt="ミニのり弁と温そば"><div class="ov"><div><b>夜 ミニのり弁＋温そば</b><span class="kcal">880</span></div></div></div><div class="items">ミニのり弁 560・温そば 320</div></div>
+     <div class="c1"><div class="phw"><img src="../tabememo/img/20261214-drink.jpg" alt="フルーツデタジャン" style="object-position:50% 78%"><div class="ov"><div><b>飲酒 フルーツデタジャン</b><span class="kcal">160</span></div></div></div><div class="items">350ml・5%</div></div>
+     <div class="c1"><div class="nophoto" style="height:170px">12/15 夜は写真なし<br>油淋鶏弁当ほか 1,160<br><span class="pill">＋写真を足す</span></div><div class="items">写真なしでもカードの高さは同じ。空欄が間延びしない</div></div>
+    </div></div></div><div class="flow" style="margin-top:14px"><div><i>1</i><span>朝・昼・夜・間食が1枚ずつの写真カードになる</span></div><div><i>2</i><span>写真の上に品名とkcal、下に品目の内訳</span></div><div><i>3</i><span>写真なしは同じ大きさの案内カードで高さをそろえる</span></div></div></div>
+ <div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>写真が主役で、開いた瞬間に「今日なに食べたか」が分かる</li><li>品目リストは写真の下に小さく収まり、縦の間延びが消える</li><li>写真なしでも同じ高さのカードでそろう</li></ul></div>
+ <div class="cell"><h4>気をつける点</h4><ul><li>写真が無い日が続くと案内カードが並ぶ</li><li>品目が多い夜は写真の下が長くなる</li></ul></div></div>
+ <div class="meter"><span>総合 88</span><div class="bar"><i style="width:88%"></i></div></div>
+ <p class="note">選ぶときはチャットで「案1」と番号で答えてほしいやぁん（複数組み合わせも可）。</p>
+</section>
+<section class="plan" id="p2">
+ <div class="hd"><div class="num">02</div><div><h3>タイムライン型</h3><div class="tag">左に写真の帯、右に品目。1日の流れが縦に読める</div></div></div>
+ <div class="mock"><div class="mrow"><div class="pc"><div class="mlabel">PC</div><div class="sum"><b>12月14日（日）</b><span>摂取 2,090 / 2,100 kcal・あと10</span></div><div class="tl"><div class="ph"><img src="../tabememo/img/20261214-lunch.jpg" alt="昼" style="object-position:50% 70%"></div><div class="bd"><h5><span>昼</span><span class="kcal">1,050 kcal</span></h5><p>ソウルドンセット（ソウル市場）</p></div><div class="ph"><img src="../tabememo/img/20261214-dinner.jpg" alt="夜" style="object-position:50% 70%"></div><div class="bd"><h5><span>夜</span><span class="kcal">880 kcal</span></h5><p>ミニのり弁 560・温そば 320（ゆで太郎）</p></div><div class="ph"><img src="../tabememo/img/20261214-drink.jpg" alt="飲酒" style="object-position:50% 70%"></div><div class="bd"><h5><span>飲酒</span><span class="kcal">160 kcal</span></h5><p>フルーツデタジャン 350ml</p></div><div class="nophoto" style="height:118px">写真なし<br>12/15 夜</div><div class="bd"><h5><span>夜（写真なし）</span><span class="kcal">1,160 kcal</span></h5><p>油淋鶏弁当 950・キムチ 30・スープ 80・サラダ 100。写真の場所は小さな案内だけにして詰める</p></div></div></div><div class="sp"><div class="mlabel">スマホ</div><div class="sum"><b>12月14日（日）</b><span>摂取 2,090 / 2,100 kcal・あと10</span></div><div class="tl"><div class="ph"><img src="../tabememo/img/20261214-lunch.jpg" alt="昼" style="object-position:50% 70%"></div><div class="bd"><h5><span>昼</span><span class="kcal">1,050 kcal</span></h5><p>ソウルドンセット（ソウル市場）</p></div><div class="ph"><img src="../tabememo/img/20261214-dinner.jpg" alt="夜" style="object-position:50% 70%"></div><div class="bd"><h5><span>夜</span><span class="kcal">880 kcal</span></h5><p>ミニのり弁 560・温そば 320（ゆで太郎）</p></div><div class="ph"><img src="../tabememo/img/20261214-drink.jpg" alt="飲酒" style="object-position:50% 70%"></div><div class="bd"><h5><span>飲酒</span><span class="kcal">160 kcal</span></h5><p>フルーツデタジャン 350ml</p></div><div class="nophoto" style="height:118px">写真なし<br>12/15 夜</div><div class="bd"><h5><span>夜（写真なし）</span><span class="kcal">1,160 kcal</span></h5><p>油淋鶏弁当 950・キムチ 30・スープ 80・サラダ 100。写真の場所は小さな案内だけにして詰める</p></div></div></div></div><div class="flow" style="margin-top:14px"><div><i>1</i><span>左列に食事ごとの写真、右列に品目とkcal</span></div><div><i>2</i><span>縦線と丸で時間の流れを示す</span></div><div><i>3</i><span>写真なしは小さい案内枠で詰める</span></div></div></div>
+ <div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>朝→夜の流れがそのまま読めて、日記らしい</li><li>写真と文字のバランスが一番無難で崩れにくい</li><li>品目が多くても右側に自然に伸びる</li></ul></div>
+ <div class="cell"><h4>気をつける点</h4><ul><li>写真の迫力は案1・3に劣る</li><li>PCでは右側が広く、写真帯を太くしないと余る</li></ul></div></div>
+ <div class="meter"><span>総合 84</span><div class="bar"><i style="width:84%"></i></div></div>
+ <p class="note">選ぶときはチャットで「案2」と番号で答えてほしいやぁん（複数組み合わせも可）。</p>
+</section>
+<section class="plan" id="p3">
+ <div class="hd"><div class="num">03</div><div><h3>雑誌型</h3><div class="tag">今日のベスト1枚を大きく、残りは小さい格子</div></div></div>
+ <div class="mock"><div class="mrow"><div class="pc"><div class="mlabel">PC</div><div class="mag">
+    <div class="hero"><img src="../tabememo/img/20261213-dinner.jpg" alt="キムチチャーハン"><div class="ov"><div class="pill">今日のベスト 12/13 夜</div><br><b>餃子ヤのキムチチャーハン</b><div>夜 合計 2,010 kcal・羽根つき焼餃子ほか6品</div></div></div>
+    <div class="sub">
+     <figure><img src="../tabememo/img/20261214-lunch.jpg" alt="昼"><figcaption><span>12/14 昼</span><span>1,050</span></figcaption></figure>
+     <figure><img src="../tabememo/img/20261214-dinner.jpg" alt="夜"><figcaption><span>12/14 夜</span><span>880</span></figcaption></figure>
+     <figure><div class="nophoto" style="height:86px;border-radius:0">写真なし 12/15 夜</div><figcaption><span>油淋鶏弁当ほか</span><span>1,160</span></figcaption></figure>
+    </div></div></div><div class="sp"><div class="mlabel">スマホ</div><div class="mag">
+    <div class="hero"><img src="../tabememo/img/20261213-dinner.jpg" alt="キムチチャーハン"><div class="ov"><div class="pill">今日のベスト 12/13 夜</div><br><b>餃子ヤのキムチチャーハン</b><div>夜 合計 2,010 kcal・羽根つき焼餃子ほか6品</div></div></div>
+    <div class="sub">
+     <figure><img src="../tabememo/img/20261214-lunch.jpg" alt="昼"><figcaption><span>12/14 昼</span><span>1,050</span></figcaption></figure>
+     <figure><img src="../tabememo/img/20261214-dinner.jpg" alt="夜"><figcaption><span>12/14 夜</span><span>880</span></figcaption></figure>
+     <figure><div class="nophoto" style="height:86px;border-radius:0">写真なし 12/15 夜</div><figcaption><span>油淋鶏弁当ほか</span><span>1,160</span></figcaption></figure>
+    </div></div></div></div><div class="flow" style="margin-top:14px"><div><i>1</i><span>その日一番の写真を大きく、品名とkcalを重ねる</span></div><div><i>2</i><span>残りの食事は下の格子に小さく並ぶ</span></div><div><i>3</i><span>格子を押すと品目の詳細が開く</span></div></div></div>
+ <div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>一番おいしそうな1枚が大きく出て、見返す楽しさがある</li><li>間延びが完全に消え、画面が締まる</li><li>写真がたまるほど映える</li></ul></div>
+ <div class="cell"><h4>気をつける点</h4><ul><li>ベストの選び方（kcal最大か、手動か）を決める必要がある</li><li>記録の確認・修正は格子から開く一手間が増える</li></ul></div></div>
+ <div class="meter"><span>総合 86</span><div class="bar"><i style="width:86%"></i></div></div>
+ <p class="note">選ぶときはチャットで「案3」と番号で答えてほしいやぁん（複数組み合わせも可）。</p>
+</section>
+<section class="plan" id="p4">
+ <div class="hd"><div class="num">04</div><div><h3>アルバム型</h3><div class="tag">日付ごとに写真格子が主、文字はピルだけ</div></div></div>
+ <div class="mock"><div class="mrow"><div class="pc"><div class="mlabel">PC</div><div class="alb">
+    <div class="day"><span>12月14日（日）</span><span>2,090 kcal</span></div>
+    <figure><img src="../tabememo/img/20261214-lunch.jpg" alt="昼 1,050" style="object-position:50% 60%"><figcaption>昼 1,050</figcaption></figure><figure><img src="../tabememo/img/20261214-dinner.jpg" alt="夜 880" style="object-position:50% 60%"><figcaption>夜 880</figcaption></figure><figure><img src="../tabememo/img/20261214-drink.jpg" alt="飲酒 160" style="object-position:50% 80%"><figcaption>飲酒 160</figcaption></figure>
+    <figure><div class="nophoto" style="height:104px;border-radius:0">写真なし</div><figcaption>12/15 夜 1,160</figcaption></figure>
+    <div class="day"><span>12月13日（土）</span><span>3,124 kcal</span></div>
+    <figure><img src="../tabememo/img/20261213-breakfast.jpg" alt="朝 20" style="object-position:50% 60%"><figcaption>朝 20</figcaption></figure><figure><img src="../tabememo/img/20261213-lunch.jpg" alt="昼 900" style="object-position:50% 60%"><figcaption>昼 900</figcaption></figure><figure><img src="../tabememo/img/20261213-snack.jpg" alt="間食 97" style="object-position:50% 40%"><figcaption>間食 97</figcaption></figure><figure><img src="../tabememo/img/20261213-dinner.jpg" alt="夜 2,010" style="object-position:50% 60%"><figcaption>夜 2,010</figcaption></figure>
+    </div><p style="font-size:12px;color:#6b5636;margin-top:8px">写真を押すと品目とkcalの詳細が開く。文字は写真の下のピルだけ。</p></div><div class="sp"><div class="mlabel">スマホ</div><div class="alb">
+    <div class="day"><span>12月14日（日）</span><span>2,090 kcal</span></div>
+    <figure><img src="../tabememo/img/20261214-lunch.jpg" alt="昼 1,050" style="object-position:50% 60%"><figcaption>昼 1,050</figcaption></figure><figure><img src="../tabememo/img/20261214-dinner.jpg" alt="夜 880" style="object-position:50% 60%"><figcaption>夜 880</figcaption></figure><figure><img src="../tabememo/img/20261214-drink.jpg" alt="飲酒 160" style="object-position:50% 80%"><figcaption>飲酒 160</figcaption></figure>
+    <figure><div class="nophoto" style="height:104px;border-radius:0">写真なし</div><figcaption>12/15 夜 1,160</figcaption></figure>
+    <div class="day"><span>12月13日（土）</span><span>3,124 kcal</span></div>
+    <figure><img src="../tabememo/img/20261213-breakfast.jpg" alt="朝 20" style="object-position:50% 60%"><figcaption>朝 20</figcaption></figure><figure><img src="../tabememo/img/20261213-lunch.jpg" alt="昼 900" style="object-position:50% 60%"><figcaption>昼 900</figcaption></figure><figure><img src="../tabememo/img/20261213-snack.jpg" alt="間食 97" style="object-position:50% 40%"><figcaption>間食 97</figcaption></figure><figure><img src="../tabememo/img/20261213-dinner.jpg" alt="夜 2,010" style="object-position:50% 60%"><figcaption>夜 2,010</figcaption></figure>
+    </div><p style="font-size:12px;color:#6b5636;margin-top:8px">写真を押すと品目とkcalの詳細が開く。文字は写真の下のピルだけ。</p></div></div><div class="flow" style="margin-top:14px"><div><i>1</i><span>日付の見出し＋写真格子を縦に積む</span></div><div><i>2</i><span>kcalは写真の上のピルだけ</span></div><div><i>3</i><span>写真を押すと品目・修正が開く</span></div></div></div>
+ <div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>数日分を一目で見返せて、続けてる実感が出る</li><li>文字がほぼ無く、写真の量がそのまま密度になる</li><li>カレンダー画面と役割を分けやすい</li></ul></div>
+ <div class="cell"><h4>気をつける点</h4><ul><li>kcalの確認・修正は写真を押して開く形になる</li><li>写真なしの日は格子に穴が空いて見える</li></ul></div></div>
+ <div class="meter"><span>総合 78</span><div class="bar"><i style="width:78%"></i></div></div>
+ <p class="note">選ぶときはチャットで「案4」と番号で答えてほしいやぁん（複数組み合わせも可）。</p>
+</section>
+<section class="plan" id="p5">
+ <div class="hd"><div class="num">05</div><div><h3>コンパクト表型</h3><div class="tag">小さい写真サムネイル付きで密度を上げる</div></div></div>
+ <div class="mock"><div class="mrow"><div class="pc"><div class="mlabel">PC</div><div class="sum"><b>12月14日（日）</b><span>摂取 2,090 / 2,100 kcal・あと10</span></div><div class="tbl5"><div class="r"><img src="../tabememo/img/20261214-lunch.jpg" alt="昼 ソウルドンセット" style="object-position:50% 70%"><div class="nm">昼 ソウルドンセット<small>ソウル市場</small></div><span class="kcal">1,050</span></div><div class="r"><img src="../tabememo/img/20261214-dinner.jpg" alt="夜 ミニのり弁＋温そば" style="object-position:50% 70%"><div class="nm">夜 ミニのり弁＋温そば<small>ゆで太郎 錦糸公園前店</small></div><span class="kcal">880</span></div><div class="r"><img src="../tabememo/img/20261214-drink.jpg" alt="飲酒 フルーツデタジャン" style="object-position:50% 70%"><div class="nm">飲酒 フルーツデタジャン<small>350ml・5%</small></div><span class="kcal">160</span></div><div class="r"><div class="nophoto" style="width:54px;height:54px;flex:none;padding:2px;font-size:10px">写真<br>なし</div><div class="nm">夜 油淋鶏弁当ほか<small>12/15・キムチ・スープ・サラダ</small></div><span class="kcal">1,160</span></div><div class="r hd5"><div class="nm">消費 0・体重 ―</div><span class="pill">記録</span></div></div></div><div class="sp"><div class="mlabel">スマホ</div><div class="sum"><b>12月14日（日）</b><span>摂取 2,090 / 2,100 kcal・あと10</span></div><div class="tbl5"><div class="r"><img src="../tabememo/img/20261214-lunch.jpg" alt="昼 ソウルドンセット" style="object-position:50% 70%"><div class="nm">昼 ソウルドンセット<small>ソウル市場</small></div><span class="kcal">1,050</span></div><div class="r"><img src="../tabememo/img/20261214-dinner.jpg" alt="夜 ミニのり弁＋温そば" style="object-position:50% 70%"><div class="nm">夜 ミニのり弁＋温そば<small>ゆで太郎 錦糸公園前店</small></div><span class="kcal">880</span></div><div class="r"><img src="../tabememo/img/20261214-drink.jpg" alt="飲酒 フルーツデタジャン" style="object-position:50% 70%"><div class="nm">飲酒 フルーツデタジャン<small>350ml・5%</small></div><span class="kcal">160</span></div><div class="r"><div class="nophoto" style="width:54px;height:54px;flex:none;padding:2px;font-size:10px">写真<br>なし</div><div class="nm">夜 油淋鶏弁当ほか<small>12/15・キムチ・スープ・サラダ</small></div><span class="kcal">1,160</span></div><div class="r hd5"><div class="nm">消費 0・体重 ―</div><span class="pill">記録</span></div></div></div></div><div class="flow" style="margin-top:14px"><div><i>1</i><span>1食事1行、左に54pxの写真サムネイル</span></div><div><i>2</i><span>品名・店・kcalが1行に収まる</span></div><div><i>3</i><span>消費・体重も末尾の1行にまとめる</span></div></div></div>
+ <div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>今の表の良さ（確認・修正の速さ）を残したまま間延びだけ消える</li><li>消費・体重も同じ表に1行で収まる</li><li>実装が一番軽く、崩れる心配が少ない</li></ul></div>
+ <div class="cell"><h4>気をつける点</h4><ul><li>写真は小さいので「生かした見た目」の迫力は弱い</li><li>見返す楽しさは案1・3に劣る</li></ul></div></div>
+ <div class="meter"><span>総合 82</span><div class="bar"><i style="width:82%"></i></div></div>
+ <p class="note">選ぶときはチャットで「案5」と番号で答えてほしいやぁん（複数組み合わせも可）。</p>
+</section>
+<div class="final"><h2>推しは案1「写真カード型」</h2>
+<p>毎日の記録確認が一番速く、写真の迫力と品目の読みやすさの両立が取れてる。見返す楽しさを足すなら、カレンダー側だけ案4「アルバム型」を組み合わせるのが効く。番号を選んでくれたら本番へ実装するやぁん。今の食べメモは <a href="../tabememo/">こちら</a>。</p></div>
+<footer>モックの写真・品目・kcalは食べメモの実データ（2026-12-13〜15）。Inspicadoはログイン切れのため未使用で、定番の型で構成した。</footer>
+</main></div></body></html>
