@@ -1343,11 +1343,11 @@ function renderBrief(force){
   const s=STUDENTS[e.st],qm=lastMemoFor(e.st),ts=testStats(e.st),hot=S.phase==="soon"||S.phase==="live";
   const nth=EVENTS.filter(x=>x.st===e.st&&evKey(x)<=evKey(e)).length;
   const rows=[
-    ["","前回の続き："+s.recent,NOTE_MISSING.has(s.name)?"前回のGeminiメモは未着。カルテの最近のテーマから":"前回 "+s.last+" のメモの「次のステップ」から"],
-    ["","宿題："+s.homework,ts.on&&ts.deck?`冒頭の5分テスト ${ts.deck}問を用意${ts.no?`（前回「まだ」${ts.no}問）`:""}`:"冒頭で出来を確認"],
-    ["","会話の入口：『"+s.works[0]+"』",qm&&qm.voice?`前回のひとこと「${qm.voice}」`:"好きな作品と最近の話題「"+s.recent+"」から"],
-    ["warn","注意："+s.mistakes[0]+" のくせ","直近のメモで続けて出ている"]
-  ];
+    ["","前回の続き："+(s.recent||"（まだノートなし）"),NOTE_MISSING.has(s.name)?"前回のGeminiメモは未着。カルテの最近のテーマから":"前回 "+s.last+" のメモの「次のステップ」から"],
+    ["","宿題："+(s.homework||"（まだなし）"),ts.on&&ts.deck?`冒頭の5分テスト ${ts.deck}問を用意${ts.no?`（前回「まだ」${ts.no}問）`:""}`:"冒頭で出来を確認"],
+    s.works[0]?["","会話の入口：『"+s.works[0]+"』",qm&&qm.voice?`前回のひとこと「${qm.voice}」`:"好きな作品と最近の話題「"+s.recent+"」から"]:null,
+    s.mistakes[0]?["warn","注意："+s.mistakes[0]+" のくせ","直近のメモで続けて出ている"]:null
+  ].filter(Boolean);
   if(qm&&(qm.mood.length||qm.next.length))rows.splice(3,0,["feel","前回の感触："+(qm.mood.join("・")||"—"),(qm.next.length?"次回やること："+qm.next.join("・"):"10秒メモから")+"（"+md(qm.date)+"）"]);
   const showTest=ts.on&&ts.deck>0;
   box.className="brief"+(hot?" hot":"")+(becameHot||force==="pop"?" pop":"");

@@ -4,6 +4,15 @@
    index.html の本体には手を入れず、ここでタブ・画面・CSSを差し込む。 */
 (function(){
 const DATA=window.REVIEW_NOTES||{};
+/* mini（実名版）では server.py の API で発行・確認OKを本当に行う。公開の見本では従来どおり */
+const MINI=!!window.JUGYO_MINI;
+async function api(path,body){
+  const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json","X-Jugyo":"1"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({ok:false,error:"HTTP "+r.status}));
+  if(!j.ok)throw new Error(j.error||("HTTP "+r.status));
+  return j;
+}
+const drafts=n=>(DATA[n]?DATA[n].notes:[]).filter(x=>x.status==="draft").length;
 const ISSUED="jl_review_issued";
 const css=`
 .rv-tools{display:flex;gap:10px;align-items:center;margin-bottom:14px}
@@ -44,6 +53,15 @@ const css=`
 .dot.rv{width:14px;height:14px;flex-basis:14px}
 .rv-s{display:none}
 @media(max-width:820px){.rv-l{display:none}.rv-s{display:inline}.rv-issue{padding:10px 14px}.rv-who b{font-size:19px}}
+.rv-tb{display:grid;gap:8px;background:#fff8d6;border:2px solid #f2d24b;border-radius:14px;padding:10px 12px;margin:2px 0 4px;font-size:13.5px}
+.rv-tb.ok{background:#f0fdf4;border-color:#86efac}
+.rv-tb b{font-weight:900;color:#713f12}.rv-tb.ok b{color:#166534}
+.rv-tb ul{margin:0;padding-left:1.2em;font-weight:700;color:#5b4a12}
+.rv-tb .rv-acts{display:flex;gap:8px;flex-wrap:wrap}
+.rv-tb button{border:0;border-radius:999px;padding:8px 14px;font-weight:900;font-size:13.5px;background:var(--blue);color:#fff;box-shadow:0 3px 0 var(--navy)}
+.rv-tb button.sub{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+.rv-tb button:disabled{opacity:.55}
+.rv-tag.draft{background:#fff8d6;color:#713f12}
 .tabbar{grid-template-columns:repeat(7,minmax(0,1fr))!important}
 `;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -62,7 +80,9 @@ document.querySelectorAll('[data-tab="review"]').forEach(b=>b.addEventListener("
 
 /* --- 状態 --- */
 let cur=null,q="";
-const issued=()=>{try{return JSON.parse(localStorage.getItem(ISSUED)||"{}")}catch(_){return{}}};
+const issued=()=>{
+  if(MINI){const m={};Object.entries(DATA).forEach(([k,v])=>{if(v.issued)m[k]=v.issued});return m}
+  try{return JSON.parse(localStorage.getItem(ISSUED)||"{}")}catch(_){return{}}};
 const stuOf=name=>(typeof STUDENTS!=="undefined"?STUDENTS:[]).find(s=>s.name===name)||{name,color:"#2563eb",goal:"",level:""};
 const mdj=s=>(+s.slice(5,7))+"/"+(+s.slice(8,10));
 const names=()=>{
@@ -86,7 +106,7 @@ function render(){
   const total=Object.values(DATA).reduce((a,d)=>a+d.notes.length,0);
   const wait=names().filter(waiting).length;
   sec.innerHTML=`
-<div class="alert"><b>復習ノート</b>：レッスンのたびに生徒ごとに1枚ずつ増える日本語の復習ノート。全${total}枚${wait?`・<b>作成待ち ${wait}人</b>`:""}。生徒を選ぶとアーカイブ、右上から生徒専用リンクを発行。</div>
+<div class="alert"><b>復習ノート</b>${MINI?"（mini・実名）":""}：レッスンのたびに生徒ごとに1枚ずつ増える日本語の復習ノート。全${total}枚${wait?`・<b>作成待ち ${wait}人</b>`:""}。生徒を選ぶとアーカイブ、右上から生徒専用リンクを発行。${MINI?"Geminiメモから作った下書きは、確認OKにした分だけ生徒のページに載る。":""}</div>
 <div class="rv-tools"><div class="searchbox"><input id="rvQ" type="search" placeholder="生徒・テーマで探す（例：て形、敬語）" aria-label="復習ノートを探す" value="${esc(q)}"></div></div>
 <div class="rv-grid">${active.map(cardHtml).join("")||'<p class="sub">見つかりませんでした</p>'}</div>
 ${ended.length?`<h3 class="rv-h">レッスン終了（アーカイブだけ残す）</h3><div class="rv-grid">${ended.map(cardHtml).join("")}</div>`:""}`;
@@ -100,7 +120,7 @@ function cardHtml(n){
 <span class="rv-top"><i class="dot rv" style="background:${s.color}"></i><b>${esc(n)}</b><span class="rv-n">${notes.length}枚</span></span>
 <span class="rv-goal">${esc([s.level,s.goal].filter(Boolean).join("・"))}</span>
 <span class="rv-last">${notes[0]?`<small>${mdj(notes[0].date)}</small>${esc(notes[0].title)}`:'<small>まだノートなし</small>'}</span>
-<span class="rv-tags">${s.until?'<span class="rv-tag end">終了</span>':w?`<span class="rv-tag wait">${mdj(w)} 作成待ち</span>`:notes.length?'<span class="rv-tag ok">最新まで作成済み</span>':""}${iss?'<span class="rv-tag">リンク発行済み</span>':""}</span>
+<span class="rv-tags">${s.until?'<span class="rv-tag end">終了</span>':w?`<span class="rv-tag wait">${mdj(w)} 作成待ち</span>`:notes.length?'<span class="rv-tag ok">最新まで作成済み</span>':""}${MINI&&drafts(n)?`<span class="rv-tag draft">確認待ち ${drafts(n)}枚</span>`:""}${iss?'<span class="rv-tag">リンク発行済み</span>':""}</span>
 </button>`;
 }
 
@@ -116,12 +136,14 @@ function renderArchive(n){
 <div class="rv-next${w?" wait":""}">${esc(next)}</div>
 <div id="rvNotes"></div>`;
   RN.mount(sec.querySelector("#rvNotes"),notes);
+  if(MINI)decorate(n,notes);
   sec.querySelector("#rvBack").addEventListener("click",()=>{cur=null;render();window.scrollTo({top:0})});
   sec.querySelector("#rvIssue").addEventListener("click",()=>openIssue(n));
 }
 
-function openIssue(n){
+async function openIssue(n){
   const d=DATA[n];if(!d)return;
+  if(MINI)return openIssueMini(n);
   const m=issued();if(!m[n]){m[n]=new Date().toISOString().slice(0,10);localStorage.setItem(ISSUED,JSON.stringify(m))}
   openPanel(`<h3 style="font-size:19px;font-weight:900;color:var(--deep);margin-bottom:4px">${esc(n)} 専用リンク</h3>
 <p class="sub" style="color:var(--mut);font-size:13.5px">このリンクを ${esc(n)} だけに送る（発行 ${mdj(m[n])}）。</p>
@@ -138,6 +160,57 @@ function openIssue(n){
   document.getElementById("rvCopy").addEventListener("click",async()=>{
     try{await navigator.clipboard.writeText(d.url)}catch(_){inp.select();document.execCommand&&document.execCommand("copy")}
     toast(n+" のリンクをコピーした");
+  });
+  if(cur===n)renderArchive(n);
+}
+
+/* ---- mini：下書きの確認OK・本当の発行 ---- */
+function decorate(n,notes){
+  sec.querySelectorAll("#rvNotes .rn-card").forEach((c,i)=>{
+    const x=notes[i];if(!x)return;const ok=x.status==="ok";
+    const box=document.createElement("div");box.className="rv-tb"+(ok?" ok":"");
+    box.innerHTML=ok?`<b>確認OK${DATA[n].url?"・生徒のページに載っている":"（リンクを発行すると生徒が見られる）"}</b><div class="rv-acts"><button type="button" class="sub" data-a="0">下書きに戻す</button></div>`
+      :`<b>下書き（生徒にはまだ見えない）</b>${(x.check||[]).length?`<ul>${x.check.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}<div class="rv-acts"><button type="button" data-a="1">確認OK・生徒のページに載せる</button></div>`;
+    box.querySelector("button").addEventListener("click",async ev=>{
+      const b=ev.currentTarget;b.disabled=true;b.textContent="反映中…";
+      try{const j=await api("/api/approve",{name:n,date:x.date,ok:b.dataset.a==="1"});DATA[n]=j.student;
+        toast(b.dataset.a==="1"?(DATA[n].url?"生徒のページに載せた（1〜2分で反映）":"確認OK。リンクを発行すると生徒が見られる"):"下書きに戻した（生徒のページから外した）");renderArchive(n)}
+      catch(e){toast("失敗："+e.message);b.disabled=false;b.textContent="もう一度"}
+    });
+    c.querySelector(".rn-body").prepend(box);
+  });
+}
+async function openIssueMini(n){
+  let d=DATA[n];
+  if(!d.url){
+    const okN=d.notes.filter(x=>x.status==="ok").length;
+    if(!confirm(`${n} 専用のリンクを発行する？\n載るのは確認OKのノート ${okN}枚だけ（下書き ${d.notes.length-okN}枚は載らない）。`))return;
+    const b=sec.querySelector("#rvIssue");if(b){b.disabled=true;b.querySelector(".rv-l").textContent="発行中…"}
+    try{const j=await api("/api/issue",{name:n});DATA[n]=d=j.student}
+    catch(e){toast("発行できなかった："+e.message);if(cur===n)renderArchive(n);return}
+  }
+  const okN=d.notes.filter(x=>x.status==="ok").length;
+  openPanel(`<h3 style="font-size:19px;font-weight:900;color:var(--deep);margin-bottom:4px">${esc(n)} 専用リンク</h3>
+<p class="sub" style="color:var(--mut);font-size:13.5px">このリンクを ${esc(n)} だけに送る（発行 ${mdj(d.issued)}）。初回は1〜2分後から開ける。</p>
+<div class="rv-link"><input id="rvUrl" readonly value="${esc(d.url)}" aria-label="生徒用リンク"><button class="btn" type="button" id="rvCopy">コピー</button></div>
+<div class="btnrow"><a class="btn ghost" href="${esc(d.url)}" target="_blank" rel="noopener" style="text-decoration:none">生徒の見え方を開く ↗</a></div>
+<div class="rv-safe">
+<div>開いて見えるのは ${esc(n)} の確認OKのノート ${okN}枚だけ（下書きは載らない）</div>
+<div>ページの中身は暗号化してあり、鍵はリンクの「#k=」以降にだけ入っている（GitHubにも鍵は無い）</div>
+<div>他の生徒の名前・ノート・リンクはページに一切入っていない・検索エンジンには出さない設定</div>
+<div>確認OKを押すたびに同じリンクのまま中身が増える（送り直し不要）</div>
+</div>
+<div class="btnrow" style="margin-top:14px"><button class="btn ghost" type="button" id="rvRotate">リンクを作り直す（古いリンクは開けなくなる）</button></div>`);
+  const inp=document.getElementById("rvUrl");
+  document.getElementById("rvCopy").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(d.url)}catch(_){inp.select();document.execCommand&&document.execCommand("copy")}
+    toast(n+" のリンクをコピーした");
+  });
+  document.getElementById("rvRotate").addEventListener("click",async ev=>{
+    if(!confirm(n+" のリンクを作り直す？ 今のリンクは開けなくなる。"))return;
+    ev.currentTarget.disabled=true;
+    try{const j=await api("/api/rotate",{name:n});DATA[n]=j.student;toast("新しいリンクにした");openIssueMini(n)}
+    catch(e){toast("失敗："+e.message)}
   });
   if(cur===n)renderArchive(n);
 }
