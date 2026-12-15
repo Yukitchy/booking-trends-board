@@ -109,6 +109,33 @@ body.share-mode .share-ico{display:none}
 .state-table td:first-child{white-space:normal}
 .checklist{margin:4px 0;padding-left:1.25em}
 .timetbl td:first-child small{display:block;font-size:12px;font-weight:700;color:#52627a}
+/* 進め方：図解とやることリスト */
+.tmap{margin:16px 0 4px;max-width:720px}
+.tstep{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:start}
+.tlabel{display:flex;align-items:center;justify-content:center;min-height:36px;border-radius:999px;background:#eef6ff;border:2px solid #bfdbfe;color:#1e3a8a;font-weight:900;font-size:13px;line-height:1;padding:0 10px;margin-top:10px;white-space:nowrap}
+.must .tlabel{background:#2563eb;border-color:#2563eb;color:#fff}
+.opt .tlabel{background:#fff;border-style:dashed;color:#52627a}
+.tpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tcard{background:#fff;border:2px solid #bfdbfe;border-radius:14px;padding:11px 14px;line-height:1.55}
+.tcard b{display:block;font-size:15px;font-weight:900;color:#1e3a8a}
+.tcard small{display:block;font-size:12.5px;font-weight:700;color:#52627a;margin-top:2px}
+.tout{display:block;margin-top:9px;padding-top:8px;border-top:2px dotted #bfdbfe;font-size:12.5px;font-weight:900;color:#161616}
+.tout::before{content:'持ち帰り';display:inline-block;background:#ffe45c;border:1.5px solid #161616;border-radius:6px;padding:0 6px;margin-right:7px;font-size:11px;line-height:1.7}
+.must .tcard{border-color:#161616;box-shadow:4px 4px 0 #ffe45c}
+.opt .tcard{border-style:dashed}
+.tnote{grid-column:2;margin:10px 0 0;font-size:12.5px;color:#52627a;font-weight:700}
+.tdown{width:118px;height:22px;position:relative}
+.tdown::after{content:'';position:absolute;left:50%;top:3px;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid #2563eb}
+.todo{list-style:none;margin:22px 0 0;padding:0;max-width:720px}
+.todo li{margin:0}
+.todo .tgroup{font-size:13px;font-weight:900;color:#2563eb;margin:14px 0 6px;letter-spacing:.02em}
+.todo .tgroup:first-child{margin-top:0}
+.todo .tgroup.opt{color:#52627a}
+.todo label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-bottom:2px dotted #bfdbfe;cursor:pointer;font-size:14px;line-height:1.6}
+.todo input{flex:none;width:19px;height:19px;margin:2px 0 0;accent-color:#2563eb;cursor:pointer}
+.todo input:checked+span{color:#94a3b8;text-decoration:line-through}
+.todo b{color:#1e3a8a}
+@media(max-width:560px){.tstep{grid-template-columns:1fr;gap:6px}.tlabel{justify-self:start;margin-top:0;min-height:30px;font-size:12.5px}.tpair{grid-template-columns:1fr;gap:8px}.tnote{grid-column:1;margin-top:2px}.tdown{width:100%;height:26px}.tdown::after{top:6px}.todo label{padding:9px 4px}}
 @media(max-height:860px){aside{padding-top:12px}.service-name{font-size:19px;margin-bottom:8px}.person-switch{margin-bottom:10px}.person-btn{padding:8px 11px;font-size:15px}.lane{padding:7px 10px}.lane small{display:none}.navgroup{gap:6px}}
 @media(max-width:720px){
   /* スマホ案2 横スクロールピル：タイトル左上小さく、段落は下固定メニュー */

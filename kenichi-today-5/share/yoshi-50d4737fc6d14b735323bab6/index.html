@@ -109,6 +109,33 @@ body.share-mode .share-ico{display:none}
 .state-table td:first-child{white-space:normal}
 .checklist{margin:4px 0;padding-left:1.25em}
 .timetbl td:first-child small{display:block;font-size:12px;font-weight:700;color:#52627a}
+/* 進め方：図解とやることリスト */
+.tmap{margin:16px 0 4px;max-width:720px}
+.tstep{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:start}
+.tlabel{display:flex;align-items:center;justify-content:center;min-height:36px;border-radius:999px;background:#eef6ff;border:2px solid #bfdbfe;color:#1e3a8a;font-weight:900;font-size:13px;line-height:1;padding:0 10px;margin-top:10px;white-space:nowrap}
+.must .tlabel{background:#2563eb;border-color:#2563eb;color:#fff}
+.opt .tlabel{background:#fff;border-style:dashed;color:#52627a}
+.tpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tcard{background:#fff;border:2px solid #bfdbfe;border-radius:14px;padding:11px 14px;line-height:1.55}
+.tcard b{display:block;font-size:15px;font-weight:900;color:#1e3a8a}
+.tcard small{display:block;font-size:12.5px;font-weight:700;color:#52627a;margin-top:2px}
+.tout{display:block;margin-top:9px;padding-top:8px;border-top:2px dotted #bfdbfe;font-size:12.5px;font-weight:900;color:#161616}
+.tout::before{content:'持ち帰り';display:inline-block;background:#ffe45c;border:1.5px solid #161616;border-radius:6px;padding:0 6px;margin-right:7px;font-size:11px;line-height:1.7}
+.must .tcard{border-color:#161616;box-shadow:4px 4px 0 #ffe45c}
+.opt .tcard{border-style:dashed}
+.tnote{grid-column:2;margin:10px 0 0;font-size:12.5px;color:#52627a;font-weight:700}
+.tdown{width:118px;height:22px;position:relative}
+.tdown::after{content:'';position:absolute;left:50%;top:3px;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid #2563eb}
+.todo{list-style:none;margin:22px 0 0;padding:0;max-width:720px}
+.todo li{margin:0}
+.todo .tgroup{font-size:13px;font-weight:900;color:#2563eb;margin:14px 0 6px;letter-spacing:.02em}
+.todo .tgroup:first-child{margin-top:0}
+.todo .tgroup.opt{color:#52627a}
+.todo label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-bottom:2px dotted #bfdbfe;cursor:pointer;font-size:14px;line-height:1.6}
+.todo input{flex:none;width:19px;height:19px;margin:2px 0 0;accent-color:#2563eb;cursor:pointer}
+.todo input:checked+span{color:#94a3b8;text-decoration:line-through}
+.todo b{color:#1e3a8a}
+@media(max-width:560px){.tstep{grid-template-columns:1fr;gap:6px}.tlabel{justify-self:start;margin-top:0;min-height:30px;font-size:12.5px}.tpair{grid-template-columns:1fr;gap:8px}.tnote{grid-column:1;margin-top:2px}.tdown{width:100%;height:26px}.tdown::after{top:6px}.todo label{padding:9px 4px}}
 @media(max-height:860px){aside{padding-top:12px}.service-name{font-size:19px;margin-bottom:8px}.person-switch{margin-bottom:10px}.person-btn{padding:8px 11px;font-size:15px}.lane{padding:7px 10px}.lane small{display:none}.navgroup{gap:6px}}
 @media(max-width:720px){
   /* スマホ案2 横スクロールピル：タイトル左上小さく、段落は下固定メニュー */
@@ -162,7 +189,7 @@ body.share-mode .share-ico{display:none}
 </div>
 <nav class="navgroup" data-navgroup="yoshi" aria-label="ヨシさんのメニュー">
 <a class="lane on" href="#yoshi-mtg" data-tablink="yoshi-mtg">12/21 MTG準備<small>15:00〜17:00・2時間</small></a>
-<a class="lane" href="#yoshi-agenda" data-tablink="yoshi-mtg">進め方<small>5つの議題と時間割</small></a>
+<a class="lane" href="#yoshi-agenda" data-tablink="yoshi-mtg">進め方<small>やることリストと図解</small></a>
 <a class="lane" href="#yoshi-prep" data-tablink="yoshi-mtg">事前準備<small>当日までにそろえる物</small></a>
 <a class="lane" href="#yoshi-problems" data-tablink="yoshi-problems">抱えている問題<small>診断カルテ</small></a>
 <a class="lane" href="#yoshi-history" data-tablink="yoshi-history">これまで<small>M1・M2・ツアー</small></a>
@@ -186,16 +213,39 @@ body.share-mode .share-ico{display:none}
 <p>1月の夜ツアーは1月9日（土）17:00〜20:00を仮押さえ中。ゲストの東京10日間の工程が固まっていれば、日程とルートをこの場で確定できます。</p>
 <p>残り時間で、ツアー後ページの効果を見る数字（GA4）とラジオの段取りをそろえます。</p></div>
 
-<div class="sec" id="yoshi-agenda"><div class="sec-head"><span class="n">1</span><h2>進め方｜5つの議題と時間割</h2><span class="tag">AGENDA</span></div>
-<div class="tblwrap"><table class="timetbl">
-<tr><th>時間</th><th>議題</th><th>やること</th><th>持ち帰り</th></tr>
-<tr><td>15:00<small>10分</small></td><td data-label="議題">近況と今日のゴール</td><td data-label="やること">12月のツアー状況、今日決めたいことを2つにしぼる</td><td data-label="持ち帰り">今日のゴール2つ</td></tr>
-<tr><td>15:10<small>45分</small></td><td data-label="議題"><b>M2 写真の自動取り込み</b></td><td data-label="やること">A2デプロイの確認→ヨシさんのiPhoneでテスト送信→確認メール→1タップ公開→手動送信の入口まで通す</td><td data-label="持ち帰り">本番で1回通った状態、または止まった箇所と直す人</td></tr>
-<tr><td>15:55<small>30分</small></td><td data-label="議題"><b>1月の夜ツアー</b></td><td data-label="やること">ゲスト工程の確認、日程（1/9仮押さえ）とルート（B「夜ネオン」）、夕食あり・なしを決める</td><td data-label="持ち帰り">確定日程とルート、またはゲストへの確認事項</td></tr>
-<tr><td>16:25<small>20分</small></td><td data-label="議題">計測とM1の効果</td><td data-label="やること">GA4のtour_date登録の状況、フォローページで見る数字を1つ決める</td><td data-label="持ち帰り">毎月見る数字1つと見る場所</td></tr>
-<tr><td>16:45<small>15分</small></td><td data-label="議題">ラジオと次の一手</td><td data-label="やること">12/24・12/31の収録をどうするか、#152カット版の確認、次に頼みたい作業</td><td data-label="持ち帰り">収録日程と、次の発注候補</td></tr>
-</table></div>
-<p class="note">時間が押したら、議題4・5はLINEで続きにします。M2と夜ツアーの2つだけは今日中に閉じます。</p></div>
+<div class="sec" id="yoshi-agenda"><div class="sec-head"><span class="n">1</span><h2>進め方｜やることリストと図解</h2><span class="tag">TO DO</span></div>
+<div class="tmap" aria-label="12/21の進め方の図解">
+<div class="tstep"><span class="tlabel">はじめに</span><div class="tcard"><b>近況と今日のゴール</b><small>近況を聞き、決めたいことを2つにしぼる</small></div></div>
+<div class="tdown" aria-hidden="true"></div>
+<div class="tstep must"><span class="tlabel">今日中に閉じる</span><div class="tpair">
+<div class="tcard"><b>M2 写真の自動取り込み</b><small>ヨシさんのiPhoneで本番を1回通す</small><span class="tout">本番で1回通った状態</span></div>
+<div class="tcard"><b>1月の夜ツアー</b><small>日程・ルート・夕食の有無を決める</small><span class="tout">確定した日程とルート</span></div>
+</div></div>
+<div class="tdown" aria-hidden="true"></div>
+<div class="tstep opt"><span class="tlabel">時間があれば</span><div class="tpair">
+<div class="tcard"><b>計測とM1の効果</b><small>フォローページで見る数字を決める</small><span class="tout">毎月見る数字1つ</span></div>
+<div class="tcard"><b>ラジオと次の一手</b><small>年末の収録と次の発注候補</small><span class="tout">収録日と次の発注候補</span></div>
+</div><p class="tnote">押したらLINEで続きにします</p></div>
+</div>
+<ul class="todo">
+<li class="tgroup">今日中に閉じる</li>
+<li><label><input type="checkbox"><span>近況を聞き、今日決めたいことを2つにしぼる</span></label></li>
+<li><label><input type="checkbox"><span><b>M2：</b>A2デプロイを確認する</span></label></li>
+<li><label><input type="checkbox"><span><b>M2：</b>iPhoneからテスト送信する</span></label></li>
+<li><label><input type="checkbox"><span><b>M2：</b>確認メールを見て、1タップで公開する</span></label></li>
+<li><label><input type="checkbox"><span><b>M2：</b>手動送信の入口からも送れるか確かめる</span></label></li>
+<li><label><input type="checkbox"><span><b>M2：</b>止まったら、箇所と直す人を決める</span></label></li>
+<li><label><input type="checkbox"><span><b>夜ツアー：</b>ゲストの10日間の工程を確認する</span></label></li>
+<li><label><input type="checkbox"><span><b>夜ツアー：</b>日程（1/9仮押さえ）を決める</span></label></li>
+<li><label><input type="checkbox"><span><b>夜ツアー：</b>ルート（B「夜ネオン」）を決める</span></label></li>
+<li><label><input type="checkbox"><span><b>夜ツアー：</b>夕食あり・なしを決める</span></label></li>
+<li class="tgroup opt">時間があれば</li>
+<li><label><input type="checkbox"><span><b>計測：</b>GA4の登録状況を見る</span></label></li>
+<li><label><input type="checkbox"><span><b>計測：</b>毎月見る数字を1つ決める</span></label></li>
+<li><label><input type="checkbox"><span><b>ラジオ：</b>12/24・12/31の収録を決める</span></label></li>
+<li><label><input type="checkbox"><span><b>ラジオ：</b>#152カット版を確認する</span></label></li>
+<li><label><input type="checkbox"><span><b>次の一手：</b>次に頼みたい作業を聞く</span></label></li>
+</ul></div>
 
 <div class="sec" id="yoshi-m2"><div class="sec-head"><span class="n">2</span><h2>M2｜当日のテストの流れ</h2><span class="tag">M2 TEST</span></div>
 <p class="lead">設計どおり、ツアーの夜に撮った写真だけが受け口に届き、ヨシさんが1タップで確認してから公開される流れを、本物の環境で1回通します。動画は対象外、写真ページは推測できないURL・検索に出さない設定・30日で削除です。</p>
