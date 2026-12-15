@@ -1,0 +1,450 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>だんどりー 使い始めの流れ5案（お試し版＋使い方ガイド）</title>
+<meta name="description" content="だんどりーのお試し版と使い方ガイドで、初めての人が一番スムーズに使い始められる流れ5案：見本入りで開く・はじめての4つ・一覧に最初の1件・ガイドを横に開く・本番の予約から。本番は未変更。">
+<meta property="og:title" content="だんどりー 使い始めの流れ5案">
+<meta property="og:description" content="開いた瞬間に見本の一覧、押すのは1つだけ。Zeplin・Klaviyo・Things 3・Asana・Airbnb のオンボーディングから組んだ5案。本番は未変更。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/dandori-start-5/og-20261215.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/dandori-start-5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='56' font-weight='900' fill='%23ffe45c' text-anchor='middle'>段</text></svg>">
+<style>
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh;align-items:flex-start}
+aside{width:230px;flex:0 0 230px;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px;text-align:center}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1 1 auto;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.col{max-width:1080px;margin:0 auto}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b;scroll-margin-top:34px}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:820px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:20px 0 4px;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:15px 18px;font-size:14.5px}
+.alert b{color:#b91c1c}
+.alert a{color:#2563eb;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px;scroll-margin-top:16px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow:hidden;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top;overflow-wrap:anywhere}
+th{background:#2563eb;color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scorebars{display:none}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.plan .hd{display:flex;align-items:center;gap:16px;min-width:0}
+.plan .hd .tx{min-width:0}
+.plan .num{font:900 54px/1 ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:0}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4;margin-top:2px}
+.motif{margin-top:14px;background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:14px;padding:11px 15px;font-size:13.5px}
+.motif b{color:#0b2a7a}
+.motif a{color:#2563eb;font-weight:700}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:20px;min-width:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:center}
+.flow{font-size:14px;min-width:0}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.flow .lbl{font-size:12px;letter-spacing:.1em;color:#8a6d00;font-weight:800;margin-bottom:4px;display:block;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick.done{background:#ffe45c;color:#12275e}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0;scroll-margin-top:16px}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;overflow-wrap:anywhere}
+.final p+p{margin-top:10px}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.rail{display:none}
+.nowgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:20px}
+.nowgrid figure{margin:0;min-width:0}
+.nowgrid figcaption{font-size:12.5px;color:#5b6b93;text-align:center;margin-top:8px;font-weight:700}
+.issues{margin-top:14px;background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:18px 22px}
+.issues ol{padding-left:22px;font-size:14.5px}.issues li{margin:5px 0}
+.issues li b{color:#0b2a7a}
+.issues .to{display:inline-block;background:#eaf0ff;color:#2563eb;font-size:11.5px;font-weight:900;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+
+
+/* ───── お試し版の画面モック（実物の色：生成り #f7f5ef・白カード・ベージュ枠 #e3ddd0・紺 #1d2a4a）1u = 実機390px幅の1px */
+.phone{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:40px;padding:9px;box-shadow:0 8px 0 #dbe6ff}
+.scr{position:relative;aspect-ratio:390/844;border-radius:31px;overflow:hidden;background:#f7f5ef;container-type:inline-size;--u:calc(100cqw/390);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#1d2a4a;line-height:1.35}
+.scr>*{font-size:calc(var(--u)*14)}
+.th{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*58);background:#fffdf8;border-bottom:1px solid #e3ddd0;display:flex;align-items:center;padding:0 calc(var(--u)*16);gap:calc(var(--u)*8);z-index:9}
+.th b{font-size:calc(var(--u)*17);font-weight:900}
+.th small{font-size:calc(var(--u)*11);color:#7a6f5c;font-weight:700}
+.th .gap{flex:1}
+.th .hp{width:calc(var(--u)*32);height:calc(var(--u)*32);border-radius:50%;border:calc(var(--u)*2) solid #1d2a4a;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*15)}
+.tb{position:absolute;left:0;right:0;top:calc(var(--u)*58);bottom:0;padding:calc(var(--u)*12) calc(var(--u)*14) 0;overflow:hidden}
+.ws{display:flex;background:#ebe6da;border-radius:999px;padding:calc(var(--u)*3);gap:calc(var(--u)*3)}
+.ws span{flex:1;text-align:center;border-radius:999px;font-weight:800;font-size:calc(var(--u)*12.5);padding:calc(var(--u)*6) 0;color:#7a6f5c}
+.ws span.on{background:#1d2a4a;color:#fff}
+.tc{background:#fff;border:1px solid #e3ddd0;border-radius:calc(var(--u)*16);margin-top:calc(var(--u)*10)}
+.gl .mh{background:#f1ede3;color:#7a6f5c;font-weight:800;font-size:calc(var(--u)*11.5);padding:calc(var(--u)*7) calc(var(--u)*12);border-radius:calc(var(--u)*16) calc(var(--u)*16) 0 0;border-bottom:1px solid #e3ddd0}
+.gl .r{display:flex;gap:calc(var(--u)*10);padding:calc(var(--u)*9) calc(var(--u)*12);border-bottom:1px solid #eee8dc;align-items:center;position:relative}
+.gl .r:last-child{border-bottom:0}
+.gl .dt{flex:none;width:calc(var(--u)*44);text-align:center;font-weight:900;font-size:calc(var(--u)*15);line-height:1.15}
+.gl .dt small{display:block;font-weight:600;font-size:calc(var(--u)*10);color:#7a6f5c}
+.gl .tx{flex:1;min-width:0}
+.gl .tx b{display:block;font-size:calc(var(--u)*13.5);font-weight:900}
+.chip{display:inline-block;border-radius:999px;font-weight:800;font-size:calc(var(--u)*10);padding:calc(var(--u)*1) calc(var(--u)*7);margin:calc(var(--u)*3) calc(var(--u)*3) 0 0;border:1px solid #1d2a4a;line-height:1.5}
+.chip.n{background:#efe9db;border-color:#efe9db}
+.chip.s{border-color:#d6cfbf;color:#7a6f5c}
+.chip.k{background:#1d2a4a;color:#fff}
+.chip.y{background:#ffe45c;border-color:#ffe45c}
+.tbtn{display:block;text-align:center;background:#1d2a4a;color:#fff;font-weight:900;border-radius:999px;font-size:calc(var(--u)*13.5);padding:calc(var(--u)*11) 0}
+.tbtn.ln{background:#fff;color:#1d2a4a;border:calc(var(--u)*1.5) solid #1d2a4a}
+.foot{position:absolute;left:calc(var(--u)*14);right:calc(var(--u)*14);bottom:calc(var(--u)*18);z-index:8}
+.foot small{display:block;text-align:center;color:#7a6f5c;font-size:calc(var(--u)*10.5);font-weight:700;margin-top:calc(var(--u)*6)}
+.mt{color:#7a6f5c;font-size:calc(var(--u)*11)}
+.lit{box-shadow:0 0 0 calc(var(--u)*3) #2563eb inset;border-radius:calc(var(--u)*10);animation:lit 2.4s infinite}
+@keyframes lit{50%{box-shadow:0 0 0 calc(var(--u)*3) #93b4f8 inset}}
+.tip{position:absolute;z-index:6;background:#2563eb;color:#fff;font-weight:800;font-size:calc(var(--u)*11.5);border-radius:calc(var(--u)*10);padding:calc(var(--u)*6) calc(var(--u)*10);white-space:nowrap;box-shadow:0 calc(var(--u)*3) calc(var(--u)*8) #0003}
+.tip::after{content:"";position:absolute;left:calc(var(--u)*22);top:calc(var(--u)*-6);border:calc(var(--u)*6) solid transparent;border-top:0;border-bottom-color:#2563eb}
+
+/* 1 見本入りで開く */
+.s1 .wel{padding:calc(var(--u)*12) calc(var(--u)*14);border:calc(var(--u)*2) solid #1d2a4a}
+.s1 .wel b{display:block;font-size:calc(var(--u)*14.5);font-weight:900}
+.s1 .wel p{font-size:calc(var(--u)*11.5);color:#4a4538;margin-top:calc(var(--u)*3)}
+.s1 .gl{position:relative}.s1 .tip{right:calc(var(--u)*12);top:calc(var(--u)*86);line-height:1.2;padding:calc(var(--u)*7) calc(var(--u)*10) calc(var(--u)*5)}
+
+/* 2 はじめての4つ */
+.s2 .ck{padding:calc(var(--u)*12) calc(var(--u)*14)}
+.s2 .ck .h{display:flex;justify-content:space-between;align-items:center}
+.s2 .ck .h b{font-size:calc(var(--u)*14.5);font-weight:900}
+.s2 .ck .h span{background:#efe9db;border-radius:999px;font-weight:800;font-size:calc(var(--u)*11);padding:calc(var(--u)*2) calc(var(--u)*9)}
+.s2 .pg{height:calc(var(--u)*7);background:#efe9db;border-radius:99px;overflow:hidden;margin:calc(var(--u)*8) 0 calc(var(--u)*4)}
+.s2 .pg i{display:block;height:100%;width:25%;background:#1d2a4a;border-radius:99px;animation:pg2 6s infinite}
+@keyframes pg2{0%,40%{width:25%}55%,100%{width:50%}}
+.s2 .it{display:flex;align-items:center;gap:calc(var(--u)*9);padding:calc(var(--u)*9) 0;border-top:1px solid #eee8dc}
+.s2 .it .c{flex:none;width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:50%;border:calc(var(--u)*2) dashed #b9ae96;display:grid;place-items:center;color:#fff;font-weight:900;font-size:calc(var(--u)*12)}
+.s2 .it.dn .c{background:#1c7c3a;border:0}
+.s2 .it.dn .t{color:#9a927f;text-decoration:line-through}
+.s2 .it.nx .c{animation:c2 6s infinite}
+@keyframes c2{0%,40%{background:#fff;border-style:dashed}55%,100%{background:#1c7c3a;border:0}}
+.s2 .it .t{flex:1;min-width:0;font-weight:800;font-size:calc(var(--u)*12.5);line-height:1.3}
+.s2 .it .t small{display:block;font-weight:600;color:#7a6f5c;font-size:calc(var(--u)*10)}
+.s2 .it .go{flex:none;font-weight:900;font-size:calc(var(--u)*11);border-radius:999px;padding:calc(var(--u)*5) calc(var(--u)*10);background:#1d2a4a;color:#fff}
+.s2 .it .hw{flex:none;font-weight:800;font-size:calc(var(--u)*10.5);color:#2563eb;text-decoration:underline}
+
+/* 3 一覧の中のはじめての1件 */
+.s3 .r.first{background:#fffbe0}
+.s3 .memo{padding:calc(var(--u)*4) calc(var(--u)*12) calc(var(--u)*12) calc(var(--u)*66);font-size:calc(var(--u)*11.5);background:#fffbe0;border-radius:0 0 calc(var(--u)*16) calc(var(--u)*16)}
+.s3 .memo div{display:flex;gap:calc(var(--u)*7);padding:calc(var(--u)*4) 0;align-items:flex-start;font-weight:700;line-height:1.35}
+.s3 .memo i{flex:none;font-style:normal;width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:50%;background:#1d2a4a;color:#fff;font-size:calc(var(--u)*10);font-weight:900;display:grid;place-items:center;margin-top:calc(var(--u)*1)}
+.s3 .memo div.dn i{background:#1c7c3a}
+.s3 .memo div.dn span{color:#9a927f;text-decoration:line-through}
+.s3 .x{flex:none;width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:calc(var(--u)*8);border:1px solid #e3ddd0;display:grid;place-items:center;font-size:calc(var(--u)*14);color:#7a6f5c;background:#fff}
+.s3 .paste{margin-top:calc(var(--u)*10);padding:calc(var(--u)*11) calc(var(--u)*12)}
+.s3 .paste .ta{border:1px dashed #c9bfa8;border-radius:calc(var(--u)*10);padding:calc(var(--u)*9);color:#9a927f;font-size:calc(var(--u)*11);margin:calc(var(--u)*6) 0 calc(var(--u)*8);height:calc(var(--u)*54)}
+
+/* 4 ガイドを横に開く */
+.s4 .dim{position:absolute;inset:0;background:#1d2a4a66;z-index:10}
+.s4 .sheet{position:absolute;left:0;right:0;bottom:0;height:62%;background:#fff;border-radius:calc(var(--u)*22) calc(var(--u)*22) 0 0;z-index:11;padding:calc(var(--u)*10) calc(var(--u)*16) calc(var(--u)*16);animation:sh4 6s infinite}
+@keyframes sh4{0%,15%{transform:translateY(100%)}28%,100%{transform:none}}
+.s4 .grab{width:calc(var(--u)*40);height:calc(var(--u)*5);background:#d6cfbf;border-radius:99px;margin:0 auto calc(var(--u)*10)}
+.s4 .sh{display:flex;justify-content:space-between;align-items:center}
+.s4 .sh b{font-size:calc(var(--u)*15);font-weight:900}
+.s4 .sh span{font-weight:800;font-size:calc(var(--u)*11);color:#7a6f5c}
+.s4 .dots{display:flex;gap:calc(var(--u)*4);margin:calc(var(--u)*8) 0}
+.s4 .dots i{flex:1;height:calc(var(--u)*4);border-radius:99px;background:#efe9db}
+.s4 .dots i.on{background:#1d2a4a}
+.s4 .shot{background:#f7f5ef;border:1px solid #e3ddd0;border-radius:calc(var(--u)*12);padding:calc(var(--u)*10);position:relative}
+.s4 .shot .mini{display:flex;gap:calc(var(--u)*6)}
+.s4 .shot .mini span{flex:1;border:1px solid #1d2a4a;border-radius:calc(var(--u)*8);font-weight:800;font-size:calc(var(--u)*10.5);padding:calc(var(--u)*7) calc(var(--u)*4);text-align:center;background:#fff}
+.s4 .shot .mini span.rb{outline:calc(var(--u)*3) solid #e60012;outline-offset:calc(var(--u)*2)}
+.s4 .shot{padding-top:calc(var(--u)*36)}.s4 .shot .here{position:absolute;left:calc(var(--u)*12);top:calc(var(--u)*7);background:#e60012;color:#fff;font-weight:900;font-size:calc(var(--u)*11);line-height:1;border-radius:calc(var(--u)*5);padding:calc(var(--u)*5.6) calc(var(--u)*7) calc(var(--u)*2.4)}
+.s4 .stp{font-size:calc(var(--u)*12.5);font-weight:700;margin:calc(var(--u)*10) 0;line-height:1.5}
+.s4 .stp b{background:linear-gradient(transparent 60%,#ffe45c 60%)}
+.s4 .nv{display:flex;gap:calc(var(--u)*8)}
+.s4 .nv span{flex:1}
+.s4 .auto{display:block;text-align:center;color:#1c7c3a;font-weight:800;font-size:calc(var(--u)*10.5);margin-top:calc(var(--u)*8)}
+
+/* 5 本番の予約から */
+.s5 .st{padding:calc(var(--u)*12) calc(var(--u)*14);margin-top:calc(var(--u)*10)}
+.s5 .st .n{font-weight:900;font-size:calc(var(--u)*11.5);color:#7a6f5c;letter-spacing:.06em}
+.s5 .st b{display:block;font-size:calc(var(--u)*14);font-weight:900;margin:calc(var(--u)*2) 0 calc(var(--u)*5)}
+.s5 .st p{font-size:calc(var(--u)*11.5);color:#4a4538;line-height:1.45}
+.s5 .st .path{display:flex;flex-wrap:wrap;gap:calc(var(--u)*4);margin-top:calc(var(--u)*7)}
+.s5 .st .path span{background:#fde8ec;color:#c8102e;font-weight:800;font-size:calc(var(--u)*10.5);border-radius:999px;padding:calc(var(--u)*2) calc(var(--u)*8)}
+.s5 .st .path em{font-style:normal;color:#b9ae96;font-weight:900}
+.s5 .st.on{border:calc(var(--u)*2) solid #1d2a4a}
+.s5 .st .tbtn{margin-top:calc(var(--u)*9)}
+.s5 .skip{display:block;text-align:center;color:#2563eb;font-weight:800;font-size:calc(var(--u)*11.5);text-decoration:underline;margin-top:calc(var(--u)*12)}
+.s5 .pf{display:flex;justify-content:space-between;font-weight:800;font-size:calc(var(--u)*11);color:#7a6f5c;margin-top:calc(var(--u)*2)}
+.s3 .paste .pt{font-size:calc(var(--u)*13);font-weight:900}
+.s3 .paste .sm{display:block;text-align:center;margin-top:calc(var(--u)*6)}
+.final a{color:#ffe45c}
+.s1 .gd{padding:calc(var(--u)*10) calc(var(--u)*14);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*8);font-size:calc(var(--u)*11.5)}
+.s1 .gd b{font-weight:900;color:#7a6f5c;font-size:calc(var(--u)*11)}
+.s1 .gd span{font-weight:800;color:#2563eb}
+@media (prefers-reduced-motion:reduce){.scr *{animation:none!important}}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:22px 14px calc(132px + env(safe-area-inset-bottom))}
+ .kicker{scroll-margin-top:22px}
+ h1{font-size:clamp(21px,6.6vw,30px)}
+ h2{font-size:21px}
+ .tblwrap{display:none}
+ .scorebars{display:grid;gap:8px;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:14px}
+ .sb{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:#0b2a7a}
+ .sb .tr{height:13px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .sb .tr i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .sb .v{font:900 14px ui-monospace,monospace;text-align:right}
+ .plan{padding:18px 14px}
+ .plan .num{font-size:46px}
+ .plan h3{font-size:21px}
+ .plan .tag{font-size:14px}
+ .grid{grid-template-columns:1fr}
+ .mock{grid-template-columns:minmax(0,1fr);padding:14px 10px;gap:14px}
+ .nowgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 8px}
+ .nowgrid .phone{border-radius:18px;padding:4px}
+ .nowgrid .scr{border-radius:14px}
+ .nowgrid figcaption{font-size:11px}
+ .rail{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .rail button{flex:1;min-width:0;background:#fff;border:2px solid #dbe6ff;border-radius:12px;padding:4px 2px 5px;font:800 10.5px inherit;color:#12275e;cursor:pointer}
+ .rail button.on{border-color:#2563eb;background:#eaf0ff;box-shadow:0 0 0 2px #ffe45c inset}
+ .rail img{width:100%;height:42px;object-fit:cover;object-position:50% 12%;border-radius:8px;display:block;margin-bottom:3px;background:#eaf0ff}
+ .rail span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ main{padding-left:10px;padding-right:10px}
+ .plan{padding:16px 10px}
+ .plan .num{font-size:40px}
+ .plan .hd{gap:12px}
+ .plan h3{font-size:19px}
+ .sb{grid-template-columns:104px 1fr 28px}
+ .rail button{font-size:9.5px}
+}
+</style></head><body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 見本入りで開く</a><a href="#p2">2 はじめての4つ</a><a href="#p3">3 一覧に最初の1件</a><a href="#p4">4 ガイドを横に開く</a><a href="#p5">5 本番の予約から</a>
+<a href="#final">推し案</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/dandori-share/app.html">今のお試し版 ↗</a>
+<a href="https://yukitchy.github.io/booking-trends-board/dandori-guide/">今の使い方ガイド ↗</a>
+</aside>
+<main><div class="col">
+<h1>だんどりー<span class="hl">使い始めの流れ</span>5案</h1>
+<p class="lead">お試し版と使い方ガイドを、初めて触る人（ゲスト）に渡したとき、<b>途中で止まらず、待たされずに自分の予約1件目まで進める流れ</b>を5つ考えた。今のガイドは8ステップで、練習の一覧が見えるまで4タップ、自分の予約を1件入れるまで合わせて9タップかかる。どの案も、この<b>「最初のわかった」までの距離</b>を縮めることを狙っている。</p>
+<div class="alert"><b>前提。</b>お試し版・使い方ガイドの本番は変えていない。モックの名前・日付はすべて見本（架空）。流れの組み立ては Inspicado で実在アプリのオンボーディングを見て決めた（参考元は各案にリンク。Inspicado は規約で画面画像を転載できないので、言葉とリンクだけ）。タップ数は、渡したリンクを開いたところから数えている。データは今と同じく相手の端末の中だけに置く。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">速さ＝開いてから「こういう道具か」とわかるまでの近さ。本番へ＝練習で終わらず自分の予約を入れるところまで行けるか。作りやすさ＝今のお試し版・ガイドからの手間の軽さ。</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:19%"><col style="width:33%"><col style="width:12%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"></colgroup>
+<tr><th>案</th><th>どう始まるか（参考アプリ）</th><th>一覧まで／自分の1件目まで</th><th>速さ</th><th>本番へ</th><th>作りやすさ</th><th>総合</th></tr>
+<tr><td>今のガイドどおり</td><td>ガイドを横に開き、お試し用→サンプルで試す→iCal サンプル→一覧へ入れる、の順に進める</td><td>4／9 タップ</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>1 見本入りで開く<span class=rec>推し</span></td><td>渡すリンクを開いた瞬間、見本の予約が入った一覧と「ここを押してみて」の吹き出し。下に「自分の予約を入れる」ボタン1つ（Zeplin の見本プロジェクト）</td><td><b>0／4</b> タップ</td><td>95</td><td>82</td><td>80</td><td><b>86</b></td></tr>
+<tr><td>2 はじめての4つ</td><td>画面の一番上に「はじめての4つ 1/4」のリスト。見本を見る→自分用に切り替え→予約メールを1通貼る→バックアップ。各項目に「やる」と「やり方」（Klaviyo の Getting started）</td><td>2／6 タップ</td><td>78</td><td>90</td><td>68</td><td><b>79</b></td></tr>
+<tr><td>3 一覧に最初の1件</td><td>自分用の一覧に、手順を書いた「はじめてのゲスト（見本）」が1件だけ入っている。読んで貼って、×で消したら卒業（Things 3 の Meet Things）</td><td>0／4 タップ</td><td>90</td><td>72</td><td>88</td><td><b>83</b></td></tr>
+<tr><td>4 ガイドを横に開く</td><td>右上の「？」で、ガイドの写真付き手順がアプリの中に下から出る。今いる画面の手順を先に見せる（Asana の Help &amp; getting started）</td><td>5／10 タップ</td><td>58</td><td>70</td><td>78</td><td><b>69</b></td></tr>
+<tr><td>5 本番の予約から</td><td>練習を飛ばし、Airbnb のカレンダー書き出し（.ics）を入れるところから始める。2ステップの案内付き（Airbnb の Connect a calendar）</td><td>6／6 タップ＋Airbnb側</td><td>50</td><td>86</td><td>52</td><td><b>63</b></td></tr>
+</table></div>
+<div class="scorebars" aria-label="総合スコア">
+<div class="sb"><span>1 見本入りで開く</span><span class="tr"><i style="width:86%"></i></span><span class="v">86</span></div><div class="sb"><span>3 一覧に最初の1件</span><span class="tr"><i style="width:83%"></i></span><span class="v">83</span></div><div class="sb"><span>2 はじめての4つ</span><span class="tr"><i style="width:79%"></i></span><span class="v">79</span></div><div class="sb"><span>4 ガイドを横に</span><span class="tr"><i style="width:69%"></i></span><span class="v">69</span></div><div class="sb"><span>5 本番の予約から</span><span class="tr"><i style="width:63%"></i></span><span class="v">63</span></div>
+</div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div class="tx"><h3>見本入りで開く<span class="rec">推し</span></h3><p class="tag">開いた瞬間に見本の一覧。押すのは「自分の予約を入れる」1つだけ</p></div></div>
+<div class="motif"><b>参考にした流れ：</b>Zeplin の <a href="https://inspicado.com/journey/0ce460f0-7a8b-4bbe-bb14-c7449016350e/d35d4f3c-9e35-431a-9d0d-54431fa5aad3" target="_blank" rel="noopener">Browsing sample project</a>。初回から見本のプロジェクトが開いていて、上に「これは見本です」の説明、1枚だけ光らせて「ここを押してみて」の吹き出しを出す。設定より先に、出来上がった姿を見せる型。</div>
+<div class="mock">
+<div class="phone"><div class="scr s1">
+<div class="th"><b>だんどりー</b><small>お試し</small><span class="gap"></span><span class="hp">?</span></div>
+<div class="tb">
+<div class="ws"><span class="on">お試し用</span><span>自分用</span></div>
+<div class="tc wel"><b>見本の予約を5件入れておきました</b><p>名前は全部架空です。1件押すと、メモ・人数・経路が見られます。</p></div>
+<div class="tc gl"><div class="mh">2026年12月 · 5件</div>
+<div class="tip">ここを押してみて</div>
+<div class="r lit"><div class="dt">12/18<small>金 10:00</small></div><div class="tx"><b>Sample Emma</b><span class="chip">Airbnb</span><span class="chip n">2名</span><span class="chip s">見本</span></div></div>
+<div class="r"><div class="dt">12/20<small>日 10:00</small></div><div class="tx"><b>見本 Liam</b><span class="chip">Airbnb</span><span class="chip n">2名</span><span class="chip s">見本</span></div></div>
+<div class="r"><div class="dt">12/24<small>木 13:30</small></div><div class="tx"><b>見本 佐藤</b><span class="chip k">自社</span><span class="chip n">3名</span><span class="chip s">見本</span></div></div>
+<div class="r"><div class="dt">12/25<small>金</small></div><div class="tx"><b>（名前未取得）</b><span class="chip">Airbnb</span><span class="chip s">見本</span></div></div>
+</div>
+<div class="tc gd"><b>困ったときは</b><span>使い方ガイド（本番編・3ステップ）›</span></div>
+</div>
+<div class="foot"><span class="tbtn">自分の予約を入れる →</span><small>予約メールを貼るだけ · 見本とは混ざりません</small></div>
+</div></div>
+<div class="flow"><span class="lbl">流れ（渡したリンクを開いてから）</span>
+<div><i>1</i><span>渡すリンクに「見本入り」の印を付けておく。開くと「お試し用」に切り替わった状態で、見本の予約5件がもう一覧に並んでいる（0タップ）</span></div><div><i>2</i><span>上に「見本を5件入れておきました」の1枚と、1行目を光らせた「ここを押してみて」。押すと中身が開き、何の道具かがわかる</span></div><div><i>3</i><span>下に固定の「自分の予約を入れる →」1つだけ。押すと自分用に切り替わって、予約メールの貼り付け欄が開く</span></div><div><i>4</i><span>貼る→読み取って確認へ→ゲスト一覧へ入れる、で自分の1件目（ここまで4タップ）。使い方ガイドは手順06〜08の「本番編」だけを、つまずいた時の予備として下にリンク</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>練習の4タップがまるごと消え、開いた瞬間に「こういう一覧ができる道具」と伝わる</li><li>押すボタンが1つしかないので、渡された人が迷わない。説明を待たせない</li><li>今ある「サンプルで試す」の中身をそのまま使えるので、作り足すのは入口だけ</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>お試し版はまだリンクの印（?try=1 など）を読んでいない。開いた時に見本を入れる処理を足す必要がある</li><li>2回目に開いた時は見本を入れ直さない（自分用が空でなければ、自分用で開く）</li><li>バックアップの大事さが伝わりにくい。1件入れた後に「保存しておく」を1回だけ出したい</li></ul></div>
+</div>
+<div class="meter">速さ<div class="bar"><i style="width:95%"></i></div>本番へ<div class="bar"><i style="width:82%"></i></div>作りやすさ<div class="bar"><i style="width:80%"></i></div></div>
+<button class="pick" data-pick="だんどりーの使い始めの流れは 1 見本入りで開く で進めて">1 これにする</button>
+</section>
+
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div class="tx"><h3>はじめての4つ</h3><p class="tag">やることを4つに絞ったリストを一番上に。終わると勝手にチェックが付く</p></div></div>
+<div class="motif"><b>参考にした流れ：</b>Klaviyo の <a href="https://inspicado.com/journey/c175ec2c-324d-4c32-8579-6735c8b85882/2f2f393a-73af-4efd-aa61-5683ed9d16bc" target="_blank" rel="noopener">Completing getting started checklists</a>。「0 / 4 guides completed」と進み具合を出し、項目ごとに「Manage」「Review」のボタンで該当の画面へ飛ばす。終わった項目は緑のチェックになる。</div>
+<div class="mock">
+<div class="phone"><div class="scr s2">
+<div class="th"><b>だんどりー</b><small>お試し</small><span class="gap"></span><span class="hp">?</span></div>
+<div class="tb">
+<div class="ws"><span class="on">お試し用</span><span>自分用</span></div>
+<div class="tc ck"><div class="h"><b>はじめての4つ</b><span>1 / 4</span></div>
+<div class="pg"><i></i></div>
+<div class="it dn"><span class="c">✓</span><span class="t">見本の一覧を見る<small>見本の予約3件を入れた</small></span></div>
+<div class="it nx"><span class="c"></span><span class="t">自分用に切り替える<small>見本と混ざらない自分の箱</small></span><span class="go">やる</span></div>
+<div class="it"><span class="c"></span><span class="t">予約メールを1通貼る<small>名前・日付・人数を読み取る</small></span><span class="hw">やり方</span></div>
+<div class="it"><span class="c"></span><span class="t">バックアップを保存<small>消えても別の端末で戻せる</small></span><span class="hw">やり方</span></div>
+</div>
+<div class="tc gl"><div class="mh">ゲスト一覧 · 3件</div>
+<div class="r"><div class="dt">12/18<small>金 10:00</small></div><div class="tx"><b>Sample Emma</b><span class="chip">Airbnb</span><span class="chip s">見本</span></div></div>
+<div class="r"><div class="dt">12/22<small>火 14:00</small></div><div class="tx"><b>Sample Noah</b><span class="chip">Airbnb</span><span class="chip s">見本</span></div></div>
+</div>
+</div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>開くと一番上に「はじめての4つ」。1つ目の「見本の一覧を見る」は「やる」1回で見本が入り、一覧へ入れると自動でチェック（2タップ）</span></div><div><i>2</i><span>2つ目「自分用に切り替える」、3つ目「予約メールを1通貼る」も「やる」で該当の画面へ直行。読み取って一覧へ入れたら自動でチェック</span></div><div><i>3</i><span>各項目の「やり方」は、使い方ガイドの該当手順（#s6 など）を開く。ガイドは8ステップ全部ではなく、詰まった所だけ読む使い方になる</span></div><div><i>4</i><span>4つ目のバックアップまで終わると「準備完了」でリストが畳まれ、以後は出ない</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>「自分の予約を入れる」「バックアップ」まで、本番に要ることを全部通らせられる（5案で一番、本番に乗る）</li><li>どこまで済んだかが一目でわかるので、途中で閉じても次に続きから進める</li><li>ガイドの手順と1対1でつながり、ガイドを読む量が減る</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>最初に「4つもあるのか」と見える。1つ目が終わった状態で見せるなど、重さを消す工夫が要る</li><li>自動チェック（見本を入れた・自分用に1件入った・保存した）の判定を足すので、5案では作るのがやや重い</li><li>見本の一覧が見えるまでは1案・3案より2タップ遠い</li></ul></div>
+</div>
+<div class="meter">速さ<div class="bar"><i style="width:78%"></i></div>本番へ<div class="bar"><i style="width:90%"></i></div>作りやすさ<div class="bar"><i style="width:68%"></i></div></div>
+<button class="pick" data-pick="だんどりーの使い始めの流れは 2 はじめての4つ で進めて">2 これにする</button>
+</section>
+
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div class="tx"><h3>一覧に最初の1件</h3><p class="tag">自分用の一覧に、手順を書いた見本のゲストが1件だけ。×で消したら卒業</p></div></div>
+<div class="motif"><b>参考にした流れ：</b>Things 3 の <a href="https://inspicado.com/journey/14d4b9f3-ea09-4247-9091-19c5209dedff/37eb30d1-caa8-4795-ae8b-0ea1a7e790eb" target="_blank" rel="noopener">Onboarding checklist</a>。最初のホームに「Meet Things for iPhone」というやること1件だけが入っていて、開くと中身が使い方の手順になっている。使い方を、アプリのいつもの部品の中で教える型。</div>
+<div class="mock">
+<div class="phone"><div class="scr s3">
+<div class="th"><b>だんどりー</b><small>お試し</small><span class="gap"></span><span class="hp">?</span></div>
+<div class="tb">
+<div class="ws"><span>お試し用</span><span class="on">自分用</span></div>
+<div class="tc gl"><div class="mh">ゲスト一覧 · 1件</div>
+<div class="r first"><div class="dt">今日<small>見本</small></div><div class="tx"><b>はじめてのゲスト</b><span class="chip y">ここから</span><span class="chip s">見本</span></div><span class="x">×</span></div>
+<div class="memo">
+<div class="dn"><i>✓</i><span>この行を開く（今ここ）</span></div>
+<div><i>2</i><span>下の欄に、予約確認メールの本文をそのまま貼る</span></div>
+<div><i>3</i><span>「読み取って確認へ」→ 名前と日付を見て「一覧へ入れる」</span></div>
+<div><i>4</i><span>自分のゲストが並んだら、この行を×で消す</span></div>
+</div>
+</div>
+<div class="tc paste"><b class="pt">予約メールを貼る</b>
+<div class="ta">予約確認メールの本文をここに…</div>
+<span class="tbtn">読み取って確認へ</span>
+<span class="mt sm">試すだけなら「サンプル文を入れる」</span>
+</div>
+</div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>初めて開くと「自分用」で開き、一覧には「はじめてのゲスト（見本）」が1件だけ。一覧の見た目は最初からわかる（0タップ）</span></div><div><i>2</i><span>その行のメモ欄が手順そのもの。①開く ②貼る ③確認して入れる ④この行を消す</span></div><div><i>3</i><span>すぐ下に貼り付け欄があるので、画面を移らずに自分の1件目が入る（4タップ）</span></div><div><i>4</i><span>×で消すと「これで準備完了。バックアップを保存しておく？」を1回だけ出す。お試し用の見本5件は、見たい人だけ切り替えて見る</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>新しい部品が要らない。今の一覧の行とメモ欄で教えるので、5案で一番作りやすい</li><li>最初から「自分用」で始まるので、練習と本番の切り替えで迷わない</li><li>見本が1件だけなので、本物の予約と見間違えにくい</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>見本が1件だけなので、予約が並んだ時の便利さ（経路・人数・クーポンの見え方）は伝わりにくい</li><li>×で消さずに放っておく人がいる。自分の予約が1件入ったら自動で薄くする等が要る</li><li>読まずに飛ばす人には手順のメモが届かない</li></ul></div>
+</div>
+<div class="meter">速さ<div class="bar"><i style="width:90%"></i></div>本番へ<div class="bar"><i style="width:72%"></i></div>作りやすさ<div class="bar"><i style="width:88%"></i></div></div>
+<button class="pick" data-pick="だんどりーの使い始めの流れは 3 一覧に最初の1件 で進めて">3 これにする</button>
+</section>
+
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div class="tx"><h3>ガイドを横に開く</h3><p class="tag">使い方ガイドを別のページにせず、アプリの中に下から出す</p></div></div>
+<div class="motif"><b>参考にした流れ：</b>Asana の <a href="https://inspicado.com/journey/4929603c-1df2-4116-b465-7a27da4d4265/8d92202a-865e-41f7-8ce1-81bbe81465a9" target="_blank" rel="noopener">Help &amp; getting started</a>。画面右上の「？」から、作業中の画面の上にヘルプの窓（動画・よく見られる項目）を重ねて出す。今の画面を離れずに教える型。</div>
+<div class="mock">
+<div class="phone"><div class="scr s4">
+<div class="th"><b>だんどりー</b><small>お試し</small><span class="gap"></span><span class="hp">?</span></div>
+<div class="tb">
+<div class="ws"><span class="on">お試し用</span><span>自分用</span></div>
+<div class="tc gl"><div class="mh">入れ方を選ぶ</div>
+<div class="r"><div class="tx"><b>サンプルで試す</b><span class="mt">架空の予約をワンタップで</span></div></div>
+<div class="r"><div class="tx"><b>予約メール貼り付け</b><span class="mt">本文を貼るだけ</span></div></div>
+</div>
+</div>
+<div class="dim"></div>
+<div class="sheet">
+<div class="grab"></div>
+<div class="sh"><b>使い方</b><span>手順 3 / 8</span></div>
+<div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="shot"><span class="here">ここ</span><div class="mini"><span class="rb">Airbnb 風 iCal サンプル</span><span>CSV サンプル</span></div></div>
+<p class="stp">下に出てきたボタンの左側、<b>Airbnb 風 iCal サンプル</b>を押します。架空の予約が3件読み込まれます。</p>
+<div class="nv"><span class="tbtn ln">前へ</span><span class="tbtn">次へ</span></div>
+<span class="auto">押したら自動で次の手順へ進みます</span>
+</div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>右上の「？」（または初回だけ自動）で、使い方ガイドの8ステップがアプリの中に下から出る。PC は右側のパネル</span></div><div><i>2</i><span>今いる画面に合わせた手順から始める（入れ方を選ぶ画面なら手順02〜03）。写真と赤枠「ここ」は今のガイドのものをそのまま使う</span></div><div><i>3</i><span>書いてあるボタンを押すと、シートが自動で次の手順へ。2つのページを行き来しない</span></div><div><i>4</i><span>手順は今のガイドと同じなので、一覧まで5タップ・自分の1件目まで10タップ（「？」を押す1回が増える）</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>今の使い方ガイド（写真・赤枠）をそのまま使い回せる</li><li>スマホでガイドとアプリを行き来する手間（タブの切り替え）がなくなる</li><li>使い始めた後も、困った時に「？」で同じ所に戻れる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>手順の数は8のまま。「読んでから押す」が続くので、最初のわかったまでは遠いまま</li><li>スマホではシートが画面の半分以上をふさぐ</li><li>アプリの画面が変わるたびに、ガイドの写真も撮り直しになる</li></ul></div>
+</div>
+<div class="meter">速さ<div class="bar"><i style="width:58%"></i></div>本番へ<div class="bar"><i style="width:70%"></i></div>作りやすさ<div class="bar"><i style="width:78%"></i></div></div>
+<button class="pick" data-pick="だんどりーの使い始めの流れは 4 ガイドを横に開く で進めて">4 これにする</button>
+</section>
+
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div class="tx"><h3>本番の予約から</h3><p class="tag">練習を飛ばし、Airbnb のカレンダーを入れるところから始める</p></div></div>
+<div class="motif"><b>参考にした流れ：</b>Airbnb の <a href="https://inspicado.com/journey/4ae8db3a-677a-40c0-bc7b-c5617045ab76/d8061830-782b-46ee-bc6e-9f1ea413249b" target="_blank" rel="noopener">Connect a calendar</a>。「Step 1 このリンクをコピー」「Step 2 相手のサイトの .ics リンクを貼る」の2段だけで、カレンダーをつなぐ。手順を番号付きの2枚に割る型。</div>
+<div class="mock">
+<div class="phone"><div class="scr s5">
+<div class="th"><b>だんどりー</b><small>お試し</small><span class="gap"></span><span class="hp">?</span></div>
+<div class="tb">
+<div class="ws"><span>お試し用</span><span class="on">自分用</span></div>
+<div class="pf"><span>Airbnb の予約を入れる</span><span>1 / 2</span></div>
+<div class="tc st on"><span class="n">STEP 1</span><b>Airbnb でカレンダーを書き出す</b><p>Airbnb のホスト画面で、次の順に押して .ics ファイルを保存します。</p>
+<div class="path"><span>カレンダー</span><em>›</em><span>空室状況</span><em>›</em><span>カレンダーを同期</span><em>›</em><span>書き出す</span></div>
+<span class="tbtn ln">Airbnb を開く ↗</span></div>
+<div class="tc st"><span class="n">STEP 2</span><b>保存したファイルを選ぶ</b><p>予約の日付と人数が読み込まれます。名前はあとで予約メールから補えます。</p>
+<span class="tbtn">.ics ファイルを選ぶ</span></div>
+<span class="skip">まず見本で試す</span>
+</div>
+</div></div>
+<div class="flow"><span class="lbl">流れ</span>
+<div><i>1</i><span>開くと「自分用」で、使っている販路を聞く（Airbnb／Viator／GYG／メールだけ）。Airbnb なら2ステップの案内へ</span></div><div><i>2</i><span>STEP 1：Airbnb 側で押す順を道順のように表示。「Airbnb を開く」で別タブへ</span></div><div><i>3</i><span>STEP 2：保存した .ics を選ぶ→確認→一覧へ入れる。先の予約がまとめて並ぶ（だんどりー内6タップ＋Airbnb 側の操作）</span></div><div><i>4</i><span>名前が空の予約には「予約メールを貼ると名前が入ります」を出す。練習したい人は下の「まず見本で試す」へ</span></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>最初から自分の予約がまとめて並ぶので、入れ終わった時の「使える」感は一番大きい</li><li>予約が多いホストほど、1件ずつ貼るより早い</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>お試し版はブラウザだけで動くので、Airbnb のカレンダーのリンクを直接は読めない（.ics を一度保存して選ぶ形になり、手数が増える）</li><li>Airbnb の書き出しには名前が入らない。結局メール貼り付けが要る</li><li>Airbnb 側の画面で迷うと、だんどりーの外で止まってしまう。販路ごとに案内を作るので一番重い。Airbnb 側の押す順は作る前に実画面で確かめる</li></ul></div>
+</div>
+<div class="meter">速さ<div class="bar"><i style="width:50%"></i></div>本番へ<div class="bar"><i style="width:86%"></i></div>作りやすさ<div class="bar"><i style="width:52%"></i></div></div>
+<button class="pick" data-pick="だんどりーの使い始めの流れは 5 本番の予約から で進めて">5 これにする</button>
+</section>
+
+<div class="final" id="final">
+<h2>推し案は1「見本入りで開く」。仕上げに3の「消したら卒業」を足す</h2>
+<p>推し案は1「見本入りで開く」。今のガイドで一番時間がかかっているのは、練習の一覧を出すまでの4タップ（お試し用→サンプルで試す→iCal サンプル→一覧へ入れる）。これを渡すリンク側で済ませておけば、開いた瞬間に一覧が見え、押すのは「自分の予約を入れる」1つだけになる。自分の1件目まで9タップ→4タップ。今ある見本データと貼り付け画面をそのまま使えるので、作り足すのは入口の処理だけ。</p>
+<p>3「一覧に最初の1件」はほぼ同じ速さで一番作りやすいが、予約が並んだ姿が見えないぶん「便利そう」が伝わりにくい。1で入口を作り、自分の1件目が入ったら3の「これで準備完了・バックアップを保存しておく？」を1回だけ出す、の合わせ技がおすすめ。使い方ガイドは手順06〜08の「本番編」を予備として残す。番号を選んでコピーして、チャットに貼ってやぁん。</p>
+</div>
+<footer>だんどりー 使い始めの流れ5案 ／ 2026-12-15 ／ モックの名前・日付はすべて見本。流れの参考は Inspicado のオンボーディング記録（Zeplin・Klaviyo・Things 3・Asana・Airbnb。画面画像は規約により転載していない）。お試し版・使い方ガイドの本番は未変更</footer>
+</div></main></div>
+
+<nav class="rail" aria-label="案へのジャンプ">
+<button type="button" data-plan="p1" class="on"><img src="img/thumb-1.jpg" alt=""><span>1見本入り</span></button><button type="button" data-plan="p2"><img src="img/thumb-2.jpg" alt=""><span>2はじめての4つ</span></button><button type="button" data-plan="p3"><img src="img/thumb-3.jpg" alt=""><span>3最初の1件</span></button><button type="button" data-plan="p4"><img src="img/thumb-4.jpg" alt=""><span>4ガイドを横に</span></button><button type="button" data-plan="p5"><img src="img/thumb-5.jpg" alt=""><span>5本番から</span></button>
+</nav>
+<script>
+function jumpPlan(id){
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===id));
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>jumpPlan(b.dataset.plan)));
+const planObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.plan===e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.plan').forEach(p=>planObserver.observe(p));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.pick;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした。チャットに貼ってやぁん';}
+  catch(e){b.textContent=t;}
+  b.classList.add('done');
+}));
+</script></body></html>
