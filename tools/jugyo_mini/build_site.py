@@ -146,9 +146,27 @@ def build(today=None):
     rd = real_data(today)
     (SITE / "real-data.js").write_text(
         "/* build_site.py が mini の実データから生成。mini 限定・GitHub に出さない */\n"
-        "window.JUGYO_MINI=true;\nwindow.JUGYO_REAL=" + json.dumps(rd, ensure_ascii=False) + ";\n", encoding="utf-8")
+        "window.JUGYO_MINI=true;\nwindow.JUGYO_REAL=" + json.dumps(rd, ensure_ascii=False) + ";\n"
+        "window.REVIEW_ARCHIVE=" + json.dumps(review_archive(), ensure_ascii=False) + ";\n", encoding="utf-8")
     write_notes_js()
     return len(rd["students"]), len(rd["events"])
+
+
+def review_archive():
+    """復習ノート本体（合言葉つき暗号化ページ notes/<token>/）の対応表。
+    正本は mini の ~/jugyo-log/data/review-archive.json
+    {"<カルテの名前>": {"token", "lessons", "latest", "latest_title"}}。
+    実名と token の対応は mini 限定で、GitHub には出さない。合言葉はここに入れない。"""
+    p = N.BASE / "data" / "review-archive.json"
+    if not p.exists():
+        return {}
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return {n: {"token": v["token"], "lessons": int(v.get("lessons", 0)),
+                "latest": v.get("latest", ""), "latest_title": v.get("latest_title", "")}
+            for n, v in d.items() if isinstance(v, dict) and v.get("token")}
 
 
 def write_notes_js():

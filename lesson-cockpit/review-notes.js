@@ -4,6 +4,7 @@
    index.html の本体には手を入れず、ここでタブ・画面・CSSを差し込む。 */
 (function(){
 const DATA=window.REVIEW_NOTES||{};
+const ARCH=window.REVIEW_ARCHIVE||{}; /* 復習ノート本体の対応表（mini実名版だけ。公開版は空） */
 /* mini（実名版）では server.py の API で発行・確認OKを本当に行う。公開の見本では従来どおり */
 const MINI=!!window.JUGYO_MINI;
 async function api(path,body){
@@ -88,6 +89,7 @@ const mdj=s=>(+s.slice(5,7))+"/"+(+s.slice(8,10));
 const names=()=>{
   const all=(typeof STUDENTS!=="undefined"?STUDENTS.map(s=>s.name):[]);
   Object.keys(DATA).forEach(n=>{if(!all.includes(n))all.push(n)});
+  Object.keys(ARCH).forEach(n=>{if(!all.includes(n))all.push(n)});
   return all;
 };
 /* 直近のレッスンがあるのにノートが無い＝作成待ち */
@@ -116,26 +118,27 @@ ${ended.length?`<h3 class="rv-h">レッスン終了（アーカイブだけ残�
   sec.querySelectorAll("[data-rv]").forEach(b=>b.addEventListener("click",()=>{cur=b.dataset.rv;render();window.scrollTo({top:0})}));
 }
 function cardHtml(n){
-  const s=stuOf(n),d=DATA[n],notes=d?d.notes:[],w=waiting(n),iss=issued()[n];
+  const s=stuOf(n),d=DATA[n],notes=d?d.notes:[],w=waiting(n),iss=issued()[n],ar=ARCH[n];
   return `<button type="button" class="rv-stu" data-rv="${esc(n)}">
-<span class="rv-top"><i class="dot rv" style="background:${s.color}"></i><b>${esc(n)}</b><span class="rv-n">${notes.length}枚</span></span>
+<span class="rv-top"><i class="dot rv" style="background:${s.color}"></i><b>${esc(n)}</b><span class="rv-n">${notes.length+(ar?ar.lessons:0)}枚</span></span>
 <span class="rv-goal">${esc([s.level,s.goal].filter(Boolean).join("・"))}</span>
-<span class="rv-last">${notes[0]?`<small>${mdj(notes[0].date)}</small>${esc(notes[0].title)}`:'<small>まだノートなし</small>'}</span>
-<span class="rv-tags">${s.until?'<span class="rv-tag end">終了</span>':w?`<span class="rv-tag wait">${mdj(w)} 作成待ち</span>`:notes.length?'<span class="rv-tag ok">最新まで作成済み</span>':""}${MINI&&drafts(n)?`<span class="rv-tag draft">確認待ち ${drafts(n)}枚</span>`:""}${iss?'<span class="rv-tag">リンク発行済み</span>':""}</span>
+<span class="rv-last">${ar&&ar.latest?`<small>${mdj(ar.latest)}</small>${esc(ar.latest_title||"復習ノート本体")}`:notes[0]?`<small>${mdj(notes[0].date)}</small>${esc(notes[0].title)}`:'<small>まだノートなし</small>'}</span>
+<span class="rv-tags">${s.until?'<span class="rv-tag end">終了</span>':w?`<span class="rv-tag wait">${mdj(w)} 作成待ち</span>`:notes.length?'<span class="rv-tag ok">最新まで作成済み</span>':""}${MINI&&drafts(n)?`<span class="rv-tag draft">確認待ち ${drafts(n)}枚</span>`:""}${ar?'<span class="rv-tag ok">ノート本体をここで読める</span>':""}${iss?'<span class="rv-tag">リンク発行済み</span>':""}</span>
 </button>`;
 }
 
 function renderArchive(n){
-  const s=stuOf(n),d=DATA[n],notes=d?d.notes:[],w=waiting(n),iss=issued()[n];
+  const s=stuOf(n),d=DATA[n],notes=d?d.notes:[],w=waiting(n),iss=issued()[n],ar=ARCH[n];
   const next=s.until?`レッスンは ${mdj(s.until)} で終了。アーカイブは生徒のリンクから見られるまま残す。`
     :w?`${mdj(w)} のレッスンのノートがまだ。Geminiメモが届いたら1枚足す。`
     :s.nextE?`次回 ${s.next} のレッスンのあと、ここに1枚追加される。`:"次のレッスンのあと、ここに1枚追加される。";
   sec.innerHTML=`
 <div class="rv-bar"><button type="button" class="rv-back" id="rvBack">‹ 生徒一覧</button>
 <button type="button" class="rv-issue${iss?" done":""}" id="rvIssue" ${d?"":"disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg><span class="rv-l">${iss?"生徒用リンク（発行済み）":"生徒用リンクを発行"}</span><span class="rv-s">${iss?"発行済み":"リンク発行"}</span></button></div>
-<div class="rv-who"><i class="dot rv" style="background:${s.color}"></i><div><b>${esc(n)}</b><span>${esc([s.level,s.goal].filter(Boolean).join("・"))}${notes.length?` ／ ${mdj(notes[notes.length-1].date)}〜`:""}</span></div><div class="rv-cnt"><b>${notes.length}</b><span>枚</span></div></div>
+<div class="rv-who"><i class="dot rv" style="background:${s.color}"></i><div><b>${esc(n)}</b><span>${esc([s.level,s.goal].filter(Boolean).join("・"))}${notes.length?` ／ ${mdj(notes[notes.length-1].date)}〜`:""}</span></div><div class="rv-cnt"><b>${notes.length+(ar?ar.lessons:0)}</b><span>枚</span></div></div>
 <div class="rv-next${w?" wait":""}">${esc(next)}</div>
-<div id="rvNotes"></div>`;
+<div id="rvArchive"></div><div id="rvNotes"></div>`;
+  if(window.RA)RA.mount(sec.querySelector("#rvArchive"),n);
   RN.mount(sec.querySelector("#rvNotes"),notes);
   if(MINI)decorate(n,notes);
   sec.querySelector("#rvBack").addEventListener("click",()=>{cur=null;render();window.scrollTo({top:0})});
