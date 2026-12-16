@@ -1,59 +1,57 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>仕分けナビ「困ったら報告」改善 5案</title>
-<meta name="description" content="仕分けナビに今ある「困ったら報告」を、明細を出さずにもう一段よくする改善5案の比較。">
+<title>仕分けナビ サポートに直接相談 5案</title>
+<meta name="description" content="仕分けナビの画面から、ゆりっぺがサポート（ユウキ・Muse）に直接相談して返事まで受け取る5案。明細は外に出さない。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="仕分けナビ「困ったら報告」改善 5案">
-<meta property="og:description" content="今ある報告モーダルの改善5案。推しはスクショを塗ってから出す＋5択チップ。">
-<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-report-5/og-20261216b.jpg">
+<meta property="og:title" content="仕分けナビ サポートに直接相談 5案">
+<meta property="og:description" content="今ある「困ったら報告」を土台に、相談→届く→返事が戻るまで。推しはLINE直行＋返事カード。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-report-5/og-20261216c.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-report-5/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='58' font-weight='900' fill='%23ffe45c' text-anchor='middle'>報</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='58' font-weight='900' fill='%23ffe45c' text-anchor='middle'>談</text></svg>">
 <style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65;overflow-wrap:anywhere}
-.wrap{display:flex;min-height:100dvh}
-aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65;overflow-wrap:anywhere}
+.wrap{display:flex;align-items:flex-start;min-height:100dvh}
+aside{width:230px;flex:none;align-self:stretch;background:#ffe45c;padding:22px 16px;display:flex;flex-direction:column;gap:10px}
 aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
 aside a:first-of-type{background:#2563eb;color:#fff}
-aside .sp{flex:1}
 .tabs{display:none}
 main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
 h1{font-size:clamp(28px,5.2vw,52px);line-height:1.15;font-weight:900;color:#0b2a7a;margin:0 0 14px}
 h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
 .lead{font-size:16px;max-width:780px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
 .alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
-.alert b{color:#0b2a7a}
-.alert .no{color:#b91c1c}
+.alert b{color:#0b2a7a}.alert .no{color:#b91c1c}
 h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
 h2 .bk{color:#d9a400}
 .sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
 .tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
-table{border-collapse:collapse;min-width:860px;width:100%;font-size:13.5px}
+table{border-collapse:collapse;min-width:900px;width:100%;font-size:13.5px}
 th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
 th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
 .rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:3px}
-.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.go{display:inline-block;background:#fde2e2;color:#b91c1c;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:3px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
 .head{display:flex;gap:18px;align-items:center}
 .head .num{font:900 64px/1 ui-monospace,monospace;color:#2563eb;flex:none}
 .head h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25}
 .head p{font-weight:700;color:#8a6d00;font-size:14px;line-height:1.5;margin-top:3px}
-.where{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.where span{background:#eef3ff;border:1.5px solid #c9d8fb;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
-.where span b{color:#2563eb}
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0}
+.route div{background:#eef3ff;border:1.5px solid #c9d8fb;border-radius:14px;padding:9px 12px;font-size:13px}
+.route div b{display:block;color:#2563eb;font-size:12px}
 .mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.phone{width:178px;flex:none;background:#12275e;border-radius:24px;padding:10px;color:#12275e}
-.scr{background:#fff;border-radius:16px;padding:12px 10px;min-height:250px;font-size:11px;position:relative;display:flex;flex-direction:column;gap:6px}
+.phone{width:178px;flex:none;background:#12275e;border-radius:24px;padding:10px}
+.scr{background:#fff;border-radius:16px;padding:12px 10px;min-height:250px;font-size:11px;display:flex;flex-direction:column;gap:6px}
 .scr .bar1{font-weight:900;font-size:12px;border-bottom:1px solid #e6edff;padding-bottom:5px}
 .scr .row{background:#f4f7ff;border-radius:8px;padding:5px 7px;display:flex;justify-content:space-between;gap:6px}
-.scr .mask{filter:blur(3px)}
-.scr .dot{letter-spacing:.05em;color:#5b6b93}
+.scr .blk{background:#12275e;color:#12275e;border-radius:3px}
 .scr .sheet{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:4px}
 .scr .chip{display:inline-block;background:#fff;border:1px solid #c9d8fb;border-radius:99px;padding:1px 7px;margin:1px 2px 1px 0;font-size:10px}
 .scr .chip.on{background:#2563eb;color:#fff;border-color:#2563eb}
-.scr .fab{position:absolute;right:8px;bottom:8px;background:#ffe45c;border:1.5px solid #d9a400;border-radius:99px;padding:3px 9px;font-weight:900;font-size:10.5px}
 .scr .btn{background:#2563eb;color:#fff;font-weight:800;border-radius:99px;padding:5px 8px;text-align:center}
+.scr .btn.g{background:#06c755}
 .scr .btn.y{background:#ffe45c;color:#12275e}
 .scr pre{font:10px/1.45 ui-monospace,monospace;white-space:pre-wrap;background:#f4f7ff;border-radius:8px;padding:6px}
 .flow{flex:1;min-width:230px;font-size:14px}
@@ -68,7 +66,6 @@ td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
 .meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
 .bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
-.note{font-size:13px;color:#5b6b93;margin-top:10px}
 .src{background:#fff;border:2px solid #dbe6ff;border-radius:18px;padding:18px 20px;font-size:14px}
 .src li{margin:6px 0}.src ul{padding-left:20px}
 .src a{color:#2563eb;font-weight:700}
@@ -79,201 +76,207 @@ td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
 .final .two b{color:#ffe45c}
 footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 footer a{color:#5b6b93}
-@media(max-width:820px){aside{display:none}main{padding-top:18px}.grid,.final .two{grid-template-columns:1fr}.phone{margin:0 auto}
+@media(max-width:820px){aside{display:none}main{padding-top:18px}.grid,.final .two{grid-template-columns:1fr}.route{grid-template-columns:1fr 1fr}.phone{margin:0 auto}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}.tabs a{background:#ffe45c;color:#12275e;text-decoration:none;font-weight:800;font-size:12.5px;border-radius:999px;padding:6px 11px}
 .head .num{font-size:46px}.head{gap:12px}}
 </style></head><body>
 <div class="wrap">
 <aside>
 <a href="#compare">まず比べる</a>
-<a href="#now">今の報告モーダル</a>
-<a href="#p1">1 スクショを塗る</a>
-<a href="#p2">2 5択チップ</a>
-<a href="#p3">3 合言葉と版</a>
-<a href="#p4">4 直前の3手</a>
-<a href="#p5">5 エラーで声かけ</a>
+<a href="#now">今あるもの</a>
+<a href="#p1">1 LINEで相談</a>
+<a href="#p2">2 相談コード</a>
+<a href="#p3">3 返事カード</a>
+<a href="#p4">4 相談箱</a>
+<a href="#p5">5 画面をいっしょに</a>
+<a href="#parts">前回の改善案</a>
 <a href="#src">調べた出典</a>
-<div class="sp"></div>
 <a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/start/">仕分けナビ ↗</a>
 </aside>
 <main>
-<nav class="tabs" aria-label="ページ内ジャンプ"><a href="#compare">比べる</a><a href="#now">今</a><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#src">出典</a></nav>
-<h1>今ある「困ったら報告」を、<span class="hl">明細を出さずに</span>もう一段よくする</h1>
-<p class="lead">仕分けナビ（<b>freee-shiwake/start/</b>）には、上部の<b>「困ったら報告」</b>ボタンと報告モーダルが<b>もう入っている</b>。だから新しいフォームは作らない。この5案は全部、<b>今のモーダルの改善</b>。通信なし・端末の中だけ、という線はそのまま守る。</p>
-<div class="alert"><b>結論から。</b>今のモーダルで一番大きい穴は<b class="no">スクショ</b>。報告文からは明細を外しているのに、添付したスクショは<b class="no">そのまま</b>「共有で送る」「まとめて保存」に乗る。証拠スクショにも明細が写っていた。なので推しは「スクショを塗ってから出す」。<br><span style="font-size:13.5px;color:#5b6b93">※ 金額のカンマで止まる不具合は修正済み（index・start 両方）。この5案はそれとは別の、報告の仕組みの話。</span></div>
+<nav class="tabs" aria-label="ページ内ジャンプ"><a href="#compare">比べる</a><a href="#now">今</a><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#parts">前回</a><a href="#src">出典</a></nav>
+<h1>いじっている画面から、<span class="hl">そのままサポートに相談</span>できるようにする</h1>
+<p class="lead">仕分けナビ（<b>freee-shiwake/start/</b>）には<b>「困ったら報告」がもう入っている</b>（スクショ添付・ひとこと入力・自動情報・共有／コピー／保存）。足りないのは、<b>誰に届くか</b>と<b>返事がどう戻るか</b>。この5案は、今の報告を土台に「相談する → サポート（ユウキ・Muse）に届く → 対応結果が戻る」までをつなぐ。各案で<b>送り先と保存場所</b>をはっきり書いた。</p>
+<div class="alert"><b>結論から。</b>推しは<b>案1（LINEで相談）＋案3（返事カード）</b>。アプリから外への通信は増やさず、今日のLINEのやり取りをそのまま「アプリの中の相談窓口」に見せられる。案4（相談箱）は一番「直接」だが、<b class="no">明細入りの画像が外のサーバーに置かれる</b>ので、作るならユウキのGOが先。<br><span style="font-size:13.5px;color:#5b6b93">※ この5案は前回の「困ったら報告 改善5案」（このページの旧版）を吸収した改訂版。旧版の5案は<a href="#parts">部品として下にまとめた</a>。金額のカンマ不具合は修正済み。実装は案が決まってから。外への送信はユウキのGOなしにはしない。</span></div>
 
-<h2 id="now"><span class="bk">＼</span> 今の報告モーダル（出発点） <span class="bk">／</span></h2>
-<p class="sub">コードを読んで確認した、今入っているもの。ここから足し引きする。</p>
+<h2 id="now"><span class="bk">＼</span> 今あるもの（出発点） <span class="bk">／</span></h2>
+<p class="sub">実アプリのコードとMuseでの実物確認から。ここに足す。</p>
 <div class="tblwrap"><table>
-<tr><th>部品</th><th>今の動き</th><th>気になるところ</th></tr>
-<tr><td>入口</td><td>上部「困ったら報告」／下のメニュー「報告」／明細を入れる画面・結果を出す画面の赤いリンク</td><td>入口は十分。増やさない</td></tr>
-<tr><td>スクショ</td><td>選ぶ・貼り付け・ドラッグで1枚。端末の中で表示</td><td><b style="color:#b91c1c">写った金額・取引先が、そのまま送られる</b></td></tr>
-<tr><td>何が起きたか</td><td>自由入力の欄1つ</td><td>空のまま送ると「（未記入）」になる</td></tr>
-<tr><td>自動で入ること</td><td>今の手順・明細の件数・端末とブラウザ・ページのエラー（直近3つ）・日時。明細の中身は入れない</td><td>ページの<b>版</b>が入らない。修正前の報告か後の報告か見分けられない</td></tr>
-<tr><td>出口</td><td>共有で送る／報告文をコピー／まとめて保存（報告文＋スクショを1つのファイルに）</td><td>送り先は本人まかせ。届いた報告を後から拾う目印がない</td></tr>
+<tr><th>部品</th><th>今の動き</th><th>相談として足りないところ</th></tr>
+<tr><td>入口</td><td>上部・下メニュー「報告」・明細を入れる画面／結果を出す画面の「困ったら報告」</td><td>入口は足りている。名前が「報告」なので、質問はしにくい</td></tr>
+<tr><td>添付</td><td>スクショ1枚（選ぶ・貼り付け・ドラッグ）</td><td><b style="color:#b91c1c">写った金額・取引先がそのまま出る</b></td></tr>
+<tr><td>自動情報</td><td>手順・件数・端末・ページのエラー・日時。明細の中身は入れない</td><td>ページの版が入らない</td></tr>
+<tr><td>届き方</td><td>共有で送る／コピー／まとめて保存</td><td><b>送り先が決まっていない</b>（本人まかせ）</td></tr>
+<tr><td>返事</td><td>なし</td><td><b>対応結果がアプリに戻らない</b>。直ったかどうか本人が分からない</td></tr>
 </table></div>
 
 <h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
-<p class="sub">どの案も、仕分けナビから外へ出ていく通信は増やさない。漏れにくさ＝明細が自分たち以外の目に触れにくくなる度合い。</p>
+<p class="sub">「アプリからの通信」＝仕分けナビ自身が外へデータを送るかどうか。「明細の行き先」＝金額や取引先が最後にどこに置かれるか。</p>
 <div class="tblwrap"><table>
-<tr><th>案</th><th>直す穴</th><th>漏れにくさへの効き</th><th>ゆりっぺの手間</th><th>ユウキの拾いやすさ</th><th>作る手間</th></tr>
-<tr><td>1 スクショを塗る<span class="rec">推し</span></td><td>スクショの明細</td><td><b>大きい</b></td><td>指でなぞる＋1タップ</td><td>変わらない</td><td>中（半日〜1日）</td></tr>
-<tr><td>2 5択チップ<span class="rec">推しの相棒</span></td><td>空欄の報告</td><td>少し（書く量が減る）</td><td><b>減る</b>（選ぶだけ）</td><td>上がる（種類で分かる）</td><td>小（1〜2時間）</td></tr>
-<tr><td>3 合言葉と版</td><td>送り先と版が不明</td><td>変わらない</td><td>変わらない</td><td><b>上がる</b>（検索で全部拾える）</td><td>小（1時間）</td></tr>
-<tr><td>4 直前の3手</td><td>再現できない</td><td>変わらない（中身は記録しない）</td><td>変わらない</td><td><b>上がる</b>（手順が分かる）</td><td>小〜中（半日）</td></tr>
-<tr><td>5 エラーで声かけ</td><td>報告されないまま</td><td>変わらない</td><td>減る（向こうから出る）</td><td>上がる（件数が増える）</td><td>小（2時間）</td></tr>
+<tr><th>案</th><th>送り先</th><th>保存場所</th><th>返事の戻り方</th><th>アプリからの通信</th><th>明細の行き先</th><th>作る手間</th></tr>
+<tr><td>1 LINEで相談<span class="rec">推し</span></td><td>ユウキのLINE（1対1）</td><td>LINEのトーク</td><td>LINEで返信</td><td><b>なし</b></td><td>塗ったスクショのみ・LINEのトーク内</td><td>小（2〜3時間）</td></tr>
+<tr><td>2 相談コード</td><td>ユウキのLINE（コード文字列）</td><td>どこにも保存しない</td><td>LINE＋再現した画面</td><td><b>なし</b></td><td><b>どこにも出ない</b>（コードに中身を入れない）</td><td>中（1日）</td></tr>
+<tr><td>3 返事カード<span class="rec">推しの相棒</span></td><td>（返事の通り道）</td><td>ゆりっぺの端末の中だけ</td><td><b>アプリ上部にカードで出る</b></td><td><b>なし</b></td><td>返事は決まった文と版の日付だけ</td><td>小〜中（半日）</td></tr>
+<tr><td>4 相談箱<span class="go">GO必要</span></td><td>非公開の受付サーバー→ユウキに通知→Museで下調べ</td><td>サーバー（30日で自動削除）</td><td>アプリが相談番号で取りに行く</td><td><b style="color:#b91c1c">あり</b></td><td>塗ったスクショがサーバーに置かれる</td><td>大（2〜3日＋運用）</td></tr>
+<tr><td>5 画面をいっしょに</td><td>LINEのビデオ通話（画面共有）</td><td>保存しない</td><td>通話中にその場で</td><td><b>なし</b></td><td>通話中だけユウキに見える・残らない</td><td>ほぼなし（案内だけ）</td></tr>
 </table></div>
 
 <section class="plan" id="p1">
-<div class="head"><div class="num">01</div><div><h3>スクショを「塗ってから」出す<span class="rec">推し</span></h3><p>入れたスクショの上を指でなぞると黒く塗れる。<br>送るのも保存するのも、塗った後の画像だけ。</p></div></div>
-<div class="where"><span>変える場所 <b>報告モーダルのスクショ欄</b></span><span>元の画像 <b>端末の中だけ・閉じたら消す</b></span><span>アプリからの通信 <b>なし</b></span></div>
+<div class="head"><div class="num">01</div><div><h3>「ユウキに相談」をLINE直行にする<span class="rec">推し</span></h3><p>報告モーダルの一番上に緑のボタン。押すとLINEがユウキ宛ての下書き入りで開く。<br>スクショは塗ってから、文は明細なし。送るのは本人の指。</p></div></div>
+<div class="route"><div><b>入口</b>今の「困ったら報告」→名前を「困ったら相談」に</div><div><b>送り先</b>ユウキのLINE（1対1トーク）</div><div><b>保存場所</b>LINEのトークだけ</div><div><b>返し方</b>LINEで返信（＋案3）</div></div>
 <div class="mock">
 <div class="phone"><div class="scr">
-<div class="bar1">困ったら報告</div>
-<div class="row"><span style="background:#12275e;color:#12275e;border-radius:3px">〇〇〇〇〇</span><span style="background:#12275e;color:#12275e;border-radius:3px">¥●,●●●</span></div>
-<div class="row"><span style="background:#12275e;color:#12275e;border-radius:3px">〇〇〇〇</span><span style="background:#12275e;color:#12275e;border-radius:3px">¥●●●</span></div>
-<div class="row"><span>推測：会議費</span><span class="dot">エラー表示</span></div>
-<div><span class="chip on">塗る</span><span class="chip">1つ戻す</span><span class="chip">全部やり直し</span></div>
-<div class="sheet"><span>金額・取引先・摘要は塗れましたか？</span></div>
-<div class="btn">塗った画像で送る</div>
+<div class="bar1">困ったら相談</div>
+<div class="row"><span class="blk">〇〇〇〇〇</span><span class="blk">¥●,●●●</span></div>
+<div><span class="chip on">塗る</span><span class="chip">1つ戻す</span></div>
+<div><span class="chip">推測が違う</span><span class="chip on">ボタンが効かない</span><span class="chip">読み込み失敗</span></div>
+<pre>#仕分けナビ相談 No.1216-3
+何が起きたか：ボタンが効かない
+手順：結果を出す画面
+版：2026-12-16</pre>
+<div class="btn g">LINEでユウキに相談</div>
 </div></div>
 <div class="flow">
-<div><i>1</i><span>スクショを入れると、その場で「塗る」モードで開く。指やマウスでなぞった所が黒い四角になる</span></div>
-<div><i>2</i><span>「共有で送る」「まとめて保存」が使うのは<b>塗った後の画像</b>に切り替える。元の画像は端末の中だけ、モーダルを閉じたら捨てる</span></div>
-<div><i>3</i><span>1か所も塗らずに送ろうとしたら、「金額や取引先は写っていませんか？」を1回だけ確認する</span></div>
+<div><i>1</i><span>スクショを入れると「塗る」モードで開く（旧案1）。困りごとは5択チップで選ぶ（旧案2）</span></div>
+<div><i>2</i><span>「LINEでユウキに相談」で、LINEの共有用URL（line.me/R/share?text=…）が開き、明細なしの相談文が下書きに入る。宛先にユウキを選んで送るだけ。塗った画像は「画像を保存」→LINEに貼る</span></div>
+<div><i>3</i><span>相談文の頭に <b>#仕分けナビ相談 No.1216-3</b>（日付＋その日何件目）を付ける。ユウキはトーク検索で全部拾える。届いた画像はユウキが自分の端末でMuseに渡して下調べ</span></div>
 </div></div>
 <div class="grid">
-<div class="cell safe"><h4>明細が漏れない仕組み</h4>今は報告文だけが明細なしで、スクショは素通し。ここを塞ぐと、報告モーダルから外に出るものが<b>全部</b>「明細なし」になる。塗るのは画像の上なので、送る前に本人が目で確かめられる。他社の報告ツールでも、画面を伏せる機能は「後から有効にする設定」のことが多いので、ここでは<b>最初から塗るモードで開く</b>を既定にする。</div>
-<div class="cell"><h4>いいところ</h4><ul><li>今のモーダルの流れ（入れる→書く→送る）はそのまま。間に「塗る」が1つ挟まるだけ</li><li>どんな画面のスクショでも使える。画面ごとに伏せる場所を決める手間がない</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>塗り忘れは防ぎきれない（確認の一言で減らすだけ）</li><li>スマホの小さい画面だと、細かい所を塗るのが少しやりにくい</li></ul></div>
+<div class="cell safe"><h4>明細が漏れない仕組み</h4>仕分けナビは外へ何も送らない。LINEを開くだけで、送るかどうかは本人が決める。相談文は決まった言葉と件数・版だけ。画像は塗った後のものしか出口に乗せない。行き先はゆりっぺとユウキの1対1トークだけで、新しいサービスに明細が置かれない。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>ふだんの連絡手段のままなので、ゆりっぺが迷わない</li><li>2〜3時間で作れる。今日のモーダルの「共有で送る」の横に足すだけ</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>LINEの共有URLは文字だけ。画像は手で貼る1手間が残る</li><li>返事が「LINEのトーク」に埋もれる。直ったかどうかはアプリから見えない（→案3で塞ぐ）</li></ul></div>
 </div>
-<div class="meter">漏れにくさ<div class="bar"><i style="width:92%"></i></div>手間の少なさ<div class="bar"><i style="width:70%"></i></div></div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:88%"></i></div>手間の少なさ<div class="bar"><i style="width:85%"></i></div></div>
 </section>
 
 <section class="plan" id="p2">
-<div class="head"><div class="num">02</div><div><h3>「何が起きた」を5択チップに<span class="rec">推しの相棒</span></h3><p>自由入力欄の上に、よくある困りごとを5つ並べる。<br>選ぶだけで報告になる。ひとことは足したい人だけ。</p></div></div>
-<div class="where"><span>変える場所 <b>「何が起きましたか」の欄</b></span><span>報告文 <b>先頭に種類が入る</b></span><span>アプリからの通信 <b>なし</b></span></div>
+<div class="head"><div class="num">02</div><div><h3>「相談コード」で画面の状態ごと渡す</h3><p>スクショの代わりに、今の画面の状態を短い英数字のコードにして送る。<br>ユウキ側でコードを貼ると、ダミーの明細で同じ画面が再現される。</p></div></div>
+<div class="route"><div><b>入口</b>報告モーダルの「相談コードを作る」</div><div><b>送り先</b>ユウキのLINE（コード文字列）</div><div><b>保存場所</b>どこにも保存しない</div><div><b>返し方</b>LINE（再現した画面のスクショ付き）</div></div>
 <div class="mock">
 <div class="phone"><div class="scr">
-<div class="bar1">困ったら報告</div>
-<b>何が起きましたか</b>
-<div><span class="chip">推測が違う</span><span class="chip on">ボタンが効かない</span><span class="chip">貼り付け・読み込み失敗</span><span class="chip">表示が崩れる</span><span class="chip">固まった・消えた</span></div>
-<div class="row"><span>ひとこと（任意・音声入力OK）</span></div>
-<pre>何が起きたか：ボタンが効かない
-（ひとことなし）</pre>
-<div class="btn">共有で送る</div>
+<div class="bar1">相談コード</div>
+<pre>SN-1216-K7Q2-M9XA</pre>
+<span style="font-size:10px;color:#5b6b93">入っているもの：画面・件数・判断済み数・版・直前の3手・エラー名。金額・取引先・摘要は入りません</span>
+<div class="btn y">コードをコピー</div>
+<div class="btn g">LINEで送る</div>
 </div></div>
 <div class="flow">
-<div><i>1</i><span>チップを1つ選ぶと、報告文の「何が起きたか」の先頭にそのまま入る</span></div>
-<div><i>2</i><span>自由入力は残す。キーボードのマイクで話して入れられることを、欄の中に一言書いておく</span></div>
-<div><i>3</i><span>チップもひとことも空のときだけ、「どれか1つ選んでください」と出す（今の「（未記入）」をなくす）</span></div>
+<div><i>1</i><span>状態（どの画面か・明細◯件・判断済み◯件・直前に押した3つのボタン・エラーの名前・版）を短いコードに詰める。明細の文字は1つも入れない</span></div>
+<div><i>2</i><span>ゆりっぺはコードをLINEで送る。スクショが要らないので、塗る手間もない</span></div>
+<div><i>3</i><span>ユウキ（またはMuse）は仕分けナビの「再現モード」にコードを貼る。同じ件数のダミー明細で同じ画面が開き、同じ手順で不具合を追える</span></div>
 </div></div>
 <div class="grid">
-<div class="cell safe"><h4>明細が漏れない仕組み</h4>選ぶだけで済むので、説明のつもりで金額や取引先を打ち込む場面が減る。チップの文言は決まった言葉だけで、明細の中身は入らない。</div>
-<div class="cell"><h4>いいところ</h4><ul><li>報告1回が数秒で終わる。ゆりっぺが一番ラク</li><li>ユウキ側は種類で並べられる。「推測が違う」が多ければ推測文の直し、と次の手が決めやすい</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>5つに当てはまらない困りごとは、結局ひとこと頼み</li><li>選択肢の言葉は2人に一度見てもらって決めたい</li></ul></div>
+<div class="cell safe"><h4>明細が漏れない仕組み</h4>5案の中で一番固い。そもそも明細がコードに入らないので、どこに送られても漏れようがない。コードの中身は送る前にモーダルに平文で表示し、本人が確かめられる。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>「再現できない」がなくなる。Museに渡しても明細ゼロ</li><li>画面が崩れた・ボタンが効かない系に強い</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>「この推測がおかしい」のように明細の中身が原因の困りごとは、コードでは伝わらない</li><li>再現モードを作る分、1日かかる</li></ul></div>
 </div>
-<div class="meter">漏れにくさ<div class="bar"><i style="width:70%"></i></div>手間の少なさ<div class="bar"><i style="width:95%"></i></div></div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:98%"></i></div>手間の少なさ<div class="bar"><i style="width:80%"></i></div></div>
 </section>
 
 <section class="plan" id="p3">
-<div class="head"><div class="num">03</div><div><h3>報告文に「合言葉」と「版」を付ける</h3><p>報告文の1行目を #仕分けナビ報告 にして、ページの版（日付）を自動で添える。<br>「共有で送る」の下に、送り先を一言書いておく。</p></div></div>
-<div class="where"><span>変える場所 <b>報告文の頭と自動情報</b></span><span>送り先の案内 <b>ユウキとのLINE</b></span><span>アプリからの通信 <b>なし</b></span></div>
+<div class="head"><div class="num">03</div><div><h3>対応結果を「返事カード」でアプリに戻す<span class="rec">推しの相棒</span></h3><p>ユウキがLINEで返事リンクを送ると、開いた仕分けナビの上部に返事が出る。<br>「直りました→もう一度試す」まで1タップ。</p></div></div>
+<div class="route"><div><b>入口</b>ユウキから届く返事リンク</div><div><b>送り先</b>ゆりっぺのLINE（ユウキが送る）</div><div><b>保存場所</b>ゆりっぺの端末の中（相談番号と状態だけ）</div><div><b>返し方</b>アプリ上部の返事カード</div></div>
 <div class="mock">
 <div class="phone"><div class="scr">
-<div class="bar1">困ったら報告</div>
-<pre>#仕分けナビ報告
-何が起きたか：表示が崩れる
-今の手順：仕分け中（〇件目）
-版：2026-12-16
-端末：iPhone／Safari</pre>
-<div class="btn">共有で送る</div>
-<span style="font-size:10px;color:#5b6b93">送り先：ユウキとのLINE</span>
+<div class="bar1">仕分けナビ　12/30件</div>
+<div class="sheet"><b>No.1216-3 のお返事</b><span>直りました（版 2026-12-16b）。もう一度「結果を出す」を押してください</span><div><span class="chip on">もう一度試す</span><span class="chip">まだダメ</span></div></div>
+<div class="row"><span class="blk">〇〇〇〇〇</span><span class="blk">¥●,●●●</span></div>
+<div class="row"><span>推測：会議費</span></div>
 </div></div>
 <div class="flow">
-<div><i>1</i><span>報告文の先頭を <b>#仕分けナビ報告</b> にする。LINEのトーク検索でこの言葉を引けば、過去の報告が全部出る</span></div>
-<div><i>2</i><span>自動情報に「版：2026-12-16」のようなページの日付を足す。直す度に日付を上げる</span></div>
-<div><i>3</i><span>「共有で送る」の下に「送り先：ユウキとのLINE」と小さく書く。どこへ送るか迷わない</span></div>
+<div><i>1</i><span>ユウキ（またはMuseに下書きさせて）が返事を選ぶ：「受け付けた／調べてる／直った（版◯）／使い方の説明」。返事リンクはアプリのURLの後ろに番号と状態を付けたもの</span></div>
+<div><i>2</i><span>ゆりっぺがリンクを開くと、仕分けナビの上部にカードで出る。古い版を開いていたら「新しい版を読み込む」も一緒に出す</span></div>
+<div><i>3</i><span>「まだダメ」を押すと、同じ相談番号で案1の相談がもう一度開く。やり取りが1本につながる</span></div>
 </div></div>
 <div class="grid">
-<div class="cell safe"><h4>明細が漏れない仕組み</h4>足すのは決まった言葉と日付だけ。出口は今と同じ「共有」なので、新しい通信も新しい送り先も増えない。</div>
-<div class="cell"><h4>いいところ</h4><ul><li>今回のカンマ不具合のように、直した後に古い報告が届いても「直す前の版」と一目で分かる</li><li>報告が会話に埋もれても検索で拾える</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>版の日付を直すたびに上げるのを忘れると意味がない（更新の決まりにする）</li><li>スクショの穴（案1）は塞がらない</li></ul></div>
+<div class="cell safe"><h4>明細が漏れない仕組み</h4>返事リンクに入るのは相談番号・状態・版・短い説明文だけ。明細はこちらから向こうへも、向こうからこちらへも動かない。アプリは届いたリンクを読むだけで、外へは何も送らない。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>「直ったのか分からない」がなくなる。サポートの返事がアプリの中で完結して見える</li><li>案1・案2どちらにも付けられる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>返事を出すのはユウキの手（リンクを作る1手間）。リンク作成ページを用意して数秒にする</li><li>単独では相談の入口にならない。必ず案1か2と組む</li></ul></div>
 </div>
-<div class="meter">漏れにくさ<div class="bar"><i style="width:60%"></i></div>手間の少なさ<div class="bar"><i style="width:90%"></i></div></div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:95%"></i></div>手間の少なさ<div class="bar"><i style="width:80%"></i></div></div>
 </section>
 
 <section class="plan" id="p4">
-<div class="head"><div class="num">04</div><div><h3>自動情報に「直前の3手」を足す</h3><p>報告の直前に押したボタンを3つだけ覚えておき、自動情報に並べる。<br>覚えるのはボタンの名前だけ。明細の中身は覚えない。</p></div></div>
-<div class="where"><span>変える場所 <b>「自動で入ること」</b></span><span>覚えておく場所 <b>開いているページの中だけ</b></span><span>アプリからの通信 <b>なし</b></span></div>
+<div class="head"><div class="num">04</div><div><h3>非公開の「相談箱」に直接届ける<span class="go">ユウキGO必要</span></h3><p>「送る」1回で受付サーバーに届き、ユウキの端末に通知。Museが下調べ。<br>返事はアプリが相談番号で取りに行く。LINEを経由しない。</p></div></div>
+<div class="route"><div><b>入口</b>報告モーダルの「サポートに送る」</div><div><b>送り先</b>非公開の受付サーバー（例：Cloudflareの非公開保管）→ユウキに通知</div><div><b>保存場所</b>受付サーバー・30日で自動削除</div><div><b>返し方</b>アプリが相談番号で返事を取りに行き、カードで表示</div></div>
 <div class="mock">
 <div class="phone"><div class="scr">
-<div class="bar1">困ったら報告</div>
-<b>自動で入ること</b>
-<pre>今の手順：結果を出す画面
-直前の3手：
- 自分の明細 → 貼り付け
- → 次へ → 結果を出す
-明細：〇件（判断済み〇件）
-ページのエラー：なし</pre>
-<div class="btn">共有で送る</div>
+<div class="bar1">困ったら相談</div>
+<div class="row"><span class="blk">〇〇〇〇〇</span><span class="blk">¥●,●●●</span></div>
+<pre>送るもの：相談文（明細なし）
+＋塗ったスクショ1枚
+送り先：仕分けナビ相談箱
+（ユウキだけが見られます）
+30日で消えます</pre>
+<div class="btn">サポートに送る</div>
+<span style="font-size:10px;color:#5b6b93">相談番号 No.1216-3 ／ 状態：受け付けました</span>
 </div></div>
 <div class="flow">
-<div><i>1</i><span>「自分の明細」「次へ」「保留」「結果を出す」などを押すたびに、ボタンの名前だけをページの中に3つまで残す</span></div>
-<div><i>2</i><span>報告を開くと、今ある「今の手順」の下に「直前の3手」として並ぶ</span></div>
-<div><i>3</i><span>ページを閉じたら消える。端末にも保存しない</span></div>
+<div><i>1</i><span>送る前に「何を・どこへ・いつ消えるか」を画面に出して、本人が確かめてから送る</span></div>
+<div><i>2</i><span>受付サーバーは合言葉つきで、ユウキだけが開ける。届いたらユウキの端末へ通知。Museで画像と相談文を下調べ</span></div>
+<div><i>3</i><span>ユウキが返事を書くと、アプリが次に開いた時に相談番号で取りに行き、案3と同じカードで出す</span></div>
 </div></div>
 <div class="grid">
-<div class="cell safe"><h4>明細が漏れない仕組み</h4>記録するのはボタンの名前（決まった言葉）だけで、入力欄の中身・金額・取引先は一切触らない。自動情報は今もモーダルに表示されているので、送る前に本人が読める。</div>
-<div class="cell"><h4>いいところ</h4><ul><li>「何をしたら起きたか」が分かるので、ユウキ（とClaude）が同じ手順で再現しやすい</li><li>本人が手順を思い出して書かなくていい</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>ボタン1つずつに記録を足すので、作る手間は案2・3より少し多い</li><li>3手より前が原因の不具合は追えない</li></ul></div>
+<div class="cell safe"><h4>明細が漏れない仕組み（と、ここだけの穴）</h4>相談文は明細なし、画像は塗った後だけ。それでも<b style="color:#b91c1c">塗り残しがあれば明細入りの画像が外のサーバーに30日置かれる</b>。仕分けナビが初めて外へ通信する案なので、ユウキのGOが出るまで作らない。作るなら「スクショは送らない（相談コードのみ）」の弱い版から始める手もある。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>一番「直接」。LINEを開く・宛先を選ぶ・画像を貼る、が全部なくなる</li><li>相談が1か所にたまるので、件数・種類を数えられる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>サーバーの見張り・合言葉の管理・削除の確認が、ずっと続く</li><li>作る手間が5案で一番大きい。2人で使う道具には重い</li></ul></div>
 </div>
-<div class="meter">漏れにくさ<div class="bar"><i style="width:60%"></i></div>手間の少なさ<div class="bar"><i style="width:90%"></i></div></div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:55%"></i></div>手間の少なさ<div class="bar"><i style="width:98%"></i></div></div>
 </section>
 
 <section class="plan" id="p5">
-<div class="head"><div class="num">05</div><div><h3>エラーが出たら、向こうから声をかける</h3><p>ページのエラーを拾った瞬間に、画面の下に小さな帯を出す。<br>「うまく動かなかったみたい。報告する？」</p></div></div>
-<div class="where"><span>変える場所 <b>画面の下（メニューの上）</b></span><span>出るタイミング <b>エラーを拾った時だけ</b></span><span>アプリからの通信 <b>なし</b></span></div>
+<div class="head"><div class="num">05</div><div><h3>その場で「画面をいっしょに見る」</h3><p>相談モーダルに「今つなげる？」ボタン。LINEのビデオ通話で画面を共有して、<br>ユウキが見ながら口で案内する。何も残らない。</p></div></div>
+<div class="route"><div><b>入口</b>相談モーダルの「今つなげる？」</div><div><b>送り先</b>LINEのビデオ通話（画面共有）</div><div><b>保存場所</b>保存しない</div><div><b>返し方</b>通話中にその場で</div></div>
 <div class="mock">
 <div class="phone"><div class="scr">
-<div class="bar1">仕分けナビ　〇/〇件</div>
-<div class="row"><span class="dot">〇〇〇〇〇</span><span class="dot">¥●,●●●</span></div>
-<div class="row"><span>推測：会議費</span></div>
-<div style="flex:1"></div>
-<div class="sheet"><b>うまく動かなかったみたい</b><span>報告しますか？</span><div><span class="chip on">報告する</span><span class="chip">あとで</span></div></div>
+<div class="bar1">困ったら相談</div>
+<div class="sheet"><b>今つなげる？</b><span>LINEのビデオ通話で画面を見せながら聞けます</span><span style="color:#5b6b93">共有の前に、明細の画面を閉じてもOK</span></div>
+<div class="btn g">LINEを開く</div>
+<div class="btn y">やり方を見る（3手）</div>
 </div></div>
 <div class="flow">
-<div><i>1</i><span>今もページのエラーは裏で直近3つ集めている。新しいエラーを拾ったら、下に帯を出す（同じエラーは1回だけ）</span></div>
-<div><i>2</i><span>「報告する」で報告モーダルが開き、何が起きたかに「固まった・消えた」が選ばれた状態になる</span></div>
-<div><i>3</i><span>「あとで」で帯は消える。仕分けの手は止めない</span></div>
+<div><i>1</i><span>ボタンでLINEを開き、ユウキに通話をかける。やり方（ビデオ通話→画面共有）を3手の絵で案内する</span></div>
+<div><i>2</i><span>ユウキはその場で見て、口で直し方を伝える。必要ならMuseには自分の言葉で症状だけ渡す</span></div>
+<div><i>3</i><span>終わったら何も残らない。録画も保存もしない</span></div>
 </div></div>
 <div class="grid">
-<div class="cell safe"><h4>明細が漏れない仕組み</h4>帯を出すだけで、何も送らない。送るかどうかは本人がモーダルで決める、という今の流れのまま。</div>
-<div class="cell"><h4>いいところ</h4><ul><li>本人が「自分の使い方が悪いのかな」と黙ってしまう不具合も報告に上がる</li><li>エラーの記録がまだ新しいうちに報告できる</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>画面に出ない小さなエラーでも帯が出ると、かえって不安にさせる</li><li>拾えるのはページのエラーだけ。「推測が違う」のような困りごとには出ない</li></ul></div>
+<div class="cell safe"><h4>明細が漏れない仕組み</h4>通話中だけユウキの目に入り、どこにも残らない。ただし明細は丸見えになる。見せたくなければ、共有の前に明細の画面を閉じてもらう。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>作るものがほぼない。今日から使える</li><li>言葉にしづらい困りごとほど速く片付く</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>2人の時間がそろわないと使えない</li><li>記録が残らないので、同じ不具合が何度起きたか数えられない</li></ul></div>
 </div>
-<div class="meter">漏れにくさ<div class="bar"><i style="width:60%"></i></div>手間の少なさ<div class="bar"><i style="width:85%"></i></div></div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:75%"></i></div>手間の少なさ<div class="bar"><i style="width:60%"></i></div></div>
 </section>
+
+<h2 id="parts"><span class="bk">＼</span> 前回の改善5案は、部品として吸収 <span class="bk">／</span></h2>
+<p class="sub">このページの旧版「困ったら報告 改善5案」。別ボードは作らず、上の5案の部品として使う。</p>
+<div class="tblwrap"><table>
+<tr><th>旧案</th><th>中身</th><th>今回どこで使うか</th></tr>
+<tr><td>旧1 スクショを塗る</td><td>なぞった所を黒く塗り、塗った画像だけを出口に乗せる</td><td>案1・案4の前提（外へ出る画像は必ず塗った後）</td></tr>
+<tr><td>旧2 5択チップ</td><td>よくある困りごとを選ぶだけ</td><td>案1・案4の相談文の先頭</td></tr>
+<tr><td>旧3 合言葉と版</td><td>#仕分けナビ報告 と版の日付</td><td>案1の「#仕分けナビ相談 No.〜」、案3の版の比較</td></tr>
+<tr><td>旧4 直前の3手</td><td>押したボタンの名前を3つだけ覚える</td><td>案2の相談コードの中身</td></tr>
+<tr><td>旧5 エラーで声かけ</td><td>エラーを拾ったら下に帯を出す</td><td>帯の「相談する」から案1へ。どの案にも付けられる</td></tr>
+</table></div>
 
 <h2 id="src"><span class="bk">＼</span> 調べた出典 <span class="bk">／</span></h2>
 <div class="src">
-<p><b>Inspicado：今回も使えなかった。</b>2026-12-16、この改訂の時点でも「一時オフライン（503）」。実画面の参照はゼロ。代わりに公開資料を確認し、画面画像は転載せず、出典と構造メモだけ残す。<br><b>証拠スクショ：</b>今のモーダルの確認に使ったが、写っている明細はこのボードに載せていない。</p>
+<p><b>Inspicado：今回は使えなかった。</b>2026-12-16 17時台、接続のたびに「一時オフライン（503）」。この改訂のために2回つなぎ直したが通らず、実画面の参照はゼロ。代わりに公開資料を確認した。画面画像は転載せず、出典リンクと構造メモだけ残す。<br><b>今のモーダル：</b>実アプリのコードとMuseでの実物確認から。証拠スクショに写っている明細は、このボードに載せていない。</p>
 <ul>
-<li><a href="https://docs.sentry.io/changelog/user-feedback-widget-screenshots/" target="_blank" rel="noopener">Sentry：User Feedbackウィジェットのスクショ添付</a>／<a href="https://docs.sentry.io/platforms/android/enriching-events/screenshots" target="_blank" rel="noopener">スクショのマスク設定</a> → 構造：報告にスクショを付けられる。伏せる設定は既定で無効（案1）</li>
-<li><a href="https://www.producthunt.com/posts/bugdrop-2" target="_blank" rel="noopener">BugDrop</a> → 構造：開発者が「伏せる場所」に印を付け、撮影時にそこを自動で覆ってから送らせる（案1の考え方の元）</li>
-<li><a href="https://docs.instabug.com/docs/product-guides-reprosteps-and-automasking" target="_blank" rel="noopener">Instabug：再現手順と自動マスク</a> → 構造：どの画面で何を押したかを自動で添える、スクショは自動で伏せる（案1・4）</li>
+<li><a href="https://developers.line.biz/en/docs/line-login/using-line-url-scheme/" target="_blank" rel="noopener">LINE：LINE URLスキームの使い方</a> → 構造：決まった形のURLでLINEを開き、文章を下書きに入れて共有先を選ばせられる。送るのは本人（案1・案5）</li>
+<li><a href="https://docs.sentry.io/product/user-feedback/" target="_blank" rel="noopener">Sentry：User Feedback</a> → 構造：アプリ内の「報告」から、ひとこと＋スクショ＋自動情報を開発者側の受け口に直接送る（案4の形）</li>
+<li><a href="https://docs.instabug.com/docs/product-guides-reprosteps-and-automasking" target="_blank" rel="noopener">Instabug：再現手順と自動マスク</a> → 構造：どの画面で何を押したかを自動で添える／スクショの中を自動で伏せる（案2・旧1）</li>
 </ul>
 </div>
 
 <div class="final">
 <h2>2案に削ります</h2>
-<p>5案から残すのはこの2つ。どちらも今のモーダルに足すだけで、外へ出ていく通信はゼロのまま。</p>
+<p>5案から残すのはこの2つ。違いは「仕分けナビが外へ通信するかどうか」の1点。</p>
 <div class="two">
-<div><b>A：案1＋案2（推し）</b><br>スクショを塗ってから出す＋5択チップ。報告から外に出るものが全部「明細なし」になり、報告は数秒で終わる。失うのは「届いた報告の版と手順が分かること」（修正前の報告か見分けにくいまま）。</div>
-<div><b>B：案3＋案5</b><br>合言葉と版＋エラーで声かけ。報告が増えて、後から全部拾える。失うのは「スクショの穴」（写った金額・取引先はそのまま出ていく）。</div>
+<div><b>A：案1＋案3（推し）</b><br>LINEで相談＋返事カード。相談はいつものLINEで届き、対応結果はアプリの中に戻る。アプリからの通信はゼロのまま、半日〜1日で作れる。失うのは「送る1回で全部届く手軽さ」（LINEを開いて画像を貼る1手間が残る）。</div>
+<div><b>B：案4（相談箱）＋案3</b><br>送る1回でサポートに直接届き、返事も自動で戻る。失うのは「明細がどこにも置かれない状態」（塗り残しがあれば外のサーバーに30日残る）と、サーバーを見張り続ける手間。作るならユウキのGOが先。</div>
 </div>
-<p>推しはA。証拠スクショにも明細が写っていた＝穴はもう実際に開いている。先に塞ぐのはそこ。案3は1時間で済むので、Aの後に足せる。チャットに<b>「A」か「B」</b>、または案の番号で答えてやぁん。</p>
+<p>推しはA。使う人は2人、連絡はもうLINEでつながっている。そこに外のサーバーを足す理由が、今はまだない。Aで件数が増えて手間が見えてきたら、Bへ上げればいい。チャットに<b>「A」か「B」</b>、または案の番号で答えてやぁん。</p>
 </div>
-<footer>仕分けナビ「困ったら報告」改善5案 ／ 玉179 ／ 2026-12-16 改訂 ／ 仕分けナビ本体は <a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/start/">こちら</a></footer>
+<footer>仕分けナビ サポート直接相談 5案 ／ 玉179（req521・522と統合した改訂版）／ 2026-12-16 ／ 仕分けナビ本体は <a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/start/">こちら</a></footer>
 </main></div>
 </body></html>
