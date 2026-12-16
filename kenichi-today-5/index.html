@@ -190,6 +190,7 @@ body.share-mode .share-ico{display:none}
 <button type="button" class="person-btn on" data-person="kenichi" role="tab" aria-selected="true" aria-haspopup="true" aria-expanded="false" title="押すと相手を切り替えられます">けんいちさん<small>民泊 × 体験ツアー</small></button>
 <button type="button" class="person-btn" data-person="chihori" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" title="押すと相手を切り替えられます">ちほりさん<small>toaru・金沢</small></button>
 <button type="button" class="person-btn" data-person="yoshi" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" title="押すと相手を切り替えられます">ヨシさん<small>Japan Local Experience</small></button>
+<button type="button" class="person-btn" data-person="moeka" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" title="押すと相手を切り替えられます">萌花さん<small>Manga Dojo Tokyo</small></button>
 </div>
 </div>
 <nav class="navgroup" data-navgroup="kenichi" aria-label="けんいちさんのメニュー">
@@ -219,6 +220,13 @@ body.share-mode .share-ico{display:none}
 <a class="lane" href="#yoshi-problems" data-tablink="yoshi-problems">抱えている問題<small>診断カルテ</small></a>
 <a class="lane" href="#yoshi-history" data-tablink="yoshi-history">これまで<small>M1・M2・ツアー</small></a>
 <a class="lane" href="#yoshi-links" data-tablink="yoshi-mtg">資料リンク<small>リポジトリ・ルート案</small></a>
+</nav>
+<nav class="navgroup" data-navgroup="moeka" aria-label="萌花さんのメニュー" hidden>
+<a class="lane on" href="#moeka-mtg" data-tablink="moeka-mtg">12/16 MTG議事録<small>決まったこと・問題・次の一手</small></a>
+<a class="lane" href="#moeka-decided" data-tablink="moeka-mtg">1 決まったこと<small>コンサル開始の合意</small></a>
+<a class="lane" href="#moeka-problems" data-tablink="moeka-problems">2 抱えている問題<small>診断カルテ</small></a>
+<a class="lane" href="#moeka-next" data-tablink="moeka-next">3 次の一手<small>最初に閉じる順番</small></a>
+<a class="lane" href="#moeka-waiting" data-tablink="moeka-next">ユウキ判断待ち<small>金額・範囲・日程</small></a>
 </nav>
 </aside>
 <main>
@@ -581,12 +589,96 @@ body.share-mode .share-ico{display:none}
 
 </section>
 
+<section class="person-panel" id="person-moeka" data-person-panel="moeka" hidden>
+<div class="profile" id="moeka-top"><button type="button" class="share-ico" aria-label="本人用リンクをコピー" title="本人用リンクをコピー">🔗</button><div class="ava initial" aria-hidden="true">萌</div><div class="pbody">
+<p class="pname">萌花さん</p>
+<p class="prole">Manga Dojo Tokyo・合同会社Symbi（上田萌花さん）</p>
+<p class="pdesc">漫画家8人・通訳5〜6人で漫画ワークショップを回している相手。体験そのものは回っていて、今の山場は<b class="mark">問い合わせ対応と講師・通訳の手配という手作業を、仕組みに変えること</b>です。</p>
+</div></div>
+<div class="tabs" role="tablist" aria-label="萌花さんの表示切替"><button type="button" class="on" data-tab="moeka-mtg" role="tab" aria-selected="true">12/16 MTG議事録</button><button type="button" data-tab="moeka-problems" role="tab" aria-selected="false">抱えている問題</button><button type="button" data-tab="moeka-next" role="tab" aria-selected="false">次の一手と判断待ち</button></div>
+
+<div class="tabpanel" id="tab-moeka-mtg" data-subpanel="moeka-mtg">
+<p class="lead0">2026年12月16日9:39から約74分のミーティング議事録です。ユウキの顧客管理・予約ツールの実物を見ながら、<b class="mark">AIコンサルを始める方向で合意</b>し、萌花さんの困りごとを洗い出しました。</p>
+<div class="meta"><span class="hot">MTG 2026.12.16 9:39〜約74分</span><span class="y">コンサル開始で合意</span><span>問い合わせ対応</span><span>講師・通訳の手配</span><span>サーバー障害</span><span>数字の管理</span></div>
+<div class="sum"><p>一番大きい結論は、体験の中身ではなく「受け止める側」が詰まっていることです。問い合わせの返信で1日が終わり、講師・通訳の割り当てと売上金の記入も手作業で、今あるものをミスなく回すことに時間のほぼ全部が取られています。</p>
+<p>そこへレンタルサーバーの障害が重なり、予約サイトが数日止まって機会損失が出ています。2027年5月頃に本人の稼働が落ちる時期が控えているため、それまでに内製化・システム化を進める必要がある、というのが全体の前提です。</p></div>
+
+<div class="sec" id="moeka-decided"><div class="sec-head"><span class="n">1</span><h2>決まったこと</h2><span class="tag">DECIDED</span></div>
+<div class="grid">
+<div class="mini"><h3>AIコンサルを始める</h3><p>「やりましょうか」「やりたい」で合意。最初は安く始め、ユウキ側は実績づくり（仕事をした事実とロゴの掲載）を目的にする。金額と契約の形は未確定で、次に詰める。</p></div>
+<div class="mini"><h3>進め方</h3><p>毎月、やっていることを見ながら困りごとを雑談の中で組み上げ、次にやることを決めていく。基本はオンライン、距離が近いので対面でも可。</p></div>
+<div class="mini"><h3>情報の渡し方</h3><p>問い合わせメールなどの実物をユウキが見て、合理化の案を出す。情報を渡す前提としてNDA（秘密保持の約束）をしっかり結び、契約書は先方でも確認する。</p></div>
+<div class="mini"><h3>次回</h3><p>年内は12月27日だけ候補に挙がり、年明け・オンラインでも可。日程は未確定。ユウキはこの録音をまとめて、提案の全体像を作って送る。</p></div>
+</div></div>
+
+<div class="sec" id="moeka-problems-summary"><div class="sec-head"><span class="n">2</span><h2>萌花さんの課題・問題</h2><span class="tag">PROBLEMS</span></div>
+<p class="lead">詳しい診断は「抱えている問題」タブにあります。要点はこの5つです。</p>
+<div class="grid">
+<div class="mini"><h3>予約サイトが止まっている</h3><p>レンタルサーバー（ConoHa）の障害で、英語・日本語・オンラインのサイトが全部数日停止。ウェブ担当がおらず、ログインできないため引っ越しもできない。DMとWhatsAppで受けて機会損失が出ている。</p></div>
+<div class="mini"><h3>問い合わせ対応で1日が終わる</h3><p>メールアドレスが3種類あり、旧アドレスが散らばって移行できていない。見逃して2回メールをもらうこともある。団体・大学・長期留学など相手ごとに条件が違い、判断が本人にしかできない。</p></div>
+<div class="mini"><h3>講師・通訳の手配が手作業</h3><p>漫画家8人・通訳5〜6人の割り当てを、共有カレンダーとLINEグループの手上げ＋コピペで回している。忙しいほどヒューマンエラーとダブルブッキングの危険が上がる。</p></div>
+<div class="mini"><h3>数字が見えていない</h3><p>売上金の記入と案件ごとの計算が手作業で、全体像がブラックボックスになっている。決算は2月末で、それまでに把握できる形にしたい。</p></div>
+<div class="mini"><h3>直したいものに手が回らない</h3><p>予約フォームのカテゴリーが約20あって減らせていない、フォームの見た目も直せていない、SEO記事も月4回ほどが限界。AIを触る時間そのものが取れていない。</p></div>
+</div></div>
+
+<div class="sec" id="moeka-next-summary"><div class="sec-head"><span class="n">3</span><h2>次の一手</h2><span class="tag">NEXT</span></div>
+<p class="lead">「いいアイデアは複数の問題を一気に解決する」の物差しでは、<b class="mark">問い合わせの受け皿を1か所に集めること</b>が一番強い一手です。見逃し防止・返信の下書き・講師アサインの材料・数字の記録が同時に進みます。サーバーの引っ越しは復旧が前提なので、復旧後にクラウド側へ移す段取りを先に用意します。</p>
+<div class="flow"><div class="box">録音まとめと提案<small>ユウキが全体像を作る</small></div><div class="arr">›</div><div class="box hot">金額・範囲・NDAを決める<small>契約の形を確定</small></div><div class="arr">›</div><div class="box">問い合わせの受け皿<small>3つのメールとフォームを集約</small></div><div class="arr">›</div><div class="box">手配の自動化<small>手上げから割り当てまで</small></div></div>
+</div>
+
+<div class="sec" id="moeka-waiting-summary"><div class="sec-head"><h2>ユウキ判断待ち</h2><span class="tag">WAITING</span></div>
+<ul class="checklist">
+<li>金額と契約形態（月額いくらか、実績公開とロゴ掲載の範囲）</li>
+<li>最初に着手する範囲と順番（問い合わせの受け皿／手配の自動化／サーバー移行）</li>
+<li>次回ミーティングの日程（年内12月27日か、年明けか、オンラインか）</li>
+<li>このページを萌花さんへいつ送るか（今回は送らない）</li>
+</ul></div>
+<p class="foot">萌花さん 12/16 MTG議事録 ／ 2026.12.16</p>
+</div>
+
+<div class="tabpanel" id="tab-moeka-problems" data-subpanel="moeka-problems" hidden>
+<p class="prob-lead" id="moeka-problems">考え方は「いいアイデアは複数の問題を一気に解決する」。萌花さんの結論は、<b class="mark">体験は回っている。詰まっているのは問い合わせ・手配・数字という受け止める側の手作業</b>です。</p>
+<p class="note">根拠は2026年12月16日のミーティング録音（約74分）です。サーバー障害の状態など、変わるものは次回に実物で確認し直します。</p>
+<div class="tblwrap"><table class="ptbl">
+<tr><th>問題</th><th>誰が困る</th><th>証拠（実物・記録）</th><th>放置すると</th></tr>
+<tr><td><b>予約サイトが障害で止まっている</b></td><td data-label="誰が困る">予約したいゲスト、萌花さん</td><td data-label="証拠（実物・記録）">ConoHaの障害で英語・日本語・オンラインのサイトが全部数日停止。ウェブ担当がおらず、ログインできないため移動もできない</td><td data-label="放置すると">機会損失と検索順位の低下が続く</td></tr>
+<tr><td><b>問い合わせの入口が散らばっている</b></td><td data-label="誰が困る">萌花さん、問い合わせたゲスト</td><td data-label="証拠（実物・記録）">メールアドレスが3種類。旧アドレスが各地に残り移行できていない。見逃して2回メールをもらうことがある</td><td data-label="放置すると">返信漏れと、返信だけで1日が終わる状態が続く</td></tr>
+<tr><td><b>判断が本人にしかできない</b></td><td data-label="誰が困る">萌花さん、代わりを頼まれる人</td><td data-label="証拠（実物・記録）">団体・大学・修学旅行・長期留学で条件が全部違い、「私にしか分からないことが多すぎる」。雇っても教える時間がない</td><td data-label="放置すると">本人の稼働が落ちる時期に全部止まる</td></tr>
+<tr><td><b>講師・通訳の割り当てが手作業</b></td><td data-label="誰が困る">漫画家・通訳、ゲスト、萌花さん</td><td data-label="証拠（実物・記録）">漫画家8人・通訳5〜6人を共有カレンダーとLINEの手上げ＋コピペで割り当て。ヒューマンエラーが多いと明言</td><td data-label="放置すると">ダブルブッキングと当日の混乱</td></tr>
+<tr><td><b>お金の全体像が見えない</b></td><td data-label="誰が困る">萌花さん、共同経営の相手</td><td data-label="証拠（実物・記録）">売上金の記入と案件ごとの計算が手作業。「ブラックボックスすぎる」。決算は2月末</td><td data-label="放置すると">払えるもの・使えるものの判断ができない</td></tr>
+<tr><td><b>フォームと集客の手入れが止まっている</b></td><td data-label="誰が困る">申し込むゲスト、萌花さん</td><td data-label="証拠（実物・記録）">カテゴリーが約20あって減らせていない。フォームの見た目も直せていない。SEO記事は月4回ほど</td><td data-label="放置すると">申し込みの迷いと、検索・AI経由の入口の弱さが残る</td></tr>
+</table></div>
+<p class="note" style="margin-top:14px">問い合わせの受け皿を1か所に集めると、見逃し・返信の下書き・手配の材料・数字の記録の4つが同時に進むため、最初の一手に置いています。</p>
+</div>
+
+<div class="tabpanel" id="tab-moeka-next" data-subpanel="moeka-next" hidden>
+<p class="prob-lead">次の一手は、提案をまとめて金額と範囲を決め、<b class="mark">問い合わせの受け皿から閉じる</b>順番です。サーバーの引っ越しは復旧が前提なので、段取りだけ先に用意します。</p>
+<div class="sec" id="moeka-next"><div class="sec-head"><span class="n">次</span><h2>次の一手｜閉じる順番</h2></div>
+<div class="flow"><div class="box">録音まとめと提案<small>ユウキが全体像を作る</small></div><div class="arr">›</div><div class="box hot">金額・範囲・NDA<small>契約の形を確定</small></div><div class="arr">›</div><div class="box">問い合わせの受け皿<small>メール3種とフォームを集約</small></div><div class="arr">›</div><div class="box">手配と数字<small>割り当てと売上記録を自動化</small></div></div>
+<div class="grid">
+<div class="mini"><h3>ユウキ側</h3><ul class="checklist"><li>録音をまとめた提案の全体像を作る</li><li>問い合わせメールなどの実物を見て合理化案を出す</li><li>金額・範囲・NDAを含む契約案を出す</li><li>サーバー復旧後の移行段取りを用意する</li></ul></div>
+<div class="mini"><h3>萌花さん側</h3><ul class="checklist"><li>問い合わせ経路とメールアドレスの一覧</li><li>予約フォームのリンク（ミーティング中に共有済み）</li><li>契約書の確認</li><li>次回日程の希望（年内12月27日か年明けか）</li></ul></div>
+<div class="mini"><h3>決めること</h3><ul class="checklist"><li>金額と契約形態、実績公開の範囲</li><li>最初に着手する範囲と順番</li><li>次回ミーティングの日程と形</li></ul></div>
+</div></div>
+<div class="sec" id="moeka-waiting"><div class="sec-head"><h2>ユウキ判断待ち</h2><span class="tag">WAITING</span></div>
+<ul class="checklist">
+<li>金額と契約形態（月額いくらか、実績公開とロゴ掲載の範囲）</li>
+<li>最初に着手する範囲と順番（問い合わせの受け皿／手配の自動化／サーバー移行）</li>
+<li>次回ミーティングの日程（年内12月27日か、年明けか、オンラインか）</li>
+<li>このページを萌花さんへいつ送るか（今回は送らない）</li>
+<li>インバウンドもくもく会への正式な招待日程（ミーティングで案内済み）</li>
+</ul></div>
+<p class="foot">萌花さん 次の一手 ／ 2026.12.16</p>
+</div>
+
+</section>
+
 <script>
 (function(){
   var personBtns=document.querySelectorAll('.person-btn[data-person]');
-  var titles={kenichi:'ユウキのAI相談室｜けんいちさん',chihori:'ユウキのAI相談室｜ちほりさん',yoshi:'ユウキのAI相談室｜ヨシさん'};
-  var defaultSub={kenichi:'previous',chihori:'chihori-now',yoshi:'yoshi-mtg'};
-  var scrollSub={kenichi:'today',chihori:'chihori-now',yoshi:'yoshi-mtg'};
+  var titles={kenichi:'ユウキのAI相談室｜けんいちさん',chihori:'ユウキのAI相談室｜ちほりさん',yoshi:'ユウキのAI相談室｜ヨシさん',moeka:'ユウキのAI相談室｜萌花さん'};
+  var defaultSub={kenichi:'previous',chihori:'chihori-now',yoshi:'yoshi-mtg',moeka:'moeka-mtg'};
+  var scrollSub={kenichi:'today',chihori:'chihori-now',yoshi:'yoshi-mtg',moeka:'moeka-mtg'};
   var currentPerson='kenichi', currentSub='previous';
   function setActiveLane(person,href){
     var nav=document.querySelector('[data-navgroup="'+person+'"]');
@@ -662,7 +754,7 @@ body.share-mode .share-ico{display:none}
       });
     });
   });
-  var sectionMap={ 'kenichi-top':'#kenichi-top','p1':'#p1','problems':'#problems','p2':'#p2','p3':'#p3','p4':'#p4','p5':'#p5','links':'#links','chihori-state':'#chihori-now','chihori-next':'#chihori-next','chihori-links':'#chihori-links','yoshi-agenda':'#yoshi-agenda','yoshi-m2':'#yoshi-agenda','yoshi-prep':'#yoshi-prep','yoshi-links':'#yoshi-links' };
+  var sectionMap={ 'kenichi-top':'#kenichi-top','p1':'#p1','problems':'#problems','p2':'#p2','p3':'#p3','p4':'#p4','p5':'#p5','links':'#links','chihori-state':'#chihori-now','chihori-next':'#chihori-next','chihori-links':'#chihori-links','yoshi-agenda':'#yoshi-agenda','yoshi-m2':'#yoshi-agenda','yoshi-prep':'#yoshi-prep','yoshi-links':'#yoshi-links','moeka-decided':'#moeka-decided','moeka-problems-summary':'#moeka-problems','moeka-next-summary':'#moeka-next','moeka-waiting-summary':'#moeka-waiting' };
   if('IntersectionObserver' in window){
     var observer=new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
@@ -680,8 +772,8 @@ body.share-mode .share-ico{display:none}
     Object.keys(sectionMap).forEach(function(id){ var el=document.getElementById(id); if(el) observer.observe(el); });
   }
 
-  var shareTokens={kenichi:'550f77186cf2b6764b555da3',chihori:'af71765f6d1583a772c1faba',yoshi:'50d4737fc6d14b735323bab6'};
-  var shareNames={kenichi:'けんいちさん',chihori:'ちほりさん',yoshi:'ヨシさん'};
+  var shareTokens={kenichi:'550f77186cf2b6764b555da3',chihori:'af71765f6d1583a772c1faba',yoshi:'50d4737fc6d14b735323bab6',moeka:'56a0e3a5b4577be8fe1928b9'};
+  var shareNames={kenichi:'けんいちさん',chihori:'ちほりさん',yoshi:'ヨシさん',moeka:'萌花さん'};
   var toast=document.createElement('div'); toast.className='share-toast'; document.body.appendChild(toast);
   var toastTimer=null;
   function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toast.classList.remove('show');},2200); }
@@ -693,7 +785,7 @@ body.share-mode .share-ico{display:none}
     else window.prompt('本人用リンク',url);
   }); });
   var shareParam=new URLSearchParams(location.search).get('share')||'';
-  var shareMatch=shareParam.match(/^(kenichi|chihori|yoshi)-([0-9a-f]+)$/);
+  var shareMatch=shareParam.match(/^(kenichi|chihori|yoshi|moeka)-([0-9a-f]+)$/);
   if(shareMatch&&shareTokens[shareMatch[1]]===shareMatch[2]){
     var basePath=location.pathname.replace(/index\.html$/,'');
     location.replace(basePath+'share/'+shareMatch[1]+'-'+shareMatch[2]+'/'+location.hash);
@@ -711,6 +803,10 @@ body.share-mode .share-ico{display:none}
     else if(hash==='#yoshi-agenda'||hash==='#yoshi-m2'||hash==='#yoshi-prep'||hash==='#yoshi-links'){ showPerson('yoshi','yoshi-mtg',false); var ye=document.getElementById(hash.slice(1)); if(ye) ye.scrollIntoView(); setActiveLane('yoshi',hash==='#yoshi-m2'?'#yoshi-agenda':hash); }
     else if(hash==='#yoshi-problems') showPerson('yoshi','yoshi-problems',false);
     else if(hash==='#yoshi-history') showPerson('yoshi','yoshi-history',false);
+    else if(hash==='#moeka'||hash==='#moeka-mtg') showPerson('moeka','moeka-mtg',false);
+    else if(hash==='#moeka-decided'||hash==='#moeka-problems-summary'||hash==='#moeka-next-summary'||hash==='#moeka-waiting-summary'){ showPerson('moeka','moeka-mtg',false); var me=document.getElementById(hash.slice(1)); if(me) me.scrollIntoView(); }
+    else if(hash==='#moeka-problems') showPerson('moeka','moeka-problems',false);
+    else if(hash==='#moeka-next'||hash==='#moeka-waiting') showPerson('moeka','moeka-next',false);
     else if(hash==='#problems'){ showPerson('kenichi','today',false); var pe=document.getElementById('problems'); if(pe) pe.scrollIntoView(); setActiveLane('kenichi','#problems'); }
     else if(hash==='#previous') showPerson('kenichi','previous',false);
     else if(hash==='#previous2') showPerson('kenichi','previous2',false);

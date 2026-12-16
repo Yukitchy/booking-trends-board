@@ -77,6 +77,30 @@ PERSONS = {
         "lane_sub": {"#yoshi-problems": "yoshi-problems",
                      "#yoshi-history": "yoshi-history"},
     },
+    "moeka": {
+        "token": "56a0e3a5b4577be8fe1928b9",
+        "name": "萌花さん",
+        "role": "Manga Dojo Tokyo",
+        "role_long": "Manga Dojo Tokyo・合同会社Symbi",
+        "face": None,
+        "initial": "萌",
+        "og": "og-moeka-20261216.jpg",
+        "desc": "萌花さんの12/16ミーティング議事録・抱えている問題・次の一手をまとめた本人用ページ。",
+        "pill": "議事録・問題・次の一手",
+        "default_sub": "moeka-mtg",
+        "hash_sub": {"#moeka-problems": "moeka-problems",
+                     "#moeka-next": "moeka-next",
+                     "#moeka-waiting": "moeka-next"},
+        "section_map": {
+            "moeka-decided": "#moeka-decided",
+            "moeka-problems-summary": "#moeka-problems",
+            "moeka-next-summary": "#moeka-next",
+            "moeka-waiting-summary": "#moeka-waiting",
+        },
+        "lane_sub": {"#moeka-problems": "moeka-problems",
+                     "#moeka-next": "moeka-next",
+                     "#moeka-waiting": "moeka-next"},
+    },
 }
 
 NAVY = (11, 42, 122)
@@ -115,14 +139,19 @@ def make_og(person, cfg):
     d.rectangle([92, 322, 468, 348], fill=YELLOW)
     d.text((92, 248), "AI相談室", font=font(92), fill=NAVY)
     d.text((92, 392), cfg["name"], font=font(54), fill=NAVY)
-    face = Image.open(HERE / cfg["face"]).convert("RGB")
-    side = min(face.size)
-    face = face.crop(((face.width - side) // 2, (face.height - side) // 2,
-                      (face.width + side) // 2, (face.height + side) // 2))
-    face = face.resize((430, 430), Image.LANCZOS)
-    mask = Image.new("L", (430, 430), 0)
-    ImageDraw.Draw(mask).ellipse([0, 0, 430, 430], fill=255)
-    img.paste(face, (700, 100), mask)
+    if cfg.get("face"):
+        face = Image.open(HERE / cfg["face"]).convert("RGB")
+        side = min(face.size)
+        face = face.crop(((face.width - side) // 2, (face.height - side) // 2,
+                          (face.width + side) // 2, (face.height + side) // 2))
+        face = face.resize((430, 430), Image.LANCZOS)
+        mask = Image.new("L", (430, 430), 0)
+        ImageDraw.Draw(mask).ellipse([0, 0, 430, 430], fill=255)
+        img.paste(face, (700, 100), mask)
+    else:
+        d.ellipse([700, 100, 1130, 530], fill=BLUE, outline=INK, width=6)
+        d.text((915, 315), cfg.get("initial", "?"), font=font(220),
+               fill=(255, 255, 255), anchor="mm")
     img.save(HERE / cfg["og"], quality=90)
     print("og:", cfg["og"])
 
@@ -262,6 +291,8 @@ def build_page(person, cfg, src):
         other_cfg = PERSONS[other]
         for needle in (other_cfg["name"], other_cfg["token"], other_cfg["face"],
                        f'data-person="{other}"', f'person-{other}'):
+            if not needle:
+                continue
             assert needle not in html, f"{person}: '{needle}' が残っている"
     assert cfg["name"] in html and cfg["og"] in html
 
