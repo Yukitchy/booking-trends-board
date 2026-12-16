@@ -118,6 +118,34 @@ footer{max-width:880px;margin:26px auto 0;padding:0 16px;color:var(--muted);font
   border-radius:999px;font-size:11px;min-width:20px;height:20px;display:inline-flex;align-items:center;
   justify-content:center;padding:0 5px;line-height:1}
 .hidden{display:none!important}
+/* 案3 音声 / 案4 単語 / 案5 模試 */
+.speakrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.speakbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:2px solid var(--ai);
+  background:#fff;color:var(--ai);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;
+  cursor:pointer;font-family:inherit;line-height:1.2}
+.speakbtn:disabled{opacity:.45;cursor:not-allowed}
+.speaknote{font-size:12px;color:var(--muted)}
+.timerbar{height:10px;background:#efe3c8;border-radius:999px;overflow:hidden;margin-top:8px}
+.timerbar i{display:block;height:100%;background:var(--shu);border-radius:999px;transition:width .25s linear}
+.timertxt{font-weight:900;color:var(--shu);font-size:17px}
+.wordrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid var(--line);
+  border-radius:14px;padding:12px 14px;margin-top:10px}
+.wordrow .w{font-size:21px;font-weight:800;color:var(--ai);flex:0 0 auto}
+.wordrow .r{font-size:14px;color:var(--brown)}
+.wordrow .m{font-size:14px;color:var(--ink)}
+.wordrow .src{margin-left:auto;font-size:12px;color:var(--muted);flex:0 0 auto;text-align:right}
+.wordrow.done{opacity:.45}
+.wordrow label{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--brown);
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.wordrow input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok)}
+.bigscore{font-size:44px;font-weight:900;color:var(--ai);text-align:center;margin:8px 0}
+.mockopts{display:grid;gap:10px;margin-top:12px}
+@media print{
+  header,.topnav,.bottomnav,footer,.noprint{display:none!important}
+  body{background:#fff}.wrap{padding:0;max-width:none}
+  .card{border:none;margin:0;padding:0}
+  .wordrow{break-inside:avoid;border-color:#999}
+}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .stat{flex:1;min-width:96px;background:#fff6dd;border-radius:14px;padding:10px;text-align:center}
 .stat b{display:block;font-size:22px;color:var(--ai)}
@@ -149,7 +177,12 @@ let progress = JSON.parse(localStorage.getItem(LS_PROG)||'{}');
 let level = localStorage.getItem(LS_LEVEL)||'N5';
 if(!unlocked.includes(level)) level = unlocked[0]||'N5';
 let view = unlocked.length ? 'home' : 'lock';
-let quiz = null; // {list:[{level,no}], idx, mode:'chapter'|'review'|'continue', chapterIdx}
+let quiz = null;
+let mockTimer = null;
+const LS_RATE='jlpt-drill-rate', LS_WDONE='jlpt-drill-words-done', LS_MOCK='jlpt-drill-mock-history';
+let rate = parseFloat(localStorage.getItem(LS_RATE)||'0.9');
+let wordsDone = JSON.parse(localStorage.getItem(LS_WDONE)||'{}');
+let wordsScope = 'missed'; // {list:[{level,no}], idx, mode:'chapter'|'review'|'continue', chapterIdx}
 
 const $app = document.getElementById('app');
 const esc = s => s.replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -178,9 +211,73 @@ function applyUnlock(k){
   save();
 }
 
+/* 案3 音声読み上げ：ブラウザ標準の音声合成。答える前は正解が漏れる読み方をしない */
+const canSpeak = 'speechSynthesis' in window;
+function speak(text, lang){
+  if(!canSpeak) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang||'ja-JP'; u.rate = rate;
+  const v = speechSynthesis.getVoices().find(v=>v.lang && v.lang.startsWith(u.lang.slice(0,2)));
+  if(v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+const plainQ = q => q.q.replace(/\*\*/g,'');
+function speakRowHtml(q, answered){
+  if(!canSpeak) return '';
+  const isReading = q.type_en==='Kanji Reading';
+  let btns='';
+  if(!answered && isReading){
+    btns = `<button class="speakbtn" disabled>▶ Listen</button>
+      <span class="speaknote">Listen unlocks after you answer, so the reading isn't given away.</span>`;
+  } else if(!answered){
+    btns = `<button class="speakbtn" id="speakQ">▶ Listen to the question</button>`;
+  } else {
+    btns = `<button class="speakbtn" id="speakQ">▶ Listen to the sentence</button>
+      <button class="speakbtn" id="speakExp">▶ Listen to the explanation</button>`;
+  }
+  return `<div class="speakrow">${btns}
+    <button class="speakbtn" id="rateBtn" title="Reading speed">${rate<1?'🐢 Slow':'Normal speed'}</button>
+    <span class="speaknote">Synthesized voice — accent may vary by device.</span></div>`;
+}
+function bindSpeak(q, answered){
+  if(!canSpeak) return;
+  const sq=document.getElementById('speakQ');
+  if(sq) sq.onclick=()=>{
+    let text = plainQ(q);
+    if(answered && q.type_en==='Kanji Reading')
+      text = q.q.replace(/\*\*(.+?)\*\*/, q.answer_text);
+    else if(answered)
+      text = text.replace('（　）', q.answer_text).replace(/＿＿/g,'');
+    speak(text,'ja-JP');
+  };
+  const se=document.getElementById('speakExp');
+  if(se) se.onclick=()=>speak(q.exp,'en-US');
+  const rb=document.getElementById('rateBtn');
+  if(rb) rb.onclick=()=>{ rate = rate<1?1:0.75; localStorage.setItem(LS_RATE,String(rate));
+    rb.textContent = rate<1?'🐢 Slow':'Normal speed'; };
+}
+
+/* 案4 弱点単語：間違えた問題から単語・読み・意味を抽出。取れない分は作らず分ける */
+function wordOf(q){
+  const target = (q.q.match(/\*\*(.+?)\*\*/)||[])[1]||'';
+  const eq = (q.exp.match(/=\s*([^.()]+?)(?:\s*\(|\.|$)/)||[])[1];
+  const paren = (q.exp.match(/\(([^)]+)\)/)||[])[1];
+  if(q.type_en==='Kanji Reading')
+    return {word:target, reading:q.answer_text, meaning:eq?eq.trim():''};
+  if(q.type_en==='Orthography (Kanji Writing)')
+    return {word:q.answer_text, reading:target, meaning:paren?paren.trim():''};
+  if(q.type_en==='Paraphrase')
+    return {word:target, reading:'', meaning:(paren||eq||'').trim()};
+  if(q.type_en==='Sentence Building (★)')
+    return null; // 単語1つに切り出せない形式。全文復習として分ける
+  // Word in Context / Grammar Form
+  return {word:q.answer_text, reading:'', meaning:eq?eq.trim():'', note:eq?'':q.exp};
+}
+
 function renderNav(){
   const wrong = unlocked.length ? wrongList(level).length : 0;
-  const items = [['home','Home'],['review','Review'+(wrong?` <span class="badge">${wrong}</span>`:'')]];
+  const items = [['home','Home'],['review','Review'+(wrong?` <span class="badge">${wrong}</span>`:'')],['words','Words'],['mock','Mock test']];
   if(REQUIRE_CODE) items.push(['code','Access code']);
   const html = items.map(([v,label])=>
     `<button data-view="${v}" aria-selected="${view===v||(v==='home'&&view==='quiz')}" ${unlocked.length?'':'disabled'}>${label}</button>`).join('');
@@ -240,6 +337,8 @@ function renderHome(){
   ${next?`<button class="bigbtn" id="continueBtn">${answeredCount(level)?'Continue':'Start'} — Question ${next.no}</button>`
         :`<button class="bigbtn" id="continueBtn">Start again from Question 1</button>`}
   ${wrong?`<button class="bigbtn secondary" id="reviewBtn">Review ${wrong} missed question${wrong>1?'s':''}</button>`:''}
+  <button class="bigbtn ghost" id="mockBtn">⏱ Mock test (timed, no explanations until the end)</button>
+  <button class="bigbtn ghost" id="wordsBtn">📝 Weak-word list${wrong?` (${wrong} missed)`:''} — printable</button>
   <div class="chapters">` + CHAPTERS.map((c,ci)=>{
     const qs = chapterQs(level,ci);
     const done = qs.filter(q=>prog(level,q.no)).length;
@@ -261,6 +360,8 @@ function renderHome(){
     view='quiz';render();};
   const rb=document.getElementById('reviewBtn');
   if(rb) rb.onclick=()=>{view='review';render();};
+  document.getElementById('mockBtn').onclick=()=>{view='mock';render();};
+  document.getElementById('wordsBtn').onclick=()=>{view='words';render();};
 }
 
 function renderReview(){
@@ -303,7 +404,169 @@ function renderCode(msg, ok){
     }};
 }
 
+
+/* 案4 弱点単語リスト */
+function renderWords(){
+  const missed = wrongList(level);
+  const source = wordsScope==='missed' ? missed : DATA[level];
+  const entries=[], sentences=[];
+  source.forEach(q=>{ const w=wordOf(q);
+    if(w && w.word) entries.push({q,w}); else sentences.push(q); });
+  const key = q => level+'-'+q.no;
+  $app.innerHTML = `<section class="card">
+  <h2 class="serif">Weak-word list — ${level}</h2>
+  <p class="sub noprint">Words collected automatically from ${wordsScope==='missed'?'the questions you missed':'all '+level+' questions'}.
+  Meanings come from each question's own explanation — nothing is invented.
+  Check “覚えた” when a word sticks; it stays on the list, just faded.</p>
+  <div class="levels noprint">${levelTabs()}
+    <button class="pill" id="scopeMissed" aria-selected="${wordsScope==='missed'}">Missed only (${missed.length})</button>
+    <button class="pill" id="scopeAll" aria-selected="${wordsScope==='all'}">All ${level} words</button>
+    <button class="pill" id="printBtn">🖨 Print</button></div>
+  ${entries.length? entries.map(({q,w})=>`
+    <div class="wordrow ${wordsDone[key(q)]?'done':''}">
+      <span class="w serif">${esc(w.word)}</span>
+      <span style="flex:1;min-width:130px"><span class="r">${esc(w.reading)}</span>
+      ${w.meaning?`<span class="m"> · ${esc(w.meaning)}</span>`:''}
+      ${w.note?`<span class="m" style="display:block;font-size:13px;color:var(--muted)">${esc(w.note)}</span>`:''}</span>
+      <span class="src">Q${q.no}<br>${esc(q.type_en)}</span>
+      <label class="noprint"><input type="checkbox" data-done="${q.no}" ${wordsDone[key(q)]?'checked':''}>覚えた</label>
+    </div>`).join('')
+  : `<div class="empty"><img src="img/mascot.png" alt="">No missed questions in ${level} yet, so no weak words either.<br>Miss one and its word will wait for you here.</div>`}
+  ${sentences.length?`<h2 class="serif" style="margin-top:22px;font-size:17px">Sentence building — review the whole sentence</h2>
+    <p class="sub">These can't be cut down to one word, so they are listed as full questions.</p>`+
+    sentences.map(q=>`<div class="wordrow"><span class="m">${qfmt(q.q)}</span>
+      <span class="src">Q${q.no}<br>★ = ${esc(q.answer_text)}</span></div>`).join(''):''}
+  </section>`;
+  document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;save();render();});
+  document.getElementById('scopeMissed').onclick=()=>{wordsScope='missed';render();};
+  document.getElementById('scopeAll').onclick=()=>{wordsScope='all';render();};
+  document.getElementById('printBtn').onclick=()=>window.print();
+  document.querySelectorAll('[data-done]').forEach(cb=>cb.onchange=()=>{
+    wordsDone[level+'-'+cb.dataset.done]=cb.checked;
+    localStorage.setItem(LS_WDONE,JSON.stringify(wordsDone)); render(); });
+}
+
+/* 案5 タイマー模試モード */
+function renderMockSetup(){
+  const scopes = CHAPTERS.map((c,ci)=>{
+    const n=chapterQs(level,ci).length;
+    return {id:'ch'+ci,label:`${c[1]} ${c[2]} (${n} questions)`,list:chapterQs(level,ci)};
+  });
+  scopes.push({id:'all',label:`Whole ${level} (100 questions)`,list:DATA[level]});
+  $app.innerHTML = `<section class="card"><h2 class="serif">Mock test — ${level}</h2>
+  <p class="sub">Timed, like the real thing. No explanations until the end.
+  When time runs out, the test is scored automatically. Missed questions join your review list.</p>
+  ${levelTabs()}
+  <div class="mockopts">
+    <label class="sub" style="margin:0">Scope
+      <select id="mockScope" style="width:100%;font-size:16px;padding:12px;border:2px solid var(--brown);border-radius:12px;background:#fff;font-family:inherit">
+      ${scopes.map((sc,i)=>`<option value="${i}">${esc(sc.label)}</option>`).join('')}</select></label>
+    <label class="sub" style="margin:0">Time per question
+      <select id="mockPace" style="width:100%;font-size:16px;padding:12px;border:2px solid var(--brown);border-radius:12px;background:#fff;font-family:inherit">
+      <option value="30">30 seconds (tight)</option>
+      <option value="45" selected>45 seconds (standard)</option>
+      <option value="60">60 seconds (relaxed)</option></select></label>
+    <p class="sub" id="mockTotal" style="margin:0"></p>
+  </div>
+  <button class="bigbtn" id="mockStart">Start mock test</button></section>`;
+  document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;save();render();});
+  const upd=()=>{ const sc=scopes[+document.getElementById('mockScope').value];
+    const pace=+document.getElementById('mockPace').value;
+    const total=sc.list.length*pace;
+    document.getElementById('mockTotal').textContent=
+      `${sc.list.length} questions · time limit ${Math.floor(total/60)} min ${total%60? (total%60)+' sec':''}`; };
+  document.getElementById('mockScope').onchange=upd;
+  document.getElementById('mockPace').onchange=upd; upd();
+  document.getElementById('mockStart').onclick=()=>{
+    const sc=scopes[+document.getElementById('mockScope').value];
+    const pace=+document.getElementById('mockPace').value;
+    quiz={list:sc.list.map(q=>({level,no:q.no})),idx:0,mode:'mock',
+      answers:{},scopeId:sc.id,scopeLabel:sc.label,totalSec:sc.list.length*pace,
+      startedAt:Date.now(),deadline:Date.now()+sc.list.length*pace*1000};
+    view='quiz'; render(); };
+}
+
+function finishMock(timedOut){
+  clearInterval(mockTimer); mockTimer=null;
+  const list=quiz.list;
+  let score=0; const wrong=[];
+  list.forEach(item=>{
+    const q=DATA[item.level].find(x=>x.no===item.no);
+    const sel=quiz.answers[item.no]||0;
+    const correct=sel===q.answer_no;
+    if(correct) score++; else wrong.push({q,sel});
+    progress[item.level]=progress[item.level]||{};
+    progress[item.level][q.no]={sel,correct,ts:Date.now()};
+  });
+  save();
+  const usedSec=Math.min(quiz.totalSec,Math.round((Date.now()-quiz.startedAt)/1000));
+  const hist=JSON.parse(localStorage.getItem(LS_MOCK)||'{}');
+  const hkey=level+'-'+quiz.scopeId;
+  const prev=hist[hkey];
+  hist[hkey]={score,total:list.length,usedSec,ts:Date.now()};
+  localStorage.setItem(LS_MOCK,JSON.stringify(hist));
+  const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  $app.innerHTML=`<section class="card"><h2 class="serif" style="text-align:center">Mock test result — ${level}</h2>
+    <p class="sub" style="text-align:center">${esc(quiz.scopeLabel)}${timedOut?' · ⏰ time up':''}</p>
+    <p class="bigscore">${score} / ${list.length}</p>
+    <div class="stats">
+      <div class="stat"><b>${mmss(usedSec)}</b><span>time used</span></div>
+      <div class="stat"><b>${prev? (score-prev.score>=0?'+':'')+(score-prev.score) : '—'}</b><span>vs previous${prev?` (${prev.score}/${prev.total})`:''}</span></div>
+      <div class="stat"><b>${wrong.length}</b><span>missed → review list</span></div>
+    </div>
+    ${wrong.length?`<h2 class="serif" style="margin-top:20px;font-size:17px">Missed questions &amp; explanations</h2>`+
+      wrong.map(({q,sel})=>`<div class="explain show" style="margin-top:10px">
+        <span class="verdict ng">Q${q.no} ✗</span> <span>${qfmt(q.q)}</span>
+        <p><b>Answer: ${q.answer_no}. ${esc(q.answer_text)}</b>${sel?` · you chose ${sel}. ${esc(q.choices[sel-1])}`:' · no answer'}</p>
+        <p>${esc(q.exp)}</p></div>`).join(''):''}
+    ${wrong.length?`<button class="bigbtn secondary" id="toReview">Review missed questions</button>`:''}
+    <button class="bigbtn" id="toHome">Back to chapter list</button></section>`;
+  quiz=null; renderNav();
+  document.getElementById('toHome').onclick=()=>{view='home';render();};
+  const tr=document.getElementById('toReview');
+  if(tr) tr.onclick=()=>{view='review';render();};
+  window.scrollTo(0,0);
+}
+
+function renderMockQuiz(){
+  const {list,idx}=quiz;
+  if(idx>=list.length){ finishMock(false); return; }
+  const item=list[idx], q=DATA[item.level].find(x=>x.no===item.no);
+  const ci=CHAPTERS.findIndex(c=>c[0]===q.type_en);
+  const sel=quiz.answers[q.no]||0;
+  $app.innerHTML=`<section class="card">
+    <div class="qhead"><span class="chip">⏱ Mock · ${item.level} · ${esc(CHAPTERS[ci][2])}</span>
+    <span class="timertxt" id="timerTxt">--:--</span>
+    <span class="qno">Q${q.no} · ${idx+1} of ${list.length}</span></div>
+    <div class="timerbar"><i id="timerBar" style="width:100%"></i></div>
+    <p class="qtext">${qfmt(q.q)}</p>
+    <p class="instr">${esc(CHAPTERS[ci][3])} Explanations come at the end.</p>
+    <div class="choices">`+q.choices.map((c,i)=>
+      `<button class="choice" data-i="${i+1}" style="${sel===i+1?'border-color:var(--ai);background:#e8eef7':''}">
+       <span class="num">${i+1}</span><span>${esc(c)}</span></button>`).join('')+`
+    </div>
+    <button class="bigbtn" id="nextBtn">${idx+1<list.length?'Next':'Finish & score'}</button>
+    <button class="bigbtn ghost" id="quitBtn">Quit mock test (not scored)</button>
+  </section>`;
+  document.querySelectorAll('.choice').forEach(btn=>btn.onclick=()=>{
+    quiz.answers[q.no]=+btn.dataset.i; renderMockQuiz(); });
+  document.getElementById('nextBtn').onclick=()=>{quiz.idx++;window.scrollTo(0,0);renderMockQuiz();};
+  document.getElementById('quitBtn').onclick=()=>{
+    if(confirm('Quit this mock test? It will not be scored.')){
+      clearInterval(mockTimer);mockTimer=null;quiz=null;view='home';render();}};
+  const tick=()=>{
+    if(!quiz||quiz.mode!=='mock') return;
+    const left=Math.max(0,quiz.deadline-Date.now());
+    const t=document.getElementById('timerTxt'), b=document.getElementById('timerBar');
+    if(t) t.textContent=`${Math.floor(left/60000)}:${String(Math.floor(left/1000)%60).padStart(2,'0')}`;
+    if(b) b.style.width=(left/(quiz.totalSec*1000)*100)+'%';
+    if(left<=0) finishMock(true);
+  };
+  clearInterval(mockTimer); tick(); mockTimer=setInterval(tick,250);
+}
+
 function renderQuiz(){
+  if(quiz && quiz.mode==='mock'){ renderMockQuiz(); return; }
   const {list,idx} = quiz;
   if(idx>=list.length){
     const wrong = wrongList(level).length;
@@ -327,6 +590,7 @@ function renderQuiz(){
     <div class="bar"><i style="width:${idx/list.length*100}%"></i></div>
     <p class="qtext">${qfmt(q.q)}</p>
     <p class="instr">${esc(CHAPTERS[ci][3])}</p>
+    <div id="speakArea">${speakRowHtml(q,false)}</div>
     <div class="choices">` + q.choices.map((c,i)=>
       `<button class="choice" data-i="${i+1}"><span class="num">${i+1}</span><span>${esc(c)}</span></button>`).join('') + `
     </div>
@@ -335,6 +599,7 @@ function renderQuiz(){
     <button class="bigbtn ghost" id="quitBtn">Back to chapter list</button>
   </section>`;
   document.getElementById('quitBtn').onclick=()=>{view='home';quiz=null;render();};
+  bindSpeak(q,false);
   document.querySelectorAll('.choice').forEach(btn=>btn.onclick=()=>{
     const sel=+btn.dataset.i, correct = sel===q.answer_no;
     progress[item.level]=progress[item.level]||{};
@@ -350,6 +615,8 @@ function renderQuiz(){
     ex.innerHTML=`<span class="verdict ${correct?'ok':'ng'}">${correct?'✓ せいかい！ Correct!':'✗ ざんねん… Not quite.'}</span>
       <p><b>Answer: ${q.answer_no}. ${esc(q.answer_text)}</b></p><p>${esc(q.exp)}</p>`;
     ex.classList.add('show');
+    document.getElementById('speakArea').innerHTML=speakRowHtml(q,true);
+    bindSpeak(q,true);
     const nb=document.getElementById('nextBtn');
     nb.classList.remove('hidden');
     nb.onclick=()=>{quiz.idx++;render();window.scrollTo(0,0);};
@@ -358,12 +625,16 @@ function renderQuiz(){
 }
 
 function render(){
+  if(canSpeak) speechSynthesis.cancel();
+  if(!(quiz&&quiz.mode==='mock'&&view==='quiz')){ clearInterval(mockTimer); mockTimer=null; }
   renderNav();
   if(view==='lock') renderLock();
   else if(view==='home') renderHome();
   else if(view==='review') renderReview();
   else if(view==='code') renderCode();
   else if(view==='quiz') renderQuiz();
+  else if(view==='words') renderWords();
+  else if(view==='mock') renderMockSetup();
 }
 document.getElementById('logoHome').onclick=e=>{e.preventDefault();
   view=unlocked.length?'home':'lock';quiz=null;render();};
