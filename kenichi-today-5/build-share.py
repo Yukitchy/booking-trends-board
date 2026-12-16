@@ -85,12 +85,15 @@ PERSONS = {
         "face": None,
         "initial": "萌",
         "og": "og-moeka-20261216.jpg",
-        "desc": "萌花さんの12/16ミーティング議事録・抱えている問題・次の一手をまとめた本人用ページ。",
-        "pill": "議事録・問題・次の一手",
+        "desc": "萌花さんの12/16ミーティング議事録・提案・進め方と料金・ロードマップをまとめた本人用ページ。",
+        "pill": "議事録・提案・ロードマップ",
         "default_sub": "moeka-mtg",
         "hash_sub": {"#moeka-problems": "moeka-problems",
                      "#moeka-next": "moeka-next",
-                     "#moeka-waiting": "moeka-next"},
+                     "#moeka-waiting": "moeka-next",
+                     "#moeka-proposal": "moeka-proposal",
+                     "#moeka-how": "moeka-proposal",
+                     "#moeka-roadmap": "moeka-proposal"},
         "section_map": {
             "moeka-decided": "#moeka-decided",
             "moeka-problems-summary": "#moeka-problems",
@@ -100,7 +103,10 @@ PERSONS = {
         },
         "lane_sub": {"#moeka-problems": "moeka-problems",
                      "#moeka-next": "moeka-next",
-                     "#moeka-waiting": "moeka-next"},
+                     "#moeka-waiting": "moeka-next",
+                     "#moeka-proposal": "moeka-proposal",
+                     "#moeka-how": "moeka-proposal",
+                     "#moeka-roadmap": "moeka-proposal"},
     },
 }
 
@@ -210,7 +216,9 @@ SHARE_JS = """
       var target=a.getAttribute('data-tablink')||cfg.lane_sub[href]||cfg.default_sub;
       showSub(target);
       setActiveLane(href);
-      if(target!==cfg.default_sub) window.scrollTo({top:0,behavior:'smooth'});
+      var el=document.getElementById(href.slice(1));
+      if(el&&target!==cfg.default_sub) setTimeout(function(){ el.scrollIntoView({behavior:'smooth'}); },30);
+      else if(target!==cfg.default_sub) window.scrollTo({top:0,behavior:'smooth'});
     });
   });
   if('IntersectionObserver' in window){

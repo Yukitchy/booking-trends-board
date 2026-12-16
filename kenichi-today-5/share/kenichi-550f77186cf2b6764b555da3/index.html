@@ -198,6 +198,38 @@ body.share-mode .share-ico{display:none}
   .tblwrap td[data-label]::before{content:attr(data-label);position:absolute;left:0;top:8px;width:86px;font-size:11px;font-weight:900;color:#2563eb;line-height:1.45;letter-spacing:.02em}
   .tblwrap td[data-label^="放置すると"]{color:#b91c1c;font-weight:800}
 }
+
+/* 提案資料：できそうなこと・進め方・ロードマップ */
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.prop{border:2px solid #bfdbfe;border-radius:14px;padding:14px 16px;background:#fff}
+.prop h3{margin:0 0 8px;font-size:15px;color:#1e3a8a;line-height:1.5}
+.prop h3 .pn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#2563eb;color:#fff;font-size:12.5px;font-weight:900;line-height:1;margin-right:8px;vertical-align:2px}
+.prop p{margin:0 0 8px;font-size:13.5px;line-height:1.7}
+.prop p:last-child{margin-bottom:0}
+.prop .easy{background:#eef6ff;border-radius:10px;padding:8px 11px;font-weight:800;color:#1e3a8a}
+.prop .proof{color:#52627a;font-size:12.5px}
+.price-hero{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;border:3px solid #161616;border-radius:18px;box-shadow:5px 5px 0 #ffe45c;padding:18px 22px;margin:16px 0;background:#fff}
+.price-hero .amt{font-size:clamp(30px,6vw,44px);font-weight:900;color:#1e3a8a;line-height:1.15;white-space:nowrap}
+.price-hero .amt small{font-size:15px;color:#52627a;font-weight:800}
+.price-hero p{margin:0;flex:1 1 260px;font-size:14px;line-height:1.75}
+.road{display:flex;align-items:stretch;gap:0;margin:20px 0 6px;counter-reset:road}
+.road .rm{flex:1 1 0;min-width:0;position:relative;padding:34px 8px 0;text-align:left}
+.road .rm::before{counter-increment:road;content:counter(road);position:absolute;top:0;left:8px;width:26px;height:26px;border-radius:50%;background:#2563eb;color:#fff;font-size:13px;font-weight:900;line-height:26px;text-align:center;z-index:1}
+.road .rm::after{content:'';position:absolute;top:12px;left:34px;right:-4px;border-top:3px solid #bfdbfe}
+.road .rm:last-child::after{display:none}
+.road .rm.hot::before{background:#161616;color:#ffe45c}
+.road .when{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:900;color:#2563eb;letter-spacing:.04em;line-height:1.4}
+.road h3{margin:3px 0 5px;font-size:13.5px;color:#1e3a8a;line-height:1.5}
+.road p{margin:0;font-size:12px;color:#52627a;line-height:1.65}
+@media(max-width:720px){
+.road{flex-direction:column;margin:16px 0 4px}
+.road .rm{padding:2px 0 18px 46px}
+.road .rm::before{left:0;top:0;width:30px;height:30px;line-height:30px;font-size:14px}
+.road .rm::after{top:34px;left:14px;right:auto;bottom:-2px;border-top:none;border-left:3px solid #bfdbfe}
+.road h3{font-size:15px}
+.road p{font-size:13px}
+.price-hero{padding:16px}
+}
 </style></head><body class="share-mode"><div class="layout">
 <aside>
 <div class="service-name"><img src="../../yuuki-ai-logo-20261213.png" alt="ユウキのAI相談室"></div>
@@ -429,7 +461,9 @@ body.share-mode .share-ico{display:none}
       var target=a.getAttribute('data-tablink')||cfg.lane_sub[href]||cfg.default_sub;
       showSub(target);
       setActiveLane(href);
-      if(target!==cfg.default_sub) window.scrollTo({top:0,behavior:'smooth'});
+      var el=document.getElementById(href.slice(1));
+      if(el&&target!==cfg.default_sub) setTimeout(function(){ el.scrollIntoView({behavior:'smooth'}); },30);
+      else if(target!==cfg.default_sub) window.scrollTo({top:0,behavior:'smooth'});
     });
   });
   if('IntersectionObserver' in window){

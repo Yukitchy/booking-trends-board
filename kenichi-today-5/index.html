@@ -198,6 +198,38 @@ body.share-mode .share-ico{display:none}
   .tblwrap td[data-label]::before{content:attr(data-label);position:absolute;left:0;top:8px;width:86px;font-size:11px;font-weight:900;color:#2563eb;line-height:1.45;letter-spacing:.02em}
   .tblwrap td[data-label^="放置すると"]{color:#b91c1c;font-weight:800}
 }
+
+/* 提案資料：できそうなこと・進め方・ロードマップ */
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.prop{border:2px solid #bfdbfe;border-radius:14px;padding:14px 16px;background:#fff}
+.prop h3{margin:0 0 8px;font-size:15px;color:#1e3a8a;line-height:1.5}
+.prop h3 .pn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#2563eb;color:#fff;font-size:12.5px;font-weight:900;line-height:1;margin-right:8px;vertical-align:2px}
+.prop p{margin:0 0 8px;font-size:13.5px;line-height:1.7}
+.prop p:last-child{margin-bottom:0}
+.prop .easy{background:#eef6ff;border-radius:10px;padding:8px 11px;font-weight:800;color:#1e3a8a}
+.prop .proof{color:#52627a;font-size:12.5px}
+.price-hero{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;border:3px solid #161616;border-radius:18px;box-shadow:5px 5px 0 #ffe45c;padding:18px 22px;margin:16px 0;background:#fff}
+.price-hero .amt{font-size:clamp(30px,6vw,44px);font-weight:900;color:#1e3a8a;line-height:1.15;white-space:nowrap}
+.price-hero .amt small{font-size:15px;color:#52627a;font-weight:800}
+.price-hero p{margin:0;flex:1 1 260px;font-size:14px;line-height:1.75}
+.road{display:flex;align-items:stretch;gap:0;margin:20px 0 6px;counter-reset:road}
+.road .rm{flex:1 1 0;min-width:0;position:relative;padding:34px 8px 0;text-align:left}
+.road .rm::before{counter-increment:road;content:counter(road);position:absolute;top:0;left:8px;width:26px;height:26px;border-radius:50%;background:#2563eb;color:#fff;font-size:13px;font-weight:900;line-height:26px;text-align:center;z-index:1}
+.road .rm::after{content:'';position:absolute;top:12px;left:34px;right:-4px;border-top:3px solid #bfdbfe}
+.road .rm:last-child::after{display:none}
+.road .rm.hot::before{background:#161616;color:#ffe45c}
+.road .when{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:900;color:#2563eb;letter-spacing:.04em;line-height:1.4}
+.road h3{margin:3px 0 5px;font-size:13.5px;color:#1e3a8a;line-height:1.5}
+.road p{margin:0;font-size:12px;color:#52627a;line-height:1.65}
+@media(max-width:720px){
+.road{flex-direction:column;margin:16px 0 4px}
+.road .rm{padding:2px 0 18px 46px}
+.road .rm::before{left:0;top:0;width:30px;height:30px;line-height:30px;font-size:14px}
+.road .rm::after{top:34px;left:14px;right:auto;bottom:-2px;border-top:none;border-left:3px solid #bfdbfe}
+.road h3{font-size:15px}
+.road p{font-size:13px}
+.price-hero{padding:16px}
+}
 </style></head><body><div class="layout">
 <aside>
 <div class="service-name"><img src="yuuki-ai-logo-20261213.png" alt="ユウキのAI相談室"></div>
@@ -242,8 +274,11 @@ body.share-mode .share-ico{display:none}
 <a class="lane" href="#moeka-decided" data-tablink="moeka-mtg">1 決まったこと<small>コンサル開始の合意</small></a>
 <a class="lane" href="#moeka-problems" data-tablink="moeka-problems">2 抱えている問題<small>診断カルテ</small></a>
 <a class="lane" href="#moeka-next" data-tablink="moeka-next">3 次の一手<small>最初に閉じる順番</small></a>
-<a class="lane" href="#moeka-waiting" data-tablink="moeka-next">ユウキ判断待ち<small>金額・範囲・日程</small></a>
+<a class="lane" href="#moeka-waiting" data-tablink="moeka-next">ユウキ判断待ち<small>範囲・日程</small></a>
 <a class="lane" href="#moeka-links" data-tablink="moeka-mtg">4 実物リンクと写真<small>MANGA DOJO Tokyoの現場</small></a>
+<a class="lane" href="#moeka-proposal" data-tablink="moeka-proposal">5 提案・できそうなこと<small>課題ごとの打ち手</small></a>
+<a class="lane" href="#moeka-how" data-tablink="moeka-proposal">6 進め方と月1万円<small>含まれるもの・含まれないもの</small></a>
+<a class="lane" href="#moeka-roadmap" data-tablink="moeka-proposal">7 ロードマップ<small>2027年6・7月まで</small></a>
 </nav>
 </aside>
 <main>
@@ -613,7 +648,7 @@ body.share-mode .share-ico{display:none}
 <p class="pdesc">漫画家8人・通訳5〜6人で漫画ワークショップを回している相手。体験そのものは回っていて、今の山場は<b class="mark">問い合わせ対応と講師・通訳の手配という手作業を、仕組みに変えること</b>です。</p>
 <div class="plinks"><a href="https://www.animesenseijp.com/" target="_blank" rel="noopener">ユウキのツアーサイト ↗</a><a href="https://www.animesenseijp.com/lessons/" target="_blank" rel="noopener">日本語レッスン ↗</a><a href="https://www.airbnb.com/experiences/386416" target="_blank" rel="noopener">Airbnb体験（レビュー） ↗</a><a href="https://www.instagram.com/yukianimesensei/" target="_blank" rel="noopener">Instagram @yukianimesensei ↗</a></div>
 </div></div>
-<div class="tabs" role="tablist" aria-label="萌花さんの表示切替"><button type="button" class="on" data-tab="moeka-mtg" role="tab" aria-selected="true">12/16 MTG議事録</button><button type="button" data-tab="moeka-problems" role="tab" aria-selected="false">抱えている問題</button><button type="button" data-tab="moeka-next" role="tab" aria-selected="false">次の一手と判断待ち</button></div>
+<div class="tabs" role="tablist" aria-label="萌花さんの表示切替"><button type="button" class="on" data-tab="moeka-mtg" role="tab" aria-selected="true">12/16 MTG議事録</button><button type="button" data-tab="moeka-problems" role="tab" aria-selected="false">抱えている問題</button><button type="button" data-tab="moeka-next" role="tab" aria-selected="false">次の一手と判断待ち</button><button type="button" data-tab="moeka-proposal" role="tab" aria-selected="false">提案とロードマップ</button></div>
 
 <div class="tabpanel" id="tab-moeka-mtg" data-subpanel="moeka-mtg">
 <p class="lead0">2026年12月16日9:39から約74分のミーティング議事録です。ユウキの顧客管理・予約ツールの実物を見ながら、<b class="mark">AIコンサルを始める方向で合意</b>し、萌花さんの困りごとを洗い出しました。</p>
@@ -629,7 +664,7 @@ body.share-mode .share-ico{display:none}
 
 <div class="sec" id="moeka-decided"><div class="sec-head"><span class="n">1</span><h2>決まったこと</h2><span class="tag">DECIDED</span></div>
 <div class="grid">
-<div class="mini"><h3>AIコンサルを始める</h3><p>「やりましょうか」「やりたい」で合意。最初は安く始め、ユウキ側は実績づくり（仕事をした事実とロゴの掲載）を目的にする。金額と契約の形は未確定で、次に詰める。</p></div>
+<div class="mini"><h3>AIコンサルを始める</h3><p>「やりましょうか」「やりたい」で合意。最初は安く始め、ユウキ側は実績づくり（仕事をした事実とロゴの掲載）を目的にする。料金は月1万円で提案し、契約の細部を次に詰める（「提案とロードマップ」タブ）。</p></div>
 <div class="mini"><h3>進め方</h3><p>毎月、やっていることを見ながら困りごとを雑談の中で組み上げ、次にやることを決めていく。基本はオンライン、距離が近いので対面でも可。</p></div>
 <div class="mini"><h3>情報の渡し方</h3><p>問い合わせメールなどの実物をユウキが見て、合理化の案を出す。情報を渡す前提としてNDA（秘密保持の約束）をしっかり結び、契約書は先方でも確認する。</p></div>
 <div class="mini"><h3>次回</h3><p>年内は12月27日だけ候補に挙がり、年明け・オンラインでも可。日程は未確定。ユウキはこの録音をまとめて、提案の全体像を作って送る。</p></div>
@@ -652,7 +687,7 @@ body.share-mode .share-ico{display:none}
 
 <div class="sec" id="moeka-waiting-summary"><div class="sec-head"><h2>ユウキ判断待ち</h2><span class="tag">WAITING</span></div>
 <ul class="checklist">
-<li>金額と契約形態（月額いくらか、実績公開とロゴ掲載の範囲）</li>
+<li>契約形態の細部（月1万円の提案で進めるか、実績公開とロゴ掲載の範囲）</li>
 <li>最初に着手する範囲と順番（問い合わせの受け皿／手配の自動化／サーバー移行）</li>
 <li>次回ミーティングの日程（年内12月27日か、年明けか、オンラインか）</li>
 <li>このページを萌花さんへいつ送るか（今回は送らない）</li>
@@ -703,17 +738,92 @@ body.share-mode .share-ico{display:none}
 <div class="grid">
 <div class="mini"><h3>ユウキ側</h3><ul class="checklist"><li>録音をまとめた提案の全体像を作る</li><li>問い合わせメールなどの実物を見て合理化案を出す</li><li>金額・範囲・NDAを含む契約案を出す</li><li>サーバー復旧後の移行段取りを用意する</li></ul></div>
 <div class="mini"><h3>萌花さん側</h3><ul class="checklist"><li>問い合わせ経路とメールアドレスの一覧</li><li>予約フォームのリンク（ミーティング中に共有済み）</li><li>契約書の確認</li><li>次回日程の希望（年内12月27日か年明けか）</li></ul></div>
-<div class="mini"><h3>決めること</h3><ul class="checklist"><li>金額と契約形態、実績公開の範囲</li><li>最初に着手する範囲と順番</li><li>次回ミーティングの日程と形</li></ul></div>
+<div class="mini"><h3>決めること</h3><ul class="checklist"><li>月1万円の提案で進めるか、実績公開の範囲</li><li>最初に着手する範囲と順番</li><li>次回ミーティングの日程と形</li></ul></div>
 </div></div>
 <div class="sec" id="moeka-waiting"><div class="sec-head"><h2>ユウキ判断待ち</h2><span class="tag">WAITING</span></div>
 <ul class="checklist">
-<li>金額と契約形態（月額いくらか、実績公開とロゴ掲載の範囲）</li>
+<li>契約形態の細部（月1万円の提案で進めるか、実績公開とロゴ掲載の範囲）</li>
 <li>最初に着手する範囲と順番（問い合わせの受け皿／手配の自動化／サーバー移行）</li>
 <li>次回ミーティングの日程（年内12月27日か、年明けか、オンラインか）</li>
 <li>このページを萌花さんへいつ送るか（今回は送らない）</li>
 <li>インバウンドもくもく会への正式な招待日程（ミーティングで案内済み）</li>
 </ul></div>
 <p class="foot">萌花さん 次の一手 ／ 2026.12.16</p>
+</div>
+
+<div class="tabpanel" id="tab-moeka-proposal" data-subpanel="moeka-proposal" hidden>
+<p class="prob-lead">12月16日のミーティングで伺った困りごとに対して、<b class="mark">私（ユウキ）ができそうなこと、進め方と料金、そして2027年6・7月頃までのロードマップ</b>を提案としてまとめました。体験の中身はすでに回っているので、狙いは「受け止める側」の手作業を仕組みに変えることです。</p>
+<p class="note">ここに書いたのは提案です。順番と範囲は、毎月の打ち合わせで実物を見ながら一緒に決め直せます。できないことも正直に書いてあります。</p>
+
+<div class="sec" id="moeka-proposal"><div class="sec-head"><span class="n">5</span><h2>提案｜できそうなこと</h2><span class="tag">PROPOSAL</span></div>
+<p class="lead">課題1つずつに対して「やること」「それで何が楽になるか」「私の現場で回っている実物」をセットで書きました。一番強い一手は、やはり<b class="mark">問い合わせの受け皿を1か所に集めること</b>で、見逃し防止・返信の下書き・手配の材料・数字の記録が同時に進みます。</p>
+<div class="prop-grid">
+<div class="prop"><h3><span class="pn">1</span>問い合わせの受け皿を1か所に</h3>
+<p>3種類のメールアドレスと予約フォーム、DM・WhatsAppで受けた分までを、1つの一覧に集めます。未返信が残っていたら知らせる見張りと、相手の種類（団体・大学・長期留学など）ごとの条件表から返信の下書きを自動で作る形にします。送信の最後の一押しは萌花さんご本人です。</p>
+<p class="easy">楽になること：見逃しがなくなり、「返信で1日が終わる」が「下書きを確認して送るだけ」になります。</p>
+<p class="proof">実物の裏付け：私のレッスン事業では新規の生徒への自動返信と、返信待ちの検知＋返信案づくりをすでに回しています。生徒管理の実物画面は <a href="https://yukitchy.github.io/booking-trends-board/lesson-cockpit/" target="_blank" rel="noopener">Sensei Desk</a> で見られます。</p></div>
+<div class="prop"><h3><span class="pn">2</span>講師・通訳の手配を1画面に</h3>
+<p>漫画家8人・通訳5〜6人の空き状況と手上げ、案件への割り当てを1つの画面で見られるようにします。同じ人に重なって割り当てたら警告が出る形にして、確定連絡の文面も下書きまで作ります。</p>
+<p class="easy">楽になること：共有カレンダーとLINEの手上げ＋コピペが消え、ダブルブッキングの危険が下がります。</p>
+<p class="proof">実物の裏付け：私のツアー事業では、複数の販売先（Airbnb・GetYourGuide・Viatorなど）の予約と空き枠を1か所で管理し、重なった枠を自動で閉じる仕組みを回しています。</p></div>
+<div class="prop"><h3><span class="pn">3</span>お金の全体像が見える表に</h3>
+<p>案件ごとの売上と講師・通訳への支払いを、受け皿と手配の記録から自動で集計する表にします。月ごとに「入ってきたお金・出ていくお金・残り」が一目で分かる形を目指します。決算が2月末とのことなので、まずそこに間に合う形を先に作ります。</p>
+<p class="easy">楽になること：売上金の手書き記入と案件計算が減り、「ブラックボックス」が判断できる数字になります。</p>
+<p class="proof">実物の裏付け：私自身の事業でも請求と売上の記録を仕組み化して、月次で見られる形にしています。記録系の自作アプリの例は <a href="https://yukitchy.github.io/booking-trends-board/tabememo/" target="_blank" rel="noopener">食べメモ</a> です。</p></div>
+<div class="prop"><h3><span class="pn">4</span>サイトが止まっても困らない形に</h3>
+<p>サーバーの障害そのものは私では直せません。ただ、復旧したあとに止まりにくい場所（クラウド）へ移す段取り、データの控え（バックアップ）、止まったらすぐ気づく見張りは用意できます。予約フォームのカテゴリーが約20ある点も、申し込む人が迷わない数への整理から手伝えます。</p>
+<p class="easy">楽になること：今回のような「数日止まって気づくのが遅れる」事態の再発を防ぎ、機会損失を減らせます。</p>
+<p class="proof">実物の裏付け：私の公式サイト <a href="https://www.animesenseijp.com/" target="_blank" rel="noopener">Anime Sensei</a> は止まりにくい配信の仕組みで運用し、料金と予約導線まで自分で回しています。</p></div>
+<div class="prop"><h3><span class="pn">5</span>集客の入口の手入れ</h3>
+<p>フォームの見た目と項目の整理、検索やAIに拾われる記事の下書きづくりを、月々の打ち合わせの中で少しずつ進めます。記事は私が下書きを作り、内容の確認は萌花さんにお願いする形です。</p>
+<p class="easy">楽になること：「直したいのに手が回らない」が、毎月1つずつ片づいていきます。</p>
+<p class="proof">実物の裏付け：私のツアーサイトでは秋葉原の店舗紹介記事を量産する仕組みを作り、検索からの入口を増やしています。教材をWeb化した例は <a href="https://yukitchy.github.io/booking-trends-board/jlpt-drill-app/" target="_blank" rel="noopener">JLPTドリル Webアプリ</a> です。</p></div>
+<div class="prop"><h3><span class="pn">6</span>「本人しか分からない」を言葉に</h3>
+<p>団体・大学・修学旅行・長期留学で条件が全部違う、という判断を条件表と手順書の形に書き起こします。これがあると返信の下書きも手配も自動化でき、代わりの人が回すときの材料にもなります。2027年5月頃に稼働が落ちる時期の前に、ここを済ませるのが大事だと考えています。</p>
+<p class="easy">楽になること：萌花さんが離れている間も、問い合わせと手配が止まらなくなります。</p>
+<p class="proof">実物の裏付け：このページ自体が実例です。ミーティングの録音から議事録と課題の整理、提案までを自動でまとめています。</p></div>
+</div></div>
+
+<div class="sec" id="moeka-how"><div class="sec-head"><span class="n">6</span><h2>進め方と料金</h2><span class="tag">HOW &amp; PRICE</span></div>
+<div class="price-hero"><div class="amt">月1万円<small>（税込の想定）</small></div>
+<p>最初は安く始める約束どおり、<b class="mark">月額1万円</b>で提案します。私の側の目的は実績づくりで、仕事をした事実とロゴの掲載にご協力いただけると助かります。進め方は、毎月の打ち合わせで困りごとを雑談の中で組み上げ、その月に形にするものを1つ決めて渡す形です。基本はオンラインで、距離が近いので対面でも構いません。</p></div>
+<div class="grid">
+<div class="mini"><h3>月1万円に含まれるもの</h3><ul class="checklist">
+<li>月1回の打ち合わせ（オンライン基本）</li>
+<li>その月に決めた仕組みを1つ、形にして渡すこと</li>
+<li>問い合わせメールなど実物を見ての案出し</li>
+<li>このページへの議事録と次の一手の更新</li>
+<li>作ったものの小さな直しと使い方の説明</li>
+</ul></div>
+<div class="mini"><h3>含まれないもの</h3><ul class="checklist">
+<li>日々の返信代行・手配代行そのもの（下書きと仕組みまでが私の担当です）</li>
+<li>サイトの全面リニューアルなど大きな開発（必要なら別途お見積もりします）</li>
+<li>サーバー・広告などの実費</li>
+<li>当日の現場対応や、講師・通訳の代わり</li>
+</ul></div>
+<div class="mini"><h3>約束ごと</h3><ul class="checklist">
+<li>問い合わせメールなどの実物を渡す前提で、NDA（秘密保持の約束）をしっかり結びます</li>
+<li>お客様への送信・確定・決済の最後の一押しは、必ず萌花さんご本人にお願いします</li>
+<li>月単位の提案なので、合わなければ止められる形にします（支払い方法などの細部は契約時に相談させてください）</li>
+</ul></div>
+</div>
+<p class="lead" style="margin-top:16px"><b>できないことも正直に書きます。</b>サーバー障害の復旧そのものや、ログインできない状態でのサイト移行は私の力ではできません（復旧後の段取りと再発防止はできます）。税務の判断は税理士の領域です。全部を一度に魔法のように直すこともできません。だからこそ、効く順番に月1つずつ形にしていきます。</p>
+</div>
+
+<div class="sec" id="moeka-roadmap"><div class="sec-head"><span class="n">7</span><h2>ロードマップ｜2027年6・7月まで</h2><span class="tag">ROADMAP</span></div>
+<p class="lead">お子さんが生まれる2027年6・7月頃までに「萌花さんが離れても止まらない形」を作るのが目標です。2027年5月頃に稼働が落ちる時期が控えているため、<b class="mark">4月までに仕組みを本番で回し始め、5月は確認だけ</b>にできる順番にしました。月は目安で、実物を見ながら前後させます。</p>
+<div class="road">
+<div class="rm"><div class="when">2026.12 年内</div><h3>提案の確認と約束ごと</h3><p>この提案の確認、NDAと契約の細部、問い合わせ経路の棚卸し。サーバーの復旧状況も確認します。</p></div>
+<div class="rm hot"><div class="when">2027.01</div><h3>問い合わせの受け皿</h3><p>メール3種とフォームを1つの一覧に集め、未返信の見張りと返信の下書きを試運転します。</p></div>
+<div class="rm"><div class="when">2027.02</div><h3>数字の表とフォーム整理</h3><p>決算（2月末）に間に合う形で売上と支払いの集計表を作り、フォームのカテゴリーも整理します。</p></div>
+<div class="rm"><div class="when">2027.03</div><h3>手配の仕組み</h3><p>講師・通訳の空きと手上げ、割り当てと重なり警告を1画面にまとめます。</p></div>
+<div class="rm"><div class="when">2027.04</div><h3>判断の言葉化と練習</h3><p>条件表と手順書を仕上げ、代わりの人が実際に回す練習まで済ませます。集客の入口も手入れします。</p></div>
+<div class="rm"><div class="when">2027.05</div><h3>稼働が落ちる前の本番運用</h3><p>新しい仕組みを本番で回し、止まらないかを確認する月。無理な新規は入れません。</p></div>
+<div class="rm hot"><div class="when">2027.06–07</div><h3>出産期も止まらない形</h3><p>萌花さんが離れていても問い合わせと手配が回る状態で、月次の確認だけにします。</p></div>
+</div>
+<p class="note" style="margin-top:14px">次回ミーティングは年内12月27日候補か、年明け・オンラインで調整中です。この提案へのご意見をいただければ、順番と範囲をその場で決め直せます。</p>
+</div>
+<p class="foot">萌花さん 提案とロードマップ ／ 2026.12.16</p>
 </div>
 
 </section>
@@ -852,6 +962,7 @@ body.share-mode .share-ico{display:none}
     else if(hash==='#moeka-decided'||hash==='#moeka-problems-summary'||hash==='#moeka-next-summary'||hash==='#moeka-waiting-summary'){ showPerson('moeka','moeka-mtg',false); var me=document.getElementById(hash.slice(1)); if(me) me.scrollIntoView(); }
     else if(hash==='#moeka-problems') showPerson('moeka','moeka-problems',false);
     else if(hash==='#moeka-next'||hash==='#moeka-waiting') showPerson('moeka','moeka-next',false);
+    else if(hash==='#moeka-proposal'||hash==='#moeka-how'||hash==='#moeka-roadmap'){ showPerson('moeka','moeka-proposal',false); var mp=document.getElementById(hash.slice(1)); if(mp) mp.scrollIntoView(); }
     else if(hash==='#problems'){ showPerson('kenichi','today',false); var pe=document.getElementById('problems'); if(pe) pe.scrollIntoView(); setActiveLane('kenichi','#problems'); }
     else if(hash==='#previous') showPerson('kenichi','previous',false);
     else if(hash==='#previous2') showPerson('kenichi','previous2',false);
