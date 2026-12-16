@@ -1,11 +1,11 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>仕分けナビ 問題報告の仕組み 5案</title>
-<meta name="description" content="明細を外へ出さずに「困った」を届ける。仕分けナビの問題報告の仕組み5案の比較。">
+<title>仕分けナビ「困ったら報告」改善 5案</title>
+<meta name="description" content="仕分けナビに今ある「困ったら報告」を、明細を出さずにもう一段よくする改善5案の比較。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="仕分けナビ 問題報告の仕組み 5案">
-<meta property="og:description" content="明細を外へ出さずに「困った」を届ける。送り先と保存場所を明示した5案の比較。">
-<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-report-5/og-20261216.jpg">
+<meta property="og:title" content="仕分けナビ「困ったら報告」改善 5案">
+<meta property="og:description" content="今ある報告モーダルの改善5案。推しはスクショを塗ってから出す＋5択チップ。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-report-5/og-20261216b.jpg">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-report-5/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='58' font-weight='900' fill='%23ffe45c' text-anchor='middle'>報</text></svg>">
@@ -86,185 +86,194 @@ footer a{color:#5b6b93}
 <div class="wrap">
 <aside>
 <a href="#compare">まず比べる</a>
-<a href="#p1">1 困った→LINE文</a>
-<a href="#p2">2 GitHub下書き</a>
-<a href="#p3">3 メール下書き</a>
-<a href="#p4">4 端末内メモ帳</a>
-<a href="#p5">5 伏せ字スクショ</a>
+<a href="#now">今の報告モーダル</a>
+<a href="#p1">1 スクショを塗る</a>
+<a href="#p2">2 5択チップ</a>
+<a href="#p3">3 合言葉と版</a>
+<a href="#p4">4 直前の3手</a>
+<a href="#p5">5 エラーで声かけ</a>
 <a href="#src">調べた出典</a>
 <div class="sp"></div>
-<a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/">仕分けナビ ↗</a>
+<a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/start/">仕分けナビ ↗</a>
 </aside>
 <main>
-<nav class="tabs" aria-label="ページ内ジャンプ"><a href="#compare">比べる</a><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#src">出典</a></nav>
-<h1>仕分けナビの「困った」を、<span class="hl">明細を出さずに</span>届ける</h1>
-<p class="lead">仕分けナビは通信なしで端末の中だけで動く。だから<b>「送信する報告フォーム」は入れない</b>。入れるのは、画面の端の小さなボタンから<b>報告の文面を作るところまで</b>。送るのは人の手、送り先はいつもの場所。使うのはユウキとゆりっぺの2人なので、仕組みは軽くていい。</p>
-<div class="alert"><b>結論から。</b>端っこに入れるのは「フォーム」じゃなくて「報告文を作るボタン」。金額・取引先名・摘要は<b class="no">報告文にもスクショにも自動では入れない</b>。入るのは「何件目か」「どの画面か」「何が起きたか」だけ。どの案でもこの線は守る。</div>
+<nav class="tabs" aria-label="ページ内ジャンプ"><a href="#compare">比べる</a><a href="#now">今</a><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#src">出典</a></nav>
+<h1>今ある「困ったら報告」を、<span class="hl">明細を出さずに</span>もう一段よくする</h1>
+<p class="lead">仕分けナビ（<b>freee-shiwake/start/</b>）には、上部の<b>「困ったら報告」</b>ボタンと報告モーダルが<b>もう入っている</b>。だから新しいフォームは作らない。この5案は全部、<b>今のモーダルの改善</b>。通信なし・端末の中だけ、という線はそのまま守る。</p>
+<div class="alert"><b>結論から。</b>今のモーダルで一番大きい穴は<b class="no">スクショ</b>。報告文からは明細を外しているのに、添付したスクショは<b class="no">そのまま</b>「共有で送る」「まとめて保存」に乗る。証拠スクショにも明細が写っていた。なので推しは「スクショを塗ってから出す」。<br><span style="font-size:13.5px;color:#5b6b93">※ 金額のカンマで止まる不具合は修正済み（index・start 両方）。この5案はそれとは別の、報告の仕組みの話。</span></div>
+
+<h2 id="now"><span class="bk">＼</span> 今の報告モーダル（出発点） <span class="bk">／</span></h2>
+<p class="sub">コードを読んで確認した、今入っているもの。ここから足し引きする。</p>
+<div class="tblwrap"><table>
+<tr><th>部品</th><th>今の動き</th><th>気になるところ</th></tr>
+<tr><td>入口</td><td>上部「困ったら報告」／下のメニュー「報告」／明細を入れる画面・結果を出す画面の赤いリンク</td><td>入口は十分。増やさない</td></tr>
+<tr><td>スクショ</td><td>選ぶ・貼り付け・ドラッグで1枚。端末の中で表示</td><td><b style="color:#b91c1c">写った金額・取引先が、そのまま送られる</b></td></tr>
+<tr><td>何が起きたか</td><td>自由入力の欄1つ</td><td>空のまま送ると「（未記入）」になる</td></tr>
+<tr><td>自動で入ること</td><td>今の手順・明細の件数・端末とブラウザ・ページのエラー（直近3つ）・日時。明細の中身は入れない</td><td>ページの<b>版</b>が入らない。修正前の報告か後の報告か見分けられない</td></tr>
+<tr><td>出口</td><td>共有で送る／報告文をコピー／まとめて保存（報告文＋スクショを1つのファイルに）</td><td>送り先は本人まかせ。届いた報告を後から拾う目印がない</td></tr>
+</table></div>
 
 <h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
-<p class="sub">漏れにくさ＝明細が自分たち以外の目に触れる可能性の低さ。ゆりっぺの手間＝報告1回あたり。</p>
+<p class="sub">どの案も、仕分けナビから外へ出ていく通信は増やさない。漏れにくさ＝明細が自分たち以外の目に触れにくくなる度合い。</p>
 <div class="tblwrap"><table>
-<tr><th>案</th><th>送り先</th><th>保存場所</th><th>漏れにくさ</th><th>ゆりっぺの手間</th><th>ユウキの拾いやすさ</th><th>作る手間</th></tr>
-<tr><td>1 困った→LINE文<span class="rec">推し</span></td><td>ユウキとのLINE（人が貼る）</td><td>LINEのトーク</td><td>高い</td><td>タップ2回＋貼る</td><td>普通（合言葉で検索）</td><td>小（半日）</td></tr>
-<tr><td>2 GitHub下書き</td><td>GitHubのIssue（人が送信）</td><td>公開リポジトリ</td><td><b style="color:#b91c1c">低い（全公開）</b></td><td>GitHubアカウントが要る</td><td>高い（やること一覧）</td><td>小</td></tr>
-<tr><td>3 メール下書き</td><td>ユウキの受付用アドレス</td><td>メールボックス</td><td>高い</td><td>メールアプリ次第</td><td>普通</td><td>小</td></tr>
-<tr><td>4 端末内メモ帳</td><td>どこへも送らない</td><td>その端末の中だけ</td><td>一番高い</td><td>書くだけ</td><td>低い（次回まで見えない）</td><td>小〜中</td></tr>
-<tr><td>5 伏せ字スクショ<span class="rec">推しの相棒</span></td><td>1〜3のどれかに添付</td><td>写真アプリ</td><td>高い（自動で伏せる）</td><td>スイッチ1つ＋スクショ</td><td>高い（画面が見える）</td><td>中（1日）</td></tr>
+<tr><th>案</th><th>直す穴</th><th>漏れにくさへの効き</th><th>ゆりっぺの手間</th><th>ユウキの拾いやすさ</th><th>作る手間</th></tr>
+<tr><td>1 スクショを塗る<span class="rec">推し</span></td><td>スクショの明細</td><td><b>大きい</b></td><td>指でなぞる＋1タップ</td><td>変わらない</td><td>中（半日〜1日）</td></tr>
+<tr><td>2 5択チップ<span class="rec">推しの相棒</span></td><td>空欄の報告</td><td>少し（書く量が減る）</td><td><b>減る</b>（選ぶだけ）</td><td>上がる（種類で分かる）</td><td>小（1〜2時間）</td></tr>
+<tr><td>3 合言葉と版</td><td>送り先と版が不明</td><td>変わらない</td><td>変わらない</td><td><b>上がる</b>（検索で全部拾える）</td><td>小（1時間）</td></tr>
+<tr><td>4 直前の3手</td><td>再現できない</td><td>変わらない（中身は記録しない）</td><td>変わらない</td><td><b>上がる</b>（手順が分かる）</td><td>小〜中（半日）</td></tr>
+<tr><td>5 エラーで声かけ</td><td>報告されないまま</td><td>変わらない</td><td>減る（向こうから出る）</td><td>上がる（件数が増える）</td><td>小（2時間）</td></tr>
 </table></div>
 
 <section class="plan" id="p1">
-<div class="head"><div class="num">01</div><div><h3>困ったボタン → LINEに貼る文<span class="rec">推し</span></h3><p>右下の小さな「困った」を押すと報告文ができる。<br>コピーして、いつものLINEに貼るだけ。</p></div></div>
-<div class="where"><span>送り先 <b>ユウキとゆりっぺのLINE</b></span><span>保存場所 <b>LINEのトーク</b></span><span>アプリからの通信 <b>なし</b></span></div>
+<div class="head"><div class="num">01</div><div><h3>スクショを「塗ってから」出す<span class="rec">推し</span></h3><p>入れたスクショの上を指でなぞると黒く塗れる。<br>送るのも保存するのも、塗った後の画像だけ。</p></div></div>
+<div class="where"><span>変える場所 <b>報告モーダルのスクショ欄</b></span><span>元の画像 <b>端末の中だけ・閉じたら消す</b></span><span>アプリからの通信 <b>なし</b></span></div>
 <div class="mock">
 <div class="phone"><div class="scr">
-<div class="bar1">仕分けナビ　128/412</div>
-<div class="sheet"><b>何が起きた？</b><div><span class="chip on">推測が違う</span><span class="chip">ボタンが効かない</span><span class="chip">貼り付け失敗</span><span class="chip">表示が崩れる</span><span class="chip">その他</span></div><span>ひとこと（音声入力OK）</span></div>
-<pre>#仕分けナビ報告
-推測が違う
-画面: 仕分け 128件目
-v2026.12.16 / iPhone Safari
-「交通費っぽいのに会議費」</pre>
-<div class="btn">文をコピー</div>
+<div class="bar1">困ったら報告</div>
+<div class="row"><span style="background:#12275e;color:#12275e;border-radius:3px">〇〇〇〇〇</span><span style="background:#12275e;color:#12275e;border-radius:3px">¥●,●●●</span></div>
+<div class="row"><span style="background:#12275e;color:#12275e;border-radius:3px">〇〇〇〇</span><span style="background:#12275e;color:#12275e;border-radius:3px">¥●●●</span></div>
+<div class="row"><span>推測：会議費</span><span class="dot">エラー表示</span></div>
+<div><span class="chip on">塗る</span><span class="chip">1つ戻す</span><span class="chip">全部やり直し</span></div>
+<div class="sheet"><span>金額・取引先・摘要は塗れましたか？</span></div>
+<div class="btn">塗った画像で送る</div>
 </div></div>
 <div class="flow">
-<div><i>1</i><span>画面の右下（下のメニューにかぶらない位置）に「困った」を常に小さく置く</span></div>
-<div><i>2</i><span>押すと5択＋ひとこと欄。選ぶと報告文が自動ででき上がる</span></div>
-<div><i>3</i><span>「文をコピー」→ LINEを開いてユウキとのトークに貼る。先頭の <b>#仕分けナビ報告</b> でユウキが後から検索して全部拾える</span></div>
+<div><i>1</i><span>スクショを入れると、その場で「塗る」モードで開く。指やマウスでなぞった所が黒い四角になる</span></div>
+<div><i>2</i><span>「共有で送る」「まとめて保存」が使うのは<b>塗った後の画像</b>に切り替える。元の画像は端末の中だけ、モーダルを閉じたら捨てる</span></div>
+<div><i>3</i><span>1か所も塗らずに送ろうとしたら、「金額や取引先は写っていませんか？」を1回だけ確認する</span></div>
 </div></div>
 <div class="grid">
-<div class="cell safe"><h4>明細が漏れない仕組み</h4>報告文に入るのは「画面名・何件目か（番号だけ）・進み具合・ページの版・端末とブラウザ・日時」と、本人が書いたひとことだけ。金額・取引先・摘要の欄は文面を作るコードから参照しない。ひとこと欄に明細を書くのは本人の判断。</div>
-<div class="cell"><h4>いいところ</h4><ul><li>2人が毎日開くLINEにそのまま。新しいアカウントも新しいアプリも要らない</li><li>「どの版の、どの画面の、何件目」が必ず付くので、ユウキ（とClaude）が再現しやすい</li><li>作るのが一番速い（半日）</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>LINEの会話に埋もれやすい。合言葉 #仕分けナビ報告 で検索する運用が前提</li><li>コピーしたまま貼り忘れると届かない（届いたかは分からない）</li></ul></div>
+<div class="cell safe"><h4>明細が漏れない仕組み</h4>今は報告文だけが明細なしで、スクショは素通し。ここを塞ぐと、報告モーダルから外に出るものが<b>全部</b>「明細なし」になる。塗るのは画像の上なので、送る前に本人が目で確かめられる。他社の報告ツールでも、画面を伏せる機能は「後から有効にする設定」のことが多いので、ここでは<b>最初から塗るモードで開く</b>を既定にする。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>今のモーダルの流れ（入れる→書く→送る）はそのまま。間に「塗る」が1つ挟まるだけ</li><li>どんな画面のスクショでも使える。画面ごとに伏せる場所を決める手間がない</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>塗り忘れは防ぎきれない（確認の一言で減らすだけ）</li><li>スマホの小さい画面だと、細かい所を塗るのが少しやりにくい</li></ul></div>
 </div>
-<div class="meter">漏れにくさ<div class="bar"><i style="width:90%"></i></div>手間の少なさ<div class="bar"><i style="width:88%"></i></div></div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:92%"></i></div>手間の少なさ<div class="bar"><i style="width:70%"></i></div></div>
 </section>
 
 <section class="plan" id="p2">
-<div class="head"><div class="num">02</div><div><h3>GitHub Issueの下書き</h3><p>ボタンを押すと、題名と本文が入った状態のIssue作成画面が開く。<br>「送信」を押すのは人。</p></div></div>
-<div class="where"><span>送り先 <b>booking-trends-board のIssue</b></span><span>保存場所 <b>GitHub（公開）</b></span><span>アプリからの通信 <b>なし（画面を開くだけ）</b></span></div>
+<div class="head"><div class="num">02</div><div><h3>「何が起きた」を5択チップに<span class="rec">推しの相棒</span></h3><p>自由入力欄の上に、よくある困りごとを5つ並べる。<br>選ぶだけで報告になる。ひとことは足したい人だけ。</p></div></div>
+<div class="where"><span>変える場所 <b>「何が起きましたか」の欄</b></span><span>報告文 <b>先頭に種類が入る</b></span><span>アプリからの通信 <b>なし</b></span></div>
 <div class="mock">
 <div class="phone"><div class="scr">
-<div class="bar1">github.com / Issues / New</div>
-<div class="row"><b>Title</b></div>
-<pre>[仕分けナビ] ボタンが効かない</pre>
-<div class="row"><b>Body</b></div>
-<pre>画面: 結果を出す
-v2026.12.16 / Mac Chrome
-「CSVで保存が反応しない」</pre>
-<div class="btn">Submit new issue</div>
+<div class="bar1">困ったら報告</div>
+<b>何が起きましたか</b>
+<div><span class="chip">推測が違う</span><span class="chip on">ボタンが効かない</span><span class="chip">貼り付け・読み込み失敗</span><span class="chip">表示が崩れる</span><span class="chip">固まった・消えた</span></div>
+<div class="row"><span>ひとこと（任意・音声入力OK）</span></div>
+<pre>何が起きたか：ボタンが効かない
+（ひとことなし）</pre>
+<div class="btn">共有で送る</div>
 </div></div>
 <div class="flow">
-<div><i>1</i><span>「困った」で文面を作るところまでは案1と同じ</span></div>
-<div><i>2</i><span>「GitHubで開く」を押すと、新しいIssueの画面が題名・本文入りで開く（URLに題名と本文を載せる、GitHubが公式に用意している書き方）</span></div>
-<div><i>3</i><span>中身を確認して送信。Issueがそのまま「やること一覧」になり、Claudeにも番号で渡せる</span></div>
+<div><i>1</i><span>チップを1つ選ぶと、報告文の「何が起きたか」の先頭にそのまま入る</span></div>
+<div><i>2</i><span>自由入力は残す。キーボードのマイクで話して入れられることを、欄の中に一言書いておく</span></div>
+<div><i>3</i><span>チップもひとことも空のときだけ、「どれか1つ選んでください」と出す（今の「（未記入）」をなくす）</span></div>
 </div></div>
 <div class="grid">
-<div class="cell safe"><h4>明細が漏れない仕組み（ここが一番弱い）</h4>このリポジトリは公開なので、<b>Issueも世界中の誰でも読める</b>。報告文から明細を外す設計は案1と同じだが、ひとこと欄やスクショに明細が混じった瞬間に公開される。やるなら非公開の報告専用リポジトリを別に作るのが条件。</div>
-<div class="cell"><h4>いいところ</h4><ul><li>報告がそのまま「直す一覧」になる。直したら閉じる、で管理が楽</li><li>ユウキ自身の報告用には最速</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>ゆりっぺにGitHubアカウントとログインが要る。2人運用には重い</li><li>ラベル付けは書き込み権限が要り、本文が長すぎるとURLが弾かれる</li></ul></div>
+<div class="cell safe"><h4>明細が漏れない仕組み</h4>選ぶだけで済むので、説明のつもりで金額や取引先を打ち込む場面が減る。チップの文言は決まった言葉だけで、明細の中身は入らない。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>報告1回が数秒で終わる。ゆりっぺが一番ラク</li><li>ユウキ側は種類で並べられる。「推測が違う」が多ければ推測文の直し、と次の手が決めやすい</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>5つに当てはまらない困りごとは、結局ひとこと頼み</li><li>選択肢の言葉は2人に一度見てもらって決めたい</li></ul></div>
 </div>
-<div class="meter">漏れにくさ<div class="bar"><i style="width:35%"></i></div>手間の少なさ<div class="bar"><i style="width:55%"></i></div></div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:70%"></i></div>手間の少なさ<div class="bar"><i style="width:95%"></i></div></div>
 </section>
 
 <section class="plan" id="p3">
-<div class="head"><div class="num">03</div><div><h3>メールの下書き</h3><p>ボタンを押すと、宛先・件名・本文が入ったメールの下書きが開く。<br>スクショは手で添付して送る。</p></div></div>
-<div class="where"><span>送り先 <b>ユウキの受付用アドレス</b></span><span>保存場所 <b>メールボックス</b></span><span>アプリからの通信 <b>なし（メールアプリを開くだけ）</b></span></div>
+<div class="head"><div class="num">03</div><div><h3>報告文に「合言葉」と「版」を付ける</h3><p>報告文の1行目を #仕分けナビ報告 にして、ページの版（日付）を自動で添える。<br>「共有で送る」の下に、送り先を一言書いておく。</p></div></div>
+<div class="where"><span>変える場所 <b>報告文の頭と自動情報</b></span><span>送り先の案内 <b>ユウキとのLINE</b></span><span>アプリからの通信 <b>なし</b></span></div>
 <div class="mock">
 <div class="phone"><div class="scr">
-<div class="bar1">新規メッセージ</div>
-<div class="row"><span>宛先</span><span class="dot">受付用アドレス</span></div>
-<div class="row"><span>件名</span><span>仕分けナビ 報告</span></div>
-<pre>貼り付け失敗
-画面: 自分の明細
-v2026.12.16 / iPhone Safari
-「2回目の貼り付けで0件」</pre>
-<div class="btn">送信</div>
+<div class="bar1">困ったら報告</div>
+<pre>#仕分けナビ報告
+何が起きたか：表示が崩れる
+今の手順：仕分け中（〇件目）
+版：2026-12-16
+端末：iPhone／Safari</pre>
+<div class="btn">共有で送る</div>
+<span style="font-size:10px;color:#5b6b93">送り先：ユウキとのLINE</span>
 </div></div>
 <div class="flow">
-<div><i>1</i><span>「困った」で文面を作るところまでは案1と同じ</span></div>
-<div><i>2</i><span>「メールで送る」で端末のメールアプリが下書き入りで開く</span></div>
-<div><i>3</i><span>必要ならスクショを添付して送信。件名で振り分けて1か所に溜まる</span></div>
+<div><i>1</i><span>報告文の先頭を <b>#仕分けナビ報告</b> にする。LINEのトーク検索でこの言葉を引けば、過去の報告が全部出る</span></div>
+<div><i>2</i><span>自動情報に「版：2026-12-16」のようなページの日付を足す。直す度に日付を上げる</span></div>
+<div><i>3</i><span>「共有で送る」の下に「送り先：ユウキとのLINE」と小さく書く。どこへ送るか迷わない</span></div>
 </div></div>
 <div class="grid">
-<div class="cell safe"><h4>明細が漏れない仕組み</h4>文面の作り方は案1と同じ。届くのはユウキのメールボックスだけ。ただし宛先アドレスが公開ページに載るので、普段使いではなく報告専用のアドレスを用意するのが条件。</div>
-<div class="cell"><h4>いいところ</h4><ul><li>件名で自動振り分けすれば、報告が1か所に溜まって拾い漏れがない</li><li>スクショを複数枚付けやすい</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>2人の普段の連絡はメールじゃない。わざわざ感が出て報告が減る</li><li>iPhoneで既定のメールアプリを使っていないと、押しても何も開かない</li></ul></div>
+<div class="cell safe"><h4>明細が漏れない仕組み</h4>足すのは決まった言葉と日付だけ。出口は今と同じ「共有」なので、新しい通信も新しい送り先も増えない。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>今回のカンマ不具合のように、直した後に古い報告が届いても「直す前の版」と一目で分かる</li><li>報告が会話に埋もれても検索で拾える</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>版の日付を直すたびに上げるのを忘れると意味がない（更新の決まりにする）</li><li>スクショの穴（案1）は塞がらない</li></ul></div>
 </div>
-<div class="meter">漏れにくさ<div class="bar"><i style="width:85%"></i></div>手間の少なさ<div class="bar"><i style="width:62%"></i></div></div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:60%"></i></div>手間の少なさ<div class="bar"><i style="width:90%"></i></div></div>
 </section>
 
 <section class="plan" id="p4">
-<div class="head"><div class="num">04</div><div><h3>端末内の困ったメモ帳</h3><p>その場では誰にも送らず、端末の中に書き溜めておく。<br>「結果を出す」ときに、まとめて一緒に渡す。</p></div></div>
-<div class="where"><span>送り先 <b>どこへも送らない</b></span><span>保存場所 <b>その端末のブラウザの中</b></span><span>渡すタイミング <b>結果を出すとき</b></span></div>
+<div class="head"><div class="num">04</div><div><h3>自動情報に「直前の3手」を足す</h3><p>報告の直前に押したボタンを3つだけ覚えておき、自動情報に並べる。<br>覚えるのはボタンの名前だけ。明細の中身は覚えない。</p></div></div>
+<div class="where"><span>変える場所 <b>「自動で入ること」</b></span><span>覚えておく場所 <b>開いているページの中だけ</b></span><span>アプリからの通信 <b>なし</b></span></div>
 <div class="mock">
 <div class="phone"><div class="scr">
-<div class="bar1">困ったメモ（3件）</div>
-<div class="row"><span>128件目 推測が違う</span></div>
-<div class="row"><span>結果を出す CSVが反応なし</span></div>
-<div class="row"><span>一覧 検索で消える</span></div>
-<div class="sheet"><b>結果を出す</b><span>AIへ渡す文の最後に<br>困ったメモ3件も付けます</span></div>
-<div class="btn">AIへ渡す文をコピー</div>
+<div class="bar1">困ったら報告</div>
+<b>自動で入ること</b>
+<pre>今の手順：結果を出す画面
+直前の3手：
+ 自分の明細 → 貼り付け
+ → 次へ → 結果を出す
+明細：〇件（判断済み〇件）
+ページのエラー：なし</pre>
+<div class="btn">共有で送る</div>
 </div></div>
 <div class="flow">
-<div><i>1</i><span>「困った」で選んで書くと、この端末の中のメモ帳に1行ずつ溜まる（どこにも送らない）</span></div>
-<div><i>2</i><span>作業の手を止めずに、気になったことだけ残していける</span></div>
-<div><i>3</i><span>今ある「結果を出す」の「AIへ渡す文」の末尾に、メモが自動でまとめて付く。渡したらメモは空にできる</span></div>
+<div><i>1</i><span>「自分の明細」「次へ」「保留」「結果を出す」などを押すたびに、ボタンの名前だけをページの中に3つまで残す</span></div>
+<div><i>2</i><span>報告を開くと、今ある「今の手順」の下に「直前の3手」として並ぶ</span></div>
+<div><i>3</i><span>ページを閉じたら消える。端末にも保存しない</span></div>
 </div></div>
 <div class="grid">
-<div class="cell safe"><h4>明細が漏れない仕組み</h4>報告そのものが端末の外へ出ない。外に出るのは、今もある「結果を出す」で本人が渡すときだけ。新しく増える出口がゼロなのはこの案だけ。</div>
-<div class="cell"><h4>いいところ</h4><ul><li>仕分け中の流れを止めない。ゆりっぺの気をつかわせない</li><li>結果と困りごとがセットで届くので、どの明細で詰まったかが分かる</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>「固まった」「消えた」のような急ぎの不具合が、次に結果を出すまで届かない</li><li>ブラウザのデータを消すとメモも消える</li></ul></div>
+<div class="cell safe"><h4>明細が漏れない仕組み</h4>記録するのはボタンの名前（決まった言葉）だけで、入力欄の中身・金額・取引先は一切触らない。自動情報は今もモーダルに表示されているので、送る前に本人が読める。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>「何をしたら起きたか」が分かるので、ユウキ（とClaude）が同じ手順で再現しやすい</li><li>本人が手順を思い出して書かなくていい</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>ボタン1つずつに記録を足すので、作る手間は案2・3より少し多い</li><li>3手より前が原因の不具合は追えない</li></ul></div>
 </div>
-<div class="meter">漏れにくさ<div class="bar"><i style="width:100%"></i></div>手間の少なさ<div class="bar"><i style="width:80%"></i></div></div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:60%"></i></div>手間の少なさ<div class="bar"><i style="width:90%"></i></div></div>
 </section>
 
 <section class="plan" id="p5">
-<div class="head"><div class="num">05</div><div><h3>伏せ字スクショモード<span class="rec">推しの相棒</span></h3><p>スイッチ1つで金額と取引先を画面上で自動で伏せる。<br>そのままいつものスクショを撮って、案1のLINEに付ける。</p></div></div>
-<div class="where"><span>送り先 <b>案1〜3のどれか（添付）</b></span><span>保存場所 <b>写真アプリ</b></span><span>伏せる処理 <b>画面の上だけ・通信なし</b></span></div>
+<div class="head"><div class="num">05</div><div><h3>エラーが出たら、向こうから声をかける</h3><p>ページのエラーを拾った瞬間に、画面の下に小さな帯を出す。<br>「うまく動かなかったみたい。報告する？」</p></div></div>
+<div class="where"><span>変える場所 <b>画面の下（メニューの上）</b></span><span>出るタイミング <b>エラーを拾った時だけ</b></span><span>アプリからの通信 <b>なし</b></span></div>
 <div class="mock">
 <div class="phone"><div class="scr">
-<div class="bar1">仕分けナビ　<span class="chip on">伏せ字ON</span></div>
-<div class="row"><span>〇〇〇〇〇</span><span class="dot">¥●,●●●</span></div>
-<div class="row"><span class="mask">セブンイレブン</span><span class="dot">¥●●●</span></div>
-<div class="row"><span>〇〇〇〇</span><span class="dot">¥●●,●●●</span></div>
-<div class="sheet"><b>推測：会議費</b><span>交通費 ／ 会議費 ／ 消耗品</span></div>
-<div class="btn y">スクショOK・撮ってください</div>
+<div class="bar1">仕分けナビ　〇/〇件</div>
+<div class="row"><span class="dot">〇〇〇〇〇</span><span class="dot">¥●,●●●</span></div>
+<div class="row"><span>推測：会議費</span></div>
+<div style="flex:1"></div>
+<div class="sheet"><b>うまく動かなかったみたい</b><span>報告しますか？</span><div><span class="chip on">報告する</span><span class="chip">あとで</span></div></div>
 </div></div>
 <div class="flow">
-<div><i>1</i><span>「困った」を開くと伏せ字が自動でON（切り忘れ防止）。上部に「伏せ字ON」の目印が出る</span></div>
-<div><i>2</i><span>金額は桁数だけ残して ¥●,●●● に、取引先と摘要は〇〇〇かぼかしに。ボタンや勘定科目の候補はそのまま見える</span></div>
-<div><i>3</i><span>端末のいつものスクショで撮って、案1の報告文と一緒にLINEへ。閉じると元の表示に戻る</span></div>
+<div><i>1</i><span>今もページのエラーは裏で直近3つ集めている。新しいエラーを拾ったら、下に帯を出す（同じエラーは1回だけ）</span></div>
+<div><i>2</i><span>「報告する」で報告モーダルが開き、何が起きたかに「固まった・消えた」が選ばれた状態になる</span></div>
+<div><i>3</i><span>「あとで」で帯は消える。仕分けの手は止めない</span></div>
 </div></div>
 <div class="grid">
-<div class="cell safe"><h4>明細が漏れない仕組み</h4>画像を作って送る仕組みは入れない。画面の文字を一時的に伏せるだけなので、撮る前に本人が目で確認できる。他社の報告ツールでは伏せるのが「後から有効にする設定」のことも多いので、ここでは<b>報告を開いたら最初から伏せる</b>を既定にする。</div>
-<div class="cell"><h4>いいところ</h4><ul><li>「表示が崩れる」系は文字より画面1枚が一番早い。それを安全に撮れる</li><li>桁数は残るので、桁あふれが原因の崩れも見える</li></ul></div>
-<div class="cell"><h4>気をつける点</h4><ul><li>伏せ字OFFのまま普通に撮ったスクショは守れない（そこは運用）</li><li>伏せる場所を画面ごとに指定する手間があり、作るのは1日</li></ul></div>
+<div class="cell safe"><h4>明細が漏れない仕組み</h4>帯を出すだけで、何も送らない。送るかどうかは本人がモーダルで決める、という今の流れのまま。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>本人が「自分の使い方が悪いのかな」と黙ってしまう不具合も報告に上がる</li><li>エラーの記録がまだ新しいうちに報告できる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>画面に出ない小さなエラーでも帯が出ると、かえって不安にさせる</li><li>拾えるのはページのエラーだけ。「推測が違う」のような困りごとには出ない</li></ul></div>
 </div>
-<div class="meter">漏れにくさ<div class="bar"><i style="width:86%"></i></div>手間の少なさ<div class="bar"><i style="width:78%"></i></div></div>
-<p class="note">案5は単独では「送り先」を持たない。案1（LINE文）に付ける相棒として入れる前提。</p>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:60%"></i></div>手間の少なさ<div class="bar"><i style="width:85%"></i></div></div>
 </section>
 
 <h2 id="src"><span class="bk">＼</span> 調べた出典 <span class="bk">／</span></h2>
 <div class="src">
-<p><b>Inspicado：今回は使えなかった。</b>2026-12-16 15:40ごろ、接続を3回試して3回とも「一時オフライン（503）」。実画面の参照はゼロ。代わりに公開資料をWeb検索で確認し、画面画像は転載せず、出典と構造メモだけ残す。</p>
+<p><b>Inspicado：今回も使えなかった。</b>2026-12-16、この改訂の時点でも「一時オフライン（503）」。実画面の参照はゼロ。代わりに公開資料を確認し、画面画像は転載せず、出典と構造メモだけ残す。<br><b>証拠スクショ：</b>今のモーダルの確認に使ったが、写っている明細はこのボードに載せていない。</p>
 <ul>
-<li><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue" target="_blank" rel="noopener">GitHub Docs：Issueの作成（URLの書き方で題名・ラベルを入れる）</a> → 構造：新しいIssue画面をURLだけで下書き入りで開ける。ラベルは権限が要る。長すぎるURLは弾かれる（案2）</li>
-<li><a href="https://www.npmjs.com/package/new-github-issue-url" target="_blank" rel="noopener">new-github-issue-url（npm）</a> → 構造：題名・本文・ラベルを組み立てるだけの小さな部品。通信はしない（案2）</li>
-<li><a href="https://docs.sentry.io/changelog/user-feedback-widget-screenshots/" target="_blank" rel="noopener">Sentry：User Feedbackウィジェットのスクショ添付</a>／<a href="https://docs.sentry.io/platforms/android/enriching-events/screenshots" target="_blank" rel="noopener">スクショのマスク設定</a> → 構造：画面端のボタン＋説明欄＋スクショ。マスクは既定で無効（案1・5）</li>
-<li><a href="https://www.producthunt.com/posts/bugdrop-2" target="_blank" rel="noopener">BugDrop</a> → 構造：開発者が「伏せる場所」に印を付け、撮影時にそこを自動で覆ってから送らせる（案5）</li>
-<li><a href="https://docs.instabug.com/docs/product-guides-reprosteps-and-automasking" target="_blank" rel="noopener">Instabug：再現手順と自動マスク</a> → 構造：どの画面で何をしたかを自動で添え、スクショは自動で伏せる（案1・5）</li>
+<li><a href="https://docs.sentry.io/changelog/user-feedback-widget-screenshots/" target="_blank" rel="noopener">Sentry：User Feedbackウィジェットのスクショ添付</a>／<a href="https://docs.sentry.io/platforms/android/enriching-events/screenshots" target="_blank" rel="noopener">スクショのマスク設定</a> → 構造：報告にスクショを付けられる。伏せる設定は既定で無効（案1）</li>
+<li><a href="https://www.producthunt.com/posts/bugdrop-2" target="_blank" rel="noopener">BugDrop</a> → 構造：開発者が「伏せる場所」に印を付け、撮影時にそこを自動で覆ってから送らせる（案1の考え方の元）</li>
+<li><a href="https://docs.instabug.com/docs/product-guides-reprosteps-and-automasking" target="_blank" rel="noopener">Instabug：再現手順と自動マスク</a> → 構造：どの画面で何を押したかを自動で添える、スクショは自動で伏せる（案1・4）</li>
 </ul>
 </div>
 
 <div class="final">
 <h2>2案に削ります</h2>
-<p>5案から残すのはこの2つ。どちらでも、仕分けナビから新しく外へ出ていく通信はゼロのまま。</p>
+<p>5案から残すのはこの2つ。どちらも今のモーダルに足すだけで、外へ出ていく通信はゼロのまま。</p>
 <div class="two">
-<div><b>A：案1＋案5（推し）</b><br>困った→LINE文に、伏せ字スクショを付ける。今日困ったことが今日届く。失うのは「報告の一覧管理」（LINE検索で拾う運用になる）。</div>
-<div><b>B：案4だけ</b><br>端末内に溜めて、結果と一緒に渡す。新しい出口ゼロで一番安全。失うのは「急ぎの不具合がすぐ届くこと」。</div>
+<div><b>A：案1＋案2（推し）</b><br>スクショを塗ってから出す＋5択チップ。報告から外に出るものが全部「明細なし」になり、報告は数秒で終わる。失うのは「届いた報告の版と手順が分かること」（修正前の報告か見分けにくいまま）。</div>
+<div><b>B：案3＋案5</b><br>合言葉と版＋エラーで声かけ。報告が増えて、後から全部拾える。失うのは「スクショの穴」（写った金額・取引先はそのまま出ていく）。</div>
 </div>
-<p>推しはA。使うのは2人で、連絡はもともとLINE。報告の出口をLINEに寄せるのが一番続く。案2（GitHub）は公開リポジトリなので外す。チャットに<b>「A」か「B」</b>、または案の番号で答えてやぁん。</p>
+<p>推しはA。証拠スクショにも明細が写っていた＝穴はもう実際に開いている。先に塞ぐのはそこ。案3は1時間で済むので、Aの後に足せる。チャットに<b>「A」か「B」</b>、または案の番号で答えてやぁん。</p>
 </div>
-<footer>仕分けナビ 問題報告の仕組み5案 ／ 玉179 ／ 2026-12-16 ／ 仕分けナビ本体は <a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/">こちら</a></footer>
+<footer>仕分けナビ「困ったら報告」改善5案 ／ 玉179 ／ 2026-12-16 改訂 ／ 仕分けナビ本体は <a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/start/">こちら</a></footer>
 </main></div>
 </body></html>
