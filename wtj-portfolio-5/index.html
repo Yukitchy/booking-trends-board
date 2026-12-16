@@ -1,0 +1,289 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows to Japan向けポートフォリオ 5案</title>
+<meta property="og:title" content="Windows to Japan向けポートフォリオ 5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/wtj-portfolio-5/og-20261216.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/wtj-portfolio-5/">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{display:block} .mockx{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px} .num{font-family:monospace;font-weight:900;font-size:54px;color:#2563eb;flex:0 0 auto}
+.hd h3{margin:0;font-size:24px;color:#0b2a7a} .tag{margin:2px 0 0;color:#8a6d00;font-weight:700;font-size:15px}
+.cap{font-size:13px;color:#5b6b8c;margin:8px 0 14px}
+.paper{background:#fffdf4;border:2px solid #1e3a6e;border-radius:10px;padding:16px;margin-top:6px}
+.paper-hd{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #c73e2e;padding-bottom:8px;font-family:"Noto Serif CJK JP",serif;font-weight:900;color:#1e3a6e}
+.lvl{background:#c73e2e;color:#fff;border-radius:999px;padding:2px 14px;font-size:13px}
+.paper-body{display:flex;gap:16px;align-items:flex-start;margin-top:12px} .q{flex:1;font-size:16px;line-height:1.9;color:#222}
+.q u{text-decoration-color:#c73e2e;text-decoration-thickness:3px} .ch{color:#444;font-size:15px}
+.paper-img{width:42%;border-radius:8px;object-fit:cover;object-position:right}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:820px){.cells{grid-template-columns:1fr}.paper-body{flex-direction:column}.paper-img{width:100%}}
+.cell{background:#fff8d6;border-radius:12px;padding:12px 16px} .cell h4{margin:0 0 6px}
+.meter{height:10px;background:#e6edff;border-radius:999px;overflow:hidden;margin-top:14px} .bar{height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.score{text-align:right} img{max-width:100%}
+@media(max-width:820px){h1{font-size:30px;white-space:normal}}
+.lbl{font-size:12px;font-weight:900;letter-spacing:.08em;color:#8a6d00;margin:14px 0 4px}
+.plan p.body{line-height:1.8;font-size:14.5px;margin:6px 0}
+.mocks{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+.mockpc{flex:1 1 420px;min-width:280px}
+.mockph{flex:0 0 190px}
+.mockcap{font-size:11.5px;font-weight:900;color:#5b6b93;margin:0 0 5px;letter-spacing:.06em}
+.pg{border:2px solid #dbe6ff;border-radius:16px;overflow:hidden;background:#fffdf6;color:#172554;font-size:12.5px;line-height:1.55}
+.pg .bar{background:#0b2a7a;color:#fff;padding:7px 12px;font-weight:900;font-size:11.5px;display:flex;justify-content:space-between;gap:8px}
+.pg .bar .yl{color:#ffe45c}
+.pg .sec{padding:11px 13px;border-top:1px solid #e6edff}
+.pg .sec:first-of-type{border-top:0}
+.pg h5{margin:0 0 5px;font-size:15px;line-height:1.35;color:#0b2a7a}
+.pg h6{margin:0 0 4px;font-size:11px;letter-spacing:.1em;color:#b8860b}
+.pg p{margin:4px 0}
+.pg .hero{display:flex;gap:12px;align-items:center}
+.pg .hero img{width:104px;height:104px;object-fit:cover;border-radius:14px;flex:0 0 auto}
+.mockph .pg .hero{flex-direction:column;align-items:stretch}
+.mockph .pg .hero img{width:100%;height:130px}
+.pg .stats{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.pg .stat{background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:11px;padding:6px 9px;text-align:center;flex:1}
+.pg .stat b{display:block;font-size:16px;color:#0b2a7a;line-height:1.2}
+.pg .stat span{font-size:10px;font-weight:800;color:#475569}
+.pg .prob{background:#fff8e8;border-left:6px solid #ffe45c}
+.pg .cards{display:flex;gap:8px;flex-wrap:wrap}
+.pg .card{flex:1 1 120px;background:#fff;border:1.5px solid #dbe6ff;border-radius:12px;padding:8px 10px}
+.pg .card b{color:#0b2a7a}
+.pg .pill{display:inline-block;background:#ffe45c;color:#0b2a7a;font-weight:900;border-radius:999px;padding:2px 10px;font-size:11px;line-height:1.7}
+.pg .pill.bl{background:#2563eb;color:#fff}
+.pg .note{color:#64748b;font-size:11px}
+.pg .big{font-size:30px;font-weight:900;color:#0b2a7a;line-height:1.15}
+.pg .letter{font-family:Georgia,serif;font-size:13px}
+.pg .steps p{margin:6px 0}
+.pg .steps b{background:#ffe45c;border-radius:50%;display:inline-flex;width:19px;height:19px;align-items:center;justify-content:center;font-size:11px;color:#0b2a7a;margin-right:6px;vertical-align:-4px}
+@media(max-width:640px){.mockph{flex:1 1 160px}}
+</style></head><body>
+<div class="wrap"><aside><a href="#compare">まず比べる</a><a href="#p01">01 相手の問題から入る型</a><a href="#p02">02 数字ドーン型</a><a href="#p03">03 3つの顔型</a><a href="#p04">04 1日の流れ型</a><a href="#p05">05 手紙型（英日併記）</a><a href="https://www.animesenseijp.com/">今のトップ ↗</a><div class="sp"></div></aside>
+<main>
+<p class="kicker">玉177 ＼ Windows to Japan ／</p>
+<h1><span class="hl">ポートフォリオ</span>、5案</h1>
+<p class="lead">12/23 15:00のインタビューで、ツアーデザイナーのJulianに「ユウキが何者で、何を任せられるか」が正しく伝わる1ページの5案。土台はAIコンサルページ「ユウキのAI相談室」の型（①誰か ②相手の問題を2番目に ③数字の裏付け ④提案）。載せた数字は全部一次情報で確認済み：★4.97・178レビューは animesenseijp.com トップ表示、★5.0・362レビュー・2,185レッスン・443生徒・2020年から・視聴1,500作品超は同レッスンページ表示（2026-12-16確認）。ガイド資格なし（保有は普通運転免許のみ）も各案に正直メモとして入れた。他クライアントの情報はモックにも入れていない。</p>
+<div class="alert"><b>前提：</b>Inspicadoは2026-12-16時点でサイト一時オフライン（認証先が503）のため未使用。参考は既存のAIコンサルページの型と自社サイトの実表示のみ。相手への送信・本体公開は選択後。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<div class="tblwrap"><table><tr><th>案</th><th>狙い</th><th>総合</th></tr><tr><td>01 相手の問題から入る型 <span class=rec>推し</span></td><td>AIコンサルページの型そのまま。①誰か ②相手の問題 ③数字の裏付け ④一緒にできること</td><td><b>92</b></td></tr><tr><td>02 数字ドーン型</td><td>開いた瞬間に実績の数字。インタビュー当日に画面共有で見せる前提</td><td><b>86</b></td></tr><tr><td>03 3つの顔型</td><td>ガイド／先生／AIで仕組みを作る人。ツアーデザイナー相手に一番広がりが見える</td><td><b>88</b></td></tr><tr><td>04 1日の流れ型</td><td>3/26当日の1日を先に見せる。ゲスト体験の解像度で勝負する</td><td><b>84</b></td></tr><tr><td>05 手紙型（英日併記）</td><td>Julian宛ての手紙として書く。日本語併記で「日本の窓」らしさも出す</td><td><b>82</b></td></tr></table></div>
+<div class="scorebar"><div class="brow"><span>01 相手の問題から入る型</span><div class="bbar"><i style="width:92%"></i></div><em>92</em></div><div class="brow"><span>03 3つの顔型</span><div class="bbar"><i style="width:88%"></i></div><em>88</em></div><div class="brow"><span>02 数字ドーン型</span><div class="bbar"><i style="width:86%"></i></div><em>86</em></div><div class="brow"><span>04 1日の流れ型</span><div class="bbar"><i style="width:84%"></i></div><em>84</em></div><div class="brow"><span>05 手紙型（英日併記）</span><div class="bbar"><i style="width:82%"></i></div><em>82</em></div></div>
+
+<section class="plan" id="p01">
+ <div class="hd"><div class="num">01</div><div><h3>相手の問題から入る型 <span class="rec">推し</span></h3><p class="tag">AIコンサルページの型そのまま。①誰か ②相手の問題 ③数字の裏付け ④一緒にできること</p></div></div>
+ <div class="mocks"><div class="mockpc"><p class="mockcap">PC</p><div class="pg"><div class="bar"><span>YUUKI ICHIHARA</span><span class="yl">for Windows to Japan</span></div><div class="sec hero"><img src="img/yuuki.jpg" alt="Yuuki"><div>
+<h6>ANIME SENSEI — TOKYO</h6><h5>Your guests' anime day, guided by someone who actually watches.</h5>
+<p>I'm Yuuki — Akihabara &amp; Asakusa private tours, Japanese lessons, and the AI systems that run my own bookings.</p></div></div>
+<div class="sec prob"><h6>FOR WINDOWS TO JAPAN</h6>
+<p><b>Your guests don't need a generic Tokyo tour.</b> Anime fans arrive with a list only they understand — and a guide who can't read that list turns their big day into a shopping errand. I read the list, because it's my list too.</p></div>
+<div class="sec"><h6>PROOF, NOT PROMISES</h6><div class="stats">
+<div class="stat"><b>★4.97</b><span>178 Airbnb reviews</span></div>
+<div class="stat"><b>★5.0</b><span>362 italki reviews</span></div>
+<div class="stat"><b>2,185</b><span>lessons taught</span></div>
+<div class="stat"><b>1,500+</b><span>anime titles watched</span></div></div>
+<p>Tours on Airbnb, GetYourGuide and Viator. Teaching on italki since 2020 — 443 students worldwide.</p><p class="note">Honest note: I hold no national guide licence (my only licence is a regular driver's licence). What I bring is a track record guests can check, in English, on the platforms above.</p></div>
+<div class="sec"><h6>FOR 26 MARCH 2027 — AND BEYOND</h6>
+<p><span class="pill">Guide the day</span> <span class="pill">Design the route with Julian</span> <span class="pill bl">Guest-ready page before the tour</span></p>
+<p>Send me the guests' favourite series and I'll return a route built around them — before we ever meet.</p></div></div></div>
+<div class="mockph"><p class="mockcap">スマホ</p><div class="pg"><div class="bar"><span>YUUKI ICHIHARA</span><span class="yl">for Windows to Japan</span></div><div class="sec hero"><img src="img/yuuki.jpg" alt="Yuuki"><div>
+<h6>ANIME SENSEI — TOKYO</h6><h5>Your guests' anime day, guided by someone who actually watches.</h5></div></div>
+<div class="sec prob"><h6>FOR WINDOWS TO JAPAN</h6>
+<p><b>Your guests don't need a generic Tokyo tour.</b> Anime fans arrive with a list only they understand — and a guide who can't read that list turns their big day into a shopping errand. I read the list, because it's my list too.</p></div>
+<div class="sec"><div class="stats">
+<div class="stat"><b>★4.97</b><span>178 Airbnb reviews</span></div>
+<div class="stat"><b>★5.0</b><span>362 italki reviews</span></div>
+<div class="stat"><b>2,185</b><span>lessons taught</span></div>
+<div class="stat"><b>1,500+</b><span>anime titles watched</span></div></div></div>
+<div class="sec"><p><span class="pill bl">For 26 March 2027</span></p><p>Route built around your guests' favourite series.</p></div></div></div></div>
+ <p class="lbl">構成（AIコンサルページの型）</p><p class="body">①ヒーロー（顔写真＋一言）→②Windows to Japan側の問題→③数字→④3/26とその先の提案→正直メモ</p>
+ <p class="lbl">言語</p><p class="body">英語メイン＋見出しに日本語小さく併記</p>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>コンサルページで効いた「相手の問題を2番目に置く」型。Julianが自分の仕事の言葉で読める</p></div><div class="cell"><h4>気をつける点</h4><p>数字は3番目なので、忙しい読み手には実績が少し遅れて届く</p></div></div>
+ <div class="meter"><div class="bar" style="width:92%"></div></div><p class="score">総合 <b>92</b></p>
+</section>
+<section class="plan" id="p02">
+ <div class="hd"><div class="num">02</div><div><h3>数字ドーン型</h3><p class="tag">開いた瞬間に実績の数字。インタビュー当日に画面共有で見せる前提</p></div></div>
+ <div class="mocks"><div class="mockpc"><p class="mockcap">PC</p><div class="pg"><div class="bar"><span>YUUKI ICHIHARA</span><span class="yl">for Windows to Japan</span></div><div class="sec"><h6>YUUKI ICHIHARA — ANIME SENSEI, TOKYO</h6>
+<p class="big">★4.97 · 178 reviews.<br>★5.0 · 362 reviews.<br>2,185 lessons taught.</p>
+<p>Private anime tours in Akihabara &amp; Asakusa (Airbnb / GetYourGuide / Viator) and 1-on-1 Japanese lessons on italki since 2020.</p><div class="stats">
+<div class="stat"><b>★4.97</b><span>178 Airbnb reviews</span></div>
+<div class="stat"><b>★5.0</b><span>362 italki reviews</span></div>
+<div class="stat"><b>2,185</b><span>lessons taught</span></div>
+<div class="stat"><b>1,500+</b><span>anime titles watched</span></div></div></div>
+<div class="sec prob"><h6>FOR WINDOWS TO JAPAN</h6>
+<p><b>Your guests don't need a generic Tokyo tour.</b> Anime fans arrive with a list only they understand — and a guide who can't read that list turns their big day into a shopping errand. I read the list, because it's my list too.</p></div>
+<div class="sec hero"><img src="img/yuuki.jpg" alt="Yuuki"><div><h5>1,500+ anime titles watched</h5>
+<p>Not a marketing line — it's how I route a tour around a guest's fandom, floor by floor.</p><p class="note">Honest note: I hold no national guide licence (my only licence is a regular driver's licence). What I bring is a track record guests can check, in English, on the platforms above.</p></div></div></div></div>
+<div class="mockph"><p class="mockcap">スマホ</p><div class="pg"><div class="bar"><span>YUUKI ICHIHARA</span><span class="yl">for Windows to Japan</span></div><div class="sec"><p class="big">★4.97<br>★5.0<br>2,185</p><p>reviews · reviews · lessons taught</p><div class="stats">
+<div class="stat"><b>★4.97</b><span>178 Airbnb reviews</span></div>
+<div class="stat"><b>★5.0</b><span>362 italki reviews</span></div>
+<div class="stat"><b>2,185</b><span>lessons taught</span></div>
+<div class="stat"><b>1,500+</b><span>anime titles watched</span></div></div></div>
+<div class="sec hero"><img src="img/yuuki.jpg" alt="Yuuki"><div><h5>Yuuki, Anime Sensei</h5><p>Akihabara tours + Japanese lessons, Tokyo.</p></div></div></div></div></div>
+ <p class="lbl">構成（AIコンサルページの型）</p><p class="body">①数字ヒーロー→②問題→③顔と人柄→正直メモ</p>
+ <p class="lbl">言語</p><p class="body">英語のみ（数字と短文だけ、日本語は名前のみ）</p>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>30分のインタビューで一目で伝わる。数字は全部プラットフォームで確認できる</p></div><div class="cell"><h4>気をつける点</h4><p>人柄と「一緒に設計できる」感じは弱く、履歴書っぽくなる</p></div></div>
+ <div class="meter"><div class="bar" style="width:86%"></div></div><p class="score">総合 <b>86</b></p>
+</section>
+<section class="plan" id="p03">
+ <div class="hd"><div class="num">03</div><div><h3>3つの顔型</h3><p class="tag">ガイド／先生／AIで仕組みを作る人。ツアーデザイナー相手に一番広がりが見える</p></div></div>
+ <div class="mocks"><div class="mockpc"><p class="mockcap">PC</p><div class="pg"><div class="bar"><span>YUUKI ICHIHARA</span><span class="yl">for Windows to Japan</span></div><div class="sec hero"><img src="img/yuuki.jpg" alt="Yuuki"><div>
+<h6>YUUKI ICHIHARA — TOKYO</h6><h5>One guide, three jobs — all for the same guest.</h5></div></div>
+<div class="sec"><div class="cards">
+<div class="card"><b>① GUIDE ガイド</b><p>Akihabara &amp; Asakusa private tours. ★4.97, 178 Airbnb reviews; also on GetYourGuide &amp; Viator.</p></div>
+<div class="card"><b>② TEACHER 先生</b><p>italki since 2020. ★5.0, 362 reviews, 2,185 lessons, 443 students.</p></div>
+<div class="card"><b>③ BUILDER 仕組み</b><p>I build my own booking, guest-page and follow-up systems with AI — and consult for other tour operators.</p></div>
+</div></div>
+<div class="sec prob"><h6>FOR WINDOWS TO JAPAN</h6>
+<p><b>Your guests don't need a generic Tokyo tour.</b> Anime fans arrive with a list only they understand — and a guide who can't read that list turns their big day into a shopping errand. I read the list, because it's my list too.</p></div>
+<div class="sec"><p>For Windows to Japan that means: a guide who can also help design the tour, brief the guests before the day, and send photos and notes after it.</p><p class="note">Honest note: I hold no national guide licence (my only licence is a regular driver's licence). What I bring is a track record guests can check, in English, on the platforms above.</p></div></div></div>
+<div class="mockph"><p class="mockcap">スマホ</p><div class="pg"><div class="bar"><span>YUUKI ICHIHARA</span><span class="yl">for Windows to Japan</span></div><div class="sec hero"><img src="img/yuuki.jpg" alt="Yuuki"><div><h5>One guide, three jobs.</h5></div></div>
+<div class="sec"><div class="cards">
+<div class="card"><b>① GUIDE</b><p>★4.97 · 178 reviews</p></div>
+<div class="card"><b>② TEACHER</b><p>★5.0 · 2,185 lessons</p></div>
+<div class="card"><b>③ BUILDER</b><p>AI systems for tours</p></div></div></div>
+<div class="sec"><p>Guide + design + guest follow-up, one person.</p></div></div></div></div>
+ <p class="lbl">構成（AIコンサルページの型）</p><p class="body">①ヒーロー→②3カード（ガイド/先生/仕組み）→③相手の問題→④提案</p>
+ <p class="lbl">言語</p><p class="body">英語メイン＋カード見出しだけ日本語併記</p>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>Julian（ツアーデザイナー）との協業イメージが一番湧く。AI実務が差別化になる</p></div><div class="cell"><h4>気をつける点</h4><p>3つ並ぶと「何屋か」がぼやける危険。ガイドが主役と分かる強弱が要る</p></div></div>
+ <div class="meter"><div class="bar" style="width:88%"></div></div><p class="score">総合 <b>88</b></p>
+</section>
+<section class="plan" id="p04">
+ <div class="hd"><div class="num">04</div><div><h3>1日の流れ型</h3><p class="tag">3/26当日の1日を先に見せる。ゲスト体験の解像度で勝負する</p></div></div>
+ <div class="mocks"><div class="mockpc"><p class="mockcap">PC</p><div class="pg"><div class="bar"><span>YUUKI ICHIHARA</span><span class="yl">for Windows to Japan</span></div><div class="sec hero"><img src="img/yuuki.jpg" alt="Yuuki"><div>
+<h6>26 MARCH 2027 — A DAY WITH YUUKI</h6><h5>What your guests' day actually feels like.</h5></div></div>
+<div class="sec steps">
+<p><b>1</b><strong>Before:</strong> a short questionnaire — favourite series, must-buys, pace. I build the route around their answers.</p>
+<p><b>2</b><strong>Meet:</strong> coffee first, map on the table, the day explained in plain English.</p>
+<p><b>3</b><strong>Walk:</strong> Akihabara floor by floor, matched to their fandom — not a fixed course.</p>
+<p><b>4</b><strong>After:</strong> photos and a memory page sent the same evening.</p></div>
+<div class="sec"><div class="stats">
+<div class="stat"><b>★4.97</b><span>178 Airbnb reviews</span></div>
+<div class="stat"><b>★5.0</b><span>362 italki reviews</span></div>
+<div class="stat"><b>2,185</b><span>lessons taught</span></div>
+<div class="stat"><b>1,500+</b><span>anime titles watched</span></div></div><p>Tours on Airbnb / GetYourGuide / Viator; lessons on italki since 2020.</p><p class="note">Honest note: I hold no national guide licence (my only licence is a regular driver's licence). What I bring is a track record guests can check, in English, on the platforms above.</p></div></div></div>
+<div class="mockph"><p class="mockcap">スマホ</p><div class="pg"><div class="bar"><span>YUUKI ICHIHARA</span><span class="yl">for Windows to Japan</span></div><div class="sec hero"><img src="img/yuuki.jpg" alt="Yuuki"><div><h5>26 March 2027 — a day with Yuuki</h5></div></div>
+<div class="sec steps">
+<p><b>1</b>Questionnaire → route built for them</p>
+<p><b>2</b>Coffee, map, plain English</p>
+<p><b>3</b>Akihabara, floor by floor</p>
+<p><b>4</b>Photos the same evening</p></div>
+<div class="sec"><div class="stats">
+<div class="stat"><b>★4.97</b><span>178 Airbnb reviews</span></div>
+<div class="stat"><b>★5.0</b><span>362 italki reviews</span></div>
+<div class="stat"><b>2,185</b><span>lessons taught</span></div>
+<div class="stat"><b>1,500+</b><span>anime titles watched</span></div></div></div></div></div></div>
+ <p class="lbl">構成（AIコンサルページの型）</p><p class="body">①当日の約束→②1日の流れ4段→③数字→正直メモ</p>
+ <p class="lbl">言語</p><p class="body">英語のみ、時刻は入れず流れだけ（当日の段取りは別途）</p>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>3/26の打診に直結。ゲスト体験を売る会社には一番刺さる絵になる</p></div><div class="cell"><h4>気をつける点</h4><p>ポートフォリオというより提案書寄り。長期の協業像は薄くなる</p></div></div>
+ <div class="meter"><div class="bar" style="width:84%"></div></div><p class="score">総合 <b>84</b></p>
+</section>
+<section class="plan" id="p05">
+ <div class="hd"><div class="num">05</div><div><h3>手紙型（英日併記）</h3><p class="tag">Julian宛ての手紙として書く。日本語併記で「日本の窓」らしさも出す</p></div></div>
+ <div class="mocks"><div class="mockpc"><p class="mockcap">PC</p><div class="pg"><div class="bar"><span>YUUKI ICHIHARA</span><span class="yl">for Windows to Japan</span></div><div class="sec"><p><span class="pill bl">EN</span> <span class="pill">日本語</span></p>
+<p class="letter">Dear Julian,</p>
+<p class="letter">Thank you for thinking of me for 26 March. I run private anime tours in Akihabara and Asakusa (★4.97 from 178 Airbnb reviews; also on GetYourGuide and Viator), and I've taught Japanese on italki since 2020 — ★5.0, 362 reviews, 2,185 lessons.</p>
+<p class="letter">What I can offer Windows to Japan is simple: guests who feel the day was built for them, and a guide who reports back clearly. I also build my own booking and guest-follow-up systems with AI, so the paperwork side is fast and tidy.</p>
+<p class="letter">One honest note: I hold no national guide licence — my only licence is a regular driver's licence. Everything above is checkable on the platforms themselves.</p>
+<p class="letter">I'd love to talk on the 23rd. — Yuuki Ichihara, Anime Sensei (Tokyo)</p></div>
+<div class="sec hero"><img src="img/yuuki.jpg" alt="Yuuki"><div><div class="stats">
+<div class="stat"><b>★4.97</b><span>178 Airbnb reviews</span></div>
+<div class="stat"><b>★5.0</b><span>362 italki reviews</span></div>
+<div class="stat"><b>2,185</b><span>lessons taught</span></div>
+<div class="stat"><b>1,500+</b><span>anime titles watched</span></div></div></div></div></div></div>
+<div class="mockph"><p class="mockcap">スマホ</p><div class="pg"><div class="bar"><span>YUUKI ICHIHARA</span><span class="yl">for Windows to Japan</span></div><div class="sec"><p><span class="pill bl">EN</span> <span class="pill">日本語</span></p>
+<p class="letter">Dear Julian,</p>
+<p class="letter">Thank you for thinking of me for 26 March. Private anime tours in Akihabara &amp; Asakusa — ★4.97, 178 reviews. Japanese lessons on italki since 2020 — ★5.0, 2,185 lessons.</p>
+<p class="letter">Guests who feel the day was built for them, and clear reporting back. That's my offer.</p>
+<p class="letter">— Yuuki, Anime Sensei</p></div>
+<div class="sec"><div class="stats">
+<div class="stat"><b>★4.97</b><span>178 Airbnb reviews</span></div>
+<div class="stat"><b>★5.0</b><span>362 italki reviews</span></div>
+<div class="stat"><b>2,185</b><span>lessons taught</span></div>
+<div class="stat"><b>1,500+</b><span>anime titles watched</span></div></div></div></div></div></div>
+ <p class="lbl">構成（AIコンサルページの型）</p><p class="body">①手紙本文（問題→実績→提案→正直メモを文章で）→②顔写真＋数字</p>
+ <p class="lbl">言語</p><p class="body">英語＋日本語の全文併記（切替ボタン想定）</p>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>人柄が一番伝わり、併記で日本の会社らしさも出る。メールに貼っても成立する</p></div><div class="cell"><h4>気をつける点</h4><p>流し読みに弱い。数字が文章に埋もれるので面接の画面共有には向かない</p></div></div>
+ <div class="meter"><div class="bar" style="width:82%"></div></div><p class="score">総合 <b>82</b></p>
+</section>
+<div class="final"><h2>次の一手</h2><p>推しは案1「相手の問題から入る型」。コンサルページで効いた型そのままで、Julianの仕事の言葉で読める。番号で選んでほしい（混ぜてもOK。例：構成は案1、3カードは案3から）。決まったら本体ページを作り、共有リンクはユウキ確認後に出す。</p></div>
+</main></div>
+<div class="mrail"><div class="rail"><button data-t="p01"><img src="img/yuuki.jpg" alt="">01 相手の問題から入る型</button><button data-t="p02"><img src="img/yuuki.jpg" alt="">02 数字ドーン型</button><button data-t="p03"><img src="img/yuuki.jpg" alt="">03 3つの顔型</button><button data-t="p04"><img src="img/yuuki.jpg" alt="">04 1日の流れ型</button><button data-t="p05"><img src="img/yuuki.jpg" alt="">05 手紙型（英日併記）</button></div></div>
+<script>
+document.querySelectorAll('.mrail button').forEach(b=>b.onclick=()=>{document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth'});});
+</script>
+</body></html>
