@@ -114,7 +114,7 @@ footer{max-width:880px;margin:26px auto 0;padding:0 16px;color:var(--muted);font
 .bottomnav button{flex:1;background:none;border:none;padding:10px 4px 12px;font-family:inherit;
   font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;line-height:1.3;position:relative}
 .bottomnav button[aria-selected="true"]{color:var(--ai)}
-.bottomnav .badge{position:absolute;top:2px;right:calc(50% - 38px);background:var(--shu);color:#fff;
+.bottomnav .badge{position:absolute;top:2px;right:calc(50% - 32px);background:var(--shu);color:#fff;
   border-radius:999px;font-size:11px;min-width:20px;height:20px;display:inline-flex;align-items:center;
   justify-content:center;padding:0 5px;line-height:1}
 .hidden{display:none!important}
@@ -146,6 +146,15 @@ footer{max-width:880px;margin:26px auto 0;padding:0 16px;color:var(--muted);font
   .card{border:none;margin:0;padding:0}
   .wordrow{break-inside:avoid;border-color:#999}
 }
+/* 案1 今日の10問 / 案4 入力式 */
+.todaycard{border:2px solid var(--gold);background:#fff6dd;border-radius:18px;padding:18px;margin-top:16px}
+.todaycard h2{margin:0 0 4px;font-size:20px;color:var(--ai)}
+.stamp{display:inline-flex;align-items:center;justify-content:center;width:74px;height:74px;border:4px solid var(--shu);
+  border-radius:50%;color:var(--shu);font-weight:900;font-size:17px;transform:rotate(-8deg);line-height:1.25;text-align:center}
+input.typein{width:100%;font-size:24px;text-align:center;padding:16px;border:2px solid var(--brown);
+  border-radius:14px;background:#fff;font-family:inherit}
+input.typein:disabled{background:#f7efdb}
+.typeopts{display:grid;gap:10px;margin-top:12px}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .stat{flex:1;min-width:96px;background:#fff6dd;border-radius:14px;padding:10px;text-align:center}
 .stat b{display:block;font-size:22px;color:var(--ai)}
@@ -179,10 +188,11 @@ if(!unlocked.includes(level)) level = unlocked[0]||'N5';
 let view = unlocked.length ? 'home' : 'lock';
 let quiz = null;
 let mockTimer = null;
-const LS_RATE='jlpt-drill-rate', LS_WDONE='jlpt-drill-words-done', LS_MOCK='jlpt-drill-mock-history';
+const LS_RATE='jlpt-drill-rate', LS_WDONE='jlpt-drill-words-done', LS_MOCK='jlpt-drill-mock-history', LS_DAILY='jlpt-drill-daily';
 let rate = parseFloat(localStorage.getItem(LS_RATE)||'0.9');
 let wordsDone = JSON.parse(localStorage.getItem(LS_WDONE)||'{}');
-let wordsScope = 'missed'; // {list:[{level,no}], idx, mode:'chapter'|'review'|'continue', chapterIdx}
+let wordsScope = 'missed';
+let typingKind = 'reading'; // {list:[{level,no}], idx, mode:'chapter'|'review'|'continue', chapterIdx}
 
 const $app = document.getElementById('app');
 const esc = s => s.replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -275,9 +285,104 @@ function wordOf(q){
   return {word:q.answer_text, reading:'', meaning:eq?eq.trim():'', note:eq?'':q.exp};
 }
 
+
+/* 案1 今日の10問：日付で決まる10問。同じ日は何度開いても同じ組（端末に保存） */
+const todayStr = () => { const d=new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+function seededShuffle(arr, seedStr){
+  let h=2166136261;
+  for(const ch of seedStr){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619); }
+  const rnd=()=>{ h=Math.imul(h^ (h>>>15),2246822507); h^=h>>>13; return ((h>>>0)/4294967296); };
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function dailySet(lv){
+  const today=todayStr();
+  let store=JSON.parse(localStorage.getItem(LS_DAILY)||'{}');
+  const key=lv+'-'+today;
+  if(store[key] && store[key].list && store[key].list.length===10) return store[key];
+  // 配分：間違い4・未着手4・正解済み（自信づけ）2。足りない分は他から補う
+  const missed=DATA[lv].filter(q=>{const p=prog(lv,q.no);return p&&!p.correct;});
+  const fresh =DATA[lv].filter(q=>!prog(lv,q.no));
+  const known =DATA[lv].filter(q=>{const p=prog(lv,q.no);return p&&p.correct;});
+  const pick=(pool,n,tag)=>seededShuffle(pool,today+lv+tag).slice(0,n);
+  let chosen=[...pick(missed,4,'m'),...pick(fresh,4,'f'),...pick(known,2,'k')];
+  const have=new Set(chosen.map(q=>q.no));
+  if(chosen.length<10){
+    const rest=seededShuffle(DATA[lv].filter(q=>!have.has(q.no)),today+lv+'r');
+    chosen=chosen.concat(rest.slice(0,10-chosen.length));
+  }
+  const counts={missed:chosen.filter(q=>missed.includes(q)).length,
+    fresh:chosen.filter(q=>fresh.includes(q)).length,
+    known:chosen.filter(q=>known.includes(q)).length};
+  store={}; // 昨日の分は持ち越さない（日付が変われば新しい10問）
+  store[key]={date:today,level:lv,list:chosen.map(q=>q.no),counts,answers:{}};
+  localStorage.setItem(LS_DAILY,JSON.stringify(store));
+  return store[key];
+}
+function saveDaily(d){
+  const store={}; store[d.level+'-'+d.date]=d;
+  localStorage.setItem(LS_DAILY,JSON.stringify(store));
+}
+const dailyDoneCount = d => Object.keys(d.answers).length;
+const dailyScore = d => Object.values(d.answers).filter(a=>a.correct).length;
+
+/* 案4 入力式チャレンジ：選択肢なしで打ち込む。判定はCSV正本の正解と一致 */
+const PARTICLES=new Set(['は','が','を','に','へ','で','と','の','も','から','まで','より','や','か','だけ','しか','ほど','ぐらい','くらい','など','ばかり','さえ','のに','ので','たら','ば','ながら']);
+function typingPool(lv,kind){
+  if(kind==='reading') return DATA[lv].filter(q=>q.type_en==='Kanji Reading');
+  if(kind==='particle') return DATA[lv].filter(q=>q.type_en==='Grammar Form');
+  return DATA[lv].filter(q=>q.type_en==='Word in Context'||q.type_en==='Orthography (Kanji Writing)');
+}
+const kataToHira = s => s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+function romajiToKana(s){
+  const map={a:'あ',i:'い',u:'う',e:'え',o:'お',ka:'か',ki:'き',ku:'く',ke:'け',ko:'こ',
+  sa:'さ',shi:'し',si:'し',su:'す',se:'せ',so:'そ',ta:'た',chi:'ち',ti:'ち',tsu:'つ',tu:'つ',te:'て',to:'と',
+  na:'な',ni:'に',nu:'ぬ',ne:'ね',no:'の',ha:'は',hi:'ひ',fu:'ふ',hu:'ふ',he:'へ',ho:'ほ',
+  ma:'ま',mi:'み',mu:'む',me:'め',mo:'も',ya:'や',yu:'ゆ',yo:'よ',ra:'ら',ri:'り',ru:'る',re:'れ',ro:'ろ',
+  wa:'わ',wo:'を',ga:'が',gi:'ぎ',gu:'ぐ',ge:'げ',go:'ご',za:'ざ',ji:'じ',zi:'じ',zu:'ず',ze:'ぜ',zo:'ぞ',
+  da:'だ',de:'で',do:'ど',ba:'ば',bi:'び',bu:'ぶ',be:'べ',bo:'ぼ',pa:'ぱ',pi:'ぴ',pu:'ぷ',pe:'ぺ',po:'ぽ',
+  kya:'きゃ',kyu:'きゅ',kyo:'きょ',sha:'しゃ',shu:'しゅ',sho:'しょ',cha:'ちゃ',chu:'ちゅ',cho:'ちょ',
+  nya:'にゃ',nyu:'にゅ',nyo:'にょ',hya:'ひゃ',hyu:'ひゅ',hyo:'ひょ',mya:'みゃ',myu:'みゅ',myo:'みょ',
+  rya:'りゃ',ryu:'りゅ',ryo:'りょ',gya:'ぎゃ',gyu:'ぎゅ',gyo:'ぎょ',ja:'じゃ',ju:'じゅ',jo:'じょ',
+  bya:'びゃ',byu:'びゅ',byo:'びょ',pya:'ぴゃ',pyu:'ぴゅ',pyo:'ぴょ'};
+  let out='',i=0;
+  s=s.toLowerCase();
+  while(i<s.length){
+    if(s[i]==='n'&&(i+1>=s.length||!'aiueoy'.includes(s[i+1]))){out+='ん';i++;continue;}
+    if(i+1<s.length&&s[i]===s[i+1]&&'bcdfghjkprstz'.includes(s[i])){out+='っ';i++;continue;}
+    let hit=null;
+    for(const len of [3,2,1]){ const part=s.substr(i,len); if(map[part]){hit=part;break;} }
+    if(!hit) return null;
+    out+=map[hit]; i+=hit.length;
+  }
+  return out;
+}
+function normAnswer(s){
+  s=(s||'').trim().replace(/[\s　、。・,.\-—ー]/g,'');
+  if(/^[a-zA-Z]+$/.test(s)){ const k=romajiToKana(s); if(k) s=k; }
+  return kataToHira(s);
+}
+function judgeTyping(input, answerText){
+  const a=normAnswer(input), b=normAnswer(answerText);
+  if(!a) return 'empty';
+  if(a===b) return 'correct';
+  // おしい：1文字違い・送り仮名違いなど近い答え
+  const dist=(x,y)=>{const m=x.length,n=y.length;const d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);
+    for(let j=0;j<=n;j++)d[0][j]=j;
+    for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)
+      d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x[i-1]===y[j-1]?0:1));
+    return d[m][n];};
+  if(dist(a,b)<=1 || b.startsWith(a) || a.startsWith(b)) return 'close';
+  return 'wrong';
+}
+
 function renderNav(){
   const wrong = unlocked.length ? wrongList(level).length : 0;
-  const items = [['home','Home'],['review','Review'+(wrong?` <span class="badge">${wrong}</span>`:'')],['words','Words'],['mock','Mock test']];
+  const dset = unlocked.length ? dailySet(level) : null;
+  const dLeft = dset ? 10-dailyDoneCount(dset) : 0;
+  const items = [['home','Home'],['daily','Today'+(dLeft?` <span class="badge">${dLeft}</span>`:'')],['review','Review'+(wrong?` <span class="badge">${wrong}</span>`:'')],['words','Words'],['mock','Mock test']];
   if(REQUIRE_CODE) items.push(['code','Access code']);
   const html = items.map(([v,label])=>
     `<button data-view="${v}" aria-selected="${view===v||(v==='home'&&view==='quiz')}" ${unlocked.length?'':'disabled'}>${label}</button>`).join('');
@@ -337,6 +442,16 @@ function renderHome(){
   ${next?`<button class="bigbtn" id="continueBtn">${answeredCount(level)?'Continue':'Start'} — Question ${next.no}</button>`
         :`<button class="bigbtn" id="continueBtn">Start again from Question 1</button>`}
   ${wrong?`<button class="bigbtn secondary" id="reviewBtn">Review ${wrong} missed question${wrong>1?'s':''}</button>`:''}
+  ${(()=>{const d=dailySet(level),done=dailyDoneCount(d);
+    return `<div class="todaycard"><h2 class="serif">📅 Today's 10 — ${level}</h2>
+    <p class="sub" style="margin:0">10 questions picked for ${d.date}: ${d.counts.missed} missed · ${d.counts.fresh} new · ${d.counts.known} confidence.
+    The same 10 all day; a fresh set tomorrow.</p>
+    ${done>=10?`<p class="sub" style="margin:8px 0 0"><span class="stamp">今日<br>完了</span>
+      <b style="margin-left:10px">Done! ${dailyScore(d)}/10 correct.</b></p>
+      <button class="bigbtn secondary" id="dailyBtn">See today's result</button>`
+    :`<button class="bigbtn" id="dailyBtn">${done?`Continue today's 10 (${done}/10 done)`:"Start today's 10"}</button>`}
+    </div>`;})()}
+  <button class="bigbtn ghost" id="typingBtn">⌨️ Typing challenge — no choices, type the answer</button>
   <button class="bigbtn ghost" id="mockBtn">⏱ Mock test (timed, no explanations until the end)</button>
   <button class="bigbtn ghost" id="wordsBtn">📝 Weak-word list${wrong?` (${wrong} missed)`:''} — printable</button>
   <div class="chapters">` + CHAPTERS.map((c,ci)=>{
@@ -362,6 +477,8 @@ function renderHome(){
   if(rb) rb.onclick=()=>{view='review';render();};
   document.getElementById('mockBtn').onclick=()=>{view='mock';render();};
   document.getElementById('wordsBtn').onclick=()=>{view='words';render();};
+  document.getElementById('typingBtn').onclick=()=>{view='typing';render();};
+  document.getElementById('dailyBtn').onclick=()=>{view='daily';render();};
 }
 
 function renderReview(){
@@ -404,6 +521,126 @@ function renderCode(msg, ok){
     }};
 }
 
+
+
+/* 案1 今日の10問 */
+function startDaily(){
+  const d=dailySet(level);
+  const remaining=d.list.filter(no=>!d.answers[no]);
+  quiz={list:remaining.map(no=>({level,no})),idx:0,mode:'daily',daily:d};
+  view='quiz'; render();
+}
+function renderDaily(){
+  const d=dailySet(level), done=dailyDoneCount(d);
+  if(done>=10){
+    const wrong=d.list.filter(no=>!d.answers[no].correct);
+    $app.innerHTML=`<section class="card" style="text-align:center">
+      <p><span class="stamp">今日<br>完了</span></p>
+      <h2 class="serif">Today's 10 — ${level} · ${d.date}</h2>
+      <p class="bigscore">${dailyScore(d)} / 10</p>
+      <p class="sub">おつかれさま！ A fresh set of 10 arrives tomorrow.
+      ${wrong.length?`The ${wrong.length} you missed are waiting in your review list.`:'Perfect — nothing to review today!'}</p>
+      ${wrong.length?`<button class="bigbtn secondary" id="dReview">Review today's missed (${wrong.length})</button>`:''}
+      <button class="bigbtn" id="dHome">Back to chapter list</button></section>`;
+    document.getElementById('dHome').onclick=()=>{view='home';render();};
+    const dr=document.getElementById('dReview');
+    if(dr) dr.onclick=()=>{view='review';render();};
+    return;
+  }
+  $app.innerHTML=`<section class="card"><h2 class="serif">📅 Today's 10 — ${level}</h2>
+  <p class="sub">${d.date} · ${d.counts.missed} from your missed list · ${d.counts.fresh} new · ${d.counts.known} confidence questions.
+  The same 10 all day, however often you open the app. Unfinished questions are replaced by tomorrow's set.</p>
+  ${levelTabs()}
+  <div class="bar"><i style="width:${done*10}%"></i></div>
+  <p class="sub" style="margin-top:8px">${done}/10 done${done?` · ${dailyScore(d)} correct so far`:''}</p>
+  <button class="bigbtn" id="dStart">${done?"Continue today's 10":"Start today's 10"}</button></section>`;
+  document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;save();render();});
+  document.getElementById('dStart').onclick=startDaily;
+}
+
+/* 案4 入力式チャレンジ */
+const TYPING_KINDS={
+  reading:{ja:'漢字の読み',en:'Kanji reading',hint:'Type the reading of the bold word. Hiragana, katakana or romaji are all OK.'},
+  particle:{ja:'助詞・文法のことば',en:'Particle / grammar word',hint:'Type the particle or grammar word that fits （　）. Hiragana, katakana or romaji are all OK.'},
+  word:{ja:'ことば・漢字',en:'Word / kanji',hint:'Type the word (or kanji) that fits. Hiragana, katakana or romaji are all OK for kana answers.'},
+};
+function renderTypingSetup(){
+  $app.innerHTML=`<section class="card"><h2 class="serif">⌨️ Typing challenge — ${level}</h2>
+  <p class="sub">No choices — recall it and type it. Answers are checked against the drill's answer key.
+  Hiragana / katakana / romaji are treated the same, and spaces are ignored.
+  A near miss (one letter off, okurigana difference) is shown as 「おしい！」 and counts as missed, so it joins your review list.</p>
+  ${levelTabs()}
+  <div class="typeopts">`+Object.entries(TYPING_KINDS).map(([k,v])=>{
+    const n=typingPool(level,k).length;
+    return `<button class="chapter" data-kind="${k}" style="align-items:center">
+      <span><span class="ja serif">${v.ja}</span> <span class="en">${v.en}</span>
+      <span class="meta" style="display:block">${n} questions in ${level} · 10 at a time</span></span></button>`;
+  }).join('')+`</div></section>`;
+  document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;save();render();});
+  document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{
+    typingKind=b.dataset.kind;
+    const pool=seededShuffle(typingPool(level,typingKind),todayStr()+level+typingKind+Date.now());
+    quiz={list:pool.slice(0,10).map(q=>({level,no:q.no})),idx:0,mode:'typing',kind:typingKind,score:0};
+    view='quiz'; render();});
+}
+function renderTypingQuiz(){
+  const {list,idx}=quiz;
+  if(idx>=list.length){
+    const wrong=wrongList(level).length;
+    $app.innerHTML=`<section class="card"><div class="empty">
+      <img src="img/mascot.png" alt="">
+      <h2 class="serif" style="color:var(--ai)">おつかれさま！</h2>
+      <p>Typing challenge (${esc(TYPING_KINDS[quiz.kind].en)}): <b>${quiz.score} / ${list.length}</b> correct.
+      ${wrong?`${wrong} question${wrong>1?'s':''} in your review list.`:''}</p></div>
+      ${wrong?`<button class="bigbtn secondary" id="toReview">Review missed questions</button>`:''}
+      <button class="bigbtn" id="againBtn">Another 10</button>
+      <button class="bigbtn ghost" id="toHome">Back to chapter list</button></section>`;
+    document.getElementById('toHome').onclick=()=>{view='home';quiz=null;render();};
+    document.getElementById('againBtn').onclick=()=>{view='typing';quiz=null;render();};
+    const tr=document.getElementById('toReview');
+    if(tr) tr.onclick=()=>{view='review';quiz=null;render();};
+    return;
+  }
+  const item=list[idx], q=DATA[item.level].find(x=>x.no===item.no);
+  const ci=CHAPTERS.findIndex(c=>c[0]===q.type_en);
+  $app.innerHTML=`<section class="card">
+    <div class="qhead"><span class="chip">⌨️ ${item.level} · ${esc(TYPING_KINDS[quiz.kind].ja)}</span>
+    <span class="qno">Q${q.no} · ${idx+1} of ${list.length}</span></div>
+    <div class="bar"><i style="width:${idx/list.length*100}%"></i></div>
+    <p class="qtext">${qfmt(q.q)}</p>
+    <p class="instr">${esc(TYPING_KINDS[quiz.kind].hint)}</p>
+    <input class="typein" id="typeInput" autocomplete="off" autocapitalize="off" placeholder="type here">
+    <div class="explain" id="explain"></div>
+    <button class="bigbtn" id="checkBtn">答え合わせ Check</button>
+    <button class="bigbtn hidden" id="nextBtn">${idx+1<list.length?'Next question':'Finish'}</button>
+    <button class="bigbtn ghost" id="quitBtn">Back to chapter list</button>
+  </section>`;
+  const input=document.getElementById('typeInput');
+  input.focus();
+  document.getElementById('quitBtn').onclick=()=>{view='home';quiz=null;render();};
+  const check=()=>{
+    const verdict=judgeTyping(input.value,q.answer_text);
+    if(verdict==='empty'){ input.focus(); return; }
+    const correct=verdict==='correct';
+    if(correct) quiz.score++;
+    progress[item.level]=progress[item.level]||{};
+    progress[item.level][q.no]={sel:correct?q.answer_no:0,correct,ts:Date.now(),typed:input.value};
+    save(); renderNav();
+    input.disabled=true;
+    const ex=document.getElementById('explain');
+    ex.innerHTML=`<span class="verdict ${correct?'ok':'ng'}">${correct?'✓ せいかい！ Correct!':
+      verdict==='close'?'おしい！ So close — counted as missed.':'✗ ざんねん… Not quite.'}</span>
+      <p><b>Answer: ${esc(q.answer_text)}</b> · you typed: ${esc(input.value)}</p><p>${esc(q.exp)}</p>`;
+    ex.classList.add('show');
+    document.getElementById('checkBtn').classList.add('hidden');
+    const nb=document.getElementById('nextBtn');
+    nb.classList.remove('hidden');
+    nb.onclick=()=>{quiz.idx++;render();window.scrollTo(0,0);};
+    nb.focus();
+  };
+  document.getElementById('checkBtn').onclick=check;
+  input.onkeydown=e=>{if(e.key==='Enter')check();};
+}
 
 /* 案4 弱点単語リスト */
 function renderWords(){
@@ -567,8 +804,10 @@ function renderMockQuiz(){
 
 function renderQuiz(){
   if(quiz && quiz.mode==='mock'){ renderMockQuiz(); return; }
+  if(quiz && quiz.mode==='typing'){ renderTypingQuiz(); return; }
   const {list,idx} = quiz;
   if(idx>=list.length){
+    if(quiz.mode==='daily'){ view='daily'; quiz=null; render(); return; }
     const wrong = wrongList(level).length;
     $app.innerHTML = `<section class="card"><div class="empty">
       <img src="img/mascot.png" alt="">
@@ -604,6 +843,7 @@ function renderQuiz(){
     const sel=+btn.dataset.i, correct = sel===q.answer_no;
     progress[item.level]=progress[item.level]||{};
     progress[item.level][q.no]={sel,correct,ts:Date.now()};
+    if(quiz.mode==='daily'&&quiz.daily){ quiz.daily.answers[q.no]={sel,correct}; saveDaily(quiz.daily); }
     save(); renderNav();
     document.querySelectorAll('.choice').forEach(b=>{
       b.disabled=true;
@@ -635,6 +875,8 @@ function render(){
   else if(view==='quiz') renderQuiz();
   else if(view==='words') renderWords();
   else if(view==='mock') renderMockSetup();
+  else if(view==='daily') renderDaily();
+  else if(view==='typing') renderTypingSetup();
 }
 document.getElementById('logoHome').onclick=e=>{e.preventDefault();
   view=unlocked.length?'home':'lock';quiz=null;render();};
