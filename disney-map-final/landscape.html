@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>12/17 ランドの地図（横向き全画面）</title>
+<meta property="og:title" content="12/17 ランドの地図（横向き全画面）">
+<meta property="og:description" content="スマホを横にして画面いっぱいに見る版。左が地図、右が順路と歩く分数。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/disney-map-final/map-20261217-landscape.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/disney-map-final/landscape.html">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#fdf6e3;overflow:hidden}
+img{display:block;width:100vw;height:100dvh;object-fit:contain}
+.hint{display:none}
+@media(orientation:portrait){
+.hint{display:flex;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#12275e;color:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-weight:800;font-size:16px;padding:12px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 16px rgba(18,39,94,.35)}
+}
+</style></head><body>
+<img src="map-20261217-landscape.jpg" alt="12/17 東京ディズニーランド 横向き全画面地図と順路" id="map">
+<div class="hint">スマホを横にすると画面いっぱいになる</div>
+<script>
+document.getElementById('map').addEventListener('click',function(){
+  if(document.fullscreenElement){document.exitFullscreen();}
+  else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(function(){});}
+});
+</script>
+</body></html>
