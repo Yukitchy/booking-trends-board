@@ -16,6 +16,9 @@
 // 生徒側は従来どおり自分の合言葉が必須（弱めない）。
 // 出力：notes/<token>/index.html（合言葉の入力画面＋表示プログラム。生徒名なし）
 //       notes/<token>/d/*.bin       （AES-GCM で暗号化した中身。読める文は残らない）
+// ハイライト必須：読み物本文の重要表現・文法には <span class="mk">…</span> を付ける。
+// 日本語レッスンは日本語本文、英会話レッスンは英語本文と日本語訳の対応部分の両方。
+// 今日の表現・文法チップに出した表現は、本文に出てくる箇所へ必ず付ける（2026-12-16 ユウキ指摘）。
 // 1回分を足すときは lessons/ に日付フォルダを足して、next.html を差し替えて、もう一度実行するだけ。
 // URL と合言葉は変わらない。
 import fs from "node:fs";
@@ -70,7 +73,9 @@ for (const id of ids) {
     ? fs.readdirSync(path.join(SRC, dir, "audio")).filter((f) => f.endsWith(".mp3")).map((f) => +f.replace(".mp3", "")).sort((a, b) => a - b)
     : [];
   for (const n of audio) await enc(`${id}-a${n}.bin`, fs.readFileSync(path.join(SRC, dir, "audio", `${n}.mp3`)));
-  await enc(`${id}.bin`, te(JSON.stringify({ body: rd(path.join(dir, "body.html")), audio })));
+  const body = rd(path.join(dir, "body.html"));
+  if (!body.includes('class="mk"')) console.error(`警告: ${id} の本文にハイライト（class="mk"）が無い。重要表現へ付けてから再実行すること`);
+  await enc(`${id}.bin`, te(JSON.stringify({ body, audio })));
   entries.push(meta);
 }
 const css = rd("note.css");
