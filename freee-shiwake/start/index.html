@@ -303,8 +303,11 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 <h2>困ったら報告</h2>
 <p>エラー画面のスクショを入れて、何が起きたか短く書いてください。明細の中身や金額は報告文へ入れません。画像はこの端末の中だけで扱います。</p>
 <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="スクショを入れる">ここを押してスクショを選ぶ<br>貼り付け・ドラッグでも入れられます<input id="shotBox" type="file" accept="image/*" hidden></div>
-<div class="rowbtns" id="shotBtns" style="display:none"><button class="bigbtn" id="clearShot">画像を消す</button></div>
+<div class="rowbtns" id="shotBtns" style="display:none"><button class="bigbtn" id="maskShot">金額・店名を塗る</button><button class="bigbtn" id="clearShot">画像を消す</button></div>
+<canvas id="maskCanvas" style="display:none;width:100%;touch-action:none;border-radius:10px"></canvas>
+<div class="rowbtns" id="maskBtns" style="display:none"><button class="bigbtn primary" id="maskDone">塗り終わり（この画像を使う）</button><button class="bigbtn" id="maskCancel">やめる</button></div>
 <p style="margin:14px 0 6px;font-weight:900">何が起きましたか</p>
+<div id="whatChips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px"></div>
 <textarea id="reportWhat" style="min-height:84px" placeholder="例：貼ったら赤い文字が出て進めません"></textarea>
 <p style="margin:14px 0 6px;font-weight:900">自動で入ること</p>
 <div class="autoInfo" id="autoInfo"></div>
@@ -511,4 +514,39 @@ $('copyReport').onclick=async()=>{try{await navigator.clipboard.writeText(report
 $('saveReport').onclick=()=>{const finish=dataUrl=>{const html='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>仕分けナビ 困った報告</title><body style="font-family:sans-serif;line-height:1.8;padding:20px"><h1>仕分けナビ 困った報告</h1><pre style="white-space:pre-wrap">'+esc(reportText())+'</pre>'+(dataUrl?'<img style="max-width:100%" src="'+dataUrl+'">':'')+'</body></html>';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='shiwake-report.html';a.click();$('reportMsg').textContent='スクショと報告文を1つのファイルに保存しました。そのまま送れます。'};
 if(shotFile){const r=new FileReader();r.onload=()=>finish(r.result);r.readAsDataURL(shotFile)}else finish('')};
 $('shareReport').onclick=async()=>{const text=reportText();try{if(shotFile&&navigator.canShare&&navigator.canShare({files:[shotFile]})){await navigator.share({title:'仕分けナビ 困った報告',text,files:[shotFile]})}else if(navigator.share){await navigator.share({title:'仕分けナビ 困った報告',text});if(shotFile)$('reportMsg').textContent='報告文を送りました。スクショは「まとめて保存」から一緒に送ってください。'}else{$('reportMsg').textContent='この端末では共有が使えません。「報告文をコピー」か「まとめて保存」を使ってください。'}}catch(e){if(e.name!=='AbortError')$('reportMsg').textContent='共有できませんでした。「報告文をコピー」か「まとめて保存」を使ってください。'}};
+
+/* 玉179 A(1+2): 5択チップ＋スクショ塗り */
+['金額がおかしい','明細が違う・多すぎる','画面が進まない','結果の出し方が分からない','その他'].forEach(function(t){
+ const b=document.createElement('button');b.type='button';b.className='bigbtn';b.textContent=t;
+ b.onclick=function(){const ta=$('reportWhat');ta.value=t+(ta.value&&ta.value.indexOf(t)!==0?'\n'+ta.value.replace(/^[^\n]*\n?/,''):'');ta.focus()};
+ $('whatChips').appendChild(b);
+});
+let masking=false;
+$('maskShot').onclick=function(){
+ if(!shotFile)return;
+ const img=new Image();img.onload=function(){
+  const cv=$('maskCanvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;
+  cv.getContext('2d').drawImage(img,0,0);
+  cv.style.display='block';$('maskBtns').style.display='flex';masking=true;
+  $('reportMsg').textContent='隠したい金額・店名の上を指やマウスでなぞって塗ってください。';
+ };img.src=shotUrl;
+};
+(function(){
+ const cv=$('maskCanvas');let down=false;
+ function pos(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+ function paint(e){if(!down||!masking)return;const ctx=cv.getContext('2d');const xy=pos(e);
+  ctx.fillStyle='#111';ctx.beginPath();ctx.arc(xy[0],xy[1],Math.max(14,cv.width*0.025),0,7);ctx.fill()}
+ cv.addEventListener('pointerdown',e=>{down=true;paint(e)});
+ cv.addEventListener('pointermove',paint);
+ ['pointerup','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>down=false));
+})();
+$('maskCancel').onclick=function(){$('maskCanvas').style.display='none';$('maskBtns').style.display='none';masking=false};
+$('maskDone').onclick=function(){
+ $('maskCanvas').toBlob(function(blob){
+  if(!blob)return;
+  setShot(new File([blob],'shiwake-report-masked.png',{type:'image/png'}));
+  $('maskCanvas').style.display='none';$('maskBtns').style.display='none';masking=false;
+  $('reportMsg').textContent='塗った画像に差し替えました。この画像だけが送られます。';
+ },'image/png');
+};
 </script></body></html>
