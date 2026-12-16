@@ -96,6 +96,7 @@ PERSONS = {
             "moeka-problems-summary": "#moeka-problems",
             "moeka-next-summary": "#moeka-next",
             "moeka-waiting-summary": "#moeka-waiting",
+            "moeka-links": "#moeka-links",
         },
         "lane_sub": {"#moeka-problems": "moeka-problems",
                      "#moeka-next": "moeka-next",
