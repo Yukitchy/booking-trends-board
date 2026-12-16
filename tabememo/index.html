@@ -288,56 +288,83 @@ if(!db.settings) db=seed;
 let toastTimer=null;
 function toast(msg,err){ const el=document.getElementById("toast"); if(!el) return; el.textContent=msg; el.className="on"+(err?" err":""); clearTimeout(toastTimer); toastTimer=setTimeout(()=>{ el.className=""; }, err?6000:3200); }
 function saveRaw(){ try{ localStorage.setItem(KEY,JSON.stringify(db)); return true; }catch(e){ return false; } }
-function save(){ if(saveRaw()) return true; toast("保存できませんでした（端末の保存容量がいっぱいです）。古い写真を外してください。",true); return false; }
-// 写真は表示に十分な大きさまで縮小し、容量目標（既定約190KB）以下になるまで画質・寸法を落とす。
-// 読めない形式（HEIC等）は元のdataURLを保存せず cb(null) で知らせる。
-function shrink(url,cb,opt){
-  const max=(opt&&opt.max)||1024, target=(opt&&opt.target)||190000;
+function save(){
+  if(saveRaw()) return true;
+  // 容量不足でも止めない：古い写真から順に小さくして空きを作り、保存し直す
+  freeSpaceAndSave().then(ok=>{ if(!ok) toast("端末の保存容量がいっぱいで保存できませんでした。",true); });
+  return false;
+}
+// ===== 写真の圧縮仕様（PHOTO_V=3, 2026-12-16） =====
+// 新規: 長辺800px・JPEG品質0.7（目安約110KB以下）。容量が足りないときは下の段へ順に落とす。
+// 段: 0=標準800px / 1=640px / 2=480px / 3=サムネイル320px。写真そのものは消さない。
+const PHOTO_V=3;
+const TIERS=[
+  {max:800,target:110000,qs:[0.7,0.6,0.5]},
+  {max:640,target:70000, qs:[0.62,0.52,0.44]},
+  {max:480,target:40000, qs:[0.55,0.45,0.38]},
+  {max:320,target:22000, qs:[0.5,0.4,0.32]}
+];
+// 読めない形式（HEIC等）は cb(null)。
+function shrink(url,cb,tier){
+  const T=TIERS[tier||0];
   const im=new Image();
   im.onload=()=>{
     if(!im.width||!im.height){ cb(null); return; }
-    let k=Math.min(1,max/Math.max(im.width,im.height));
-    for(let round=0; round<5; round++){
+    let k=Math.min(1,T.max/Math.max(im.width,im.height)), out=null;
+    for(let round=0; round<4; round++){
       const c=document.createElement("canvas");
       c.width=Math.max(1,Math.round(im.width*k)); c.height=Math.max(1,Math.round(im.height*k));
-      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-      let out=null;
-      for(const q of [0.72,0.6,0.48,0.38]){ out=c.toDataURL("image/jpeg",q); if(out.length<=target) break; }
-      if(out && (out.length<=target || Math.max(c.width,c.height)<=560)){ cb(out); return; }
-      k*=0.75;
+      const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); // 透過PNGが黒くならないように
+      g.drawImage(im,0,0,c.width,c.height);
+      for(const q of T.qs){ out=c.toDataURL("image/jpeg",q); if(out.length<=T.target){ cb(out); return; } }
+      k*=0.85;
     }
-    cb(null);
+    cb(out);
   };
   im.onerror=()=>cb(null);
   im.src=url;
 }
-function shrinkP(url,opt){ return new Promise(res=>shrink(url,res,opt)); }
-// 容量が足りないとき、既存のdataURL写真を小さい版へ置き換えて空きを作る
-async function compressExistingPhotos(exceptDay,exceptSlot){
-  let changed=false;
-  for(const dd of Object.values(db.days||{})){
-    for(const s of Object.keys(dd.photos||{})){
+function shrinkP(url,tier){ return new Promise(res=>shrink(url,res,tier)); }
+const isData=u=>typeof u==="string" && u.startsWith("data:");
+// 古い日付順に並べた保存済み写真（dataURLのみ。sync.json由来の img/ パスは容量を使わないので対象外）
+function photoList(exceptDay,exceptSlot){
+  const out=[];
+  for(const k of Object.keys(db.days||{}).sort()){
+    const dd=db.days[k];
+    for(const s of SLOTS.concat(Object.keys(dd.photos||{}).filter(x=>!SLOTS.includes(x)))){
       if(dd===exceptDay && s===exceptSlot) continue;
-      const u=dd.photos[s];
-      if(typeof u==="string" && u.startsWith("data:") && u.length>200000){
-        const v=await shrinkP(u,{max:900,target:150000});
-        if(v && v.length<u.length){ dd.photos[s]=v; changed=true; }
-      }
+      if(dd.photos && isData(dd.photos[s])) out.push([dd,s]);
     }
   }
-  return changed;
+  return out;
 }
-// 既存の巨大写真を縮小して保存し直す（容量回復）。読めないものは触らない。
-(async()=>{ let changed=false;
-  for(const dd of Object.values(db.days||{})) for(const s of Object.keys(dd.photos||{})){
-    const u=dd.photos[s];
-    if(typeof u==="string" && u.startsWith("data:") && u.length>300000){
-      const v=await shrinkP(u);
-      if(v && v.length<u.length){ dd.photos[s]=v; changed=true; }
+// 1枚を指定段まで縮める（今より小さくなる時だけ置き換え）
+async function shrinkStored(dd,s,tier){
+  const u=dd.photos[s]; if(!isData(u) || u.length<=TIERS[tier].target) return false;
+  const v=await shrinkP(u,tier);
+  if(v && v.length<u.length && dd.photos[s]===u){ dd.photos[s]=v; return true; }
+  return false;
+}
+// 容量が空くまで、古い写真から1枚ずつ段を下げて保存を試す
+async function freeSpaceAndSave(exceptDay,exceptSlot){
+  if(saveRaw()) return true;
+  for(let tier=1; tier<TIERS.length; tier++){
+    for(const [dd,s] of photoList(exceptDay,exceptSlot)){
+      if(await shrinkStored(dd,s,tier) && saveRaw()) return true;
     }
   }
-  if(changed && saveRaw() && typeof render==="function") render();
-})();
+  return saveRaw();
+}
+// 起動時の移行：保存済み写真を新仕様（800px/0.7）まで一度だけ再圧縮して容量を空ける。
+// 失敗した写真は元のまま残す（消さない）。写真追加はこの移行の完了を待ってから行う。
+const photoMigration=(async()=>{
+  if(db.photoV>=PHOTO_V) return;
+  let changed=false;
+  for(const [dd,s] of photoList()){ if(await shrinkStored(dd,s,0)) changed=true; }
+  db.photoV=PHOTO_V;
+  if(!saveRaw()) await freeSpaceAndSave();
+  if(changed && typeof render==="function") render();
+})().catch(()=>{});
 const fmt=n=>Math.round(n).toLocaleString("ja-JP");
 function dstr(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 let cur=new Date(); cur.setHours(0,0,0,0);
@@ -358,19 +385,21 @@ function photoHandler(d,s){ return ev=>{
   r.onerror=()=>toast("写真を読み込めませんでした。もう一度入れてください。",true);
   r.onload=()=>{ shrink(r.result,async v=>{
     if(!v){ toast("この写真は読み込めませんでした（HEICなど未対応の形式かもしれません）。JPEGかPNGで入れてください。",true); return; }
+    await photoMigration;
     const prev=d.photos[s];
     d.photos[s]=v;
     if(saveRaw()){ render(); toast("写真を保存しました ✓"); return; }
-    // 容量不足：古い写真を小さくして空きを作ってから再試行
-    const shrunk=await compressExistingPhotos(d,s);
-    if(saveRaw()){ render(); toast("写真を保存しました ✓"+(shrunk?"（古い写真を小さくしました）":"")); return; }
-    // それでも入らなければ、この写真をもっと小さくして再試行
-    const v2=await shrinkP(v,{max:760,target:100000});
-    if(v2){ d.photos[s]=v2; if(saveRaw()){ render(); toast("写真を保存しました ✓"); return; } }
-    // 保存できなかった写真は表示だけ残さず戻し、理由を画面で知らせる
+    // 容量不足：古い写真から順に小さく（最後はサムネイル）して空きを作る
+    if(await freeSpaceAndSave(d,s)){ render(); toast("写真を保存しました ✓（古い写真を小さくして空けました）"); return; }
+    // それでも入らなければ、この写真も段を下げて入れる
+    for(let tier=1; tier<TIERS.length; tier++){
+      const v2=await shrinkP(v,tier);
+      if(v2){ d.photos[s]=v2; if(saveRaw()){ render(); toast("写真を保存しました ✓（小さめで保存）"); return; } }
+    }
+    // ここまで来るのは同じサイトの他データで容量が埋まっている時だけ。記録は戻して理由を出す
     if(prev) d.photos[s]=prev; else delete d.photos[s];
     render();
-    toast("保存容量がいっぱいで、写真を保存できませんでした。古い写真を外してから、もう一度入れてください。",true);
+    toast("端末の保存容量がいっぱいで、写真を保存できませんでした。",true);
   }); };
   r.readAsDataURL(f);
 }; }
