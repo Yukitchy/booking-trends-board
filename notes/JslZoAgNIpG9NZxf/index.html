@@ -110,7 +110,7 @@ details.omk .nx{margin-top:10px}
 </div></div>
 <div id="app"></div>
 <script>
-const SALT="ZeZIamAwKVht0czT9Q3YUQ==",ITER=600000,MSALT="jsUeBBc3nlIE8J6bavWHVw==",MITER=600000,LS="rn:JslZoAgNIpG9NZxf",MLS="rn:masterkey",V="mxp8eval";
+const SALT="ZeZIamAwKVht0czT9Q3YUQ==",ITER=600000,MSALT="jsUeBBc3nlIE8J6bavWHVw==",MITER=600000,LS="rn:JslZoAgNIpG9NZxf",MLS="rn:masterkey",V="mxq3gzqn";
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const ub64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
 let KEY=null,DATA=null;
@@ -168,8 +168,26 @@ function tools(){const f=!document.body.classList.contains('nofuri');return `<di
 function foot(){return `<footer>ユウキ先生のレッスンの記録から作りました。まちがいがあったら、次のレッスンで教えてください。<br>Made from our lesson notes. If anything is wrong, please tell me in the next lesson. — Yuuki<br>このページはあなた専用です。リンクと合言葉は他の人に送らないでください。 · This page is only for you. Please don't share the link or password.<br><button class="forget" id="forget">この端末の合言葉を消す · Forget password on this device</button></footer>`;}
 function wire(){
  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
- const tf=$('#tfuri');if(tf)tf.onclick=e=>{const on=document.body.classList.toggle('nofuri');tf.setAttribute('aria-pressed',!on)};
- const tn=$('#ten');if(tn)tn.onclick=e=>{const open=tn.getAttribute('aria-pressed')!=='true';$$('details.en').forEach(d=>d.open=open);tn.setAttribute('aria-pressed',open)};
+ const tf=$('#tfuri'),tn=$('#ten');
+ // 英会話ノート（本文が英語・訳が「日本語」details）は、あ＝日本語本文／EN＝英語本文の切り替えにする。
+ // 日本語レッスンのノート（本文が日本語・訳が English details）は従来どおり、あ＝ふりがな／EN＝英語訳を全部開く。
+ const ja=$$('details.en').filter(d=>{const s=d.querySelector('summary');return s&&s.textContent.includes('日本語');});
+ if(tf&&tn&&ja.length){
+  let mode='en';
+  tf.title='日本語';tf.setAttribute('aria-label','日本語');tn.title='English';tn.setAttribute('aria-label','English');
+  const set=()=>{tf.setAttribute('aria-pressed',mode==='ja');tn.setAttribute('aria-pressed',mode==='en');};
+  const swap=()=>{ja.forEach(d=>{const ch=d.closest('.ch'),st=ch&&ch.querySelector('.story');if(!st)return;
+   const sum=d.querySelector('summary');
+   const trans=[...d.childNodes].filter(n=>n!==sum).map(n=>n.nodeType===3?n.textContent:n.outerHTML).join('');
+   const main=st.innerHTML;st.innerHTML=trans;
+   d.innerHTML=`<summary>${mode==='ja'?'English':'日本語'}</summary>`+main;d.open=false;});};
+  tf.onclick=()=>{if(mode==='ja')return;mode='ja';swap();set();};
+  tn.onclick=()=>{if(mode==='en')return;mode='en';swap();set();};
+  set();
+ }else{
+  if(tf)tf.onclick=e=>{const on=document.body.classList.toggle('nofuri');tf.setAttribute('aria-pressed',!on)};
+  if(tn)tn.onclick=e=>{const open=tn.getAttribute('aria-pressed')!=='true';$$('details.en').forEach(d=>d.open=open);tn.setAttribute('aria-pressed',open)};
+ }
  $('#forget').onclick=()=>{store.del(LS);store.del(MLS);location.hash="";location.reload();};
 }
 function no(i){return DATA.entries.length-i;}

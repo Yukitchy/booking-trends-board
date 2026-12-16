@@ -170,10 +170,27 @@ window.RA={
       art.prepend(hd);
       shadow.querySelector("#raBack").addEventListener("click",top_);
       const tf=shadow.querySelector("#tfuri");
-      tf.addEventListener("click",()=>{const on=shadow.querySelector(".page").classList.toggle("nofuri");tf.setAttribute("aria-pressed",!on);});
       const tn=shadow.querySelector("#ten");
-      tn.addEventListener("click",()=>{const open=tn.getAttribute("aria-pressed")!=="true";
-        shadow.querySelectorAll("details.en").forEach(d=>d.open=open);tn.setAttribute("aria-pressed",open);});
+      // 英会話ノート（本文が英語・訳が「日本語」details）は、あ＝日本語本文／EN＝英語本文の切り替え。
+      // 日本語レッスンのノートは従来どおり、あ＝ふりがな／EN＝英語訳を全部開く。
+      const ja=[...shadow.querySelectorAll("details.en")].filter(d=>{const s=d.querySelector("summary");return s&&s.textContent.includes("日本語");});
+      if(ja.length){
+        let mode="en";
+        tf.title="日本語";tf.setAttribute("aria-label","日本語");tn.title="English";tn.setAttribute("aria-label","English");
+        const set=()=>{tf.setAttribute("aria-pressed",mode==="ja");tn.setAttribute("aria-pressed",mode==="en");};
+        const swap=()=>{ja.forEach(d=>{const ch=d.closest(".ch"),st=ch&&ch.querySelector(".story");if(!st)return;
+          const sum=d.querySelector("summary");
+          const trans=[...d.childNodes].filter(n=>n!==sum).map(n=>n.nodeType===3?n.textContent:n.outerHTML).join("");
+          const main=st.innerHTML;st.innerHTML=trans;
+          d.innerHTML=`<summary>${mode==="ja"?"English":"日本語"}</summary>`+main;d.open=false;});};
+        tf.addEventListener("click",()=>{if(mode==="ja")return;mode="ja";swap();set();});
+        tn.addEventListener("click",()=>{if(mode==="en")return;mode="en";swap();set();});
+        set();
+      }else{
+        tf.addEventListener("click",()=>{const on=shadow.querySelector(".page").classList.toggle("nofuri");tf.setAttribute("aria-pressed",!on);});
+        tn.addEventListener("click",()=>{const open=tn.getAttribute("aria-pressed")!=="true";
+          shadow.querySelectorAll("details.en").forEach(d=>d.open=open);tn.setAttribute("aria-pressed",open);});
+      }
       async function audioUrl(n){
         const k=id+"-"+n;
         if(!audioCache[k]){
