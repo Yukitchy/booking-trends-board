@@ -349,6 +349,7 @@ function splitLine(line){
  const out=[];let cur='',q=false;
  for(let k=0;k<line.length;k++){const c=line[k];
   if(c==='"'){if(q&&line[k+1]==='"'){cur+='"';k++}else q=!q}
+  else if(!q&&c===','&&/\d$/.test(cur)&&/^\d{3}([,\t;]|$)/.test(line.slice(k+1))){cur+=c} // 55,000 の桁区切りは区切り文字にしない
   else if(!q&&(c===','||c==='\t'||c===';')){out.push(cur.trim());cur=''}
   else cur+=c;
  }
