@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JLPTドリル Webアプリ版 追加機能5案</title>
+<meta property="og:title" content="JLPTドリル Webアプリ版 追加機能5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/jlpt-webapp-more-5/og-20261216.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/jlpt-webapp-more-5/">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{display:block} .mockx{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px} .num{font-family:monospace;font-weight:900;font-size:54px;color:#2563eb;flex:0 0 auto}
+.hd h3{margin:0;font-size:24px;color:#0b2a7a} .tag{margin:2px 0 0;color:#8a6d00;font-weight:700;font-size:15px}
+.cap{font-size:13px;color:#5b6b8c;margin:8px 0 14px}
+.paper{background:#fffdf4;border:2px solid #1e3a6e;border-radius:10px;padding:16px;margin-top:6px}
+.paper-hd{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #c73e2e;padding-bottom:8px;font-family:"Noto Serif CJK JP",serif;font-weight:900;color:#1e3a6e}
+.lvl{background:#c73e2e;color:#fff;border-radius:999px;padding:2px 14px;font-size:13px}
+.paper-body{display:flex;gap:16px;align-items:flex-start;margin-top:12px} .q{flex:1;font-size:16px;line-height:1.9;color:#222}
+.q u{text-decoration-color:#c73e2e;text-decoration-thickness:3px} .ch{color:#444;font-size:15px}
+.paper-img{width:42%;border-radius:8px;object-fit:cover;object-position:right}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:820px){.cells{grid-template-columns:1fr}.paper-body{flex-direction:column}.paper-img{width:100%}}
+.cell{background:#fff8d6;border-radius:12px;padding:12px 16px} .cell h4{margin:0 0 6px}
+.meter{height:10px;background:#e6edff;border-radius:999px;overflow:hidden;margin-top:14px} .bar{height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.score{text-align:right} img{max-width:100%}
+@media(max-width:820px){h1{font-size:30px;white-space:normal}}
+.mocks{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin:16px 0 4px}
+.devlab{font-size:12px;font-weight:900;color:#5b6b93;letter-spacing:.08em;margin-bottom:6px;text-align:center}
+.ph{width:262px;flex:none}
+.phbody{background:#12275e;border-radius:30px;padding:10px}
+.scr{background:#fffdf4;border-radius:22px;overflow:hidden;color:#222;min-height:430px;display:flex;flex-direction:column}
+.pc{flex:1;min-width:300px}
+.pcbody{background:#12275e;border-radius:16px;padding:10px}
+.pcscr{background:#fffdf4;border-radius:10px;overflow:hidden;color:#222;min-height:430px;display:flex;flex-direction:column}
+.appbar{background:#1e3a6e;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.appbar b{font-family:"Noto Serif CJK JP",serif;font-size:15px}
+.lvlpill{background:#c73e2e;color:#fff;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:900;display:grid;place-items:center;line-height:1.4}
+.appin{padding:14px;flex:1}
+.prog{height:9px;background:#eadfc2;border-radius:99px;overflow:hidden;margin:4px 0 12px}
+.prog i{display:block;height:100%;background:#c73e2e;border-radius:99px}
+.qmeta{font-size:12px;font-weight:800;color:#8a6d00;letter-spacing:.06em}
+.qtext{font-size:18px;line-height:1.8;margin:6px 0 12px;color:#222}
+.qtext u{text-decoration-color:#c73e2e;text-decoration-thickness:3px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{background:#fff;border:2px solid #d8cfae;border-radius:12px;padding:13px 4px;text-align:center;font-weight:800;font-size:14px;display:grid;place-items:center;line-height:1.4;white-space:nowrap}
+.choice.ok{background:#e7f4e4;border-color:#3d8b37;color:#256b20}
+.choice.ng{background:#fde8e4;border-color:#c73e2e;color:#a02c1d}
+.expl{background:#fff8d6;border-left:6px solid #d9a400;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:12px;line-height:1.7}
+.nextbtn{margin-top:12px;background:#1e3a6e;color:#fff;text-align:center;font-weight:900;border-radius:999px;padding:12px;display:grid;place-items:center;line-height:1.4}
+.botnav{display:flex;border-top:2px solid #eadfc2;background:#fff}
+.botnav div{flex:1;text-align:center;font-size:11px;font-weight:800;color:#5b6b93;padding:9px 2px;line-height:1.4}
+.botnav div.on{color:#c73e2e}
+.topnav{display:flex;gap:8px;background:#fff;border-bottom:2px solid #eadfc2;padding:9px 14px;flex-wrap:wrap}
+.topnav span{font-size:12.5px;font-weight:800;color:#5b6b93;border-radius:999px;padding:4px 12px;display:grid;place-items:center;line-height:1.4}
+.topnav span.on{background:#1e3a6e;color:#fff}
+.chap{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid #d8cfae;border-radius:12px;padding:10px 13px;margin-bottom:8px;font-size:14px;font-weight:800}
+.chap small{color:#5b6b93;font-weight:700}
+.stamp{width:34px;height:34px;border:3px solid #c73e2e;color:#c73e2e;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;transform:rotate(-8deg);flex:none;line-height:1}
+.codebox{background:#fff;border:2px dashed #1e3a6e;border-radius:14px;padding:14px;text-align:center}
+.codebox .code{font:900 22px ui-monospace,monospace;letter-spacing:.18em;color:#1e3a6e;background:#fff8d6;border-radius:10px;padding:10px 4px;margin:8px 0}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:6px 12px;font-size:14px;margin-top:14px}
+.kv dt{font-weight:900;color:#0b2a7a}
+.kv dd{margin:0}
+.sceneimg{width:100%;height:118px;object-fit:cover;object-position:right;border-radius:12px;display:block;margin-bottom:12px}
+.panel{border:3px solid #3a2c1c;border-radius:8px;padding:10px;background:#fff;margin-bottom:10px}
+.bubble{background:#fff;border:2px solid #3a2c1c;border-radius:16px;padding:8px 12px;font-size:14px;font-weight:800;display:inline-block}
+.bigscore{font:900 52px ui-monospace,monospace;color:#1e3a6e;text-align:center;line-height:1.1}
+.deckcard{background:#fff;border:2px solid #d8cfae;border-radius:18px;padding:18px;text-align:center;box-shadow:0 6px 0 #eadfc2}
+.pdfpage{background:#fff;border:2px solid #1e3a6e;border-radius:8px;padding:14px;font-size:14px;line-height:1.9}
+@media(max-width:820px){.ph{margin:0 auto}.mocks{flex-direction:column}.pc{min-width:0;width:100%}.kv{grid-template-columns:96px 1fr}}
+
+.flames{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.flames span{width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #d8cfae;display:grid;place-items:center;font-size:12px;font-weight:900;color:#5b6b93;line-height:1}
+.flames span.on{background:#c73e2e;border-color:#c73e2e;color:#fff}
+.sharecard{background:#1e3a6e;color:#fff;border-radius:16px;padding:18px;text-align:center}
+.sharecard .big{font:900 40px ui-monospace,monospace;color:#ffe45c;line-height:1.1}
+.wordrow{display:flex;justify-content:space-between;gap:8px;background:#fff;border:2px solid #d8cfae;border-radius:12px;padding:10px 13px;margin-bottom:8px;font-size:14px;font-weight:800}
+.wordrow small{color:#5b6b93;font-weight:700}
+.speakbtn{display:inline-grid;place-items:center;background:#c73e2e;color:#fff;border-radius:999px;padding:8px 18px;font-weight:900;font-size:13px;line-height:1.4}
+.timerbar{height:12px;background:#eadfc2;border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.timerbar i{display:block;height:100%;background:#c73e2e}
+</style></head><body>
+<div class="wrap"><aside><a href="#compare">まず比べる</a><a href="#p01">01 連続学習＋章クリアご褒美</a><a href="#p02">02 結果シェア画像</a><a href="#p03">03 音声読み上げ</a><a href="#p04">04 弱点単語リスト</a><a href="#p05">05 タイマー模試モード</a>
+<a href="https://yukitchy.github.io/booking-trends-board/jlpt-webapp-5/">Webアプリ版5案 ↗</a><div class="sp"></div></aside>
+<main>
+<p class="kicker">JLPTドリル ＼ Webアプリ版・追加機能 ／</p>
+<h1>本体に足す<span class="hl">追加機能</span>、5案</h1>
+<p class="lead">Webアプリ本体（案1「1問カード＋その場解説」、制作中）の上に足す追加機能を決める回。その場解説・間違い復習リスト・進み具合保存は本体に入っているので案に入れていない。組み合わせ可で、全部静的ページ（サーバーなし）で作れる案だけに絞った。</p>
+<div class="alert"><b>参考の正直な話：</b>Inspicadoで学習アプリの参考を探そうとしたが、2026-12-16朝はサイトが一時オフライン（認証先が503）で実画面を引けなかった。未使用のまま、一般的な学習アプリの定番（連続日数・シェア画像・音声・単語帳・模試）をこの教材の世界観に寄せて構成した。復旧したら出典つきで見直せる。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p>推しは案1「連続学習＋章クリアご褒美」。手間が一番小さく、毎日開く理由になるため。集客まで考えるなら案2「結果シェア画像」を同時に足すのが効く。</p>
+<div class="tblwrap"><table><tr><th>案</th><th>中身</th><th>静的／サーバー</th><th>作る手間</th><th>総合</th></tr><tr><td>01 連続学習＋章クリアご褒美 <span class=rec>推し</span></td><td>連続日数カウンタ（週の丸表示）＋章クリア時のご褒美画面（スタンプ・正解数・次の章）</td><td>静的で全部できる。日付と記録はブラウザ保存。通知（プッシュ）はサーバーが要るので入れない</td><td>小。本体の記録に日付を足すだけ。ご褒美絵は既存の集合絵を流用</td><td><b>92</b></td></tr><tr><td>02 結果シェア画像</td><td>章クリア／レベル制覇／連続日数の節目で、シェア用1枚絵を自動生成して保存・共有</td><td>静的で全部できる。画像は端末内で作るのでサーバー不要</td><td>中。絵の型を3種作る手間が主。案1のご褒美画面と同時に入れると効率がいい</td><td><b>90</b></td></tr><tr><td>03 音声読み上げ</td><td>問題文・選択肢・解説の読み上げボタン。速度切替つき。漢字読み問題では答えの読みを先に出さない制御つき</td><td>静的でできる（ブラウザ標準の音声合成）。録音音声を配るならファイル置き場が要るが、まずは合成で十分</td><td>小〜中。読み上げ対象の切り分け（答え漏れ防止）が主な作業</td><td><b>88</b></td></tr><tr><td>04 弱点単語リスト</td><td>間違い問題から単語・読み・英語の意味を自動収集。チェックで消し込み、印刷用ページつき</td><td>静的でできる。ただし単語データ（読み・英訳）は問題ごとに用意が要る</td><td>中〜大。300問分の単語・英訳データをCSV正本の外に作る作業が主</td><td><b>86</b></td></tr><tr><td>05 タイマー模試モード</td><td>章単位・レベル通しの時間制限モード。途中は解説なし、最後に点数・時間・前回比</td><td>静的で全部できる。記録はブラウザ保存</td><td>小〜中。本体の問題表示を「解説後出し」に切り替える形</td><td><b>84</b></td></tr></table></div>
+<div class="scorebar"><div class="brow"><span>01 連続学習＋章クリアご褒美</span><div class="bbar"><i style="width:92%"></i></div><b>92</b></div><div class="brow"><span>02 結果シェア画像</span><div class="bbar"><i style="width:90%"></i></div><b>90</b></div><div class="brow"><span>03 音声読み上げ</span><div class="bbar"><i style="width:88%"></i></div><b>88</b></div><div class="brow"><span>04 弱点単語リスト</span><div class="bbar"><i style="width:86%"></i></div><b>86</b></div><div class="brow"><span>05 タイマー模試モード</span><div class="bbar"><i style="width:84%"></i></div><b>84</b></div></div>
+
+<section class="plan" id="p01">
+ <div class="hd"><div class="num">01</div><div><h3>連続学習＋章クリアご褒美 <span class="rec">推し</span></h3><p class="tag">毎日開く理由と、章を終えた達成感を朱スタンプで見せる</p></div></div>
+ <div class="mocks"><div class="ph"><p class="devlab">スマホ</p><div class="phbody"><div class="scr"><div class="appbar"><b>Anime Japanese Drill</b><span class="lvlpill">N5</span></div><div class="appin"><p class="qmeta" style="text-align:center">連続学習</p><p class="bigscore">6日</p><div class="flames"><span class="on">月</span><span class="on">火</span><span class="on">水</span><span class="on">木</span><span class="on">金</span><span class="on">土</span><span>日</span></div><div class="expl">今日あと5問で7日連続。1日休んでも「お休み札」が月1枚まで守ってくれる。</div></div><div class="botnav"><div class="on">つづき</div><div>章</div><div>復習 3</div><div>記録</div></div></div></div></div><div class="pc"><p class="devlab">PC</p><div class="pcbody"><div class="pcscr"><div class="appbar"><b>Anime Japanese Drill</b><span class="lvlpill">N5</span></div><div class="topnav"><span class="on">つづきから</span><span>章リスト</span><span>間違い復習</span><span>記録</span></div><div class="appin"><p class="qmeta">章クリア！漢字読み 20問</p><p class="bigscore">18 / 20</p><div style="display:flex;justify-content:center;margin:10px 0"><span class="stamp" style="width:84px;height:84px;font-size:34px;border-width:5px">済</span></div><div class="expl">キャラ集合絵＋朱の「済」スタンプがドンと出る。間違い2問は復習リストへ。次の章ボタンがその場に出る。</div></div></div></div></div></div>
+ <p class="cap">モックは絵柄案1「絵本そのまま」の世界観。下固定メニューはスマホだけ、PCは上部タブ。数字は見本</p>
+ <dl class="kv"><dt>中身</dt><dd>連続日数カウンタ（週の丸表示）＋章クリア時のご褒美画面（スタンプ・正解数・次の章）</dd><dt>静的／サーバー</dt><dd>静的で全部できる。日付と記録はブラウザ保存。通知（プッシュ）はサーバーが要るので入れない</dd><dt>作る手間</dt><dd>小。本体の記録に日付を足すだけ。ご褒美絵は既存の集合絵を流用</dd><dt>効き目</dt><dd>続けやすさに一番効く。買い切り教材の「買ったのに開かない」を減らす</dd></dl>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>本体の記録の延長で作れて、毎日開く理由になる。世界観（朱スタンプ）とも合う</p></div><div class="cell"><h4>気をつける点</h4><p>端末を替えると連続日数が切れる。通知は出せないので、自分で開く前提</p></div></div>
+ <div class="meter"><div class="bar" style="width:92%"></div></div><p class="score">総合 <b>92</b></p>
+</section>
+<section class="plan" id="p02">
+ <div class="hd"><div class="num">02</div><div><h3>結果シェア画像</h3><p class="tag">章クリア・全問制覇を1枚絵にしてSNSへ出せる集客装置</p></div></div>
+ <div class="mocks"><div class="ph"><p class="devlab">スマホ</p><div class="phbody"><div class="scr"><div class="appbar"><b>Anime Japanese Drill</b><span class="lvlpill">N5</span></div><div class="appin"><div class="sharecard"><p style="margin:0;font-size:12px;letter-spacing:.12em">ANIME JAPANESE DRILL N5</p><p class="big">18 / 20</p><p style="margin:4px 0">漢字読み クリア！連続6日</p><p style="margin:0;font-size:12px;opacity:.85">AnimeSensei</p></div><div class="nextbtn">画像を保存してシェア</div><div class="expl">絵柄案1のキャラ＋点数＋連続日数を自動で1枚に組む。</div></div><div class="botnav"><div class="on">つづき</div><div>章</div><div>復習 3</div><div>記録</div></div></div></div></div><div class="pc"><p class="devlab">PC</p><div class="pcbody"><div class="pcscr"><div class="appbar"><b>Anime Japanese Drill</b><span class="lvlpill">N5</span></div><div class="topnav"><span class="on">つづきから</span><span>章リスト</span><span>間違い復習</span><span>記録</span></div><div class="appin"><p class="qmeta">シェア画像の種類</p><div class="chap"><span>章クリア</span><small>点数＋スタンプ</small></div><div class="chap"><span>レベル制覇（100問）</span><small>金色の枠＋集合絵</small></div><div class="chap"><span>連続7日・30日</span><small>記念日カード</small></div><div class="expl">画像生成はブラウザ内（canvas）で完結。個人名は入れない。商品ページへの導線文字入り。</div></div></div></div></div></div>
+ <p class="cap">モックは絵柄案1「絵本そのまま」の世界観。下固定メニューはスマホだけ、PCは上部タブ。数字は見本</p>
+ <dl class="kv"><dt>中身</dt><dd>章クリア／レベル制覇／連続日数の節目で、シェア用1枚絵を自動生成して保存・共有</dd><dt>静的／サーバー</dt><dd>静的で全部できる。画像は端末内で作るのでサーバー不要</dd><dt>作る手間</dt><dd>中。絵の型を3種作る手間が主。案1のご褒美画面と同時に入れると効率がいい</dd><dt>効き目</dt><dd>購入者が宣伝してくれる形。玉175のコラボ集客とも相性がいい</dd></dl>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>集客に直結する唯一の案。コードや問題の中身は画像に出ないので漏れない</p></div><div class="cell"><h4>気をつける点</h4><p>シェアしてくれるかは本人次第。点数が低い時は出しにくいので節目中心にする</p></div></div>
+ <div class="meter"><div class="bar" style="width:90%"></div></div><p class="score">総合 <b>90</b></p>
+</section>
+<section class="plan" id="p03">
+ <div class="hd"><div class="num">03</div><div><h3>音声読み上げ</h3><p class="tag">問題文と解説を日本語の声で聞ける、耳の学習を足す</p></div></div>
+ <div class="mocks"><div class="ph"><p class="devlab">スマホ</p><div class="phbody"><div class="scr"><div class="appbar"><b>Anime Japanese Drill</b><span class="lvlpill">N5</span></div><div class="appin"><img class="sceneimg" src="img/p1.webp" alt="絵柄案1の場面挿絵"><p class="qtext"><b>1.</b> ヒーローは<u><b>大きい</b></u>ロボットに乗った。</p><p style="text-align:center"><span class="speakbtn">▶ 問題文を聞く</span></p><div class="expl"><b>正解 ✓</b>「大きい」は <b>おおきい</b>。 <span class="speakbtn">▶ 解説を聞く</span></div></div><div class="botnav"><div class="on">つづき</div><div>章</div><div>復習 3</div><div>記録</div></div></div></div></div><div class="pc"><p class="devlab">PC</p><div class="pcbody"><div class="pcscr"><div class="appbar"><b>Anime Japanese Drill</b><span class="lvlpill">N5</span></div><div class="topnav"><span class="on">つづきから</span><span>章リスト</span><span>間違い復習</span><span>記録</span></div><div class="appin"><p class="qmeta">音声の設定</p><div class="chap"><span>読み上げ速度</span><b>ゆっくり／ふつう</b></div><div class="chap"><span>問題文の自動再生</span><b>OFF</b></div><div class="chap"><span>漢字読みの答えは音声で出さない</span><small>答えが漏れるため</small></div><div class="expl">端末の日本語音声を使う。声の質は端末任せで、無い端末ではボタン自体を隠す。</div></div></div></div></div></div>
+ <p class="cap">モックは絵柄案1「絵本そのまま」の世界観。下固定メニューはスマホだけ、PCは上部タブ。数字は見本</p>
+ <dl class="kv"><dt>中身</dt><dd>問題文・選択肢・解説の読み上げボタン。速度切替つき。漢字読み問題では答えの読みを先に出さない制御つき</dd><dt>静的／サーバー</dt><dd>静的でできる（ブラウザ標準の音声合成）。録音音声を配るならファイル置き場が要るが、まずは合成で十分</dd><dt>作る手間</dt><dd>小〜中。読み上げ対象の切り分け（答え漏れ防止）が主な作業</dd><dt>効き目</dt><dd>リスニング寄りの価値が増え、$7の付加価値として説明しやすい</dd></dl>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>海外の学習者は「音で覚える」需要が強い。追加費用なしで全300問に効く</p></div><div class="cell"><h4>気をつける点</h4><p>合成音声の自然さは端末差が大きい。アクセントの正確さは保証できない旨を小さく書く</p></div></div>
+ <div class="meter"><div class="bar" style="width:88%"></div></div><p class="score">総合 <b>88</b></p>
+</section>
+<section class="plan" id="p04">
+ <div class="hd"><div class="num">04</div><div><h3>弱点単語リスト</h3><p class="tag">間違えた問題の単語だけを集めて、印刷・持ち歩きできる</p></div></div>
+ <div class="mocks"><div class="ph"><p class="devlab">スマホ</p><div class="phbody"><div class="scr"><div class="appbar"><b>Anime Japanese Drill</b><span class="lvlpill">N5</span></div><div class="appin"><p class="qmeta">弱点単語 ・ N5（間違いから自動収集）</p><div class="wordrow"><span>大きい</span><small>おおきい ・ big</small></div><div class="wordrow"><span>毎朝</span><small>まいあさ ・ every morning</small></div><div class="wordrow"><span>図書館</span><small>としょかん ・ library</small></div><div class="nextbtn">印刷用ページを開く</div></div><div class="botnav"><div class="on">つづき</div><div>章</div><div>復習 3</div><div>記録</div></div></div></div></div><div class="pc"><p class="devlab">PC</p><div class="pcbody"><div class="pcscr"><div class="appbar"><b>Anime Japanese Drill</b><span class="lvlpill">N5</span></div><div class="topnav"><span class="on">つづきから</span><span>章リスト</span><span>間違い復習</span><span>記録</span></div><div class="appin"><p class="qmeta">単語リストの出し方</p><div class="chap"><span>間違えた問題の単語だけ</span><b>自動</b></div><div class="chap"><span>章ごとの全単語</span><small>予習用</small></div><div class="chap"><span>覚えたらチェックで消える</span><small>3回連続正解で卒業</small></div><div class="expl">A4印刷レイアウトつき。PDF版の巻末に無い「自分専用単語帳」になる。</div></div></div></div></div></div>
+ <p class="cap">モックは絵柄案1「絵本そのまま」の世界観。下固定メニューはスマホだけ、PCは上部タブ。数字は見本</p>
+ <dl class="kv"><dt>中身</dt><dd>間違い問題から単語・読み・英語の意味を自動収集。チェックで消し込み、印刷用ページつき</dd><dt>静的／サーバー</dt><dd>静的でできる。ただし単語データ（読み・英訳）は問題ごとに用意が要る</dd><dt>作る手間</dt><dd>中〜大。300問分の単語・英訳データをCSV正本の外に作る作業が主</dd><dt>効き目</dt><dd>試験直前の見直しに効く。PDF版との差別化にもなる</dd></dl>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>「自分専用」感が強い。印刷できるので紙派にも刺さる</p></div><div class="cell"><h4>気をつける点</h4><p>単語データ作りが一番重い。英訳の質チェックも要る</p></div></div>
+ <div class="meter"><div class="bar" style="width:86%"></div></div><p class="score">総合 <b>86</b></p>
+</section>
+<section class="plan" id="p05">
+ <div class="hd"><div class="num">05</div><div><h3>タイマー模試モード</h3><p class="tag">章を通しで時間制限つき、本番さながらに解き切る</p></div></div>
+ <div class="mocks"><div class="ph"><p class="devlab">スマホ</p><div class="phbody"><div class="scr"><div class="appbar"><b>Anime Japanese Drill</b><span class="lvlpill">N5</span></div><div class="appin"><p class="qmeta">模試 ・ 漢字読み 12 / 20問 ・ 残り 08:42</p><div class="timerbar"><i style="width:58%"></i></div><p class="qtext"><b>12.</b> 毎朝、図書館で<u><b>勉強</b></u>します。</p><div class="choices"><div class="choice">① べんきょう</div><div class="choice">② べんぎょう</div><div class="choice">③ びんきょう</div><div class="choice">④ へんきょう</div></div><div class="nextbtn">次へ（解説は最後）</div></div><div class="botnav"><div class="on">つづき</div><div>章</div><div>復習 3</div><div>記録</div></div></div></div></div><div class="pc"><p class="devlab">PC</p><div class="pcbody"><div class="pcscr"><div class="appbar"><b>Anime Japanese Drill</b><span class="lvlpill">N5</span></div><div class="topnav"><span class="on">つづきから</span><span>章リスト</span><span>間違い復習</span><span>記録</span></div><div class="appin"><p class="qmeta">模試の結果</p><p class="bigscore">16 / 20</p><div class="chap"><span>かかった時間</span><b>11分20秒</b></div><div class="chap"><span>前回との差</span><b>+2問</b></div><div class="chap"><span>間違い4問</span><span class="lvlpill">復習へ</span></div><div class="expl">結果は案2のシェア画像にも出せる。時間切れは自動で採点へ。</div></div></div></div></div></div>
+ <p class="cap">モックは絵柄案1「絵本そのまま」の世界観。下固定メニューはスマホだけ、PCは上部タブ。数字は見本</p>
+ <dl class="kv"><dt>中身</dt><dd>章単位・レベル通しの時間制限モード。途中は解説なし、最後に点数・時間・前回比</dd><dt>静的／サーバー</dt><dd>静的で全部できる。記録はブラウザ保存</dd><dt>作る手間</dt><dd>小〜中。本体の問題表示を「解説後出し」に切り替える形</dd><dt>効き目</dt><dd>試験が近づいた人の需要に刺さる。点数の伸びが見える</dd></dl>
+ <div class="cells"><div class="cell"><h4>いいところ</h4><p>本体の部品の流用で作れる。案2シェア画像と組むと点数自慢が回る</p></div><div class="cell"><h4>気をつける点</h4><p>普段の学習（その場解説）と役割が重なる部分がある。初心者には圧が強い</p></div></div>
+ <div class="meter"><div class="bar" style="width:84%"></div></div><p class="score">総合 <b>84</b></p>
+</section>
+<div class="final"><h2>次の一手</h2><p>番号で選んでほしい（組み合わせ可。例：案1＋案2を本体と同時、案3は後から）。決まった分だけ本体へ組み込む。Not affiliated with the Japan Foundation or JEES の表示はアプリ内にも入れる。</p></div>
+<footer>玉173 JLPTドリルWebアプリ版の追加機能見比べ。本体へは未組み込み。</footer>
+</main></div></body></html>
