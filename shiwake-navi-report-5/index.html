@@ -1,0 +1,270 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>仕分けナビ 問題報告の仕組み 5案</title>
+<meta name="description" content="明細を外へ出さずに「困った」を届ける。仕分けナビの問題報告の仕組み5案の比較。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="仕分けナビ 問題報告の仕組み 5案">
+<meta property="og:description" content="明細を外へ出さずに「困った」を届ける。送り先と保存場所を明示した5案の比較。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-report-5/og-20261216.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shiwake-navi-report-5/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='58' font-weight='900' fill='%23ffe45c' text-anchor='middle'>報</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65;overflow-wrap:anywhere}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+.tabs{display:none}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+h1{font-size:clamp(28px,5.2vw,52px);line-height:1.15;font-weight:900;color:#0b2a7a;margin:0 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:780px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#0b2a7a}
+.alert .no{color:#b91c1c}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:860px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:3px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.head{display:flex;gap:18px;align-items:center}
+.head .num{font:900 64px/1 ui-monospace,monospace;color:#2563eb;flex:none}
+.head h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25}
+.head p{font-weight:700;color:#8a6d00;font-size:14px;line-height:1.5;margin-top:3px}
+.where{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.where span{background:#eef3ff;border:1.5px solid #c9d8fb;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.where span b{color:#2563eb}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.phone{width:178px;flex:none;background:#12275e;border-radius:24px;padding:10px;color:#12275e}
+.scr{background:#fff;border-radius:16px;padding:12px 10px;min-height:250px;font-size:11px;position:relative;display:flex;flex-direction:column;gap:6px}
+.scr .bar1{font-weight:900;font-size:12px;border-bottom:1px solid #e6edff;padding-bottom:5px}
+.scr .row{background:#f4f7ff;border-radius:8px;padding:5px 7px;display:flex;justify-content:space-between;gap:6px}
+.scr .mask{filter:blur(3px)}
+.scr .dot{letter-spacing:.05em;color:#5b6b93}
+.scr .sheet{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:4px}
+.scr .chip{display:inline-block;background:#fff;border:1px solid #c9d8fb;border-radius:99px;padding:1px 7px;margin:1px 2px 1px 0;font-size:10px}
+.scr .chip.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.scr .fab{position:absolute;right:8px;bottom:8px;background:#ffe45c;border:1.5px solid #d9a400;border-radius:99px;padding:3px 9px;font-weight:900;font-size:10.5px}
+.scr .btn{background:#2563eb;color:#fff;font-weight:800;border-radius:99px;padding:5px 8px;text-align:center}
+.scr .btn.y{background:#ffe45c;color:#12275e}
+.scr pre{font:10px/1.45 ui-monospace,monospace;white-space:pre-wrap;background:#f4f7ff;border-radius:8px;padding:6px}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:13px;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.cell.safe{background:#f4f7ff;border-color:#c9d8fb;grid-column:1/-1}
+.cell.safe h4{color:#2563eb}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:110px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.src{background:#fff;border:2px solid #dbe6ff;border-radius:18px;padding:18px 20px;font-size:14px}
+.src li{margin:6px 0}.src ul{padding-left:20px}
+.src a{color:#2563eb;font-weight:700}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px;margin-top:8px}
+.final .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.final .two div{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,228,92,.6);border-radius:14px;padding:12px 14px;font-size:14px}
+.final .two b{color:#ffe45c}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+footer a{color:#5b6b93}
+@media(max-width:820px){aside{display:none}main{padding-top:18px}.grid,.final .two{grid-template-columns:1fr}.phone{margin:0 auto}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}.tabs a{background:#ffe45c;color:#12275e;text-decoration:none;font-weight:800;font-size:12.5px;border-radius:999px;padding:6px 11px}
+.head .num{font-size:46px}.head{gap:12px}}
+</style></head><body>
+<div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">1 困った→LINE文</a>
+<a href="#p2">2 GitHub下書き</a>
+<a href="#p3">3 メール下書き</a>
+<a href="#p4">4 端末内メモ帳</a>
+<a href="#p5">5 伏せ字スクショ</a>
+<a href="#src">調べた出典</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/">仕分けナビ ↗</a>
+</aside>
+<main>
+<nav class="tabs" aria-label="ページ内ジャンプ"><a href="#compare">比べる</a><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#src">出典</a></nav>
+<h1>仕分けナビの「困った」を、<span class="hl">明細を出さずに</span>届ける</h1>
+<p class="lead">仕分けナビは通信なしで端末の中だけで動く。だから<b>「送信する報告フォーム」は入れない</b>。入れるのは、画面の端の小さなボタンから<b>報告の文面を作るところまで</b>。送るのは人の手、送り先はいつもの場所。使うのはユウキとゆりっぺの2人なので、仕組みは軽くていい。</p>
+<div class="alert"><b>結論から。</b>端っこに入れるのは「フォーム」じゃなくて「報告文を作るボタン」。金額・取引先名・摘要は<b class="no">報告文にもスクショにも自動では入れない</b>。入るのは「何件目か」「どの画面か」「何が起きたか」だけ。どの案でもこの線は守る。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">漏れにくさ＝明細が自分たち以外の目に触れる可能性の低さ。ゆりっぺの手間＝報告1回あたり。</p>
+<div class="tblwrap"><table>
+<tr><th>案</th><th>送り先</th><th>保存場所</th><th>漏れにくさ</th><th>ゆりっぺの手間</th><th>ユウキの拾いやすさ</th><th>作る手間</th></tr>
+<tr><td>1 困った→LINE文<span class="rec">推し</span></td><td>ユウキとのLINE（人が貼る）</td><td>LINEのトーク</td><td>高い</td><td>タップ2回＋貼る</td><td>普通（合言葉で検索）</td><td>小（半日）</td></tr>
+<tr><td>2 GitHub下書き</td><td>GitHubのIssue（人が送信）</td><td>公開リポジトリ</td><td><b style="color:#b91c1c">低い（全公開）</b></td><td>GitHubアカウントが要る</td><td>高い（やること一覧）</td><td>小</td></tr>
+<tr><td>3 メール下書き</td><td>ユウキの受付用アドレス</td><td>メールボックス</td><td>高い</td><td>メールアプリ次第</td><td>普通</td><td>小</td></tr>
+<tr><td>4 端末内メモ帳</td><td>どこへも送らない</td><td>その端末の中だけ</td><td>一番高い</td><td>書くだけ</td><td>低い（次回まで見えない）</td><td>小〜中</td></tr>
+<tr><td>5 伏せ字スクショ<span class="rec">推しの相棒</span></td><td>1〜3のどれかに添付</td><td>写真アプリ</td><td>高い（自動で伏せる）</td><td>スイッチ1つ＋スクショ</td><td>高い（画面が見える）</td><td>中（1日）</td></tr>
+</table></div>
+
+<section class="plan" id="p1">
+<div class="head"><div class="num">01</div><div><h3>困ったボタン → LINEに貼る文<span class="rec">推し</span></h3><p>右下の小さな「困った」を押すと報告文ができる。<br>コピーして、いつものLINEに貼るだけ。</p></div></div>
+<div class="where"><span>送り先 <b>ユウキとゆりっぺのLINE</b></span><span>保存場所 <b>LINEのトーク</b></span><span>アプリからの通信 <b>なし</b></span></div>
+<div class="mock">
+<div class="phone"><div class="scr">
+<div class="bar1">仕分けナビ　128/412</div>
+<div class="sheet"><b>何が起きた？</b><div><span class="chip on">推測が違う</span><span class="chip">ボタンが効かない</span><span class="chip">貼り付け失敗</span><span class="chip">表示が崩れる</span><span class="chip">その他</span></div><span>ひとこと（音声入力OK）</span></div>
+<pre>#仕分けナビ報告
+推測が違う
+画面: 仕分け 128件目
+v2026.12.16 / iPhone Safari
+「交通費っぽいのに会議費」</pre>
+<div class="btn">文をコピー</div>
+</div></div>
+<div class="flow">
+<div><i>1</i><span>画面の右下（下のメニューにかぶらない位置）に「困った」を常に小さく置く</span></div>
+<div><i>2</i><span>押すと5択＋ひとこと欄。選ぶと報告文が自動ででき上がる</span></div>
+<div><i>3</i><span>「文をコピー」→ LINEを開いてユウキとのトークに貼る。先頭の <b>#仕分けナビ報告</b> でユウキが後から検索して全部拾える</span></div>
+</div></div>
+<div class="grid">
+<div class="cell safe"><h4>明細が漏れない仕組み</h4>報告文に入るのは「画面名・何件目か（番号だけ）・進み具合・ページの版・端末とブラウザ・日時」と、本人が書いたひとことだけ。金額・取引先・摘要の欄は文面を作るコードから参照しない。ひとこと欄に明細を書くのは本人の判断。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>2人が毎日開くLINEにそのまま。新しいアカウントも新しいアプリも要らない</li><li>「どの版の、どの画面の、何件目」が必ず付くので、ユウキ（とClaude）が再現しやすい</li><li>作るのが一番速い（半日）</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>LINEの会話に埋もれやすい。合言葉 #仕分けナビ報告 で検索する運用が前提</li><li>コピーしたまま貼り忘れると届かない（届いたかは分からない）</li></ul></div>
+</div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:90%"></i></div>手間の少なさ<div class="bar"><i style="width:88%"></i></div></div>
+</section>
+
+<section class="plan" id="p2">
+<div class="head"><div class="num">02</div><div><h3>GitHub Issueの下書き</h3><p>ボタンを押すと、題名と本文が入った状態のIssue作成画面が開く。<br>「送信」を押すのは人。</p></div></div>
+<div class="where"><span>送り先 <b>booking-trends-board のIssue</b></span><span>保存場所 <b>GitHub（公開）</b></span><span>アプリからの通信 <b>なし（画面を開くだけ）</b></span></div>
+<div class="mock">
+<div class="phone"><div class="scr">
+<div class="bar1">github.com / Issues / New</div>
+<div class="row"><b>Title</b></div>
+<pre>[仕分けナビ] ボタンが効かない</pre>
+<div class="row"><b>Body</b></div>
+<pre>画面: 結果を出す
+v2026.12.16 / Mac Chrome
+「CSVで保存が反応しない」</pre>
+<div class="btn">Submit new issue</div>
+</div></div>
+<div class="flow">
+<div><i>1</i><span>「困った」で文面を作るところまでは案1と同じ</span></div>
+<div><i>2</i><span>「GitHubで開く」を押すと、新しいIssueの画面が題名・本文入りで開く（URLに題名と本文を載せる、GitHubが公式に用意している書き方）</span></div>
+<div><i>3</i><span>中身を確認して送信。Issueがそのまま「やること一覧」になり、Claudeにも番号で渡せる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell safe"><h4>明細が漏れない仕組み（ここが一番弱い）</h4>このリポジトリは公開なので、<b>Issueも世界中の誰でも読める</b>。報告文から明細を外す設計は案1と同じだが、ひとこと欄やスクショに明細が混じった瞬間に公開される。やるなら非公開の報告専用リポジトリを別に作るのが条件。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>報告がそのまま「直す一覧」になる。直したら閉じる、で管理が楽</li><li>ユウキ自身の報告用には最速</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>ゆりっぺにGitHubアカウントとログインが要る。2人運用には重い</li><li>ラベル付けは書き込み権限が要り、本文が長すぎるとURLが弾かれる</li></ul></div>
+</div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:35%"></i></div>手間の少なさ<div class="bar"><i style="width:55%"></i></div></div>
+</section>
+
+<section class="plan" id="p3">
+<div class="head"><div class="num">03</div><div><h3>メールの下書き</h3><p>ボタンを押すと、宛先・件名・本文が入ったメールの下書きが開く。<br>スクショは手で添付して送る。</p></div></div>
+<div class="where"><span>送り先 <b>ユウキの受付用アドレス</b></span><span>保存場所 <b>メールボックス</b></span><span>アプリからの通信 <b>なし（メールアプリを開くだけ）</b></span></div>
+<div class="mock">
+<div class="phone"><div class="scr">
+<div class="bar1">新規メッセージ</div>
+<div class="row"><span>宛先</span><span class="dot">受付用アドレス</span></div>
+<div class="row"><span>件名</span><span>仕分けナビ 報告</span></div>
+<pre>貼り付け失敗
+画面: 自分の明細
+v2026.12.16 / iPhone Safari
+「2回目の貼り付けで0件」</pre>
+<div class="btn">送信</div>
+</div></div>
+<div class="flow">
+<div><i>1</i><span>「困った」で文面を作るところまでは案1と同じ</span></div>
+<div><i>2</i><span>「メールで送る」で端末のメールアプリが下書き入りで開く</span></div>
+<div><i>3</i><span>必要ならスクショを添付して送信。件名で振り分けて1か所に溜まる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell safe"><h4>明細が漏れない仕組み</h4>文面の作り方は案1と同じ。届くのはユウキのメールボックスだけ。ただし宛先アドレスが公開ページに載るので、普段使いではなく報告専用のアドレスを用意するのが条件。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>件名で自動振り分けすれば、報告が1か所に溜まって拾い漏れがない</li><li>スクショを複数枚付けやすい</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>2人の普段の連絡はメールじゃない。わざわざ感が出て報告が減る</li><li>iPhoneで既定のメールアプリを使っていないと、押しても何も開かない</li></ul></div>
+</div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:85%"></i></div>手間の少なさ<div class="bar"><i style="width:62%"></i></div></div>
+</section>
+
+<section class="plan" id="p4">
+<div class="head"><div class="num">04</div><div><h3>端末内の困ったメモ帳</h3><p>その場では誰にも送らず、端末の中に書き溜めておく。<br>「結果を出す」ときに、まとめて一緒に渡す。</p></div></div>
+<div class="where"><span>送り先 <b>どこへも送らない</b></span><span>保存場所 <b>その端末のブラウザの中</b></span><span>渡すタイミング <b>結果を出すとき</b></span></div>
+<div class="mock">
+<div class="phone"><div class="scr">
+<div class="bar1">困ったメモ（3件）</div>
+<div class="row"><span>128件目 推測が違う</span></div>
+<div class="row"><span>結果を出す CSVが反応なし</span></div>
+<div class="row"><span>一覧 検索で消える</span></div>
+<div class="sheet"><b>結果を出す</b><span>AIへ渡す文の最後に<br>困ったメモ3件も付けます</span></div>
+<div class="btn">AIへ渡す文をコピー</div>
+</div></div>
+<div class="flow">
+<div><i>1</i><span>「困った」で選んで書くと、この端末の中のメモ帳に1行ずつ溜まる（どこにも送らない）</span></div>
+<div><i>2</i><span>作業の手を止めずに、気になったことだけ残していける</span></div>
+<div><i>3</i><span>今ある「結果を出す」の「AIへ渡す文」の末尾に、メモが自動でまとめて付く。渡したらメモは空にできる</span></div>
+</div></div>
+<div class="grid">
+<div class="cell safe"><h4>明細が漏れない仕組み</h4>報告そのものが端末の外へ出ない。外に出るのは、今もある「結果を出す」で本人が渡すときだけ。新しく増える出口がゼロなのはこの案だけ。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>仕分け中の流れを止めない。ゆりっぺの気をつかわせない</li><li>結果と困りごとがセットで届くので、どの明細で詰まったかが分かる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>「固まった」「消えた」のような急ぎの不具合が、次に結果を出すまで届かない</li><li>ブラウザのデータを消すとメモも消える</li></ul></div>
+</div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:100%"></i></div>手間の少なさ<div class="bar"><i style="width:80%"></i></div></div>
+</section>
+
+<section class="plan" id="p5">
+<div class="head"><div class="num">05</div><div><h3>伏せ字スクショモード<span class="rec">推しの相棒</span></h3><p>スイッチ1つで金額と取引先を画面上で自動で伏せる。<br>そのままいつものスクショを撮って、案1のLINEに付ける。</p></div></div>
+<div class="where"><span>送り先 <b>案1〜3のどれか（添付）</b></span><span>保存場所 <b>写真アプリ</b></span><span>伏せる処理 <b>画面の上だけ・通信なし</b></span></div>
+<div class="mock">
+<div class="phone"><div class="scr">
+<div class="bar1">仕分けナビ　<span class="chip on">伏せ字ON</span></div>
+<div class="row"><span>〇〇〇〇〇</span><span class="dot">¥●,●●●</span></div>
+<div class="row"><span class="mask">セブンイレブン</span><span class="dot">¥●●●</span></div>
+<div class="row"><span>〇〇〇〇</span><span class="dot">¥●●,●●●</span></div>
+<div class="sheet"><b>推測：会議費</b><span>交通費 ／ 会議費 ／ 消耗品</span></div>
+<div class="btn y">スクショOK・撮ってください</div>
+</div></div>
+<div class="flow">
+<div><i>1</i><span>「困った」を開くと伏せ字が自動でON（切り忘れ防止）。上部に「伏せ字ON」の目印が出る</span></div>
+<div><i>2</i><span>金額は桁数だけ残して ¥●,●●● に、取引先と摘要は〇〇〇かぼかしに。ボタンや勘定科目の候補はそのまま見える</span></div>
+<div><i>3</i><span>端末のいつものスクショで撮って、案1の報告文と一緒にLINEへ。閉じると元の表示に戻る</span></div>
+</div></div>
+<div class="grid">
+<div class="cell safe"><h4>明細が漏れない仕組み</h4>画像を作って送る仕組みは入れない。画面の文字を一時的に伏せるだけなので、撮る前に本人が目で確認できる。他社の報告ツールでは伏せるのが「後から有効にする設定」のことも多いので、ここでは<b>報告を開いたら最初から伏せる</b>を既定にする。</div>
+<div class="cell"><h4>いいところ</h4><ul><li>「表示が崩れる」系は文字より画面1枚が一番早い。それを安全に撮れる</li><li>桁数は残るので、桁あふれが原因の崩れも見える</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>伏せ字OFFのまま普通に撮ったスクショは守れない（そこは運用）</li><li>伏せる場所を画面ごとに指定する手間があり、作るのは1日</li></ul></div>
+</div>
+<div class="meter">漏れにくさ<div class="bar"><i style="width:86%"></i></div>手間の少なさ<div class="bar"><i style="width:78%"></i></div></div>
+<p class="note">案5は単独では「送り先」を持たない。案1（LINE文）に付ける相棒として入れる前提。</p>
+</section>
+
+<h2 id="src"><span class="bk">＼</span> 調べた出典 <span class="bk">／</span></h2>
+<div class="src">
+<p><b>Inspicado：今回は使えなかった。</b>2026-12-16 15:40ごろ、接続を3回試して3回とも「一時オフライン（503）」。実画面の参照はゼロ。代わりに公開資料をWeb検索で確認し、画面画像は転載せず、出典と構造メモだけ残す。</p>
+<ul>
+<li><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue" target="_blank" rel="noopener">GitHub Docs：Issueの作成（URLの書き方で題名・ラベルを入れる）</a> → 構造：新しいIssue画面をURLだけで下書き入りで開ける。ラベルは権限が要る。長すぎるURLは弾かれる（案2）</li>
+<li><a href="https://www.npmjs.com/package/new-github-issue-url" target="_blank" rel="noopener">new-github-issue-url（npm）</a> → 構造：題名・本文・ラベルを組み立てるだけの小さな部品。通信はしない（案2）</li>
+<li><a href="https://docs.sentry.io/changelog/user-feedback-widget-screenshots/" target="_blank" rel="noopener">Sentry：User Feedbackウィジェットのスクショ添付</a>／<a href="https://docs.sentry.io/platforms/android/enriching-events/screenshots" target="_blank" rel="noopener">スクショのマスク設定</a> → 構造：画面端のボタン＋説明欄＋スクショ。マスクは既定で無効（案1・5）</li>
+<li><a href="https://www.producthunt.com/posts/bugdrop-2" target="_blank" rel="noopener">BugDrop</a> → 構造：開発者が「伏せる場所」に印を付け、撮影時にそこを自動で覆ってから送らせる（案5）</li>
+<li><a href="https://docs.instabug.com/docs/product-guides-reprosteps-and-automasking" target="_blank" rel="noopener">Instabug：再現手順と自動マスク</a> → 構造：どの画面で何をしたかを自動で添え、スクショは自動で伏せる（案1・5）</li>
+</ul>
+</div>
+
+<div class="final">
+<h2>2案に削ります</h2>
+<p>5案から残すのはこの2つ。どちらでも、仕分けナビから新しく外へ出ていく通信はゼロのまま。</p>
+<div class="two">
+<div><b>A：案1＋案5（推し）</b><br>困った→LINE文に、伏せ字スクショを付ける。今日困ったことが今日届く。失うのは「報告の一覧管理」（LINE検索で拾う運用になる）。</div>
+<div><b>B：案4だけ</b><br>端末内に溜めて、結果と一緒に渡す。新しい出口ゼロで一番安全。失うのは「急ぎの不具合がすぐ届くこと」。</div>
+</div>
+<p>推しはA。使うのは2人で、連絡はもともとLINE。報告の出口をLINEに寄せるのが一番続く。案2（GitHub）は公開リポジトリなので外す。チャットに<b>「A」か「B」</b>、または案の番号で答えてやぁん。</p>
+</div>
+<footer>仕分けナビ 問題報告の仕組み5案 ／ 玉179 ／ 2026-12-16 ／ 仕分けナビ本体は <a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/">こちら</a></footer>
+</main></div>
+</body></html>
