@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>広告ボード見た目リデザイン5案</title><meta name="description" content="玉188。広告コックピットボードの見た目を直す5つの方向性。白の余白・紺の計器盤・新聞の編集面・付箋カード棚・円形ゲージ">
+<meta property="og:title" content="広告ボード見た目リデザイン5案"><meta property="og:description" content="ダサさの原因は全部同じ重さの箱の羅列。方向性の違う5案で比べる">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/ads-cockpit-redesign-5/og-20261217.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/ads-cockpit-redesign-5/">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(28px,5vw,50px);line-height:1.15;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff;scroll-margin-top:16px}
+.hd{display:flex;align-items:center;gap:16px}
+.plan .num{flex:0 0 auto;font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:24px;font-weight:900;color:#0b2a7a;line-height:1.25}
+.plan .tag{font-weight:700;color:#8a6d00;font-size:15px;line-height:1.4}
+.mock{margin:18px 0;border-radius:16px;padding:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px;display:grid;place-items:center;line-height:1.2}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+.mrail{display:none}.scorebar{display:none}
+/* 案1 白の余白 */
+.m1{background:#fff;border:1px solid #e3e8f2;color:#16213d}
+.m1 .cap{font-size:11px;letter-spacing:.22em;color:#8a93a6;font-weight:700}
+.m1 .big{font-size:64px;font-weight:900;letter-spacing:-.02em;line-height:1.05;color:#0b2a7a}
+.m1 .big small{font-size:20px;color:#8a93a6;font-weight:700}
+.m1 .verdict{display:inline-block;background:linear-gradient(transparent 55%,#ffe45c 55%);font-weight:900;font-size:19px;padding:0 4px}
+.m1 .rows{margin-top:16px;border-top:1px solid #e3e8f2}
+.m1 .r{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid #eef1f7;font-size:14px}
+.m1 .r b{font-variant-numeric:tabular-nums}
+/* 案2 紺の計器盤 */
+.m2{background:#0a1730;color:#dbe7ff;border:1px solid #1d3465}
+.m2 .cap{font:700 11px ui-monospace,monospace;letter-spacing:.24em;color:#7ea2e8}
+.m2 .gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.m2 .g{background:#101f42;border:1px solid #223a72;border-radius:14px;padding:14px;text-align:center}
+.m2 .g b{display:block;font:900 34px ui-monospace,monospace;color:#ffe45c;line-height:1.1}
+.m2 .g span{font-size:11px;color:#93aadd;letter-spacing:.12em}
+.m2 .lamp{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;font-weight:700}
+.m2 .dot{flex:none;width:12px;height:12px;border-radius:50%;background:#ffe45c;box-shadow:0 0 12px #ffe45c}
+/* 案3 新聞の編集面 */
+.m3{background:#fdfbf5;border:1px solid #d8d2c0;color:#1c1a14;font-family:"Hiragino Mincho ProN","Noto Serif JP",serif}
+.m3 .mast{border-top:4px solid #1c1a14;border-bottom:1px solid #1c1a14;padding:8px 0;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.18em}
+.m3 .head{font-size:30px;font-weight:900;line-height:1.3;margin:14px 0 6px}
+.m3 .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px;font-size:14px}
+.m3 .cols div+div{border-left:1px solid #d8d2c0;padding-left:18px}
+.m3 .num2{font-size:26px;font-weight:900;color:#0b2a7a}
+/* 案4 付箋カード棚 */
+.m4{background:#f4f7ff;border:2px dashed #b9cdf7}
+.m4 .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.m4 .card{border-radius:18px;padding:16px;box-shadow:0 5px 0 rgba(18,39,94,.14);text-align:center}
+.m4 .card b{display:block;font-size:36px;font-weight:900;line-height:1.1}
+.m4 .card span{font-size:12px;font-weight:800;letter-spacing:.1em}
+.m4 .c1{background:#ffe45c;transform:rotate(-1.6deg);color:#12275e}
+.m4 .c2{background:#2563eb;transform:rotate(1.2deg);color:#fff}
+.m4 .c3{background:#fff;transform:rotate(-.8deg);color:#0b2a7a;border:2px solid #dbe6ff}
+.m4 .next{margin-top:16px;background:#12275e;color:#fff;border-radius:999px;padding:12px 18px;font-weight:800;text-align:center;font-size:15px}
+.m4 .next em{color:#ffe45c;font-style:normal}
+/* 案5 円形ゲージ */
+.m5{background:#fff;border:1px solid #e3e8f2;color:#16213d}
+.m5 .dials{display:flex;gap:18px;justify-content:space-around;flex-wrap:wrap;text-align:center}
+.m5 .dial{width:128px}
+.m5 .ring{width:118px;height:118px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#2563eb var(--p),#e6edff 0)}
+.m5 .ring i{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;font:900 24px ui-monospace,monospace;font-style:normal;color:#0b2a7a}
+.m5 .dial span{display:block;margin-top:8px;font-size:12px;font-weight:800;color:#5b6b93;letter-spacing:.08em}
+.m5 .next{margin-top:16px;text-align:center;font-weight:800;font-size:15px}
+.m5 .next b{background:linear-gradient(transparent 55%,#ffe45c 55%);padding:0 4px}
+@media(max-width:820px){
+ aside{display:none}
+ main{padding:20px 16px 132px}
+ h1{font-size:27px}
+ .grid{grid-template-columns:1fr}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ .m2 .gauges,.m4 .shelf{grid-template-columns:1fr}
+ .m3 .cols{grid-template-columns:1fr}.m3 .cols div+div{border-left:0;padding-left:0;border-top:1px solid #d8d2c0;padding-top:10px}
+ .m1 .big{font-size:48px}
+ .plan{padding:18px 16px}.plan .num{font-size:42px}.plan h3{font-size:20px}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail a{flex:none;width:64px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:8px 3px; font:800 10px/1.3 inherit;color:#0b2a7a;text-align:center;text-decoration:none;display:grid;place-items:center}
+ .mrail a b{font:900 16px ui-monospace,monospace;color:#2563eb}
+}
+html{scroll-behavior:smooth}
+</style></head><body><div class="wrap">
+<aside>
+<a href="#compare">まず比べる</a>
+<a href="#p1">01 白の余白</a>
+<a href="#p2">02 紺の計器盤</a>
+<a href="#p3">03 新聞の編集面</a>
+<a href="#p4">04 付箋カード棚</a>
+<a href="#p5">05 円形ゲージ</a>
+<div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/ads-cockpit-more-5/">今のボード ↗</a>
+</aside>
+<main>
+<p class="kicker">玉188 ＼ 広告ボード ／</p>
+<h1>見た目を<span class="hl">直す</span>、5つの方向</h1>
+<p class="lead">対象は広告コックピットの2枚（<a href="https://yukitchy.github.io/booking-trends-board/ads-cockpit-5/">改善5提案</a>／<a href="https://yukitchy.github.io/booking-trends-board/ads-cockpit-more-5/">追加5提案</a>）。中身は変えず、<b>見た目の方向性だけ</b>を5つ並べた。各モックの数字は実データ（表示196・クリック13・LP閲覧9・使用¥84・LP閲覧単価¥9・CTR 6.63%）。</p>
+<div class="alert"><b>ダサさの原因はこれ：</b>全部が同じ重さの箱と文字で、主役の数字が立たず、青と黄が装飾として散らばっているから。</div>
+<p class="note">参考の集め方：Inspicadoは本日2026-12-17も接続タイムアウト（直近503の続き）で使えず未使用。使えたふりはしないので、画面画像の転載も出典リンクもなし。方向性は既存の型の中で、余白・明暗・書体・カードの形・図形で振り分けた。</p>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">物差しは「朝3秒で判定が読めるか」「毎日見ても飽きないか」「今の型から直す手間」。</p>
+<div class="tblwrap"><table>
+<tr><th>案</th><th>方向性</th><th>効くところ</th><th>直す手間</th><th>推し度</th></tr>
+<tr><td>01 白の余白<span class="rec">推し</span></td><td>白地・細い罫・巨大な数字1つ、黄はマーカーだけ</td><td>判定が1行で読める。量産感が消える</td><td>小</td><td>94</td></tr>
+<tr><td>02 紺の計器盤</td><td>濃紺の暗い面に黄の計器数字、ランプ表示</td><td>コックピット感が一番出る。異常が目立つ</td><td>中</td><td>90</td></tr>
+<tr><td>03 新聞の編集面</td><td>明朝の見出し・段組み・罫だけの紙面</td><td>週次の読み物として落ち着く。数字が記事になる</td><td>小</td><td>87</td></tr>
+<tr><td>04 付箋カード棚</td><td>傾いた大きな色カード3枚＋次の一手の帯</td><td>一番楽しい。スマホで指が止まる</td><td>小</td><td>85</td></tr>
+<tr><td>05 円形ゲージ</td><td>円の進み具合で3つの数字、中央に実数</td><td>目標まであとどれかが形で分かる</td><td>中</td><td>83</td></tr>
+</table></div>
+<div class="scorebar">
+<div class="brow"><span>01 白の余白</span><div class="bbar"><i style="width:94%"></i></div><em>94</em></div>
+<div class="brow"><span>02 紺の計器盤</span><div class="bbar"><i style="width:90%"></i></div><em>90</em></div>
+<div class="brow"><span>03 新聞の編集面</span><div class="bbar"><i style="width:87%"></i></div><em>87</em></div>
+<div class="brow"><span>04 付箋カード棚</span><div class="bbar"><i style="width:85%"></i></div><em>85</em></div>
+<div class="brow"><span>05 円形ゲージ</span><div class="bbar"><i style="width:83%"></i></div><em>83</em></div>
+</div>
+
+<section class="plan" id="p1">
+<div class="hd"><div class="num">01</div><div><h3>白の余白<span class="rec">推し</span></h3><p class="tag">飾りを全部引いて、判定の数字1つだけ大きくする</p></div></div>
+<div class="mock m1">
+<p class="cap">今週の判定 ／ LP閲覧単価</p>
+<p class="big">¥9<small> / 1閲覧</small></p>
+<p><span class="verdict">安い。ただし母数が小さい</span></p>
+<div class="rows">
+<div class="r"><span>表示 → クリック → LP閲覧</span><b>196 → 13 → 9</b></div>
+<div class="r"><span>使用額（30日）／ 予算</span><b>¥84 ／ ¥400・日</b></div>
+<div class="r"><span>次の一手</span><b>A日本国内 vs B海外英語圏、14日</b></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>主役が1つに絞られ、朝3秒で読める</li><li>青と黄が「意味のある場所」だけに残る</li><li>今の型のCSSを引くだけで直せる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>地味に寄りすぎると秘書室の中で埋もれる</li><li>異常時の赤表示は別に用意が要る</li></ul></div>
+</div>
+<div class="meter"><span>推し度 94</span><div class="bar"><i style="width:94%"></i></div></div>
+<button class="pick" onclick="pick(this,'01 白の余白')">01 これにする</button>
+</section>
+
+<section class="plan" id="p2">
+<div class="hd"><div class="num">02</div><div><h3>紺の計器盤</h3><p class="tag">暗い面に黄の計器。コックピットの名前に一番合う</p></div></div>
+<div class="mock m2">
+<p class="cap">ADS COCKPIT ／ 過去30日</p>
+<div class="gauges">
+<div class="g"><b>196</b><span>表示</span></div>
+<div class="g"><b>13</b><span>クリック</span></div>
+<div class="g"><b>¥9</b><span>LP閲覧単価</span></div>
+</div>
+<p class="lamp"><span class="dot"></span>配信中 ¥400/日 ／ CTR 6.63% ／ 止める条件には未接近</p>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>黄が計器の光として効き、散らからない</li><li>異常ランプが暗い面で一番目立つ</li><li>他の秘書室タブと一目で区別できる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>暗い面は文字量が増えると読みにくい</li><li>印刷・スクショ共有では白案に劣る</li></ul></div>
+</div>
+<div class="meter"><span>推し度 90</span><div class="bar"><i style="width:90%"></i></div></div>
+<button class="pick" onclick="pick(this,'02 紺の計器盤')">02 これにする</button>
+</section>
+
+<section class="plan" id="p3">
+<div class="hd"><div class="num">03</div><div><h3>新聞の編集面</h3><p class="tag">明朝と罫だけ。数字を記事として読ませる</p></div></div>
+<div class="mock m3">
+<div class="mast"><span>広告週報</span><span>2026年12月17日</span></div>
+<p class="head">クリックは安い、<br>予約はまだ見えない</p>
+<div class="cols">
+<div><p><span class="num2">¥9</span> がLP閲覧1件の値段。表示196・クリック13・LP閲覧9、使用額は30日で¥84。単価は悪くないが、母数が小さい。</p></div>
+<div><p>次は日本国内と海外英語圏の14日対決。判定はLP閲覧単価。素材は1本のままなので、勝っても材料不足が残る。</p></div>
+</div></div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>見出しが結論そのもの。読み物として残る</li><li>色をほぼ使わず、型の黄と青は見出し横だけ</li><li>月曜の1枚手紙と相性が一番いい</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>毎日の速読には向かない（週次向き）</li><li>明朝はスマホ小さい文字で潰れやすい</li></ul></div>
+</div>
+<div class="meter"><span>推し度 87</span><div class="bar"><i style="width:87%"></i></div></div>
+<button class="pick" onclick="pick(this,'03 新聞の編集面')">03 これにする</button>
+</section>
+
+<section class="plan" id="p4">
+<div class="hd"><div class="num">04</div><div><h3>付箋カード棚</h3><p class="tag">傾いた大きな色カード。楽しさで指を止める</p></div></div>
+<div class="mock m4">
+<div class="shelf">
+<div class="card c1"><span>表示</span><b>196</b><span>30日</span></div>
+<div class="card c2"><span>LP閲覧</span><b>9</b><span>クリック13から</span></div>
+<div class="card c3"><span>LP閲覧単価</span><b>¥9</b><span>使用¥84</span></div>
+</div>
+<p class="next">次の一手：<em>A日本国内 vs B海外英語圏</em> 14日対決</p>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>青と黄が面積を持ち、散らかりが意図になる</li><li>スマホで一番見やすい。数字が指サイズ</li><li>素材カードを棚に足す形へそのまま広がる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>項目が増えると棚が散らかる。上限3〜4枚</li><li>傾きはやりすぎると読みにくい</li></ul></div>
+</div>
+<div class="meter"><span>推し度 85</span><div class="bar"><i style="width:85%"></i></div></div>
+<button class="pick" onclick="pick(this,'04 付箋カード棚')">04 これにする</button>
+</section>
+
+<section class="plan" id="p5">
+<div class="hd"><div class="num">05</div><div><h3>円形ゲージ</h3><p class="tag">円の進みで「目標まであとどれか」を形にする</p></div></div>
+<div class="mock m5">
+<div class="dials">
+<div class="dial"><div class="ring" style="--p:66%"><i>6.63%</i></div><span>CTR</span></div>
+<div class="dial"><div class="ring" style="--p:69%"><i>9/13</i></div><span>クリック→LP閲覧</span></div>
+<div class="dial"><div class="ring" style="--p:21%"><i>¥84</i></div><span>使用額／予算ペース</span></div>
+</div>
+<p class="next">判定：<b>単価は良い、量が足りない</b></p>
+</div>
+<div class="grid">
+<div class="cell"><h4>いいところ</h4><ul><li>割合が形で分かり、数字を読まなくてよい</li><li>目標ラインを円に刻める（止める条件と相性良）</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>母数が小さい今は円の割合が大げさに見える</li><li>項目が増えると円だらけになる</li></ul></div>
+</div>
+<div class="meter"><span>推し度 83</span><div class="bar"><i style="width:83%"></i></div></div>
+<button class="pick" onclick="pick(this,'05 円形ゲージ')">05 これにする</button>
+</section>
+
+<div class="final">
+<h2>推しは 01 白の余白</h2>
+<p>ダサさの原因（全部同じ重さ）を一番まっすぐ直すのが01。秘書室タブの中では02紺の計器盤、週次の手紙では03新聞、と場所で使い分ける組み合わせも可。選んだら、対象2枚と秘書室の広告タブへ同じ方向で反映する。</p>
+</div>
+<footer>玉188 ／ モックの数字は2026-12-17 10:52確認の実データ。Inspicadoは接続タイムアウトで未使用。</footer>
+</main></div>
+<nav class="mrail"><div class="rail">
+<a href="#compare"><b>比</b>比べる</a>
+<a href="#p1"><b>01</b>白の余白</a>
+<a href="#p2"><b>02</b>計器盤</a>
+<a href="#p3"><b>03</b>新聞</a>
+<a href="#p4"><b>04</b>付箋棚</a>
+<a href="#p5"><b>05</b>ゲージ</a>
+</div></nav>
+<script>
+function pick(el,name){document.querySelectorAll('.pick').forEach(b=>{b.classList.remove('done')});el.classList.add('done');el.textContent=name+' を選択中（チャットで番号を送ってね）'}
+</script>
+</body></html>
