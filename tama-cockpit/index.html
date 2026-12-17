@@ -962,7 +962,8 @@ fetch(TAMA_BASE+"/decisions",{cache:"no-store",signal:ctl.signal}).then(r=>r.jso
 clearTimeout(timer);rebuildLog();pruneLocal();renderStats();renderMain();renderAnswer();renderSwipe()}
 function isCopied(i){return effDec(i)!==null}
 /* 決定済み（decision付き）・回答あり（決定ログ/端末記録）は、判断待ちの全部/今日/今週には入れず「実行中」へ */
-function effLane(i){return i.lane==="done"?"done":(isCopied(i)||i.decision)?"running":i.lane}
+function isResolved(i){const d=effDec(i);return !!d&&(d.kind==="resolved"||d.kind==="done"||/^解決済/.test(d.answer||""))}
+function effLane(i){return (i.lane==="done"||isResolved(i))?"done":(isCopied(i)||i.decision)?"running":i.lane}
 function answerLines(){return ITEMS.filter(i=>effLane(i)!=="done"&&effLane(i)!=="running"&&decided[i.id]!==undefined).map(i=>{const sel=decided[i.id];
 if(sel==="resolved")return `玉${i.id}「${i.title}」→ 解決済`;
 if(typeof sel==="string"&&sel.startsWith("other:"))return `玉${i.id}「${i.title}」→ その他：${sel.slice(6)}`;
