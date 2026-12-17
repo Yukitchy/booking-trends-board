@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>シンゴさん資格回 ゲストボード入れ方5案</title><meta name="description" content="資格インタビュー内容をゲストボード型へ入れる方法5案">
+<meta property="og:title" content="シンゴさん資格回 ゲストボード入れ方5案"><meta property="og:description" content="Yumaゲストボード型への当てはめ5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shingo-shikaku-5/og-20261217.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shingo-guestboard-5/">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px}.num{font:900 54px ui-monospace,monospace;color:#2563eb;flex:0 0 auto}
+.plan h3{font-size:24px;color:#0b2a7a;line-height:1.25}.tag{color:#8a6d00;font-weight:700}
+.plan ol{margin:8px 0 14px 20px}.cells{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:820px){.cells{grid-template-columns:1fr}}
+
+.mockgb{background:#f3ece1;border-radius:14px;padding:12px;color:#2b2420;font-size:13px}
+.mockgb .gh{background:#fff;border:1px solid #e8ddcf;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.mockgb .gh b{color:#C8282B}
+.mockgb .sec{background:#fff;border:1px solid #e8ddcf;border-left:5px solid #C9521A;border-radius:10px;padding:8px 12px;margin-bottom:8px}
+.mockgb .sec h4{font-size:13px;color:#a8744a;margin-bottom:2px}
+.mockgb .big{font-size:15px;padding:14px}
+.mockgb .row{display:flex;gap:8px}.mockgb .row>*{flex:1}
+.mockgb .chip{display:inline-block;background:#fdeee3;border-radius:999px;padding:2px 10px;margin:2px;font-size:12px}
+</style></head><body><div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#p01">01 そのまま型当てはめ</a><a href="#p02">02 質問カード主役</a><a href="#p03">03 当日進行表主役</a><a href="#p04">04 資格資料室型</a><a href="#p05">05 ヨシさん勉強ノート型</a><a href="https://yukitchy.github.io/booking-trends-board/shingo-shikaku-5/">今の資格ボード ↗</a></aside>
+<main><p class="kicker">体験ツアーガイドラジオ ＼ ゲスト回準備 ／</p>
+<h1>資格インタビューを<span class="hl">ゲストボード型</span>へ入れる5案</h1>
+<p class="lead">中身は案3「手配と企画の境目回」で確定済み。ここで決めるのは、Yumaさん回のゲストボード（ゲスト紹介・ネタ・宿題・進行・資料の棚）へどう当てはめるかだけやぁん。</p>
+<div class="alert"><b>前提</b> ゲストボード実物（yuma-board）の棚は「ゲスト／分かっていること／メモ／調べもの／ネタ／宿題／進行／経過／資料」。相手を分析する欄は作らず、インタビュアーの準備資料として組む。</div>
+<h2 id="compare">＼ まず比べる ／</h2>
+<table><tr><th>案</th><th>入れ方</th><th>効き目</th></tr><tr><td>01 そのまま型当てはめ <span class=rec>推奨</span></td><td>Yumaボードの棚に資格の中身を入れる</td><td>92</td></tr><tr><td>02 質問カード主役</td><td>ネタ欄を大きく、他は脇に寄せる</td><td>88</td></tr><tr><td>03 当日進行表主役</td><td>35分タイムラインを頭に置く</td><td>90</td></tr><tr><td>04 資格資料室型</td><td>research/refsを厚く、他案も資料化</td><td>86</td></tr><tr><td>05 ヨシさん勉強ノート型</td><td>宿題欄を主役に、添削してもらう形</td><td>84</td></tr></table>
+<section class="plan" id="p01"><div class="hd"><div class="num">01</div><div><h3>そのまま型当てはめ</h3><p class="tag">Yumaボードの棚に資格の中身を入れる</p></div></div>
+<div class="mock"><div class="mockgb"><div class="gh"><b>体験ツアーガイドラジオ ゲストボード</b><br>中村慎吾さん（Shingo Travel）｜12/24 8:10〜8:45｜Zoom</div><div class="sec"><h4>ゲスト</h4>中村慎吾さん・資格と事業の紹介・リンク集</div><div class="sec big"><h4>ネタ</h4>案3「手配と企画の境目」質問5問</div><div class="sec"><h4>宿題</h4>ヨシさん・ユウキの事前勉強（国内・総合・地域限定）</div><div class="sec"><h4>進行</h4>35分配分タイムライン</div><div class="sec"><h4>資料</h4>他案の基礎情報（基準資産・営業保証金）</div></div></div>
+<div class="cells"><div class="cell"><b>いいところ</b><br>型を覚え直さなくてよい。当日も今まで通り開ける</div><div class="cell"><b>気をつける点</b><br>棚が多いぶん資格の芯が埋もれる可能性</div></div>
+<div class="meter"><div class="bar" style="width:92%"></div></div><p>効き目 92</p>
+<button class="pick" onclick="this.textContent='01 これにする ✓';this.style.background='#ffe45c';this.style.color='#12275e'">01 これにする</button></section><section class="plan" id="p02"><div class="hd"><div class="num">02</div><div><h3>質問カード主役</h3><p class="tag">ネタ欄を大きく、他は脇に寄せる</p></div></div>
+<div class="mock"><div class="mockgb"><div class="gh"><b>体験ツアーガイドラジオ ゲストボード</b><br>中村慎吾さん（Shingo Travel）｜12/24 8:10〜8:45｜Zoom</div><div class="sec big"><h4>ネタ（大）</h4>境目の具体例を1問ずつカード化。聞いたら消し込む</div><div class="sec"><h4>ゲスト（小）</h4>紹介は1行＋リンクだけ</div><div class="sec"><h4>宿題</h4>質問ごとの想定答えメモ</div></div></div>
+<div class="cells"><div class="cell"><b>いいところ</b><br>収録中に迷わない。質問の消化が見える</div><div class="cell"><b>気をつける点</b><br>事前勉強の資料が薄くなる</div></div>
+<div class="meter"><div class="bar" style="width:88%"></div></div><p>効き目 88</p>
+<button class="pick" onclick="this.textContent='02 これにする ✓';this.style.background='#ffe45c';this.style.color='#12275e'">02 これにする</button></section><section class="plan" id="p03"><div class="hd"><div class="num">03</div><div><h3>当日進行表主役</h3><p class="tag">35分タイムラインを頭に置く</p></div></div>
+<div class="mock"><div class="mockgb"><div class="gh"><b>体験ツアーガイドラジオ ゲストボード</b><br>中村慎吾さん（Shingo Travel）｜12/24 8:10〜8:45｜Zoom</div><div class="sec big"><h4>進行（大）</h4>8:10導入→境目3例→資格の取り方→締め、時刻つき</div><div class="sec"><h4>ネタ</h4>各ブロックに質問をぶら下げる</div><div class="sec"><h4>ゲスト</h4>紹介文は進行の冒頭に組み込み</div></div></div>
+<div class="cells"><div class="cell"><b>いいところ</b><br>時間切れを防げる。葉山リモートでも進行が崩れない</div><div class="cell"><b>気をつける点</b><br>資料として読み返すには流れが先行しすぎる</div></div>
+<div class="meter"><div class="bar" style="width:90%"></div></div><p>効き目 90</p>
+<button class="pick" onclick="this.textContent='03 これにする ✓';this.style.background='#ffe45c';this.style.color='#12275e'">03 これにする</button></section><section class="plan" id="p04"><div class="hd"><div class="num">04</div><div><h3>資格資料室型</h3><p class="tag">research/refsを厚く、他案も資料化</p></div></div>
+<div class="mock"><div class="mockgb"><div class="gh"><b>体験ツアーガイドラジオ ゲストボード</b><br>中村慎吾さん（Shingo Travel）｜12/24 8:10〜8:45｜Zoom</div><div class="sec big"><h4>資料（大）</h4>資格の地図・登録の壁・基準資産の数字を一覧</div><div class="sec"><h4>ネタ</h4>案3質問5問</div><div class="sec"><h4>宿題</h4>勉強チェックリスト</div><div class="sec"><h4>経過</h4>ヨシさん要望〜確定までの経緯</div></div></div>
+<div class="cells"><div class="cell"><b>いいところ</b><br>収録後も使える資料になる。次回資格回にも流用可</div><div class="cell"><b>気をつける点</b><br>当日開くには情報量が多い</div></div>
+<div class="meter"><div class="bar" style="width:86%"></div></div><p>効き目 86</p>
+<button class="pick" onclick="this.textContent='04 これにする ✓';this.style.background='#ffe45c';this.style.color='#12275e'">04 これにする</button></section><section class="plan" id="p05"><div class="hd"><div class="num">05</div><div><h3>ヨシさん勉強ノート型</h3><p class="tag">宿題欄を主役に、添削してもらう形</p></div></div>
+<div class="mock"><div class="mockgb"><div class="gh"><b>体験ツアーガイドラジオ ゲストボード</b><br>中村慎吾さん（Shingo Travel）｜12/24 8:10〜8:45｜Zoom</div><div class="sec big"><h4>宿題（大）</h4>ヨシさんの事前勉強まとめ＋分からなかった点</div><div class="sec"><h4>ネタ</h4>添削を促す質問の並び</div><div class="sec"><h4>ゲスト</h4>シンゴさんの経歴は最小限</div></div></div>
+<div class="cells"><div class="cell"><b>いいところ</b><br>ヨシさんの「勉強しておきます」が番組の芯になる</div><div class="cell"><b>気をつける点</b><br>ユウキ側の準備資料としては偏る</div></div>
+<div class="meter"><div class="bar" style="width:84%"></div></div><p>効き目 84</p>
+<button class="pick" onclick="this.textContent='05 これにする ✓';this.style.background='#ffe45c';this.style.color='#12275e'">05 これにする</button></section>
+<div class="final"><h2>推奨は01</h2><p>型そのままが一番迷わない。質問の消化を見たいなら02、時間管理優先なら03。選んだらその形で実物ゲストボードを作る。</p></div>
+</main></div></body></html>
