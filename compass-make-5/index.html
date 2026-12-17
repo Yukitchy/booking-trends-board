@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compass 作れそうなもの5案</title><meta name="description" content="玉189。Shinyaさんみんらじ取材グループのトーク履歴から、既存ネタ6件と重ならない作れそうなもの5案">
+<meta property="og:title" content="Compass 作れそうなもの5案"><meta property="og:description" content="引き継ぎノート・当日キット・運営1画面・紹介バトン・言葉バンク">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/compass-make-5/og-20261217.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/compass-make-5/">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+
+
+
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ 
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px}.hd .num{flex:0 0 auto}
+.mock{display:block}.dash{background:#fff;border:2px solid #dbe6ff;border-radius:14px;padding:14px}
+.dash h5{font-size:13px;color:#0b2a7a;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#f4f7ff;border-radius:10px;padding:8px 11px;margin:6px 0;font-size:13px;font-weight:800}
+.row small{color:#5b6b93;font-weight:700}.win{background:#ffe45c}
+.pill{display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900;line-height:1.6}
+.pill.y{background:#ffe45c;color:#12275e}.pill.r{background:#b91c1c}
+.mbar{height:10px;background:#e6edff;border-radius:99px;overflow:hidden;margin:4px 0 10px}.mbar i{display:block;height:100%;background:#2563eb}
+.mbar i.y{background:#d9a400}.mbar i.r{background:#b91c1c}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.map div{border-radius:10px;padding:10px 4px;text-align:center;font-size:12px;font-weight:900;background:#e6edff}
+.map .hot{background:#2563eb;color:#fff}.map .mid{background:#ffe45c}.map .cold{background:#f1f5f9;color:#94a3b8}
+.gauge{font:900 34px ui-monospace,monospace;color:#0b2a7a;text-align:center}
+@media(max-width:820px){h1{white-space:normal;font-size:30px}.plan{padding:18px}.mock{padding:12px}}
+.stats{background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:18px;margin:22px 0}
+.stats h3{margin:0 0 4px;color:#0b2a7a}.stats .when{font-size:12px;color:#5b6b93;font-weight:700;margin-bottom:12px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.sgrid div{background:#f4f7ff;border-radius:12px;padding:10px 6px;text-align:center}
+.sgrid b{display:block;font-size:22px;color:#0b2a7a}.sgrid span{font-size:11px;font-weight:800;color:#5b6b93}
+.sgrid .hot{background:#ffe45c}.stats p{font-size:14.5px;margin:10px 0}
+.stats mark{background:linear-gradient(transparent 55%,#ffe45c 55%);font-weight:900;padding:0 2px}
+@media(max-width:640px){.sgrid{grid-template-columns:repeat(2,1fr)}}
+
+.plan,h2,.stats{scroll-margin-top:16px}
+.stats{display:block}
+@media(max-width:820px){h1{font-size:22px;white-space:nowrap;letter-spacing:-.02em}}
+.scorebar .brow b{font-weight:900;color:#2563eb;width:24px;text-align:right;flex:none}
+.eff{display:inline-block;background:#eaf0ff;color:#0b2a7a;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.meter .eff{margin-left:2px}
+@media(max-width:820px){.mrail button{width:72px}}
+
+.pick{display:block;width:100%;margin-top:16px;background:#2563eb;color:#fff;border:0;border-radius:999px;padding:14px;font:800 15px inherit;cursor:pointer}
+.pick.sel{background:#ffe45c;color:#12275e}
+</style></head><body><div class="wrap">
+<aside><a href="#now">今の現在地</a><a href="#compare">まず比べる</a><a href="#p01">01 卒業までの引き継ぎノート</a><a href="#p02">02 2/3取材の当日キット</a><a href="#p03">03 高校生民泊の運営1画面</a><a href="#p04">04 紹介バトンの台帳</a><a href="#p05">05 言葉の宝庫バンク</a><div class="sp"></div><a href="../compass-neta-20261217/share-492dad313d307080f0f2ad81/">ネタ出しボード ↗</a></aside>
+<main><p class="kicker">玉189 ＼ 北区・Compass ／</p>
+<h1>Compass、<span class="hl">作れそうなもの5案</span></h1>
+<p class="lead">Shinyaさんみんらじ取材グループの<b>トーク履歴全体</b>を読んで、既存ネタ6件（2/3束ね・大屋さん声かけ・1枚資料・番組の物語・水取代表の1枚・北区第2回集会）と<b>重ならない、実際に作れるもの</b>だけを並べた。物差しは「いいアイデアは複数の問題を一気に解決する」。組み合わせ可。</p>
+<div class="alert"><b>参考の集め方：</b>Inspicadoは本日2026-12-17も503（一時オフライン）で使えず未使用。接続を2回確認して同じエラーだった。使えたふりはしないので、画面画像の転載も出典リンクもなし。モックは形の見本で、実データではない。</div>
+<section class="stats" id="now"><h3>今の現在地（トーク履歴の事実）</h3><div class="when">2026-12-17時点 ・ 事実と推測は各案に分けて明記</div>
+<div class="sgrid">
+<div class="hot"><b>2/3</b><span>Compass取材・午後確定</span></div><div><b>春</b><span>中心生徒の卒業</span></div><div><b>北区</b><span>区議・JCが関心</span></div><div><b>10年+</b><span>Shinyaさんホスト歴</span></div>
+</div>
+<p>高校生民泊Compass（キリンこども応援団、泉佐野）の取材は<b>2027年2月3日午後で確定</b>。立ち上げ中心の生徒は<mark>この春に卒業</mark>する。東京北区ではホストリーダーがCompassを紹介し、<mark>区議・北区JCが関心</mark>を示し、泉佐野視察の可能性もある。</p>
+<p>生徒の名前は先方の表記に合わせ、公開範囲が未確認の情報はこのボードに載せていない。</p>
+</section>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<div class="tblwrap"><table><tr><th>案</th><th>中身</th><th>誰のどんな問題を解決するか</th><th>作る手間</th><th>推し度</th></tr><tr><td>01 卒業までの引き継ぎノート <span class=rec>推し</span></td><td>立ち上げ中心の生徒がこの春卒業する前に、施設づくり・企画・地域との関わりの判断を1冊のページに残す</td><td>卒業は<b>期限が決まった一番の山場</b>。引き継ぎが形になれば、次の生徒の運営・2/3取材の質問・北区へ見せる材料が同時に揃う</td><td><span class="eff">手間：小（半日ほど）</span></td><td><b>93</b></td></tr><tr><td>02 2/3取材の当日キット </td><td>泉佐野取材当日の集合・移動・進行・質問・名前出し許可を、関係者全員が同じ1ページで見る</td><td>日程調整に何往復もかかった分、当日は<b>迷わない進行</b>が効く。北区視察が重なっても同じページで案内できる</td><td><span class="eff">手間：小（半日ほど）</span></td><td><b>90</b></td></tr><tr><td>03 高校生民泊の運営1画面 </td><td>空き家民泊の予約状況・次のやること・困ったときの連絡先を、スマホ1画面の試作にする</td><td>卒業で人が入れ替わる運営ほど、<b>誰が見ても同じ判断</b>ができる画面が効く。だんどりーの型がそのまま使える</td><td><span class="eff">手間：中（1日ほど）</span></td><td><b>87</b></td></tr><tr><td>04 紹介バトンの台帳 </td><td>誰を誰に繋いだか・次に何が起きるかを1枚の台帳にし、みんらじゲスト候補と地域連携を同じ場所で見る</td><td>履歴だけでも紹介が何本も流れている。<b>紹介が台帳に残れば</b>、取材候補・北区の次の一手・お礼の漏れが同時に減る</td><td><span class="eff">手間：小（半日ほど）</span></td><td><b>85</b></td></tr><tr><td>05 言葉の宝庫バンク </td><td>Shinyaさんの言語化や生徒の言葉を、出典と使用許可つきで集め、論文・番組・北区説明でそのまま使える形にする</td><td>てつろーさんの論文に引用が決まったように、<b>良い言葉は使い回すほど効く</b>。説明資料・番組概要欄・提案文が同時に速くなる</td><td><span class="eff">手間：小（半日ほど）</span></td><td><b>83</b></td></tr></table></div>
+<div class="scorebar"><div class="brow"><span>01 卒業までの引き継ぎノート</span><div class="bbar"><i style="width:93%"></i></div><b>93</b></div><div class="brow"><span>02 2/3取材の当日キット</span><div class="bbar"><i style="width:90%"></i></div><b>90</b></div><div class="brow"><span>03 高校生民泊の運営1画面</span><div class="bbar"><i style="width:87%"></i></div><b>87</b></div><div class="brow"><span>04 紹介バトンの台帳</span><div class="bbar"><i style="width:85%"></i></div><b>85</b></div><div class="brow"><span>05 言葉の宝庫バンク</span><div class="bbar"><i style="width:83%"></i></div><b>83</b></div></div>
+
+<section class="plan" id="p01"><div class="hd"><div class="num">01</div><div><h3>卒業までの引き継ぎノート <span class=rec>推し</span></h3><p class="tag">中心生徒の卒業前に、運営の知恵を次の生徒へ残す</p></div></div>
+<p style="margin-top:12px">立ち上げ中心の生徒がこの春卒業する前に、施設づくり・企画・地域との関わりの判断を1冊のページに残す。卒業は<b>期限が決まった一番の山場</b>。引き継ぎが形になれば、次の生徒の運営・2/3取材の質問・北区へ見せる材料が同時に揃う。</p>
+<div class="mock"><div class="dash"><h5>引き継ぎノート（見本）</h5><div class="row"><span>空き家を宿にした順番</span><small>写真つき</small></div><div class="row"><span>ゲスト対応で困った場面</span><small>判断メモ</small></div><div class="row"><span>地域の人との約束ごと</span><small>引き継ぎ先つき</small></div><div class="row"><span>次の生徒への手紙</span><small>卒業生から</small></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>卒業前の今しか取れない話が、取材の後にも残る</li><li>北区・JCへ見せる「実物の記録」になる</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>生徒の名前・写真は先方の表記と許可範囲に合わせる</li><li>本人の負担にならない聞き取り量にする</li></ul></div></div>
+<p class="note">事実：中心生徒の卒業が春に迫り、卒業前の取材が希望されている。推測：運営の知恵が文書化されているかは未確認。</p>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:93%"></i></div><b>93</b><span class="eff">手間：小（半日ほど）</span></div>
+<button class="pick" onclick="this.classList.toggle('sel');this.textContent=this.classList.contains('sel')?'✓ 01 これにする（選択中）':'01 これにする'">01 これにする</button>
+</section>
+<section class="plan" id="p02"><div class="hd"><div class="num">02</div><div><h3>2/3取材の当日キット </h3><p class="tag">進行表・質問カード・許可チェックを1ページに</p></div></div>
+<p style="margin-top:12px">泉佐野取材当日の集合・移動・進行・質問・名前出し許可を、関係者全員が同じ1ページで見る。日程調整に何往復もかかった分、当日は<b>迷わない進行</b>が効く。北区視察が重なっても同じページで案内できる。</p>
+<div class="mock"><div class="dash"><h5>当日キット（見本）</h5><div class="row"><span>13:00 集合・施設見学</span><small>移動メモつき</small></div><div class="row"><span>質問カード 12枚</span><small>生徒／団体／Shinyaさん</small></div><div class="row"><span>名前・写真の許可</span><small>チェック欄</small></div><div class="row"><span>終わったら編集メモ</span><small>公開前の確認先</small></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>前回Shinyaさんに好評だった集合ページの型をそのまま使える</li><li>許可の確認漏れを当日に潰せる</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>開始時刻は未確定なので、決まってから時刻を入れる</li><li>未成年の生徒の扱いは先方の指示を最優先にする</li></ul></div></div>
+<p class="note">事実：2/3午後で確定、開始時刻未確定。前回は集合ページが好評だった。推測：当日の段取り表はまだ無い。</p>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:90%"></i></div><b>90</b><span class="eff">手間：小（半日ほど）</span></div>
+<button class="pick" onclick="this.classList.toggle('sel');this.textContent=this.classList.contains('sel')?'✓ 02 これにする（選択中）':'02 これにする'">02 これにする</button>
+</section>
+<section class="plan" id="p03"><div class="hd"><div class="num">03</div><div><h3>高校生民泊の運営1画面 </h3><p class="tag">予約・清掃・ゲスト対応を、生徒が回せる形に</p></div></div>
+<p style="margin-top:12px">空き家民泊の予約状況・次のやること・困ったときの連絡先を、スマホ1画面の試作にする。卒業で人が入れ替わる運営ほど、<b>誰が見ても同じ判断</b>ができる画面が効く。だんどりーの型がそのまま使える。</p>
+<div class="mock"><div class="dash"><h5>運営1画面（見本）</h5><div class="row"><span>今日のゲスト</span><small>到着時刻つき</small></div><div class="row"><span>次にやること</span><small>清掃・買い出し</small></div><div class="row"><span>困ったら</span><small>連絡先ボタン</small></div><div class="row"><span>今月の数字</span><small>稼働と売上</small></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>引き継ぎノート（案1）と組み合わせると、知恵と日々の運営がつながる</li><li>北区で同じ形を始める場合の見本になる</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>今の運営方法が未確認なので、まず聞き取りから</li><li>実データ連携は試作の次。最初は見本データで形だけ</li></ul></div></div>
+<p class="note">事実：生徒が施設づくり・企画・地域との関わりを担う。推測：予約や清掃の回し方は未確認。</p>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:87%"></i></div><b>87</b><span class="eff">手間：中（1日ほど）</span></div>
+<button class="pick" onclick="this.classList.toggle('sel');this.textContent=this.classList.contains('sel')?'✓ 03 これにする（選択中）':'03 これにする'">03 これにする</button>
+</section>
+<section class="plan" id="p04"><div class="hd"><div class="num">04</div><div><h3>紹介バトンの台帳 </h3><p class="tag">Shinyaさんの人脈紹介を、流れて消えない形に</p></div></div>
+<p style="margin-top:12px">誰を誰に繋いだか・次に何が起きるかを1枚の台帳にし、みんらじゲスト候補と地域連携を同じ場所で見る。履歴だけでも紹介が何本も流れている。<b>紹介が台帳に残れば</b>、取材候補・北区の次の一手・お礼の漏れが同時に減る。</p>
+<div class="mock"><div class="dash"><h5>紹介バトン（見本）</h5><div class="row"><span>北区ホストリーダー→区議・JC</span><small>関心あり</small></div><div class="row"><span>Shinyaさん→熊本のホスト</span><small>取材候補</small></div><div class="row"><span>大阪クラブ→有志食事会</span><small>次回未定</small></div><div class="row"><span>Airbnb公共政策</span><small>声かけ待ち</small></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>既存ネタ6件の「次の一手」が、台帳の上で進捗管理できる</li><li>書籍化や有料化の話が出たときの材料にもなる</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>個人名の公開範囲は関係者だけのページに閉じる</li><li>台帳を更新する担当を決めないと止まる</li></ul></div></div>
+<p class="note">事実：履歴に紹介・繋ぎの話が複数ある。推測：紹介の記録はLINEに散らばっている。</p>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:85%"></i></div><b>85</b><span class="eff">手間：小（半日ほど）</span></div>
+<button class="pick" onclick="this.classList.toggle('sel');this.textContent=this.classList.contains('sel')?'✓ 04 これにする（選択中）':'04 これにする'">04 これにする</button>
+</section>
+<section class="plan" id="p05"><div class="hd"><div class="num">05</div><div><h3>言葉の宝庫バンク </h3><p class="tag">「民泊は学びの宝庫」を、使える引用集に</p></div></div>
+<p style="margin-top:12px">Shinyaさんの言語化や生徒の言葉を、出典と使用許可つきで集め、論文・番組・北区説明でそのまま使える形にする。てつろーさんの論文に引用が決まったように、<b>良い言葉は使い回すほど効く</b>。説明資料・番組概要欄・提案文が同時に速くなる。</p>
+<div class="mock"><div class="dash"><h5>言葉バンク（見本）</h5><div class="row"><span>民泊は学びの宝庫</span><small>Shinyaさん・引用可</small></div><div class="row"><span>どのように生きるか</span><small>Compassの話から</small></div><div class="row"><span>Ask locals</span><small>ゲスト案内の言葉</small></div><div class="row"><span>生徒の言葉</span><small>2/3取材で追加</small></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>北区・JC向けの説明で、実体験の言葉がそのまま使える</li><li>許可の有無が付くので、引用の事故が起きない</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>引用可否は言葉ごとに確認する</li><li>生徒の言葉は先方の許可範囲内でだけ使う</li></ul></div></div>
+<p class="note">事実：Shinyaさんの文章は論文引用の許可済み。推測：他の言葉の許可は未確認。</p>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:83%"></i></div><b>83</b><span class="eff">手間：小（半日ほど）</span></div>
+<button class="pick" onclick="this.classList.toggle('sel');this.textContent=this.classList.contains('sel')?'✓ 05 これにする（選択中）':'05 これにする'">05 これにする</button>
+</section>
+<div class="final"><h2>推しは案1＋案2</h2><p>卒業までの引き継ぎノートと、2/3取材の当日キット。どちらも期限（卒業・2/3）がある分、今作る理由がはっきりしている。案3〜5は、2/3の取材で材料が揃ってからでも遅くない。実装は選ばれてからで、このボードは誰にも送っていない。</p></div>
+<footer>玉189 北区・Compassネタ出し追加 ・ 2026-12-17 ・ Inspicadoは503で未使用</footer>
+</main></div>
+<nav class="mrail"><div class="rail"><button onclick="document.getElementById('p01').scrollIntoView({behavior:'smooth'})">01<br>卒業までの引</button><button onclick="document.getElementById('p02').scrollIntoView({behavior:'smooth'})">02<br>2/3取材の</button><button onclick="document.getElementById('p03').scrollIntoView({behavior:'smooth'})">03<br>高校生民泊の</button><button onclick="document.getElementById('p04').scrollIntoView({behavior:'smooth'})">04<br>紹介バトンの</button><button onclick="document.getElementById('p05').scrollIntoView({behavior:'smooth'})">05<br>言葉の宝庫バ</button></div></nav>
+</body></html>
