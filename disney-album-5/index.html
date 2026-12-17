@@ -1,0 +1,147 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ディズニー振り返りアルバム デザイン・機能5案</title>
+<meta property="og:title" content="ディズニー振り返りアルバム デザイン・機能5案">
+<meta property="og:description" content="玉174 12/17ゆりっぺと行ったディズニーランドの振り返りアルバムを、もっとワクワクさせる5案">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/disney-album-5/og-20261217.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/disney-album-5/">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.plan h3{margin:0} .mock img{max-width:100%}
+</style></head><body><div class="wrap">
+<aside><a href="#compare">まず比べる</a>
+<a href="#plan1">1 冒険の地図スタンプラリー</a><a href="#plan2">2 1日ムービー縦スクロール</a><a href="#plan3">3 食べた物コレクション棚</a><a href="#plan4">4 計画vs実際スコアボード</a><a href="#plan5">5 ベストショット投票＋来年の約束</a>
+<div class="sp"></div><a href="../disney-20261217-album-26d0f385/">今のアルバム ↗</a></aside>
+<main>
+<div class="kicker">玉174 ＼ ディズニー振り返り ／</div>
+<h1>アルバム<span class="hl">ワクワク</span>5案</h1>
+<p class="lead">12/17にゆりっぺと回った<b>22項目</b>とImmich写真125点で、振り返りアルバムの土台は作った。次に足すデザインと機能を5案で比べる。組み合わせも可。</p>
+<div class="alert"><b>参考集めについて：</b>Inspicadoは今日も一時オフライン（503）で使えなかった。使えたふりはせず、既存の型と当日の実物写真で案を作った。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<div class="tblwrap"><table><tr><th>案</th><th>狙い</th><th>総合</th></tr><tr><td>1 冒険の地図スタンプラリー<span class="rec">推し</span></td><td>当日の地図に22項目のピンを立てて、タップで写真が開く</td><td>93</td></tr><tr><td>2 1日ムービー縦スクロール</td><td>朝から夜まで写真が映画みたいに流れる</td><td>90</td></tr><tr><td>3 食べた物コレクション棚</td><td>チュロスからトマト麺まで食べ歩きを主役にする</td><td>87</td></tr><tr><td>4 計画vs実際スコアボード</td><td>計画10点が実際22項目になった差分を見せる</td><td>85</td></tr><tr><td>5 ベストショット投票＋来年の約束</td><td>2人で写真を選んで、次の約束を残す</td><td>83</td></tr></table></div>
+<div class="scorebar"><div class="brow"><span>1 冒険の地図スタンプラリー</span><div class="bbar"><i style="width:93%"></i></div><em>93</em></div><div class="brow"><span>2 1日ムービー縦スクロール</span><div class="bbar"><i style="width:90%"></i></div><em>90</em></div><div class="brow"><span>3 食べた物コレクション棚</span><div class="bbar"><i style="width:87%"></i></div><em>87</em></div><div class="brow"><span>4 計画vs実際スコアボード</span><div class="bbar"><i style="width:85%"></i></div><em>85</em></div><div class="brow"><span>5 ベストショット投票＋来年の約束</span><div class="bbar"><i style="width:83%"></i></div><em>83</em></div></div>
+<article class="plan" id="plan1" style="scroll-margin-top:16px">
+<div style="display:flex;align-items:center;gap:16px"><div class="num" style="flex:0 0 auto">01</div>
+<div><h3>冒険の地図スタンプラリー<span class="rec">推し</span></h3><div class="tag">当日の地図に22項目のピンを立てて、タップで写真が開く</div></div></div>
+<div class="mock"><div class="phone"><div class="scr" style="padding:0;overflow:hidden"><img src="img/078.jpg" alt="冒険の地図スタンプラリーの見本写真" style="width:100%;height:170px;object-fit:cover;display:block"><b style="padding:8px">冒険の地図スタンプラリー</b></div></div>
+<div class="flow"><div><i>1</i>地図の上に実際に行った順で番号ピン</div><div><i>2</i>ピンを押すとその場所の写真と一言</div><div><i>3</i>全部開くとスタンプ帳が完成する演出</div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>当日の地図がそのまま思い出になる</li><li>回った量が一目で分かる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>ピンの位置合わせに少し手間</li><li>写真が無い項目は文字だけになる</li></ul></div></div>
+<div class="meter">総合 93<div class="bar"><i style="width:93%"></i></div></div>
+</article><article class="plan" id="plan2" style="scroll-margin-top:16px">
+<div style="display:flex;align-items:center;gap:16px"><div class="num" style="flex:0 0 auto">02</div>
+<div><h3>1日ムービー縦スクロール</h3><div class="tag">朝から夜まで写真が映画みたいに流れる</div></div></div>
+<div class="mock"><div class="phone"><div class="scr" style="padding:0;overflow:hidden"><img src="img/024.jpg" alt="1日ムービー縦スクロールの見本写真" style="width:100%;height:170px;object-fit:cover;display:block"><b style="padding:8px">1日ムービー縦スクロール</b></div></div>
+<div class="flow"><div><i>1</i>全画面写真が順に切り替わる</div><div><i>2</i>章ごとに短い字幕が出る</div><div><i>3</i>最後は出口の灯りと締めのラーメン</div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>スマホで見るワクワク感が一番強い</li><li>ゆりっぺへ送ってそのまま見てもらえる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>写真の枚数を絞る必要がある</li><li>読み返しには向かない</li></ul></div></div>
+<div class="meter">総合 90<div class="bar"><i style="width:90%"></i></div></div>
+</article><article class="plan" id="plan3" style="scroll-margin-top:16px">
+<div style="display:flex;align-items:center;gap:16px"><div class="num" style="flex:0 0 auto">03</div>
+<div><h3>食べた物コレクション棚</h3><div class="tag">チュロスからトマト麺まで食べ歩きを主役にする</div></div></div>
+<div class="mock"><div class="phone"><div class="scr" style="padding:0;overflow:hidden"><img src="img/053.jpg" alt="食べた物コレクション棚の見本写真" style="width:100%;height:170px;object-fit:cover;display:block"><b style="padding:8px">食べた物コレクション棚</b></div></div>
+<div class="flow"><div><i>1</i>食べた物5つ＋締めをカードで並べる</div><div><i>2</i>写真を押すとその時間の写真へ</div><div><i>3</i>次に食べたい物リストも付けられる</div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>食べ歩きの記憶が一番濃く残る</li><li>次回の食べ歩き計画にそのまま使える</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>乗り物の記録は脇役になる</li><li>写真が無い食べ物は文字カードになる</li></ul></div></div>
+<div class="meter">総合 87<div class="bar"><i style="width:87%"></i></div></div>
+</article><article class="plan" id="plan4" style="scroll-margin-top:16px">
+<div style="display:flex;align-items:center;gap:16px"><div class="num" style="flex:0 0 auto">04</div>
+<div><h3>計画vs実際スコアボード</h3><div class="tag">計画10点が実際22項目になった差分を見せる</div></div></div>
+<div class="mock"><div class="phone"><div class="scr" style="padding:0;overflow:hidden"><img src="img/062.jpg" alt="計画vs実際スコアボードの見本写真" style="width:100%;height:170px;object-fit:cover;display:block"><b style="padding:8px">計画vs実際スコアボード</b></div></div>
+<div class="flow"><div><i>1</i>計画と実際を左右で比べる</div><div><i>2</i>増えた項目に黄色マーカー</div><div><i>3</i>回れた数・食べた数のスコア表示</div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>計画を立てた甲斐が見える</li><li>次回の計画の材料になる</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>写真の見せ場は少なめ</li><li>数字中心で少し事務的</li></ul></div></div>
+<div class="meter">総合 85<div class="bar"><i style="width:85%"></i></div></div>
+</article><article class="plan" id="plan5" style="scroll-margin-top:16px">
+<div style="display:flex;align-items:center;gap:16px"><div class="num" style="flex:0 0 auto">05</div>
+<div><h3>ベストショット投票＋来年の約束</h3><div class="tag">2人で写真を選んで、次の約束を残す</div></div></div>
+<div class="mock"><div class="phone"><div class="scr" style="padding:0;overflow:hidden"><img src="img/097.jpg" alt="ベストショット投票＋来年の約束の見本写真" style="width:100%;height:170px;object-fit:cover;display:block"><b style="padding:8px">ベストショット投票＋来年の約束</b></div></div>
+<div class="flow"><div><i>1</i>写真にハートを付けられる</div><div><i>2</i>2人のベスト3が並ぶ</div><div><i>3</i>最後に次に行きたい所を書く欄</div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>2人で作るアルバムになる</li><li>来年の楽しみが残る</li></ul></div>
+<div class="cell"><h4>気をつける点</h4><ul><li>投票の保存は端末の中だけ</li><li>作る手間は一番かかる</li></ul></div></div>
+<div class="meter">総合 83<div class="bar"><i style="width:83%"></i></div></div>
+</article>
+<div class="final"><h2>推しは案1</h2><p>当日の地図がそのまま思い出になる案1「冒険の地図スタンプラリー」が本命。案2のムービー感を足す組み合わせも強い。今のアルバムは <a href="../disney-20261217-album-26d0f385/">こちら</a> から見られる。</p></div>
+<footer>玉174 ディズニー地図機能提案の件・追加。写真は2026-12-17当日のImmich写真から選抜。</footer>
+</main></div>
+<nav class="mrail"><div class="rail"><button onclick="document.getElementById('plan1').scrollIntoView({behavior:'smooth'})"><img src="img/078.jpg" alt="">1 冒険の地図ス</button><button onclick="document.getElementById('plan2').scrollIntoView({behavior:'smooth'})"><img src="img/024.jpg" alt="">2 1日ムービー</button><button onclick="document.getElementById('plan3').scrollIntoView({behavior:'smooth'})"><img src="img/053.jpg" alt="">3 食べた物コレ</button><button onclick="document.getElementById('plan4').scrollIntoView({behavior:'smooth'})"><img src="img/062.jpg" alt="">4 計画vs実際</button><button onclick="document.getElementById('plan5').scrollIntoView({behavior:'smooth'})"><img src="img/097.jpg" alt="">5 ベストショッ</button></div></nav>
+</body></html>
