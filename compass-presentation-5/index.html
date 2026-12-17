@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compass 出し方そのもの5案</title><meta name="description" content="玉189追加。情報量が多くて答えがストレートに出ていない指摘への、出し方の型5案">
+<meta property="og:title" content="Compass 出し方そのもの5案"><meta property="og:description" content="答え1行＋5案カードだけ／質問と答えの対応表／1画面1答え／推し1案全面／チャット返信の形">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/compass-presentation-5/og-20261217.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/compass-presentation-5/">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+
+
+
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ 
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px}.hd .num{flex:0 0 auto}
+.mock{display:block}.dash{background:#fff;border:2px solid #dbe6ff;border-radius:14px;padding:14px}
+.dash h5{font-size:13px;color:#0b2a7a;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#f4f7ff;border-radius:10px;padding:8px 11px;margin:6px 0;font-size:13px;font-weight:800}
+.row small{color:#5b6b93;font-weight:700}.win{background:#ffe45c}
+.pill{display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900;line-height:1.6}
+.pill.y{background:#ffe45c;color:#12275e}.pill.r{background:#b91c1c}
+.mbar{height:10px;background:#e6edff;border-radius:99px;overflow:hidden;margin:4px 0 10px}.mbar i{display:block;height:100%;background:#2563eb}
+.mbar i.y{background:#d9a400}.mbar i.r{background:#b91c1c}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.map div{border-radius:10px;padding:10px 4px;text-align:center;font-size:12px;font-weight:900;background:#e6edff}
+.map .hot{background:#2563eb;color:#fff}.map .mid{background:#ffe45c}.map .cold{background:#f1f5f9;color:#94a3b8}
+.gauge{font:900 34px ui-monospace,monospace;color:#0b2a7a;text-align:center}
+@media(max-width:820px){h1{white-space:normal;font-size:30px}.plan{padding:18px}.mock{padding:12px}}
+.stats{background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:18px;margin:22px 0}
+.stats h3{margin:0 0 4px;color:#0b2a7a}.stats .when{font-size:12px;color:#5b6b93;font-weight:700;margin-bottom:12px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.sgrid div{background:#f4f7ff;border-radius:12px;padding:10px 6px;text-align:center}
+.sgrid b{display:block;font-size:22px;color:#0b2a7a}.sgrid span{font-size:11px;font-weight:800;color:#5b6b93}
+.sgrid .hot{background:#ffe45c}.stats p{font-size:14.5px;margin:10px 0}
+.stats mark{background:linear-gradient(transparent 55%,#ffe45c 55%);font-weight:900;padding:0 2px}
+@media(max-width:640px){.sgrid{grid-template-columns:repeat(2,1fr)}}
+
+.plan,h2,.stats{scroll-margin-top:16px}
+.stats{display:block}
+@media(max-width:820px){h1{font-size:22px;white-space:nowrap;letter-spacing:-.02em}}
+.scorebar .brow b{font-weight:900;color:#2563eb;width:24px;text-align:right;flex:none}
+.eff{display:inline-block;background:#eaf0ff;color:#0b2a7a;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.meter .eff{margin-left:2px}
+@media(max-width:820px){.mrail button{width:72px}}
+
+.pick{display:block;width:100%;margin-top:16px;background:#2563eb;color:#fff;border:0;border-radius:999px;padding:14px;font:800 15px inherit;cursor:pointer}
+.pick.sel{background:#ffe45c;color:#12275e}
+
+.mock{display:block}.phone{width:min(360px,100%);box-sizing:border-box;margin:0 auto;background:#fff;border:2px solid #12275e;border-radius:28px;padding:18px 16px 14px;box-shadow:0 6px 0 #eaf0ff}
+.phone .q{font-size:12px;font-weight:800;color:#8a6d00;letter-spacing:.08em}
+.phone .a{font-size:21px;font-weight:900;color:#0b2a7a;line-height:1.35;margin:6px 0 12px}
+.phone .a mark{background:linear-gradient(transparent 58%,#ffe45c 58%)}
+.phone .mini{display:flex;flex-direction:column;gap:8px}
+.phone .mini div{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid #dbe6ff;border-radius:12px;padding:9px 12px;font-weight:800;font-size:14px;color:#12275e}
+.phone .mini b{color:#2563eb;font-family:ui-monospace,monospace}
+.phone .mini small{color:#8a6d00;font-weight:800;white-space:nowrap}
+.phone .more{margin-top:12px;text-align:center;font-size:13px;font-weight:800;color:#2563eb}
+.phone .big1{font-size:30px;font-weight:900;color:#0b2a7a;line-height:1.25;margin:8px 0}
+.phone .sub{font-size:14px;font-weight:700;color:#445;line-height:1.6}
+.phone .dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.phone .dots i{width:8px;height:8px;border-radius:50%;background:#dbe6ff}
+.phone .dots i.on{background:#2563eb}
+.cut{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cut .cell h4{margin:0 0 6px}
+@media(max-width:640px){.cut{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#p01">01 答え1行＋5案カードだけ</a><a href="#p02">02 質問と答えの対応表</a><a href="#p03">03 1画面1答えの縦スクロール</a><a href="#p04">04 推し1案だけ全面</a><a href="#p05">05 チャット返信の形</a><div class="sp"></div><a href="../compass-make-5/">作れそうなもの5案 ↗</a></aside>
+<main><p class="kicker">玉189 ＼ 北区・Compass ／</p>
+<h1>答えを<span class="hl">最初に1枚</span>で出す、出し方5案</h1>
+<p class="lead">指摘は「情報量が多くて、聞かれていることにストレートに答えられていない」。聞かれたのは<b>トーク履歴から作れそうなもの5案</b>なのに、現在地・関係者・進め方の4タブが答えより前に来ていた。ここでは中身ではなく<b>出し方の型だけ</b>を5案比べる。軸は削る勇気。</p>
+<div class="alert"><b>参考の集め方：</b>Inspicadoは本日2026-12-17も503（一時オフライン）で使えず未使用。接続を確認して同じエラーだった。使えたふりはしないので、画面画像の転載も出典リンクもなし。モック内の5案名は作れそうなもの5案ボードの実物で、形の見本として使っている。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<div class="tblwrap"><table><tr><th>案</th><th>開いた瞬間に見えるもの</th><th>削る量</th><th>推し度</th></tr><tr><td>01 答え1行＋5案カードだけ <span class=rec>推し</span></td><td>開いた瞬間、結論と5案の名前だけが見える</td><td>削る量：最大</td><td><b>95</b></td></tr><tr><td>02 質問と答えの対応表 </td><td>聞かれた文をそのまま見出しにして、真下に答え</td><td>削る量：大</td><td><b>90</b></td></tr><tr><td>03 1画面1答えの縦スクロール </td><td>1案＝1画面。スクロールするたび答えが1つ</td><td>削る量：大</td><td><b>87</b></td></tr><tr><td>04 推し1案だけ全面 </td><td>本命1つを最初に、残り4案は小さく下に</td><td>削る量：中</td><td><b>85</b></td></tr><tr><td>05 チャット返信の形 </td><td>ページではなく、短い返信文＋リンク1本</td><td>削る量：最大</td><td><b>82</b></td></tr></table></div>
+<div class="scorebar"><div class="brow"><span>01 答え1行＋5案カードだけ</span><div class="bbar"><i style="width:95%"></i></div><b>95</b></div><div class="brow"><span>02 質問と答えの対応表</span><div class="bbar"><i style="width:90%"></i></div><b>90</b></div><div class="brow"><span>03 1画面1答えの縦スクロール</span><div class="bbar"><i style="width:87%"></i></div><b>87</b></div><div class="brow"><span>04 推し1案だけ全面</span><div class="bbar"><i style="width:85%"></i></div><b>85</b></div><div class="brow"><span>05 チャット返信の形</span><div class="bbar"><i style="width:82%"></i></div><b>82</b></div></div>
+
+<section class="plan" id="p01"><div class="hd"><div class="num">01</div><div><h3>答え1行＋5案カードだけ <span class=rec>推し</span></h3><p class="tag">開いた瞬間、結論と5案の名前だけが見える</p></div></div>
+<p style="margin-top:12px">冒頭は「作れそうなものはこの5つ」の1行と、5案の名前・推し度だけ。現在地・関係者・事実と推測は全部、下の折りたたみか別ページへ回す。</p>
+<div class="mock"><div class="phone"><div class="q">聞かれたこと：トーク履歴から作れそうなもの5案</div><div class="a">答えは<mark>この5つ</mark>やぁん</div><div class="mini"><div><span><b>01</b> 卒業までの引き継ぎノート</span><small>推し93</small></div><div><span><b>02</b> 2/3取材の当日キット</span><small>90</small></div><div><span><b>03</b> 高校生民泊の運営1画面</span><small>87</small></div><div><span><b>04</b> 紹介バトンの台帳</span><small>85</small></div><div><span><b>05</b> 言葉の宝庫バンク</span><small>83</small></div></div><div class="more">理由と材料は下へ ↓</div></div></div>
+<div class="cut"><div class="cell"><h4>削るもの</h4><ul><li>現在地・関係者表・進め方の4タブを冒頭から消す</li><li>事実と推測の長文は各案の中だけに残す</li></ul></div><div class="cell"><h4>残すもの</h4><ul><li>5案の名前と推し度</li><li>各案の理由はタップした先で読める</li></ul></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>聞かれたことに1画面で答え終わる</li><li>読む前に選べる。迷ったら推しから開ける</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>材料の裏付けは後ろに下がるので、根拠を先に見たい人には物足りない</li></ul></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:95%"></i></div><b>95</b><span class="eff">削る量：最大</span></div>
+<button class="pick" onclick="this.classList.toggle('sel');this.textContent=this.classList.contains('sel')?'✓ 01 これにする（選択中）':'01 これにする'">01 これにする</button>
+</section>
+<section class="plan" id="p02"><div class="hd"><div class="num">02</div><div><h3>質問と答えの対応表 </h3><p class="tag">聞かれた文をそのまま見出しにして、真下に答え</p></div></div>
+<p style="margin-top:12px">ページの骨格を「質問→答え」の対応だけにする。背景説明は答えの後ろに小さく添える。</p>
+<div class="mock"><div class="phone"><div class="q">Q. トーク履歴から作れそうなものは？</div><div class="a">A. <mark>5つ</mark>ある。筆頭は引き継ぎノート</div><div class="mini"><div><span><b>01</b> 卒業までの引き継ぎノート</span><small>推し93</small></div><div><span><b>02</b> 2/3取材の当日キット</span><small>90</small></div><div><span><b>03</b> 高校生民泊の運営1画面</span><small>87</small></div></div><div class="more">残り2案と理由 ↓</div></div></div>
+<div class="cut"><div class="cell"><h4>削るもの</h4><ul><li>タブ構成と関係者表を丸ごと落とす</li><li>経緯の説明は答えの脚注に圧縮する</li></ul></div><div class="cell"><h4>残すもの</h4><ul><li>質問文そのもの</li><li>答えの筆頭1案を太く出す</li></ul></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>何に答えているページか一目で分かる</li><li>質問が増えてもQ&Aを足すだけで済む</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>質問が1つだけのときは、表の形が大げさになる</li></ul></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:90%"></i></div><b>90</b><span class="eff">削る量：大</span></div>
+<button class="pick" onclick="this.classList.toggle('sel');this.textContent=this.classList.contains('sel')?'✓ 02 これにする（選択中）':'02 これにする'">02 これにする</button>
+</section>
+<section class="plan" id="p03"><div class="hd"><div class="num">03</div><div><h3>1画面1答えの縦スクロール </h3><p class="tag">1案＝1画面。スクロールするたび答えが1つ</p></div></div>
+<p style="margin-top:12px">各案をスマホ1画面に収め、名前・一言・推し度だけ。詳しい材料は画面の下端のリンク先。</p>
+<div class="mock"><div class="phone"><div class="q">作れそうなもの 1/5</div><div class="big1">卒業までの<br>引き継ぎノート</div><div class="sub">中心生徒の卒業前に、運営の知恵を次の生徒へ残す。推し度93。</div><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="cut"><div class="cell"><h4>削るもの</h4><ul><li>比較表と長文の説明を消す</li><li>1画面に2案以上を詰め込まない</li></ul></div><div class="cell"><h4>残すもの</h4><ul><li>案名・一言・推し度</li><li>今何案目か分かる点の表示</li></ul></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>1案ずつ判断できて、情報に溺れない</li><li>スマホで読む前提に一番合う</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>5案を並べて比べるにはスクロールが要る</li></ul></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:87%"></i></div><b>87</b><span class="eff">削る量：大</span></div>
+<button class="pick" onclick="this.classList.toggle('sel');this.textContent=this.classList.contains('sel')?'✓ 03 これにする（選択中）':'03 これにする'">03 これにする</button>
+</section>
+<section class="plan" id="p04"><div class="hd"><div class="num">04</div><div><h3>推し1案だけ全面 </h3><p class="tag">本命1つを最初に、残り4案は小さく下に</p></div></div>
+<p style="margin-top:12px">推し案を画面いっぱいに置き、残りは名前だけの行で下に並べる。選ぶ手間自体を削る。</p>
+<div class="mock"><div class="phone"><div class="q">まずこれを作るのが推し</div><div class="big1">卒業までの<br>引き継ぎノート</div><div class="sub">期限が決まった一番の山場。次の生徒・取材・北区への材料が同時に揃う。</div><div class="more">他の4案も見る ↓</div></div></div>
+<div class="cut"><div class="cell"><h4>削るもの</h4><ul><li>5案を同じ重さで並べるのをやめる</li><li>比較表は置かない</li></ul></div><div class="cell"><h4>残すもの</h4><ul><li>推しの理由1文</li><li>残り4案への入口</li></ul></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>判断が一番速い。GOか違うかだけ決めればいい</li><li>期限のある案を取りこぼさない</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>推しが外れていたとき、他案が目に入りにくい</li></ul></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:85%"></i></div><b>85</b><span class="eff">削る量：中</span></div>
+<button class="pick" onclick="this.classList.toggle('sel');this.textContent=this.classList.contains('sel')?'✓ 04 これにする（選択中）':'04 これにする'">04 これにする</button>
+</section>
+<section class="plan" id="p05"><div class="hd"><div class="num">05</div><div><h3>チャット返信の形 </h3><p class="tag">ページではなく、短い返信文＋リンク1本</p></div></div>
+<p style="margin-top:12px">出し方自体を変える。答えはチャットの短文で言い切り、詳しい材料はリンク先の1ページに閉じる。</p>
+<div class="mock"><div class="phone"><div class="q">返信文（そのまま）</div><div class="sub" style="font-size:15px;color:#12275e;font-weight:800">作れそうなものは5つ。推しは「卒業までの引き継ぎノート」と「2/3取材の当日キット」。残りは運営1画面・紹介バトン・言葉バンク。材料はこちら ↓</div><div class="more">詳しい材料のページ ↗</div></div></div>
+<div class="cut"><div class="cell"><h4>削るもの</h4><ul><li>ボードという器自体を冒頭から外す</li><li>タブ・表・図は材料ページ側だけに残す</li></ul></div><div class="cell"><h4>残すもの</h4><ul><li>答えの全文を短文で</li><li>材料へのリンク1本</li></ul></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>聞かれた場所で、そのまま答えが完結する</li><li>作る手間も一番小さい</li></ul></div><div class="cell"><h4>気をつける点</h4><ul><li>見比べの楽しさと、後から探す手がかりは弱くなる</li></ul></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:82%"></i></div><b>82</b><span class="eff">削る量：最大</span></div>
+<button class="pick" onclick="this.classList.toggle('sel');this.textContent=this.classList.contains('sel')?'✓ 05 これにする（選択中）':'05 これにする'">05 これにする</button>
+</section>
+<div class="final"><h2>推しは案1、次点は案5</h2><p>案1「答え1行＋5案カードだけ」は、聞かれたことに1画面で答え終わり、材料は下に残せる。もっと削るなら案5「チャット返信の形」で、答えは短文、材料はリンク先だけ。選ばれた型を、作れそうなもの5案の出し直しに使う。</p></div>
+<footer>玉189 北区・Compassネタ出し追加 ・ 2026-12-17 ・ Inspicadoは503で未使用</footer>
+</main></div>
+<nav class="mrail"><div class="rail"><button onclick="document.getElementById('p01').scrollIntoView({behavior:'smooth'})">01<br>答え1行＋5</button><button onclick="document.getElementById('p02').scrollIntoView({behavior:'smooth'})">02<br>質問と答えの</button><button onclick="document.getElementById('p03').scrollIntoView({behavior:'smooth'})">03<br>1画面1答え</button><button onclick="document.getElementById('p04').scrollIntoView({behavior:'smooth'})">04<br>推し1案だけ</button><button onclick="document.getElementById('p05').scrollIntoView({behavior:'smooth'})">05<br>チャット返信</button></div></nav>
+</body></html>
