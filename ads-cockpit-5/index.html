@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>広告方向性コックピット改善5提案</title><meta name="description" content="Meta広告の方向性判断を楽にするコックピット改善5提案">
+<meta property="og:title" content="広告方向性コックピット改善5提案"><meta property="og:description" content="勝ち筋判定・秘書室タブ・国と言語の地図・素材リーグ・予算の蛇口">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/ads-cockpit-5/og-20261217.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/ads-cockpit-5/">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px}.hd .num{flex:0 0 auto}
+.mock{display:block}.dash{background:#fff;border:2px solid #dbe6ff;border-radius:14px;padding:14px}
+.dash h5{font-size:13px;color:#0b2a7a;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#f4f7ff;border-radius:10px;padding:8px 11px;margin:6px 0;font-size:13px;font-weight:800}
+.row small{color:#5b6b93;font-weight:700}.win{background:#ffe45c}
+.pill{display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900;line-height:1.6}
+.pill.y{background:#ffe45c;color:#12275e}.pill.r{background:#b91c1c}
+.mbar{height:10px;background:#e6edff;border-radius:99px;overflow:hidden;margin:4px 0 10px}.mbar i{display:block;height:100%;background:#2563eb}
+.mbar i.y{background:#d9a400}.mbar i.r{background:#b91c1c}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.map div{border-radius:10px;padding:10px 4px;text-align:center;font-size:12px;font-weight:900;background:#e6edff}
+.map .hot{background:#2563eb;color:#fff}.map .mid{background:#ffe45c}.map .cold{background:#f1f5f9;color:#94a3b8}
+.gauge{font:900 34px ui-monospace,monospace;color:#0b2a7a;text-align:center}
+@media(max-width:820px){h1{white-space:normal;font-size:30px}.plan{padding:18px}.mock{padding:12px}}
+</style></head><body><div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#p01">01 勝ち筋1枚判定</a><a href="#p02">02 秘書室タブ組み込み</a><a href="#p03">03 国と言語の地図</a><a href="#p04">04 素材リーグ表</a><a href="#p05">05 予算の蛇口</a><div class="sp"></div></aside>
+<main><p class="kicker">玉188 ＼ 広告方向性コックピット ／</p>
+<h1>広告の<span class="hl">方向性</span>を決める画面、5提案</h1>
+<p class="lead">Meta広告「Akihabara Anime Tour - LP Test」は<b>¥400/日で配信中</b>。解析とABテスト開始は別で進むので、ここでは「どの素材・どの訴求・どの国や言語に寄せるか」を決める画面の形を5つ比べる。組み合わせ可。</p>
+<div class="alert"><b>先に確認したこと：</b>既存の広告方向性コックピットは、workspace・booking-trends-board・秘書室まわりを探しても見つからなかった。なので5案は「新しく作る／秘書室へ組み込む」前提の提案。Inspicadoは本日も503で使えず未使用（使えたふりはしない）。モックの数字は形の見本で、実データではない。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<div class="tblwrap"><table><tr><th>案</th><th>中身</th><th>判断がどう楽になるか</th><th>推し度</th></tr><tr><td>01 勝ち筋1枚判定 <span class=rec>推し</span></td><td>ABテストの勝者を1枚で決める、素材×訴求の判定表</td><td>どの素材・どの訴求に寄せるかが、数字の羅列でなく「勝ち／負け／次の一手」で読める。判断は週1回この1枚だけ。</td><td><b>92</b></td></tr><tr><td>02 秘書室タブ組み込み</td><td>朝開く画面に「広告」タブ、異常なときだけ赤バッジ</td><td>新しい画面を覚えなくてよい。毎朝の確認に混ざるので、広告が暴走・停止してもその日に気づける。</td><td><b>88</b></td></tr><tr><td>03 国と言語の地図</td><td>どの国・言語が安く予約に近いかを色で見る</td><td>配信先を絞る・広げる判断が一目。Valeskaさんリールのスペイン語圏テストとも同じ物差しで比べられる。</td><td><b>86</b></td></tr><tr><td>04 素材リーグ表</td><td>過去投稿と広告素材を同じ順位表に並べる</td><td>次に何を出稿するか、どれを止めるかが順位で決まる。素材の疲労（反応低下）も同じ表で見える。</td><td><b>84</b></td></tr><tr><td>05 予算の蛇口</td><td>¥400/日の蛇口と、止める・増やす条件ライン</td><td>金額の判断を毎回考えなくてよい。条件に触れたら知らせが来て、押すのはユウキだけ。</td><td><b>82</b></td></tr></table></div>
+<div class="scorebar"><div class="brow"><span>01 勝ち筋1枚判定</span><div class="bbar"><i style="width:92%"></i></div><b>92</b></div><div class="brow"><span>02 秘書室タブ組み込み</span><div class="bbar"><i style="width:88%"></i></div><b>88</b></div><div class="brow"><span>03 国と言語の地図</span><div class="bbar"><i style="width:86%"></i></div><b>86</b></div><div class="brow"><span>04 素材リーグ表</span><div class="bbar"><i style="width:84%"></i></div><b>84</b></div><div class="brow"><span>05 予算の蛇口</span><div class="bbar"><i style="width:82%"></i></div><b>82</b></div></div>
+<section class="plan" id="p01"><div class="hd"><div class="num">01</div><div><h3>勝ち筋1枚判定 <span class=rec>推し</span></h3><p class="tag">ABテストの勝者を1枚で決める、素材×訴求の判定表</p></div></div>
+<div class="mock"><div class="dash"><h5>今週の判定 ・ LP Test ¥400/日</h5><div class="row win"><span>A 体験訴求カルーセル</span><span class="pill">勝ち</span></div><div class="mbar"><i style="width:82%"></i></div><div class="row"><span>B 実績訴求レビューカード</span><small>クリック単価 1.4倍</small></div><div class="mbar"><i class="y" style="width:54%"></i></div><div class="row"><span>次の一手</span><b>予算の7割をAへ</b></div></div></div>
+<p><b>方向性判断がどう楽になるか：</b>どの素材・どの訴求に寄せるかが、数字の羅列でなく「勝ち／負け／次の一手」で読める。判断は週1回この1枚だけ。</p>
+<div class="grid"><div class="cell"><h4>いいところ</h4>ABテスト開始直後に一番効く。秘書室タブにも単独ページにも置ける</div><div class="cell"><h4>気をつける点</h4>勝敗の物差し（クリック単価か予約か）を先に決める必要がある</div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:92%"></i></div><b>92</b></div></section><section class="plan" id="p02"><div class="hd"><div class="num">02</div><div><h3>秘書室タブ組み込み</h3><p class="tag">朝開く画面に「広告」タブ、異常なときだけ赤バッジ</p></div></div>
+<div class="mock"><div class="dash"><h5>秘書室 ／ メール室 ／ SEO記事 ／ <span class="pill y">広告</span></h5><div class="row"><span>昨日の使用額</span><b>¥400</b></div><div class="row"><span>表示・クリック</span><small>前日比で表示</small></div><div class="row"><span>止める条件に接近</span><span class="pill r">要確認</span></div></div></div>
+<p><b>方向性判断がどう楽になるか：</b>新しい画面を覚えなくてよい。毎朝の確認に混ざるので、広告が暴走・停止してもその日に気づける。</p>
+<div class="grid"><div class="cell"><h4>いいところ</h4>SEOタブと同じ型で作れる。見る習慣が既にある場所に置く</div><div class="cell"><h4>気をつける点</h4>秘書室の生成側（collect.py）への組み込みが要る</div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:88%"></i></div><b>88</b></div></section><section class="plan" id="p03"><div class="hd"><div class="num">03</div><div><h3>国と言語の地図</h3><p class="tag">どの国・言語が安く予約に近いかを色で見る</p></div></div>
+<div class="mock"><div class="dash"><h5>国別の反応（濃いほど良い）</h5><div class="map"><div class="hot">米国<br>英語</div><div class="mid">英国</div><div class="mid">豪州</div><div class="cold">カナダ</div><div class="hot">スペイン語圏</div><div class="cold">ドイツ</div><div class="mid">フランス</div><div class="cold">その他</div></div><div class="row"><span>寄せる先</span><b>米国＋スペイン語圏</b></div></div></div>
+<p><b>方向性判断がどう楽になるか：</b>配信先を絞る・広げる判断が一目。Valeskaさんリールのスペイン語圏テストとも同じ物差しで比べられる。</p>
+<div class="grid"><div class="cell"><h4>いいところ</h4>¥400/日の小予算ほど、寄せる先を絞る効果が大きい</div><div class="cell"><h4>気をつける点</h4>国別は母数が小さく、数日分を貯めてから読む必要がある</div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:86%"></i></div><b>86</b></div></section><section class="plan" id="p04"><div class="hd"><div class="num">04</div><div><h3>素材リーグ表</h3><p class="tag">過去投稿と広告素材を同じ順位表に並べる</p></div></div>
+<div class="mock"><div class="dash"><h5>素材リーグ（反応順）</h5><div class="row win"><span>1 自前カルーセル</span><small>いいね63・過去25件中1位</small></div><div class="row"><span>2 Valeskaさんリール</span><small>スペイン語圏向き</small></div><div class="row"><span>3 レビューカード</span><small>未出稿</small></div><div class="row"><span>疲れてきた素材</span><span class="pill r">差し替え候補</span></div></div></div>
+<p><b>方向性判断がどう楽になるか：</b>次に何を出稿するか、どれを止めるかが順位で決まる。素材の疲労（反応低下）も同じ表で見える。</p>
+<div class="grid"><div class="cell"><h4>いいところ</h4>「一番価値がある素材か」を出稿前に比べる決まりと地続き</div><div class="cell"><h4>気をつける点</h4>投稿の反応と広告の予約は別物なので、列を分けて読む</div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:84%"></i></div><b>84</b></div></section><section class="plan" id="p05"><div class="hd"><div class="num">05</div><div><h3>予算の蛇口</h3><p class="tag">¥400/日の蛇口と、止める・増やす条件ライン</p></div></div>
+<div class="mock"><div class="dash"><h5>今日の予算</h5><div class="gauge">¥400<span style="font-size:14px"> /日</span></div><div class="mbar"><i style="width:46%"></i></div><div class="row"><span>増やす条件</span><small>予約1件で黒字ライン突破</small></div><div class="row"><span>止める条件</span><small>7日でクリック単価が上限超え</small></div></div></div>
+<p><b>方向性判断がどう楽になるか：</b>金額の判断を毎回考えなくてよい。条件に触れたら知らせが来て、押すのはユウキだけ。</p>
+<div class="grid"><div class="cell"><h4>いいところ</h4>小予算テストの暴走と、止め忘れの両方を防げる</div><div class="cell"><h4>気をつける点</h4>条件ラインの数字は最初の解析結果が出てから決める</div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:82%"></i></div><b>82</b></div></section>
+<div class="final"><h2>推しは案1「勝ち筋1枚判定」</h2><p>ABテストが始まる今、一番要るのは勝敗と次の一手が1枚で読めること。置き場所は案2の秘書室タブと組み合わせるのが本命。選んだら実装へ進む。</p></div>
+<footer>玉188 ・ 2026-12-17 ・ Inspicado未使用（503）</footer></main></div>
+<div class="mrail"><div class="rail"><button onclick="document.getElementById('p01').scrollIntoView({behavior:'smooth'})">01<br>勝ち筋1枚判定</button><button onclick="document.getElementById('p02').scrollIntoView({behavior:'smooth'})">02<br>秘書室タブ組み込み</button><button onclick="document.getElementById('p03').scrollIntoView({behavior:'smooth'})">03<br>国と言語の地図</button><button onclick="document.getElementById('p04').scrollIntoView({behavior:'smooth'})">04<br>素材リーグ表</button><button onclick="document.getElementById('p05').scrollIntoView({behavior:'smooth'})">05<br>予算の蛇口</button></div></div></body></html>
