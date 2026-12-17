@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>そうたさん復習ノート 言語案内5案</title>
+<meta name="description" content="そうたさんの英会話復習ノートを日本語デフォルトにして、開いた瞬間に言語切り替えが分かる案内の見せ方5案。">
+<meta property="og:title" content="そうたさん復習ノート 言語案内5案">
+<meta property="og:description" content="ボタン吹き出し、下トースト、冒頭バナー、スポットライト、切り替えデモの5案。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/sota-note-lang-hint-5/og-20261218.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/sota-note-lang-hint-5/">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px}
+.hd .num{flex:0 0 auto}
+.hd h3{margin:0}
+.mock{align-items:flex-start}
+.ph{width:230px;flex:none;background:#12275e;border-radius:26px;padding:9px;margin:0 auto}
+.scr{position:relative;background:#fffdf7;border-radius:19px;overflow:hidden;min-height:380px;color:#26324d;font-size:12px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:11px 12px 9px;border-bottom:1.5px solid #f0e6c8;background:#fff}
+.topbar .ttl{font-weight:900;color:#0b2a7a;font-size:12.5px}
+.lang{display:flex;border:2px solid #2563eb;border-radius:999px;overflow:hidden;font-weight:900;font-size:12px}
+.lang span{padding:3px 11px;color:#2563eb;background:#fff}
+.lang span.on{background:#2563eb;color:#fff}
+.lang.pulse{box-shadow:0 0 0 4px #ffe45c}
+.body{padding:13px 14px;line-height:1.75}
+.body h5{font-size:14.5px;color:#0b2a7a;line-height:1.45;margin-bottom:7px}
+.body p{margin-bottom:9px}
+.body .mk{background:linear-gradient(transparent 58%,#ffe45c 58%);font-weight:800}
+.body .dim{color:#9aa5bd}
+.bubble{position:absolute;top:52px;right:10px;width:168px;background:#12275e;color:#fff;border-radius:13px;padding:10px 12px;font-weight:800;font-size:12px;line-height:1.55;box-shadow:0 8px 20px rgba(18,39,94,.3);z-index:3}
+.bubble:before{content:"";position:absolute;top:-7px;right:34px;border:7px solid transparent;border-bottom-color:#12275e;border-top:0}
+.bubble small{display:block;color:#ffe45c;font-weight:800;margin-top:3px}
+.toast{position:absolute;left:10px;right:10px;bottom:12px;background:#12275e;color:#fff;border-radius:14px;padding:11px 13px;font-weight:800;font-size:12px;line-height:1.55;box-shadow:0 10px 24px rgba(18,39,94,.35);z-index:3;display:flex;gap:10px;align-items:center}
+.toast button{flex:none;border:0;background:#ffe45c;color:#12275e;font:900 12px inherit;border-radius:999px;padding:7px 13px}
+.banner{margin:12px 12px 0;background:#fff3b8;border:2px solid #f2d24b;border-radius:14px;padding:11px 13px;font-weight:800;font-size:12.5px;line-height:1.6;color:#5c4a00;position:relative}
+.banner .x{position:absolute;top:5px;right:10px;color:#8a6d00;font-weight:900}
+.banner .go{display:inline-block;margin-top:7px;background:#2563eb;color:#fff;border-radius:999px;padding:6px 14px;font-size:12px}
+.spot{position:absolute;inset:0;background:rgba(11,20,50,.62);z-index:2}
+.spot .hole{position:absolute;top:7px;right:8px;width:104px;height:38px;border-radius:999px;box-shadow:0 0 0 999px rgba(11,20,50,.62);border:3px solid #ffe45c}
+.spot .msg{position:absolute;top:64px;right:12px;width:180px;color:#fff;font-weight:900;font-size:14px;line-height:1.6;text-align:right}
+.spot .msg small{display:block;color:#ffe45c;font-size:12px;margin-top:5px}
+.demo .swap{position:relative}
+.demo .en{color:#8a6d00;font-weight:800}
+.demo .arrow{display:flex;align-items:center;gap:7px;margin:10px 0;font-weight:900;color:#2563eb;font-size:12px}
+.demo .arrow:before,.demo .arrow:after{content:"";flex:1;border-top:2.5px dashed #b9cdf7}
+@media(max-width:820px){.mock{flex-direction:column}.flow{min-width:0;width:100%}}
+</style></head><body>
+<div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#plan1">1 ボタン吹き出し</a><a href="#plan2">2 下トースト</a><a href="#plan3">3 冒頭バナー</a><a href="#plan4">4 スポットライト</a><a href="#plan5">5 切り替えデモ</a><div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/notes/4su72naasfWL7wYh/">今のノート ↗</a></aside>
+<main>
+<div class="kicker">SOTA NOTE ＼ 言語表示 ／</div>
+<h1>開いた瞬間に<span class="hl">切り替えられる</span>と分かる案内</h1>
+<p class="lead">そうたさんの復習ノートは<b>日本語デフォルト</b>に変えて、右上の「あ｜EN」ボタンで英語に切り替える形にするやぁん。そのうえで、<b>最初に開いたときだけ</b>「言語を切り替えられます」と分かる案内の見せ方を5案比べるやぁん。どの案も2回目からは出ない前提やぁん。</p>
+<div class="alert"><b>決めるのは案内の見せ方だけ</b>やぁん。日本語デフォルト化そのものは決定済みで、選ばれた案と一緒に本番へ入れるやぁん。他の生徒（日本語レッスン）のノート表示は変えないやぁん。</div>
+
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">同じ物差しで比べた表やぁん。数字は100点満点の目安やぁん。</p>
+<div class="tblwrap"><table><tr><th>案</th><th>狙い</th><th>気づきやすさ</th><th>邪魔にならなさ</th><th>作りやすさ</th><th>総合</th></tr>
+<tr><td>1 ボタン吹き出し<span class="rec">推し</span></td><td>右上ボタンから小さく出て、数秒で消える</td><td>85</td><td>95</td><td>95</td><td><b>92</b></td></tr>
+<tr><td>2 下トースト</td><td>画面下の帯で知らせて「わかった」で閉じる</td><td>95</td><td>75</td><td>90</td><td><b>84</b></td></tr>
+<tr><td>3 冒頭バナー</td><td>本文の上に黄色カード、その場で英語にも飛べる</td><td>90</td><td>65</td><td>85</td><td><b>80</b></td></tr>
+<tr><td>4 スポットライト</td><td>画面を暗くしてボタンだけ光らせる</td><td>100</td><td>45</td><td>70</td><td><b>76</b></td></tr>
+<tr><td>5 切り替えデモ</td><td>開いた瞬間に英語→日本語へパラッと切り替わる</td><td>70</td><td>85</td><td>60</td><td><b>72</b></td></tr>
+</table></div>
+<div class="scorebar"><div class="brow"><span>1 ボタン吹き出し</span><span class="bbar"><i style="width:92%"></i></span><em>92</em></div>
+<div class="brow"><span>2 下トースト</span><span class="bbar"><i style="width:84%"></i></span><em>84</em></div>
+<div class="brow"><span>3 冒頭バナー</span><span class="bbar"><i style="width:80%"></i></span><em>80</em></div>
+<div class="brow"><span>4 スポットライト</span><span class="bbar"><i style="width:76%"></i></span><em>76</em></div>
+<div class="brow"><span>5 切り替えデモ</span><span class="bbar"><i style="width:72%"></i></span><em>72</em></div>
+</div>
+
+<h2><span class="bk">＼</span> 案を1つずつ見る <span class="bk">／</span></h2>
+<p class="sub">モックは実際のノート画面を日本語デフォルトにした見た目やぁん。</p>
+
+<section class="plan" id="plan1">
+ <div class="hd"><div class="num">01</div><div><h3>ボタン吹き出し<span class="rec">推し</span></h3><div class="tag">右上ボタンから小さく出て、数秒で消える</div></div></div>
+ <div class="mock"><div class="ph"><div class="scr "><div class="topbar"><span class="ttl">復習ノート</span><span class="lang pulse"><span class="on">あ</span><span>EN</span></span></div><div class="bubble">ここをタップすると英語に切り替えられます<small>初回だけ表示・数秒で消える</small></div><div class="body"><h5>12月16日 英会話レッスン</h5>
+<p>今日は<span class="mk">ディズニーランド</span>の話から始まった。テーマパークに行くと、つい乗り物より食べ物の話で盛り上がる。</p>
+<p>今シーズン初の<span class="mk">スノーボード</span>はイエティへ。横手山の圧雪していないコースの話も出た。</p>
+<p class="dim">水中ドローンでアマダイを見分ける課題研究は、写真2,000枚の仕分けが大変だった…</p></div></div></div><div class="flow"><div><i>1</i><span>開いた瞬間、右上の「あ｜EN」ボタンが黄リングで一度光る</span></div><div><i>2</i><span>ボタンの真下に吹き出しが出て、矢印がボタンを指す</span></div><div><i>3</i><span>3〜4秒でふわっと消える。次回からは出ない</span></div></div></div>
+ <div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>案内の場所と切り替えボタンが一致するので迷わない</li><li>本文を隠さず、読む邪魔をしない</li><li>作りが一番シンプルで壊れにくい</li></ul></div>
+ <div class="cell"><h4>気をつける点</h4><ul><li>数秒で消えるので、見逃すと気づけない</li><li>吹き出しが本文の右上を少しだけ覆う</li></ul></div></div>
+ <div class="meter"><span style="width:118px">気づきやすさ</span><span class="bar"><i style="width:85%"></i></span><span>85</span></div><div class="meter"><span style="width:118px">邪魔にならなさ</span><span class="bar"><i style="width:95%"></i></span><span>95</span></div><div class="meter"><span style="width:118px">作りやすさ</span><span class="bar"><i style="width:95%"></i></span><span>95</span></div>
+ <button class="pick" onclick="pick(this,1)">1 これにする</button>
+</section>
+<section class="plan" id="plan2">
+ <div class="hd"><div class="num">02</div><div><h3>下トースト</h3><div class="tag">画面下の帯で知らせて「わかった」で閉じる</div></div></div>
+ <div class="mock"><div class="ph"><div class="scr "><div class="topbar"><span class="ttl">復習ノート</span><span class="lang"><span class="on">あ</span><span>EN</span></span></div><div class="body"><h5>12月16日 英会話レッスン</h5>
+<p>今日は<span class="mk">ディズニーランド</span>の話から始まった。テーマパークに行くと、つい乗り物より食べ物の話で盛り上がる。</p>
+<p>今シーズン初の<span class="mk">スノーボード</span>はイエティへ。横手山の圧雪していないコースの話も出た。</p>
+<p class="dim">水中ドローンでアマダイを見分ける課題研究は、写真2,000枚の仕分けが大変だった…</p></div><div class="toast"><span>日本語で表示中です。右上の EN で英語に切り替えられます</span><button>わかった</button></div></div></div><div class="flow"><div><i>1</i><span>開くと画面下から濃紺の帯がすっと上がる</span></div><div><i>2</i><span>「わかった」を押すまで消えないので確実に目に入る</span></div><div><i>3</i><span>押したら次回からは出ない</span></div></div></div>
+ <div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>自分で閉じるまで残るので見逃しがない</li><li>本文の上部を覆わない</li></ul></div>
+ <div class="cell"><h4>気をつける点</h4><ul><li>案内文とボタンが離れていて、視線が上下に往復する</li><li>下の帯が本文の最後の行を隠すことがある</li></ul></div></div>
+ <div class="meter"><span style="width:118px">気づきやすさ</span><span class="bar"><i style="width:95%"></i></span><span>95</span></div><div class="meter"><span style="width:118px">邪魔にならなさ</span><span class="bar"><i style="width:75%"></i></span><span>75</span></div><div class="meter"><span style="width:118px">作りやすさ</span><span class="bar"><i style="width:90%"></i></span><span>90</span></div>
+ <button class="pick" onclick="pick(this,2)">2 これにする</button>
+</section>
+<section class="plan" id="plan3">
+ <div class="hd"><div class="num">03</div><div><h3>冒頭バナー</h3><div class="tag">本文の上に黄色カード、その場で英語にも飛べる</div></div></div>
+ <div class="mock"><div class="ph"><div class="scr "><div class="topbar"><span class="ttl">復習ノート</span><span class="lang"><span class="on">あ</span><span>EN</span></span></div><div class="banner"><span class="x">×</span>このノートは日本語と英語を切り替えられます。<br><span class="go">英語で読む →</span></div><div class="body"><h5>12月16日 英会話レッスン</h5>
+<p>今日は<span class="mk">ディズニーランド</span>の話から始まった。テーマパークに行くと、つい乗り物より食べ物の話で盛り上がる。</p>
+<p>今シーズン初の<span class="mk">スノーボード</span>はイエティへ。横手山の圧雪していないコースの話も出た。</p>
+<p class="dim">水中ドローンでアマダイを見分ける課題研究は、写真2,000枚の仕分けが大変だった…</p></div></div></div><div class="flow"><div><i>1</i><span>タイトルの上に黄色い案内カードが入る</span></div><div><i>2</i><span>「英語で読む」を押すとその場で英語表示に切り替わる</span></div><div><i>3</i><span>×で閉じたら次回からは出ない</span></div></div></div>
+ <div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>案内そのものが切り替えボタンになっていて分かりやすい</li><li>消えるタイミングを本人が決められる</li></ul></div>
+ <div class="cell"><h4>気をつける点</h4><ul><li>本文が下にずれるので、毎回の見た目と位置が変わる</li><li>カード分だけ最初の画面の情報量が減る</li></ul></div></div>
+ <div class="meter"><span style="width:118px">気づきやすさ</span><span class="bar"><i style="width:90%"></i></span><span>90</span></div><div class="meter"><span style="width:118px">邪魔にならなさ</span><span class="bar"><i style="width:65%"></i></span><span>65</span></div><div class="meter"><span style="width:118px">作りやすさ</span><span class="bar"><i style="width:85%"></i></span><span>85</span></div>
+ <button class="pick" onclick="pick(this,3)">3 これにする</button>
+</section>
+<section class="plan" id="plan4">
+ <div class="hd"><div class="num">04</div><div><h3>スポットライト</h3><div class="tag">画面を暗くしてボタンだけ光らせる</div></div></div>
+ <div class="mock"><div class="ph"><div class="scr "><div class="topbar"><span class="ttl">復習ノート</span><span class="lang"><span class="on">あ</span><span>EN</span></span></div><div class="body"><h5>12月16日 英会話レッスン</h5>
+<p>今日は<span class="mk">ディズニーランド</span>の話から始まった。テーマパークに行くと、つい乗り物より食べ物の話で盛り上がる。</p>
+<p>今シーズン初の<span class="mk">スノーボード</span>はイエティへ。横手山の圧雪していないコースの話も出た。</p>
+<p class="dim">水中ドローンでアマダイを見分ける課題研究は、写真2,000枚の仕分けが大変だった…</p></div><div class="spot"><div class="hole"></div><div class="msg">ここで日本語／英語を切り替えられます<small>タップで閉じる</small></div></div></div></div><div class="flow"><div><i>1</i><span>開いた瞬間、画面全体が暗くなり右上ボタンだけ明るい</span></div><div><i>2</i><span>横の文字で切り替えできることを伝える</span></div><div><i>3</i><span>どこかをタップすると通常表示に戻る</span></div></div></div>
+ <div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>絶対に見逃さない。誤解の余地が一番小さい</li><li>ボタンの場所そのものを覚えてもらえる</li></ul></div>
+ <div class="cell"><h4>気をつける点</h4><ul><li>毎回ではないとはいえ、初回の印象が重い</li><li>暗転に驚く・不具合と勘違いする可能性がある</li></ul></div></div>
+ <div class="meter"><span style="width:118px">気づきやすさ</span><span class="bar"><i style="width:100%"></i></span><span>100</span></div><div class="meter"><span style="width:118px">邪魔にならなさ</span><span class="bar"><i style="width:45%"></i></span><span>45</span></div><div class="meter"><span style="width:118px">作りやすさ</span><span class="bar"><i style="width:70%"></i></span><span>70</span></div>
+ <button class="pick" onclick="pick(this,4)">4 これにする</button>
+</section>
+<section class="plan" id="plan5">
+ <div class="hd"><div class="num">05</div><div><h3>切り替えデモ</h3><div class="tag">開いた瞬間に英語→日本語へパラッと切り替わる</div></div></div>
+ <div class="mock"><div class="ph"><div class="scr "><div class="topbar"><span class="ttl">復習ノート</span><span class="lang pulse"><span class="on">あ</span><span>EN</span></span></div><div class="body demo"><h5>12月16日 英会話レッスン</h5>
+<p class="en">We started by talking about Disneyland…</p>
+<div class="arrow">自動で切り替わる</div>
+<p>今日は<span class="mk">ディズニーランド</span>の話から始まった。テーマパークに行くと、つい乗り物より食べ物の話で盛り上がる。</p>
+<p class="dim">右上の EN を押せば英語に戻せます</p></div></div></div><div class="flow"><div><i>1</i><span>開いた直後、本文が一瞬だけ英語で出る</span></div><div><i>2</i><span>0.8秒後に日本語へ切り替わり、ボタンが光る</span></div><div><i>3</i><span>言葉の説明なしで「切り替えられる」が伝わる</span></div></div></div>
+ <div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>実際に切り替わる様子を見せるので一番直感的</li><li>案内文が残らず、画面がすっきりする</li></ul></div>
+ <div class="cell"><h4>気をつける点</h4><ul><li>チラつきが読み込み不具合に見えることがある</li><li>見逃すと何が起きたか分からない</li></ul></div></div>
+ <div class="meter"><span style="width:118px">気づきやすさ</span><span class="bar"><i style="width:70%"></i></span><span>70</span></div><div class="meter"><span style="width:118px">邪魔にならなさ</span><span class="bar"><i style="width:85%"></i></span><span>85</span></div><div class="meter"><span style="width:118px">作りやすさ</span><span class="bar"><i style="width:60%"></i></span><span>60</span></div>
+ <button class="pick" onclick="pick(this,5)">5 これにする</button>
+</section>
+
+<div class="final"><h2>推しは案1「ボタン吹き出し」やぁん</h2>
+<p>案内の場所が切り替えボタンそのものと一致するので、そうたさんが迷う余地が一番小さいやぁん。本文もほぼ隠れず、初回だけ数秒出て消えるので重くないやぁん。見逃しが心配なら、案2「下トースト」の「押すまで消えない」確実さも強いやぁん。番号で選んでくれたら、日本語デフォルト化と一緒に本番へ入れるやぁん。</p></div>
+<footer>そうたさん復習ノート言語表示の見せ方5案 ／ 2026-12-18</footer>
+</main></div>
+<div class="mrail"><div class="rail"><button onclick="jump(1)"><img src="og-20261218.jpg" alt="">1 ボタン吹き出し</button><button onclick="jump(2)"><img src="og-20261218.jpg" alt="">2 下トースト</button><button onclick="jump(3)"><img src="og-20261218.jpg" alt="">3 冒頭バナー</button><button onclick="jump(4)"><img src="og-20261218.jpg" alt="">4 スポットライト</button><button onclick="jump(5)"><img src="og-20261218.jpg" alt="">5 切り替えデモ</button></div></div>
+<script>
+function pick(b,n){document.querySelectorAll('.pick').forEach(x=>x.classList.remove('done'));b.classList.add('done');b.textContent=n+' これにする（選択中）';}
+function jump(n){document.getElementById('plan'+n).scrollIntoView({behavior:'smooth',block:'start'});}
+</script></body></html>
