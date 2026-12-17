@@ -99,12 +99,29 @@ footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
 .map .hot{background:#2563eb;color:#fff}.map .mid{background:#ffe45c}.map .cold{background:#f1f5f9;color:#94a3b8}
 .gauge{font:900 34px ui-monospace,monospace;color:#0b2a7a;text-align:center}
 @media(max-width:820px){h1{white-space:normal;font-size:30px}.plan{padding:18px}.mock{padding:12px}}
+.stats{background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:18px;margin:22px 0}
+.stats h3{margin:0 0 4px;color:#0b2a7a}.stats .when{font-size:12px;color:#5b6b93;font-weight:700;margin-bottom:12px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.sgrid div{background:#f4f7ff;border-radius:12px;padding:10px 6px;text-align:center}
+.sgrid b{display:block;font-size:22px;color:#0b2a7a}.sgrid span{font-size:11px;font-weight:800;color:#5b6b93}
+.sgrid .hot{background:#ffe45c}.stats p{font-size:14.5px;margin:10px 0}
+.stats mark{background:linear-gradient(transparent 55%,#ffe45c 55%);font-weight:900;padding:0 2px}
+@media(max-width:640px){.sgrid{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><div class="wrap">
-<aside><a href="#compare">まず比べる</a><a href="#p01">01 勝ち筋1枚判定</a><a href="#p02">02 秘書室タブ組み込み</a><a href="#p03">03 国と言語の地図</a><a href="#p04">04 素材リーグ表</a><a href="#p05">05 予算の蛇口</a><div class="sp"></div></aside>
+<aside><a href="#now">今の数字</a><a href="#compare">まず比べる</a><a href="#p01">01 勝ち筋1枚判定</a><a href="#p02">02 秘書室タブ組み込み</a><a href="#p03">03 国と言語の地図</a><a href="#p04">04 素材リーグ表</a><a href="#p05">05 予算の蛇口</a><div class="sp"></div></aside>
 <main><p class="kicker">玉188 ＼ 広告方向性コックピット ／</p>
 <h1>広告の<span class="hl">方向性</span>を決める画面、5提案</h1>
 <p class="lead">Meta広告「Akihabara Anime Tour - LP Test」は<b>¥400/日で配信中</b>。解析とABテスト開始は別で進むので、ここでは「どの素材・どの訴求・どの国や言語に寄せるか」を決める画面の形を5つ比べる。組み合わせ可。</p>
 <div class="alert"><b>先に確認したこと：</b>既存の広告方向性コックピットは、workspace・booking-trends-board・秘書室まわりを探しても見つからなかった。なので5案は「新しく作る／秘書室へ組み込む」前提の提案。Inspicadoは本日も503で使えず未使用（使えたふりはしない）。モックの数字は形の見本で、実データではない。</div>
+<section class="stats" id="now"><h3>今の数字（実データ）</h3><div class="when">2026-12-17 10:52 実物確認 ・ キャンペーン「Akihabara Anime Tour - LP Test」¥400/日で配信中 ・ 過去30日</div>
+<div class="sgrid">
+<div><b>196</b><span>表示</span></div><div><b>194</b><span>リーチ</span></div><div><b>13</b><span>クリック</span></div><div><b>9</b><span>リンククリック</span></div>
+<div><b>9</b><span>LP閲覧</span></div><div><b>¥84</b><span>使用額</span></div><div class="hot"><b>6.63%</b><span>CTR</span></div><div class="hot"><b>¥9</b><span>LP閲覧単価</span></div>
+</div>
+<p>クリック単価は<mark>¥6</mark>。広告セットは日本国内・18〜65歳・興味「アニメ映画」・Advantage+、最適化はLP閲覧。素材は広告1本のみ。</p>
+<p><b>読み：</b>数字は悪くないが、<mark>母数が小さすぎて判断材料にならない</mark>。予算に対して配信量が足りていない。日本国内だけだと、<mark>来日前の旅行計画層に届かない</mark>可能性がある。</p>
+<p><b>ABテスト案：</b>A＝現行（日本国内）、B＝<mark>海外英語圏（米・英・豪・加）</mark>。同じ素材・同じ¥400/日のキャンペーン予算内で14日、判定は<mark>LP閲覧単価</mark>。複製の承認待ちで、予算増額はなし。Valeskaさんリールはコード未着のため素材に含めていない。</p>
+</section>
 <h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
 <div class="tblwrap"><table><tr><th>案</th><th>中身</th><th>判断がどう楽になるか</th><th>推し度</th></tr><tr><td>01 勝ち筋1枚判定 <span class=rec>推し</span></td><td>ABテストの勝者を1枚で決める、素材×訴求の判定表</td><td>どの素材・どの訴求に寄せるかが、数字の羅列でなく「勝ち／負け／次の一手」で読める。判断は週1回この1枚だけ。</td><td><b>92</b></td></tr><tr><td>02 秘書室タブ組み込み</td><td>朝開く画面に「広告」タブ、異常なときだけ赤バッジ</td><td>新しい画面を覚えなくてよい。毎朝の確認に混ざるので、広告が暴走・停止してもその日に気づける。</td><td><b>88</b></td></tr><tr><td>03 国と言語の地図</td><td>どの国・言語が安く予約に近いかを色で見る</td><td>配信先を絞る・広げる判断が一目。Valeskaさんリールのスペイン語圏テストとも同じ物差しで比べられる。</td><td><b>86</b></td></tr><tr><td>04 素材リーグ表</td><td>過去投稿と広告素材を同じ順位表に並べる</td><td>次に何を出稿するか、どれを止めるかが順位で決まる。素材の疲労（反応低下）も同じ表で見える。</td><td><b>84</b></td></tr><tr><td>05 予算の蛇口</td><td>¥400/日の蛇口と、止める・増やす条件ライン</td><td>金額の判断を毎回考えなくてよい。条件に触れたら知らせが来て、押すのはユウキだけ。</td><td><b>82</b></td></tr></table></div>
 <div class="scorebar"><div class="brow"><span>01 勝ち筋1枚判定</span><div class="bbar"><i style="width:92%"></i></div><b>92</b></div><div class="brow"><span>02 秘書室タブ組み込み</span><div class="bbar"><i style="width:88%"></i></div><b>88</b></div><div class="brow"><span>03 国と言語の地図</span><div class="bbar"><i style="width:86%"></i></div><b>86</b></div><div class="brow"><span>04 素材リーグ表</span><div class="bbar"><i style="width:84%"></i></div><b>84</b></div><div class="brow"><span>05 予算の蛇口</span><div class="bbar"><i style="width:82%"></i></div><b>82</b></div></div>
