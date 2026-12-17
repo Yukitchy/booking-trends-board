@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compass取材 キューシート型ページ デザイン5案</title><meta name="description" content="玉189。案1卒業前の3人の物語の資料を、当日そのまま見ながら使えるキューシート型ページにするデザイン5案">
+<meta property="og:title" content="Compass取材 キューシート型ページ デザイン5案"><meta property="og:description" content="時間軸1本レール／カード積み／左右2列／チェックリスト／台本テーブル">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/compass-cuesheet-5/og-20261217.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/compass-cuesheet-5/">
+<meta name="robots" content="noindex"><style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+
+
+
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ 
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px}.hd .num{flex:0 0 auto}
+.mock{display:block}.dash{background:#fff;border:2px solid #dbe6ff;border-radius:14px;padding:14px}
+.dash h5{font-size:13px;color:#0b2a7a;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#f4f7ff;border-radius:10px;padding:8px 11px;margin:6px 0;font-size:13px;font-weight:800}
+.row small{color:#5b6b93;font-weight:700}.win{background:#ffe45c}
+.pill{display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900;line-height:1.6}
+.pill.y{background:#ffe45c;color:#12275e}.pill.r{background:#b91c1c}
+.mbar{height:10px;background:#e6edff;border-radius:99px;overflow:hidden;margin:4px 0 10px}.mbar i{display:block;height:100%;background:#2563eb}
+.mbar i.y{background:#d9a400}.mbar i.r{background:#b91c1c}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.map div{border-radius:10px;padding:10px 4px;text-align:center;font-size:12px;font-weight:900;background:#e6edff}
+.map .hot{background:#2563eb;color:#fff}.map .mid{background:#ffe45c}.map .cold{background:#f1f5f9;color:#94a3b8}
+.gauge{font:900 34px ui-monospace,monospace;color:#0b2a7a;text-align:center}
+@media(max-width:820px){h1{white-space:normal;font-size:30px}.plan{padding:18px}.mock{padding:12px}}
+.stats{background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:18px;margin:22px 0}
+.stats h3{margin:0 0 4px;color:#0b2a7a}.stats .when{font-size:12px;color:#5b6b93;font-weight:700;margin-bottom:12px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.sgrid div{background:#f4f7ff;border-radius:12px;padding:10px 6px;text-align:center}
+.sgrid b{display:block;font-size:22px;color:#0b2a7a}.sgrid span{font-size:11px;font-weight:800;color:#5b6b93}
+.sgrid .hot{background:#ffe45c}.stats p{font-size:14.5px;margin:10px 0}
+.stats mark{background:linear-gradient(transparent 55%,#ffe45c 55%);font-weight:900;padding:0 2px}
+@media(max-width:640px){.sgrid{grid-template-columns:repeat(2,1fr)}}
+
+.plan,h2,.stats{scroll-margin-top:16px}
+.stats{display:block}
+@media(max-width:820px){h1{font-size:22px;white-space:nowrap;letter-spacing:-.02em}}
+.scorebar .brow b{font-weight:900;color:#2563eb;width:24px;text-align:right;flex:none}
+.eff{display:inline-block;background:#eaf0ff;color:#0b2a7a;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.meter .eff{margin-left:2px}
+@media(max-width:820px){.mrail button{width:72px}}
+
+.pick{display:block;width:100%;margin-top:16px;background:#2563eb;color:#fff;border:0;border-radius:999px;padding:14px;font:800 15px inherit;cursor:pointer}
+.pick.sel{background:#ffe45c;color:#12275e}
+</style></head><body><div class="wrap">
+<style>
+.meter .bar{flex:1 1 90px;min-width:70px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}.meter .bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8)}
+mark{background:linear-gradient(transparent 55%,#ffe45c 55%);padding:0 .1em}
+.big{font-size:18px;font-weight:800;color:#0b2a7a}
+.phonewrap{display:flex;justify-content:center;padding:6px 0 2px}
+.ph{width:min(350px,100%);background:#12275e;border-radius:34px;padding:11px;box-shadow:0 10px 24px rgba(18,39,94,.25)}
+.scr{background:#fffdf4;border-radius:25px;overflow:hidden;min-height:500px;display:flex;flex-direction:column;color:#12275e}
+.scr .topbar{background:#0b2a7a;color:#fff;padding:12px 16px 10px}
+.scr .topbar b{font-size:15px;display:block;line-height:1.35}
+.scr .topbar span{font-size:11px;color:#ffe45c;font-weight:800}
+.scr .body{padding:14px 14px 16px;flex:1}
+.scr .foot{padding:10px 14px 14px;font-size:11px;color:#5b6b93;border-top:1.5px dashed #dbe6ff;font-weight:700}
+/* 案1 時間軸レール */
+.rail{position:relative;margin-left:52px;border-left:3px solid #dbe6ff;padding-left:16px}
+.rail .seg{position:relative;padding:0 0 16px}
+.rail .seg:last-child{padding-bottom:2px}
+.rail .t{position:absolute;left:-78px;top:1px;width:44px;text-align:right;font:900 12.5px ui-monospace,monospace;color:#2563eb}
+.rail .dot{position:absolute;left:-24.5px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;border:3.5px solid #2563eb}
+.rail .seg.now .dot{background:#ffe45c;border-color:#d9a400}
+.rail h6{font-size:14.5px;font-weight:900;color:#0b2a7a;line-height:1.4}
+.rail p{font-size:12px;color:#5b6b93;line-height:1.5}
+.rail .cue{display:inline-block;background:#ffe45c;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:900;margin-top:3px}
+/* 案2 カード積み */
+.stack .card{background:#fff;border:2px solid #dbe6ff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 5px 0 #eaf0ff}
+.stack .card.now{border-color:#2563eb;background:#f4f7ff}
+.stack .meta{display:flex;justify-content:space-between;font-size:11px;font-weight:900;color:#b8860b}
+.stack h6{font-size:19px;font-weight:900;color:#0b2a7a;line-height:1.35;margin:6px 0}
+.stack p{font-size:13px;line-height:1.6}
+.stack .next{opacity:.55}
+.stack .nav{display:flex;gap:8px;margin-top:4px}
+.stack .nav span{flex:1;text-align:center;border-radius:999px;padding:10px;font-weight:900;font-size:13px;background:#eaf0ff;color:#0b2a7a}
+.stack .nav span.on{background:#2563eb;color:#fff}
+/* 案3 左右2列 */
+.duo .head{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;font-weight:900;text-align:center;margin-bottom:8px}
+.duo .head span{border-radius:999px;padding:5px}
+.duo .head .l{background:#2563eb;color:#fff}.duo .head .r{background:#ffe45c}
+.duo .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.duo .pair div{border-radius:13px;padding:10px 11px;font-size:12.5px;line-height:1.55}
+.duo .q{background:#f4f7ff;border:1.5px solid #dbe6ff;font-weight:800;color:#0b2a7a}
+.duo .a{background:#fff8d6;border:1.5px solid #f0e3a8}
+.duo .tm{grid-column:1/-1;font:900 11.5px ui-monospace,monospace;color:#b8860b;padding:2px 2px 0}
+/* 案4 チェックリスト */
+.chk .prog{height:12px;background:#e6edff;border-radius:99px;overflow:hidden;margin-bottom:4px}
+.chk .prog i{display:block;height:100%;width:42%;background:linear-gradient(90deg,#2563eb,#38bdf8)}
+.chk .plabel{font-size:11px;font-weight:900;color:#5b6b93;margin-bottom:12px}
+.chk .item{display:flex;gap:11px;align-items:flex-start;background:#fff;border:2px solid #dbe6ff;border-radius:15px;padding:12px;margin-bottom:9px}
+.chk .box{flex:none;width:26px;height:26px;border-radius:8px;border:2.5px solid #2563eb;display:grid;place-items:center;font-weight:900;color:#fff;font-size:15px}
+.chk .done .box{background:#2563eb}
+.chk .done h6{color:#94a3b8;text-decoration:line-through}
+.chk .now{border-color:#d9a400;background:#fff8d6}
+.chk h6{font-size:14.5px;font-weight:900;color:#0b2a7a;line-height:1.4}
+.chk p{font-size:11.5px;color:#5b6b93}
+.chk .budget{margin-left:auto;flex:none;background:#eaf0ff;border-radius:999px;padding:2px 9px;font:900 11px ui-monospace,monospace;color:#2563eb}
+/* 案5 台本テーブル */
+.script{font-size:12px}
+.script .r{display:grid;grid-template-columns:44px 52px 1fr;gap:8px;padding:9px 0;border-bottom:1.5px solid #e6edff;align-items:start}
+.script .r.hd2{font-weight:900;color:#fff;background:#2563eb;border-radius:10px;padding:7px 8px;border:0}
+.script .tm{font:900 11.5px ui-monospace,monospace;color:#2563eb}
+.script .who{font-weight:900;color:#b8860b;font-size:11.5px}
+.script .line{line-height:1.55;font-weight:700}
+.script .sig{display:inline-block;background:#b91c1c;color:#fff;border-radius:6px;padding:0 7px;font-size:10.5px;font-weight:900;margin-top:3px}
+.script .sig.y{background:#d9a400}
+</style></head><body><div class="wrap">
+<aside><a href="#top">結論</a><a href="#p01">01 時間軸1本レール</a><a href="#p02">02 カード積み</a><a href="#p03">03 左右2列</a><a href="#p04">04 チェックリスト</a><a href="#p05">05 台本テーブル</a><a href="../compass-interview-5/">切り口5案へ戻る</a><div class="sp"></div></aside>
+<main id="top"><h1>Compass取材<br><span class="hl">キューシート型ページ5案</span></h1>
+<p class="lead big">結論：推しは案1「時間軸1本レール」。</p>
+<p class="lead">案1「卒業前の3人の物語」の資料（6場面・約60分）を、当日スマホでそのまま見ながら進行できるキューシート型ページにする見た目の5案。各案ともスマホ実寸モックで、開いた瞬間に何が見えるかを示す。組み合わせも可（例：案1のレール＋案4のチェック）。</p>
+<div class="alert"><b>中身は実物：</b>場面と時刻は仕上げ済み資料の当日の流れ（0:00自己紹介／0:05出会い／0:15大変だったこと／0:30ゲストとの思い出／0:45卒業後／0:55締め）そのまま。開始時刻は未確定なので、経過時間で表示する。</div>
+<h2><span class="bk">■</span> 比較表</h2><p class="sub">当日の使いやすさで比べる</p>
+<div class="tblwrap"><table><tr><th>案</th><th>形</th><th>いいところ</th><th>推し度</th></tr><tr><td>01 時間軸1本レール</td><td>左に時刻、右に場面。今ここが黄色で光る</td><td>全体の流れと現在地が一目で分かる。合図は黄色ピルで場面にくっつくので見落とさない。</td><td>94</td></tr><tr><td>02 カード積み・1場面1枚</td><td>今の質問だけ大きく。次へボタンで送る</td><td>読む量が最小。学生に見せても「今これを話す」が伝わる。</td><td>90</td></tr><tr><td>03 左右2列・聞き手と学生</td><td>左に質問、右に学生の話し方と合図</td><td>学生向けまとめと地続き。合図と注意が質問の真横にある。</td><td>87</td></tr><tr><td>04 チェックリスト進行表</td><td>終わったらタップ。残り時間が見える</td><td>当日の運用が一番楽。終わった場面が消えていく気持ちよさもある。</td><td>85</td></tr><tr><td>05 台本テーブル・放送型</td><td>時間・担当・台詞・合図の表。情報量最多</td><td>情報の抜けが一番少ない。2人で進行を分け合える。</td><td>82</td></tr></table></div>
+<div class="scorebar"><div class="brow"><span>01 時間軸1本レール</span><div class="bbar"><i style="width:94%"></i></div><b>94</b></div><div class="brow"><span>02 カード積み・1場面1枚</span><div class="bbar"><i style="width:90%"></i></div><b>90</b></div><div class="brow"><span>03 左右2列・聞き手と学生</span><div class="bbar"><i style="width:87%"></i></div><b>87</b></div><div class="brow"><span>04 チェックリスト進行表</span><div class="bbar"><i style="width:85%"></i></div><b>85</b></div><div class="brow"><span>05 台本テーブル・放送型</span><div class="bbar"><i style="width:82%"></i></div><b>82</b></div></div>
+<section class="plan" id="p01"><div class="hd"><div class="num">01</div><div><h3>時間軸1本レール <span class=rec>推し</span></h3><p class="tag">左に時刻、右に場面。今ここが黄色で光る</p></div></div>
+<p style="margin-top:12px">答えはこれ：<mark>6場面を1本の時間軸に並べ、今の場面だけ黄色く光らせる</mark>。スクロールしなくても全体と現在地が同時に見え、遅れているかも時刻で分かる。</p>
+<div class="mock"><div class="phonewrap"><div class="ph"><div class="scr"><div class="topbar"><span>2027-02-03 午後・泉佐野／約60分</span><b>卒業前の3人の物語</b></div><div class="body"><div class="rail">
+<div class="seg"><span class="t">0:00</span><i class="dot"></i><h6>自己紹介</h6><p>名前と担当。声と役割を固定</p><span class="cue">合図：3人順に</span></div>
+<div class="seg"><span class="t">0:05</span><i class="dot"></i><h6>出会い</h6><p>民泊をやると聞いたときの正直な気持ち</p></div>
+<div class="seg now"><span class="t">0:15</span><i class="dot"></i><h6>大変だったこと</h6><p>施設づくり・企画・地域との関わり</p><span class="cue">今ここ／具体場面を1人1つ</span></div>
+<div class="seg"><span class="t">0:30</span><i class="dot"></i><h6>ゲストとの思い出</h6><p>うれしかった一言、英語が通じた瞬間</p></div>
+<div class="seg"><span class="t">0:45</span><i class="dot"></i><h6>卒業後どうしたいか</h6><p>次の生徒へ残したいこと</p><span class="cue">山場：中心生徒を最後に</span></div>
+<div class="seg"><span class="t">0:55</span><i class="dot"></i><h6>締め</h6><p>同じことを始める高校生への一言</p></div>
+</div></div><div class="foot">抽象論は「具体的な場面は？」で受ける</div></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>全体の流れと現在地が一目で分かる。合図は黄色ピルで場面にくっつくので見落とさない。</p></div><div class="cell"><h4>気をつける点</h4><p>質問文そのものは入らない。質問は別タブか、場面タップで開く形が要る。</p></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:94%"></i></div><b>94</b></div></section><section class="plan" id="p02"><div class="hd"><div class="num">02</div><div><h3>カード積み・1場面1枚 </h3><p class="tag">今の質問だけ大きく。次へボタンで送る</p></div></div>
+<p style="margin-top:12px">場面ごとにカード1枚。<mark>今聞く質問だけが大きく出る</mark>ので、収録中に目が迷わない。次の場面は薄く下に見える。</p>
+<div class="mock"><div class="phonewrap"><div class="ph"><div class="scr"><div class="topbar"><span>2027-02-03 午後・泉佐野／約60分</span><b>卒業前の3人の物語</b></div><div class="body stack">
+<div class="card now"><div class="meta"><span>場面 3／6</span><span>0:15–0:30</span></div><h6>大変だったこと</h6><p>「一番やばいと思った場面は？<br>どう乗り切りましたか？」</p><p style="color:#5b6b93;font-size:12px;margin-top:6px">狙い：具体場面を1人1つ。清掃・予約対応の地味な大変さも1つ聞く</p></div>
+<div class="card next"><div class="meta"><span>次 場面 4／6</span><span>0:30–0:45</span></div><h6 style="font-size:16px">ゲストとの思い出</h6><p style="font-size:12.5px">うれしかった一言、英語が通じた瞬間</p></div>
+<div class="nav"><span>← 前へ</span><span class="on">次の場面 →</span></div>
+</div><div class="foot">1画面に今の質問だけ。迷ったら次へ進むだけ</div></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>読む量が最小。学生に見せても「今これを話す」が伝わる。</p></div><div class="cell"><h4>気をつける点</h4><p>全体の流れは見えない。時間配分の遅れに気づきにくい。</p></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:90%"></i></div><b>90</b></div></section><section class="plan" id="p03"><div class="hd"><div class="num">03</div><div><h3>左右2列・聞き手と学生 </h3><p class="tag">左に質問、右に学生の話し方と合図</p></div></div>
+<p style="margin-top:12px">左列は聞き手が言うこと、右列は学生が話すことと合図。<mark>左だけ読めば進行でき、右は声かけの材料</mark>になる。</p>
+<div class="mock"><div class="phonewrap"><div class="ph"><div class="scr"><div class="topbar"><span>2027-02-03 午後・泉佐野／約60分</span><b>卒業前の3人の物語</b></div><div class="body duo">
+<div class="head"><span class="l">聞き手が言う</span><span class="r">学生が話す／合図</span></div>
+<div class="pair"><span class="tm">0:05 出会い</span><div class="q">民泊をやると聞いたとき、正直どう思いましたか？</div><div class="a">3人順に短く。正直な気持ちでOKと先に言う</div></div>
+<div class="pair"><span class="tm">0:15 大変だったこと</span><div class="q">一番やばいと思った場面は？</div><div class="a">具体場面を1人1つ。抽象論は場面で受ける</div></div>
+<div class="pair"><span class="tm">0:45 卒業後</span><div class="q">次の生徒に一番伝えたいことは？</div><div class="a">山場。中心生徒を最後に回す</div></div>
+</div><div class="foot">左だけ読めば進行できる。右は学生への声かけ</div></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>学生向けまとめと地続き。合図と注意が質問の真横にある。</p></div><div class="cell"><h4>気をつける点</h4><p>スマホ幅では1列が細くなり、長い質問は折り返しが多い。</p></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:87%"></i></div><b>87</b></div></section><section class="plan" id="p04"><div class="hd"><div class="num">04</div><div><h3>チェックリスト進行表 </h3><p class="tag">終わったらタップ。残り時間が見える</p></div></div>
+<p style="margin-top:12px">場面ごとにチェックボックスと持ち時間。<mark>進み具合と時間の使いすぎが数字で見える</mark>ので、巻き・延ばしの判断が早い。</p>
+<div class="mock"><div class="phonewrap"><div class="ph"><div class="scr"><div class="topbar"><span>2027-02-03 午後・泉佐野／約60分</span><b>卒業前の3人の物語</b></div><div class="body chk">
+<div class="prog"><i></i></div><div class="plabel">進行 42%／残り目安 35分</div>
+<div class="item done"><span class="box">✓</span><div><h6>自己紹介</h6><p>名前と担当</p></div><span class="budget">5分</span></div>
+<div class="item done"><span class="box">✓</span><div><h6>出会い</h6><p>正直な気持ち</p></div><span class="budget">10分</span></div>
+<div class="item now"><span class="box"></span><div><h6>大変だったこと</h6><p>具体場面を1人1つ</p></div><span class="budget">15分</span></div>
+<div class="item"><span class="box"></span><div><h6>ゲストとの思い出</h6><p>うれしかった一言</p></div><span class="budget">15分</span></div>
+<div class="item"><span class="box"></span><div><h6>卒業後どうしたいか</h6><p>山場・中心生徒は最後</p></div><span class="budget">10分</span></div>
+<div class="item"><span class="box"></span><div><h6>締めの一言</h6><p>始める高校生へ</p></div><span class="budget">5分</span></div>
+</div><div class="foot">終わったらタップでチェック。時間の使いすぎが見える</div></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>当日の運用が一番楽。終わった場面が消えていく気持ちよさもある。</p></div><div class="cell"><h4>気をつける点</h4><p>質問文は入らない。チェックの操作が収録の邪魔になる場面もある。</p></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:85%"></i></div><b>85</b></div></section><section class="plan" id="p05"><div class="hd"><div class="num">05</div><div><h3>台本テーブル・放送型 </h3><p class="tag">時間・担当・台詞・合図の表。情報量最多</p></div></div>
+<p style="margin-top:12px">テレビ・ラジオのキューシートそのままの表形式。<mark>誰が・いつ・何を言うかと合図まで全部入り</mark>で、てつろーさんと分担してもズレない。</p>
+<div class="mock"><div class="phonewrap"><div class="ph"><div class="scr"><div class="topbar"><span>2027-02-03 午後・泉佐野／約60分</span><b>卒業前の3人の物語</b></div><div class="body script">
+<div class="r hd2"><span>時間</span><span>担当</span><span>台詞・やること</span></div>
+<div class="r"><span class="tm">0:00</span><span class="who">全員</span><span class="line">自己紹介。名前と担当を順に<br><span class="sig y">合図：ユウキが振る</span></span></div>
+<div class="r"><span class="tm">0:05</span><span class="who">学生3人</span><span class="line">民泊をやると聞いたときの正直な気持ち</span></div>
+<div class="r"><span class="tm">0:15</span><span class="who">学生3人</span><span class="line">一番やばかった場面と乗り切り方<br><span class="sig">注意：具体場面で受ける</span></span></div>
+<div class="r"><span class="tm">0:30</span><span class="who">学生3人</span><span class="line">ゲストのうれしかった一言、英語が通じた瞬間</span></div>
+<div class="r"><span class="tm">0:45</span><span class="who">中心生徒</span><span class="line">卒業後どうしたいか、次の生徒への一言<br><span class="sig">山場：最後に回す</span></span></div>
+<div class="r"><span class="tm">0:55</span><span class="who">全員</span><span class="line">同じことを始める高校生への一言で締め</span></div>
+</div><div class="foot">放送のキューシート型。情報量は最多、慣れが要る</div></div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>情報の抜けが一番少ない。2人で進行を分け合える。</p></div><div class="cell"><h4>気をつける点</h4><p>文字が細かく、収録中に読むには慣れが要る。学生には見せにくい。</p></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:82%"></i></div><b>82</b></div></section>
+<div class="final"><h2>推しは案1、次点は案2</h2><p>全体と現在地が同時に見える案1が、当日の進行では一番迷わない。質問文まで大きく見たいなら案2との組み合わせ（レールの場面タップで質問カードが開く）が本命。選ばれたら、その形でキューシートページ本体を作る。</p></div>
+<p class="note">Inspicadoは2026-12-17時点で503（一時オフライン）を実測し未使用。参考画像の転載なし。生徒の名前は先方表記（しょうた・ちー・青葉）のまま、公開範囲未確認の情報は載せていない。誰への送信・共有もしていない。</p>
+</main></div></body></html>
