@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <title>Japanese Lessons with Yuuki — Your Review Notebook</title>
-<meta name="description" content="Your Japanese lesson notes. Enter the password to open.">
+<meta name="description" content="Your Japanese lesson notes — a new entry after every lesson.">
 <meta property="og:title" content="Japanese Lessons with Yuuki — Your Review Notebook">
 <meta property="og:description" content="Your Japanese lesson notes — a new entry after every lesson.">
 <meta property="og:type" content="website">
@@ -113,13 +113,13 @@ details.omk .nx{margin-top:10px}
 <div id="gate"><div class="box">
 <div class="ic">帳</div>
 <h1>Japanese Lessons with Yuuki<small>Your Review Notebook</small></h1>
-<p>合言葉を入れてください。<br>Please enter your password.</p>
+<p>先生からもらった秘密リンクで開くと、入力なしで読めます。<br>Open your private link from Yuuki — no password needed.<br>合言葉でも開けます · Or enter your password.</p>
 <form id="f"><input type="text" name="username" autocomplete="username" value="review-notebook" readonly hidden aria-hidden="true" tabindex="-1"><input id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nihongo-XXXX-XXXX-XXXX-XXXX" aria-label="password"><button id="ok" type="submit">ひらく · Open</button><div class="err" id="err"></div></form>
 <div class="rem">一度入れると、この端末では次から入力なしで開きます。<br>Once entered, this device will remember it.</div>
 </div></div>
 <div id="app"></div>
 <script>
-const SALT="m4d1ixEHUNt2QOChVKCfhQ==",ITER=600000,MSALT="jsUeBBc3nlIE8J6bavWHVw==",MITER=600000,LS="rn:7EE9hhCDABJ5ALYX",MLS="rn:masterkey",V="mxs9o5ha";
+const SALT="m4d1ixEHUNt2QOChVKCfhQ==",ITER=600000,LSALT="wvGGTR6Gsg3fvsgYb60ICw==",MSALT="jsUeBBc3nlIE8J6bavWHVw==",MITER=600000,LS="rn:7EE9hhCDABJ5ALYX",MLS="rn:masterkey",V="mxtho9k0";
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const ub64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
 let KEY=null,DATA=null;
@@ -144,11 +144,20 @@ async function openWith(k){DATA=await tryKey(k);KEY=k;await saveKey(k);open_();}
 // マスター鍵（ユウキ専用）で内容鍵を取り出す
 async function unwrapMaster(mk){const raw=await dec(await get("master.bin"),mk);
  return crypto.subtle.importKey("raw",raw,"AES-GCM",true,["decrypt"]);}
+// 秘密リンクの鍵（#k=…）で内容鍵を取り出す。鍵はURLの#以降なのでサーバーへ送られない
+async function tryLinkKey(lk){const k=await derive(lk,LSALT,ITER);
+ const raw=await dec(await get("link.bin"),k);
+ await openWith(await crypto.subtle.importKey("raw",raw,"AES-GCM",true,["decrypt"]));}
 async function tryMasterPass(pw){const mk=await derive(pw,MSALT,MITER);const k=await unwrapMaster(mk);
  try{store.set(MLS,ub64(await crypto.subtle.exportKey("raw",mk)));}catch(e){}
  await openWith(k);}
 async function boot(){
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+ // 生徒の秘密リンク #k=鍵 で開けば入力なし。開いたら鍵をURLから消し、この端末に覚えさせる
+ const lk=new URLSearchParams(location.hash.slice(1)).get("k");
+ if(lk){try{await tryLinkKey(lk.trim());history.replaceState(null,"",location.pathname);return;}
+  catch(e){history.replaceState(null,"",location.pathname);
+   document.getElementById("err").textContent=e.fetch?"読み込めませんでした。もう一度開いてください · Could not load. Please reopen.":"このリンクでは開けませんでした。先生からもらったリンクをそのまま開いてください · This link could not open the notebook. Please open the exact link from Yuuki.";}}
  // 秘密リンク ?master=合言葉 で一度開けば、この端末では以後どの生徒ページも入力なし
  const mp=new URLSearchParams(location.search).get("master");
  if(mp){try{await tryMasterPass(mp.trim());history.replaceState(null,"",location.pathname+location.hash);return;}
@@ -174,7 +183,7 @@ window.addEventListener("hashchange",()=>{if(DATA)route();});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const app=document.getElementById("app");
 function tools(){const f=!document.body.classList.contains('nofuri');return `<div class="tg2"><button id="tfuri" aria-pressed="${f}" title="ふりがな · Furigana" aria-label="ふりがな · Furigana">あ</button><button id="ten" aria-pressed="false" title="English ぜんぶ開く · Show all English" aria-label="English">EN</button></div>`;}
-function foot(){return `<footer>ユウキ先生のレッスンの記録から作りました。まちがいがあったら、次のレッスンで教えてください。<br>Made from our lesson notes. If anything is wrong, please tell me in the next lesson. — Yuuki<br>このページはあなた専用です。リンクと合言葉は他の人に送らないでください。 · This page is only for you. Please don't share the link or password.<br><button class="forget" id="forget">この端末の合言葉を消す · Forget password on this device</button></footer>`;}
+function foot(){return `<footer>ユウキ先生のレッスンの記録から作りました。まちがいがあったら、次のレッスンで教えてください。<br>Made from our lesson notes. If anything is wrong, please tell me in the next lesson. — Yuuki<br>このページはあなた専用です。秘密リンクは他の人に送らないでください。 · This page is only for you. Please don't share your private link.<br><button class="forget" id="forget">この端末の記憶を消す · Forget this device</button></footer>`;}
 function wire(){
  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
  const tf=$('#tfuri'),tn=$('#ten');

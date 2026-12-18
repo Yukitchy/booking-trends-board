@@ -13,7 +13,11 @@
 // マスターアクセス：生徒フォルダの親にある master.json {passphrase, salt, iterations}
 // （リポジトリ外・ユウキ専用）で、この生徒の内容鍵を包んだ d/master.bin を追加する。
 // ユウキはマスター合言葉を一度入れれば、どの生徒ページも生徒合言葉なしで開ける。
-// 生徒側は従来どおり自分の合言葉が必須（弱めない）。
+// 秘密リンク（2026-12-19 ユウキ決定）：生徒には notes/<token>/#k=<linkKey> の形で渡し、
+// パスワード入力なしで開ける。linkKey は推測できない長い乱数で config.json だけに置き、
+// 内容鍵を linkKey 由来の鍵で包んだ d/link.bin を追加する。# 以降はサーバーへ送られない。
+// 合言葉入力とマスターは予備の入口として残す（既存リンク・既存端末を壊さない）。
+// linkKey/linkSalt が config に無ければ生成して config.json へ書き戻す（再生成で変わらない）。
 // 出力：notes/<token>/index.html（合言葉の入力画面＋表示プログラム。生徒名なし）
 //       notes/<token>/d/*.bin       （AES-GCM で暗号化した中身。読める文は残らない）
 // ハイライト必須：読み物本文の重要表現・文法には <span class="mk">…</span> を付ける。
@@ -51,6 +55,12 @@ async function deriveKey(passphrase, saltB64, iterations, usages) {
     { name: "PBKDF2", salt: Buffer.from(saltB64, "base64"), iterations, hash: "SHA-256" },
     base, { name: "AES-GCM", length: 256 }, true, usages);
 }
+if (!cfg.linkKey || !cfg.linkSalt) {
+  cfg.linkKey = Buffer.from(wc.getRandomValues(new Uint8Array(27))).toString("base64url");
+  cfg.linkSalt = Buffer.from(wc.getRandomValues(new Uint8Array(16))).toString("base64");
+  fs.writeFileSync(path.join(SRC, "config.json"), JSON.stringify(cfg, null, 2) + "\n");
+  console.log("linkKey を生成して config.json へ保存（秘密リンク用・公開しない）");
+}
 const key = await deriveKey(cfg.passphrase, cfg.salt, cfg.iterations, ["encrypt"]);
 async function enc(file, bytes, k = key) {
   const iv = wc.getRandomValues(new Uint8Array(12));
@@ -62,6 +72,9 @@ async function enc(file, bytes, k = key) {
 // 内容鍵そのものをマスター鍵で包む（マスター合言葉で開ける第二の入口）
 const masterKey = await deriveKey(master.passphrase, master.salt, master.iterations, ["encrypt"]);
 await enc("master.bin", new Uint8Array(await wc.subtle.exportKey("raw", key)), masterKey);
+// 内容鍵を秘密リンクの鍵で包む（#k=linkKey のリンクを持っている生徒だけが入力なしで開ける）
+const linkKey = await deriveKey(cfg.linkKey, cfg.linkSalt, cfg.iterations, ["encrypt"]);
+await enc("link.bin", new Uint8Array(await wc.subtle.exportKey("raw", key)), linkKey);
 const te = (s) => new TextEncoder().encode(s);
 
 const ids = fs.readdirSync(path.join(SRC, "lessons")).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort().reverse();
@@ -86,6 +99,7 @@ const tpl = fs.readFileSync(path.join(ROOT, "tools", "review_archive.tpl.html"),
 const html = tpl
   .replaceAll("{{SALT}}", cfg.salt)
   .replaceAll("{{ITER}}", String(cfg.iterations))
+  .replaceAll("{{LSALT}}", cfg.linkSalt)
   .replaceAll("{{MSALT}}", master.salt)
   .replaceAll("{{MITER}}", String(master.iterations))
   .replaceAll("{{TOKEN}}", cfg.token)
