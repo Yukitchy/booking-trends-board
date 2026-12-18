@@ -312,7 +312,8 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 <p style="margin:14px 0 6px;font-weight:900">自動で入ること</p>
 <div class="autoInfo" id="autoInfo"></div>
 <div class="rowbtns">
-<button class="bigbtn primary" id="shareReport">共有で送る</button>
+<button class="bigbtn primary" id="directReport">サポートへ直接送る</button>
+<button class="bigbtn" id="shareReport">共有で送る</button>
 <button class="bigbtn" id="copyReport">報告文をコピー</button>
 <button class="bigbtn" id="saveReport">まとめて保存</button>
 <button class="bigbtn dark" id="closeReport">閉じる</button>
@@ -548,5 +549,20 @@ $('maskDone').onclick=function(){
   $('maskCanvas').style.display='none';$('maskBtns').style.display='none';masking=false;
   $('reportMsg').textContent='塗った画像に差し替えました。この画像だけが送られます。';
  },'image/png');
+};
+
+/* 玉179 直接送信：サポート相談箱（Googleフォーム）へ。明細・金額は送らない */
+$('directReport').onclick=async function(){
+ const btn=this;btn.disabled=true;btn.textContent='送信中…';
+ const body=new URLSearchParams();
+ body.set('entry.188548829', reportText()+(shotFile?'\n（スクショは本人の端末にあります。必要な時は共有で送ってもらってください）':''));
+ try{
+  await fetch('https://docs.google.com/forms/d/e/1FAIpQLSc9xGlprYjJfoy8rQE55BVU9TSP287XTkPy3Fjh6nZwGlPGHQ/formResponse',{method:'POST',mode:'no-cors',body});
+  $('reportMsg').textContent='サポートへ送りました。ありがとうございます。';
+  btn.textContent='送信済み';
+ }catch(e){
+  $('reportMsg').textContent='送れませんでした。「共有で送る」か「報告文をコピー」を使ってください。';
+  btn.disabled=false;btn.textContent='サポートへ直接送る';
+ }
 };
 </script></body></html>
