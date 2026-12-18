@@ -301,7 +301,7 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 
 <div class="modal" id="reporter" role="dialog" aria-modal="true" aria-label="困ったら報告"><div class="sheet">
 <h2>困ったら報告</h2>
-<p>エラー画面のスクショを入れて、何が起きたか短く書いてください。明細の中身や金額は報告文へ入れません。画像はこの端末の中だけで扱います。</p>
+<p>エラー画面のスクショを入れて、何が起きたか短く書いてください。明細の中身や金額は報告文へ入れません。画像は「サポートへ直接送る」を押した時だけ、塗った状態のものが一緒に送られます。</p>
 <div class="rowbtns"><button class="bigbtn primary" id="snapNow">今の画面を撮って送る準備をする</button></div>
 <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="スクショを入れる">ここを押してスクショを選ぶ<br>貼り付け・ドラッグでも入れられます<input id="shotBox" type="file" accept="image/*" hidden></div>
 <div class="rowbtns" id="shotBtns" style="display:none"><button class="bigbtn" id="maskShot">金額・店名を塗る</button><button class="bigbtn" id="clearShot">画像を消す</button></div>
@@ -553,13 +553,28 @@ $('maskDone').onclick=function(){
 };
 
 /* 玉179 直接送信：サポート相談箱（Googleフォーム）へ。明細・金額は送らない */
+async function shotB64(){
+ if(!shotFile)return '';
+ const bmp=await createImageBitmap(shotFile);
+ for(const [maxW,q] of [[1000,.72],[700,.6],[520,.5]]){
+  const scale=Math.min(1,maxW/bmp.width);
+  const cv=document.createElement('canvas');
+  cv.width=Math.round(bmp.width*scale);cv.height=Math.round(bmp.height*scale);
+  cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  const url=cv.toDataURL('image/jpeg',q);
+  if(url.length<280000)return url.split(',')[1];
+ }
+ return '';
+}
 $('directReport').onclick=async function(){
  const btn=this;btn.disabled=true;btn.textContent='送信中…';
  const body=new URLSearchParams();
- body.set('entry.188548829', reportText()+(shotFile?'\n（スクショは本人の端末にあります。必要な時は共有で送ってもらってください）':''));
+ let img='';
+ try{img=await shotB64()}catch(e){}
+ body.set('entry.188548829', reportText()+(img?'\n[IMG_B64_START]\n'+img+'\n[IMG_B64_END]':(shotFile?'\n（スクショは大きすぎて直接送れませんでした。必要な時は共有で送ってもらってください）':'')));
  try{
   await fetch('https://docs.google.com/forms/d/e/1FAIpQLSc9xGlprYjJfoy8rQE55BVU9TSP287XTkPy3Fjh6nZwGlPGHQ/formResponse',{method:'POST',mode:'no-cors',body});
-  $('reportMsg').textContent='サポートへ送りました。ありがとうございます。';
+  $('reportMsg').textContent=img?'スクショも一緒にサポートへ送りました。ありがとうございます。':'サポートへ送りました。ありがとうございます。';
   btn.textContent='送信済み';
  }catch(e){
   $('reportMsg').textContent='送れませんでした。「共有で送る」か「報告文をコピー」を使ってください。';
@@ -578,7 +593,7 @@ $('snapNow').onclick=async function(){
   }
   $('reporter').style.visibility='hidden';
   await new Promise(r=>setTimeout(r,80));
-  const cv=await html2canvas(document.body,{useCORS:true,logging:false});
+  const cv=await html2canvas(document.body,{useCORS:true,logging:false,x:window.scrollX,y:window.scrollY,width:window.innerWidth,height:window.innerHeight,windowWidth:window.innerWidth,windowHeight:window.innerHeight,scale:Math.min(window.devicePixelRatio||1,2)});
   $('reporter').style.visibility='';
   cv.toBlob(function(blob){
    if(!blob)throw new Error('no blob');
