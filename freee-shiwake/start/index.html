@@ -302,6 +302,7 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 <div class="modal" id="reporter" role="dialog" aria-modal="true" aria-label="困ったら報告"><div class="sheet">
 <h2>困ったら報告</h2>
 <p>エラー画面のスクショを入れて、何が起きたか短く書いてください。明細の中身や金額は報告文へ入れません。画像はこの端末の中だけで扱います。</p>
+<div class="rowbtns"><button class="bigbtn primary" id="snapNow">今の画面を撮って送る準備をする</button></div>
 <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="スクショを入れる">ここを押してスクショを選ぶ<br>貼り付け・ドラッグでも入れられます<input id="shotBox" type="file" accept="image/*" hidden></div>
 <div class="rowbtns" id="shotBtns" style="display:none"><button class="bigbtn" id="maskShot">金額・店名を塗る</button><button class="bigbtn" id="clearShot">画像を消す</button></div>
 <canvas id="maskCanvas" style="display:none;width:100%;touch-action:none;border-radius:10px"></canvas>
@@ -564,5 +565,30 @@ $('directReport').onclick=async function(){
   $('reportMsg').textContent='送れませんでした。「共有で送る」か「報告文をコピー」を使ってください。';
   btn.disabled=false;btn.textContent='サポートへ直接送る';
  }
+};
+
+/* 玉179 今の画面をそのまま撮る（撮った後は必ず塗り画面へ） */
+$('snapNow').onclick=async function(){
+ const btn=this;btn.disabled=true;btn.textContent='撮影中…';
+ try{
+  if(!window.html2canvas){
+   await new Promise((res,rej)=>{const sc=document.createElement('script');
+    sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+  }
+  $('reporter').style.visibility='hidden';
+  await new Promise(r=>setTimeout(r,80));
+  const cv=await html2canvas(document.body,{useCORS:true,logging:false});
+  $('reporter').style.visibility='';
+  cv.toBlob(function(blob){
+   if(!blob)throw new Error('no blob');
+   setShot(new File([blob],'shiwake-screen.png',{type:'image/png'}));
+   $('maskShot').click();
+   $('reportMsg').textContent='今の画面を撮りました。金額・店名をなぞって塗ってから「塗り終わり」を押してください。';
+  },'image/png');
+ }catch(e){
+  $('reporter').style.visibility='';
+  $('reportMsg').textContent='画面を撮れませんでした。スクショを撮って下の枠に入れてください。';
+ }finally{btn.disabled=false;btn.textContent='今の画面を撮って送る準備をする'}
 };
 </script></body></html>
