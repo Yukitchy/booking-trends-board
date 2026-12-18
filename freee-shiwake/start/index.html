@@ -294,6 +294,7 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 <div class="rowbtns">
 <label class="bigbtn" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">ファイルを選ぶ<input id="fileBox" type="file" multiple accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></label>
 <button class="bigbtn" id="sampleBtn">見本で試す</button>
+<button class="bigbtn" id="snapImport">今の画面を撮って報告</button>
 <button class="bigbtn primary" id="addImport">貼った分を足す</button>
 <button class="bigbtn dark" id="startImport">仕分けを始める</button>
 </div>
@@ -619,5 +620,15 @@ $('snapNow').onclick=async function(){
   $('reporter').style.visibility='';
   $('reportMsg').textContent='画面を撮れませんでした。スクショを撮って下の枠に入れてください。';
  }finally{btn.disabled=false;btn.textContent='今の画面を撮って送る準備をする'}
+};
+
+/* 玉179 ポップアップ外タップで閉じる＋明細画面から撮影報告 */
+document.querySelectorAll('.modal').forEach(function(m){
+ m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('open')});
+});
+$('snapImport').onclick=function(){
+ $('importer').classList.remove('open');
+ $('reporter').classList.add('open');
+ setTimeout(function(){$('snapNow').click()},60);
 };
 </script></body></html>
