@@ -99,6 +99,15 @@ details.omk .nx{margin-top:10px}
 @media(min-width:700px){.toc5{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none;padding-right:0}.hd5 .tt h2{font-size:24px}}
 
 .loading{padding:40px 0;text-align:center;color:#5b6b93;font-weight:700}
+
+/* 英会話ノート：初回だけ右上ボタンから出す言語切り替えの吹き出し（案1 ボタン吹き出し） */
+.lbar{position:relative}
+.langhint{position:absolute;top:44px;right:0;width:190px;background:#12275e;color:#fff;border-radius:13px;padding:10px 12px;font-weight:800;font-size:12.5px;line-height:1.55;box-shadow:0 8px 20px rgba(18,39,94,.3);z-index:5;opacity:0;transform:translateY(-4px);transition:opacity .35s,transform .35s;pointer-events:none}
+.langhint:before{content:"";position:absolute;top:-7px;right:34px;border:7px solid transparent;border-bottom-color:#12275e;border-top:0}
+.langhint small{display:block;color:#ffe45c;font-weight:800;margin-top:3px}
+.langhint.show{opacity:1;transform:none}
+.tg2.pulse button{animation:langpulse 1.1s ease-out 2}
+@keyframes langpulse{0%{box-shadow:0 0 0 0 rgba(255,228,92,.95)}100%{box-shadow:0 0 0 10px rgba(255,228,92,0)}}
 .forget{background:none;border:0;color:#8b98b8;text-decoration:underline;font:inherit;font-size:12px;cursor:pointer;margin-top:8px}
 </style><style id="notecss"></style></head><body>
 <div id="gate"><div class="box">
@@ -110,7 +119,7 @@ details.omk .nx{margin-top:10px}
 </div></div>
 <div id="app"></div>
 <script>
-const SALT="N9fpXMzxO8nBKVL1k2cJ8w==",ITER=600000,MSALT="jsUeBBc3nlIE8J6bavWHVw==",MITER=600000,LS="rn:HcmWPDWUkwpGgUIo",MLS="rn:masterkey",V="mxq3gu8p";
+const SALT="N9fpXMzxO8nBKVL1k2cJ8w==",ITER=600000,MSALT="jsUeBBc3nlIE8J6bavWHVw==",MITER=600000,LS="rn:HcmWPDWUkwpGgUIo",MLS="rn:masterkey",V="mxs9o2u0";
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const ub64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
 let KEY=null,DATA=null;
@@ -173,7 +182,8 @@ function wire(){
  // 日本語レッスンのノート（本文が日本語・訳が English details）は従来どおり、あ＝ふりがな／EN＝英語訳を全部開く。
  const ja=$$('details.en').filter(d=>{const s=d.querySelector('summary');return s&&s.textContent.includes('日本語');});
  if(tf&&tn&&ja.length){
-  let mode='en';
+  // 英会話ノートは日本語デフォルト（生徒は日本人。英語で開くと切り替えられないと勘違いしやすいため）
+  let mode='ja';
   tf.title='日本語';tf.setAttribute('aria-label','日本語');tn.title='English';tn.setAttribute('aria-label','English');
   const set=()=>{tf.setAttribute('aria-pressed',mode==='ja');tn.setAttribute('aria-pressed',mode==='en');};
   const swap=()=>{ja.forEach(d=>{const ch=d.closest('.ch'),st=ch&&ch.querySelector('.story');if(!st)return;
@@ -181,9 +191,23 @@ function wire(){
    const trans=[...d.childNodes].filter(n=>n!==sum).map(n=>n.nodeType===3?n.textContent:n.outerHTML).join('');
    const main=st.innerHTML;st.innerHTML=trans;
    d.innerHTML=`<summary>${mode==='ja'?'English':'日本語'}</summary>`+main;d.open=false;});};
-  tf.onclick=()=>{if(mode==='ja')return;mode='ja';swap();set();};
-  tn.onclick=()=>{if(mode==='en')return;mode='en';swap();set();};
-  set();
+  tf.onclick=()=>{hideHint();if(mode==='ja')return;mode='ja';swap();set();};
+  tn.onclick=()=>{hideHint();if(mode==='en')return;mode='en';swap();set();};
+  swap();set();
+  // 初回だけ、右上ボタンから吹き出しで言語切り替えを案内する（案1）。数秒で消え、次回からは出ない
+  let hint=null;
+  function hideHint(){if(hint){hint.classList.remove('show');const h=hint;hint=null;setTimeout(()=>h.remove(),400);}}
+  try{
+   if(!store.get(LS+':langhint')){
+    store.set(LS+':langhint','1');
+    const bar=tf.closest('.lbar'),tg=tf.closest('.tg2');
+    if(bar&&tg){hint=document.createElement('div');hint.className='langhint';
+     hint.innerHTML='ここをタップすると英語に切り替えられます<small>Tap EN for English</small>';
+     bar.appendChild(hint);tg.classList.add('pulse');
+     requestAnimationFrame(()=>requestAnimationFrame(()=>hint&&hint.classList.add('show')));
+     setTimeout(hideHint,4200);}
+   }
+  }catch(e){}
  }else{
   if(tf)tf.onclick=e=>{const on=document.body.classList.toggle('nofuri');tf.setAttribute('aria-pressed',!on)};
   if(tn)tn.onclick=e=>{const open=tn.getAttribute('aria-pressed')!=='true';$$('details.en').forEach(d=>d.open=open);tn.setAttribute('aria-pressed',open)};

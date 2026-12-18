@@ -64,6 +64,15 @@ details.omk .nx{margin-top:10px}
 .back{border:0;background:none;font:inherit;font-weight:800;font-size:14px;color:#2563eb;cursor:pointer;padding:0}
 .tg2{display:flex;gap:6px}
 .tg2 button{display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:34px;padding:0 10px;border-radius:999px;font:800 13px/1 inherit;border:2px solid #dbe6ff;background:#fff;color:#12275e;cursor:pointer}
+/* 英会話ノート：初回だけ右上ボタンから出す言語切り替えの吹き出し（案1 ボタン吹き出し） */
+.lbar{position:relative}
+.langhint{position:absolute;top:44px;right:0;width:190px;background:#12275e;color:#fff;border-radius:13px;padding:10px 12px;font-weight:800;font-size:12.5px;line-height:1.55;box-shadow:0 8px 20px rgba(18,39,94,.3);z-index:5;opacity:0;transform:translateY(-4px);transition:opacity .35s,transform .35s;pointer-events:none}
+.langhint:before{content:"";position:absolute;top:-7px;right:34px;border:7px solid transparent;border-bottom-color:#12275e;border-top:0}
+.langhint small{display:block;color:#ffe45c;font-weight:800;margin-top:3px}
+.langhint.show{opacity:1;transform:none}
+.tg2.pulse button{animation:langpulse 1.1s ease-out 2}
+@keyframes langpulse{0%{box-shadow:0 0 0 0 rgba(255,228,92,.95)}100%{box-shadow:0 0 0 10px rgba(255,228,92,0)}}
+
 .tg2 button[aria-pressed=true]{background:#2563eb;border-color:#2563eb;color:#fff}
 .hd5{margin-bottom:6px}
 .hd5 .hero5{display:flex;gap:14px;align-items:stretch}
@@ -175,7 +184,8 @@ window.RA={
       // 日本語レッスンのノートは従来どおり、あ＝ふりがな／EN＝英語訳を全部開く。
       const ja=[...shadow.querySelectorAll("details.en")].filter(d=>{const s=d.querySelector("summary");return s&&s.textContent.includes("日本語");});
       if(ja.length){
-        let mode="en";
+        // 英会話ノートは日本語デフォルト（公開ページと同期）
+        let mode="ja";
         tf.title="日本語";tf.setAttribute("aria-label","日本語");tn.title="English";tn.setAttribute("aria-label","English");
         const set=()=>{tf.setAttribute("aria-pressed",mode==="ja");tn.setAttribute("aria-pressed",mode==="en");};
         const swap=()=>{ja.forEach(d=>{const ch=d.closest(".ch"),st=ch&&ch.querySelector(".story");if(!st)return;
@@ -183,9 +193,23 @@ window.RA={
           const trans=[...d.childNodes].filter(n=>n!==sum).map(n=>n.nodeType===3?n.textContent:n.outerHTML).join("");
           const main=st.innerHTML;st.innerHTML=trans;
           d.innerHTML=`<summary>${mode==="ja"?"English":"日本語"}</summary>`+main;d.open=false;});};
-        tf.addEventListener("click",()=>{if(mode==="ja")return;mode="ja";swap();set();});
-        tn.addEventListener("click",()=>{if(mode==="en")return;mode="en";swap();set();});
-        set();
+        tf.addEventListener("click",()=>{hideHint();if(mode==="ja")return;mode="ja";swap();set();});
+        tn.addEventListener("click",()=>{hideHint();if(mode==="en")return;mode="en";swap();set();});
+        swap();set();
+        // 初回だけ右上ボタンから吹き出しで言語切り替えを案内（案1・公開ページと同期）
+        let hint=null;
+        function hideHint(){if(hint){hint.classList.remove("show");const h=hint;hint=null;setTimeout(()=>h.remove(),400);}}
+        try{
+          if(!localStorage.getItem("rn:langhint")){
+            localStorage.setItem("rn:langhint","1");
+            const bar=tf.closest(".lbar"),tg=tf.closest(".tg2");
+            if(bar&&tg){hint=document.createElement("div");hint.className="langhint";
+              hint.innerHTML="ここをタップすると英語に切り替えられます<small>Tap EN for English</small>";
+              bar.appendChild(hint);tg.classList.add("pulse");
+              requestAnimationFrame(()=>requestAnimationFrame(()=>hint&&hint.classList.add("show")));
+              setTimeout(hideHint,4200);}
+          }
+        }catch(e){}
       }else{
         tf.addEventListener("click",()=>{const on=shadow.querySelector(".page").classList.toggle("nofuri");tf.setAttribute("aria-pressed",!on);});
         tn.addEventListener("click",()=>{const open=tn.getAttribute("aria-pressed")!=="true";
