@@ -1,0 +1,195 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仕分けナビ 同じ名前・金額の自動振り分け5案</title>
+<meta name="description" content="手数料12件のように同じ名前・同じ金額の明細を、前回と同じ振り分けにする機能5案。">
+<meta property="og:title" content="仕分けナビ 同じ名前・金額の自動振り分け5案">
+<meta property="og:description" content="1件決めたら残りも同じ仕分けへ。誤判定の防ぎ方つき5案。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shiwake-same-name-5/og-20261219.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shiwake-same-name-5/">
+<meta name="twitter:card" content="summary_large_image">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+  .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.num{font:900 54px ui-monospace,monospace;color:#2563eb;flex:0 0 auto;line-height:1}
+.ptitle{font-weight:900;color:#0b2a7a;font-size:24px;line-height:1.25}
+.ptag{color:#8a6d00;font-weight:700;font-size:15px;line-height:1.4}
+.plan{scroll-margin-top:16px}
+.ex{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}.flow{margin-top:12px}.ex b{font-size:22px;color:#0b2a7a}
+.exname{font-weight:900;font-size:19px;color:#0b2a7a;margin:4px 0 10px;word-break:break-all}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ybtn{background:#ffe45c;color:#12275e;font-weight:900;border-radius:999px;padding:10px 18px;display:inline-flex;align-items:center;justify-content:center}
+.wbtn{background:#fff;color:#12275e;font-weight:900;border:2px solid #dbe6ff;border-radius:999px;padding:8px 16px;display:inline-flex;align-items:center;justify-content:center}
+.query{background:#fff;border:1.5px dashed #b9cdf7;border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0;word-break:break-all}
+.hit{background:#fff8d6;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chips span{background:#12275e;color:#fff;font:800 14px ui-monospace,monospace;border-radius:999px;padding:7px 14px;display:inline-flex;align-items:center;justify-content:center}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-size:13px}
+.meta span{background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:999px;padding:6px 12px}
+.cell ul{padding-left:18px}.cell li{margin:4px 0}
+.mrail{display:none}
+@media(max-width:820px){
+ h1{font-size:25px}
+ .mrail{overflow:hidden;max-width:100vw}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail a{flex:none;width:76px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:7px 4px;font-size:10px;font-weight:800;color:#5b6b93;text-align:center;text-decoration:none;line-height:1.3}
+ .mrail a b{display:block;font-size:15px;color:#2563eb}
+ main{padding-bottom:110px}
+ .tblwrap{display:none}
+}
+@media(min-width:821px){.scorebar{display:none}}
+
+.plan .hd{display:flex;align-items:center;gap:16px}.plan .hd .num{flex:0 0 auto}.plan .hd h3{margin:0}
+.rows{flex:1;min-width:260px;background:#fff;border:1.5px solid #dbe6ff;border-radius:14px;padding:14px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid #e6edff;font-size:14px}
+.row:last-child{border-bottom:0}.amt{font-weight:900;white-space:nowrap}.tag2{background:#ffe45c;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;white-space:nowrap}
+.banner{background:#12275e;color:#fff;border-radius:12px;padding:12px 14px;font-weight:800;margin-bottom:10px}
+.banner .y{color:#ffe45c}.chips2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1.5px solid #cbd5f5;border-radius:999px;padding:7px 13px;font-weight:800;background:#fff;font-size:13px}
+.chip.sel{background:#2563eb;color:#fff;border-color:#2563eb}.chip.yel{background:#ffe45c;border-color:#ffe45c}
+.warn{background:#fff1f2;border:1.5px solid #fecdd3;color:#881337;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
+@media(max-width:820px){.rows{min-width:0;width:100%}}
+</style></head><body>
+<div class="wrap"><aside><a href="#compare">まず比べる</a><a href="#plan-1">01 決めたら、まとめて同じ仕分け</a><a href="#plan-2">02 名前ルールを覚えて次回も使う</a><a href="#plan-3">03 名前＋金額ぴったりで束ねる</a><a href="#plan-4">04 前回の答えを候補の先頭に</a><a href="#plan-5">05 似た名前をまとめる提案</a><div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/start/?v=179">今の仕分けナビ ↗</a></aside>
+<main>
+<div class="kicker">仕分けナビ ＼ 同じ名前・金額 ／</div>
+<h1>1件決めたら<span class="hl">残りも同じ</span>に</h1>
+<p class="lead">手数料は同じ名前で12件あるやぁん。1件ずつ同じ判断を繰り返す代わりに、<b>同じ名前・同じ金額を前回と同じ振り分けにする5案</b>やぁん。明細は端末の中だけで扱い、外部へ送らへんやぁん。</p>
+<div class="alert"><b>本番はまだ変えてへんやぁん。</b>選んでもらってから入れるやぁん。どの案も、金額が大きく違うもの・向きが逆のものは自動で混ぜへん設計にしてあるやぁん。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">推しは01。今の画面に一番小さく足せて、12件が1回の判断で終わるやぁん。</p>
+<div class="tblwrap"><table><thead><tr><th>案</th><th>やり方</th><th>誤判定の防ぎ方</th><th>総合</th></tr></thead><tbody><tr><td>01 決めたら、まとめて同じ仕分け<span class=rec>推し</span></td><td>1件決めた直後に「同じ名前の残りも？」と聞く</td><td>名前の完全一致＋入金／出金の向き一致が条件。金額が大きく違うもの（例：普段220円なのに…</td><td>94</td></tr><tr><td>02 名前ルールを覚えて次回も使う</td><td>「手数料＝支払手数料」を端末に覚えさせる</td><td>ルールには口座と向きも一緒に保存し、金額の幅（例：1,000円以下）を超えたら自動確定せ…</td><td>90</td></tr><tr><td>03 名前＋金額ぴったりで束ねる</td><td>同じ名前・同じ金額だけを1枚のカードにする</td><td>名前・金額・口座・向きの4つ一致だけ束ねる。日付が離れすぎたものや同日重複は束の中で印を…</td><td>88</td></tr><tr><td>04 前回の答えを候補の先頭に</td><td>自動では決めず、1タップで済む形にする</td><td>自動確定はしない。金額差が大きい・向きが逆・口座が違う場合は前回候補を出さず、通常の推測…</td><td>85</td></tr><tr><td>05 似た名前をまとめる提案</td><td>表記ゆれを寄せてから、まとめて仕分ける</td><td>数字のIDが違うものは絶対にまとめない。提案は必ず人の確認を挟み、まとめる前後の件数と代…</td><td>82</td></tr></tbody></table></div>
+<div class="scorebar"><div class="brow"><span>01 決めたら、まとめて同じ仕分け</span><div class="bbar"><i style="width:94%"></i></div><em>94</em></div><div class="brow"><span>02 名前ルールを覚えて次回も使う</span><div class="bbar"><i style="width:90%"></i></div><em>90</em></div><div class="brow"><span>03 名前＋金額ぴったりで束ねる</span><div class="bbar"><i style="width:88%"></i></div><em>88</em></div><div class="brow"><span>04 前回の答えを候補の先頭に</span><div class="bbar"><i style="width:85%"></i></div><em>85</em></div><div class="brow"><span>05 似た名前をまとめる提案</span><div class="bbar"><i style="width:82%"></i></div><em>82</em></div></div>
+<section class="plan" id="plan-1">
+<div class="hd"><div class="num">01</div><div><h3>決めたら、まとめて同じ仕分け</h3><div class="tag">1件決めた直後に「同じ名前の残りも？」と聞く</div></div></div>
+<div class="mock"><div class="rows"><div class="banner">手数料を<span class="y">支払手数料</span>にしたやぁん。同じ名前の残り11件も同じにする？</div><div class="row"><span>12/14 手数料</span><span class="amt">-308円</span></div><div class="row"><span>11/28 手数料</span><span class="amt">-220円</span></div><div class="row"><span>ほか9件</span><span class="tag2">合計 -2,640円</span></div><div class="chips2"><span class="chip yel">11件まとめて適用</span><span class="chip">この1件だけ</span><span class="chip">一覧で選ぶ</span></div></div><div class="flow"><div><i>1</i><span>手数料1件を「支払手数料」と決める</span></div><div><i>2</i><span>同じ名前・同じ向き（出金）の残り件数と合計を出す</span></div><div><i>3</i><span>押せば一括、間違えたら「まとめて取り消し」1回で戻る</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>今の画面のまま、覚える操作は1つだけ</li><li>12件が1回の判断で終わる</li><li>適用前に件数・合計・内訳が見える</li></ul></div>
+<div class="cell"><h4>誤判定の防ぎ方</h4><ul><li>名前の完全一致＋入金／出金の向き一致が条件。金額が大きく違うもの（例：普段220円なのに15,000円）は自動で外して別枠で見せる。判断済み・保留中は上書きしない。</li></ul></div></div>
+<div class="grid"><div class="cell"><h4>気をつける点</h4><ul><li>名前が同じでも中身が違う明細は混ざりうる</li></ul></div>
+<div class="cell"><h4>組み合わせ</h4><ul><li>他案と組み合わせ可。推しは01＋04、慣れたら02を足す形</li></ul></div></div>
+<div class="meter"><span>総合 94</span><div class="bar"><i style="width:94%"></i></div></div>
+</section><section class="plan" id="plan-2">
+<div class="hd"><div class="num">02</div><div><h3>名前ルールを覚えて次回も使う</h3><div class="tag">「手数料＝支払手数料」を端末に覚えさせる</div></div></div>
+<div class="mock"><div class="rows"><div class="row"><span><b>手数料</b> → 支払手数料</span><span class="tag2">12件に適用済み</span></div><div class="row"><span><b>振込 ストライプ</b> → 売上高</span><span class="tag2">8件</span></div><div class="row"><span>ルール一覧で直す・消す</span><span class="amt">端末内だけ</span></div><div class="chips2"><span class="chip sel">次回も自動で候補に</span><span class="chip">自動で確定まで</span></div></div><div class="flow"><div><i>1</i><span>決めた仕分けを名前ルールとして保存</span></div><div><i>2</i><span>次の取り込みでも最初から候補／確定済みで出す</span></div><div><i>3</i><span>ルール一覧からいつでも修正・削除</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>月が変わっても効くので一番時短になる</li><li>ゆりっぺ側でも同じ名前は迷わない</li><li>ルールが目に見える形で残る</li></ul></div>
+<div class="cell"><h4>誤判定の防ぎ方</h4><ul><li>ルールには口座と向きも一緒に保存し、金額の幅（例：1,000円以下）を超えたら自動確定せず確認に戻す。同じ名前に違う判断が出たらルールを止めて聞き直す。</li></ul></div></div>
+<div class="grid"><div class="cell"><h4>気をつける点</h4><ul><li>古いルールが今の実態とずれることがある</li></ul></div>
+<div class="cell"><h4>組み合わせ</h4><ul><li>他案と組み合わせ可。推しは01＋04、慣れたら02を足す形</li></ul></div></div>
+<div class="meter"><span>総合 90</span><div class="bar"><i style="width:90%"></i></div></div>
+</section><section class="plan" id="plan-3">
+<div class="hd"><div class="num">03</div><div><h3>名前＋金額ぴったりで束ねる</h3><div class="tag">同じ名前・同じ金額だけを1枚のカードにする</div></div></div>
+<div class="mock"><div class="rows"><div class="banner">手数料 <span class="y">-220円 × 6件</span>　合計 -1,320円</div><div class="row"><span>12/15・11/28・10/30 ほか</span><span class="tag2">同じ金額</span></div><div class="row"><span>手数料 -308円 × 3件は別カード</span><span class="amt">分けて判断</span></div><div class="chips2"><span class="chip yel">6件まとめて支払手数料</span><span class="chip">1件ずつ見る</span></div></div><div class="flow"><div><i>1</i><span>取り込み時に名前＋金額＋口座で束ねる</span></div><div><i>2</i><span>束を1枚のカードとして仕分ける</span></div><div><i>3</i><span>束を開けば1件ずつにも戻れる</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>金額まで同じなので誤判定が一番少ない</li><li>定期支払い・手数料・サブスクに強い</li><li>残り件数がぐっと減って見える</li></ul></div>
+<div class="cell"><h4>誤判定の防ぎ方</h4><ul><li>名前・金額・口座・向きの4つ一致だけ束ねる。日付が離れすぎたものや同日重複は束の中で印を付け、合計と期間を必ず表示する。</li></ul></div></div>
+<div class="grid"><div class="cell"><h4>気をつける点</h4><ul><li>金額が毎回違うものは束にならない</li></ul></div>
+<div class="cell"><h4>組み合わせ</h4><ul><li>他案と組み合わせ可。推しは01＋04、慣れたら02を足す形</li></ul></div></div>
+<div class="meter"><span>総合 88</span><div class="bar"><i style="width:88%"></i></div></div>
+</section><section class="plan" id="plan-4">
+<div class="hd"><div class="num">04</div><div><h3>前回の答えを候補の先頭に</h3><div class="tag">自動では決めず、1タップで済む形にする</div></div></div>
+<div class="mock"><div class="rows"><div class="row"><span>12/14 手数料</span><span class="amt">-308円</span></div><div class="chips2"><span class="chip sel">支払手数料（前回と同じ）</span><span class="chip">自費</span><span class="chip">保留</span></div><div class="warn">金額が前回と違うときは「前回 -220円」と添えて出す</div></div><div class="flow"><div><i>1</i><span>同じ名前の前回判断を候補の先頭に置く</span></div><div><i>2</i><span>合っていればそのまま押して次へ</span></div><div><i>3</i><span>違えば別の候補を選ぶだけ</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>誤判定がほぼ起きない一番安全な形</li><li>1件ずつ目で見て決められる</li><li>作るのが一番簡単</li></ul></div>
+<div class="cell"><h4>誤判定の防ぎ方</h4><ul><li>自動確定はしない。金額差が大きい・向きが逆・口座が違う場合は前回候補を出さず、通常の推測に戻す。</li></ul></div></div>
+<div class="grid"><div class="cell"><h4>気をつける点</h4><ul><li>12件なら12回押すので速さは中くらい</li></ul></div>
+<div class="cell"><h4>組み合わせ</h4><ul><li>他案と組み合わせ可。推しは01＋04、慣れたら02を足す形</li></ul></div></div>
+<div class="meter"><span>総合 85</span><div class="bar"><i style="width:85%"></i></div></div>
+</section><section class="plan" id="plan-5">
+<div class="hd"><div class="num">05</div><div><h3>似た名前をまとめる提案</h3><div class="tag">表記ゆれを寄せてから、まとめて仕分ける</div></div></div>
+<div class="mock"><div class="rows"><div class="row"><span>カードＣ１／カードC1／ｶｰﾄﾞC1</span><span class="tag2">同じかも？</span></div><div class="row"><span>デビット1 955719…／デビット1 621094…</span><span class="amt">番号違いは別</span></div><div class="chips2"><span class="chip yel">同じ名前としてまとめる</span><span class="chip">別々のまま</span></div></div><div class="flow"><div><i>1</i><span>全角半角・空白・カードラベル等のゆれを検出</span></div><div><i>2</i><span>「同じ名前としてまとめる？」と提案</span></div><div><i>3</i><span>OKした名前同士だけ案1の一括が効く</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>表記ゆれで束ね漏れる分を拾える</li><li>カード明細の長い名前にも効く</li></ul></div>
+<div class="cell"><h4>誤判定の防ぎ方</h4><ul><li>数字のIDが違うものは絶対にまとめない。提案は必ず人の確認を挟み、まとめる前後の件数と代表名を見せる。あいまい一致だけで自動適用はしない。</li></ul></div></div>
+<div class="grid"><div class="cell"><h4>気をつける点</h4><ul><li>似ているだけの別物を混ぜる危険がある</li></ul></div>
+<div class="cell"><h4>組み合わせ</h4><ul><li>他案と組み合わせ可。推しは01＋04、慣れたら02を足す形</li></ul></div></div>
+<div class="meter"><span>総合 82</span><div class="bar"><i style="width:82%"></i></div></div>
+</section>
+<section class="final"><h2>推しは01「決めたら、まとめて同じ仕分け」やぁん</h2>
+<p>まず01で手数料12件のような繰り返しを消して、自動で決めるのが怖い明細には04の候補先頭を組み合わせるのが一番バランスいいやぁん。月をまたいで効かせたくなったら02の名前ルールを足すやぁん。番号で選んでほしいやぁん、組み合わせも可やぁん。</p>
+<p><a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/start/?v=179">今の仕分けナビを開く ↗</a></p></section>
+<footer>玉179（仕分けナビ 同じ名前・金額の自動振り分け5案の件）／本番未変更、明細データは外部送信なし。</footer>
+</main></div>
+<nav class="mrail" aria-label="案へ移動"><div class="rail"><button type="button" data-target="plan-1">01<br>決めたら、ま</button><button type="button" data-target="plan-2">02<br>名前ルールを</button><button type="button" data-target="plan-3">03<br>名前＋金額ぴ</button><button type="button" data-target="plan-4">04<br>前回の答えを</button><button type="button" data-target="plan-5">05<br>似た名前をま</button></div></nav>
+<script>
+document.querySelectorAll('.mrail button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.mrail button').forEach(x=>x.classList.toggle('on',x===b));
+ document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script></body></html>
