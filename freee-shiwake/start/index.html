@@ -374,6 +374,13 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 @media(max-width:899px){.keyhint{display:none}.opt .keynum{display:none}}
 @media(max-width:899px){.aibox{flex:1 1 auto;min-height:110px;max-height:none}.guess{flex:0 1 auto}}
 @media(max-width:899px){#card{overflow-y:auto}.guess{flex:0 0 auto;align-items:flex-start}.meanbox{flex:0 0 auto}}
+
+/* 玉179 下の方にスライドできない修正：カード内を最後までスクロール可能に */
+.center{min-height:0}
+#card{overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(17,38,92,.35) transparent}
+#card>*{flex-shrink:0}
+.aibox{max-height:none;overflow:visible}
+@media(max-width:899px){#card{overflow-y:auto}.aibox{flex:0 0 auto;min-height:0;max-height:none}}
 </style></head><body><div class="wrap">
 <div class="top"><h1><img class="logo" src="../logo-shiwake-navi.png" alt="仕分けナビ"></h1>
 <div class="topbtns"><button class="topbtn primary" id="openImport">自分の明細</button><button class="topbtn" id="openExport">結果を出す</button><button class="topbtn" id="openReport">困ったら報告</button><a class="help" href="../guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div></div>
