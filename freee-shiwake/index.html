@@ -329,6 +329,15 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 .mailrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
 .mailbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:2px solid #1c2438;background:#ffe45c;color:#1c2438;border-radius:999px;padding:8px 18px;font-weight:900;font-size:14.5px;cursor:pointer}
 .mailnote{font-size:12.5px;font-weight:700;color:#5b6b93;line-height:1.5}
+
+/* 玉179 同名1・4・5 まとめて同じ仕分け／前回候補先頭／似た名前 */
+.bulkbox{margin-top:12px;border:2.5px solid #1c2438;background:#fff8d6;border-radius:16px;padding:14px 16px;line-height:1.65;font-weight:800}
+.bulkbox .brow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.bulkbtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:2px solid #1c2438;border-radius:999px;padding:8px 18px;font-weight:900;font-size:14.5px;cursor:pointer;background:#fff;color:#1c2438}
+.bulkbtn.main{background:#ffe45c}
+.undobar{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#eef4ff;border:2px solid #b9cdf5;border-radius:14px;padding:10px 14px;font-weight:800;line-height:1.6}
+.opt.prev{border-color:#1c2438;background:#ffe45c}
+.simnote{margin-top:10px;font-size:13px;font-weight:800;color:#5b6b93;line-height:1.6}
 </style></head><body><div class="wrap">
 <div class="top"><h1><img class="logo" src="logo-shiwake-navi.png" alt="仕分けナビ"></h1>
 <div class="topbtns"><button class="topbtn primary" id="openImport">自分の明細</button><button class="topbtn" id="openExport">結果を出す</button><button class="topbtn" id="openReport">困ったら報告</button><a class="help" href="guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div></div>
@@ -518,6 +527,48 @@ if(!ans){ans={};if(items===defaultItems){const old=JSON.parse(localStorage.getIt
 const $=id=>document.getElementById(id);
 const chip=a=>a?(a==='保留'?'<span class="chip hold">保留</span>':'<span class="chip done">'+esc(a)+'</span>'):'<span class="chip">未判断</span>';
 function save(){localStorage.setItem(ansKey,JSON.stringify(ans))}
+/* 玉179 同名1・4・5 */
+let bulkPrompt=null,lastBulk=null;
+const normName=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s　・.,、。\-_()（）\[\]「」『』:：;；/／\\|｜+＋*＊#＃@＠!！?？'"]/g,'');
+const idNums=s=>(String(s).normalize('NFKC').match(/\d{4,}/g)||[]);
+function amtOk(a,b){const x=Math.abs(a),y=Math.abs(b);if(!x||!y)return false;return Math.max(x,y)/Math.min(x,y)<=5}
+function idOk(a,b){const x=idNums(a),y=idNums(b);if(!x.length||!y.length)return true;return x.some(v=>y.includes(v))}
+function sameGroup(idx,similar){
+ const it=items[idx],out=[];
+ items.forEach((x,j)=>{if(j===idx||ans[keyOf(x,j)])return;
+  if(Math.sign(x[1])!==Math.sign(it[1])||!amtOk(x[1],it[1])||!idOk(x[2],it[2]))return;
+  const exact=x[2]===it[2];
+  const na=normName(x[2]),nb=normName(it[2]);
+  const sim=!exact&&(na===nb||(na.length>=5&&nb.length>=5&&(na.startsWith(nb.slice(0,6))||nb.startsWith(na.slice(0,6)))));
+  if(exact||(similar&&sim))out.push(j)});
+ return out;
+}
+function similarCount(idx){return sameGroup(idx,true).length-sameGroup(idx,false).length}
+function prevAnswer(idx){
+ const it=items[idx];let found='';
+ items.forEach((x,j)=>{if(j!==idx&&x[2]===it[2]&&Math.sign(x[1])===Math.sign(it[1])){const a=ans[keyOf(x,j)];if(a&&a!=='保留')found=a}});
+ return found;
+}
+function nextUndecided(from){for(let j=from;j<items.length;j++)if(!ans[keyOf(items[j],j)])return j;for(let j=0;j<from;j++)if(!ans[keyOf(items[j],j)])return j;return Math.min(from,items.length-1)}
+function decide(val){
+ const it=items[i];ans[keyOf(it,i)]=val;save();lastBulk=null;
+ const group=val==='保留'?[]:sameGroup(i,false);
+ const sim=val==='保留'?0:similarCount(i);
+ if(group.length||sim){bulkPrompt={idx:i,val,group,sim};render();return}
+ bulkPrompt=null;i=nextUndecided(i+1);render();
+}
+function applyBulk(includeSimilar){
+ if(!bulkPrompt)return;
+ const {idx,val}=bulkPrompt;const group=sameGroup(idx,includeSimilar);
+ const prev={};group.forEach(j=>{prev[keyOf(items[j],j)]=ans[keyOf(items[j],j)]||null;ans[keyOf(items[j],j)]=val});
+ save();lastBulk={val,count:group.length,prev};bulkPrompt=null;i=nextUndecided(idx+1);render();
+}
+function undoBulk(){
+ if(!lastBulk)return;
+ Object.entries(lastBulk.prev).forEach(([k,v])=>{if(v)ans[k]=v;else delete ans[k]});
+ save();lastBulk=null;render();
+}
+
 function render(){const it=items[i];
  $('prog').textContent=(i+1)+'/'+items.length;$('bar').style.width=((i+1)/items.length*100)+'%';$('listtitle').textContent=items.length+'件一覧';$('remain').textContent='未判断 '+(items.length-Object.keys(ans).length)+'件';
  $('done').textContent=Object.keys(ans).filter(k=>ans[k]!=='保留').length;
@@ -528,10 +579,21 @@ function render(){const it=items[i];
  const q=($('search').value||'').trim().toLowerCase();$('list').innerHTML=items.map((x,j)=>({x,j})).filter(({x})=>!q||x[2].toLowerCase().includes(q)).map(({x,j})=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${esc(x[2])}</span><span class="a">${x[1].toLocaleString()}円</span>${chip(ans[keyOf(x,j)])}</div>`).join('');
  document.querySelectorAll('#list .row').forEach(r=>r.onclick=()=>{i=+r.dataset.j;render()});
  const sel=document.querySelector('#list .row.sel');if(sel&&window.innerWidth>=900)sel.scrollIntoView({block:'nearest'});
- $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div><div class="mailrow"><button class="mailbtn" id="mailSearch" type="button">メールで購入証明を探す</button><span class="mailnote">押した時だけ、金額と日付でGmailを開きます</span></div><div class="opts">${it[4].map(o=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!it[4].includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}">`;
+ const pa=prevAnswer(i);const opts=pa?[pa,...it[4].filter(o=>o!==pa)]:it[4];
+ const simN=similarCount(i);
+ let extra='';
+ if(lastBulk)extra+=`<div class="undobar"><span>同じ名前の${lastBulk.count}件も「${esc(lastBulk.val)}」にしました。</span><button class="bulkbtn" id="undoBulk" type="button">まとめて取り消す</button></div>`;
+ if(bulkPrompt&&bulkPrompt.idx===i){const g=bulkPrompt.group;const tot=g.reduce((t,j)=>t+items[j][1],0);
+  extra+=`<div class="bulkbox"><div>同じ名前の残り${g.length}件（合計${tot.toLocaleString()}円）も「${esc(bulkPrompt.val)}」にしますか？${bulkPrompt.sim?`似た名前も${bulkPrompt.sim}件あります。`:''}</div><div class="brow">${g.length?'<button class="bulkbtn main" id="bulkYes" type="button">まとめて同じにする</button>':''}${bulkPrompt.sim?'<button class="bulkbtn" id="bulkSim" type="button">似た名前も含める</button>':''}<button class="bulkbtn" id="bulkNo" type="button">この1件だけ</button></div></div>`}
+ else if(simN)extra+=`<div class="simnote">似た名前の明細が${simN}件あります。決めた時に、まとめるか聞きます。</div>`;
+ $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div>${extra}<div class="mailrow"><button class="mailbtn" id="mailSearch" type="button">メールで購入証明を探す</button><span class="mailnote">押した時だけ、金額と日付でGmailを開きます</span></div><div class="opts">${opts.map(o=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''} ${o===pa?'prev':''}" data-o="${esc(o)}">${o===pa?'前回：':''}${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!opts.includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}">`;
+ const by=$('bulkYes');if(by)by.onclick=()=>applyBulk(false);
+ const bs=$('bulkSim');if(bs)bs.onclick=()=>applyBulk(true);
+ const bn=$('bulkNo');if(bn)bn.onclick=()=>{bulkPrompt=null;i=nextUndecided(i+1);render()};
+ const ub=$('undoBulk');if(ub)ub.onclick=undoBulk;
  const mb=$('mailSearch');if(mb)mb.onclick=()=>window.open(gmailSearchUrl(it),'_blank','noopener');
- document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[keyOf(it,i)]=b.dataset.o;save();if(i<items.length-1)i++;render()});
- $('free').onchange=e=>{if(e.target.value){ans[keyOf(it,i)]=e.target.value;save();render()}};
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>decide(b.dataset.o));
+ $('free').onchange=e=>{if(e.target.value)decide(e.target.value)};
 }
 
 function gmailSearchUrl(it){
