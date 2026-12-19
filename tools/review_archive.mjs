@@ -5,7 +5,11 @@
 //
 // 非公開の生徒フォルダ（リポジトリの外。例 ~/workspace/lesson-memo-db/review-archive/robert-walker/）
 //   config.json   {token, salt(base64), passphrase, iterations}   ← 合言葉はここだけ。リポジトリに入れない
-//   student.json  {name, title, title_en, start}
+//   student.json  {name, title, title_en, start, default_lang?}
+//                 default_lang "ja"／"en" を付けると、あ＝日本語本文／EN＝英語本文の言語切り替えになり、
+//                 開いた瞬間はその言語で表示され、初回だけ右上ボタンから切り替え案内の吹き出しが出る。
+//                 英会話回（生徒が日本人）は "ja"、日本語初心者回は "en" を選ぶ。無ければ従来形
+//                 （あ＝ふりがな／EN＝英語訳を全部開く、日本語本文デフォルト）。
 //   next.html     「次のレッスンで聞きたいこと」ブロック（毎回差し替え）
 //   note.css      ノートの見た目
 //   lessons/<YYYY-MM-DD>/meta.json, body.html, audio/<n>.mp3
@@ -22,6 +26,7 @@
 //       notes/<token>/d/*.bin       （AES-GCM で暗号化した中身。読める文は残らない）
 // ハイライト必須：読み物本文の重要表現・文法には <span class="mk">…</span> を付ける。
 // 日本語レッスンは日本語本文、英会話レッスンは英語本文と日本語訳の対応部分の両方。
+// default_lang 付き（言語切り替え）では、どちらの言語で開いてもハイライトが残るよう両言語に付ける。
 // 今日の表現・文法チップに出した表現は、本文に出てくる箇所へ必ず付ける（2026-12-16 ユウキ指摘）。
 // 1回分を足すときは lessons/ に日付フォルダを足して、next.html を差し替えて、もう一度実行するだけ。
 // URL と合言葉は変わらない。

@@ -100,7 +100,7 @@ details.omk .nx{margin-top:10px}
 
 .loading{padding:40px 0;text-align:center;color:#5b6b93;font-weight:700}
 
-/* 英会話ノート：初回だけ右上ボタンから出す言語切り替えの吹き出し（案1 ボタン吹き出し） */
+/* 言語切り替えノート：初回だけ右上ボタンから出す吹き出し（案1 ボタン吹き出し） */
 .lbar{position:relative}
 .langhint{position:absolute;top:44px;right:0;width:190px;background:#12275e;color:#fff;border-radius:13px;padding:10px 12px;font-weight:800;font-size:12.5px;line-height:1.55;box-shadow:0 8px 20px rgba(18,39,94,.3);z-index:5;opacity:0;transform:translateY(-4px);transition:opacity .35s,transform .35s;pointer-events:none}
 .langhint:before{content:"";position:absolute;top:-7px;right:34px;border:7px solid transparent;border-bottom-color:#12275e;border-top:0}
@@ -119,7 +119,7 @@ details.omk .nx{margin-top:10px}
 </div></div>
 <div id="app"></div>
 <script>
-const SALT="vHjNVs/DYXy7A8DuAiBcEA==",ITER=600000,LSALT="qhfqwRhxZY43I+hrozv6Uw==",MSALT="jsUeBBc3nlIE8J6bavWHVw==",MITER=600000,LS="rn:zVtAh9DrmcMqBd5w",MLS="rn:masterkey",V="mxtr6z2k";
+const SALT="vHjNVs/DYXy7A8DuAiBcEA==",ITER=600000,LSALT="qhfqwRhxZY43I+hrozv6Uw==",MSALT="jsUeBBc3nlIE8J6bavWHVw==",MITER=600000,LS="rn:zVtAh9DrmcMqBd5w",MLS="rn:masterkey",V="mxtrjmp9";
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const ub64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
 let KEY=null,DATA=null;
@@ -187,22 +187,29 @@ function foot(){return `<footer>ユウキ先生のレッスンの記録から作
 function wire(){
  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
  const tf=$('#tfuri'),tn=$('#ten');
- // 英会話ノート（本文が英語・訳が「日本語」details）は、あ＝日本語本文／EN＝英語本文の切り替えにする。
- // 日本語レッスンのノート（本文が日本語・訳が English details）は従来どおり、あ＝ふりがな／EN＝英語訳を全部開く。
- const ja=$$('details.en').filter(d=>{const s=d.querySelector('summary');return s&&s.textContent.includes('日本語');});
- if(tf&&tn&&ja.length){
-  // 英会話ノートは日本語デフォルト（生徒は日本人。英語で開くと切り替えられないと勘違いしやすいため）
-  let mode='ja';
+ // student.json の default_lang（"ja"／"en"）がある生徒は、あ＝日本語本文／EN＝英語本文の
+ // 言語切り替えにする。英会話回（そうたさん）は日本語デフォルト（生徒は日本人。英語で開くと
+ // 切り替えられないと勘違いしやすいため）、日本語初心者回（Leonardoさん）は英語デフォルト
+ // （開いた瞬間に英語で読めるように）。本文の言語は details の見出しで判定する：
+ // 訳が「日本語」details なら本文は英語、訳が English details なら本文は日本語。
+ // default_lang が無い日本語レッスンのノートは従来どおり、あ＝ふりがな／EN＝英語訳を全部開く。
+ const def=(DATA.default_lang==='en'||DATA.default_lang==='ja')?DATA.default_lang:null;
+ const dets=$$('details.en').filter(d=>d.closest('.ch')&&d.closest('.ch').querySelector('.story'));
+ const ja=dets.filter(d=>{const s=d.querySelector('summary');return s&&s.textContent.includes('日本語');});
+ if(tf&&tn&&def&&dets.length){
+  const bodyLang=ja.length?'en':'ja';
+  let mode=bodyLang;
   tf.title='日本語';tf.setAttribute('aria-label','日本語');tn.title='English';tn.setAttribute('aria-label','English');
   const set=()=>{tf.setAttribute('aria-pressed',mode==='ja');tn.setAttribute('aria-pressed',mode==='en');};
-  const swap=()=>{ja.forEach(d=>{const ch=d.closest('.ch'),st=ch&&ch.querySelector('.story');if(!st)return;
+  const swap=()=>{dets.forEach(d=>{const ch=d.closest('.ch'),st=ch&&ch.querySelector('.story');if(!st)return;
    const sum=d.querySelector('summary');
    const trans=[...d.childNodes].filter(n=>n!==sum).map(n=>n.nodeType===3?n.textContent:n.outerHTML).join('');
    const main=st.innerHTML;st.innerHTML=trans;
    d.innerHTML=`<summary>${mode==='ja'?'English':'日本語'}</summary>`+main;d.open=false;});};
   tf.onclick=()=>{hideHint();if(mode==='ja')return;mode='ja';swap();set();};
   tn.onclick=()=>{hideHint();if(mode==='en')return;mode='en';swap();set();};
-  swap();set();
+  if(mode!==def){mode=def;swap();}
+  set();
   // 初回だけ、右上ボタンから吹き出しで言語切り替えを案内する（案1）。数秒で消え、次回からは出ない
   let hint=null;
   function hideHint(){if(hint){hint.classList.remove('show');const h=hint;hint=null;setTimeout(()=>h.remove(),400);}}
@@ -211,7 +218,7 @@ function wire(){
     store.set(LS+':langhint','1');
     const bar=tf.closest('.lbar'),tg=tf.closest('.tg2');
     if(bar&&tg){hint=document.createElement('div');hint.className='langhint';
-     hint.innerHTML='ここをタップすると英語に切り替えられます<small>Tap EN for English</small>';
+     hint.innerHTML=def==='en'?'Tap here to switch to Japanese<small>あ をタップすると日本語に切り替えられます</small>':'ここをタップすると英語に切り替えられます<small>Tap EN for English</small>';
      bar.appendChild(hint);tg.classList.add('pulse');
      requestAnimationFrame(()=>requestAnimationFrame(()=>hint&&hint.classList.add('show')));
      setTimeout(hideHint,4200);}
