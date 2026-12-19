@@ -413,9 +413,10 @@ function guessFor(name,amount,count){
   [/携帯|電話|通信|インターネット|wi-?fi|ドコモ|ソフトバンク|楽天モバイル/,'多分電話やネットの料金だと思われます。仕事でも使うなら通信費です。',['通信費','自費','保留']],
   [/税|年金|保険|国民健康/,'多分税金や保険のお金だと思われます。種類で扱いが変わるため、迷えば保留が安全です。',['租税公課','自費','保留']],
   [/書店|ブック|本屋|kindle/,'多分本の買い物だと思われます。仕事の勉強なら新聞図書費です。',['新聞図書費','自費','保留']],
+  [/手数料/,'多分銀行やカードの手数料だと思われます。仕事の口座なら支払手数料です。',['支払手数料','自費','保留']],
   [/振込|入金|売上/,'多分お金が入ってきた明細だと思われます。仕事の収入なら売上高です。',['売上高','雑収入','保留']]
  ];
- for(const [re,g,opts] of rules){if(re.test(n))return [g+(count>1?' 同じ名前が'+count+'件あります。':'') ,opts]}
+ for(const [re,g,opts] of rules){if(!re.test(n))continue;const income=opts.includes('売上高');if(income&&amount<=0)continue;if(!income&&amount>0)continue;return [g+(count>1?' 同じ名前が'+count+'件あります。':'') ,opts]}
  if(amount>0)return ['多分お金が入ってきた明細だと思われます。仕事の収入かどうかで分けてください。'+(count>1?' 同じ名前が'+count+'件あります。':''),['売上高','雑収入','保留']];
  return ['店名だけでは決めきれない支払いだと思われます。仕事で使った物なら事業経費、自分の物なら自費です。'+(count>1?' 同じ名前が'+count+'件あります。':''),['自費','事業経費','保留']];
 }
@@ -471,8 +472,13 @@ function parseItems(text){
   let date='',name='',amount=null;
   if(di>=0)date=parseDateCell(cells[di]);
   if(!date){for(const c of cells){date=parseDateCell(c);if(date)break}}
-  if(header){for(let c=0;c<header.length;c++){if(/摘要|取引内容|ご利用店名|利用店名|店名|取引先|相手先|内容|名称|備考/.test(header[c])&&cells[c]){name=cells[c];break}}}
-  if(ii>=0||oi>=0){const inn=ii>=0?parseAmount(cells[ii]):null,out=oi>=0?parseAmount(cells[oi]):null;
+  const stIdx=cells.findIndex(c=>/^(登録済|登録待ち|無視|未処理|処理済)$/.test(c));
+  if(stIdx>=5){const dIdx=cells.findIndex(c=>parseDateCell(c));
+   if(dIdx>=0&&dIdx+3<stIdx){date=parseDateCell(cells[dIdx]);name=cells[dIdx+1]||'';
+    const inn=parseAmount(cells[dIdx+2]),out=parseAmount(cells[dIdx+3]);
+    amount=inn?Math.abs(inn):out?-Math.abs(out):0;}}
+  if(header&&!name){for(let c=0;c<header.length;c++){if(/摘要|取引内容|ご利用店名|利用店名|店名|取引先|相手先|内容|名称|備考/.test(header[c])&&cells[c]){name=cells[c];break}}}
+  if(amount===null&&(ii>=0||oi>=0)){const inn=ii>=0?parseAmount(cells[ii]):null,out=oi>=0?parseAmount(cells[oi]):null;
    if(inn)amount=Math.abs(inn);else if(out)amount=-Math.abs(out);}
   if(amount===null&&ai>=0){amount=parseAmount(cells[ai]);
    if(amount!==null&&cardLike&&ti<0)amount=-Math.abs(amount);}
@@ -480,7 +486,7 @@ function parseItems(text){
   if(amount!==null&&ti>=0&&/入金|収入/.test(cells[ti]||''))amount=Math.abs(amount);
   if(amount===null){
    const nums=cells.map(parseAmount).filter(v=>v!==null&&Math.abs(v)>=10&&!/^\d{4}$/.test(String(v)));
-   if(nums.length)amount=nums[nums.length-1];
+   if(nums.length)amount=nums.length>=3?nums[nums.length-2]:nums[nums.length-1];
   }
   if(!name){
    const texts=cells.filter(c=>c&&parseDateCell(c)!==date||c&&!parseDateCell(c)).filter(c=>c&&parseAmount(c)===null&&!/入金|出金|収入|支出|未処理|処理済|登録済|登録待ち/.test(c));
@@ -513,7 +519,7 @@ function render(){const it=items[i];
  $('hold').textContent=Object.values(ans).filter(v=>v==='保留').length;
  $('sum').textContent=items.reduce((s,x,j)=>s+(ans[keyOf(x,j)]&&ans[keyOf(x,j)]!=='保留'&&x[1]<0?-x[1]:0),0).toLocaleString()+'円';
  const bc={};Object.values(ans).forEach(v=>bc[v]=(bc[v]||0)+1);
- $('break').innerHTML=Object.keys(bc).length?'<ul>'+Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<li><span>'+esc(k)+'</span><b>'+v+'件</b></li>').join('')+'</ul>':'<p class="empty">まだ判断がありません。左の一覧か中央の選択肢から始められます。</p>';
+ $('break').innerHTML=(!localStorage.getItem('shiwake-parser-v2')&&items.length?'<p class="empty" style="color:#b42318">明細の読み取りを直しました。前に貼った分は残高を金額と読み違えているかもしれません。「自分の明細」から表全体を貼り直すと、古い分と入れ替わって直ります。</p>':'')+(Object.keys(bc).length?'<ul>'+Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<li><span>'+esc(k)+'</span><b>'+v+'件</b></li>').join('')+'</ul>':'<p class="empty">まだ判断がありません。左の一覧か中央の選択肢から始められます。</p>');
  const q=($('search').value||'').trim().toLowerCase();$('list').innerHTML=items.map((x,j)=>({x,j})).filter(({x})=>!q||x[2].toLowerCase().includes(q)).map(({x,j})=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${esc(x[2])}</span><span class="a">${x[1].toLocaleString()}円</span>${chip(ans[keyOf(x,j)])}</div>`).join('');
  document.querySelectorAll('#list .row').forEach(r=>r.onclick=()=>{i=+r.dataset.j;render()});
  const sel=document.querySelector('#list .row.sel');if(sel&&window.innerWidth>=900)sel.scrollIntoView({block:'nearest'});
@@ -550,7 +556,8 @@ function updateImportCount(msg){
 }
 function addParsed(parsed,label){
  if(!parsed.length){updateImportCount('明細が見つかりませんでした。日付・名前・金額が入った表を貼ってください。');return 0}
- const base=items===defaultItems?[]:items.slice();
+ let base=items===defaultItems?[]:items.slice();let replaced=0;
+ if(!localStorage.getItem('shiwake-parser-v2')&&base.length&&parsed.length>=base.length*0.5){replaced=base.length;base=[]}
  const have={};base.forEach(x=>{const k=x[0]+'|'+x[1]+'|'+x[2];have[k]=(have[k]||0)+1});
  const seen={};let added=0,skipped=0;
  parsed.forEach(x=>{const k=x[0]+'|'+x[1]+'|'+x[2];seen[k]=(seen[k]||0)+1;
@@ -559,10 +566,10 @@ function addParsed(parsed,label){
  items=base.map(x=>{const [g,opts]=guessFor(x[2],x[1],counts[x[2]]);return [x[0],x[1],x[2],g,opts]});
  ansKey='shiwake-mine-ans-v1';
  try{ans=JSON.parse(localStorage.getItem(ansKey)||'{}')}catch(e){ans={}}
- localStorage.setItem('shiwake-imported-items-v1',JSON.stringify(items));
+ localStorage.setItem('shiwake-imported-items-v1',JSON.stringify(items));localStorage.setItem('shiwake-parser-v2','1');
  if(i>=items.length)i=0;
  render();
- updateImportCount(label+' '+added+'件足しました。今全部で'+items.length+'件です。'+(skipped?'重なった'+skipped+'件は除きました。':'')+'続きがあれば次を貼ってください。全部入ったら「仕分けを始める」を押してください。');
+ updateImportCount(label+' '+added+'件足しました。今全部で'+items.length+'件です。'+(replaced?'読み取り修正前の古い'+replaced+'件は入れ替えました。':'')+(skipped?'重なった'+skipped+'件は除きました。':'')+'続きがあれば次を貼ってください。全部入ったら「仕分けを始める」を押してください。');
  return added;
 }
 $('openImport').onclick=()=>{updateImportCount('');$('importer').classList.add('open')};
