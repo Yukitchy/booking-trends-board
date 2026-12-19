@@ -362,6 +362,16 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 .meanbox b.t{display:block;font-size:13px;color:#11265c}
 .meanbox a{color:#11265c;font-weight:900}
 
+/* 玉179 同名追加2 いつもと違う額だけ止める／5 キーボード高速モード */
+.oddbox{margin-top:12px;border:2.5px solid #b42318;background:#fff1f0;border-radius:16px;padding:14px 16px;line-height:1.7;font-weight:800;color:#7a1a12}
+.chip.odd{background:#b42318;border-color:#b42318;color:#fff}
+.row .chips{grid-area:chip;justify-self:end;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.opt .keynum{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:24px;height:24px;margin-right:8px;border-radius:7px;background:#11265c;color:#fff;font-size:13px;font-weight:900;line-height:1}
+.opt.sel .keynum{background:#ffe45c;color:#11265c}
+.keyhint{margin-top:10px;font-size:12.5px;font-weight:800;color:#5b6b93;line-height:1.9;text-align:center}
+.keyhint span{white-space:nowrap}
+.keyhint b{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border:1.5px solid #b9cdf5;border-bottom-width:3px;border-radius:6px;background:#fff;color:#11265c;font-size:12px;line-height:1;vertical-align:-5px}
+@media(max-width:899px){.keyhint{display:none}.opt .keynum{display:none}}
 @media(max-width:899px){.aibox{flex:1 1 auto;min-height:110px;max-height:none}.guess{flex:0 1 auto}}
 @media(max-width:899px){#card{overflow-y:auto}.guess{flex:0 0 auto;align-items:flex-start}.meanbox{flex:0 0 auto}}
 </style></head><body><div class="wrap">
@@ -565,9 +575,24 @@ const normName=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s　・.,
 const idNums=s=>(String(s).normalize('NFKC').match(/\d{4,}/g)||[]);
 function amtOk(a,b){const x=Math.abs(a),y=Math.abs(b);if(!x||!y)return false;return Math.max(x,y)/Math.min(x,y)<=5}
 function idOk(a,b){const x=idNums(a),y=idNums(b);if(!x.length||!y.length)return true;return x.some(v=>y.includes(v))}
+/* 玉179 同名追加2 いつもと違う額だけ止める（印だけ・自動では決めない） */
+function oddInfo(idx){
+ const it=items[idx];
+ const grp=items.filter(x=>x[2]===it[2]&&Math.sign(x[1])===Math.sign(it[1]));
+ if(grp.length<4)return null;
+ const amts=grp.map(x=>Math.abs(x[1])).sort((a,b)=>a-b);
+ const mid=Math.floor(amts.length/2);
+ const med=amts.length%2?amts[mid]:(amts[mid-1]+amts[mid])/2;
+ if(!med)return null;
+ const tight=amts.filter(a=>a>=med/2&&a<=med*2).length;
+ if(tight<Math.ceil(grp.length*0.6))return null;
+ const amt=Math.abs(it[1]);const ratio=amt/med;
+ if((ratio>=3||ratio<=1/3)&&Math.abs(amt-med)>=1000)return {n:grp.length,med:med,amt:amt,ratio:ratio};
+ return null;
+}
 function sameGroup(idx,similar){
  const it=items[idx],out=[];
- items.forEach((x,j)=>{if(j===idx||ans[keyOf(x,j)])return;
+ items.forEach((x,j)=>{if(j===idx||ans[keyOf(x,j)]||oddInfo(j))return;
   if(Math.sign(x[1])!==Math.sign(it[1])||!amtOk(x[1],it[1])||!idOk(x[2],it[2]))return;
   const exact=x[2]===it[2];
   const na=normName(x[2]),nb=normName(it[2]);
@@ -584,8 +609,8 @@ function prevAnswer(idx){
 function nextUndecided(from){for(let j=from;j<items.length;j++)if(!ans[keyOf(items[j],j)])return j;for(let j=0;j<from;j++)if(!ans[keyOf(items[j],j)])return j;return Math.min(from,items.length-1)}
 function decide(val){
  const it=items[i];ans[keyOf(it,i)]=val;save();lastBulk=null;
- const group=val==='保留'?[]:sameGroup(i,false);
- const sim=val==='保留'?0:similarCount(i);
+ const group=val==='保留'||oddInfo(i)?[]:sameGroup(i,false);
+ const sim=val==='保留'||oddInfo(i)?0:similarCount(i);
  if(group.length||sim){bulkPrompt={idx:i,val,group,sim};render();return}
  bulkPrompt=null;i=nextUndecided(i+1);render();
 }
@@ -609,7 +634,7 @@ const it=items[i];
  $('sum').textContent=items.reduce((s,x,j)=>s+(ans[keyOf(x,j)]&&ans[keyOf(x,j)]!=='保留'&&x[1]<0?-x[1]:0),0).toLocaleString()+'円';
  const bc={};Object.values(ans).forEach(v=>bc[v]=(bc[v]||0)+1);
  $('break').innerHTML=(!localStorage.getItem('shiwake-parser-v2')&&items.length?'<p class="empty" style="color:#b42318">明細の読み取りを直しました。前に貼った分は残高を金額と読み違えているかもしれません。「自分の明細」から表全体を貼り直すと、古い分と入れ替わって直ります。</p>':'')+(Object.keys(bc).length?'<ul>'+Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<li><span>'+esc(k)+'</span><b>'+v+'件</b></li>').join('')+'</ul>':'<p class="empty">まだ判断がありません。左の一覧か中央の選択肢から始められます。</p>');
- renderPiles();const q=($('search').value||'').trim().toLowerCase();$('list').innerHTML=items.map((x,j)=>({x,j})).filter(({x,j})=>(!q||x[2].toLowerCase().includes(q))&&(!pileFilter||pileOf(j)===pileFilter)).map(({x,j})=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${esc(x[2])}</span><span class="a">${x[1].toLocaleString()}円</span>${receiptMatch[keyOf(x,j)]?'<span class="chip rcpt">レシートあり</span>':''}${chip(ans[keyOf(x,j)])}</div>`).join('');
+ renderPiles();const q=($('search').value||'').trim().toLowerCase();$('list').innerHTML=items.map((x,j)=>({x,j})).filter(({x,j})=>(!q||x[2].toLowerCase().includes(q))&&(!pileFilter||(pileFilter==='odd'?!!oddInfo(j):pileOf(j)===pileFilter))).map(({x,j})=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${esc(x[2])}</span><span class="a">${x[1].toLocaleString()}円</span><span class="chips">${oddInfo(j)?'<span class="chip odd">額が違う</span>':''}${receiptMatch[keyOf(x,j)]?'<span class="chip rcpt">レシートあり</span>':''}${chip(ans[keyOf(x,j)])}</span></div>`).join('');
  document.querySelectorAll('#list .row').forEach(r=>r.onclick=()=>{i=+r.dataset.j;render()});
  const sel=document.querySelector('#list .row.sel');if(sel&&window.innerWidth>=900)sel.scrollIntoView({block:'nearest'});
  const pa=prevAnswer(i);const opts=pa?[pa,...it[4].filter(o=>o!==pa)]:it[4];
@@ -618,9 +643,10 @@ const it=items[i];
  if(lastBulk)extra+=`<div class="undobar"><span>同じ名前の${lastBulk.count}件も「${esc(lastBulk.val)}」にしました。</span><button class="bulkbtn" id="undoBulk" type="button">まとめて取り消す</button></div>`;
  if(bulkPrompt&&bulkPrompt.idx===i){const g=bulkPrompt.group;const tot=g.reduce((t,j)=>t+items[j][1],0);
   extra+=`<div class="bulkbox"><div>同じ名前の残り${g.length}件（合計${tot.toLocaleString()}円）も「${esc(bulkPrompt.val)}」にしますか？${bulkPrompt.sim?`似た名前も${bulkPrompt.sim}件あります。`:''}</div><div class="brow">${g.length?'<button class="bulkbtn main" id="bulkYes" type="button">まとめて同じにする</button>':''}${bulkPrompt.sim?'<button class="bulkbtn" id="bulkSim" type="button">似た名前も含める</button>':''}<button class="bulkbtn" id="bulkNo" type="button">この1件だけ</button></div></div>`}
- const pileNow=pileOf(i);if(pileNow==='unknown')extra+=`<div class="simnote">この明細は「不明・高額」の山です。ここだけ人が見てください。</div>`;if(receiptMatch[keyOf(it,i)])extra+=`<div class="simnote">レシートと合いました（${esc(receiptMatch[keyOf(it,i)])}）。証憑があるので安心して仕分けられます。</div>`;
+ const odd=oddInfo(i);if(odd)extra+=`<div class="oddbox"><b>いつもと違う額です。</b>同じ名前「${esc(it[2])}」${odd.n}件の真ん中は約${Math.round(odd.med).toLocaleString()}円で、この明細は${odd.amt.toLocaleString()}円（約${odd.ratio>=1?odd.ratio.toFixed(1)+'倍':'1/'+(1/odd.ratio).toFixed(1)}）です。まとめて同じ仕分けには入れないので、ここだけ確認してください。</div>`;
+ const pileNow=pileOf(i);if(pileNow==='unknown'&&!odd)extra+=`<div class="simnote">この明細は「不明・高額」の山です。ここだけ人が見てください。</div>`;if(receiptMatch[keyOf(it,i)])extra+=`<div class="simnote">レシートと合いました（${esc(receiptMatch[keyOf(it,i)])}）。証憑があるので安心して仕分けられます。</div>`;
  else if(simN)extra+=`<div class="simnote">似た名前の明細が${simN}件あります。決めた時に、まとめるか聞きます。</div>`;
- $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div>${meaningHtml(it[2])}${extra}<div class="mailrow"><button class="mailbtn" id="aiBtn" type="button">AIに調べてもらう</button><span class="mailnote">手元の明細を網羅して調べ、結果をここに出します。調べさせる手間はありません</span></div>${aiOpenFor===keyOf(it,i)?aiBoxHtml(i):''}${memo[keyOf(it,i)]?`<div class="memobox">調査メモ：${esc(memo[keyOf(it,i)])}</div>`:''}<div class="opts">${opts.map(o=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''} ${o===pa?'prev':''}" data-o="${esc(o)}">${o===pa?'前回：':''}${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!opts.includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}">`;
+ $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div>${meaningHtml(it[2])}${extra}<div class="mailrow"><button class="mailbtn" id="aiBtn" type="button">AIに調べてもらう</button><span class="mailnote">手元の明細を網羅して調べ、結果をここに出します。調べさせる手間はありません</span></div>${aiOpenFor===keyOf(it,i)?aiBoxHtml(i):''}${memo[keyOf(it,i)]?`<div class="memobox">調査メモ：${esc(memo[keyOf(it,i)])}</div>`:''}<div class="opts">${opts.map((o,k)=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''} ${o===pa?'prev':''}" data-o="${esc(o)}"><span class="keynum">${o==='保留'?'0':k+1}</span>${o===pa?'前回：':''}${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!opts.includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}"><div class="keyhint">キーボード高速モード：<span><b>1</b>〜<b>${opts.length}</b> 候補を選ぶ</span>　<span><b>0</b> 保留</span>　<span><b>Enter</b> 次の未判断へ</span>　<span><b>←</b><b>→</b> 前・次</span>　<span><b>Y</b> まとめて同じにする</span>　<span><b>N</b> この1件だけ</span>　<span><b>U</b> まとめて取り消す</span></div>`;
  const by=$('bulkYes');if(by)by.onclick=()=>applyBulk(false);
  const bs=$('bulkSim');if(bs)bs.onclick=()=>applyBulk(true);
  const bn=$('bulkNo');if(bn)bn.onclick=()=>{bulkPrompt=null;i=nextUndecided(i+1);render()};
@@ -639,6 +665,7 @@ let pileFilter='';
 const HIGH_AMT=50000;
 function pileOf(idx){
  const it=items[idx];if(ans[keyOf(it,idx)])return 'done';
+ if(oddInfo(idx))return 'unknown';
  const pa=prevAnswer(idx);
  const fallback=/店名だけでは決めきれない|仕事の収入かどうかで分けて/.test(it[3]);
  const safe=/手数料|カードの支払い/.test(it[3]);
@@ -657,12 +684,12 @@ function applySure(){
 function renderPiles(){
  const el=$('piles');if(!el)return;
  if(!items.length){el.innerHTML='';return}
- const c=pileCounts();
+ const c=pileCounts();const oddN=items.filter((x,j)=>!ans[keyOf(x,j)]&&oddInfo(j)).length;
  const btn=(v,label,cls)=>`<button type="button" class="pilebtn ${cls||''} ${pileFilter===v?'sel':''}" data-pile="${v}">${label}</button>`;
- el.innerHTML=btn('','全部')+btn('sure','確実 '+c.sure+'件')+btn('maybe','たぶん '+c.maybe+'件')+btn('unknown','不明・高額 '+c.unknown+'件','exc')
+ el.innerHTML=btn('','全部')+btn('sure','確実 '+c.sure+'件')+btn('maybe','たぶん '+c.maybe+'件')+btn('unknown','不明・高額 '+c.unknown+'件','exc')+(oddN?btn('odd','額が違う '+oddN+'件','exc'):'')
   +(c.sure?`<button type="button" class="pilebtn" id="applySure">確実な${c.sure}件を推測どおりにする</button>`:'')
-  +'<div class="pilenote">人は「不明・高額」だけ見れば大丈夫です。確実な山は前回と同じ名前・手数料など、間違いにくいものだけです。高額（5万円以上）は必ず不明の山に入ります。</div>';
- el.querySelectorAll('[data-pile]').forEach(b=>b.onclick=()=>{pileFilter=b.dataset.pile;const f=items.findIndex((x,j)=>!ans[keyOf(x,j)]&&(!pileFilter||pileOf(j)===pileFilter));if(f>=0)i=f;render()});
+  +'<div class="pilenote">人は「不明・高額」だけ見れば大丈夫です。確実な山は前回と同じ名前・手数料など、間違いにくいものだけです。高額（5万円以上）は必ず不明の山に入ります。同じ名前でいつもと違う額の明細は「額が違う」に集めて止めます。</div>';
+ el.querySelectorAll('[data-pile]').forEach(b=>b.onclick=()=>{pileFilter=b.dataset.pile;const f=items.findIndex((x,j)=>!ans[keyOf(x,j)]&&(!pileFilter||(pileFilter==='odd'?!!oddInfo(j):pileOf(j)===pileFilter)));if(f>=0)i=f;render()});
  const as=$('applySure');if(as)as.onclick=applySure;
 }
 /* 玉179 一番楽2 freee自動登録ルールの下書き */
@@ -812,6 +839,27 @@ const acts={
  done:()=>openExport()
 };
 document.querySelectorAll('[data-act]').forEach(b=>b.onclick=acts[b.dataset.act]);
+/* 玉179 同名追加5 キーボード高速モード（入力中・モーダル中は無効） */
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||!items.length)return;
+ const t=e.target;
+ if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+ if(document.querySelector('.modal.open'))return;
+ const k=e.key;
+ if(bulkPrompt&&bulkPrompt.idx===i){
+  if(k==='y'||k==='Y'){e.preventDefault();applyBulk(bulkPrompt.group.length===0);return}
+  if(k==='n'||k==='N'||k==='Enter'){e.preventDefault();bulkPrompt=null;i=nextUndecided(i+1);render();return}
+ }
+ if(k>='1'&&k<='9'){
+  const pa=prevAnswer(i);const opts=pa?[pa,...items[i][4].filter(o=>o!==pa)]:items[i][4];
+  const o=opts[+k-1];if(o){e.preventDefault();decide(o)}return;
+ }
+ if(k==='0'){e.preventDefault();decide('保留');return}
+ if(k==='Enter'){e.preventDefault();i=nextUndecided(i+1);render();return}
+ if(k==='ArrowLeft'){e.preventDefault();acts.prev();return}
+ if(k==='ArrowRight'){e.preventDefault();acts.next();return}
+ if((k==='u'||k==='U')&&lastBulk){e.preventDefault();undoBulk();return}
+});
 document.getElementById('search').oninput=render;
 
 function resultText(){
