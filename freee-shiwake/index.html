@@ -359,8 +359,13 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 .aibox .brow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .aibox input{margin-top:10px}
 .memobox{margin-top:10px;background:#e6f4ea;border:2px solid #137333;border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.65}
+/* 玉179 明細の意味辞書 */
+.meanbox{margin-top:10px;background:#eef4ff;border:2px solid #11265c;border-radius:12px;padding:10px 14px;line-height:1.7;font-size:14px;font-weight:700}
+.meanbox b.t{display:block;font-size:13px;color:#11265c}
+.meanbox a{color:#11265c;font-weight:900}
 
 @media(max-width:899px){.aibox{flex:1 1 auto;min-height:110px;max-height:none}.guess{flex:0 1 auto}}
+@media(max-width:899px){#card{overflow-y:auto}.guess{flex:0 0 auto;align-items:flex-start}.meanbox{flex:0 0 auto}}
 </style></head><body><div class="wrap">
 <div class="top"><h1><img class="logo" src="logo-shiwake-navi.png" alt="仕分けナビ"></h1>
 <div class="topbtns"><button class="topbtn primary" id="openImport">自分の明細</button><button class="topbtn" id="openExport">結果を出す</button><button class="topbtn" id="openReport">困ったら報告</button><a class="help" href="guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div></div>
@@ -441,10 +446,11 @@ let items=(Array.isArray(importedItems)&&importedItems.length)?importedItems:def
 let ansKey=items===defaultItems?'shiwake-v2':'shiwake-mine-ans-v1';
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function guessFor(name,amount,count){
- const n=name.toLowerCase();
+ const n=String(name).normalize('NFKC').toLowerCase();
  const rules=[
+  [/カードc1|カード\(cva1\)|カード郵貯|支払機|預金機|セブンギンコウ|セブン銀行atm/i,'ATMでの現金の出し入れだと思われます。クレジットカードの引き落としではありません。現金の移動として振替が安全です。',['振替','自費','保留']],
   [/カード.*(支払|引落|引き落)|ビューカード|口座振替/,'多分カードの支払いだと思われます。明細そのものを経費にすると二重になるため、振替が安全です。',['振替','自費','保留']],
-  [/openai|chatgpt|anthropic|claude|google|microsoft|adobe|notion|zoom|elevenlabs|サブスク/,'多分仕事で使うサービスの月額だと思われます。毎月の支払いなら通信費寄りです。',['通信費','自費','保留']],
+  [/openai|chatgpt|anthropic|claude|google|microsoft|adobe|notion|zoom|elevenlabs|サブスク|アップル|apple|グーグル/,'多分仕事で使うサービスの月額だと思われます。毎月の支払いなら通信費寄りです。',['通信費','自費','保留']],
   [/amazon|アマゾン|楽天|ヨドバシ|ビックカメラ/,'多分ネットでの買い物だと思われます。仕事の道具なら消耗品費です。',['消耗品費','自費','保留']],
   [/タクシー|jr|鉄道|バス|地下鉄|サイクル|駐車|高速|suica|pasmo/,'多分移動のお金だと思われます。仕事の移動なら旅費交通費です。',['旅費交通費','自費','保留']],
   [/ホテル|旅館|航空|ana|jal|airbnb|booking|旅行/,'多分泊まりや移動の予約だと思われます。仕事の旅なら旅費交通費です。',['旅費交通費','自費','保留']],
@@ -614,7 +620,7 @@ function render(){const it=items[i];
   extra+=`<div class="bulkbox"><div>同じ名前の残り${g.length}件（合計${tot.toLocaleString()}円）も「${esc(bulkPrompt.val)}」にしますか？${bulkPrompt.sim?`似た名前も${bulkPrompt.sim}件あります。`:''}</div><div class="brow">${g.length?'<button class="bulkbtn main" id="bulkYes" type="button">まとめて同じにする</button>':''}${bulkPrompt.sim?'<button class="bulkbtn" id="bulkSim" type="button">似た名前も含める</button>':''}<button class="bulkbtn" id="bulkNo" type="button">この1件だけ</button></div></div>`}
  const pileNow=pileOf(i);if(pileNow==='unknown')extra+=`<div class="simnote">この明細は「不明・高額」の山です。ここだけ人が見てください。</div>`;if(receiptMatch[keyOf(it,i)])extra+=`<div class="simnote">レシートと合いました（${esc(receiptMatch[keyOf(it,i)])}）。証憑があるので安心して仕分けられます。</div>`;
  else if(simN)extra+=`<div class="simnote">似た名前の明細が${simN}件あります。決めた時に、まとめるか聞きます。</div>`;
- $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div>${extra}<div class="mailrow"><button class="mailbtn" id="aiBtn" type="button">AIに調べてもらう</button><span class="mailnote">手元の明細を網羅して調べ、結果をここに出します。調べさせる手間はありません</span></div>${aiOpenFor===keyOf(it,i)?aiBoxHtml(i):''}${memo[keyOf(it,i)]?`<div class="memobox">調査メモ：${esc(memo[keyOf(it,i)])}</div>`:''}<div class="opts">${opts.map(o=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''} ${o===pa?'prev':''}" data-o="${esc(o)}">${o===pa?'前回：':''}${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!opts.includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}">`;
+ $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div>${meaningHtml(it[2])}${extra}<div class="mailrow"><button class="mailbtn" id="aiBtn" type="button">AIに調べてもらう</button><span class="mailnote">手元の明細を網羅して調べ、結果をここに出します。調べさせる手間はありません</span></div>${aiOpenFor===keyOf(it,i)?aiBoxHtml(i):''}${memo[keyOf(it,i)]?`<div class="memobox">調査メモ：${esc(memo[keyOf(it,i)])}</div>`:''}<div class="opts">${opts.map(o=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''} ${o===pa?'prev':''}" data-o="${esc(o)}">${o===pa?'前回：':''}${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!opts.includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}">`;
  const by=$('bulkYes');if(by)by.onclick=()=>applyBulk(false);
  const bs=$('bulkSim');if(bs)bs.onclick=()=>applyBulk(true);
  const bn=$('bulkNo');if(bn)bn.onclick=()=>{bulkPrompt=null;i=nextUndecided(i+1);render()};
@@ -703,8 +709,52 @@ const PROCESSORS=[
  [/振込/i,'銀行振込です。振込人の名前が手がかりになります'],
  [/手数料/i,'銀行・カードの手数料です']
 ];
+
+/* 玉179 明細の意味辞書（よく出る略記号は内蔵して即出す。調べ直しなし・外部送信なし） */
+const MUFG_SRC='https://faq01.bk.mufg.jp/faq/show/278?site_domain=default';
+const MIZUHO_SRC='https://www.faq.mizuhobank.co.jp/faq/show/8162?back=front%2Fcategory%3Ashow&category_id=274&faq_id=191&keyword=ATM&page=115&site_domain=default&sort=sort_access&sort_order=asc';
+const MEANINGS=[
+ [/カードC1|カード\(CVA1\)/i,'「カードC1」はコンビニATMでの取引です','三菱UFJ銀行の表示で、セブン銀行などのコンビニATMでキャッシュカードを使った出し入れを指します。クレジットカードの引き落としではありません。出金なら現金の引き出しなので、現金の移動として振替が安全です。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/セブンギンコウ|セブン銀行/,'セブン銀行ATMでの取引です','コンビニATM（セブン銀行）を使った出し入れの表示です。買い物の支払いではありません。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/カード郵貯|カード\(ユウチヨ\)/,'「カード郵貯」はゆうちょ銀行ATMでの取引です','ゆうちょ銀行ATM（コンビニ設置分含む）での出し入れの表示です。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/支払機|シハライキ/,'「支払機」は銀行ATMでのお引き出しです','当行ATMでキャッシュカード・通帳を使って引き出した表示です。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/預金機|ヨキンキ/,'「預金機」は銀行ATMでのお預け入れです','当行ATMで通帳を使って預け入れた表示です。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/^カード\s*$/,'「カード」は銀行ATMでの取引です','当行ATMでキャッシュカードを使った出し入れの表示です。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/振込CV1|振込\(CVA1\)/i,'「振込CV1」はコンビニATMからの振り込みです','コンビニATMで同じ銀行の本支店あてに振り込んだ表示です。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/振込CV2|振込\(CVA2\)/i,'「振込CV2」はコンビニATMからの振り込みです','コンビニATMで他行あてに振り込んだ表示です。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/振込CV3|振込\(CVA3\)/i,'「振込CV3」はコンビニATMからの振込入金です','コンビニATMから同じ銀行の本支店あてに振り込まれ、翌営業日に取り扱われた入金の表示です。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/振込IB1|フリコミIB1/i,'「振込IB1」はネットバンキングの振り込みです','三菱UFJダイレクトで同じ銀行の本支店あてに振り込んだ表示です。後ろの名前が相手です。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/振込IB2|フリコミIB2/i,'「振込IB2」はネットバンキングの振り込みです','三菱UFJダイレクトで他行あてに振り込んだ表示です。後ろの名前が相手です。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/振込[12689]/,'「振込」の後ろの数字は銀行の内部区分です','お振り込みの表示で、数字（1・2など）は銀行内部の処理方法の違いです。相手の名前は後ろに出ています。入金なら売上や返金の受け取り、出金なら支払いです。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/デビット[13]/,'「デビット1」はデビットカードの買い物です','三菱UFJデビットで買った金額の引き落としです。後ろの番号は管理番号で、買い先の名前はその後ろに出ることがあります。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/JD支払|JDシハライ|^JD[\s\*\/]/i,'「JD」はデビットカード（J-Debit）の支払いです','デビットカードサービス（J-Debit）で買った金額の引き落としです。後ろが加盟店名です。',MIZUHO_SRC,'みずほ銀行 公式FAQ'],
+ [/ことら|コトラ/,'「ことら」はことら送金です','電話番号などで送れる個人間の少額送金です。後ろの名前が相手です。',MIZUHO_SRC,'みずほ銀行 公式FAQ'],
+ [/^PE[\s　]/,'「PE」はPay-easy（ペイジー）の支払いです','税金や公共料金などをPay-easyで払った表示です。後ろが収納企業名です。',MIZUHO_SRC,'みずほ銀行 公式FAQ'],
+ [/口座振替|クレジット/,'口座振替はカード等の引き落としです','クレジットカードや料金の引き落とし表示です。カード明細そのものを経費にすると二重になるため、振替が安全です。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/為替手数料|カワセテスウリヨウ/,'「為替手数料」は振込手数料です','振込手数料・為替関係の手数料の引き落としです。仕事の口座なら支払手数料です。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/貸越利息/,'「貸越利息」は自動借り入れの利息です','総合口座の自動借り入れを使った場合の利息の引き落としです。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/合計記帳|ゴウケイキチョウ/,'「合計記帳」はまとめて記帳された分です','通帳に記帳していなかった明細を、件数と金額をまとめて記帳した表示です。中身はネットバンキングの明細で分かります。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/通帳手数料/,'「通帳手数料」は紙通帳の利用手数料です','紙の通帳を使うための手数料の引き落としです。',MUFG_SRC,'三菱UFJ銀行 公式FAQ'],
+ [/paypal/i,'PayPal経由の支払いです','店名ではなく決済の通り道の名前です。実際の買い先はPayPalの取引履歴か購入証明メールで分かります。後ろの英字は加盟店表記の一部です。'],
+ [/ストライプ|stripe/i,'Stripe経由の入金・支払いです','カード決済の通り道の名前です。実際の相手はStripeの明細や請求メールで分かります。'],
+ [/アップル|apple/i,'Apple経由の支払いです','アプリ・iCloud・Apple Musicなどの月額が多い表示です。Appleの購入履歴と金額が合えば中身が分かります。'],
+ [/グーグル|google/i,'Google経由の支払いです','アプリ・容量・広告などの支払い表示です。Googleの購入履歴と金額が合えば中身が分かります。'],
+ [/アマゾン|amazon/i,'Amazonでの買い物です','注文履歴と金額・日付が合えば中身が分かります。'],
+ [/paypay|ペイペイ/i,'PayPay経由の支払いです','実際の買い先はPayPayの取引履歴で分かります。'],
+ [/メルペイ|merpay/i,'メルペイ経由の支払いです','実際の買い先はメルペイの取引履歴で分かります。'],
+ [/楽天ペイ|ラクテン/i,'楽天系の支払い・引き落としです','楽天カードや楽天ペイの引き落とし表示のことがあります。'],
+];
+function meaningFor(name){
+ const n=String(name).normalize('NFKC');
+ return MEANINGS.filter(([re])=>re.test(n)).slice(0,2);
+}
+function meaningHtml(name){
+ const ms=meaningFor(name);if(!ms.length)return '';
+ return '<div class="meanbox"><b class="t">この名前の意味</b>'+ms.map(([,t,d,u,l])=>'<div><b>'+esc(t)+'。</b>'+esc(d)+(u?' <a href="'+u+'" target="_blank" rel="noopener">根拠：'+esc(l)+'</a>':'')+'</div>').join('')+'</div>';
+}
 function investigate(idx){
  const it=items[idx],ev=[];
+ meaningFor(it[2]).forEach(([,t,d])=>ev.push('名前の意味：'+t+'。'+d));
  PROCESSORS.forEach(([re,txt])=>{if(re.test(it[2]))ev.push(txt)});
  const ids=idNums(it[2]);
  if(ids.length)ev.push('名前の中の番号は「'+ids.join('」「')+'」です。買い先の名前ではなく管理番号の可能性が高いです');
