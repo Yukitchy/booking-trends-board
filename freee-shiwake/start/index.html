@@ -348,6 +348,17 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 .rulebox{margin-top:14px;border:2px solid #b9cdf5;background:#eef4ff;border-radius:14px;padding:12px 14px;line-height:1.7}
 .rulebox h3{margin:0 0 6px;font-size:16px}
 .rulebox textarea{min-height:110px}
+
+/* 玉179 AIが調べて結果をその場に出す */
+.aibox{margin-top:12px;border:2.5px solid #1c2438;background:#fff;border-radius:16px;padding:14px 16px;line-height:1.7;font-weight:700;font-size:14px;max-height:46dvh;overflow:auto}
+.aibox h3{margin:0 0 8px;font-size:16px}
+.aibox ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.aibox .concl{background:#fff8d6;border-radius:12px;padding:10px 12px;margin-top:10px}
+.aibox .brow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.aibox input{margin-top:10px}
+.memobox{margin-top:10px;background:#e6f4ea;border:2px solid #137333;border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.65}
+
+@media(max-width:899px){.aibox{flex:1 1 auto;min-height:110px;max-height:none}.guess{flex:0 1 auto}}
 </style></head><body><div class="wrap">
 <div class="top"><h1><img class="logo" src="../logo-shiwake-navi.png" alt="仕分けナビ"></h1>
 <div class="topbtns"><button class="topbtn primary" id="openImport">自分の明細</button><button class="topbtn" id="openExport">結果を出す</button><button class="topbtn" id="openReport">困ったら報告</button><a class="help" href="../guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div></div>
@@ -603,12 +614,15 @@ const it=items[i];
   extra+=`<div class="bulkbox"><div>同じ名前の残り${g.length}件（合計${tot.toLocaleString()}円）も「${esc(bulkPrompt.val)}」にしますか？${bulkPrompt.sim?`似た名前も${bulkPrompt.sim}件あります。`:''}</div><div class="brow">${g.length?'<button class="bulkbtn main" id="bulkYes" type="button">まとめて同じにする</button>':''}${bulkPrompt.sim?'<button class="bulkbtn" id="bulkSim" type="button">似た名前も含める</button>':''}<button class="bulkbtn" id="bulkNo" type="button">この1件だけ</button></div></div>`}
  const pileNow=pileOf(i);if(pileNow==='unknown')extra+=`<div class="simnote">この明細は「不明・高額」の山です。ここだけ人が見てください。</div>`;if(receiptMatch[keyOf(it,i)])extra+=`<div class="simnote">レシートと合いました（${esc(receiptMatch[keyOf(it,i)])}）。証憑があるので安心して仕分けられます。</div>`;
  else if(simN)extra+=`<div class="simnote">似た名前の明細が${simN}件あります。決めた時に、まとめるか聞きます。</div>`;
- $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div>${extra}<div class="mailrow"><button class="mailbtn" id="mailSearch" type="button">メールで購入証明を探す</button><span class="mailnote">押した時だけ、金額と日付でGmailを開きます</span></div><div class="opts">${opts.map(o=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''} ${o===pa?'prev':''}" data-o="${esc(o)}">${o===pa?'前回：':''}${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!opts.includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}">`;
+ $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div>${extra}<div class="mailrow"><button class="mailbtn" id="aiBtn" type="button">AIに調べてもらう</button><span class="mailnote">手元の明細を網羅して調べ、結果をここに出します。調べさせる手間はありません</span></div>${aiOpenFor===keyOf(it,i)?aiBoxHtml(i):''}${memo[keyOf(it,i)]?`<div class="memobox">調査メモ：${esc(memo[keyOf(it,i)])}</div>`:''}<div class="opts">${opts.map(o=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''} ${o===pa?'prev':''}" data-o="${esc(o)}">${o===pa?'前回：':''}${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!opts.includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}">`;
  const by=$('bulkYes');if(by)by.onclick=()=>applyBulk(false);
  const bs=$('bulkSim');if(bs)bs.onclick=()=>applyBulk(true);
  const bn=$('bulkNo');if(bn)bn.onclick=()=>{bulkPrompt=null;i=nextUndecided(i+1);render()};
  const ub=$('undoBulk');if(ub)ub.onclick=undoBulk;
+ const ab=$('aiBtn');if(ab)ab.onclick=()=>{aiOpenFor=aiOpenFor===keyOf(it,i)?'':keyOf(it,i);render()};
  const mb=$('mailSearch');if(mb)mb.onclick=()=>window.open(gmailSearchUrl(it),'_blank','noopener');
+ const ac=$('aiCopy');if(ac)ac.onclick=async()=>{try{await navigator.clipboard.writeText(aiRequestText(i));ac.textContent='コピーしました。AIへ貼ってください'}catch(e){ac.textContent='コピーできませんでした'}};
+ const mi=$('memoIn');if(mi)mi.onchange=e=>{memo[keyOf(it,i)]=e.target.value;localStorage.setItem('shiwake-memo-v1',JSON.stringify(memo));render()};
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>decide(b.dataset.o));
  $('free').onchange=e=>{if(e.target.value)decide(e.target.value)};
 }
@@ -670,6 +684,66 @@ async function matchReceipts(files){
  render();
 }
 
+/* 玉179 AIが網羅して調べて結果をその場に出す */
+let memo={};try{memo=JSON.parse(localStorage.getItem('shiwake-memo-v1')||'{}')}catch(e){}
+let aiOpenFor='';
+const PROCESSORS=[
+ [/paypal/i,'PayPal経由の支払いです。店名ではなく決済の通り道の名前なので、実際の買い先はPayPalの取引履歴か購入証明メールで分かります'],
+ [/ストライプ|stripe/i,'Stripe経由の入金・支払いです。実際の相手はStripeの明細か請求メールで分かります'],
+ [/デビット/i,'デビットカードでの支払いです。後ろの番号はカード側の管理番号で、買い先の名前ではありません'],
+ [/カードC1|セブンギンコウ|セブン銀行/i,'セブン銀行ATM・カード関連の出金の可能性があります'],
+ [/アップル|apple/i,'Apple経由の支払い（アプリ・iCloud等の月額が多い）です'],
+ [/グーグル|google/i,'Google経由の支払い（アプリ・容量・広告等）です'],
+ [/アマゾン|amazon/i,'Amazonでの買い物です。注文履歴と金額が合えば中身が分かります'],
+ [/楽天ペイ|rakuten/i,'楽天系の支払いです'],
+ [/paypay|ペイペイ/i,'PayPay経由の支払いです'],
+ [/メルペイ|merpay/i,'メルペイ経由の支払いです'],
+ [/d払い|ドコモ/i,'ドコモ／d払い経由の支払いです'],
+ [/ことら|コトラ/i,'ことら送金（個人間の少額送金）です'],
+ [/振込/i,'銀行振込です。振込人の名前が手がかりになります'],
+ [/手数料/i,'銀行・カードの手数料です']
+];
+function investigate(idx){
+ const it=items[idx],ev=[];
+ PROCESSORS.forEach(([re,txt])=>{if(re.test(it[2]))ev.push(txt)});
+ const ids=idNums(it[2]);
+ if(ids.length)ev.push('名前の中の番号は「'+ids.join('」「')+'」です。買い先の名前ではなく管理番号の可能性が高いです');
+ const same=items.map((x,j)=>({x,j})).filter(({x,j})=>j!==idx&&x[2]===it[2]);
+ if(same.length){
+  const judged=same.filter(({x,j})=>ans[keyOf(x,j)]&&ans[keyOf(x,j)]!=='保留');
+  ev.push('同じ名前の明細が他に'+same.length+'件あります（金額 '+Math.min(...same.map(s=>s.x[1])).toLocaleString()+'円〜'+Math.max(...same.map(s=>s.x[1])).toLocaleString()+'円）');
+  if(judged.length)ev.push('そのうち'+judged.length+'件は「'+[...new Set(judged.map(({x,j})=>ans[keyOf(x,j)]))].join('」「')+'」と判断済みです');
+  const days=[it,...same.map(s=>s.x)].map(x=>dayNum(x[0])).filter(v=>v!==null).sort((a,b)=>a-b);
+  const gaps=[];for(let k=1;k<days.length;k++)if(days[k]-days[k-1]>0)gaps.push(days[k]-days[k-1]);
+  if(gaps.length&&gaps.every(g=>g>=25&&g<=35))ev.push('間隔が約1か月ごとなので、月額料金の可能性が高いです');
+ }
+ const sameAmt=items.map((x,j)=>({x,j})).filter(({x,j})=>j!==idx&&x[1]===it[1]);
+ if(sameAmt.length)ev.push('同じ金額の明細が他に'+sameAmt.length+'件あります（例：'+sameAmt.slice(0,3).map(s=>s.x[0]+' '+s.x[2]).join('／')+'）');
+ const d0=dayNum(it[0]);
+ if(d0!==null){const near=items.map((x,j)=>({x,j})).filter(({x,j})=>j!==idx&&dayNum(x[0])!==null&&Math.abs(dayNum(x[0])-d0)<=2);
+  if(near.length)ev.push('前後2日の明細：'+near.slice(0,4).map(s=>s.x[0]+' '+s.x[2]+' '+s.x[1].toLocaleString()+'円').join('／'))}
+ if(receiptMatch[keyOf(it,idx)])ev.push('レシートと合っています（'+receiptMatch[keyOf(it,idx)]+'）。証憑があるので中身はレシートで確定できます');
+ const amt=Math.abs(it[1]);
+ if(amt%1000===0)ev.push('金額がきりのいい'+amt.toLocaleString()+'円なので、月額・会費・送金の類の可能性があります');
+ else if(amt%100!==0)ev.push('金額に端数があるので、買い物・利用料金の実額の可能性が高いです');
+ if(!ev.length)ev.push('手元の明細だけでは手がかりが見つかりませんでした。下の調査文をAIへ渡すと、メールまで見て調べられます');
+ return ev;
+}
+function aiRequestText(idx){
+ const it=items[idx];
+ return '仕分けナビの明細を調べてください。\n明細：'+it[0]+' '+it[2]+' '+it[1].toLocaleString()+'円\n'
+ +'手元の手がかり：\n- '+investigate(idx).join('\n- ')+'\n'
+ +'やってほしいこと：Gmailで金額'+Math.abs(it[1]).toLocaleString()+'円・明細日の前後7日の購入証明／注文確認／領収書メールを探し、関係ないメールは除いて、何の支払いか・事業経費か自費か・勘定科目の候補を根拠つきで結論だけ返してください。分からなければ分からないと言ってください。';
+}
+function aiBoxHtml(idx){
+ const it=items[idx];const ev=investigate(idx);
+ return '<div class="aibox"><h3>AIの調査結果</h3><ul>'+ev.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>'
+ +'<div class="concl"><b>結論候補：</b>'+esc(it[3])+'<br><span style="font-size:12.5px;color:#5b6b93">このページからはメール本文を読めません。メールまで見た確定は、下の調査文をAIへ渡すとその場で調べて返ってきます。渡すのはこの明細1件の名前・金額・日付だけです。</span></div>'
+ +'<div class="brow"><button class="bulkbtn main" id="aiCopy" type="button">AIへ渡す調査文をコピー</button>'
+ +'<button class="bulkbtn" id="mailSearch" type="button">Gmailで購入証明だけ開く</button></div>'
+ +'<input id="memoIn" placeholder="AIの結論をここへ貼ると、この明細に残ります" value="'+esc(memo[keyOf(it,idx)]||'')+'"></div>';
+}
+
 function gmailSearchUrl(it){
  const amt=Math.abs(it[1]);const comma=amt.toLocaleString('en-US');
  const m=String(it[0]).match(/(\d{1,2})\/(\d{1,2})/);let range='';
@@ -677,7 +751,7 @@ function gmailSearchUrl(it){
   if(d.getTime()>now.getTime()+864e5*2){y--;d=new Date(y,+m[1]-1,+m[2])}
   const f=x=>x.getFullYear()+'/'+(x.getMonth()+1)+'/'+x.getDate();
   range=' after:'+f(new Date(d.getTime()-864e5*7))+' before:'+f(new Date(d.getTime()+864e5*8));}
- const q='("'+comma+'円" OR "¥'+comma+'" OR "'+amt+'円" OR "'+comma+'")'+range;
+ const q='("'+comma+'円" OR "¥'+comma+'" OR "'+amt+'円") (領収書 OR 注文確認 OR 購入 OR 決済 OR ご利用 OR お支払い OR receipt OR invoice OR order)'+range;
  return 'https://mail.google.com/mail/u/0/#search/'+encodeURIComponent(q);
 }
 const acts={
