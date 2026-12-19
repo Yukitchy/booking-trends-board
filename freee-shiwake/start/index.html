@@ -557,7 +557,8 @@ function updateImportCount(msg){
 function addParsed(parsed,label){
  if(!parsed.length){updateImportCount('明細が見つかりませんでした。日付・名前・金額が入った表を貼ってください。');return 0}
  let base=items===defaultItems?[]:items.slice();let replaced=0;
- if(!localStorage.getItem('shiwake-parser-v2')&&base.length&&parsed.length>=base.length*0.5){replaced=base.length;base=[]}
+ const misread=base.length>=20&&base.filter(x=>x[1]>0).length>=base.length*0.9&&base.filter(x=>Math.abs(x[1])>=100000).length>=base.length*0.5;
+ if(!localStorage.getItem('shiwake-parser-v2')&&base.length&&(parsed.length>=base.length*0.5||misread)){replaced=base.length;base=[]}
  const have={};base.forEach(x=>{const k=x[0]+'|'+x[1]+'|'+x[2];have[k]=(have[k]||0)+1});
  const seen={};let added=0,skipped=0;
  parsed.forEach(x=>{const k=x[0]+'|'+x[1]+'|'+x[2];seen[k]=(seen[k]||0)+1;
