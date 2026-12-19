@@ -270,13 +270,41 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 #importer .rowbtns:nth-of-type(2){grid-template-columns:1fr 1fr}
 #importer .reportLink{grid-column:1/-1;justify-self:center;background:none;border:0;color:#b3261e;text-decoration:underline;font-weight:700;padding:6px}
 #importer .notebox{font-size:14px;line-height:1.7;border-radius:14px;padding:14px 16px}
+
+/* 玉179 案2「主役は『次へ』だけ」 */
+.pcbar{display:flex;align-items:center;gap:10px}
+.pcbar button{height:56px;min-height:56px;border:1.5px solid #d4d8e2;border-radius:999px;padding:0 16px;gap:8px;font-weight:900;line-height:1;white-space:nowrap;background:#fff;color:#1c2438;box-shadow:none}
+.pcbar button img{width:25px;height:25px;object-fit:contain;flex:none;display:block}
+.pcbar .lab{display:block;line-height:1}
+.pcbar button.prev{flex:0 0 56px;width:56px;padding:0}
+.pcbar button.prev .lab{display:none}
+.pcbar button.prev img{width:30px;height:30px}
+.pcbar button.hold{flex:1}
+.pcbar button.primary{flex:1.75;height:66px;min-height:66px;background:#ffc400;border-color:#ffc400;font-size:18px;font-style:normal;box-shadow:0 6px 0 rgba(28,36,56,.14)}
+.pcbar button.primary img{width:32px;height:32px}
+.pcbar button.finish{flex:1;background:#1c2438;color:#fff;border-color:#1c2438}
+.pcbar button.finish img{background:#fff;border-radius:50%;padding:2px}
+@media(max-width:899px){
+ .pcbar{display:none}
+ .wrap{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ .bottom{grid-template-columns:.62fr .62fr 1.35fr .82fr .82fr;gap:6px;align-items:center;background:rgba(255,255,255,.97);border-top:1.5px solid #d4d8e2;border-radius:0;box-shadow:0 -8px 24px rgba(28,36,56,.12);padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+ .bottom button{height:50px;min-height:50px;border:1.5px solid #d4d8e2;border-radius:999px;background:#fff;color:#1c2438;padding:0 4px;gap:5px;font-size:13px;font-weight:900;line-height:1;white-space:nowrap}
+ .bottom button img{width:20px;height:20px;object-fit:contain;flex:none;display:block}
+ .bottom .lab{display:block;line-height:1}
+ .bottom button.report,.bottom button.prev{padding:0}
+ .bottom button.prev .lab{display:none}
+ .bottom button.primary{height:58px;min-height:58px;background:#ffc400;border-color:#ffc400;font-size:15px;font-style:normal}
+ .bottom button.finish{background:#1c2438;color:#fff;border-color:#1c2438}
+ .bottom button.finish img{background:#fff;border-radius:50%;padding:1px}
+}
+@media(max-width:360px){.bottom button{font-size:12px}.bottom button.primary{font-size:14px}.bottom button img{width:18px;height:18px}}
 </style></head><body><div class="wrap">
 <div class="top"><h1><img class="logo" src="../logo-shiwake-navi.png" alt="仕分けナビ"></h1>
 <div class="topbtns"><button class="topbtn primary" id="openImport">自分の明細</button><button class="topbtn" id="openExport">結果を出す</button><button class="topbtn" id="openReport">困ったら報告</button><a class="help" href="../guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div></div>
 <div class="lay">
 <section class="panel listpane"><h2><span id="listtitle">明細一覧</span><span id="remain"></span></h2><input id="search" placeholder="名前で絞り込み" style="height:42px;margin:10px 0 4px"><div class="scroll" id="list"></div></section>
 <div class="center"><section class="panel" id="card"></section>
-<nav class="pcbar" aria-label="仕分け操作"><button data-act="prev">前へ</button><button data-act="next" class="primary">次へ</button><button data-act="hold">保留して次へ</button><button data-act="done" class="finish">完了</button></nav></div>
+<nav class="pcbar" aria-label="仕分け操作"><button data-act="prev" class="prev" aria-label="前へ"><img src="../img/icon-prev-20261219.png" alt=""><span class="lab">前へ</span></button><button data-act="hold" class="hold"><img src="../img/icon-hold-20261219.png" alt=""><span class="lab">保留して次へ</span></button><button data-act="next" class="primary"><img src="../img/icon-next-20261219.png" alt=""><span class="lab">次へ</span></button><button data-act="done" class="finish"><img src="../img/icon-done-20261219.png" alt=""><span class="lab">完了</span></button></nav></div>
 <aside><div class="stats"><div class="stat">進捗<b id="prog"></b><span class="bar"><i id="bar"></i></span></div><div class="stat">判断済み<b id="done"></b></div><div class="stat">保留<b id="hold"></b></div><div class="stat">経費合計<b id="sum"></b></div><section class="break"><h3>判断の内訳</h3><div id="break"></div><p class="note">同じ名前の明細は、次回から前回と同じ仕分けを候補に出します。</p></section></div></aside>
 </div></div>
 
@@ -336,7 +364,7 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 </div>
 <p class="err" id="reportMsg"></p>
 </div></div>
-<nav class="bottom"><button id="openReportM" aria-label="困ったら報告">報告</button><button data-act="prev">前へ</button><button data-act="next" class="primary">次へ</button><button data-act="hold">保留</button><button data-act="done">完了</button></nav>
+<nav class="bottom"><button id="openReportM" class="report" aria-label="困ったら報告"><span class="lab">報告</span></button><button data-act="prev" class="prev" aria-label="前へ"><img src="../img/icon-prev-20261219.png" alt=""><span class="lab">前へ</span></button><button data-act="next" class="primary"><img src="../img/icon-next-20261219.png" alt=""><span class="lab">次へ</span></button><button data-act="hold" class="hold"><img src="../img/icon-hold-20261219.png" alt=""><span class="lab">保留</span></button><button data-act="done" class="finish"><img src="../img/icon-done-20261219.png" alt=""><span class="lab">完了</span></button></nav>
 <script>
 const defaultItems=[];
 
