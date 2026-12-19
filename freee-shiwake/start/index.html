@@ -381,6 +381,63 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 #card>*{flex-shrink:0}
 .aibox{max-height:none;overflow:visible}
 @media(max-width:899px){#card{overflow-y:auto}.aibox{flex:0 0 auto;min-height:0;max-height:none}}
+
+/* 玉179 リデザイン4「左右2ペイン固定」本番反映 */
+.opt.prev{background:#ffe45c;color:#11265c}
+.opt.sel{background:#11265c;color:#fff}
+.topbtn.primary,.mailbtn,.bulkbtn.main,.chip.hold,.pilebtn.sel,.pilebtn.exc.sel{background:#ffe45c;color:#11265c}
+.pcbar button.primary{background:#ffc400;color:#11265c}
+.pcbar button.finish,.bottom button.finish{background:#11265c;color:#fff}
+.bottom button.primary{background:#ffc400;color:#11265c}
+#piles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pilebtn{width:100%;height:38px;min-height:38px;padding:0 6px;white-space:nowrap}
+.pilenote,#applySure{grid-column:1/-1}
+#applySure{height:40px}
+.opts{grid-template-columns:repeat(3,1fr)}
+.opt{height:58px;min-height:58px;padding:6px 8px}
+@media(min-width:900px){
+ .wrap{max-width:1280px;padding:20px 28px 112px}
+ .logo{width:210px}
+ .lay{grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"stats stats" "list center";gap:14px;margin-top:16px;height:calc(100dvh - 228px);min-height:470px}
+ aside{grid-area:stats}
+ .listpane{grid-area:list}
+ .center{grid-area:center}
+ .stats{grid-template-columns:repeat(4,158px) minmax(0,1fr);grid-template-rows:minmax(64px,auto);gap:10px;height:auto}
+ .stat{flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:8px 10px;border-radius:14px}
+ .stat b{margin:0;font-size:21px}
+ .stat .bar{display:none}
+ .break{flex-direction:row;align-items:center;gap:14px;padding:8px 16px;border-radius:14px}
+ .break h3{margin:0;white-space:nowrap}
+ .break ul{display:flex;flex-wrap:wrap;gap:4px 16px}
+ .break li{gap:6px;white-space:nowrap}
+ .break .note{display:none}
+ .break .empty{line-height:1.55}
+ .pcbar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(1224px,calc(100vw - 56px));z-index:6;background:rgba(255,255,255,.97);border:2px solid #11265c;border-radius:999px;padding:8px;box-shadow:0 10px 28px rgba(17,38,92,.18);margin-top:0}
+ .pcbar button{height:56px;min-height:56px}
+ .pcbar button.prev{flex:.85;width:auto;padding:0 16px}
+ .pcbar button.prev .lab{display:block}
+ .pcbar button.hold{flex:1.25}
+ .pcbar button.primary{flex:1.6;height:56px;min-height:56px}
+ .pcbar button.finish{flex:1}
+}
+@media(max-width:1180px) and (min-width:900px){
+ .lay{grid-template-columns:272px minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(4,132px) minmax(0,1fr)}
+ .stat b{font-size:18px}
+}
+@media(max-width:899px){
+ .wrap{grid-template-rows:auto auto minmax(0,1fr)}
+ .listpane{display:block;grid-column:1/-1;grid-row:2;height:auto;overflow:visible;background:transparent;border:0;box-shadow:none;padding:0}
+ .listpane h2,.listpane #search,.listpane .scroll{display:none}
+ #piles{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0;padding-bottom:2px;scrollbar-width:none}
+ #piles::-webkit-scrollbar{display:none}
+ .pilebtn{flex:0 0 auto;width:auto;height:34px;min-height:34px;font-size:12.5px;padding:0 14px}
+ #applySure{height:34px}
+ .pilenote{display:none}
+ .center{grid-row:3}
+ .opts{grid-template-columns:1fr;gap:8px}
+ .opt{height:50px;min-height:50px}
+}
 </style></head><body><div class="wrap">
 <div class="top"><h1><img class="logo" src="../logo-shiwake-navi.png" alt="仕分けナビ"></h1>
 <div class="topbtns"><button class="topbtn primary" id="openImport">自分の明細</button><button class="topbtn" id="openExport">結果を出す</button><button class="topbtn" id="openReport">困ったら報告</button><a class="help" href="../guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div></div>
