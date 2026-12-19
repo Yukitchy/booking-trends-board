@@ -64,7 +64,7 @@ details.omk .nx{margin-top:10px}
 .back{border:0;background:none;font:inherit;font-weight:800;font-size:14px;color:#2563eb;cursor:pointer;padding:0}
 .tg2{display:flex;gap:6px}
 .tg2 button{display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:34px;padding:0 10px;border-radius:999px;font:800 13px/1 inherit;border:2px solid #dbe6ff;background:#fff;color:#12275e;cursor:pointer}
-/* 英会話ノート：初回だけ右上ボタンから出す言語切り替えの吹き出し（案1 ボタン吹き出し） */
+/* 言語切り替えノート：初回だけ右上ボタンから出す吹き出し（案1 ボタン吹き出し） */
 .lbar{position:relative}
 .langhint{position:absolute;top:44px;right:0;width:190px;background:#12275e;color:#fff;border-radius:13px;padding:10px 12px;font-weight:800;font-size:12.5px;line-height:1.55;box-shadow:0 8px 20px rgba(18,39,94,.3);z-index:5;opacity:0;transform:translateY(-4px);transition:opacity .35s,transform .35s;pointer-events:none}
 .langhint:before{content:"";position:absolute;top:-7px;right:34px;border:7px solid transparent;border-bottom-color:#12275e;border-top:0}
@@ -180,22 +180,25 @@ window.RA={
       shadow.querySelector("#raBack").addEventListener("click",top_);
       const tf=shadow.querySelector("#tfuri");
       const tn=shadow.querySelector("#ten");
-      // 英会話ノート（本文が英語・訳が「日本語」details）は、あ＝日本語本文／EN＝英語本文の切り替え。
-      // 日本語レッスンのノートは従来どおり、あ＝ふりがな／EN＝英語訳を全部開く。
-      const ja=[...shadow.querySelectorAll("details.en")].filter(d=>{const s=d.querySelector("summary");return s&&s.textContent.includes("日本語");});
-      if(ja.length){
-        // 英会話ノートは日本語デフォルト（公開ページと同期）
-        let mode="ja";
+      // default_lang 付きは、あ＝日本語本文／EN＝英語本文の言語切り替え（公開ページと同期）。
+      // 英会話回は日本語デフォルト、日本語初心者回は英語デフォルト。無ければ従来どおり
+      // あ＝ふりがな／EN＝英語訳を全部開く。
+      const def=(DATA.default_lang==="en"||DATA.default_lang==="ja")?DATA.default_lang:null;
+      const dets=[...shadow.querySelectorAll("details.en")].filter(d=>d.closest(".ch")&&d.closest(".ch").querySelector(".story"));
+      const ja=dets.filter(d=>{const s=d.querySelector("summary");return s&&s.textContent.includes("日本語");});
+      if(def&&dets.length){
+        let mode=ja.length?"en":"ja";
         tf.title="日本語";tf.setAttribute("aria-label","日本語");tn.title="English";tn.setAttribute("aria-label","English");
         const set=()=>{tf.setAttribute("aria-pressed",mode==="ja");tn.setAttribute("aria-pressed",mode==="en");};
-        const swap=()=>{ja.forEach(d=>{const ch=d.closest(".ch"),st=ch&&ch.querySelector(".story");if(!st)return;
+        const swap=()=>{dets.forEach(d=>{const ch=d.closest(".ch"),st=ch&&ch.querySelector(".story");if(!st)return;
           const sum=d.querySelector("summary");
           const trans=[...d.childNodes].filter(n=>n!==sum).map(n=>n.nodeType===3?n.textContent:n.outerHTML).join("");
           const main=st.innerHTML;st.innerHTML=trans;
           d.innerHTML=`<summary>${mode==="ja"?"English":"日本語"}</summary>`+main;d.open=false;});};
         tf.addEventListener("click",()=>{hideHint();if(mode==="ja")return;mode="ja";swap();set();});
         tn.addEventListener("click",()=>{hideHint();if(mode==="en")return;mode="en";swap();set();});
-        swap();set();
+        if(mode!==def){mode=def;swap();}
+        set();
         // 初回だけ右上ボタンから吹き出しで言語切り替えを案内（案1・公開ページと同期）
         let hint=null;
         function hideHint(){if(hint){hint.classList.remove("show");const h=hint;hint=null;setTimeout(()=>h.remove(),400);}}
@@ -204,7 +207,7 @@ window.RA={
             localStorage.setItem("rn:langhint","1");
             const bar=tf.closest(".lbar"),tg=tf.closest(".tg2");
             if(bar&&tg){hint=document.createElement("div");hint.className="langhint";
-              hint.innerHTML="ここをタップすると英語に切り替えられます<small>Tap EN for English</small>";
+              hint.innerHTML=def==="en"?"Tap here to switch to Japanese<small>あ をタップすると日本語に切り替えられます</small>":"ここをタップすると英語に切り替えられます<small>Tap EN for English</small>";
               bar.appendChild(hint);tg.classList.add("pulse");
               requestAnimationFrame(()=>requestAnimationFrame(()=>hint&&hint.classList.add("show")));
               setTimeout(hideHint,4200);}
