@@ -1,0 +1,173 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仕分けナビ 都度推測ボタンidea5案</title>
+<meta name="description" content="わからない明細が出た時に、その場で推測・分析をかけるボタンのidea5案。決済手段ごとのボタンは作らない。">
+<meta property="og:title" content="仕分けナビ 都度推測ボタンidea5案">
+<meta property="og:description" content="「調べて」ボタン1つで分析パネル、質問文生成、証拠貼り付け学習など5案。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shiwake-guess-button-5/og-20261219.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shiwake-guess-button-5/">
+<meta name="twitter:card" content="summary_large_image">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.num{font:900 54px ui-monospace,monospace;color:#2563eb;flex:0 0 auto;line-height:1}
+.ptitle{font-weight:900;color:#0b2a7a;font-size:24px;line-height:1.25}
+.ptag{color:#8a6d00;font-weight:700;font-size:15px;line-height:1.4}
+.plan{scroll-margin-top:16px}
+.ex{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}.flow{margin-top:12px}.ex b{font-size:22px;color:#0b2a7a}
+.exname{font-weight:900;font-size:19px;color:#0b2a7a;margin:4px 0 10px;word-break:break-all}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ybtn{background:#ffe45c;color:#12275e;font-weight:900;border-radius:999px;padding:10px 18px;display:inline-flex;align-items:center;justify-content:center}
+.wbtn{background:#fff;color:#12275e;font-weight:900;border:2px solid #dbe6ff;border-radius:999px;padding:8px 16px;display:inline-flex;align-items:center;justify-content:center}
+.query{background:#fff;border:1.5px dashed #b9cdf7;border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0;word-break:break-all}
+.hit{background:#fff8d6;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chips span{background:#12275e;color:#fff;font:800 14px ui-monospace,monospace;border-radius:999px;padding:7px 14px;display:inline-flex;align-items:center;justify-content:center}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-size:13px}
+.meta span{background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:999px;padding:6px 12px}
+.cell ul{padding-left:18px}.cell li{margin:4px 0}
+.mrail{display:none}
+@media(max-width:820px){
+ h1{font-size:25px}
+ .mrail{overflow:hidden;max-width:100vw}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail a{flex:none;width:76px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:7px 4px;font-size:10px;font-weight:800;color:#5b6b93;text-align:center;text-decoration:none;line-height:1.3}
+ .mrail a b{display:block;font-size:15px;color:#2563eb}
+ main{padding-bottom:110px}
+ .tblwrap{display:none}
+}
+@media(min-width:821px){.scorebar{display:none}}
+</style></head><body>
+<div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#p01">01 「調べて」ボタン1つで分析パネル</a><a href="#p02">02 質問文を作ってAIへ渡す</a><a href="#p03">03 証拠を貼ると学習する受け口</a><a href="#p04">04 「あとで調べる」キューにためる</a><a href="#p05">05 段階で深掘りする推測</a><div class="sp"></div><a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/start/?v=179">今の仕分けナビ ↗</a></aside>
+<main>
+<div class="kicker">仕分けナビ ＼ 都度推測ボタン ／</div>
+<h1><span class="hl">その場で調べる</span>5案</h1>
+<p class="lead">案1「金額と日付でメールを探す」は本番へ入れたやぁん。残りは、<b>決済手段ごとにボタンを増やさず、わからないものが出た時に都度そこで推測・分析をかけるボタン</b>のidea5案やぁん。組み合わせも可やぁん。</p>
+<div class="alert"><b>前提：</b>PayPal専用ボタンのような決済手段ごとの入口は作らない。入口は1つで、どの決済手段でも同じ流れ。外部へ出る案は「何が・いつ出るか」を各案に明記したやぁん。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">同じ物差しで5案。当たる率・作る手間・プライバシー・総合。</p>
+<div class="scorebar"><div class="brow"><span>01 「調べて」ボタン1つで分析パネル</span><div class="bbar"><i style="width:94%"></i></div><em>94</em></div><div class="brow"><span>02 質問文を作ってAIへ渡す</span><div class="bbar"><i style="width:90%"></i></div><em>90</em></div><div class="brow"><span>03 証拠を貼ると学習する受け口</span><div class="bbar"><i style="width:87%"></i></div><em>87</em></div><div class="brow"><span>04 「あとで調べる」キューにためる</span><div class="bbar"><i style="width:85%"></i></div><em>85</em></div><div class="brow"><span>05 段階で深掘りする推測</span><div class="bbar"><i style="width:82%"></i></div><em>82</em></div></div>
+<div class="tblwrap"><table><tr><th>案</th><th>やること</th><th>当たる率</th><th>作る手間</th><th>プライバシー</th><th>総合</th></tr><tr><td>01 「調べて」ボタン1つで分析パネル <span class=rec>推し</span></td><td>不明カードに「調べて」ボタン1つだけ置く。押すとカードの下に分析パネルが開き、概要の分解（数字ID・英字コード・言葉）、同額の過去判断、周期、前後の明細、メール検索（採用済みの案1）、コードだけのウェブ検索が1画面に並ぶ</td><td>高</td><td>中（パネルと分解・文脈表示）</td><td>パネルを開くだけでは外部へ何も出ない。メール／ウェブ検索を押した時だけ、金額・日付／コードだけが出る</td><td><b>94</b></td></tr><tr><td>02 質問文を作ってAIへ渡す</td><td>「調べて」を押すと、その明細1件分の質問文（日付・金額・概要・前後の明細・過去の同額判断つき、口座名と残高は伏せ字）を自動生成してコピー。MuseやChatGPTへ貼って調べさせ、答えを貼り戻すと推測と選択肢に反映する</td><td>高（AIが調べる）</td><td>中（質問文生成と貼り戻しの読み取り）</td><td>外部へ出るのは本人が貼った時だけ。送る文は事前に画面で全部見えて、消したい部分は消せる</td><td><b>90</b></td></tr><tr><td>03 証拠を貼ると学習する受け口</td><td>不明カードに「証拠を貼る」欄を置く。購入証明メールの件名、領収書の文字、注文画面の店名などを貼ると、金額と店名を読み取って仕分け候補を出し、概要のコード（PAYPALWA等）と店名の対応を覚える。次に同じコードが出たら最初から推測が当たる</td><td>中〜高（証拠があれば）</td><td>中（貼り付け文字の読み取りと対応表）</td><td>貼った文字は端末内だけで読む。外部送信なし</td><td><b>87</b></td></tr><tr><td>04 「あとで調べる」キューにためる</td><td>不明カードに「あとで調べる」ボタンを置き、押すと分析キューへ入れて次へ進む。仕分けが一通り終わったら、キュー画面で不明分だけを1件ずつ、分析パネル（案1）や質問文（案2）でまとめて解く</td><td>中（解くのは後）</td><td>小〜中（キューと一覧画面）</td><td>キューに入れるだけでは外部へ何も出ない。調べる時に押した検索だけが出る</td><td><b>85</b></td></tr><tr><td>05 段階で深掘りする推測</td><td>「調べて」を押すと、まず端末内だけで分かること（分解・同額・周期・前後）を出す。足りなければ次の段でメール検索、さらに足りなければコードだけのウェブ検索、と1段ずつ進む。各段で「次に何が外部へ出るか」を表示してから進む</td><td>中〜高</td><td>中（段階表示と各段の検索）</td><td>段ごとに明示。端末内の段は外部送信なし、検索の段は押した時だけ最小限が出る</td><td><b>82</b></td></tr></table></div>
+<section class="plan" id="p01">
+<div class="hd"><div class="num">01</div><div><div class="ptitle">「調べて」ボタン1つで分析パネル <span class="rec">推し</span></div><div class="ptag">決済手段ごとのボタンは作らない。押したらその場で全部並ぶ</div></div></div>
+<div class="mock"><div class="ex"><span>12/14</span><b>-2,900円</b></div><div class="exname">デビット1 955719 PAYPALWA</div><div class="btnrow"><span class="ybtn">調べて</span></div><div class="query">分析パネル：955719（数字ID）／PAYPALWA（英字コード）／同額の過去判断なし／毎月の同額なし</div><div class="hit">次の一手：メールで購入証明を探す ／ コードだけウェブ検索</div><div class="flow"><div><i>1</i><span>不明カードで「調べて」を押す</span></div><div><i>2</i><span>分析パネルに手がかりが全部並ぶ（端末内の分は即表示）</span></div><div><i>3</i><span>必要な検索だけ押して証拠を見る</span></div><div><i>4</i><span>分かったら仕分けを選ぶ。コードと店名の対応を覚えて次回は自動推測</span></div></div></div>
+<div class="grid"><div class="cell"><h3>いいところ</h3><ul><li>PayPalでもAmazonでも銀行デビットでも、入口は同じ1ボタン。決済手段が増えてもボタンは増えない</li><li>外部へ出るのは検索を押した瞬間だけ。何が出るかパネルに書いてあるので安心して押せる</li></ul></div>
+<div class="cell"><h3>気をつける点</h3><ul><li>パネルに並べる手がかりが多いと重くなる。端末内の分を先に、検索は後ろに置く</li><li>コードのウェブ検索は当たらないこともある。外れたら次の手がかりへ進める並びにする</li></ul></div></div>
+<div class="meta"><span>当たる率 <b>高</b></span><span>作る手間 <b>中（パネルと分解・文脈表示）</b></span><span>プライバシー <b>パネルを開くだけでは外部へ何も出ない。メール／ウェブ検索を押した時だけ、金額・日付／コードだけが出る</b></span></div>
+<div class="meter"><span>総合 94</span><div class="bar"><i style="width:94%"></i></div></div>
+</section><section class="plan" id="p02">
+<div class="hd"><div class="num">02</div><div><div class="ptitle">質問文を作ってAIへ渡す </div><div class="ptag">その場で分析用の質問文を自動生成、答えを貼り戻す</div></div></div>
+<div class="mock"><div class="exname">デビット1 955719 PAYPALWA -2,900円</div><div class="btnrow"><span class="ybtn">調べて（質問文をコピー）</span></div><div class="query">質問文：12/14 -2,900円「デビット1 955719 PAYPALWA」。前後：12/11 +4,984／12/15 -15,000。同額の過去判断なし。何の支払いか調べて、仕分け候補を返して。</div><div class="hit">答えを貼り戻す → 推測に反映＋学習</div><div class="flow"><div><i>1</i><span>不明カードで「調べて」を押す</span></div><div><i>2</i><span>質問文ができてコピーされる（中身は画面で確認できる）</span></div><div><i>3</i><span>AIへ貼って、ID検索や購入証明の手がかりで調べさせる</span></div><div><i>4</i><span>答えを貼り戻すと仕分け候補になり、次回から学習する</span></div></div></div>
+<div class="grid"><div class="cell"><h3>いいところ</h3><ul><li>決済手段を問わず、どんな不明明細でも同じ1ボタンで済む。調べる側は検索も文脈も全部使える</li><li>送る文を本人が見てから貼る形なので、明細一覧が勝手に出ることはない</li></ul></div>
+<div class="cell"><h3>気をつける点</h3><ul><li>AIへ貼って戻す往復が1件ごとに挟まる。数が多い時は案4のキューと組み合わせる</li><li>答えの貼り戻し形式が崩れると読み取れない。決まった形で返すよう質問文に書く</li></ul></div></div>
+<div class="meta"><span>当たる率 <b>高（AIが調べる）</b></span><span>作る手間 <b>中（質問文生成と貼り戻しの読み取り）</b></span><span>プライバシー <b>外部へ出るのは本人が貼った時だけ。送る文は事前に画面で全部見えて、消したい部分は消せる</b></span></div>
+<div class="meter"><span>総合 90</span><div class="bar"><i style="width:90%"></i></div></div>
+</section><section class="plan" id="p03">
+<div class="hd"><div class="num">03</div><div><div class="ptitle">証拠を貼ると学習する受け口 </div><div class="ptag">メール件名や領収書を貼るだけで店名と仕分けを当てる</div></div></div>
+<div class="mock"><div class="exname">デビット1 955719 PAYPALWA -2,900円</div><div class="query">証拠を貼る：［購入証明メールの件名を貼る］</div><div class="hit">読み取り：店名と2,900円が一致 → 仕分け候補を表示<br>PAYPALWA＝この店、と覚えて次回から自動推測</div><div class="flow"><div><i>1</i><span>メール検索（採用済み案1）で購入証明を見つける</span></div><div><i>2</i><span>件名をコピーして「証拠を貼る」欄へ貼る</span></div><div><i>3</i><span>店名と金額が合えば仕分け候補が出る</span></div><div><i>4</i><span>コードと店名の対応を覚えて、同じ支払い先は次回から自動推測</span></div></div></div>
+<div class="grid"><div class="cell"><h3>いいところ</h3><ul><li>1回調べれば、同じ決済コードの明細が全部まとめて片付く。決済手段ごとのボタンは要らない</li><li>貼った証拠は端末内だけで扱うので、外部へ何も出ない</li></ul></div>
+<div class="cell"><h3>気をつける点</h3><ul><li>証拠を探す手間自体は残る。案1のメール検索とセットで使う前提</li><li>件名の書き方がバラバラだと店名を読み違えることがある。確定前に必ず目視確認を挟む</li></ul></div></div>
+<div class="meta"><span>当たる率 <b>中〜高（証拠があれば）</b></span><span>作る手間 <b>中（貼り付け文字の読み取りと対応表）</b></span><span>プライバシー <b>貼った文字は端末内だけで読む。外部送信なし</b></span></div>
+<div class="meter"><span>総合 87</span><div class="bar"><i style="width:87%"></i></div></div>
+</section><section class="plan" id="p04">
+<div class="hd"><div class="num">04</div><div><div class="ptitle">「あとで調べる」キューにためる </div><div class="ptag">その場で止まらず、後でまとめて分析する</div></div></div>
+<div class="mock"><div class="exname">デビット1 955719 PAYPALWA -2,900円</div><div class="btnrow"><span class="ybtn">あとで調べる</span><span class="wbtn">次へ</span></div><div class="hit">分析キュー：不明 12件 → 最後にまとめて解く</div><div class="flow"><div><i>1</i><span>分からない明細は「あとで調べる」でキューへ</span></div><div><i>2</i><span>止まらずに次の明細へ進んで、まず全部を一通り仕分ける</span></div><div><i>3</i><span>最後にキュー画面で不明分だけをまとめて分析</span></div><div><i>4</i><span>解けた分から仕分けが確定し、対応を学習する</span></div></div></div>
+<div class="grid"><div class="cell"><h3>いいところ</h3><ul><li>1件の不明で全体が止まらない。仕分けの勢いを保ったまま最後に集中して解ける</li><li>不明が何件あるか最初に分かるので、調べる時間の見通しが立つ</li></ul></div>
+<div class="cell"><h3>気をつける点</h3><ul><li>後回しにした分が溜まると、最後の山が大きくなる。件数の上限や目安表示が要る</li><li>その場で解く案1・2と組み合わせないと、キューだけでは答えが出ない</li></ul></div></div>
+<div class="meta"><span>当たる率 <b>中（解くのは後）</b></span><span>作る手間 <b>小〜中（キューと一覧画面）</b></span><span>プライバシー <b>キューに入れるだけでは外部へ何も出ない。調べる時に押した検索だけが出る</b></span></div>
+<div class="meter"><span>総合 85</span><div class="bar"><i style="width:85%"></i></div></div>
+</section><section class="plan" id="p05">
+<div class="hd"><div class="num">05</div><div><div class="ptitle">段階で深掘りする推測 </div><div class="ptag">端末内→メール→ウェブ、出す範囲を1段ずつ選ぶ</div></div></div>
+<div class="mock"><div class="query">第1段（端末内）：955719／PAYPALWA／同額なし／周期なし</div><div class="query">第2段：メールで購入証明を探す（金額・日付だけ出る）</div><div class="hit">第3段：コードだけウェブ検索（PAYPALWAだけ出る）</div><div class="flow"><div><i>1</i><span>「調べて」で第1段：端末内の手がかりだけ表示</span></div><div><i>2</i><span>足りなければ第2段：金額と日付でメール検索（採用済み案1）</span></div><div><i>3</i><span>まだ足りなければ第3段：コードだけウェブ検索</span></div><div><i>4</i><span>分かった時点で止めて仕分けを確定、対応を学習</span></div></div></div>
+<div class="grid"><div class="cell"><h3>いいところ</h3><ul><li>外部へ出す範囲を毎回自分で選べる。いきなり検索へ飛ばないので安心感がある</li><li>決済手段を問わず同じ流れで進む。ボタンは「調べて」1つだけ</li></ul></div>
+<div class="cell"><h3>気をつける点</h3><ul><li>段を踏む分、1件あたりの操作が増える。慣れたら案1の一覧表示の方が速い</li><li>途中で止めた明細は未解決のまま残る。案4のキューと組み合わせると漏れない</li></ul></div></div>
+<div class="meta"><span>当たる率 <b>中〜高</b></span><span>作る手間 <b>中（段階表示と各段の検索）</b></span><span>プライバシー <b>段ごとに明示。端末内の段は外部送信なし、検索の段は押した時だけ最小限が出る</b></span></div>
+<div class="meter"><span>総合 82</span><div class="bar"><i style="width:82%"></i></div></div>
+</section>
+<div class="final"><h2>推しは案1「調べてボタン1つで分析パネル」</h2>
+<p>入口を「調べて」1つに絞り、押したら手がかりが全部並ぶ形。採用済みのメール検索もパネル内の一手として入る。証拠を貼ると学習する案3を足すと、同じ決済コードは次回から自動で当たるようになるやぁん。</p></div>
+</main></div>
+<nav class="mrail"><div class="rail"><a href="#p01"><b>01</b>「調べて」ボタン1つで分析パネル</a><a href="#p02"><b>02</b>質問文を作ってAIへ渡す</a><a href="#p03"><b>03</b>証拠を貼ると学習する受け口</a><a href="#p04"><b>04</b>「あとで調べる」キューにためる</a><a href="#p05"><b>05</b>段階で深掘りする推測</a></div></nav>
+</body></html>

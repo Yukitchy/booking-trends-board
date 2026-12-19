@@ -324,6 +324,11 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
  .lay{grid-template-columns:238px minmax(0,1fr) 178px;gap:12px}
  .pcbar button{font-size:13.5px;padding:0 8px}
 }
+
+/* 玉179 案1 金額と日付でメールを探す */
+.mailrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.mailbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:2px solid #1c2438;background:#ffe45c;color:#1c2438;border-radius:999px;padding:8px 18px;font-weight:900;font-size:14.5px;cursor:pointer}
+.mailnote{font-size:12.5px;font-weight:700;color:#5b6b93;line-height:1.5}
 </style></head><body><div class="wrap">
 <div class="top"><h1><img class="logo" src="logo-shiwake-navi.png" alt="仕分けナビ"></h1>
 <div class="topbtns"><button class="topbtn primary" id="openImport">自分の明細</button><button class="topbtn" id="openExport">結果を出す</button><button class="topbtn" id="openReport">困ったら報告</button><a class="help" href="guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div></div>
@@ -523,9 +528,21 @@ function render(){const it=items[i];
  const q=($('search').value||'').trim().toLowerCase();$('list').innerHTML=items.map((x,j)=>({x,j})).filter(({x})=>!q||x[2].toLowerCase().includes(q)).map(({x,j})=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${esc(x[2])}</span><span class="a">${x[1].toLocaleString()}円</span>${chip(ans[keyOf(x,j)])}</div>`).join('');
  document.querySelectorAll('#list .row').forEach(r=>r.onclick=()=>{i=+r.dataset.j;render()});
  const sel=document.querySelector('#list .row.sel');if(sel&&window.innerWidth>=900)sel.scrollIntoView({block:'nearest'});
- $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div><div class="opts">${it[4].map(o=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!it[4].includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}">`;
+ $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div><div class="mailrow"><button class="mailbtn" id="mailSearch" type="button">メールで購入証明を探す</button><span class="mailnote">押した時だけ、金額と日付でGmailを開きます</span></div><div class="opts">${it[4].map(o=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!it[4].includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}">`;
+ const mb=$('mailSearch');if(mb)mb.onclick=()=>window.open(gmailSearchUrl(it),'_blank','noopener');
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[keyOf(it,i)]=b.dataset.o;save();if(i<items.length-1)i++;render()});
  $('free').onchange=e=>{if(e.target.value){ans[keyOf(it,i)]=e.target.value;save();render()}};
+}
+
+function gmailSearchUrl(it){
+ const amt=Math.abs(it[1]);const comma=amt.toLocaleString('en-US');
+ const m=String(it[0]).match(/(\d{1,2})\/(\d{1,2})/);let range='';
+ if(m){const now=new Date();let y=now.getFullYear();let d=new Date(y,+m[1]-1,+m[2]);
+  if(d.getTime()>now.getTime()+864e5*2){y--;d=new Date(y,+m[1]-1,+m[2])}
+  const f=x=>x.getFullYear()+'/'+(x.getMonth()+1)+'/'+x.getDate();
+  range=' after:'+f(new Date(d.getTime()-864e5*7))+' before:'+f(new Date(d.getTime()+864e5*8));}
+ const q='("'+comma+'円" OR "¥'+comma+'" OR "'+amt+'円" OR "'+comma+'")'+range;
+ return 'https://mail.google.com/mail/u/0/#search/'+encodeURIComponent(q);
 }
 const acts={
  prev:()=>{i=Math.max(0,i-1);render()},
