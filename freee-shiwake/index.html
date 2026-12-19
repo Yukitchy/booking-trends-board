@@ -440,6 +440,20 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
  .opts{grid-template-columns:1fr;gap:8px}
  .opt{height:50px;min-height:50px}
 }
+/* 玉179 詳細1 カード下の詳細欄 */
+.detailbox{margin:0 0 12px;border:1.5px solid #d4d8e2;border-radius:14px;padding:12px 14px;background:#fff}
+.detailbox h3{margin:0 0 4px;font-size:14px;color:#11265c}
+.detailbox .dnote{margin:0 0 10px;font-size:12.5px;font-weight:700;color:#5b6b93;line-height:1.6}
+.detailgrid{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px}
+.detailgrid label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:900;color:#11265c}
+.detailgrid input{height:44px;border:1.5px solid #d4d8e2;border-radius:10px;padding:0 12px;font-size:15px;font-weight:700;color:#1c2438;background:#fbfcfe;min-width:0}
+.detailgrid input:focus{outline:2px solid #ffc400;border-color:#11265c;background:#fff}
+.detailbox .dsaved{margin:8px 0 0;font-size:12.5px;font-weight:800;color:#2e7d32;min-height:1em;word-break:break-word}
+@media(max-width:899px){.detailgrid{grid-template-columns:1fr}.detailgrid input{height:48px}}
+.bikourow{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #d4d8e2;border-radius:12px;padding:10px 12px;margin:0 0 8px;background:#fff}
+.bikourow .bmain{flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.65;word-break:break-word}
+.bikourow .bmain b{color:#11265c}
+.bikourow button{flex:0 0 auto}
 </style></head><body><div class="wrap">
 <div class="top"><h1><img class="logo" src="logo-shiwake-navi.png" alt="仕分けナビ"></h1>
 <div class="topbtns"><button class="topbtn primary" id="openImport">自分の明細</button><button class="topbtn" id="openExport">結果を出す</button><button class="topbtn" id="openReport">困ったら報告</button><a class="help" href="guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div></div>
@@ -481,6 +495,7 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 <textarea id="exportBox" readonly></textarea>
 <div class="rulebox"><h3>freeeの自動登録ルール下書き</h3><p style="margin:0 0 8px;font-size:13.5px;font-weight:700">決めた仕分けから、freeeに覚えさせるルールの下書きを作ります。ここからfreeeへ登録はしません。freee左メニュー「会計」→「自動で経理」→「自動登録ルール」で、下書きを見ながら手で作ってください。次回から同じ明細はfreee側で自動で仕分けされます。</p><textarea id="ruleBox" readonly></textarea><div class="rowbtns"><button class="bigbtn" id="copyRules">ルール下書きをコピー</button></div></div>
 
+<div class="rulebox"><h3>備考の一覧（freeeへ貼る用）</h3><p style="margin:0 0 10px;font-size:13.5px;font-weight:700">カード下の詳細欄に書いた分です。freeeで同期済みの明細は、該当する取引を開いて備考欄へ貼ってください。未同期の分は、下のCSVの備考欄に入ります。</p><div id="bikouList"></div></div>
 <div class="rowbtns">
 <button class="bigbtn primary" id="copyExport">AIへ渡す文をコピー</button>
 <button class="bigbtn" id="downloadCsv">CSVで保存</button>
@@ -644,6 +659,13 @@ if(!ans){ans={};if(items===defaultItems){const old=JSON.parse(localStorage.getIt
 const $=id=>document.getElementById(id);
 const chip=a=>a?(a==='保留'?'<span class="chip hold">保留</span>':'<span class="chip done">'+esc(a)+'</span>'):'<span class="chip">未判断</span>';
 function save(){localStorage.setItem(ansKey,JSON.stringify(ans))}
+/* 玉179 詳細1 カード下の詳細欄（案件／ゲスト名／内容、端末内だけに保存） */
+let detail={};try{detail=JSON.parse(localStorage.getItem('shiwake-detail-v1')||'{}')}catch(e){}
+function detailOf(idx){return detail[keyOf(items[idx],idx)]||{}}
+function bikouOf(idx){const d=detailOf(idx);return [d.anken,d.guest,d.naiyo].map(s=>(s||'').trim()).filter(Boolean).join('／')}
+function saveDetail(idx,field,val){const k=keyOf(items[idx],idx);const d=detail[k]||{};d[field]=val;if(!(d.anken||'').trim()&&!(d.guest||'').trim()&&!(d.naiyo||'').trim())delete detail[k];else detail[k]=d;try{localStorage.setItem('shiwake-detail-v1',JSON.stringify(detail))}catch(e){}}
+function detailHtml(idx){const d=detailOf(idx);const f=(field,label,ph,v)=>`<label>${label}<input data-dfield="${field}" placeholder="${ph}" value="${esc(v||'')}"></label>`;
+ return `<div class="detailbox"><h3>詳細（どの案件か分かっている時だけ）</h3><p class="dnote">書いた分はこの端末の中だけに残り、「結果を出す」のCSV備考欄へ入ります。空欄のままでも仕分けできます。</p><div class="detailgrid">${f('anken','案件','例：12/10 秋葉原ツアー',d.anken)}${f('guest','ゲスト名','例：キオカさん',d.guest)}${f('naiyo','内容','例：ガイド料の振込／立替：入園料',d.naiyo)}</div><p class="dsaved" id="dSaved">${bikouOf(idx)?'備考：'+esc(bikouOf(idx)):''}</p></div>`}
 /* 玉179 同名1・4・5 */
 let bulkPrompt=null,lastBulk=null;
 const normName=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s　・.,、。\-_()（）\[\]「」『』:：;；/／\\|｜+＋*＊#＃@＠!！?？'"]/g,'');
@@ -708,7 +730,7 @@ function render(){const it=items[i];
  $('sum').textContent=items.reduce((s,x,j)=>s+(ans[keyOf(x,j)]&&ans[keyOf(x,j)]!=='保留'&&x[1]<0?-x[1]:0),0).toLocaleString()+'円';
  const bc={};Object.values(ans).forEach(v=>bc[v]=(bc[v]||0)+1);
  $('break').innerHTML=(!localStorage.getItem('shiwake-parser-v2')&&items.length?'<p class="empty" style="color:#b42318">明細の読み取りを直しました。前に貼った分は残高を金額と読み違えているかもしれません。「自分の明細」から表全体を貼り直すと、古い分と入れ替わって直ります。</p>':'')+(Object.keys(bc).length?'<ul>'+Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<li><span>'+esc(k)+'</span><b>'+v+'件</b></li>').join('')+'</ul>':'<p class="empty">まだ判断がありません。左の一覧か中央の選択肢から始められます。</p>');
- renderPiles();const q=($('search').value||'').trim().toLowerCase();$('list').innerHTML=items.map((x,j)=>({x,j})).filter(({x,j})=>(!q||x[2].toLowerCase().includes(q))&&(!pileFilter||(pileFilter==='odd'?!!oddInfo(j):pileOf(j)===pileFilter))).map(({x,j})=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${esc(x[2])}</span><span class="a">${x[1].toLocaleString()}円</span><span class="chips">${oddInfo(j)?'<span class="chip odd">額が違う</span>':''}${receiptMatch[keyOf(x,j)]?'<span class="chip rcpt">レシートあり</span>':''}${chip(ans[keyOf(x,j)])}</span></div>`).join('');
+ renderPiles();const q=($('search').value||'').trim().toLowerCase();$('list').innerHTML=items.map((x,j)=>({x,j})).filter(({x,j})=>(!q||x[2].toLowerCase().includes(q))&&(!pileFilter||(pileFilter==='odd'?!!oddInfo(j):pileOf(j)===pileFilter))).map(({x,j})=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${esc(x[2])}</span><span class="a">${x[1].toLocaleString()}円</span><span class="chips">${oddInfo(j)?'<span class="chip odd">額が違う</span>':''}${receiptMatch[keyOf(x,j)]?'<span class="chip rcpt">レシートあり</span>':''}${bikouOf(j)?'<span class="chip rcpt">詳細あり</span>':''}${chip(ans[keyOf(x,j)])}</span></div>`).join('');
  document.querySelectorAll('#list .row').forEach(r=>r.onclick=()=>{i=+r.dataset.j;render()});
  const sel=document.querySelector('#list .row.sel');if(sel&&window.innerWidth>=900)sel.scrollIntoView({block:'nearest'});
  const pa=prevAnswer(i);const opts=pa?[pa,...it[4].filter(o=>o!==pa)]:it[4];
@@ -720,7 +742,7 @@ function render(){const it=items[i];
  const odd=oddInfo(i);if(odd)extra+=`<div class="oddbox"><b>いつもと違う額です。</b>同じ名前「${esc(it[2])}」${odd.n}件の真ん中は約${Math.round(odd.med).toLocaleString()}円で、この明細は${odd.amt.toLocaleString()}円（約${odd.ratio>=1?odd.ratio.toFixed(1)+'倍':'1/'+(1/odd.ratio).toFixed(1)}）です。まとめて同じ仕分けには入れないので、ここだけ確認してください。</div>`;
  const pileNow=pileOf(i);if(pileNow==='unknown'&&!odd)extra+=`<div class="simnote">この明細は「不明・高額」の山です。ここだけ人が見てください。</div>`;if(receiptMatch[keyOf(it,i)])extra+=`<div class="simnote">レシートと合いました（${esc(receiptMatch[keyOf(it,i)])}）。証憑があるので安心して仕分けられます。</div>`;
  else if(simN)extra+=`<div class="simnote">似た名前の明細が${simN}件あります。決めた時に、まとめるか聞きます。</div>`;
- $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div>${meaningHtml(it[2])}${extra}<div class="mailrow"><button class="mailbtn" id="aiBtn" type="button">AIに調べてもらう</button><span class="mailnote">手元の明細を網羅して調べ、結果をここに出します。調べさせる手間はありません</span></div>${aiOpenFor===keyOf(it,i)?aiBoxHtml(i):''}${memo[keyOf(it,i)]?`<div class="memobox">調査メモ：${esc(memo[keyOf(it,i)])}</div>`:''}<div class="opts">${opts.map((o,k)=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''} ${o===pa?'prev':''}" data-o="${esc(o)}"><span class="keynum">${o==='保留'?'0':k+1}</span>${o===pa?'前回：':''}${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!opts.includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}"><div class="keyhint">キーボード高速モード：<span><b>1</b>〜<b>${opts.length}</b> 候補を選ぶ</span>　<span><b>0</b> 保留</span>　<span><b>Enter</b> 次の未判断へ</span>　<span><b>←</b><b>→</b> 前・次</span>　<span><b>Y</b> まとめて同じにする</span>　<span><b>N</b> この1件だけ</span>　<span><b>U</b> まとめて取り消す</span></div>`;
+ $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div>${meaningHtml(it[2])}${extra}<div class="mailrow"><button class="mailbtn" id="aiBtn" type="button">AIに調べてもらう</button><span class="mailnote">手元の明細を網羅して調べ、結果をここに出します。調べさせる手間はありません</span></div>${aiOpenFor===keyOf(it,i)?aiBoxHtml(i):''}${memo[keyOf(it,i)]?`<div class="memobox">調査メモ：${esc(memo[keyOf(it,i)])}</div>`:''}<div class="opts">${opts.map((o,k)=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''} ${o===pa?'prev':''}" data-o="${esc(o)}"><span class="keynum">${o==='保留'?'0':k+1}</span>${o===pa?'前回：':''}${esc(o)}</button>`).join('')}</div>${detailHtml(i)}<input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!opts.includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}"><div class="keyhint">キーボード高速モード：<span><b>1</b>〜<b>${opts.length}</b> 候補を選ぶ</span>　<span><b>0</b> 保留</span>　<span><b>Enter</b> 次の未判断へ</span>　<span><b>←</b><b>→</b> 前・次</span>　<span><b>Y</b> まとめて同じにする</span>　<span><b>N</b> この1件だけ</span>　<span><b>U</b> まとめて取り消す</span></div>`;
  const by=$('bulkYes');if(by)by.onclick=()=>applyBulk(false);
  const bs=$('bulkSim');if(bs)bs.onclick=()=>applyBulk(true);
  const bn=$('bulkNo');if(bn)bn.onclick=()=>{bulkPrompt=null;i=nextUndecided(i+1);render()};
@@ -731,6 +753,7 @@ function render(){const it=items[i];
  const mi=$('memoIn');if(mi)mi.onchange=e=>{memo[keyOf(it,i)]=e.target.value;localStorage.setItem('shiwake-memo-v1',JSON.stringify(memo));render()};
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>decide(b.dataset.o));
  $('free').onchange=e=>{if(e.target.value)decide(e.target.value)};
+ document.querySelectorAll('.detailgrid input').forEach(inp=>{inp.oninput=e=>{saveDetail(i,e.target.dataset.dfield,e.target.value);const ds=$('dSaved');if(ds)ds.textContent=bikouOf(i)?'備考：'+bikouOf(i)+'（この端末に保存済み）':''}});
 }
 
 
@@ -937,14 +960,18 @@ document.addEventListener('keydown',e=>{
 document.getElementById('search').oninput=render;
 
 function resultText(){
- const lines=items.map((it,j)=>(j+1)+'. '+it[0]+' '+it[2]+' '+it[1].toLocaleString()+'円 → '+(ans[keyOf(it,j)]||'未判断'));
+ const lines=items.map((it,j)=>(j+1)+'. '+it[0]+' '+it[2]+' '+it[1].toLocaleString()+'円 → '+(ans[keyOf(it,j)]||'未判断')+(bikouOf(j)?'（備考：'+bikouOf(j)+'）':''));
  return 'freeeの未処理明細を仕分けました。下の結果をもとに、freeeへ登録するお手伝いをしてください。保留と未判断は登録せず、確認が必要なものとして分けてください。\n\n'+lines.join('\n');
 }
+function renderBikouList(){const el=$('bikouList');if(!el)return;const rows=items.map((it,j)=>({it,j,b:bikouOf(j)})).filter(r=>r.b);
+ if(!rows.length){el.innerHTML='<p style="margin:0;font-size:13.5px;font-weight:700">まだ詳細が書かれた明細はありません。カード下の詳細欄に書くと、ここに一覧が出ます。</p>';return}
+ el.innerHTML=rows.map(r=>`<div class="bikourow"><div class="bmain"><b>${esc(r.it[0])} ${esc(r.it[2])} ${r.it[1].toLocaleString()}円</b><br>備考：${esc(r.b)}</div><button class="bigbtn" type="button" data-bikou="${r.j}">備考をコピー</button></div>`).join('');
+ el.querySelectorAll('[data-bikou]').forEach(btn=>btn.onclick=async()=>{try{await navigator.clipboard.writeText(bikouOf(+btn.dataset.bikou));btn.textContent='コピーしました'}catch(e){btn.textContent='コピーできませんでした'}});}
 function openExport(){
  const doneN=Object.keys(ans).filter(k=>ans[k]!=='保留').length;
  const holdN=Object.values(ans).filter(v=>v==='保留').length;
  $('exportSummary').textContent='全部で'+items.length+'件、判断済み'+doneN+'件、保留'+holdN+'件、未判断'+(items.length-doneN-holdN)+'件です。';
- $('exportBox').value=resultText();$('exportMsg').textContent='';const rb=$('ruleBox');if(rb)rb.value=ruleDraftText();
+ $('exportBox').value=resultText();renderBikouList();$('exportMsg').textContent='';const rb=$('ruleBox');if(rb)rb.value=ruleDraftText();
  $('exporter').classList.add('open');
 }
 function ownCount(){return items===defaultItems?0:items.length}
@@ -995,7 +1022,7 @@ $('copyExport').onclick=async()=>{try{await navigator.clipboard.writeText($('exp
 $('copyRules').onclick=async()=>{try{await navigator.clipboard.writeText($('ruleBox').value);$('exportMsg').textContent='ルール下書きをコピーしました。'}catch(e){$('ruleBox').select();document.execCommand('copy');$('exportMsg').textContent='ルール下書きをコピーしました。'}};
 $('rcptBox').onchange=async e=>{const files=[...e.target.files];e.target.value='';if(files.length)await matchReceipts(files)};
 $('downloadCsv').onclick=()=>{
- const rows=[['日付','名前','金額','仕分け']].concat(items.map((it,j)=>[it[0],it[2],it[1],ans[keyOf(it,j)]||'未判断']));
+ const rows=[['日付','名前','金額','仕分け','備考']].concat(items.map((it,j)=>[it[0],it[2],it[1],ans[keyOf(it,j)]||'未判断',bikouOf(j)]));
  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='shiwake-result.csv';a.click();URL.revokeObjectURL(a.href);
 };
