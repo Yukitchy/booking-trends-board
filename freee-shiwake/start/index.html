@@ -312,22 +312,23 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 <h2>自分の明細で始める</h2>
 <p>リンクを開いたら、ここからすぐ始められます。入れた明細はこの端末の中だけで扱い、どこかへ送りません。</p>
 <ol class="steps">
-<li><b>1</b>freeeで「会計帳簿」→「明細の一覧」を開き、口座を選んで表示を500件にします。freeeの画面は一度に500件までです。</li>
-<li><b>2</b>表をコピーして下の箱へ貼り、「足す」を押します。500件を超える分は、口座ごと・期間ごとに分けて、何回でも貼って足せます。重なった明細は自動で除きます。</li>
+<li><b>1</b><b>CSVファイルを用意します。</b>freeeでは、まだ登録していない明細はCSVで出せません。銀行・カードの公式サイト（インターネットバンキング／オンライン明細）で、期間を選んで明細をCSVでダウンロードしてください。登録済みの分だけなら、freeeの「分析・レポート」→「現預金レポート」→右の「エクスポート」→「CSV形式でエクスポート」でも出せます。</li>
+<li><b>2</b>下の黄色い「CSVファイルを選ぶ」を押して、ダウンロードしたファイルを選ぶだけです。複数まとめて選べますし、この画面へドラッグしても入ります。重なった明細は自動で除きます。</li>
 <li><b>3</b>全部入ったら「仕分けを始める」を押します。600件でも、もっと多くても全部入ります。</li>
 </ol>
+<div class="rowbtns" style="margin:12px 0"><label class="bigbtn primary" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:56px;font-size:17px;flex:1">CSVファイルを選ぶ（複数可）<input id="fileBox" type="file" multiple accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></label></div>
+<p class="notebox" style="margin:0 0 12px">CSVが無い時は、下の箱へ表を貼っても大丈夫です。freee「会計帳簿」→「明細の一覧」で表示を500件にし、表の左上「口座名」を押したまま右下の最後の行まで引っ張って青くしてから、MacはCommand+C、WindowsはCtrl+Cでコピーし、下へ貼って「貼った分を足す」を押してください。</p>
 <div class="countbox"><b id="importCount">0件</b><span id="importCountNote">今入っている自分の明細です。続きを貼るとここへ足されます。</span></div>
-<textarea id="pasteBox" placeholder="ここへ明細を貼ってください。続きもここへ貼れます"></textarea>
+<textarea id="pasteBox" placeholder="CSVが無い時だけ、ここへ表を貼ってください。続きもここへ貼れます"></textarea>
 <p class="err" id="importErr"></p>
 <div class="rowbtns">
-<label class="bigbtn" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">ファイルを選ぶ<input id="fileBox" type="file" multiple accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></label>
 <button class="bigbtn" id="sampleBtn">見本で試す</button>
 <button class="bigbtn" id="snapImport">今の画面を撮る</button>
 <button class="bigbtn primary" id="addImport">貼った分を足す</button>
 <button class="bigbtn dark" id="startImport">仕分けを始める</button>
 </div>
 <div class="rowbtns"><button class="reportLink" data-report>困ったら報告</button><button class="bigbtn" id="closeImport">閉じる</button><button class="bigbtn" id="clearImport">入れた明細を消す</button></div>
-<p class="notebox">freeeの画面は一度に500件までですが、このページへは何回でも足せます。たとえば銀行500件とカード300件なら、2回に分けて貼れば800件全部入ります。期間が重なっても、同じ明細は二重に入りません。分からない明細は「保留」で進めて大丈夫です。</p>
+<p class="notebox">銀行のCSVとカードのCSVを両方選べば、まとめて全部入ります。期間が重なっても、同じ明細は二重に入りません。文字化けする銀行CSV（Shift_JIS）もそのまま読めます。分からない明細は「保留」で進めて大丈夫です。</p>
 </div></div>
 <div class="modal" id="exporter" role="dialog" aria-modal="true" aria-label="結果を出す"><div class="sheet">
 <h2>結果を出す</h2>
@@ -403,27 +404,53 @@ function splitLine(line){
  }
  out.push(cur.trim());return out;
 }
-function parseAmount(v){const n=Number(String(v).replace(/[¥￥円,\s]/g,'').replace(/[()]/g,''));return Number.isFinite(n)?n:null}
+function parseAmount(v){if(v===null||v===undefined)return null;let t=String(v).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).trim();if(!t||t==='-'||t==='―')return null;const neg=/^[△▲-]/.test(t)||/^\(.*\)$/.test(t);t=t.replace(/[¥￥円,\s△▲()]/g,'').replace(/^-/,'');const n=Number(t);return Number.isFinite(n)?(neg?-Math.abs(n):n):null}
+function parseDateCell(v){if(!v)return '';const t=String(v).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));let m=t.match(/(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})/)||t.match(/^(\d{4})(\d{2})(\d{2})$/);if(m)return String(+m[2]).padStart(2,'0')+'/'+String(+m[3]).padStart(2,'0');m=t.match(/(?:^|\D)(\d{1,2})[-/](\d{1,2})(?:\D|$)/);return m?String(+m[1]).padStart(2,'0')+'/'+String(+m[2]).padStart(2,'0'):''}
+function splitRecords(text){
+ const rows=[];let row=[],cur='',q=false;
+ for(let k=0;k<text.length;k++){const c=text[k];
+  if(q){if(c==='"'){if(text[k+1]==='"'){cur+='"';k++}else q=false}else cur+=c;continue}
+  if(c==='"'&&cur===''){q=true;continue}
+  if(c===','||c==='\t'||c===';'){
+   if(c===','&&/\d$/.test(cur)&&/^\d{3}([,\t;\r\n]|$)/.test(text.slice(k+1))){cur+=c;continue}
+   row.push(cur.trim());cur='';continue}
+  if(c==='\n'||c==='\r'){if(c==='\r'&&text[k+1]==='\n')k++;row.push(cur.trim());cur='';if(row.some(x=>x))rows.push(row);row=[];continue}
+  cur+=c;
+ }
+ row.push(cur.trim());if(row.some(x=>x))rows.push(row);
+ return rows;
+}
 function parseItems(text){
- const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- if(!lines.length)return [];
- let header=null,start=0;
- const first=splitLine(lines[0]);
- if(first.some(c=>/日付|摘要|取引内容|金額|入金|出金|入出金/.test(c))){header=first;start=1}
+ const rows=splitRecords(String(text).replace(/^\ufeff/,''));
+ if(!rows.length)return [];
+ let header=null,start=0,best=-1;
+ for(let r=0;r<Math.min(rows.length,15);r++){
+  const cells=rows[r];let score=0;
+  if(cells.some(c=>/日付|年月日|取引日|利用日|発生日|決済日/.test(c)))score+=2;
+  if(cells.some(c=>/摘要|取引内容|店名|内容|名称|備考|取引先/.test(c)))score+=2;
+  if(cells.some(c=>/金額|入金|出金|入出金|収入|支出/.test(c)))score+=2;
+  if(score>best&&score>=4){best=score;header=cells;start=r+1}
+ }
  const idx=(re)=>header?header.findIndex(c=>re.test(c)):-1;
- const di=idx(/日付|年月日/),ni=idx(/摘要|取引内容|店名|内容|名称/),ai=idx(/^金額|金額（円）|金額\(円\)/),ii=idx(/入金額|収入額/),oi=idx(/出金額|支出額/),ti=idx(/入出金|収入\/支出/);
+ const di=idx(/日付|年月日|取引日|ご利用日|利用日|発生日|決済日/),
+       ni=idx(/摘要|取引内容|ご利用店名|利用店名|店名|取引先|相手先|内容|名称|備考/),
+       ai=idx(/入出金額|ご利用金額|利用金額|お支払金額|支払金額|請求金額|^金額|金額（円）|金額\(円\)/),
+       ii=header?header.findIndex(c=>/入金額|お預入れ金額|お預入金額|預入金額|収入額/.test(c)&&!/入出金額/.test(c)):-1,
+       oi=header?header.findIndex(c=>/出金額|お引出し金額|お引出金額|引出金額|支出額/.test(c)&&!/入出金額/.test(c)):-1,
+       ti=header?header.findIndex(c=>/収支区分|入出金|収入\/支出/.test(c)&&!/入出金額/.test(c)):-1;
+ const cardLike=header&&header.some(c=>/ご利用金額|利用金額|お支払金額|支払金額|請求金額/.test(c));
  const raw=[];
- for(let li=start;li<lines.length;li++){
-  const cells=splitLine(lines[li]);if(cells.length<2)continue;
+ for(let li=start;li<rows.length;li++){
+  const cells=rows[li];if(cells.length<2)continue;
+  if(cells.some(c=>/^(合計|小計|総計|計)$/.test(c)))continue;
   let date='',name='',amount=null;
-  const dateCell=cells.find(c=>/\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}/.test(c));
-  if(dateCell){const m=dateCell.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/)||dateCell.match(/(\d{1,2})[-/](\d{1,2})/);
-   date=m.length===4?String(+m[2]).padStart(2,'0')+'/'+String(+m[3]).padStart(2,'0'):String(+m[1]).padStart(2,'0')+'/'+String(+m[2]).padStart(2,'0');}
-  if(di>=0&&cells[di]){const m=cells[di].match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);if(m)date=String(+m[2]).padStart(2,'0')+'/'+String(+m[3]).padStart(2,'0')}
-  if(ni>=0)name=cells[ni]||'';
+  if(di>=0)date=parseDateCell(cells[di]);
+  if(!date){for(const c of cells){date=parseDateCell(c);if(date)break}}
+  if(header){for(let c=0;c<header.length;c++){if(/摘要|取引内容|ご利用店名|利用店名|店名|取引先|相手先|内容|名称|備考/.test(header[c])&&cells[c]){name=cells[c];break}}}
   if(ii>=0||oi>=0){const inn=ii>=0?parseAmount(cells[ii]):null,out=oi>=0?parseAmount(cells[oi]):null;
    if(inn)amount=Math.abs(inn);else if(out)amount=-Math.abs(out);}
-  if(amount===null&&ai>=0)amount=parseAmount(cells[ai]);
+  if(amount===null&&ai>=0){amount=parseAmount(cells[ai]);
+   if(amount!==null&&cardLike&&ti<0)amount=-Math.abs(amount);}
   if(amount!==null&&ti>=0&&/出金|支出/.test(cells[ti]||''))amount=-Math.abs(amount);
   if(amount!==null&&ti>=0&&/入金|収入/.test(cells[ti]||''))amount=Math.abs(amount);
   if(amount===null){
@@ -431,13 +458,23 @@ function parseItems(text){
    if(nums.length)amount=nums[nums.length-1];
   }
   if(!name){
-   const texts=cells.filter(c=>c&&c!==dateCell&&parseAmount(c)===null&&!/入金|出金|収入|支出|未処理|処理済/.test(c));
+   const texts=cells.filter(c=>c&&parseDateCell(c)!==date||c&&!parseDateCell(c)).filter(c=>c&&parseAmount(c)===null&&!/入金|出金|収入|支出|未処理|処理済|登録済|登録待ち/.test(c));
    name=texts.sort((a,b)=>b.length-a.length)[0]||'';
   }
   if(date&&name&&amount!==null&&amount!==0)raw.push([date,amount,name]);
  }
  const counts={};raw.forEach(x=>counts[x[2]]=(counts[x[2]]||0)+1);
  return raw.map(x=>{const [g,opts]=guessFor(x[2],x[1],counts[x[2]]);return [x[0],x[1],x[2],g,opts]});
+}
+async function readFileText(f){
+ const buf=await f.arrayBuffer();
+ try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}
+ catch(e){return new TextDecoder('shift_jis').decode(buf)}
+}
+async function addFiles(files){
+ let total=0;
+ for(const f of files){const t=await readFileText(f);total+=addParsed(parseItems(t),f.name+' から');}
+ if(files.length>1)updateImportCount(files.length+'個のファイルから合計'+total+'件足しました。今全部で'+ownCount()+'件です。続きがあれば次を選んでください。全部入ったら「仕分けを始める」を押してください。');
 }
 let i=0;const keyOf=(x,j)=>x[0]+'|'+x[1]+'|'+x[2]+'|'+items.slice(0,j).filter(y=>y[0]===x[0]&&y[1]===x[1]&&y[2]===x[2]).length;
 let ans=JSON.parse(localStorage.getItem(ansKey)||'null');
@@ -509,13 +546,8 @@ $('closeImport').onclick=()=>$('importer').classList.remove('open');
 $('openExport').onclick=openExport;
 $('closeExport').onclick=()=>$('exporter').classList.remove('open');
 $('sampleBtn').onclick=()=>{$('pasteBox').value=['日付\t摘要\t入出金\t金額','2026/12/01\tコメダ珈琲店\t出金\t600','2026/12/02\tOPENAI CHATGPT\t出金\t3000','2026/12/03\tコミュニティサイクル\t出金\t165','2026/12/04\t振込 ツアー売上\t入金\t45000','2026/12/05\tAMAZON\t出金\t2480','2026/12/06\tビューカード\t出金\t34000'].join('\n');updateImportCount('見本を入れました。「貼った分を足す」を押してください。')};
-$('fileBox').onchange=async e=>{
- const files=[...e.target.files];e.target.value='';
- if(!files.length)return;
- let total=0;
- for(const f of files){const t=await f.text();total+=addParsed(parseItems(t),f.name+' から');}
- if(files.length>1)updateImportCount(files.length+'個のファイルから合計'+total+'件足しました。今全部で'+ownCount()+'件です。続きがあれば次を選んでください。');
-};
+$('fileBox').onchange=async e=>{const files=[...e.target.files];e.target.value='';if(files.length)await addFiles(files)};
+['dragover','drop'].forEach(ev=>$('importer').addEventListener(ev,e=>{e.preventDefault();if(ev==='drop'&&e.dataTransfer.files.length)addFiles([...e.dataTransfer.files])}));
 $('addImport').onclick=()=>{
  const parsed=parseItems($('pasteBox').value);
  if(addParsed(parsed,'貼った分から'))$('pasteBox').value='';
