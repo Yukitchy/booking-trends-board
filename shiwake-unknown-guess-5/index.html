@@ -1,0 +1,173 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仕分けナビ 概要不明明細の推測5案</title>
+<meta name="description" content="デビット1 955719 PAYPALWAのような概要不明の明細に、推測を当てる仕組み5案。">
+<meta property="og:title" content="仕分けナビ 概要不明明細の推測5案">
+<meta property="og:description" content="ID検索・PayPal照合・購入証明メールと金額照合など、概要不明の明細を解く5案。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shiwake-unknown-guess-5/og-20261219.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shiwake-unknown-guess-5/">
+<meta name="twitter:card" content="summary_large_image">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.num{font:900 54px ui-monospace,monospace;color:#2563eb;flex:0 0 auto;line-height:1}
+.ptitle{font-weight:900;color:#0b2a7a;font-size:24px;line-height:1.25}
+.ptag{color:#8a6d00;font-weight:700;font-size:15px;line-height:1.4}
+.plan{scroll-margin-top:16px}
+.ex{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}.flow{margin-top:12px}.ex b{font-size:22px;color:#0b2a7a}
+.exname{font-weight:900;font-size:19px;color:#0b2a7a;margin:4px 0 10px;word-break:break-all}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ybtn{background:#ffe45c;color:#12275e;font-weight:900;border-radius:999px;padding:10px 18px;display:inline-flex;align-items:center;justify-content:center}
+.wbtn{background:#fff;color:#12275e;font-weight:900;border:2px solid #dbe6ff;border-radius:999px;padding:8px 16px;display:inline-flex;align-items:center;justify-content:center}
+.query{background:#fff;border:1.5px dashed #b9cdf7;border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0;word-break:break-all}
+.hit{background:#fff8d6;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chips span{background:#12275e;color:#fff;font:800 14px ui-monospace,monospace;border-radius:999px;padding:7px 14px;display:inline-flex;align-items:center;justify-content:center}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-size:13px}
+.meta span{background:#f4f7ff;border:1.5px solid #dbe6ff;border-radius:999px;padding:6px 12px}
+.cell ul{padding-left:18px}.cell li{margin:4px 0}
+.mrail{display:none}
+@media(max-width:820px){
+ h1{font-size:25px}
+ .mrail{overflow:hidden;max-width:100vw}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail a{flex:none;width:76px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:7px 4px;font-size:10px;font-weight:800;color:#5b6b93;text-align:center;text-decoration:none;line-height:1.3}
+ .mrail a b{display:block;font-size:15px;color:#2563eb}
+ main{padding-bottom:110px}
+ .tblwrap{display:none}
+}
+@media(min-width:821px){.scorebar{display:none}}
+</style></head><body>
+<div class="wrap">
+<aside><a href="#compare">まず比べる</a><a href="#p01">01 金額と日付でメールを探す</a><a href="#p02">02 ID・番号をそのまま検索</a><a href="#p03">03 決済履歴CSVと突き合わせ</a><a href="#p04">04 前後の明細と周期で文脈推測</a><a href="#p05">05 保留箱をまとめて相談</a><div class="sp"></div><a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/start/?v=179">今の仕分けナビ ↗</a></aside>
+<main>
+<div class="kicker">仕分けナビ ＼ 概要不明の明細 ／</div>
+<h1>不明明細に<span class="hl">推測を当てる</span>5案</h1>
+<p class="lead">例は「デビット1 955719 PAYPALWA -2,900円」。店名だけでは決めきれない支払いに、<b>ID検索・PayPal照合・購入証明メールと金額照合</b>など、どんな手がかりをどう使うかの5案やぁん。組み合わせも可やぁん。</p>
+<div class="alert"><b>前提：</b>明細は端末の中だけで扱い、外部へ送らないのが今の原則。外部へ出る案は「何が・いつ出るか」を各案に明記した。押した時だけ、最小限だけ、が線引きやぁん。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">同じ物差しで5案。当たる率・作る手間・プライバシー・総合。</p>
+<div class="scorebar"><div class="brow"><span>01 金額と日付でメールを探す</span><div class="bbar"><i style="width:94%"></i></div><em>94</em></div><div class="brow"><span>02 ID・番号をそのまま検索</span><div class="bbar"><i style="width:90%"></i></div><em>90</em></div><div class="brow"><span>03 決済履歴CSVと突き合わせ</span><div class="bbar"><i style="width:87%"></i></div><em>87</em></div><div class="brow"><span>04 前後の明細と周期で文脈推測</span><div class="bbar"><i style="width:85%"></i></div><em>85</em></div><div class="brow"><span>05 保留箱をまとめて相談</span><div class="bbar"><i style="width:82%"></i></div><em>82</em></div></div>
+<div class="tblwrap"><table><tr><th>案</th><th>やること</th><th>当たる率</th><th>作る手間</th><th>プライバシー</th><th>総合</th></tr><tr><td>01 金額と日付でメールを探す <span class=rec>推し</span></td><td>不明カードに「メールで探す」ボタン。金額（2,900）と明細日の前後7日でGmail検索を自動で組み立てて開く</td><td>高</td><td>小（検索リンク生成だけ）</td><td>押した時だけ金額・日付がGmailへ。明細一覧は送らない</td><td><b>94</b></td></tr><tr><td>02 ID・番号をそのまま検索</td><td>概要から数字IDと英字コードを自動で抜き出し、ウェブ検索とPayPal取引検索への入口を並べる</td><td>中</td><td>小（抽出とリンク生成）</td><td>検索エンジンへ番号だけ出る。金額・名前は付けない設計にする</td><td><b>90</b></td></tr><tr><td>03 決済履歴CSVと突き合わせ</td><td>PayPal・カード・Amazon等の取引履歴CSVを読み込み、金額と日付（前後数日）で自動マッチして店名・商品名を取り込む</td><td>高（履歴がある分）</td><td>中（形式ごとの読み込み）</td><td>最強。全部端末内、外部送信なし</td><td><b>87</b></td></tr><tr><td>04 前後の明細と周期で文脈推測</td><td>同日前後の明細、毎月の同額支払い（周期）、過去に判断した同額・同パターンから候補を出す</td><td>中</td><td>中（既存の学習の拡張）</td><td>最強。手元の明細だけ、外部送信なし</td><td><b>85</b></td></tr><tr><td>05 保留箱をまとめて相談</td><td>保留した不明明細だけを集め、金額・日付・概要だけの質問文を自動生成して相談箱やチャットへ渡す</td><td>高（人が調べる）</td><td>中（質問文生成と戻し）</td><td>要同意。送るのは不明分だけ、口座名・残高は伏せる</td><td><b>82</b></td></tr></table></div>
+<section class="plan" id="p01">
+<div class="hd"><div class="num">01</div><div><div class="ptitle">金額と日付でメールを探す <span class="rec">推し</span></div><div class="ptag">購入証明メールを、金額ぴったりで引っ張る</div></div></div>
+<div class="mock"><div class="ex"><span>12/14</span><b>-2,900円</b></div><div class="exname">デビット1 955719 PAYPALWA</div><div class="btnrow"><span class="ybtn">メールで探す</span></div><div class="query">Gmail検索： "2,900" after:2026/12/7 before:2026/12/22</div><div class="hit">候補：購入証明メール（同額・12/13）→ 件名を貼って確定</div><div class="flow"><div><i>1</i><span>不明カードで「メールで探す」を押す</span></div><div><i>2</i><span>Gmailが「2,900 前後7日」で検索済みの状態で開く</span></div><div><i>3</i><span>購入証明・領収書メールの件名を見つける</span></div><div><i>4</i><span>戻って件名を貼ると推測に反映、次回同額も候補に出る</span></div></div></div>
+<div class="grid"><div class="cell"><h3>いいところ</h3><ul><li>ユウキ案そのもの。ネット購入はほぼ必ず購入証明メールが来るので、金額一致はかなり強い証拠になる</li><li>作るのは検索リンクの生成だけ。今日から使える速さ</li></ul></div>
+<div class="cell"><h3>気をつける点</h3><ul><li>現金・店頭払いにはメールが無い。その時は案4の文脈推測へ回す</li><li>Gmailを開く操作が1件ごとに挟まる。まとめて処理したい時は案5と組み合わせる</li></ul></div></div>
+<div class="meta"><span>当たる率 <b>高</b></span><span>作る手間 <b>小（検索リンク生成だけ）</b></span><span>プライバシー <b>押した時だけ金額・日付がGmailへ。明細一覧は送らない</b></span></div>
+<div class="meter"><span>総合 94</span><div class="bar"><i style="width:94%"></i></div></div>
+</section><section class="plan" id="p02">
+<div class="hd"><div class="num">02</div><div><div class="ptitle">ID・番号をそのまま検索 </div><div class="ptag">955719とPAYPALWAを分解して調べる</div></div></div>
+<div class="mock"><div class="chips"><span>955719</span><span>PAYPALWA</span><span>デビット</span></div><div class="btnrow"><span class="ybtn">番号で検索</span><span class="wbtn">PayPalで探す</span></div><div class="hit">分かれば「PAYPALWA＝PayPal経由」と登録、次回から自動で候補表示</div><div class="flow"><div><i>1</i><span>概要を自動分解：955719／PAYPALWA／デビット</span></div><div><i>2</i><span>「番号で検索」「PayPalで探す」ボタンを出す</span></div><div><i>3</i><span>PayPalはログイン後の取引履歴で金額・日付を照合</span></div><div><i>4</i><span>分かった店名を登録すると同じコードは次回から自動推測</span></div></div></div>
+<div class="grid"><div class="cell"><h3>いいところ</h3><ul><li>ユウキ案そのもの。コードの正体が分かれば、同じ支払い先は全部まとめて片付く</li><li>PAYPALWAのような決済代行コードは、調べれば出所の種類が分かることが多い</li></ul></div>
+<div class="cell"><h3>気をつける点</h3><ul><li>955719のような取引番号そのものは、検索しても出てこないことが多い。当たるのはコード側</li><li>番号を外部検索へ出すので、金額や口座名は絶対に付けない</li></ul></div></div>
+<div class="meta"><span>当たる率 <b>中</b></span><span>作る手間 <b>小（抽出とリンク生成）</b></span><span>プライバシー <b>検索エンジンへ番号だけ出る。金額・名前は付けない設計にする</b></span></div>
+<div class="meter"><span>総合 90</span><div class="bar"><i style="width:90%"></i></div></div>
+</section><section class="plan" id="p03">
+<div class="hd"><div class="num">03</div><div><div class="ptitle">決済履歴CSVと突き合わせ </div><div class="ptag">PayPal等の履歴を端末内で金額照合</div></div></div>
+<div class="mock"><div class="query">PayPal履歴CSV → 端末内で照合</div><div class="hit">-2,900円 12/14 ≒ 取引履歴の同額（12/13）<br>店名・商品名を候補として表示</div><div class="flow"><div><i>1</i><span>PayPal等から取引履歴CSVを落とす</span></div><div><i>2</i><span>仕分けナビへ入れる（端末内だけで照合）</span></div><div><i>3</i><span>-2,900円・12/14に合う取引を自動で候補表示</span></div><div><i>4</i><span>店名・商品名つきで推測が確定する</span></div></div></div>
+<div class="grid"><div class="cell"><h3>いいところ</h3><ul><li>ユウキ案のPayPal照合を自動化した形。1回入れれば不明分がまとめて解ける</li><li>明細を外部へ送らない原則と完全に両立する</li></ul></div>
+<div class="cell"><h3>気をつける点</h3><ul><li>CSVを落とす手間が最初にかかる。サービスごとに形式が違うので対応は順次</li><li>履歴に無い支払い（現金・店頭）は解けない</li></ul></div></div>
+<div class="meta"><span>当たる率 <b>高（履歴がある分）</b></span><span>作る手間 <b>中（形式ごとの読み込み）</b></span><span>プライバシー <b>最強。全部端末内、外部送信なし</b></span></div>
+<div class="meter"><span>総合 87</span><div class="bar"><i style="width:87%"></i></div></div>
+</section><section class="plan" id="p04">
+<div class="hd"><div class="num">04</div><div><div class="ptitle">前後の明細と周期で文脈推測 </div><div class="ptag">外部に出さず、手元の明細だけで当てる</div></div></div>
+<div class="mock"><div class="query">前後3日：12/11 +4,984 ／ 12/14 -2,900 ／ 12/15 -15,000</div><div class="hit">同額の過去判断：なし<br>周期：毎月同額は見つからず → 保留箱へ</div><div class="flow"><div><i>1</i><span>不明明細の前後3日の明細を並べて見せる</span></div><div><i>2</i><span>毎月同額なら「定期支払いかも」と周期を表示</span></div><div><i>3</i><span>過去の同額判断があればその仕分けを候補に</span></div><div><i>4</i><span>それでも分からなければ保留箱へ</span></div></div></div>
+<div class="grid"><div class="cell"><h3>いいところ</h3><ul><li>外部へ何も出さない。メールも検索も要らない</li><li>サブスク・定期支払いは周期でほぼ当たる</li></ul></div>
+<div class="cell"><h3>気をつける点</h3><ul><li>初見の単発購入には弱い。955719のような一回きりは文脈だけでは決まらない</li><li>あくまで候補提示で、確定は本人の目視が要る</li></ul></div></div>
+<div class="meta"><span>当たる率 <b>中</b></span><span>作る手間 <b>中（既存の学習の拡張）</b></span><span>プライバシー <b>最強。手元の明細だけ、外部送信なし</b></span></div>
+<div class="meter"><span>総合 85</span><div class="bar"><i style="width:85%"></i></div></div>
+</section><section class="plan" id="p05">
+<div class="hd"><div class="num">05</div><div><div class="ptitle">保留箱をまとめて相談 </div><div class="ptag">不明だけ集めて、最小限の情報で聞く</div></div></div>
+<div class="mock"><div class="query">保留箱：不明 12件</div><div class="hit">質問文を生成（金額・日付・概要のみ、口座名なし）<br>→ 調べて答えを戻す</div><div class="flow"><div><i>1</i><span>分からない明細は保留箱へためる</span></div><div><i>2</i><span>「まとめて相談」で質問文を自動生成（伏せ字済み）</span></div><div><i>3</i><span>MuseがID検索・メール照合の手がかりで調べる</span></div><div><i>4</i><span>答えを戻すと推測として反映、次回から学習</span></div></div></div>
+<div class="grid"><div class="cell"><h3>いいところ</h3><ul><li>1件ずつ悩むより、まとめて調べる方が速くて正確</li><li>調べる側がメール・検索・文脈を全部使える</li></ul></div>
+<div class="cell"><h3>気をつける点</h3><ul><li>明細の一部が外部へ出る。送る範囲の同意と伏せ字が必須で、原則とは一番ぶつかる</li><li>答えが戻るまでその明細は保留のまま</li></ul></div></div>
+<div class="meta"><span>当たる率 <b>高（人が調べる）</b></span><span>作る手間 <b>中（質問文生成と戻し）</b></span><span>プライバシー <b>要同意。送るのは不明分だけ、口座名・残高は伏せる</b></span></div>
+<div class="meter"><span>総合 82</span><div class="bar"><i style="width:82%"></i></div></div>
+</section>
+<div class="final"><h2>推しは案1＋案2の組み合わせ</h2>
+<p>不明カードに「メールで探す」と「番号で検索／PayPalで探す」を並べる形。どちらも作るのはリンク生成だけで速く、外部へ出るのは押した時の金額・日付・番号だけ。履歴CSV照合（案3）は、不明が溜まってきたら足す第2段がちょうどいいやぁん。</p></div>
+</main></div>
+<nav class="mrail"><div class="rail"><a href="#p01"><b>01</b>金額と日付でメールを探す</a><a href="#p02"><b>02</b>ID・番号をそのまま検索</a><a href="#p03"><b>03</b>決済履歴CSVと突き合わせ</a><a href="#p04"><b>04</b>前後の明細と周期で文脈推測</a><a href="#p05"><b>05</b>保留箱をまとめて相談</a></div></nav>
+</body></html>
