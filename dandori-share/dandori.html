@@ -1073,5 +1073,94 @@ if (TRY) {
 renderWs(); renderMethods(); renderPanel(); renderReview(); renderGuests();
 })();
 </script>
+
+<!-- 玉179方式 エラー報告（スクショ塗り＋直接送信） -->
+<button id="ddReportBtn" style="position:fixed;right:14px;bottom:84px;z-index:40;background:#b3261e;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25)">困ったら報告</button>
+<div id="ddReporter" style="display:none;position:fixed;inset:0;background:rgba(17,38,92,.45);z-index:50;align-items:center;justify-content:center;padding:16px">
+<div style="background:#fff;color:#1c2438;border-radius:20px;max-width:560px;width:100%;max-height:92dvh;overflow:auto;padding:22px">
+<h2 style="margin:0 0 8px">困ったら報告</h2>
+<p style="line-height:1.6">使えない・おかしい時はここから送れます。今の画面を撮って、ゲスト名など見せたくない所を塗ってから送ってください。報告はサポートの相談箱へ直接届きます。</p>
+<button id="ddSnap" style="width:100%;min-height:52px;border-radius:999px;border:0;background:#11265c;color:#fff;font-weight:900;font-size:16px">今の画面を撮る</button>
+<canvas id="ddCanvas" style="display:none;width:100%;touch-action:none;border-radius:10px;margin-top:12px"></canvas>
+<div id="ddMaskBtns" style="display:none;gap:10px;margin-top:10px">
+<button id="ddMaskDone" style="flex:1;min-height:48px;border-radius:999px;border:0;background:#ffc400;font-weight:900">塗り終わり</button>
+<button id="ddMaskCancel" style="flex:1;min-height:48px;border-radius:999px;border:1px solid #d4d8e2;background:#fff;font-weight:900">撮り直す</button>
+</div>
+<p style="margin:16px 0 6px;font-weight:900">何が起きましたか</p>
+<div id="ddChips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<textarea id="ddWhat" style="width:100%;min-height:80px;margin-top:10px;border-radius:12px;padding:12px;box-sizing:border-box" placeholder="ひとこと（任意）"></textarea>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+<button id="ddSend" style="min-height:52px;border-radius:999px;border:0;background:#11265c;color:#fff;font-weight:900">サポートへ直接送る</button>
+<button id="ddClose" style="min-height:52px;border-radius:999px;border:1px solid #d4d8e2;background:#fff;font-weight:900">閉じる</button>
+</div>
+<p id="ddMsg" style="color:#b3261e;font-weight:700"></p>
+</div></div>
+<script>
+(function(){
+var shot=null,masking=false;
+var $=function(id){return document.getElementById(id)};
+$('ddReportBtn').onclick=function(){$('ddReporter').style.display='flex'};
+$('ddClose').onclick=function(){$('ddReporter').style.display='none'};
+$('ddReporter').addEventListener('click',function(e){if(e.target===this)this.style.display='none'});
+['予約を入れられない','画面が進まない','表示がおかしい','使い方が分からない','その他'].forEach(function(t){
+ var b=document.createElement('button');b.type='button';b.textContent=t;
+ b.style.cssText='border:1px solid #d4d8e2;background:#fff;border-radius:999px;padding:9px 14px;font-weight:800';
+ b.onclick=function(){$('ddWhat').value=t+($('ddWhat').value&&$('ddWhat').value.indexOf(t)!==0?'\n'+$('ddWhat').value.replace(/^[^\n]*\n?/,''):'')};
+ $('ddChips').appendChild(b);
+});
+$('ddSnap').onclick=async function(){
+ var btn=this;btn.disabled=true;btn.textContent='撮影中…';
+ try{
+  if(!window.html2canvas){await new Promise(function(res,rej){var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+  $('ddReporter').style.visibility='hidden';
+  await new Promise(function(r){setTimeout(r,80)});
+  var cv=await html2canvas(document.body,{useCORS:true,logging:false,x:window.scrollX,y:window.scrollY,width:window.innerWidth,height:window.innerHeight,windowWidth:window.innerWidth,windowHeight:window.innerHeight,scale:Math.min(window.devicePixelRatio||1,2)});
+  $('ddReporter').style.visibility='';
+  var c=$('ddCanvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);
+  c.style.display='block';$('ddMaskBtns').style.display='flex';masking=true;
+  $('ddMsg').textContent='ゲスト名など見せたくない所を指やマウスでなぞって塗ってください。';
+ }catch(e){$('ddReporter').style.visibility='';$('ddMsg').textContent='画面を撮れませんでした。ひとことだけでも送れます。'}
+ btn.disabled=false;btn.textContent='今の画面を撮る';
+};
+(function(){
+ var c=$('ddCanvas'),down=false;
+ function pos(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+ function paint(e){if(!down||!masking)return;var ctx=c.getContext('2d'),xy=pos(e);ctx.fillStyle='#111';ctx.beginPath();ctx.arc(xy[0],xy[1],Math.max(14,c.width*0.025),0,7);ctx.fill()}
+ c.addEventListener('pointerdown',function(e){down=true;paint(e)});
+ c.addEventListener('pointermove',paint);
+ ['pointerup','pointerleave'].forEach(function(ev){c.addEventListener(ev,function(){down=false})});
+})();
+$('ddMaskCancel').onclick=function(){$('ddCanvas').style.display='none';$('ddMaskBtns').style.display='none';masking=false;shot=null};
+$('ddMaskDone').onclick=function(){
+ var c=$('ddCanvas');
+ for(var i=0;i<3;i++){
+  var maxW=[1000,700,520][i],q=[.72,.6,.5][i];
+  var scale=Math.min(1,maxW/c.width),cv=document.createElement('canvas');
+  cv.width=Math.round(c.width*scale);cv.height=Math.round(c.height*scale);
+  cv.getContext('2d').drawImage(c,0,0,cv.width,cv.height);
+  var url=cv.toDataURL('image/jpeg',q);
+  if(url.length<280000){shot=url.split(',')[1];break}
+ }
+ masking=false;$('ddMaskBtns').style.display='none';
+ $('ddMsg').textContent=shot?'塗った画像を用意しました。「サポートへ直接送る」を押してください。':'画像が大きすぎました。ひとことだけ送れます。';
+};
+window.addEventListener('error',function(e){window.__ddLastError=(e.message||'error')+' @ '+(e.filename||'')+':'+(e.lineno||'')});
+$('ddSend').onclick=async function(){
+ var btn=this;btn.disabled=true;btn.textContent='送信中…';
+ var ua=navigator.userAgent;
+ var text='【だんどりー 困った報告】\n何が起きたか：'+($('ddWhat').value.trim()||'（未記入）')
+  +'\n画面：'+location.href+'\n端末・ブラウザ：'+ua
+  +'\n画面サイズ：'+window.innerWidth+'x'+window.innerHeight
+  +'\n直近のエラー：'+(window.__ddLastError||'なし')
+  +'\n日時：'+new Date().toLocaleString('ja-JP')
+  +(shot?'\n[IMG_B64_START]\n'+shot+'\n[IMG_B64_END]':'\nスクショ：なし');
+ var body=new URLSearchParams();body.set('entry.188548829',text);
+ try{
+  await fetch('https://docs.google.com/forms/d/e/1FAIpQLSc9xGlprYjJfoy8rQE55BVU9TSP287XTkPy3Fjh6nZwGlPGHQ/formResponse',{method:'POST',mode:'no-cors',body:body});
+  $('ddMsg').textContent='サポートへ送りました。ありがとうございます。';btn.textContent='送信済み';
+ }catch(e){$('ddMsg').textContent='送れませんでした。通信を確認してもう一度押してください。';btn.disabled=false;btn.textContent='サポートへ直接送る'}
+};
+})();
+</script>
 </body>
 </html>
