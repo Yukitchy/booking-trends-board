@@ -1,0 +1,331 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仕分けナビ リデザイン見た目5案</title>
+<meta name="description" content="視認度の低い色合い・配置のバグ・幅の不揃いを直す仕分けナビのリデザイン5案。">
+<meta property="og:title" content="仕分けナビ リデザイン見た目5案">
+<meta property="og:description" content="白と紺の計器盤（推し）・1枚カード集中・表でさばく・左右2ペイン固定・色を減らす生成り。">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/shiwake-redesign-5/og-20261219.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/shiwake-redesign-5/">
+<meta name="twitter:card" content="summary_large_image">
+<style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px}
+.hd .num{flex:0 0 auto}
+.mock{display:block}
+.mockpair{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.mockpair>div{min-width:0}.mockpair>div:first-child{flex:1 1 520px}
+.pc{flex:1 1 520px;min-width:0;background:#fff;border:2px solid #12275e;border-radius:14px;overflow:hidden;box-shadow:0 4px 0 #dbe6ff}
+.pc .bar2{display:flex;align-items:center;gap:6px;background:#12275e;padding:7px 12px}
+.pc .bar2 i{width:10px;height:10px;border-radius:50%;background:#ffe45c;display:block}
+.pc .bar2 i:nth-child(2){background:#fff}.pc .bar2 i:nth-child(3){background:#38bdf8}
+.pc .bar2 span{color:#fff;font-size:11px;font-weight:700;margin-left:6px}
+.ph{flex:0 0 190px;background:#12275e;border-radius:26px;padding:9px}
+.ph .scr{background:#fff;border-radius:19px;padding:12px 10px;min-height:330px;color:#12275e}
+.cap{font-size:12px;font-weight:800;color:#5b6b93;margin:0 0 6px}
+.ui{font-size:12.5px;color:#12275e}
+.ui .top{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:2px solid #e6edff}
+.ui .logo{font-weight:900;color:#0b2a7a;font-size:15px}
+.ui .top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 14px;border-radius:999px;font-weight:800;font-size:12px;border:2px solid #12275e;background:#fff;color:#12275e;white-space:nowrap}
+.pill.on{background:#ffe45c}
+.pill.navy{background:#12275e;color:#fff}
+.cols{display:grid;grid-template-columns:186px 1fr 140px;gap:0}
+.col{padding:12px}
+.col+.col{border-left:1.5px solid #e6edff}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chip{display:flex;align-items:center;justify-content:center;height:34px;border-radius:999px;border:2px solid #12275e;background:#fff;font-weight:800;font-size:10.5px;color:#12275e;white-space:nowrap;padding:0 2px}
+.chip.on{background:#ffe45c}.chip.dark{background:#12275e;color:#fff}.chip.red{border-color:#b91c1c;color:#b91c1c}
+.chip.wide{grid-column:1/-1}
+.lst{margin-top:10px;display:grid;gap:6px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 9px;border:1.5px solid #dbe6ff;border-radius:10px;font-size:11px;background:#fff;white-space:nowrap}.li span{overflow:hidden;text-overflow:ellipsis}
+.li.cur{border-color:#12275e;background:#fff8d6;font-weight:800}
+.li .done{background:#12275e;color:#fff;border-radius:999px;padding:1px 8px;font-size:10px;font-weight:800}
+.amt{font:900 30px ui-monospace,monospace;color:#0b2a7a;text-align:right}
+.date{display:inline-block;background:#12275e;color:#fff;border-radius:999px;padding:2px 12px;font-weight:800;font-size:11.5px}
+.name{font-size:21px;font-weight:900;color:#0b2a7a;margin:6px 0 8px}
+.guess{background:#f4f7ff;border-left:5px solid #2563eb;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.55}
+.mean{background:#fff;border:1.5px solid #b9cdf7;border-radius:10px;padding:8px 12px;font-size:12px;margin-top:8px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.choice{display:flex;align-items:center;justify-content:center;gap:7px;height:52px;border-radius:14px;border:2px solid #12275e;background:#fff;font-weight:900;font-size:14px;color:#12275e;text-align:center;padding:0 6px}
+.choice .k{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#12275e;color:#fff;font:900 12px ui-monospace,monospace;flex:none}
+.choice.main{background:#ffe45c}
+.choice.main .k{background:#12275e;color:#ffe45c}
+.free{margin-top:8px;border:1.5px solid #dbe6ff;border-radius:12px;padding:10px 12px;color:#5b6b93;font-size:12px}
+.actbar{display:flex;gap:8px;padding:10px 12px;border-top:2px solid #e6edff;background:#fff}
+.act{flex:1;display:flex;align-items:center;justify-content:center;height:46px;border-radius:999px;border:2px solid #12275e;background:#fff;font-weight:900;font-size:13px;color:#12275e;white-space:nowrap}
+.act.next{flex:1.6;background:#ffe45c}
+.act.fin{background:#12275e;color:#fff}
+.stat2{background:#f4f7ff;border-radius:12px;padding:9px 11px;margin-bottom:8px;text-align:center}
+.stat2 small{display:block;color:#5b6b93;font-weight:700;font-size:10.5px}
+.stat2 b{font:900 20px ui-monospace,monospace;color:#0b2a7a}
+.prog{height:8px;background:#e6edff;border-radius:99px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:#2563eb}
+.kbd{margin-top:8px;font-size:11px;color:#5b6b93;text-align:center}
+.kbd b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1.5px solid #b9cdf7;border-bottom-width:3px;border-radius:6px;background:#fff;color:#12275e;font:800 11px ui-monospace,monospace}
+/* plan2 center card */
+.p2 .stage{padding:16px;background:#f4f7ff}
+.p2 .card{background:#fff;border:2px solid #12275e;border-radius:18px;padding:18px;max-width:520px;margin:0 auto;box-shadow:0 5px 0 #dbe6ff}
+.p2 .chips{grid-template-columns:repeat(5,1fr);max-width:640px;margin:0 auto 12px}
+.p2 .choices{grid-template-columns:1fr}
+.p2 .choice{height:54px;justify-content:flex-start;padding:0 18px;font-size:15px}
+.p2 .choice .hint{margin-left:auto;font-size:11px;color:#5b6b93;font-weight:700}
+/* plan3 table */
+.p3 table{min-width:0;font-size:12px}
+.p3 th{background:#12275e}
+.p3 td{padding:8px 10px}
+.p3 tr.cur td{background:#fff8d6;font-weight:800}
+.p3 .mini{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 12px;border-radius:999px;border:2px solid #12275e;background:#fff;font-weight:800;font-size:11.5px;margin-right:5px;color:#12275e}
+.p3 .mini.main{background:#ffe45c}
+/* plan4 two pane */
+.p4 .cols{grid-template-columns:200px 1fr}
+.p4 .detail{padding:16px}
+.p4 .choices{grid-template-columns:repeat(3,1fr)}
+/* plan5 minimal */
+.p5 .ui{color:#1c1c1c}
+.p5 .top{border-bottom:1.5px solid #1c1c1c}
+.p5 .logo{color:#1c1c1c}
+.p5 .pill,.p5 .chip,.p5 .choice,.p5 .act{border-color:#1c1c1c;color:#1c1c1c;border-radius:10px}
+.p5 .pill.on,.p5 .chip.on,.p5 .choice.main,.p5 .act.next{background:#ffe45c}
+.p5 .date{background:#1c1c1c}
+.p5 .guess{background:#fffdf4;border-left-color:#d9a400}
+.p5 .name,.p5 .amt{color:#1c1c1c}
+.p5 .choice .k{background:#1c1c1c;color:#fff}
+.p5 .act.fin{background:#1c1c1c;color:#fff}
+.ph .name{font-size:18px}.ph .amt{font-size:24px}
+.ph .choices{grid-template-columns:1fr;gap:7px}
+.ph .choice{height:48px}
+.ph .actbar{padding:8px 0 0;border-top:0}
+.ph .chips{grid-template-columns:repeat(3,1fr)}
+.ph .chip{height:30px;font-size:10.5px;padding:0 2px}
+@media(max-width:640px){h1{font-size:27px}.cols{grid-template-columns:1fr}.col+.col{border-left:0;border-top:1.5px solid #e6edff}.p4 .cols{grid-template-columns:1fr}.ph{margin:0 auto}.p2 .chips{grid-template-columns:repeat(3,1fr)}
+.pc{flex:1 1 100%}.ui .top{flex-wrap:wrap;padding:8px 10px}.ui .logo{white-space:nowrap}.pill{height:26px;padding:0 10px;font-size:11px}
+.choices{grid-template-columns:1fr}.choice{height:48px}.actbar{flex-wrap:wrap}.act{flex:1 1 40%}.act.next{flex:1 1 55%}
+.p3 .tblwrap{overflow-x:auto}.amt{font-size:24px}.name{font-size:18px}}
+</style></head><body>
+<div class="wrap"><aside>
+<a href="#compare">まず比べる</a><a href="#plan-1">01 白と紺の計器盤</a><a href="#plan-2">02 1枚カード集中</a><a href="#plan-3">03 表でさばく</a><a href="#plan-4">04 左右2ペイン固定</a><a href="#plan-5">05 色を減らす生成り</a><div class="sp"></div>
+<a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/start/?v=179">今の仕分けナビ ↗</a>
+</aside><main>
+<div class="kicker">仕分けナビ ＼ リデザイン ／</div>
+<h1>見た目を<span class="hl">シュッと</span>させる5案</h1>
+<p class="lead">機能は今のまま、<b>色・配置・幅だけ</b>を整える5案やぁん。各案にパソコンとスマホのモックを入れたやぁん。明細は見本だけで、実データは入れてへんやぁん。</p>
+<div class="alert"><b>直す点</b>　黄色ボタンに白文字で読みにくい／山チップの並びと説明文が左列を圧迫／選択肢ボタンの幅と文字の折れ方が不揃い／キーボード案内がカード下で散らかる。5案ともこの4点を直した形やぁん。</div>
+<h2 id="compare"><span class="bk">＼</span> まず比べる <span class="bk">／</span></h2>
+<p class="sub">推しは01。組み合わせも可やぁん。</p>
+<div class="tblwrap"><table><tr><th>案</th><th>狙い</th><th>総合</th></tr><tr><td>01 白と紺の計器盤 <span class=rec>推し</span></td><td>今の配置のまま、色と幅だけ全部そろえる</td><td>94</td></tr><tr><td>02 1枚カード集中</td><td>一覧を畳んで、今の1件だけ大きく出す</td><td>90</td></tr><tr><td>03 表でさばく</td><td>明細を表にして、行の中で仕分ける</td><td>87</td></tr><tr><td>04 左右2ペイン固定</td><td>左に一覧、右に詳細。下部バーは常時固定</td><td>85</td></tr><tr><td>05 色を減らす生成り</td><td>黒と生成りと黄だけ。角丸も控えめに</td><td>82</td></tr></table></div>
+<div class="scorebar"><div class="brow"><span>01 白と紺の計器盤</span><span class="bbar"><i style="width:94%"></i></span><em>94</em></div><div class="brow"><span>02 1枚カード集中</span><span class="bbar"><i style="width:90%"></i></span><em>90</em></div><div class="brow"><span>03 表でさばく</span><span class="bbar"><i style="width:87%"></i></span><em>87</em></div><div class="brow"><span>04 左右2ペイン固定</span><span class="bbar"><i style="width:85%"></i></span><em>85</em></div><div class="brow"><span>05 色を減らす生成り</span><span class="bbar"><i style="width:82%"></i></span><em>82</em></div></div>
+<section class="plan" id="plan-1">
+<div class="hd"><div class="num">01</div><div><h3>白と紺の計器盤<span class="rec">推し</span></h3><div class="tag">今の配置のまま、色と幅だけ全部そろえる</div></div></div>
+<div class="mock"><div class="mockpair"><div><p class="cap">パソコン</p><div class="pc "><div class="bar2"><i></i><i></i><i></i><span>仕分けナビ</span></div><div class="ui"><div class="top"><span class="logo">仕分けナビ</span><span class="sp"></span>
+<span class="pill on">自分の明細</span><span class="pill">結果を出す</span><span class="pill">困ったら報告</span></div><div class="cols"><div class="col"><div class="chips"><span class="chip on">全部 500</span><span class="chip">確実 24</span>
+<span class="chip">たぶん 119</span><span class="chip dark">不明・高額 345</span>
+<span class="chip red wide">額が違う 8件</span></div><div class="lst">
+<div class="li cur"><span>12/15 手数料</span><b>-220円</b></div>
+<div class="li"><span>12/15 カードC1</span><b>-15,000円</b></div>
+<div class="li"><span>12/14 手数料</span><span class="done">支払手数料</span></div>
+<div class="li"><span>12/14 デビット</span><b>-2,900円</b></div></div></div><div class="col"><span class="date">12/15</span><div class="amt">-220円</div><div class="name">手数料</div>
+<div class="guess"><b>推測</b>　銀行やカードの手数料。仕事の口座なら支払手数料。同じ名前が12件。</div>
+<div class="choices">
+<span class="choice main"><span class="k">1</span>支払手数料</span>
+<span class="choice"><span class="k">2</span>自費</span>
+<span class="choice"><span class="k">0</span>保留</span></div>
+<div class="free">自由入力・音声入力</div>
+<div class="kbd"><b>1</b>〜<b>3</b> 候補　<b>0</b> 保留　<b>Enter</b> 次へ　<b>Y</b> まとめて同じ</div></div><div class="col"><div class="stat2"><small>進捗</small><b>1 / 500</b><div class="prog"><i style="width:8%"></i></div></div>
+<div class="stat2"><small>判断済み</small><b>12</b></div>
+<div class="stat2"><small>経費合計</small><b>3,058円</b></div></div></div><div class="actbar"><span class="act">← 前へ</span><span class="act">保留して次へ</span>
+<span class="act next">次へ →</span><span class="act fin">完了</span></div></div></div></div><div><p class="cap">スマホ</p><div class="ph"><div class="scr ui"><div class="chips"><span class="chip on">全部</span><span class="chip">確実 24</span><span class="chip dark">不明 345</span></div>
+<div style="margin-top:12px"><span class="date">12/15</span><div class="amt">-220円</div><div class="name">手数料</div>
+<div class="guess"><b>推測</b>　銀行やカードの手数料。同じ名前が12件。</div>
+<div class="choices"><span class="choice main">支払手数料</span><span class="choice">自費</span><span class="choice">保留</span></div>
+<div class="actbar"><span class="act">保留して次へ</span><span class="act next">次へ →</span></div></div></div></div></div></div><div class="flow" style="margin-top:14px"><div><i>1</i><span>黄色は「次へ」と推し候補だけ。文字は全部濃紺で読める</span></div><div><i>2</i><span>選択肢3つは同じ幅・同じ高さ。長い名前でも折れない</span></div><div><i>3</i><span>山チップは2列グリッドで高さ統一、説明文は「？」へ畳む</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>今の操作感のまま見た目だけ直る</li><li>視認度の問題が全部消える</li><li>作る手間が一番小さい</li></ul></div>
+<div class="cell"><h4>直す点への答え</h4><p>黄色＋白文字を全廃。黄地は濃紺文字、濃紺地は白文字だけに統一。</p></div></div>
+<div class="grid"><div class="cell"><h4>気をつける点</h4><ul><li>画面の情報量は今とほぼ同じ</li></ul></div>
+<div class="cell"><h4>機能</h4><p>今の機能は全部そのまま。見た目だけの変更。</p></div></div>
+<div class="meter"><span>総合 94</span><div class="bar"><i style="width:94%"></i></div></div>
+</section><section class="plan" id="plan-2">
+<div class="hd"><div class="num">02</div><div><h3>1枚カード集中</h3><div class="tag">一覧を畳んで、今の1件だけ大きく出す</div></div></div>
+<div class="mock"><div class="mockpair"><div><p class="cap">パソコン</p><div class="pc p2"><div class="bar2"><i></i><i></i><i></i><span>仕分けナビ</span></div><div class="ui"><div class="top"><span class="logo">仕分けナビ</span><span class="sp"></span>
+<span class="pill on">自分の明細</span><span class="pill">結果を出す</span><span class="pill">困ったら報告</span></div><div class="stage"><div class="chips"><span class="chip on">全部 500</span><span class="chip">確実 24</span><span class="chip">たぶん 119</span><span class="chip dark">不明・高額 345</span><span class="chip red">額が違う 8</span></div>
+<div class="card"><span class="date">12/15</span><div class="amt">-220円</div><div class="name">手数料</div>
+<div class="guess"><b>推測</b>　銀行やカードの手数料。仕事の口座なら支払手数料。同じ名前が12件。</div>
+<div class="choices">
+<span class="choice main"><span class="k">1</span>支払手数料<span class="hint">前回と同じ</span></span>
+<span class="choice"><span class="k">2</span>自費</span>
+<span class="choice"><span class="k">0</span>保留<span class="hint">あとで見る</span></span></div>
+<div class="free">自由入力・音声入力</div></div></div><div class="actbar"><span class="act">← 前へ</span><span class="act">保留して次へ</span>
+<span class="act next">次へ →</span><span class="act fin">完了</span></div></div></div></div><div><p class="cap">スマホ</p><div class="ph"><div class="scr ui"><div class="chips"><span class="chip on">全部</span><span class="chip">確実 24</span><span class="chip dark">不明 345</span></div>
+<div style="margin-top:12px"><span class="date">12/15</span><div class="amt">-220円</div><div class="name">手数料</div>
+<div class="guess"><b>推測</b>　銀行やカードの手数料。同じ名前が12件。</div>
+<div class="choices"><span class="choice main">支払手数料</span><span class="choice">自費</span><span class="choice">保留</span></div>
+<div class="actbar"><span class="act">保留して次へ</span><span class="act next">次へ →</span></div></div></div></div></div></div><div class="flow" style="margin-top:14px"><div><i>1</i><span>山チップは上部1行、一覧は出さない</span></div><div><i>2</i><span>選択肢は縦3段の全幅ボタン。押し間違いが消える</span></div><div><i>3</i><span>進捗は上部バーの数字だけ</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>迷う材料が画面から消える</li><li>スマホとパソコンで形が同じ</li><li>500件を回す集中感が一番ある</li></ul></div>
+<div class="cell"><h4>直す点への答え</h4><p>余白をカードの外へ集め、文字とボタンを大きく。</p></div></div>
+<div class="grid"><div class="cell"><h4>気をつける点</h4><ul><li>一覧を見ながら飛ぶ使い方は弱くなる</li></ul></div>
+<div class="cell"><h4>機能</h4><p>今の機能は全部そのまま。見た目だけの変更。</p></div></div>
+<div class="meter"><span>総合 90</span><div class="bar"><i style="width:90%"></i></div></div>
+</section><section class="plan" id="plan-3">
+<div class="hd"><div class="num">03</div><div><h3>表でさばく</h3><div class="tag">明細を表にして、行の中で仕分ける</div></div></div>
+<div class="mock"><div class="mockpair"><div><p class="cap">パソコン</p><div class="pc p3"><div class="bar2"><i></i><i></i><i></i><span>仕分けナビ</span></div><div class="ui"><div class="top"><span class="logo">仕分けナビ</span><span class="sp"></span>
+<span class="pill on">自分の明細</span><span class="pill">結果を出す</span><span class="pill">困ったら報告</span></div><div style="padding:12px 14px"><div class="chips" style="grid-template-columns:repeat(5,1fr);margin-bottom:10px">
+<span class="chip on">全部 500</span><span class="chip">確実 24</span><span class="chip">たぶん 119</span><span class="chip dark">不明・高額 345</span><span class="chip red">額が違う 8</span></div>
+<div class="tblwrap"><table><tr><th>日付</th><th>名前</th><th style="text-align:right">金額</th><th>仕分け</th></tr><tr class="cur"><td>12/15</td><td>手数料</td><td style="text-align:right">-220円</td><td><span class="mini main">支払手数料</span><span class="mini">自費</span><span class="mini">保留</span></td></tr><tr class=""><td>12/15</td><td>カードC1 セブンギンコウATM</td><td style="text-align:right">-15,000円</td><td><span class="mini">選ぶ</span></td></tr><tr class=""><td>12/14</td><td>手数料</td><td style="text-align:right">-308円</td><td><span class="mini">選ぶ</span></td></tr><tr class=""><td>12/14</td><td>デビット1 955719 PAYPAL</td><td style="text-align:right">-2,900円</td><td><span class="mini">選ぶ</span></td></tr><tr class=""><td>12/11</td><td>振込1 ストライプジャパン</td><td style="text-align:right">4,984円</td><td><span class="mini">選ぶ</span></td></tr></table></div>
+<div class="guess" style="margin-top:10px"><b>推測</b>　銀行やカードの手数料。同じ名前が12件、まとめて同じにできます。</div></div><div class="actbar"><span class="act">← 前へ</span><span class="act">保留して次へ</span>
+<span class="act next">次へ →</span><span class="act fin">完了</span></div></div></div></div><div><p class="cap">スマホ</p><div class="ph"><div class="scr ui"><div class="chips"><span class="chip on">全部</span><span class="chip">確実 24</span><span class="chip dark">不明 345</span></div>
+<div style="margin-top:12px"><span class="date">12/15</span><div class="amt">-220円</div><div class="name">手数料</div>
+<div class="guess"><b>推測</b>　銀行やカードの手数料。同じ名前が12件。</div>
+<div class="choices"><span class="choice main">支払手数料</span><span class="choice">自費</span><span class="choice">保留</span></div>
+<div class="actbar"><span class="act">保留して次へ</span><span class="act next">次へ →</span></div></div></div></div></div></div><div class="flow" style="margin-top:14px"><div><i>1</i><span>日付・名前・金額・仕分けが1行にそろう</span></div><div><i>2</i><span>今の行だけ黄色く光り、候補ボタンが行内に出る</span></div><div><i>3</i><span>推測は表の下に1行だけ</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>全体の見通しが一番いい</li><li>金額の並びで異常に気づきやすい</li></ul></div>
+<div class="cell"><h4>直す点への答え</h4><p>列幅を固定し、金額は右揃え等幅。行の高さを統一。</p></div></div>
+<div class="grid"><div class="cell"><h4>気をつける点</h4><ul><li>スマホでは表が窮屈。カード形への切替が要る</li><li>推測や意味説明の置き場が狭い</li></ul></div>
+<div class="cell"><h4>機能</h4><p>今の機能は全部そのまま。見た目だけの変更。</p></div></div>
+<div class="meter"><span>総合 87</span><div class="bar"><i style="width:87%"></i></div></div>
+</section><section class="plan" id="plan-4">
+<div class="hd"><div class="num">04</div><div><h3>左右2ペイン固定</h3><div class="tag">左に一覧、右に詳細。下部バーは常時固定</div></div></div>
+<div class="mock"><div class="mockpair"><div><p class="cap">パソコン</p><div class="pc p4"><div class="bar2"><i></i><i></i><i></i><span>仕分けナビ</span></div><div class="ui"><div class="top"><span class="logo">仕分けナビ</span><span class="sp"></span>
+<span class="pill on">自分の明細</span><span class="pill">結果を出す</span><span class="pill">困ったら報告</span></div><div class="cols"><div class="col"><div class="chips"><span class="chip on">全部 500</span><span class="chip">確実 24</span>
+<span class="chip">たぶん 119</span><span class="chip dark">不明・高額 345</span>
+<span class="chip red wide">額が違う 8件</span></div><div class="lst">
+<div class="li cur"><span>12/15 手数料</span><b>-220円</b></div>
+<div class="li"><span>12/15 カードC1</span><b>-15,000円</b></div>
+<div class="li"><span>12/14 手数料</span><span class="done">支払手数料</span></div>
+<div class="li"><span>12/14 デビット</span><b>-2,900円</b></div></div></div>
+<div class="detail"><span class="date">12/15</span><div class="amt">-220円</div><div class="name">手数料</div>
+<div class="guess"><b>推測</b>　銀行やカードの手数料。仕事の口座なら支払手数料。同じ名前が12件。</div>
+<div class="mean"><b>この名前の意味</b>　口座の利用手数料の表示です。買い物の支払いではありません。</div>
+<div class="choices"><span class="choice main"><span class="k">1</span>支払手数料</span>
+<span class="choice"><span class="k">2</span>自費</span><span class="choice"><span class="k">0</span>保留</span></div>
+<div class="free">自由入力・音声入力</div>
+<div class="kbd"><b>1</b>〜<b>3</b> 候補　<b>0</b> 保留　<b>Enter</b> 次へ</div></div></div><div class="actbar"><span class="act">← 前へ</span><span class="act">保留して次へ</span>
+<span class="act next">次へ →</span><span class="act fin">完了</span></div></div></div></div><div><p class="cap">スマホ</p><div class="ph"><div class="scr ui"><div class="chips"><span class="chip on">全部</span><span class="chip">確実 24</span><span class="chip dark">不明 345</span></div>
+<div style="margin-top:12px"><span class="date">12/15</span><div class="amt">-220円</div><div class="name">手数料</div>
+<div class="guess"><b>推測</b>　銀行やカードの手数料。同じ名前が12件。</div>
+<div class="choices"><span class="choice main">支払手数料</span><span class="choice">自費</span><span class="choice">保留</span></div>
+<div class="actbar"><span class="act">保留して次へ</span><span class="act next">次へ →</span></div></div></div></div></div></div><div class="flow" style="margin-top:14px"><div><i>1</i><span>右列の数字カードを消して詳細を広げる</span></div><div><i>2</i><span>意味説明と推測を上下に分けて読める</span></div><div><i>3</i><span>下部操作バーは画面下に固定、幅は均等配分</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>詳細が広くて読みやすい</li><li>スクロールで選択肢が消えない</li></ul></div>
+<div class="cell"><h4>直す点への答え</h4><p>3列を2列に減らし、列幅の半端さを解消。</p></div></div>
+<div class="grid"><div class="cell"><h4>気をつける点</h4><ul><li>進捗・合計の置き場を上部へ移す必要がある</li></ul></div>
+<div class="cell"><h4>機能</h4><p>今の機能は全部そのまま。見た目だけの変更。</p></div></div>
+<div class="meter"><span>総合 85</span><div class="bar"><i style="width:85%"></i></div></div>
+</section><section class="plan" id="plan-5">
+<div class="hd"><div class="num">05</div><div><h3>色を減らす生成り</h3><div class="tag">黒と生成りと黄だけ。角丸も控えめに</div></div></div>
+<div class="mock"><div class="mockpair"><div><p class="cap">パソコン</p><div class="pc p5"><div class="bar2"><i></i><i></i><i></i><span>仕分けナビ</span></div><div class="ui"><div class="top"><span class="logo">仕分けナビ</span><span class="sp"></span>
+<span class="pill on">自分の明細</span><span class="pill">結果を出す</span><span class="pill">困ったら報告</span></div><div class="cols"><div class="col"><div class="chips"><span class="chip on">全部 500</span><span class="chip">確実 24</span>
+<span class="chip">たぶん 119</span><span class="chip dark">不明・高額 345</span>
+<span class="chip red wide">額が違う 8件</span></div><div class="lst">
+<div class="li cur"><span>12/15 手数料</span><b>-220円</b></div>
+<div class="li"><span>12/15 カードC1</span><b>-15,000円</b></div>
+<div class="li"><span>12/14 手数料</span><span class="done">支払手数料</span></div>
+<div class="li"><span>12/14 デビット</span><b>-2,900円</b></div></div></div><div class="col"><span class="date">12/15</span><div class="amt">-220円</div><div class="name">手数料</div>
+<div class="guess"><b>推測</b>　銀行やカードの手数料。仕事の口座なら支払手数料。同じ名前が12件。</div>
+<div class="choices">
+<span class="choice main"><span class="k">1</span>支払手数料</span>
+<span class="choice"><span class="k">2</span>自費</span>
+<span class="choice"><span class="k">0</span>保留</span></div>
+<div class="free">自由入力・音声入力</div>
+<div class="kbd"><b>1</b>〜<b>3</b> 候補　<b>0</b> 保留　<b>Enter</b> 次へ　<b>Y</b> まとめて同じ</div></div><div class="col"><div class="stat2"><small>進捗</small><b>1 / 500</b><div class="prog"><i style="width:8%"></i></div></div>
+<div class="stat2"><small>判断済み</small><b>12</b></div>
+<div class="stat2"><small>経費合計</small><b>3,058円</b></div></div></div><div class="actbar"><span class="act">← 前へ</span><span class="act">保留して次へ</span>
+<span class="act next">次へ →</span><span class="act fin">完了</span></div></div></div></div><div><p class="cap">スマホ</p><div class="ph"><div class="scr ui"><div class="chips"><span class="chip on">全部</span><span class="chip">確実 24</span><span class="chip dark">不明 345</span></div>
+<div style="margin-top:12px"><span class="date">12/15</span><div class="amt">-220円</div><div class="name">手数料</div>
+<div class="guess"><b>推測</b>　銀行やカードの手数料。同じ名前が12件。</div>
+<div class="choices"><span class="choice main">支払手数料</span><span class="choice">自費</span><span class="choice">保留</span></div>
+<div class="actbar"><span class="act">保留して次へ</span><span class="act next">次へ →</span></div></div></div></div></div></div><div class="flow" style="margin-top:14px"><div><i>1</i><span>青を全部やめて黒・生成り・黄の3色</span></div><div><i>2</i><span>枠線は黒1.5px、角丸は小さく統一</span></div><div><i>3</i><span>数字と名前だけ大きく、他は静かに</span></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><ul><li>一番シュッとして見える</li><li>色の喧嘩が起きない</li></ul></div>
+<div class="cell"><h4>直す点への答え</h4><p>色数を3つに絞り、濃淡だけで階層を作る。</p></div></div>
+<div class="grid"><div class="cell"><h4>気をつける点</h4><ul><li>今の青×黄の印象からは離れる</li><li>状態の色分けが弱くなる</li></ul></div>
+<div class="cell"><h4>機能</h4><p>今の機能は全部そのまま。見た目だけの変更。</p></div></div>
+<div class="meter"><span>総合 82</span><div class="bar"><i style="width:82%"></i></div></div>
+</section>
+<section class="final"><h2>推しは01「白と紺の計器盤」やぁん</h2>
+<p>今の配置と操作感を変えずに、読みにくさと幅の不揃いだけを消せるのが01やぁん。もっと集中したいなら02、全体を見渡したいなら03。番号で選んでほしいやぁん、組み合わせも可やぁん。</p>
+<p><a href="https://yukitchy.github.io/booking-trends-board/freee-shiwake/start/?v=179">今の仕分けナビを開く ↗</a></p></section>
+<footer>玉179（仕分けナビ リデザイン見た目5案の件）／本番は未変更、明細データは外部送信なし。実装は選択後。</footer>
+</main></div>
+<nav class="mrail" aria-label="案へ移動"><div class="rail"><button type="button" data-target="plan-1">01<br>白と紺の計</button><button type="button" data-target="plan-2">02<br>1枚カード</button><button type="button" data-target="plan-3">03<br>表でさばく</button><button type="button" data-target="plan-4">04<br>左右2ペイ</button><button type="button" data-target="plan-5">05<br>色を減らす</button></div></nav>
+<script>
+document.querySelectorAll('.mrail button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.mrail button').forEach(x=>x.classList.toggle('on',x===b));
+ document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script></body></html>
