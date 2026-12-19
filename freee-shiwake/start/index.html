@@ -336,11 +336,23 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 .undobar{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#eef4ff;border:2px solid #b9cdf5;border-radius:14px;padding:10px 14px;font-weight:800;line-height:1.6}
 .opt.prev{border-color:#1c2438;background:#ffe45c}
 .simnote{margin-top:10px;font-size:13px;font-weight:800;color:#5b6b93;line-height:1.6}
+
+/* 玉179 一番楽1・2・4 3山分け／freeeルール下書き／レシート突き合わせ */
+#piles{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.pilebtn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;border:2px solid #1c2438;border-radius:999px;padding:5px 12px;font-weight:900;font-size:13px;cursor:pointer;background:#fff;color:#1c2438}
+.pilebtn.sel{background:#ffe45c}
+.pilebtn.exc{background:#1c2438;color:#fff}
+.pilebtn.exc.sel{background:#ffe45c;color:#1c2438}
+.pilenote{font-size:12.5px;font-weight:800;color:#5b6b93;line-height:1.6;margin-top:6px;width:100%}
+.chip.rcpt{background:#e6f4ea;color:#137333;border-color:#137333}
+.rulebox{margin-top:14px;border:2px solid #b9cdf5;background:#eef4ff;border-radius:14px;padding:12px 14px;line-height:1.7}
+.rulebox h3{margin:0 0 6px;font-size:16px}
+.rulebox textarea{min-height:110px}
 </style></head><body><div class="wrap">
 <div class="top"><h1><img class="logo" src="../logo-shiwake-navi.png" alt="仕分けナビ"></h1>
 <div class="topbtns"><button class="topbtn primary" id="openImport">自分の明細</button><button class="topbtn" id="openExport">結果を出す</button><button class="topbtn" id="openReport">困ったら報告</button><a class="help" href="../guide/" aria-label="仕分けナビ導入ガイド" title="導入ガイド">?</a></div></div>
 <div class="lay">
-<section class="panel listpane"><h2><span id="listtitle">明細一覧</span><span id="remain"></span></h2><input id="search" placeholder="名前で絞り込み" style="height:42px;margin:10px 0 4px"><div class="scroll" id="list"></div></section>
+<section class="panel listpane"><h2><span id="listtitle">明細一覧</span><span id="remain"></span></h2><input id="search" placeholder="名前で絞り込み" style="height:42px;margin:10px 0 4px"><div id="piles"></div><div class="scroll" id="list"></div></section>
 <div class="center"><section class="panel" id="card"></section>
 <nav class="pcbar" aria-label="仕分け操作"><button data-act="prev" class="prev" aria-label="前へ"><img src="../img/icon-prev-20261219.png" alt=""><span class="lab">前へ</span></button><button data-act="hold" class="hold"><img src="../img/icon-hold-20261219.png" alt=""><span class="lab">保留して次へ</span></button><button data-act="next" class="primary"><img src="../img/icon-next-20261219.png" alt=""><span class="lab">次へ</span></button><button data-act="done" class="finish"><img src="../img/icon-done-20261219.png" alt=""><span class="lab">完了</span></button></nav></div>
 <aside><div class="stats"><div class="stat">進捗<b id="prog"></b><span class="bar"><i id="bar"></i></span></div><div class="stat">判断済み<b id="done"></b></div><div class="stat">保留<b id="hold"></b></div><div class="stat">経費合計<b id="sum"></b></div><section class="break"><h3>判断の内訳</h3><div id="break"></div><p class="note">同じ名前の明細は、次回から前回と同じ仕分けを候補に出します。</p></section></div></aside>
@@ -367,12 +379,16 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 </div>
 <div class="rowbtns"><button class="reportLink" data-report>困ったら報告</button><button class="bigbtn" id="closeImport">閉じる</button><button class="bigbtn" id="clearImport">入れた明細を消す</button></div>
 <p class="notebox">銀行のCSVとカードのCSVを両方選べば、まとめて全部入ります。期間が重なっても、同じ明細は二重に入りません。文字化けする銀行CSV（Shift_JIS）もそのまま読めます。分からない明細は「保留」で進めて大丈夫です。</p>
+<div class="rulebox"><h3>レシートと明細を突き合わせ</h3><p style="margin:0 0 8px;font-size:13.5px;font-weight:700">レシート読み取り台やKessan-Taxが出したCSV（日付・金額・店名）を選ぶと、金額がぴったりで日付が近い明細に「レシートあり」の印を付けます。ファイルはこの端末の中だけで扱います。</p><div class="rowbtns"><label class="bigbtn" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:52px">レシートCSVを選ぶ<input id="rcptBox" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></label></div><p id="rcptMsg" style="margin:8px 0 0;font-size:13.5px;font-weight:800;line-height:1.7;white-space:pre-wrap"></p></div>
+
 </div></div>
 <div class="modal" id="exporter" role="dialog" aria-modal="true" aria-label="結果を出す"><div class="sheet">
 <h2>結果を出す</h2>
 <p id="exportSummary"></p>
 <p>このページからfreeeへ直接登録はできません。結果を自分のAIへ渡せば、登録まで進めるお手伝いができます。</p>
 <textarea id="exportBox" readonly></textarea>
+<div class="rulebox"><h3>freeeの自動登録ルール下書き</h3><p style="margin:0 0 8px;font-size:13.5px;font-weight:700">決めた仕分けから、freeeに覚えさせるルールの下書きを作ります。ここからfreeeへ登録はしません。freee左メニュー「会計」→「自動で経理」→「自動登録ルール」で、下書きを見ながら手で作ってください。次回から同じ明細はfreee側で自動で仕分けされます。</p><textarea id="ruleBox" readonly></textarea><div class="rowbtns"><button class="bigbtn" id="copyRules">ルール下書きをコピー</button></div></div>
+
 <div class="rowbtns">
 <button class="bigbtn primary" id="copyExport">AIへ渡す文をコピー</button>
 <button class="bigbtn" id="downloadCsv">CSVで保存</button>
@@ -576,7 +592,7 @@ const it=items[i];
  $('sum').textContent=items.reduce((s,x,j)=>s+(ans[keyOf(x,j)]&&ans[keyOf(x,j)]!=='保留'&&x[1]<0?-x[1]:0),0).toLocaleString()+'円';
  const bc={};Object.values(ans).forEach(v=>bc[v]=(bc[v]||0)+1);
  $('break').innerHTML=(!localStorage.getItem('shiwake-parser-v2')&&items.length?'<p class="empty" style="color:#b42318">明細の読み取りを直しました。前に貼った分は残高を金額と読み違えているかもしれません。「自分の明細」から表全体を貼り直すと、古い分と入れ替わって直ります。</p>':'')+(Object.keys(bc).length?'<ul>'+Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<li><span>'+esc(k)+'</span><b>'+v+'件</b></li>').join('')+'</ul>':'<p class="empty">まだ判断がありません。左の一覧か中央の選択肢から始められます。</p>');
- const q=($('search').value||'').trim().toLowerCase();$('list').innerHTML=items.map((x,j)=>({x,j})).filter(({x})=>!q||x[2].toLowerCase().includes(q)).map(({x,j})=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${esc(x[2])}</span><span class="a">${x[1].toLocaleString()}円</span>${chip(ans[keyOf(x,j)])}</div>`).join('');
+ renderPiles();const q=($('search').value||'').trim().toLowerCase();$('list').innerHTML=items.map((x,j)=>({x,j})).filter(({x,j})=>(!q||x[2].toLowerCase().includes(q))&&(!pileFilter||pileOf(j)===pileFilter)).map(({x,j})=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${esc(x[2])}</span><span class="a">${x[1].toLocaleString()}円</span>${receiptMatch[keyOf(x,j)]?'<span class="chip rcpt">レシートあり</span>':''}${chip(ans[keyOf(x,j)])}</div>`).join('');
  document.querySelectorAll('#list .row').forEach(r=>r.onclick=()=>{i=+r.dataset.j;render()});
  const sel=document.querySelector('#list .row.sel');if(sel&&window.innerWidth>=900)sel.scrollIntoView({block:'nearest'});
  const pa=prevAnswer(i);const opts=pa?[pa,...it[4].filter(o=>o!==pa)]:it[4];
@@ -585,6 +601,7 @@ const it=items[i];
  if(lastBulk)extra+=`<div class="undobar"><span>同じ名前の${lastBulk.count}件も「${esc(lastBulk.val)}」にしました。</span><button class="bulkbtn" id="undoBulk" type="button">まとめて取り消す</button></div>`;
  if(bulkPrompt&&bulkPrompt.idx===i){const g=bulkPrompt.group;const tot=g.reduce((t,j)=>t+items[j][1],0);
   extra+=`<div class="bulkbox"><div>同じ名前の残り${g.length}件（合計${tot.toLocaleString()}円）も「${esc(bulkPrompt.val)}」にしますか？${bulkPrompt.sim?`似た名前も${bulkPrompt.sim}件あります。`:''}</div><div class="brow">${g.length?'<button class="bulkbtn main" id="bulkYes" type="button">まとめて同じにする</button>':''}${bulkPrompt.sim?'<button class="bulkbtn" id="bulkSim" type="button">似た名前も含める</button>':''}<button class="bulkbtn" id="bulkNo" type="button">この1件だけ</button></div></div>`}
+ const pileNow=pileOf(i);if(pileNow==='unknown')extra+=`<div class="simnote">この明細は「不明・高額」の山です。ここだけ人が見てください。</div>`;if(receiptMatch[keyOf(it,i)])extra+=`<div class="simnote">レシートと合いました（${esc(receiptMatch[keyOf(it,i)])}）。証憑があるので安心して仕分けられます。</div>`;
  else if(simN)extra+=`<div class="simnote">似た名前の明細が${simN}件あります。決めた時に、まとめるか聞きます。</div>`;
  $('card').innerHTML=`<div class="cardhead"><span class="date">${it[0]}</span><span class="amt">${it[1].toLocaleString()}円</span></div><div class="name">${esc(it[2])}</div><div class="guess"><div><b>推測：</b>${esc(it[3])}</div></div>${extra}<div class="mailrow"><button class="mailbtn" id="mailSearch" type="button">メールで購入証明を探す</button><span class="mailnote">押した時だけ、金額と日付でGmailを開きます</span></div><div class="opts">${opts.map(o=>`<button class="opt ${ans[keyOf(it,i)]===o?'sel':''} ${o===pa?'prev':''}" data-o="${esc(o)}">${o===pa?'前回：':''}${esc(o)}</button>`).join('')}</div><input id="free" placeholder="自由入力・音声入力" value="${ans[keyOf(it,i)]&&!opts.includes(ans[keyOf(it,i)])?esc(ans[keyOf(it,i)]):''}">`;
  const by=$('bulkYes');if(by)by.onclick=()=>applyBulk(false);
@@ -594,6 +611,63 @@ const it=items[i];
  const mb=$('mailSearch');if(mb)mb.onclick=()=>window.open(gmailSearchUrl(it),'_blank','noopener');
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>decide(b.dataset.o));
  $('free').onchange=e=>{if(e.target.value)decide(e.target.value)};
+}
+
+
+/* 玉179 一番楽1 決めるのは例外だけ（確実・たぶん・不明の3山） */
+let pileFilter='';
+const HIGH_AMT=50000;
+function pileOf(idx){
+ const it=items[idx];if(ans[keyOf(it,idx)])return 'done';
+ const pa=prevAnswer(idx);
+ const fallback=/店名だけでは決めきれない|仕事の収入かどうかで分けて/.test(it[3]);
+ const safe=/手数料|カードの支払い/.test(it[3]);
+ if(Math.abs(it[1])>=HIGH_AMT)return 'unknown';
+ if(pa||safe)return 'sure';
+ if(fallback)return 'unknown';
+ return 'maybe';
+}
+function pileCounts(){const c={sure:0,maybe:0,unknown:0};items.forEach((x,j)=>{const p=pileOf(j);if(c[p]!==undefined)c[p]++});return c}
+function sureAnswer(idx){const pa=prevAnswer(idx);if(pa)return pa;return items[idx][4][0]}
+function applySure(){
+ const prev={};let n=0;
+ items.forEach((x,j)=>{if(pileOf(j)==='sure'){const k=keyOf(x,j);prev[k]=ans[k]||null;ans[k]=sureAnswer(j);n++}});
+ if(!n)return;save();lastBulk={val:'推測どおり',count:n,prev};bulkPrompt=null;i=nextUndecided(0);render();
+}
+function renderPiles(){
+ const el=$('piles');if(!el)return;
+ if(!items.length){el.innerHTML='';return}
+ const c=pileCounts();
+ const btn=(v,label,cls)=>`<button type="button" class="pilebtn ${cls||''} ${pileFilter===v?'sel':''}" data-pile="${v}">${label}</button>`;
+ el.innerHTML=btn('','全部')+btn('sure','確実 '+c.sure+'件')+btn('maybe','たぶん '+c.maybe+'件')+btn('unknown','不明・高額 '+c.unknown+'件','exc')
+  +(c.sure?`<button type="button" class="pilebtn" id="applySure">確実な${c.sure}件を推測どおりにする</button>`:'')
+  +'<div class="pilenote">人は「不明・高額」だけ見れば大丈夫です。確実な山は前回と同じ名前・手数料など、間違いにくいものだけです。高額（5万円以上）は必ず不明の山に入ります。</div>';
+ el.querySelectorAll('[data-pile]').forEach(b=>b.onclick=()=>{pileFilter=b.dataset.pile;const f=items.findIndex((x,j)=>!ans[keyOf(x,j)]&&(!pileFilter||pileOf(j)===pileFilter));if(f>=0)i=f;render()});
+ const as=$('applySure');if(as)as.onclick=applySure;
+}
+/* 玉179 一番楽2 freee自動登録ルールの下書き */
+function ruleDraftText(){
+ const groups={};
+ items.forEach((x,j)=>{const a=ans[keyOf(x,j)];if(!a||a==='保留')return;const k=x[2]+'|'+(x[1]>0?'入金':'出金')+'|'+a;groups[k]=(groups[k]||0)+1});
+ const rows=Object.entries(groups).sort((a,b)=>b[1]-a[1]);
+ if(!rows.length)return 'まだ決めた仕分けがありません。仕分けを決めると、ここにルールの下書きが出ます。';
+ return rows.map(([k,n])=>{const [name,dir,a]=k.split('|');return '取引内容に「'+name+'」を含む／'+dir+'／→ '+a+'（'+n+'件で確認済み）'}).join('\n');
+}
+/* 玉179 一番楽4 レシート台と明細を突き合わせ */
+let receiptMatch={};try{receiptMatch=JSON.parse(localStorage.getItem('shiwake-receipt-match-v1')||'{}')}catch(e){}
+function dayNum(d){const m=String(d).match(/(\d{1,2})\/(\d{1,2})/);return m?(+m[1])*31+(+m[2]):null}
+async function matchReceipts(files){
+ let total=0,hit=0;const unmatched=[];
+ for(const f of files){const t=await readFileText(f);const rcpts=parseItems(t);
+  for(const r of rcpts){total++;const amt=Math.abs(r[1]);const rd=dayNum(r[0]);
+   let best=-1,bestDiff=99;
+   items.forEach((x,j)=>{if(Math.abs(x[1])!==amt)return;const xd=dayNum(x[0]);const diff=(rd===null||xd===null)?0:Math.abs(rd-xd);if(diff<=3&&diff<bestDiff){best=j;bestDiff=diff}});
+   if(best>=0){receiptMatch[keyOf(items[best],best)]=r[2]||'レシート';hit++}
+   else unmatched.push(r[0]+' '+r[2]+' '+amt.toLocaleString()+'円');
+  }}
+ localStorage.setItem('shiwake-receipt-match-v1',JSON.stringify(receiptMatch));
+ const el=$('rcptMsg');if(el)el.textContent='レシート'+total+'件のうち'+hit+'件が明細と合いました。合った明細には「レシートあり」の印が付きます。'+(unmatched.length?'\n合わなかったレシート：\n'+unmatched.slice(0,20).join('\n'):'');
+ render();
 }
 
 function gmailSearchUrl(it){
@@ -624,7 +698,7 @@ function openExport(){
  const doneN=Object.keys(ans).filter(k=>ans[k]!=='保留').length;
  const holdN=Object.values(ans).filter(v=>v==='保留').length;
  $('exportSummary').textContent='全部で'+items.length+'件、判断済み'+doneN+'件、保留'+holdN+'件、未判断'+(items.length-doneN-holdN)+'件です。';
- $('exportBox').value=resultText();$('exportMsg').textContent='';
+ $('exportBox').value=resultText();$('exportMsg').textContent='';const rb=$('ruleBox');if(rb)rb.value=ruleDraftText();
  $('exporter').classList.add('open');
 }
 function ownCount(){return items===defaultItems?0:items.length}
@@ -671,6 +745,8 @@ $('startImport').onclick=()=>{
 };
 $('clearImport').onclick=()=>{localStorage.removeItem('shiwake-imported-items-v1');localStorage.removeItem('shiwake-mine-ans-v1');items=[];ansKey='shiwake-mine-ans-v1';ans={};i=0;$('pasteBox').value='';render();updateImportCount('入れた明細を消しました。最初から貼り直せます。')};
 $('copyExport').onclick=async()=>{try{await navigator.clipboard.writeText($('exportBox').value);$('exportMsg').textContent='コピーしました。自分のAIへ貼ってください。'}catch(e){$('exportBox').select();$('exportMsg').textContent='コピーできませんでした。文章を選んでコピーしてください。'}};
+$('copyRules').onclick=async()=>{try{await navigator.clipboard.writeText($('ruleBox').value);$('exportMsg').textContent='ルール下書きをコピーしました。'}catch(e){$('ruleBox').select();document.execCommand('copy');$('exportMsg').textContent='ルール下書きをコピーしました。'}};
+$('rcptBox').onchange=async e=>{const files=[...e.target.files];e.target.value='';if(files.length)await matchReceipts(files)};
 $('downloadCsv').onclick=()=>{
  const rows=[['日付','名前','金額','仕分け']].concat(items.map((it,j)=>[it[0],it[2],it[1],ans[keyOf(it,j)]||'未判断']));
  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
