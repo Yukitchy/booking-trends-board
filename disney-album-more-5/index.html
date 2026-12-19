@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ディズニー振り返りアルバム 追加機能5案</title><meta name="description" content="玉174。冒険の地図アルバムに足す追加機能の提案5案">
+<meta property="og:title" content="ディズニー振り返りアルバム 追加機能5案"><meta property="og:description" content="順路リプレイ／どっちが撮った？クイズ／声のひとこと／1枚ポスター書き出し／次の冒険リスト">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/disney-album-more-5/og-20261219.jpg">
+<meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/disney-album-more-5/">
+<meta name="robots" content="noindex"><style>/* 5案比較ボード標準CSS（2026-12-13ユウキ指定）
+   正本: https://yukitchy.github.io/booking-trends-board/student-karte-private-5/
+   ソース: ~/workspace/btb-repo/student-karte-private-5/index.html の<style>をそのまま抽出 */
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fffdf4;color:#12275e;line-height:1.65}
+.wrap{display:flex;min-height:100dvh}
+aside{width:230px;flex:none;background:#ffe45c;padding:22px 16px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:10px}
+aside a{display:block;background:#fff;color:#12275e;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;font-size:14px}
+aside a:first-of-type{background:#2563eb;color:#fff}
+aside .sp{flex:1}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px;max-width:1080px}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.16em;color:#b8860b}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.12;font-weight:900;color:#0b2a7a;margin:8px 0 14px}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe45c 58%);padding:0 .08em}
+.lead{font-size:16px;max-width:760px}.lead b{background:linear-gradient(transparent 62%,#ffe45c 62%)}
+.alert{margin:22px 0;background:#fff;border:2px solid #2563eb;border-left:10px solid #2563eb;border-radius:16px;padding:16px 18px}
+.alert b{color:#b91c1c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:#fff8d6;border:1.5px solid #f2d24b;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700}
+.stat b{font-size:20px;color:#0b2a7a}
+h2{font-size:24px;font-weight:900;color:#0b2a7a;margin:38px 0 6px}
+h2 .bk{color:#d9a400}
+.sub{color:#5b6b93;font-size:14px;margin-bottom:16px}
+.tblwrap{overflow-x:auto;border:2px solid #dbe6ff;border-radius:16px;background:#fff}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6edff;vertical-align:top}
+th{background:#2563eb;color:#fff;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:900;white-space:nowrap;color:#0b2a7a}
+.rec{display:inline-block;background:#ffe45c;color:#12275e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan{background:#fff;border:2px solid #dbe6ff;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 6px 0 #eaf0ff}
+.plan .num{font:900 54px ui-monospace,monospace;color:#2563eb;line-height:1}
+.plan h3{font-size:clamp(21px,3.4vw,29px);font-weight:900;color:#0b2a7a;line-height:1.25;margin:4px 0 6px}
+.plan .tag{font-weight:800;color:#8a6d00;font-size:14px}
+.mock{margin:16px 0;background:#f4f7ff;border:2px dashed #b9cdf7;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.phone{width:150px;flex:none;background:#12275e;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.phone .scr{background:#fff;color:#12275e;border-radius:14px;padding:16px 8px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.phone .scr b{font-size:15px}.phone .scr span{font-size:11px;color:#5b6b93}
+.btn{display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px}
+.btn.y{background:#ffe45c;color:#12275e}
+.flow{flex:1;min-width:230px;font-size:14px}
+.flow div{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffe45c;font:900 13px ui-monospace,monospace;font-style:normal;display:grid;place-items:center;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cell{background:#fffdf4;border:1.5px solid #f0e3a8;border-radius:14px;padding:13px 15px;font-size:14px}
+.cell h4{font-size:12px;letter-spacing:.1em;color:#8a6d00;margin-bottom:5px}
+.cell ul{padding-left:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#e6edff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.pick{margin-top:18px;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;font:800 16px inherit;border-radius:999px;padding:15px}
+.pick:active{transform:translateY(1px)}
+.pick.done{background:#ffe45c;color:#12275e}
+.note{font-size:13px;color:#5b6b93;margin-top:10px}
+.final{background:#2563eb;color:#fff;border-radius:22px;padding:26px;margin:30px 0}
+.final h2{color:#ffe45c;margin-top:0}.final p{font-size:15.5px}
+.final a{color:#ffe45c;font-weight:800}
+footer{color:#8b98b8;font-size:12.5px;margin-top:26px}
+@media(max-width:820px){aside{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* mobile thumbnail rail (2026-12-13 standard) */
+.mrail{display:none}
+/* mobile score bar compare (2026-12-13 standard): sort by score desc, one row per plan */
+.scorebar{display:none}
+@media(max-width:820px){
+ main{padding:20px 16px 132px}h1{white-space:nowrap}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{text-align:center}
+ .tblwrap{display:none}
+ .scorebar{display:block;background:#fff;border:2px solid #dbe6ff;border-radius:16px;padding:12px 14px}
+ .scorebar .brow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35}
+ .scorebar .brow span{flex:none;width:118px;font-weight:800;color:#0b2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scorebar .bbar{flex:1;min-width:0;height:10px;background:#e6edff;border-radius:99px;overflow:hidden}
+ .scorebar .bbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+ .scorebar .brow em{font-style:normal;font-weight:900;color:#2563eb;width:24px;text-align:right}
+ body.rail-on .plan{display:none}body.rail-on .plan.rail-show{display:block}
+ .mrail{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:2px solid #dbe6ff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,39,94,.12)}
+ .mrail .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+ .mrail .rail::-webkit-scrollbar{display:none}
+ .mrail button{flex:none;width:68px;border:2.5px solid #dbe6ff;background:#fffdf4;border-radius:14px;padding:6px 3px 5px;cursor:pointer;font:800 10px/1.25 inherit;color:#5b6b93;text-align:center}
+ .mrail button img{width:34px;height:34px;display:block;margin:0 auto 3px;border-radius:8px;object-fit:cover}
+ .mrail button.on{border-color:#2563eb;background:#eaf0ff;color:#0b2a7a}
+}
+
+.hd{display:flex;align-items:center;gap:16px}.hd .num{flex:0 0 auto}
+.hd h3{font-size:24px}
+.plan,h2{scroll-margin-top:16px}
+.pick{display:block;width:100%;margin-top:16px;background:#2563eb;color:#fff;border:0;border-radius:999px;padding:14px;font:800 15px inherit;cursor:pointer}
+.pick.sel{background:#ffe45c;color:#12275e}
+mark{background:linear-gradient(transparent 55%,#ffe45c 55%);padding:0 .1em}
+.big{font-size:18px;font-weight:800;color:#0b2a7a}
+.phonewrap{display:flex;justify-content:center;padding:6px 0 2px}
+.ph{width:min(350px,100%);background:#12275e;border-radius:34px;padding:11px;box-shadow:0 10px 24px rgba(18,39,94,.25)}
+.scr{border-radius:25px;overflow:hidden;min-height:520px;display:flex;flex-direction:column;background:#0a1030;color:#fff8e7}
+.scr img{display:block;width:100%;object-fit:cover}
+.scr .pad{padding:14px 16px}
+.scr h6{font-size:19px;font-weight:900;line-height:1.35}
+.scr p{font-size:12.5px;line-height:1.65}
+.kick{font:900 10.5px ui-monospace,monospace;letter-spacing:.18em;color:#ffe45c}
+.chip{display:inline-flex;align-items:center;justify-content:center;background:#ffe45c;color:#12275e;border-radius:999px;padding:5px 13px;font-size:12px;font-weight:900;line-height:1.5;border:0;cursor:pointer;font-family:inherit}
+.chip.blue{background:#2563eb;color:#fff}
+.mock{display:block}
+/* 1 replay */
+.mapbox{position:relative;margin:12px 14px 4px;border:3px solid #ffe45c;border-radius:18px;overflow:hidden}
+.mapbox>img{height:270px}
+.mpin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:2.5px solid #fff;background:#94a3b8;color:#fff;font:900 12px/1 inherit;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.45);transition:all .3s}
+.mpin.done{background:#f2b705;color:#5c4300}
+.mpin.now{background:#d92b2b;outline:5px solid rgba(255,228,92,.9);width:34px;height:34px;font-size:15px;z-index:2}
+.replaycard{margin:12px 14px 8px;background:#fff;color:#12275e;border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.replaycard img{width:86px;height:86px;border-radius:12px;flex:none}
+.replaycard b{font-size:15px;display:block}
+.replaycard p{color:#42536e}
+.playbar{margin:4px 14px 16px;display:flex;align-items:center;gap:10px}
+.playbtn{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:#ffe45c;color:#12275e;font-size:20px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.prog{flex:1;height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:#ffe45c;border-radius:99px;transition:width .4s}
+.playbar span{font:900 12px ui-monospace,monospace;color:#ffe45c;white-space:nowrap}
+/* 2 quiz */
+.quiz{background:#fffdf4;color:#12275e}
+.quiz .qimg{height:300px}
+.quiz .qbody{padding:14px 16px 16px}
+.quiz .qbody h6{color:#0b2a7a}
+.qbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.qbtn{border:2.5px solid #2563eb;background:#fff;color:#0b2a7a;border-radius:16px;padding:14px 6px;font:900 16px inherit;cursor:pointer}
+.qbtn small{display:block;font-size:11px;color:#5b6b93;font-weight:800;margin-top:2px}
+.qbtn.picked{background:#ffe45c;border-color:#d9a400}
+.qscore{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;font-weight:900;color:#5b6b93}
+.qscore b{color:#2563eb;font-size:16px}
+/* 3 voice */
+.voice{background:linear-gradient(180deg,#f2a65a,#7a5ea8 55%,#141b4d)}
+.vrow{margin:10px 14px 0;background:rgba(255,255,255,.96);color:#12275e;border-radius:16px;padding:11px 13px;display:flex;gap:11px;align-items:center}
+.vrow img{width:52px;height:52px;border-radius:11px;flex:none}
+.vrow .vt{flex:1;min-width:0}
+.vrow b{font-size:14px;display:block;line-height:1.35}
+.vrow small{color:#5b6b93;font-weight:700;font-size:11.5px}
+.wave{display:flex;align-items:center;gap:2.5px;height:22px;margin-top:5px}
+.wave i{width:3.5px;border-radius:2px;background:#2563eb;display:block}
+.vplay{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#2563eb;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vnote{margin:12px 14px 16px;background:#ffe45c;color:#12275e;border-radius:14px;padding:11px 14px;font-size:12.5px;font-weight:800;line-height:1.6}
+/* 4 poster */
+.posterwrap{background:#e6edff;padding:16px 14px}
+.a4{background:#fff;color:#12275e;border-radius:6px;overflow:hidden;box-shadow:0 12px 28px rgba(18,39,94,.3);display:flex;flex-direction:column}
+.a4 .ph-img{height:230px;position:relative}
+.a4 .ph-img img{height:230px}
+.a4 .ov{position:absolute;inset:auto 0 0 0;padding:44px 16px 12px;background:linear-gradient(transparent,rgba(10,16,48,.92));color:#fff}
+.a4 .ov h6{font-size:21px}
+.a4 .mid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);gap:12px;padding:13px 15px 4px;align-items:start}
+.a4 .mid>*{min-width:0}.a4 .mid img{width:100%;height:150px;border-radius:10px;border:2px solid #ffe45c}
+.a4 .nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.a4 .nums div{min-width:0;overflow:hidden;background:#fff8d6;border:1.5px solid #f2d24b;border-radius:11px;padding:8px 2px;text-align:center}
+.a4 .nums b{display:block;font-size:16px;white-space:nowrap;color:#0b2a7a;line-height:1.15}
+.a4 .nums span{font-size:8px;white-space:nowrap;font-weight:900;color:#8a6d00}
+.a4 .foot{padding:10px 15px 14px;font-size:12px;font-weight:700;color:#42536e;line-height:1.6}
+.printbar{display:flex;gap:10px;margin-top:14px}
+.printbar .chip{flex:1;padding:12px 6px;font-size:13.5px}
+/* 5 next list */
+.nextlist{background:#fffdf4;color:#12275e}
+.nl-head{padding:15px 16px 4px}
+.nl-head h6{color:#0b2a7a;font-size:21px}
+.nl-sec{padding:10px 16px 2px;font-size:12px;font-weight:900;letter-spacing:.1em;color:#8a6d00}
+.nl-item{text-align:left;margin:8px 14px 0;background:#fff;border:2px solid #dbe6ff;border-radius:15px;padding:11px 13px;display:flex;gap:11px;align-items:center;cursor:pointer;text-align:left;width:calc(100% - 28px);font:inherit;color:#12275e}
+.nl-item .box{flex:none;width:27px;height:27px;border-radius:8px;border:2.5px solid #2563eb;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:15px}
+.nl-item.on .box{background:#2563eb}
+.nl-item.on .box::after{content:"✓"}
+.nl-item>span:nth-child(2){flex:1;text-align:left}.nl-item b,.nl-item small{text-align:left!important;font-size:14.5px;display:block;line-height:1.35}
+.nl-item small{text-align:left;color:#5b6b93;font-weight:700;font-size:11.5px}
+.nl-item img{width:46px;height:46px;border-radius:10px;flex:none;margin-left:auto}
+.nl-add{margin:12px 14px 16px;border:2px dashed #b9cdf7;border-radius:15px;padding:12px;text-align:center;font-weight:900;color:#2563eb;font-size:13.5px;background:#f4f7ff}
+.nl-item{text-align:left!important}.nl-item *{text-align:left!important}
+@media(max-width:820px){.mrail button{white-space:nowrap}h1{font-size:26px;white-space:normal}.plan{padding:18px}.mock{padding:12px}}
+</style></head><body><div class="wrap">
+<aside><a href="#top">結論</a><a href="#p01">01 順路リプレイ</a><a href="#p02">02 どっちが撮った？</a><a href="#p03">03 声のひとこと</a><a href="#p04">04 1枚ポスター</a><a href="#p05">05 次の冒険リスト</a><a href="../disney-20261217-album-26d0f385/">今のアルバム ↗</a><div class="sp"></div></aside>
+<main id="top"><h1>ディズニー振り返り<br><span class="hl">追加機能5案</span></h1>
+<p class="lead big">結論：推しは案1「順路リプレイ」。次点は案2「どっちが撮った？クイズ」。</p>
+<p class="lead">今のアルバム（22項目・地図ピン22・冒険の地図＋朝から夜への色の旅・ゆりっぺ写真23点反映済み）は中身が揃ったので、次は「もう一度開きたくなる仕掛け」を5つに絞った。既にある地図ピン・色の旅・計画vs実際・ゆりっぺ写真・統計・章写真は除いてある。組み合わせも可。</p>
+<div class="alert"><b>前提：</b>参考集めのInspicadoは2026-12-19 11:38時点で認証503「temporarily offline」のため未使用。参考画像の転載もなし。モックの写真・地図は今のアルバムの実物そのまま。アルバム本体はまだ変更しておらず、ゆりっぺへも未送信。</div>
+<h2><span class="bk">■</span> 比較表</h2><p class="sub">開き直したくなる度合いで比べる</p>
+<div class="tblwrap"><table><tr><th>案</th><th>形</th><th>いいところ</th><th>手間</th><th>推し度</th></tr>
+<tr><td>01 順路リプレイ<span class="rec">推し</span></td><td>再生ボタンで地図のピンを1→22順に光らせ、写真と一言が順に出る</td><td>1日をもう一度たどれる。送った相手が最初に押すボタンになる。</td><td>中（既存ピンと写真の流用）</td><td>94</td></tr>
+<tr><td>02 どっちが撮った？クイズ</td><td>ユウキ写真とゆりっぺ写真を混ぜて出題、二択で答える</td><td>126点取り込んだ今だからできる。2人で開いて盛り上がる。</td><td>中（撮影者の仕分けが要る）</td><td>90</td></tr>
+<tr><td>03 声のひとこと</td><td>章ごとにユウキの短い音声メモを再生</td><td>写真だけでは残らない声が残る。数年後に一番効く。</td><td>小＋録音数本</td><td>87</td></tr>
+<tr><td>04 1枚ポスター書き出し</td><td>ベスト写真と地図と数字をA4ポスター1枚にまとめて印刷・保存</td><td>画面の外に残せる。冷蔵庫や壁に貼れる形になる。</td><td>小</td><td>85</td></tr>
+<tr><td>05 次の冒険リスト</td><td>行けなかった所・もう一回乗りたい所をチェックリスト化</td><td>振り返りが次回の約束になる。アルバムに未来が付く。</td><td>小</td><td>83</td></tr>
+</table></div>
+<div class="scorebar">
+<div class="brow"><span>01 順路リプレイ</span><div class="bbar"><i style="width:94%"></i></div><b>94</b></div>
+<div class="brow"><span>02 どっちが撮った？</span><div class="bbar"><i style="width:90%"></i></div><b>90</b></div>
+<div class="brow"><span>03 声のひとこと</span><div class="bbar"><i style="width:87%"></i></div><b>87</b></div>
+<div class="brow"><span>04 1枚ポスター</span><div class="bbar"><i style="width:85%"></i></div><b>85</b></div>
+<div class="brow"><span>05 次の冒険リスト</span><div class="bbar"><i style="width:83%"></i></div><b>83</b></div>
+</div>
+
+<section class="plan" id="p01"><div class="hd"><div class="num">01</div><div><h3>順路リプレイ <span class="rec">推し</span></h3><p class="tag">再生ボタンでピンを1→22順に光らせ、1日をもう一度たどる</p></div></div>
+<p style="margin-top:12px">地図の上に<mark>▶ 再生</mark>を置く。押すとピンが1から22まで順に光り、下のカードにその場所の写真と一言が順に出る。下のモックは実際に押せる見本（5か所だけの短縮版）。本番は22項目ぶん、途中で止めてピンを直接押すこともできる。</p>
+<div class="mock"><div class="phonewrap"><div class="ph"><div class="scr">
+<div class="pad" style="padding-bottom:0"><span class="kick">2026-12-17 REPLAY</span><h6>順路リプレイ</h6><p>朝の入口から夜の出口まで、回った順にたどる。</p></div>
+<div class="mapbox"><img src="img/map-20261217-adventure.jpg" alt="冒険の地図イラスト">
+<span class="mpin" data-pin style="left:16%;top:30%">1</span><span class="mpin" data-pin style="left:30%;top:14%">2</span><span class="mpin" data-pin style="left:52%;top:38%">3</span><span class="mpin" data-pin style="left:72%;top:58%">4</span><span class="mpin" data-pin style="left:62%;top:86%">5</span></div>
+<div class="replaycard"><img id="rp-img" src="img/004.jpg" alt="リプレイの写真"><div><b id="rp-title">1 朝いちばん</b><p id="rp-text">まだ薄暗い入口からスタート</p></div></div>
+<div class="playbar"><button class="playbtn" id="rp-btn" aria-label="再生">▶</button><div class="prog"><i id="rp-prog" style="width:20%"></i></div><span id="rp-count">1 / 22</span></div>
+</div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>既存のピン22・写真・一言をそのまま流用できる。アルバムを開いた人の最初の体験が「読む」から「たどる」に変わる。</p></div><div class="cell"><h4>気をつける点</h4><p>自動送りの速さは1か所3秒前後が目安。止める・戻る・ピンを直接押す、の3つは必ず付ける。</p></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:94%"></i></div><b>94</b></div>
+<button class="pick" data-pick="1">1 これにする</button></section>
+
+<section class="plan" id="p02"><div class="hd"><div class="num">02</div><div><h3>どっちが撮った？クイズ</h3><p class="tag">ユウキ写真とゆりっぺ写真を混ぜて出題、二択で答える</p></div></div>
+<p style="margin-top:12px">ゆりっぺの写真126点を取り込んだ今だからできる案。2人の写真を混ぜて1枚ずつ出し、<mark>どっちが撮ったか</mark>を二択で当てる。10問終わると正解数と「2人の目線の違い」が一言で出る。下のモックは出題画面の見本で、答えは実装時に撮影者データで確定させる。</p>
+<div class="mock"><div class="phonewrap"><div class="ph"><div class="scr quiz">
+<img class="qimg" src="img/y-002.jpg" alt="トマト麺とユウキ">
+<div class="qbody"><span class="kick" style="color:#b8860b">QUESTION 3 / 10</span><h6>この1枚、どっちが撮った？</h6>
+<div class="qbtns"><button class="qbtn" data-quiz>ユウキ<small>撮ったのは俺</small></button><button class="qbtn" data-quiz>ゆりっぺ<small>撮ったのは私</small></button></div>
+<div class="qscore"><span>いまの正解 <b>2 / 2</b></span><span>全10問・約1分</span></div></div>
+</div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>アルバムを「見るもの」から「2人で遊ぶもの」に変える。写真126点の取り込みがそのまま遊びの材料になる。</p></div><div class="cell"><h4>気をつける点</h4><p>出題前に撮影者の仕分けが要る（どちらのアルバム由来かで大半は判定可）。2人とも写る自撮りは出題から外す。</p></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:90%"></i></div><b>90</b></div>
+<button class="pick" data-pick="2">2 これにする</button></section>
+
+<section class="plan" id="p03"><div class="hd"><div class="num">03</div><div><h3>声のひとこと</h3><p class="tag">章ごとにユウキの短い音声メモを再生。声が残る</p></div></div>
+<p style="margin-top:12px">章の頭に再生ボタンを置き、<mark>10〜20秒の音声メモ</mark>が流れる。「朝いちばん、まだ眠かったけど…」のような、その日の声そのもの。写真と文字では残らないものが残るので、数年後に開いたとき一番効く。</p>
+<div class="mock"><div class="phonewrap"><div class="ph"><div class="scr voice">
+<div class="pad" style="padding-bottom:2px"><span class="kick">VOICE MEMO</span><h6>声のひとこと</h6><p>章ごとに、ユウキの声でひとこと。</p></div>
+<div class="vrow"><img src="img/004.jpg" alt="朝の入口"><div class="vt"><b>朝いちばん</b><small>0:14</small><div class="wave"><i style="height:8px"></i><i style="height:15px"></i><i style="height:20px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:14px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:13px"></i></div></div><button class="vplay" aria-label="再生">▶</button></div>
+<div class="vrow"><img src="img/028.jpg" alt="スモールワールド"><div class="vt"><b>昼はスモールワールドから</b><small>0:18</small><div class="wave"><i style="height:12px"></i><i style="height:19px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:21px"></i><i style="height:12px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:8px"></i></div></div><button class="vplay" aria-label="再生">▶</button></div>
+<div class="vrow"><img src="img/078.jpg" alt="夕方のお城と2人"><div class="vt"><b>午後はキャラクターとお城</b><small>0:16</small><div class="wave"><i style="height:9px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:17px"></i><i style="height:12px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:15px"></i><i style="height:7px"></i><i style="height:12px"></i></div></div><button class="vplay" aria-label="再生">▶</button></div>
+<div class="vrow"><img src="img/088.jpg" alt="大きなツリー"><div class="vt"><b>夜はツリーとベアーシアター</b><small>0:12</small><div class="wave"><i style="height:14px"></i><i style="height:8px"></i><i style="height:17px"></i><i style="height:20px"></i><i style="height:11px"></i><i style="height:15px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:16px"></i><i style="height:10px"></i></div></div><button class="vplay" aria-label="再生">▶</button></div>
+<div class="vnote">録音はユウキに数本頼む前提。章ごとに10〜20秒、スマホのボイスメモで十分。台本はこちらで用意する。</div>
+</div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>実装は再生ボタンを置くだけで軽い。声は写真より記憶を呼び戻す力が強い。</p></div><div class="cell"><h4>気をつける点</h4><p>ユウキの録音が数本必要（1本10〜20秒）。長くしないのがコツで、章の数だけ録る。</p></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:87%"></i></div><b>87</b></div>
+<button class="pick" data-pick="3">3 これにする</button></section>
+
+<section class="plan" id="p04"><div class="hd"><div class="num">04</div><div><h3>1枚ポスター書き出し</h3><p class="tag">ベスト写真と地図と数字をA4ポスター1枚にまとめる</p></div></div>
+<p style="margin-top:12px">アルバムの最後に<mark>「ポスターにする」</mark>ボタンを置く。ベスト写真・冒険の地図・数字（22項目／写真／ゆりっぺ写真126点）をA4縦1枚にまとめ、印刷と画像保存ができる。画面の中だけだった1日が、壁や冷蔵庫に貼れる形になる。</p>
+<div class="mock"><div class="phonewrap"><div class="ph"><div class="scr posterwrap">
+<div class="a4">
+<div class="ph-img"><img src="img/072.jpg" alt="夕方のお城" style="object-position:50% 35%"><div class="ov"><span class="kick">2026-12-17 TOKYO DISNEYLAND</span><h6>冒険の地図<br>ゆりっぺと回った1日</h6></div></div>
+<div class="mid"><img src="img/map-20261217-adventure.jpg" alt="冒険の地図イラスト">
+<div class="nums"><div><b>22</b><span>回った項目</span></div><div><b>126点</b><span>ゆりっぺ写真</span></div><div><b>2回</b><span>ビッグサンダー</span></div><div><b>朝→夜</b><span>朝から夜の色</span></div></div></div>
+<p class="foot">朝の入口から夜のツリーまで。回った22項目が地図のピンになった、2人の振り返りアルバムの表紙ポスター。</p>
+</div>
+<div class="printbar"><button class="chip">印刷する</button><button class="chip blue">画像で保存</button></div>
+</div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>手間が一番少なく、アルバムの外に残せる唯一の案。ゆりっぺへ紙で渡すこともできる。</p></div><div class="cell"><h4>気をつける点</h4><p>ベスト写真は1枚に絞る必要がある。候補を数枚出して選ぶ形が安全。</p></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:85%"></i></div><b>85</b></div>
+<button class="pick" data-pick="4">4 これにする</button></section>
+
+<section class="plan" id="p05"><div class="hd"><div class="num">05</div><div><h3>次の冒険リスト</h3><p class="tag">行けなかった所・もう一回乗りたい所を次回の約束として残す</p></div></div>
+<p style="margin-top:12px">アルバムの最後に<mark>次回のチェックリスト</mark>を付ける。「もう一回乗りたい」「次はここへ行きたい」を2人で足していき、次に行ったときにチェックが付く。振り返りで終わらず、次回の約束として残る。下のモックの項目は見本で、中身は2人で決める前提。</p>
+<div class="mock"><div class="phonewrap"><div class="ph"><div class="scr nextlist">
+<div class="nl-head"><span class="kick" style="color:#b8860b">NEXT ADVENTURE</span><h6>次の冒険リスト</h6><p style="color:#5b6b93">次に行くときの約束。行けたらチェック。</p></div>
+<p class="nl-sec">もう一回乗りたい</p>
+<button class="nl-item on" data-check><span class="box"></span><span><b>ビッグサンダー・マウンテン</b><small>今回は2回乗った。次も朝いちばん狙い</small></span><img src="img/012.jpg" alt="チュロスを持つユウキ"></button>
+<button class="nl-item" data-check><span class="box"></span><span><b>（見本）もう一回乗りたい乗り物</b><small>2人で決めて足していく</small></span><img src="img/094.jpg" alt="ポップコーンと2人"></button>
+<p class="nl-sec">次はここへ行きたい</p>
+<button class="nl-item" data-check><span class="box"></span><span><b>（見本）今回は行けなかった所</b><small>行けたらチェックが付く</small></span><img src="img/062.jpg" alt="キャラクターとゆりっぺ"></button>
+<button class="nl-item" data-check><span class="box"></span><span><b>（見本）次は食べたい物</b><small>食べ歩きの続き</small></span><img src="img/024.jpg" alt="プレッツェルと2人"></button>
+<div class="nl-add">＋ 項目を足す</div>
+</div></div></div></div>
+<div class="grid"><div class="cell"><h4>いいところ</h4><p>アルバムに未来が付く。次回の計画を立てる入口にもなる。</p></div><div class="cell"><h4>気をつける点</h4><p>項目の中身は2人で決める前提。見本のまま送らないよう、決まるまでは空欄表示にする。</p></div></div>
+<div class="meter"><span>推し度</span><div class="bar"><i style="width:83%"></i></div><b>83</b></div>
+<button class="pick" data-pick="5">5 これにする</button></section>
+
+<div class="final"><h2>推しは案1、組み合わせも可</h2><p>順路リプレイで「1日をもう一度たどる」入口を作るのが一番効く。クイズは2人で開く楽しさ、声は数年後の効き、ポスターは紙に残す形、次の冒険リストは次回の約束。選ばれた分だけ今のアルバムへ反映する。ゆりっぺへの送信はまだしない。</p></div>
+<p class="note">Inspicadoは2026-12-19 11:38時点で認証503「temporarily offline」のため未使用。参考画像の転載なし。モックの写真・地図・項目は今のアルバムの実物そのまま（案5の項目は見本と明記）。アルバム本体の変更・誰への送信もしていない。</p>
+</main></div>
+<nav class="mrail"><div class="rail">
+<button data-jump="p01"><img src="img/map-20261217-adventure.jpg" alt="">01 再生</button>
+<button data-jump="p02"><img src="img/y-002.jpg" alt="">02 クイズ</button>
+<button data-jump="p03"><img src="img/088.jpg" alt="">03 声</button>
+<button data-jump="p04"><img src="img/078.jpg" alt="">04 紙</button>
+<button data-jump="p05"><img src="img/094.jpg" alt="">05 次回</button>
+</div></nav>
+<script>
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.jump).scrollIntoView({behavior:'smooth'})));
+document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-pick]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');b.textContent=b.dataset.pick+' これにする ✓ 選択中';}));
+document.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-quiz]').forEach(x=>x.classList.remove('picked'));b.classList.add('picked');}));
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
+// replay demo (5 stops, shortened)
+const stops=[
+ {img:'img/004.jpg',t:'1 朝いちばん',x:'まだ薄暗い入口からスタート',n:'1 / 22'},
+ {img:'img/028.jpg',t:'昼はスモールワールドから',x:'ボートで世界一周',n:'… / 22'},
+ {img:'img/024.jpg',t:'食べ歩き',x:'プレッツェルと2人',n:'… / 22'},
+ {img:'img/078.jpg',t:'午後はキャラクターとお城',x:'夕方のお城は青く光って',n:'… / 22'},
+ {img:'img/088.jpg',t:'夜はツリーとベアーシアター',x:'出口の灯りで締め',n:'22 / 22'}];
+const pins=[...document.querySelectorAll('[data-pin]')];
+let cur=0,timer=null;
+function show(i){cur=i;pins.forEach((p,j)=>{p.classList.toggle('now',j===i);p.classList.toggle('done',j<i);});
+ document.getElementById('rp-img').src=stops[i].img;
+ document.getElementById('rp-title').textContent=stops[i].t;
+ document.getElementById('rp-text').textContent=stops[i].x;
+ document.getElementById('rp-count').textContent=stops[i].n;
+ document.getElementById('rp-prog').style.width=((i+1)/stops.length*100)+'%';}
+show(0);
+document.getElementById('rp-btn').addEventListener('click',function(){ 
+ if(timer){clearInterval(timer);timer=null;this.textContent='▶';return;}
+ this.textContent='❚❚';
+ timer=setInterval(()=>{ if(cur>=stops.length-1){clearInterval(timer);timer=null;document.getElementById('rp-btn').textContent='▶';show(0);return;} show(cur+1); },1600);
+});
+pins.forEach((p,i)=>p.addEventListener('click',()=>show(i)));
+</script></body></html>
