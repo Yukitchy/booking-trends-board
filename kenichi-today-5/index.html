@@ -230,6 +230,19 @@ body.share-mode .share-ico{display:none}
 .road p{font-size:13px}
 .price-hero{padding:16px}
 }
+
+/* 体験事業者さん向けメニュー（サービス紹介） */
+.flow .when{display:block;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#2563eb;letter-spacing:.04em}
+.flow .hot .when{color:#5c4a00}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.price{border:2px solid #bfdbfe;border-radius:16px;padding:16px 18px;background:#fff}
+.price.hot{border:3px solid #161616;box-shadow:5px 5px 0 #ffe45c}
+.price .lbl{font-size:13px;font-weight:800;color:#52627a}
+.price.hot .lbl{color:#2563eb}
+.price h3{margin:2px 0 6px;font-size:17px;color:#1e3a8a;line-height:1.45}
+.price .amt{font-size:clamp(26px,5vw,34px);font-weight:900;color:#1e3a8a;line-height:1.15;margin:4px 0 8px}
+.price .amt small{font-size:14px;color:#52627a;font-weight:800}
+.price ul{margin:0;padding-left:1.2em;font-size:14px}
 </style></head><body><div class="layout">
 <aside>
 <div class="service-name"><img src="yuuki-ai-logo-20261213.png" alt="ユウキのAI相談室"></div>
@@ -239,6 +252,7 @@ body.share-mode .share-ico{display:none}
 <button type="button" class="person-btn" data-person="chihori" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" title="押すと相手を切り替えられます">ちほりさん<small>toaru・金沢</small></button>
 <button type="button" class="person-btn" data-person="yoshi" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" title="押すと相手を切り替えられます">ヨシさん<small>Japan Local Experience</small></button>
 <button type="button" class="person-btn" data-person="moeka" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" title="押すと相手を切り替えられます">萌花さん<small>Manga Dojo Tokyo</small></button>
+<button type="button" class="person-btn" data-person="taiken" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" title="押すと相手を切り替えられます">体験事業者さん<small>サービスメニュー</small></button>
 </div>
 </div>
 <nav class="navgroup" data-navgroup="kenichi" aria-label="けんいちさんのメニュー">
@@ -279,6 +293,16 @@ body.share-mode .share-ico{display:none}
 <a class="lane" href="#moeka-proposal" data-tablink="moeka-proposal">5 提案・できそうなこと<small>課題ごとの打ち手</small></a>
 <a class="lane" href="#moeka-how" data-tablink="moeka-proposal">6 進め方と月1万円<small>含まれるもの・含まれないもの</small></a>
 <a class="lane" href="#moeka-roadmap" data-tablink="moeka-proposal">7 ロードマップ<small>2027年6・7月まで</small></a>
+</nav>
+<nav class="navgroup" data-navgroup="taiken" aria-label="体験事業者さん向けメニュー" hidden>
+<a class="lane on" href="#taiken-top">メニューの概要<small>体験ツアー・体験教室向け</small></a>
+<a class="lane" href="#taiken-help">1 手伝える場面<small>4つの場面</small></a>
+<a class="lane" href="#taiken-problems">2 よくある困りごと<small>原因と打ち手</small></a>
+<a class="lane" href="#taiken-steps">3 進め方<small>4週間の流れ</small></a>
+<a class="lane" href="#taiken-price">4 メニューと料金<small>3つの入り方</small></a>
+<a class="lane" href="#taiken-promise">5 大事にしていること<small>送るのは人</small></a>
+<a class="lane" href="#taiken-faq">6 よくある質問<small>6問</small></a>
+<a class="lane" href="#taiken-start">7 申し込み<small>20分の無料診断</small></a>
 </nav>
 </aside>
 <main>
@@ -828,12 +852,115 @@ body.share-mode .share-ico{display:none}
 
 </section>
 
+<section class="person-panel" id="person-taiken" data-person-panel="taiken" hidden>
+<div class="profile" id="taiken-top"><div class="ava initial" aria-hidden="true">体</div><div class="pbody">
+<p class="plabel">SERVICE MENU</p>
+<p class="pname">体験ツアー・体験教室の事業者さんへ</p>
+<p class="prole">ガイド1名から10名くらいの、小さな事業者さん向け</p>
+<p class="pdesc">ツアーガイド、料理・工芸・着物などの体験教室、アクティビティ。OTAと自社サイトから予約を受けて、海外のゲストも迎えている方を想定したメニューです。</p>
+</div></div>
+<div class="tabs" role="tablist" aria-label="体験事業者さん向けメニューの表示切替"><button type="button" class="on" data-tab="taiken-menu" role="tab" aria-selected="true">サービスメニュー</button></div>
+
+<div class="tabpanel" id="tab-taiken-menu" data-subpanel="taiken-menu">
+<p class="lead0">予約のまとめ、ゲストへの連絡、写真の受け渡し、レビューへの返信。毎日の細かい作業をAIで下書きと整理に変えて、<b class="mark">当日のおもてなしに時間を戻します。</b></p>
+<div class="meta"><span class="hot">予約管理</span><span class="hot">ゲスト連絡</span><span class="hot">写真共有</span><span class="hot">レビュー管理</span><span class="y">多言語対応</span><span>4週間で使える形に</span></div>
+<div class="sum">
+<p>AIは下書きと整理まで。<b class="mark">送る・決める・お金を動かすのはこれまでどおりあなたです。</b></p>
+<p>予約・返金・中止の判断や、ゲストに届くメッセージの送信をAIに任せきりにはしません。</p>
+</div>
+
+<div class="sec" id="taiken-help">
+<div class="sec-head"><span class="n">1</span><h2>手伝える4つの場面</h2><span class="tag">HELP</span></div>
+<p class="lead">1件の予約が入ってから、レビューが付くまでの流れに沿っています。全部やる必要はなく、いちばん時間を取られている場面から1つ選びます。</p>
+<div class="prop-grid">
+<div class="prop"><h3><span class="pn">1</span>予約管理</h3><p>予約確定メールから台帳に自動で1行。同じ時間の残り枠を計算して、ほかの媒体で閉める枠をスマホにお知らせします。</p><p class="easy">枠を閉める操作と返金の判断はあなた</p><p class="proof">転記ミスと二重予約を減らす</p></div>
+<div class="prop"><h3><span class="pn">2</span>ゲスト連絡</h3><p>言語ごとのウェルカム文と前日のリマインドを下書き。よくある質問の答えを1枚にまとめ、問い合わせへの返信案を出します。</p><p class="easy">送る前に日時と集合場所をあなたが確認</p><p class="proof">予約から最初の連絡までを早く</p></div>
+<div class="prop"><h3><span class="pn">3</span>写真共有</h3><p>ツアーの回ごとに共有フォルダと期限付きのリンクを用意。SNSに載せてよいかの許可を事前フォームで記録します。</p><p class="easy">他のお客様の映り込みはあなたが確認</p><p class="proof">写真を当日中に渡せる</p></div>
+<div class="prop"><h3><span class="pn">4</span>レビュー管理</h3><p>全員に同じ文で1回だけお願いする型を作り、届いたレビューへの返信案をあなたの口調で2つ出します。</p><p class="easy">公開する前の最後の一読はあなた</p><p class="proof">返信の後回しをなくす</p></div>
+</div>
+</div>
+
+<div class="sec" id="taiken-problems">
+<div class="sec-head"><span class="n">2</span><h2>よくある困りごとと打ち手</h2><span class="tag">PROBLEMS</span></div>
+<p class="prob-lead">困りごとの多くは、道具が足りないのではなく<b class="mark">まとめる場所と型がない</b>ことから起きています。</p>
+<div class="tblwrap"><table class="ptbl">
+<tr><th>場面</th><th>よくある困りごと</th><th>原因</th><th>打ち手</th></tr>
+<tr><td>予約が入ったとき</td><td data-label="困りごと">転記と枠閉めが遅れて二重予約が起きる</td><td data-label="原因">媒体ごとに画面が分かれている</td><td data-label="打ち手">台帳に自動で1行＋閉める枠のお知らせ</td></tr>
+<tr><td>問い合わせ</td><td data-label="困りごと">同じ質問に毎回英語で書いている</td><td data-label="原因">答えの元になる文書がない</td><td data-label="打ち手">回答の元帳と返信案の型</td></tr>
+<tr><td>前日・当日</td><td data-label="困りごと">当日に初めてアレルギーや遅刻が分かる</td><td data-label="原因">事前に聞く仕組みがない</td><td data-label="打ち手">多言語の事前フォームと未回答の一覧</td></tr>
+<tr><td>終わったあと</td><td data-label="困りごと">疲れてお礼と写真が翌日以降になる</td><td data-label="原因">毎回ゼロから書いている</td><td data-label="打ち手">お礼・写真リンク・レビュー依頼を1通に</td></tr>
+<tr><td>レビュー</td><td data-label="困りごと">気づくのが遅く、返信が後回しになる</td><td data-label="原因">媒体をまたいで一覧にしていない</td><td data-label="打ち手">週1回の一覧と返信案</td></tr>
+</table></div>
+</div>
+
+<div class="sec" id="taiken-steps">
+<div class="sec-head"><span class="n">3</span><h2>使えるようになるまでの4週間</h2><span class="tag">STEPS</span></div>
+<div class="flow">
+<div class="box hot"><span class="when">0日目</span>20分の無料診断<small>最初に取り組む作業を1つ決めます</small></div>
+<div class="arr" aria-hidden="true">→</div>
+<div class="box"><span class="when">1週目</span>作業の棚卸し<small>1週間の作業時間を記録していただきます</small></div>
+<div class="arr" aria-hidden="true">→</div>
+<div class="box"><span class="when">2〜3週目</span>型づくりと試運転<small>最初の1か月は全件を見比べながら試します</small></div>
+<div class="arr" aria-hidden="true">→</div>
+<div class="box"><span class="when">4週目</span>手順書にまとめる<small>手順書だけで別の人が1日回せるかを試します</small></div>
+</div>
+<p class="note">始める前に予約メール・問い合わせ・レビューを3つずつ（お名前・予約番号・連絡先は伏せたもの）と、キャンセル規定をご用意ください。繁忙期の直前より、閑散期に試運転まで終えるのがおすすめです。</p>
+</div>
+
+<div class="sec" id="taiken-price">
+<div class="sec-head"><span class="n">4</span><h2>メニューと料金</h2><span class="tag">PRICE</span></div>
+<p class="lead">まずは1つの場面の型から。合えば仕組み化へ、続けて相談したい方は顧問へ進めます。</p>
+<div class="price-grid">
+<div class="price"><div class="lbl">まずはここから</div><h3>業種別パック（体験事業者版）</h3><div class="amt">【価格】</div><ul><li>1つの場面の文の型（言語別）</li><li>AI利用ルール1枚</li><li>30分の練習</li></ul></div>
+<div class="price hot"><div class="lbl">いちばん手間が減る</div><h3>1業務まるごと仕組み化</h3><div class="amt">【価格】<small>〜</small></div><ul><li>例：予約メール→台帳→枠閉めのお知らせ</li><li>半自動まで設定</li><li>手順書つき</li></ul></div>
+<div class="price"><div class="lbl">続けて相談したい方に</div><h3>AI顧問</h3><div class="amt"><small>月額</small>【価格】</div><ul><li>月1〜2回の相談</li><li>作ったものの手直し</li><li>2つ目の場面に広げる</li></ul></div>
+</div>
+<p class="note">AIツールなどの利用料は含みません。あなたのお名前で契約していただきます。OTAの手数料は今の契約のままで、予約の受け方も変えません。</p>
+</div>
+
+<div class="sec" id="taiken-promise">
+<div class="sec-head"><span class="n">5</span><h2>大事にしていること</h2><span class="tag">PROMISE</span></div>
+<div class="grid">
+<div class="mini"><h3>送るのは人</h3><p>ゲストに届く連絡はAIが下書きまで。送信と予約・返金・中止の判断はあなたが行います。</p></div>
+<div class="mini"><h3>個人情報を伏せる</h3><p>お名前は頭文字、予約番号は入れない。AIに入れてよい情報を1枚のルールにします。</p></div>
+<div class="mini"><h3>媒体の決まりを守る</h3><p>OTAのメッセージ機能で連絡し、外部への誘導はしません。お使いの媒体の規約を一緒に確認します。</p></div>
+<div class="mini"><h3>見返りでレビューを頼まない</h3><p>割引や特典と引き換えにせず、全員に同じ文で1回だけお願いします。</p></div>
+<div class="mini"><h3>写真は許可を記録</h3><p>SNSに載せてよいかを事前に聞き、お子さまは保護者の方の許可を取ります。</p></div>
+<div class="mini"><h3>パスワードは預からない</h3><p>操作が必要な場面は画面を共有して、あなた自身に操作していただきます。</p></div>
+</div>
+</div>
+
+<div class="sec" id="taiken-faq">
+<div class="sec-head"><span class="n">6</span><h2>よくある質問</h2><span class="tag">FAQ</span></div>
+<div class="grid">
+<div class="mini"><h3>AIが勝手にお客様へ送りますか</h3><p>送りません。お客様に届く連絡は下書きまでで、確認して送るのはあなたです。</p></div>
+<div class="mini"><h3>AIにくわしくなくても大丈夫ですか</h3><p>大丈夫です。文の型を貼って使うところから始め、30分の練習もあります。</p></div>
+<div class="mini"><h3>ひとりで運営していても頼めますか</h3><p>ひとりの方ほど向いています。外にいる時間が長いと返信や枠閉めが遅れやすいためです。</p></div>
+<div class="mini"><h3>英語以外の言語にも対応できますか</h3><p>できます。よく来るお客様の言語ごとに型を用意し、訳のずれを確かめる手順も入れます。</p></div>
+<div class="mini"><h3>レビューは増えますか</h3><p>件数はお約束できません。全員に同じ文で1回だけ頼む仕組みで、月ごとのばらつきを減らします。</p></div>
+<div class="mini"><h3>効果がなかったらどうなりますか</h3><p>1週目に記録した作業時間と3か月目を比べて、続けるか・自分たちで回すかを一緒に決めます。</p></div>
+</div>
+</div>
+
+<div class="sec" id="taiken-start">
+<div class="sec-head"><span class="n">7</span><h2>まずは20分の無料診断から</h2><span class="tag">START</span></div>
+<p class="lead">いちばん時間を取られている作業を一緒に1つ決めます。その日のうちに1枚の提案をお渡しします。</p>
+<div class="links">
+<a class="main" href="#taiken-start">20分の無料診断を申し込む<small>申し込み先は【連絡先】</small></a>
+<a href="#taiken-faq">よくある質問を見る<small>6つの質問と答え</small></a>
+</div>
+</div>
+<p class="foot">体験事業者さん向けメニュー ／ 2026.12.20</p>
+</div>
+
+</section>
+
 <script>
 (function(){
   var personBtns=document.querySelectorAll('.person-btn[data-person]');
-  var titles={kenichi:'ユウキのAI相談室｜けんいちさん',chihori:'ユウキのAI相談室｜ちほりさん',yoshi:'ユウキのAI相談室｜ヨシさん',moeka:'ユウキのAI相談室｜萌花さん'};
-  var defaultSub={kenichi:'previous',chihori:'chihori-now',yoshi:'yoshi-mtg',moeka:'moeka-mtg'};
-  var scrollSub={kenichi:'today',chihori:'chihori-now',yoshi:'yoshi-mtg',moeka:'moeka-mtg'};
+  var titles={kenichi:'ユウキのAI相談室｜けんいちさん',chihori:'ユウキのAI相談室｜ちほりさん',yoshi:'ユウキのAI相談室｜ヨシさん',moeka:'ユウキのAI相談室｜萌花さん',taiken:'ユウキのAI相談室｜体験事業者さん向けメニュー'};
+  var defaultSub={kenichi:'previous',chihori:'chihori-now',yoshi:'yoshi-mtg',moeka:'moeka-mtg',taiken:'taiken-menu'};
+  var scrollSub={kenichi:'today',chihori:'chihori-now',yoshi:'yoshi-mtg',moeka:'moeka-mtg',taiken:'taiken-menu'};
   var currentPerson='kenichi', currentSub='previous';
   function setActiveLane(person,href){
     var nav=document.querySelector('[data-navgroup="'+person+'"]');
@@ -863,7 +990,7 @@ body.share-mode .share-ico{display:none}
     if(updateHash){
       if(person==='kenichi') setHash(name==='previous'?'#previous':(name==='previous2'?'#previous2':'#kenichi'));
       else if(person==='chihori') setHash(name==='chihori-problems'?'#chihori-problems':(name==='chihori-previous'?'#chihori-previous':'#chihori'));
-      else setHash(name==='yoshi-mtg'?'#yoshi':'#'+name);
+      else setHash(name==='yoshi-mtg'?'#yoshi':(name==='taiken-menu'?'#taiken':'#'+name));
     }
   }
   function showPerson(person,sub,updateHash){
@@ -909,7 +1036,7 @@ body.share-mode .share-ico{display:none}
       });
     });
   });
-  var sectionMap={ 'kenichi-top':'#kenichi-top','p1':'#p1','problems':'#problems','p2':'#p2','p3':'#p3','p4':'#p4','p5':'#p5','links':'#links','chihori-state':'#chihori-now','chihori-next':'#chihori-next','chihori-links':'#chihori-links','yoshi-agenda':'#yoshi-agenda','yoshi-m2':'#yoshi-agenda','yoshi-prep':'#yoshi-prep','yoshi-links':'#yoshi-links','moeka-decided':'#moeka-decided','moeka-problems-summary':'#moeka-problems','moeka-next-summary':'#moeka-next','moeka-waiting-summary':'#moeka-waiting' };
+  var sectionMap={ 'kenichi-top':'#kenichi-top','p1':'#p1','problems':'#problems','p2':'#p2','p3':'#p3','p4':'#p4','p5':'#p5','links':'#links','chihori-state':'#chihori-now','chihori-next':'#chihori-next','chihori-links':'#chihori-links','yoshi-agenda':'#yoshi-agenda','yoshi-m2':'#yoshi-agenda','yoshi-prep':'#yoshi-prep','yoshi-links':'#yoshi-links','moeka-decided':'#moeka-decided','moeka-problems-summary':'#moeka-problems','moeka-next-summary':'#moeka-next','moeka-waiting-summary':'#moeka-waiting','taiken-top':'#taiken-top','taiken-help':'#taiken-help','taiken-problems':'#taiken-problems','taiken-steps':'#taiken-steps','taiken-price':'#taiken-price','taiken-promise':'#taiken-promise','taiken-faq':'#taiken-faq','taiken-start':'#taiken-start' };
   if('IntersectionObserver' in window){
     var observer=new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
@@ -963,6 +1090,8 @@ body.share-mode .share-ico{display:none}
     else if(hash==='#moeka-problems') showPerson('moeka','moeka-problems',false);
     else if(hash==='#moeka-next'||hash==='#moeka-waiting') showPerson('moeka','moeka-next',false);
     else if(hash==='#moeka-proposal'||hash==='#moeka-how'||hash==='#moeka-roadmap'){ showPerson('moeka','moeka-proposal',false); var mp=document.getElementById(hash.slice(1)); if(mp) mp.scrollIntoView(); }
+    else if(hash==='#taiken'||hash==='#taiken-menu') showPerson('taiken','taiken-menu',false);
+    else if(/^#taiken-(top|help|problems|steps|price|promise|faq|start)$/.test(hash)){ showPerson('taiken','taiken-menu',false); var te=document.getElementById(hash.slice(1)); if(te) te.scrollIntoView(); setActiveLane('taiken',hash); }
     else if(hash==='#problems'){ showPerson('kenichi','today',false); var pe=document.getElementById('problems'); if(pe) pe.scrollIntoView(); setActiveLane('kenichi','#problems'); }
     else if(hash==='#previous') showPerson('kenichi','previous',false);
     else if(hash==='#previous2') showPerson('kenichi','previous2',false);

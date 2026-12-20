@@ -19,6 +19,9 @@ HERE = Path(__file__).resolve().parent
 BASE = "https://yukitchy.github.io/booking-trends-board/kenichi-today-5/"
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 
+# 相手ではなくサービス紹介の欄（本人用ページには含めない）
+MENUS = ["taiken"]
+
 PERSONS = {
     "kenichi": {
         "token": "550f77186cf2b6764b555da3",
@@ -266,8 +269,8 @@ def build_page(person, cfg, src):
                   f'<meta property="og:image" content="{BASE}{cfg["og"]}">', html)
     html = re.sub(r"<title>[^<]*</title>", f"<title>{title}</title>", html)
 
-    # --- 他の相手のボタン・メニュー・本文を丸ごと除去 ---
-    for other in others:
+    # --- 他の相手のボタン・メニュー・本文を丸ごと除去（サービス紹介の欄も本人用には出さない） ---
+    for other in others + MENUS:
         html = re.sub(r'<button type="button" class="person-btn[^"]*" data-person="'
                       + other + r'"[^>]*>.*?</button>\n?', "", html, flags=re.S)
         html = re.sub(r'<nav class="navgroup" data-navgroup="' + other + r'"[^>]*>.*?</nav>\n?',
