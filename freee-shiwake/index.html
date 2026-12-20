@@ -251,6 +251,26 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 @media(max-width:899px){.logo{width:78px}.help{display:none}#openExport{display:none}.topbtn{font-size:10.5px;padding:5px 8px;min-height:28px}}
 @media(max-width:360px){.logo{width:64px}.topbtn{font-size:10px;padding:4px 7px}}
 
+.drop{border:2.5px dashed rgba(17,38,92,.4);border-radius:16px;padding:18px;text-align:center;font-weight:900;line-height:1.7;background:#f6f7f9;cursor:pointer}
+.drop.over{border-color:var(--yellow);background:var(--soft)}
+.drop img{max-width:100%;max-height:300px;border-radius:12px;display:block;margin:0 auto}
+.autoInfo{background:#f6f7f9;border-radius:12px;padding:11px 14px;line-height:1.75;font-weight:700;font-size:13.5px;white-space:pre-wrap;word-break:break-word}
+.reportLink{border:0;background:none;color:#b3261e;font-weight:900;text-decoration:underline;padding:8px 4px;font-size:14px}
+
+/* 玉179 明細を入れる画面の整え */
+#importer .sheet{padding:22px 20px}
+#importer h2{margin:0 0 8px;font-size:22px}
+#importer .steps{margin:12px 0;padding:0;list-style:none;display:grid;gap:8px}
+#importer .steps li{display:flex;gap:10px;align-items:flex-start;line-height:1.55;font-size:14.5px}
+#importer .steps b{flex:0 0 24px;height:24px;border-radius:50%;background:#11265c;color:#fff;display:grid;place-items:center;font-size:13px;margin-top:1px}
+#importer #pasteBox{min-height:120px;border-radius:14px}
+#importer .rowbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#importer .bigbtn{flex:none;width:100%;min-height:52px;display:inline-flex;align-items:center;justify-content:center;text-align:center;border-radius:999px;font-size:15.5px;padding:10px 12px;white-space:nowrap}
+#importer #startImport{grid-column:1/-1;min-height:56px;font-size:16.5px}
+#importer .rowbtns:nth-of-type(2){grid-template-columns:1fr 1fr}
+#importer .reportLink{grid-column:1/-1;justify-self:center;background:none;border:0;color:#b3261e;text-decoration:underline;font-weight:700;padding:6px}
+#importer .notebox{font-size:14px;line-height:1.7;border-radius:14px;padding:14px 16px}
+
 /* 玉179 案2「主役は『次へ』だけ」 */
 .pcbar{display:flex;align-items:center;gap:10px}
 .pcbar button{height:56px;min-height:56px;border:1.5px solid #d4d8e2;border-radius:999px;padding:0 16px;gap:8px;font-weight:900;line-height:1;white-space:nowrap;background:#fff;color:#1c2438;box-shadow:none}
@@ -278,28 +298,6 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
  .bottom button.finish img{background:#fff;border-radius:50%;padding:1px}
 }
 @media(max-width:360px){.bottom button{font-size:12px}.bottom button.primary{font-size:14px}.bottom button img{width:18px;height:18px}}
-
-.drop{border:2.5px dashed rgba(17,38,92,.4);border-radius:16px;padding:18px;text-align:center;font-weight:900;line-height:1.7;background:#f6f7f9;cursor:pointer}
-.drop.over{border-color:var(--yellow);background:var(--soft)}
-.drop img{max-width:100%;max-height:300px;border-radius:12px;display:block;margin:0 auto}
-.autoInfo{background:#f6f7f9;border-radius:12px;padding:11px 14px;line-height:1.75;font-weight:700;font-size:13.5px;white-space:pre-wrap;word-break:break-word}
-.reportLink{border:0;background:none;color:#b3261e;font-weight:900;text-decoration:underline;padding:8px 4px;font-size:14px}
-
-/* 玉179 明細を入れる画面の整え */
-#importer .sheet{padding:22px 20px}
-#importer h2{margin:0 0 8px;font-size:22px}
-#importer .steps{margin:12px 0;padding:0;list-style:none;display:grid;gap:8px}
-#importer .steps li{display:flex;gap:10px;align-items:flex-start;line-height:1.55;font-size:14.5px}
-#importer .steps b{flex:0 0 24px;height:24px;border-radius:50%;background:#11265c;color:#fff;display:grid;place-items:center;font-size:13px;margin-top:1px}
-#importer #pasteBox{min-height:120px;border-radius:14px}
-#importer .rowbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#importer .bigbtn{flex:none;width:100%;min-height:52px;display:inline-flex;align-items:center;justify-content:center;text-align:center;border-radius:999px;font-size:15.5px;padding:10px 12px;white-space:nowrap}
-#importer #startImport{grid-column:1/-1;min-height:56px;font-size:16.5px}
-#importer .rowbtns:nth-of-type(2){grid-template-columns:1fr 1fr}
-#importer .reportLink{grid-column:1/-1;justify-self:center;background:none;border:0;color:#b3261e;text-decoration:underline;font-weight:700;padding:6px}
-#importer .notebox{font-size:14px;line-height:1.7;border-radius:14px;padding:14px 16px}
-
-/* 玉179 案2「主役は『次へ』だけ」 */
 
 /* 玉179 右下重なり修正：ボタン列を中央列の中に収める */
 .pcbar{width:100%;min-width:0;max-width:100%}
@@ -496,7 +494,7 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 <button class="bigbtn primary" id="addImport">貼った分を足す</button>
 <button class="bigbtn dark" id="startImport">仕分けを始める</button>
 </div>
-<div class="rowbtns"><button class="reportLink" data-report>困ったら報告</button><button class="bigbtn" id="closeImport">閉じる</button><button class="bigbtn" id="clearImport">入れた明細を消す</button><button class="bigbtn" id="backDefault">ユウキの明細に戻る</button></div>
+<div class="rowbtns"><button class="reportLink" data-report>困ったら報告</button><button class="bigbtn" id="closeImport">閉じる</button><button class="bigbtn" id="clearImport">入れた明細を消す</button></div>
 <p class="notebox">銀行のCSVとカードのCSVを両方選べば、まとめて全部入ります。期間が重なっても、同じ明細は二重に入りません。文字化けする銀行CSV（Shift_JIS）もそのまま読めます。分からない明細は「保留」で進めて大丈夫です。</p>
 <div class="rulebox"><h3>レシートと明細を突き合わせ</h3><p style="margin:0 0 8px;font-size:13.5px;font-weight:700">レシート読み取り台やKessan-Taxが出したCSV（日付・金額・店名）を選ぶと、金額がぴったりで日付が近い明細に「レシートあり」の印を付けます。ファイルはこの端末の中だけで扱います。</p><div class="rowbtns"><label class="bigbtn" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:52px">レシートCSVを選ぶ<input id="rcptBox" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></label></div><p id="rcptMsg" style="margin:8px 0 0;font-size:13.5px;font-weight:800;line-height:1.7;white-space:pre-wrap"></p></div>
 
@@ -530,6 +528,7 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 </div>
 <p class="err" id="exportMsg"></p>
 </div></div>
+
 <div class="modal" id="reporter" role="dialog" aria-modal="true" aria-label="困ったら報告"><div class="sheet">
 <h2>困ったら報告</h2>
 <p>エラー画面のスクショを入れて、何が起きたか短く書いてください。明細の中身や金額は報告文へ入れません。画像は「サポートへ直接送る」を押した時だけ、塗った状態のものが一緒に送られます。</p>
@@ -554,7 +553,7 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 </div></div>
 <nav class="bottom"><button id="openReportM" class="report" aria-label="困ったら報告"><span class="lab">報告</span></button><button data-act="prev" class="prev" aria-label="前へ"><img src="img/icon-prev-20261219.png" alt=""><span class="lab">前へ</span></button><button data-act="next" class="primary"><img src="img/icon-next-20261219.png" alt=""><span class="lab">次へ</span></button><button data-act="hold" class="hold"><img src="img/icon-hold-20261219.png" alt=""><span class="lab">保留</span></button><button data-act="done" class="finish"><img src="img/icon-done-20261219.png" alt=""><span class="lab">完了</span></button></nav>
 <script>
-const defaultItems=[["12/10",-2484,"PAYPAL *","多分PayPal経由の小さい支払いだと思われます。店名が残らないため内容は保留寄りです。",["自費","事業経費","保留"]],["12/08",-15640,"アップルジャパン","多分Mac miniのAppleCare+だと思われます。15,640円が注文時の金額と一致します。事業用Macの保証なら経費です。",["事業経費（保証）","自費","保留"]],["12/07",-1230,"ジェントルベーグル","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["12/04",-34000,"ビューカード","多分ビューカードの支払いだと思われます。経費にすると二重計上になるため振替が安全です。",["振替","自費","保留"]],["12/02",-35872,"ANTHROPIC Claude","多分Claude Codeの月額プランだと思われます。仕事の道具なので通信費です。",["通信費","自費","保留"]],["12/01",-1320,"コーヒーサカン 有楽町イトシア","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/30",-2700,"LINK* HIROSHIMABARUT","多分自分の買い物や飲食だと思われます。広島にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/30",45000,"トキ","多分ツアー売上だと思われます。45,000円はプライベートツアー料金と一致します。",["売上高","雑収入","保留"]],["11/29",-1300,"スタンダードベイカーズ広島","多分自分の買い物や飲食だと思われます。広島にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/29",-1100,"エキエ広島","多分自分の買い物や飲食だと思われます。広島にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/29",-600,"コメダ珈琲店 広島","多分カフェや打ち合わせの支払いだと思われます。広島にいた頃の支払いです。freeeの推測は「会議費」です。",["会議費","自費","保留"]],["11/28",-4152,"バクダンヤ 広島","多分自分の買い物や飲食だと思われます。広島にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/28",-3600,"イベント利用分","多分自分の買い物や飲食だと思われます。広島にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/28",-4705,"ピッツェリア パルコ","多分買い物の支払いだと思われます。広島にいた頃の支払いです。freeeの推測は「消耗品費」です。",["消耗品費","自費","保留"]],["11/27",-3800,"ガウディ 広島駅前","多分買い物の支払いだと思われます。広島にいた頃の支払いです。freeeの推測は「消耗品費」です。",["消耗品費","自費","保留"]],["11/27",-1400,"グランドサウナ広島","多分自分の買い物や飲食だと思われます。広島にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/27",-1420,"アバンセ 広島","多分仕事関係の支払いだと思われます。広島にいた頃の支払いです。freeeの推測は「仕入高」です。",["事業経費","自費","保留"]],["11/27",-99,"コミュニティサイクル","多分自転車での移動費だと思われます。仕事の移動なら旅費交通費です。",["旅費交通費","自費","保留"]],["11/27",-198,"コミュニティサイクル","多分自転車での移動費だと思われます。仕事の移動なら旅費交通費です。",["旅費交通費","自費","保留"]],["11/27",-99,"コミュニティサイクル","多分自転車での移動費だと思われます。仕事の移動なら旅費交通費です。",["旅費交通費","自費","保留"]],["11/27",-1058,"マックスバリュ 広島駅北口","多分仕事関係の支払いだと思われます。広島にいた頃の支払いです。freeeの推測は「仕入高」です。",["事業経費","自費","保留"]],["11/27",-5870,"エキエ広島","多分自分の買い物や飲食だと思われます。広島にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/27",-1776,"イオンモール広島府中","多分買い物の支払いだと思われます。広島にいた頃の支払いです。freeeの推測は「消耗品費」です。",["消耗品費","自費","保留"]],["11/27",-980,"AMAZON","多分Amazonの小さい買い物だと思われます。内容が残っていないため保留寄りです。",["自費","消耗品費","保留"]],["11/27",100800,"KLOOK","多分Klook経由のツアー売上だと思われます。100,800円の入金です。",["売上高","雑収入","保留"]],["11/26",-500,"ハビコロガング","多分仕事関係の支払いだと思われます。freeeの推測は「仕入高」です。",["事業経費","自費","保留"]],["11/26",-1240,"一源 八重洲地下街","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/26",-440,"ケイブックス秋葉原","多分自分の買い物や飲食だと思われます。freeeの推測は「プライベート」です。",["自費","事業経費","保留"]],["11/25",-660,"キーズカフェ秋葉原","多分仕事関係の支払いだと思われます。freeeの推測は「仕入高」です。",["事業経費","自費","保留"]],["11/24",-1280,"GOOGLE PLAY","多分ネットやサービスの月額だと思われます。freeeの推測は「通信費」です。",["通信費","自費","保留"]],["11/23",222,"AGODAキャッシュバック","多分Agodaのキャッシュバックだと思われます。小さい入金です。",["雑収入","売上高","保留"]],["11/22",-1000,"ブックオフ秋葉原","多分本の買い物だと思われます。freeeの推測は「新聞図書費」です。",["新聞図書費","自費","保留"]],["11/22",-332,"まいばすけっと住吉駅北","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/21",-880,"ポケモンセンター横浜サテライト","多分ポケモン関係の買い物だと思われます。ゲスト向けなら事業経費、自分の物なら自費です。",["自費","事業経費","保留"]],["11/21",-11325,"クロキリヤ 新横浜","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/20",-1800,"TOHOシネマズ錦糸町","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/18",-3000,"OPENAI ChatGPT","多分ChatGPTの月額だと思われます。仕事で使うAIなので通信費寄りです。",["通信費","自費","保留"]],["11/18",-1958,"freee","freeeの月額料金だと思われます。確定申告の道具なので通信費です。",["通信費","自費","保留"]],["11/17",-2290,"快活CLUB秋葉原駅前","多分移動や旅の支払いだと思われます。freeeの推測は「旅費交通費」です。",["旅費交通費","自費","保留"]],["11/17",-21800,"TOKYO DI","多分移動や旅の支払いだと思われます。freeeの推測は「旅費交通費」です。",["旅費交通費","自費","保留"]],["11/16",-2290,"快活CLUB秋葉原駅前","多分移動や旅の支払いだと思われます。freeeの推測は「旅費交通費」です。",["旅費交通費","自費","保留"]],["11/16",-49400,"カ)ビューカード","多分ビューカードの支払いだと思われます。経費にすると二重計上になるため振替が安全です。",["振替","自費","保留"]],["11/14",-2300,"買取販売市場ムーラン秋葉原","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/13",-4066,"肉汁餃子のダンダダン","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/13",-600,"コインロッカー","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/11",-660,"まんだらけコンプレックス","多分本の買い物だと思われます。freeeの推測は「新聞図書費」です。",["新聞図書費","自費","保留"]],["11/11",-330,"コミュニティサイクル","多分自転車での移動費だと思われます。仕事の移動なら旅費交通費です。",["旅費交通費","自費","保留"]],["11/08",-6250,"ZOZOTOWN","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/08",-323,"AMAZON","多分Amazonの小さい買い物だと思われます。内容が残っていないため保留寄りです。",["自費","消耗品費","保留"]],["11/08",-9750,"リクルート","多分リクルート系サービスの支払いだと思われます。内容で科目が変わります。",["消耗品費","自費","保留"]],["11/08",1750,"リクルート","多分リクルートからの返金だと思われます。同額の支払いと対になっています。",["返金","雑収入","保留"]],["11/08",-1750,"リクルート","多分リクルート系サービスの支払いだと思われます。内容で科目が変わります。",["交際費","自費","保留"]],["11/07",-640,"オリナス錦糸町","多分移動や旅の支払いだと思われます。freeeの推測は「旅費交通費」です。",["旅費交通費","自費","保留"]],["11/06",-2280,"カイカツクラブ アキハバラエキ","多分移動や旅の支払いだと思われます。freeeの推測は「旅費交通費」です。",["旅費交通費","自費","保留"]],["11/04",-24391,"楽天トラベル","多分仕事関係の支払いだと思われます。freeeの推測は「仕入高」です。",["事業経費","自費","保留"]],["11/03",-1112,"吉野家","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/02",-3070,"ポケモンセンター東京DX","多分ポケモン関係の買い物だと思われます。ゲスト向けなら事業経費、自分の物なら自費です。",["自費","事業経費","保留"]],["11/02",-500,"TOHOシネマズ日比谷","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["11/02",-15988,"Google広告","多分Google広告の支払いだと思われます。集客の費用なら広告宣伝費です。",["広告宣伝費","自費","保留"]],["11/01",-1085,"ELEVENLABS","多分音声系サブスクの月額だと思われます。仕事で使うなら通信費です。",["通信費","自費","保留"]],["10/31",-1800,"ビッグマジック秋葉原","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/30",27400,"リベルタ","多分ツアー関係の入金だと思われます。請求分27,400円と一致します。",["売上高","雑収入","保留"]],["10/29",-1000,"ちいかわマーケット","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/29",-1590,"麺屋武蔵 秋葉原","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/29",-165,"コミュニティサイクル","多分自転車での移動費だと思われます。仕事の移動なら旅費交通費です。",["旅費交通費","自費","保留"]],["10/29",-165,"コミュニティサイクル","多分自転車での移動費だと思われます。仕事の移動なら旅費交通費です。",["旅費交通費","自費","保留"]],["10/29",-2400,"かまどか秋葉原","多分相手との食事や付き合いの支払いだと思われます。freeeの推測は「交際費」です。",["交際費","自費","保留"]],["10/28",-11000,"ちいかわマーケット","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/28",-3300,"ちいかわマーケット","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/28",-1800,"ビッグマジック秋葉原","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/28",-1112,"オーケー橋場店","多分自分の買い物や飲食だと思われます。freeeの推測は「プライベート」です。",["自費","事業経費","保留"]],["10/28",-165,"コミュニティサイクル","多分自転車での移動費だと思われます。仕事の移動なら旅費交通費です。",["旅費交通費","自費","保留"]],["10/27",-11069,"Booking.com","多分移動や旅の支払いだと思われます。freeeの推測は「旅費交通費」です。",["旅費交通費","自費","保留"]],["10/27",-17500,"ウィラートラベル","多分移動や旅の支払いだと思われます。freeeの推測は「旅費交通費」です。",["旅費交通費","自費","保留"]],["10/27",-980,"AMAZON","多分Amazonの小さい買い物だと思われます。内容が残っていないため保留寄りです。",["自費","消耗品費","保留"]],["10/26",-9587,"Booking.com","多分移動や旅の支払いだと思われます。freeeの推測は「旅費交通費」です。",["旅費交通費","自費","保留"]],["10/26",-3010,"ビッグマジック秋葉原","多分仕事関係の支払いだと思われます。freeeの推測は「仕入高」です。",["事業経費","自費","保留"]],["10/25",-2100,"TOHOシネマズ錦糸町","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/25",-5350,"ラクーア スパ","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/23",-7980,"ルミネ横浜 GU","多分買い物の支払いだと思われます。横浜にいた頃の支払いです。freeeの推測は「消耗品費」です。",["消耗品費","自費","保留"]],["10/23",-700,"CIAL桜木町 カフェ","多分自分の買い物や飲食だと思われます。横浜にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/23",-2085,"ポケモンセンター横浜","多分ポケモン関係の買い物だと思われます。ゲスト向けなら事業経費、自分の物なら自費です。横浜にいた頃の支払いです。",["自費","事業経費","保留"]],["10/22",-180,"自動販売機","多分自分の買い物や飲食だと思われます。横浜にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/22",-3800,"T・ジョイ","多分自分の買い物や飲食だと思われます。横浜にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/21",-10000,"IB証券","多分自分の買い物や飲食だと思われます。横浜にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/21",-514,"AMAZON","多分Amazonの小さい買い物だと思われます。内容が残っていないため保留寄りです。",["自費","消耗品費","保留"]],["10/19",-3000,"OPENAI ChatGPT","多分ChatGPTの月額だと思われます。仕事で使うAIなので通信費寄りです。",["通信費","自費","保留"]],["10/18",-1958,"freee","freeeの月額料金だと思われます。確定申告の道具なので通信費です。",["通信費","自費","保留"]],["10/17",-1050,"盛岡駅 カフェ","多分相手との食事や付き合いの支払いだと思われます。岩手にいた頃の支払いです。freeeの推測は「交際費」です。",["交際費","自費","保留"]],["10/17",-2575,"道の駅やまだ","多分自分の買い物や飲食だと思われます。岩手にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/17",-1583,"朝開き地酒物産館","多分自分の買い物や飲食だと思われます。岩手にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/16",-743,"全日食チェーン","多分自分の買い物や飲食だと思われます。岩手にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/16",-3300,"龍泉洞事務所","多分自分の買い物や飲食だと思われます。岩手にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/16",-3700,"カフェ淡い","多分自分の買い物や飲食だと思われます。岩手にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/14",10560,"ニコニコレンタカー","多分レンタカーの返金だと思われます。入金なので売上ではありません。",["返金","雑収入","保留"]],["10/14",-330,"コミュニティサイクル","多分自転車での移動費だと思われます。仕事の移動なら旅費交通費です。",["旅費交通費","自費","保留"]],["10/12",-3800,"スパジアムジャポン","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/12",-680,"スパジアムジャポン","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/11",-3900,"クリニックフォア","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/07",-165,"コミュニティサイクル","多分自転車での移動費だと思われます。仕事の移動なら旅費交通費です。",["旅費交通費","自費","保留"]],["10/07",-10000,"Google広告","多分Google広告の支払いだと思われます。集客の費用なら広告宣伝費です。",["広告宣伝費","自費","保留"]],["10/06",-330,"コミュニティサイクル","多分自転車での移動費だと思われます。仕事の移動なら旅費交通費です。",["旅費交通費","自費","保留"]],["10/06",4254,"バイクパーク","多分バイク関係の入金だと思われます。売上か返金かで扱いが変わります。",["売上高","雑収入","保留"]],["10/04",-470,"ベックスコーヒー秋葉原","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/04",3000,"ジャパウ ワーホリ","多分仕事関係の入金だと思われます。3,000円の小さい入金です。",["売上高","雑収入","保留"]],["10/03",-990,"ケンタッキー","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/03",-24000,"チームラボプラネッツ東京","多分チームラボのチケットだと思われます。ツアーの下見なら事業経費、遊びなら自費です。",["自費","事業経費","保留"]],["10/03",-130,"ビッコミ 小学館","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["10/02",110000,"カチエックス","バイクの売却金です。ツアー売上ではありません。",["バイク売却金","売上高","保留"]],["10/01",-1085,"ELEVENLABS","多分音声系サブスクの月額だと思われます。仕事で使うなら通信費です。",["通信費","自費","保留"]],["10/01",-1507,"プロント","多分カフェや打ち合わせの支払いだと思われます。freeeの推測は「会議費」です。",["会議費","自費","保留"]],["10/01",-2200,"LINE","多分ネットやサービスの月額だと思われます。freeeの推測は「通信費」です。",["通信費","自費","保留"]],["10/01",-1500,"Google広告","多分Google広告の支払いだと思われます。集客の費用なら広告宣伝費です。",["広告宣伝費","自費","保留"]],["10/01",100000,"ことら送金 イチハラ ユウキ","自分名義の100,000円入金です。内容を思い出せないため保留です。同じ入金が4件あります。",["保留","プライベート入金","売上高"]],["10/01",100000,"ことら送金 イチハラ ユウキ","自分名義の100,000円入金です。内容を思い出せないため保留です。同じ入金が4件あります。",["保留","プライベート入金","売上高"]],["10/01",100000,"ことら送金 イチハラ ユウキ","自分名義の100,000円入金です。内容を思い出せないため保留です。同じ入金が4件あります。",["保留","プライベート入金","売上高"]],["10/01",100000,"ことら送金 イチハラ ユウキ","自分名義の100,000円入金です。内容を思い出せないため保留です。同じ入金が4件あります。",["保留","プライベート入金","売上高"]],["09/28",-500,"合同会社USJ","多分会費やサービスの支払いだと思われます。大阪・関西にいた頃の支払いです。freeeの推測は「諸会費」です。",["諸会費","自費","保留"]],["09/28",-380,"関西空港","多分仕事関係の支払いだと思われます。大阪・関西にいた頃の支払いです。freeeの推測は「仕入高」です。",["事業経費","自費","保留"]],["09/28",-1350,"関西空港","多分自分の買い物や飲食だと思われます。大阪・関西にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["09/28",-500,"コインロッカー","多分移動や旅の支払いだと思われます。大阪・関西にいた頃の支払いです。freeeの推測は「旅費交通費」です。",["旅費交通費","自費","保留"]],["09/27",-1100,"うめきた温泉 蓮","多分自分の買い物や飲食だと思われます。大阪・関西にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["09/27",-3740,"リンクティビティ","多分自分の買い物や飲食だと思われます。大阪・関西にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["09/27",-2260,"タコ酒場クレオール","多分自分の買い物や飲食だと思われます。大阪・関西にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["09/27",-3900,"プレジャーズ","多分自分の買い物や飲食だと思われます。大阪・関西にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["09/27",-1160,"コメダ珈琲店 梅田","多分カフェや打ち合わせの支払いだと思われます。大阪・関西にいた頃の支払いです。freeeの推測は「会議費」です。",["会議費","自費","保留"]],["09/27",-980,"AMAZON","多分Amazonの小さい買い物だと思われます。内容が残っていないため保留寄りです。",["自費","消耗品費","保留"]],["09/26",-5000,"リンクティビティ","多分仕事関係の支払いだと思われます。大阪・関西にいた頃の支払いです。freeeの推測は「仕入高」です。",["事業経費","自費","保留"]],["09/26",-1660,"松葉総本店","多分自分の買い物や飲食だと思われます。大阪・関西にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["09/24",-6230,"ジェットスター","多分移動や旅の支払いだと思われます。freeeの推測は「旅費交通費」です。",["旅費交通費","自費","保留"]],["09/21",-8390,"Peach航空","多分移動や旅の支払いだと思われます。freeeの推測は「旅費交通費」です。",["旅費交通費","自費","保留"]],["09/19",-3000,"OPENAI ChatGPT","多分ChatGPTの月額だと思われます。仕事で使うAIなので通信費寄りです。",["通信費","自費","保留"]],["09/18",-420,"錦糸町皮膚科内科","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["09/18",-1958,"freee","freeeの月額料金だと思われます。確定申告の道具なので通信費です。",["通信費","自費","保留"]],["09/17",-3260,"東宝エンタテインメント","多分仕事関係の支払いだと思われます。freeeの推測は「車両費」です。",["事業経費","自費","保留"]],["09/17",-400,"ポケモンセンター横浜サテライト","多分ポケモン関係の買い物だと思われます。ゲスト向けなら事業経費、自分の物なら自費です。",["自費","事業経費","保留"]],["09/16",-1613,"X Developer","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["09/16",-1300,"ムビチケ","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["09/15",-3424,"アルビス明倫通り店","多分仕事関係の支払いだと思われます。freeeの推測は「仕入高」です。",["事業経費","自費","保留"]],["09/15",11,"JR東日本","お金が入ってきた明細です。仕事の収入なら売上高、自分の移動ならプライベート入金です。",["売上高","雑収入","保留"]],["09/10",-935,"ブックオフ新宿","多分本の買い物だと思われます。freeeの推測は「新聞図書費」です。",["新聞図書費","自費","保留"]],["09/09",-300,"タベテ","多分移動や旅の支払いだと思われます。freeeの推測は「旅費交通費」です。",["旅費交通費","自費","保留"]],["09/09",110,"プリン","お金が入ってきた明細です。仕事の収入なら売上高、自分の移動ならプライベート入金です。",["プライベート入金","雑収入","保留"]],["09/08",-28400,"CNプレイガイド 千葉ロッテ","多分仕事関係の支払いだと思われます。freeeの推測は「仕入高」です。",["事業経費","自費","保留"]],["09/08",-4200,"新宿ピカデリー","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["09/04",-7280,"スギ薬局江東橋店","多分買い物の支払いだと思われます。freeeの推測は「消耗品費」です。",["消耗品費","自費","保留"]],["09/04",-3190,"錦糸町皮膚科内科","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["09/03",-1650,"MAGNET by SHIBUYA109","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["08/31",66000,"TCL Japan","多分Oshinobi経由のガイド報酬だと思われます。66,000円の入金です。",["売上高","雑収入","保留"]],["08/27",-16380,"イープラス","多分自分の買い物や飲食だと思われます。freeeの推測は「プライベート」です。",["自費","事業経費","保留"]],["08/27",-980,"AMAZON","多分Amazonの小さい買い物だと思われます。内容が残っていないため保留寄りです。",["自費","消耗品費","保留"]],["08/26",-5000,"Google Cloud","多分会費やサービスの支払いだと思われます。freeeの推測は「諸会費」です。",["諸会費","自費","保留"]],["08/26",390000,"イチハラ ユウキ","自分名義の大きな入金です。売上ではなく、自分の口座間の移動の可能性が高いです。",["プライベート入金","売上高","保留"]],["08/24",-1280,"GOOGLE PLAY","多分自分の買い物や飲食だと思われます。freeeの推測は「プライベート」です。",["自費","事業経費","保留"]],["08/24",-28000,"地方税共同機構","多分税金関係の支払いだと思われます。freeeの推測は「租税公課」です。",["租税公課","自費","保留"]],["08/23",-330,"マチノリ","多分自転車での移動費だと思われます。仕事の移動なら旅費交通費です。",["旅費交通費","自費","保留"]],["08/23",-165,"マチノリ","多分自転車での移動費だと思われます。仕事の移動なら旅費交通費です。",["旅費交通費","自費","保留"]],["08/23",-165,"マチノリ","多分自転車での移動費だと思われます。仕事の移動なら旅費交通費です。",["旅費交通費","自費","保留"]],["08/23",-5375,"ポケモンストア東京駅","多分ポケモン関係の買い物だと思われます。ゲスト向けなら事業経費、自分の物なら自費です。金沢にいた頃の支払いです。",["自費","事業経費","保留"]],["08/23",-1517,"金沢百番街","多分相手との食事や付き合いの支払いだと思われます。金沢にいた頃の支払いです。freeeの推測は「交際費」です。",["交際費","自費","保留"]],["08/22",-1788,"お名前.com","多分ネットやサービスの月額だと思われます。金沢にいた頃の支払いです。freeeの推測は「通信費」です。",["通信費","自費","保留"]],["08/22",-2422,"ENEOS","多分自分の買い物や飲食だと思われます。金沢にいた頃の支払いです。freeeの推測は「プライベート」です。",["自費","事業経費","保留"]],["08/22",-4842,"金沢フォーラス","多分自分の買い物や飲食だと思われます。金沢にいた頃の支払いです。freeeの推測は「プライベート」です。",["自費","事業経費","保留"]],["08/22",-1225,"クスリのアオキ浅野本町店","多分自分の買い物や飲食だと思われます。金沢にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["08/21",-1100,"松屋金沢","多分自分の買い物や飲食だと思われます。金沢にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["08/21",-2519,"クスリのアオキ鳴和店","多分自分の買い物や飲食だと思われます。金沢にいた頃の支払いです。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["08/20",-2760,"セレンディピティ","多分自分の買い物や飲食だと思われます。freeeの推測は「事業主貸」です。",["自費","事業経費","保留"]],["08/19",-17000,"ポケパーク カントー","多分ポケモン関係の買い物だと思われます。ゲスト向けなら事業経費、自分の物なら自費です。",["自費","事業経費","保留"]],["08/19",-390,"エクセルシオール吉祥寺","多分カフェや打ち合わせの支払いだと思われます。freeeの推測は「会議費」です。",["会議費","自費","保留"]],["08/19",-3000,"OPENAI ChatGPT","多分ChatGPTの月額だと思われます。仕事で使うAIなので通信費寄りです。",["通信費","自費","保留"]]];
+const defaultItems=[];
 
 let importedItems=null;
 try{importedItems=JSON.parse(localStorage.getItem('shiwake-imported-items-v1')||'null')}catch(e){}
@@ -750,7 +749,8 @@ function undoBulk(){
  save();lastBulk=null;render();
 }
 
-function render(){const it=items[i];
+function render(){if(!items.length){$('prog').textContent='0/0';$('bar').style.width='0%';$('listtitle').textContent='明細一覧';$('remain').textContent='まだ0件';$('done').textContent=0;$('hold').textContent=0;$('sum').textContent='0円';$('break').innerHTML='<p class="empty">明細を入れると、ここに判断の内訳が出ます。</p>';$('list').innerHTML='<p class="empty" style="padding:14px">まだ明細がありません。</p>';$('card').innerHTML='<div class="name">自分の明細を入れてください</div><div class="guess"><div>上の「自分の明細」から、freeeの表を貼るかファイルを選ぶと始まります。見本で試すこともできます。</div></div>';return}
+const it=items[i];
  $('prog').textContent=(i+1)+'/'+items.length;$('bar').style.width=((i+1)/items.length*100)+'%';$('listtitle').textContent=items.length+'件一覧';$('remain').textContent='未判断 '+(items.length-Object.keys(ans).length)+'件';
  $('done').textContent=Object.keys(ans).filter(k=>ans[k]!=='保留').length;
  $('hold').textContent=Object.values(ans).filter(v=>v==='保留').length;
@@ -959,7 +959,7 @@ function gmailSearchUrl(it){
 const acts={
  prev:()=>{i=Math.max(0,i-1);render()},
  next:()=>{i=Math.min(items.length-1,i+1);render()},
- hold:()=>{ans[keyOf(items[i],i)]='保留';save();i=Math.min(items.length-1,i+1);render()},
+ hold:()=>{if(!items.length)return;ans[keyOf(items[i],i)]='保留';save();i=Math.min(items.length-1,i+1);render()},
  prog:()=>alert('進捗 '+(i+1)+'/'+items.length+' 判断済み '+Object.keys(ans).length+'件'),
  done:()=>openExport()
 };
@@ -1044,8 +1044,7 @@ $('startImport').onclick=()=>{
  if(!ownCount()){updateImportCount('まだ明細が入っていません。先に貼って「貼った分を足す」を押してください。');return}
  $('importer').classList.remove('open');render();
 };
-$('clearImport').onclick=()=>{localStorage.removeItem('shiwake-imported-items-v1');localStorage.removeItem('shiwake-mine-ans-v1');items=defaultItems;ansKey='shiwake-v2';ans=JSON.parse(localStorage.getItem(ansKey)||'{}');i=0;$('pasteBox').value='';render();updateImportCount('入れた明細を消しました。最初から貼り直せます。')};
-$('backDefault').onclick=()=>{localStorage.removeItem('shiwake-imported-items-v1');items=defaultItems;ansKey='shiwake-v2';ans=JSON.parse(localStorage.getItem(ansKey)||'{}');i=0;$('importer').classList.remove('open');render()};
+$('clearImport').onclick=()=>{localStorage.removeItem('shiwake-imported-items-v1');localStorage.removeItem('shiwake-mine-ans-v1');items=[];ansKey='shiwake-mine-ans-v1';ans={};i=0;$('pasteBox').value='';render();updateImportCount('入れた明細を消しました。最初から貼り直せます。')};
 $('copyExport').onclick=async()=>{try{await navigator.clipboard.writeText($('exportBox').value);$('exportMsg').textContent='コピーしました。自分のAIへ貼ってください。'}catch(e){$('exportBox').select();$('exportMsg').textContent='コピーできませんでした。文章を選んでコピーしてください。'}};
 $('copyRules').onclick=async()=>{try{await navigator.clipboard.writeText($('ruleBox').value);$('exportMsg').textContent='ルール下書きをコピーしました。'}catch(e){$('ruleBox').select();document.execCommand('copy');$('exportMsg').textContent='ルール下書きをコピーしました。'}};
 $('rcptBox').onchange=async e=>{const files=[...e.target.files];e.target.value='';if(files.length)await matchReceipts(files)};
@@ -1054,6 +1053,9 @@ $('downloadCsv').onclick=()=>{
  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='shiwake-result.csv';a.click();URL.revokeObjectURL(a.href);
 };
+if(!items.length){updateImportCount('');$('importer').classList.add('open')}
+render();
+
 
 /* 玉179 追加1 freee登録用CSV書き出し */
 const FREEE_DEF={'自費':['事業主貸','対象外'],'プライベート入金':['事業主借','対象外'],'通信費':['通信費','課対仕入10%'],'会議費':['会議費','課対仕入10%'],'消耗品費':['消耗品費','課対仕入10%'],'旅費交通費':['旅費交通費','課対仕入10%'],'新聞図書費':['新聞図書費','課対仕入10%'],'交際費':['接待交際費','課対仕入10%'],'接待交際費':['接待交際費','課対仕入10%'],'広告宣伝費':['広告宣伝費','課対仕入10%'],'諸会費':['諸会費','課対仕入10%'],'租税公課':['租税公課','対象外'],'支払手数料':['支払手数料','課対仕入10%'],'売上高':['売上高','課税売上10%'],'雑収入':['雑収入','対象外'],'事業経費':['',''],'事業経費（保証）':['',''],'振替':['',''],'返金':['',''],'バイク売却金':['','']};
@@ -1093,14 +1095,13 @@ if($('freeeBox')){
  $('fYear').oninput=()=>{freeeCfg.year=$('fYear').value.replace(/\D/g,'');saveFreee();freeeSummary()};
  $('fAcct').oninput=()=>{freeeCfg.acct=$('fAcct').value;saveFreee();freeeAcctNote()};
  $('downloadFreee').onclick=()=>{const r=freeeRows();if(!r.out.length)return;const acct=$('fAcct').value.trim();
-  const head=['収支区分','管理番号','発生日','決済期日','取引先コード','取引先','勘定科目','税区分','金額','税計算区分','税額','備考','品目','部門','メモタグ','セグメント1','セグメント2','セグメント3','決済日','決済口座','決済金額'];
+  const head=['収支区分','管理番号','発生日','決済期日','取引先','勘定科目','税区分','金額','税計算区分','税額','備考','品目','部門','メモタグ（複数指定可、カンマ区切り）','決済日','決済口座','決済金額'];
   const rows=r.out.map(x=>{const d=freeeDate(x.it[0]);const amt=Math.abs(x.it[1]);const note=[x.it[2],bikouOf(x.j)].filter(Boolean).join(' ／ ');
-   return [x.it[1]<0?'支出':'収入','',d,'','','',x.acc,x.tax,amt,'','',note,'','','仕分けナビ','','','',acct?d:'',acct,acct?amt:'']});
+   return [x.it[1]<0?'支出':'収入','',d,'','',x.acc,x.tax,amt,'','',note,'','','仕分けナビ',acct?d:'',acct,acct?amt:'']});
   const csv=[head].concat(rows).map(r=>r.map(v=>{v=String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='freee-torihiki-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(a.href);
   $('exportMsg').textContent='freee用CSVを書き出しました（'+rows.length+'件）。freeeの「取引データのインポート」で取り込めます。';};
 }
-if(new URLSearchParams(location.search).has('mine')&&items===defaultItems){updateImportCount('');$('importer').classList.add('open')}
 /* 困ったら報告 */
 let lastErrors=[];let shotFile=null,shotUrl='';
 window.addEventListener('error',e=>{if(e.message)lastErrors.push(String(e.message).slice(0,300));lastErrors=lastErrors.slice(-3)});
@@ -1227,6 +1228,4 @@ $('snapImport').onclick=function(){
  window.__snapFromImporter=true;this.disabled=true;this.textContent='撮影中…';
  $('snapNow').click();
 };
-
-render();
 </script></body></html>

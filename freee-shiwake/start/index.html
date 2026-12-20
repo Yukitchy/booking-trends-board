@@ -1095,9 +1095,9 @@ if($('freeeBox')){
  $('fYear').oninput=()=>{freeeCfg.year=$('fYear').value.replace(/\D/g,'');saveFreee();freeeSummary()};
  $('fAcct').oninput=()=>{freeeCfg.acct=$('fAcct').value;saveFreee();freeeAcctNote()};
  $('downloadFreee').onclick=()=>{const r=freeeRows();if(!r.out.length)return;const acct=$('fAcct').value.trim();
-  const head=['収支区分','管理番号','発生日','決済期日','取引先コード','取引先','勘定科目','税区分','金額','税計算区分','税額','備考','品目','部門','メモタグ','セグメント1','セグメント2','セグメント3','決済日','決済口座','決済金額'];
+  const head=['収支区分','管理番号','発生日','決済期日','取引先','勘定科目','税区分','金額','税計算区分','税額','備考','品目','部門','メモタグ（複数指定可、カンマ区切り）','決済日','決済口座','決済金額'];
   const rows=r.out.map(x=>{const d=freeeDate(x.it[0]);const amt=Math.abs(x.it[1]);const note=[x.it[2],bikouOf(x.j)].filter(Boolean).join(' ／ ');
-   return [x.it[1]<0?'支出':'収入','',d,'','','',x.acc,x.tax,amt,'','',note,'','','仕分けナビ','','','',acct?d:'',acct,acct?amt:'']});
+   return [x.it[1]<0?'支出':'収入','',d,'','',x.acc,x.tax,amt,'','',note,'','','仕分けナビ',acct?d:'',acct,acct?amt:'']});
   const csv=[head].concat(rows).map(r=>r.map(v=>{v=String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='freee-torihiki-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(a.href);
   $('exportMsg').textContent='freee用CSVを書き出しました（'+rows.length+'件）。freeeの「取引データのインポート」で取り込めます。';};
