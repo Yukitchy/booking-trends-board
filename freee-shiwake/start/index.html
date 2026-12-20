@@ -466,7 +466,7 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 <h2>自分の明細で始める</h2>
 <p>リンクを開いたら、ここからすぐ始められます。入れた明細はこの端末の中だけで扱い、どこかへ送りません。</p>
 <ol class="steps">
-<li><b>1</b><b>CSVファイルを用意します。</b>freeeでは、まだ登録していない明細はCSVで出せません。銀行・カードの公式サイト（インターネットバンキング／オンライン明細）で、期間を選んで明細をCSVでダウンロードしてください。登録済みの分だけなら、freeeの「分析・レポート」→「現預金レポート」→右の「エクスポート」→「CSV形式でエクスポート」でも出せます。</li>
+<li><b>1</b><span><strong>CSVファイルを用意します。</strong>freeeでは、まだ登録していない明細はCSVで出せません。銀行・カードの公式サイト（インターネットバンキング／オンライン明細）で、期間を選んで明細をCSVでダウンロードしてください。登録済みの分だけなら、freeeの「分析・レポート」→「現預金レポート」→右の「エクスポート」→「CSV形式でエクスポート」でも出せます。</span></li>
 <li><b>2</b>下の黄色い「CSVファイルを選ぶ」を押して、ダウンロードしたファイルを選ぶだけです。複数まとめて選べますし、この画面へドラッグしても入ります。重なった明細は自動で除きます。</li>
 <li><b>3</b>全部入ったら「仕分けを始める」を押します。600件でも、もっと多くても全部入ります。</li>
 </ol>
@@ -727,9 +727,10 @@ const it=items[i];
  $('prog').textContent=(i+1)+'/'+items.length;$('bar').style.width=((i+1)/items.length*100)+'%';$('listtitle').textContent=items.length+'件一覧';$('remain').textContent='未判断 '+(items.length-Object.keys(ans).length)+'件';
  $('done').textContent=Object.keys(ans).filter(k=>ans[k]!=='保留').length;
  $('hold').textContent=Object.values(ans).filter(v=>v==='保留').length;
- $('sum').textContent=items.reduce((s,x,j)=>s+(ans[keyOf(x,j)]&&ans[keyOf(x,j)]!=='保留'&&x[1]<0?-x[1]:0),0).toLocaleString()+'円';
+ const NOT_EXP=new Set(['保留','自費','振替','返金','プライベート入金','売上高','雑収入','バイク売却金','事業主貸','事業主借','未判断']);
+ $('sum').textContent=items.reduce((s,x,j)=>{const v=ans[keyOf(x,j)];return s+(v&&!NOT_EXP.has(v)&&x[1]<0?-x[1]:0)},0).toLocaleString()+'円';
  const bc={};Object.values(ans).forEach(v=>bc[v]=(bc[v]||0)+1);
- $('break').innerHTML=(!localStorage.getItem('shiwake-parser-v2')&&items.length?'<p class="empty" style="color:#b42318">明細の読み取りを直しました。前に貼った分は残高を金額と読み違えているかもしれません。「自分の明細」から表全体を貼り直すと、古い分と入れ替わって直ります。</p>':'')+(Object.keys(bc).length?'<ul>'+Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<li><span>'+esc(k)+'</span><b>'+v+'件</b></li>').join('')+'</ul>':'<p class="empty">まだ判断がありません。左の一覧か中央の選択肢から始められます。</p>');
+ $('break').innerHTML=(!localStorage.getItem('shiwake-parser-v2')&&localStorage.getItem('shiwake-imported-items-v1')&&items.length?'<p class="empty" style="color:#b42318">明細の読み取りを直しました。前に貼った分は残高を金額と読み違えているかもしれません。「自分の明細」から表全体を貼り直すと、古い分と入れ替わって直ります。</p>':'')+(Object.keys(bc).length?'<ul>'+Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<li><span>'+esc(k)+'</span><b>'+v+'件</b></li>').join('')+'</ul>':'<p class="empty">まだ判断がありません。左の一覧か中央の選択肢から始められます。</p>');
  renderPiles();const q=($('search').value||'').trim().toLowerCase();$('list').innerHTML=items.map((x,j)=>({x,j})).filter(({x,j})=>(!q||x[2].toLowerCase().includes(q))&&(!pileFilter||(pileFilter==='odd'?!!oddInfo(j):pileOf(j)===pileFilter))).map(({x,j})=>`<div class="row ${j===i?'sel':''}" data-j="${j}"><span class="d">${x[0]}</span><span class="n">${esc(x[2])}</span><span class="a">${x[1].toLocaleString()}円</span><span class="chips">${oddInfo(j)?'<span class="chip odd">額が違う</span>':''}${receiptMatch[keyOf(x,j)]?'<span class="chip rcpt">レシートあり</span>':''}${bikouOf(j)?'<span class="chip rcpt">詳細あり</span>':''}${chip(ans[keyOf(x,j)])}</span></div>`).join('');
  document.querySelectorAll('#list .row').forEach(r=>r.onclick=()=>{i=+r.dataset.j;render()});
  const sel=document.querySelector('#list .row.sel');if(sel&&window.innerWidth>=900)sel.scrollIntoView({block:'nearest'});
