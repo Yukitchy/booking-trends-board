@@ -348,6 +348,19 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 .rulebox{margin-top:14px;border:2px solid #b9cdf5;background:#eef4ff;border-radius:14px;padding:12px 14px;line-height:1.7}
 .rulebox h3{margin:0 0 6px;font-size:16px}
 .rulebox textarea{min-height:110px}
+.frow{display:grid;grid-template-columns:1.1fr .5fr 1.4fr 1.4fr;gap:6px;align-items:center;margin:4px 0;font-size:13.5px;font-weight:800}
+.frow input{width:100%;min-height:38px;border-radius:10px;border:1.5px solid #b9cdf5;padding:6px 8px;font:inherit;font-weight:700;background:#fff}
+.frow.fhead{font-size:12px;color:#40507a}
+.frow.fmiss input{border-color:#d92d20;background:#fff5f4}
+.fgrid{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:8px 0}
+.fgrid label{display:grid;gap:4px;font-size:13px;font-weight:900}
+.fgrid input{min-height:42px;border-radius:10px;border:1.5px solid #b9cdf5;padding:6px 10px;font:inherit;font-weight:700;background:#fff}
+.fnote{margin:0 0 8px;font-size:13.5px;font-weight:700}
+.fsum{margin:10px 0;font-size:14px;font-weight:800;white-space:pre-wrap;line-height:1.7}
+#freeeBox details{margin-top:8px;font-size:13.5px;font-weight:700}
+#freeeBox summary{cursor:pointer;font-weight:900}
+@media(max-width:640px){.frow{grid-template-columns:1fr 1fr}.frow.fhead{display:none}.fgrid{grid-template-columns:1fr}}
+
 
 /* 玉179 AIが調べて結果をその場に出す */
 .aibox{margin-top:12px;border:2.5px solid #1c2438;background:#fff;border-radius:16px;padding:14px 16px;line-height:1.7;font-weight:700;font-size:14px;max-height:46dvh;overflow:auto}
@@ -493,6 +506,20 @@ input{height:46px;border:1px solid #d4d8e2;border-radius:999px;padding:0 20px}
 <textarea id="exportBox" readonly></textarea>
 <div class="rulebox"><h3>freeeの自動登録ルール下書き</h3><p style="margin:0 0 8px;font-size:13.5px;font-weight:700">決めた仕分けから、freeeに覚えさせるルールの下書きを作ります。ここからfreeeへ登録はしません。freee左メニュー「会計」→「自動で経理」→「自動登録ルール」で、下書きを見ながら手で作ってください。次回から同じ明細はfreee側で自動で仕分けされます。</p><textarea id="ruleBox" readonly></textarea><div class="rowbtns"><button class="bigbtn" id="copyRules">ルール下書きをコピー</button></div></div>
 
+<div class="rulebox" id="freeeBox"><h3>freee登録用CSV（取引データのインポート）</h3>
+<p class="fnote">判断済みの明細を、freeeの「取引データのインポート」にそのまま入れられる形で書き出します。保留・未判断と、下の表で科目か税区分が空の仕分けは入れません。ここからfreeeへ直接は送りません。</p>
+<div class="fgrid"><label>年（いちばん新しい明細の年）<input id="fYear" inputmode="numeric" maxlength="4"></label><label>決済口座（空欄なら未決済で登録）<input id="fAcct" placeholder="例：ビューカード（freeeの口座名どおり）"></label></div>
+<p class="fnote" id="fAcctNote"></p>
+<div id="fMap"></div>
+<p class="fsum" id="fSum"></p>
+<div class="rowbtns"><button class="bigbtn primary" id="downloadFreee">freee用CSVを書き出す</button></div>
+<details><summary>freeeへの取り込み手順</summary><ol style="margin:8px 0 0;padding-left:20px;line-height:1.8">
+<li>上の表で、仕分けごとのfreeeの勘定科目と税区分を確かめます。freeeの名前と一字一句同じにしてください。</li>
+<li>「freee用CSVを書き出す」でファイルを保存します。</li>
+<li>freeeの左メニュー「取引」→「取引の一覧・登録」（収入・支出形式）を開き、右上の「…」→「取引データのインポート」でファイルを選びます。</li>
+<li>プレビューで件数と金額を確かめて「登録する」を押します。取り込んだ取引にはメモタグ「仕分けナビ」が付くので、あとで絞り込めます。</li>
+<li>決済口座を空欄で書き出した時は、未決済の取引として入ります。freeeに同期済みの明細は「自動で経理」で、金額が合う未決済の取引に消し込んで登録してください。明細から新しく取引を作ると二重になります。</li>
+</ol></details></div>
 <div class="rulebox"><h3>備考の一覧（freeeへ貼る用）</h3><p style="margin:0 0 10px;font-size:13.5px;font-weight:700">カード下の詳細欄に書いた分です。freeeで同期済みの明細は、該当する取引を開いて備考欄へ貼ってください。未同期の分は、下のCSVの備考欄に入ります。</p><div id="bikouList"></div></div>
 <div class="rowbtns">
 <button class="bigbtn primary" id="copyExport">AIへ渡す文をコピー</button>
@@ -972,7 +999,7 @@ function openExport(){
  const doneN=Object.keys(ans).filter(k=>ans[k]!=='保留').length;
  const holdN=Object.values(ans).filter(v=>v==='保留').length;
  $('exportSummary').textContent='全部で'+items.length+'件、判断済み'+doneN+'件、保留'+holdN+'件、未判断'+(items.length-doneN-holdN)+'件です。';
- $('exportBox').value=resultText();renderBikouList();$('exportMsg').textContent='';const rb=$('ruleBox');if(rb)rb.value=ruleDraftText();
+ $('exportBox').value=resultText();renderBikouList();$('exportMsg').textContent='';const rb=$('ruleBox');if(rb)rb.value=ruleDraftText();renderFreee();
  $('exporter').classList.add('open');
 }
 function ownCount(){return items===defaultItems?0:items.length}
@@ -1029,6 +1056,52 @@ $('downloadCsv').onclick=()=>{
 if(!items.length){updateImportCount('');$('importer').classList.add('open')}
 render();
 
+
+/* 玉179 追加1 freee登録用CSV書き出し */
+const FREEE_DEF={'自費':['事業主貸','対象外'],'プライベート入金':['事業主借','対象外'],'通信費':['通信費','課対仕入10%'],'会議費':['会議費','課対仕入10%'],'消耗品費':['消耗品費','課対仕入10%'],'旅費交通費':['旅費交通費','課対仕入10%'],'新聞図書費':['新聞図書費','課対仕入10%'],'交際費':['接待交際費','課対仕入10%'],'接待交際費':['接待交際費','課対仕入10%'],'広告宣伝費':['広告宣伝費','課対仕入10%'],'諸会費':['諸会費','課対仕入10%'],'租税公課':['租税公課','対象外'],'支払手数料':['支払手数料','課対仕入10%'],'売上高':['売上高','課税売上10%'],'雑収入':['雑収入','対象外'],'事業経費':['',''],'事業経費（保証）':['',''],'振替':['',''],'返金':['',''],'バイク売却金':['','']};
+const FREEE_TAX=['課対仕入10%','課対仕入8%（軽）','課対仕入（控80）10%','課対仕入（控80）8%（軽）','課税売上10%','対象外'];
+const FREEE_ACC=['事業主貸','事業主借','売上高','雑収入','通信費','旅費交通費','会議費','接待交際費','消耗品費','新聞図書費','広告宣伝費','諸会費','租税公課','支払手数料','支払保険料','修繕費','研修費','外注費','地代家賃','水道光熱費','荷造運賃','車両費','雑費'];
+let freeeCfg={map:{},year:'',acct:''};try{freeeCfg=Object.assign(freeeCfg,JSON.parse(localStorage.getItem('shiwake-freee-v1')||'{}'))}catch(e){}
+function saveFreee(){try{localStorage.setItem('shiwake-freee-v1',JSON.stringify(freeeCfg))}catch(e){}}
+function freeeMapOf(label){if(freeeCfg.map[label])return freeeCfg.map[label];if(FREEE_DEF[label])return FREEE_DEF[label].slice();return [label,''];}
+const mmdd=d=>{const m=String(d).match(/(\d{1,2})\/(\d{1,2})/);return m?(+m[1])*100+(+m[2]):0};
+function freeeRef(){const ds=items.map(x=>mmdd(x[0])).filter(Boolean);if(!ds.length)return 0;const early=ds.some(v=>v<300),late=ds.some(v=>v>=1100);return early&&late?Math.max(...ds.filter(v=>v<700)):Math.max(...ds)}
+function freeeYearDefault(){const now=new Date();const t=(now.getMonth()+1)*100+now.getDate();return String(freeeRef()>t?now.getFullYear()-1:now.getFullYear())}
+function freeeDate(d){const y=+($('fYear').value||freeeYearDefault());const v=mmdd(d);if(!v)return '';const yy=v>freeeRef()?y-1:y;return yy+'/'+String(Math.floor(v/100)).padStart(2,'0')+'/'+String(v%100).padStart(2,'0')}
+function freeeRows(){const out=[],miss={},hold={n:0},furi={n:0};
+ items.forEach((it,j)=>{const a=ans[keyOf(it,j)];if(!a||a==='保留'){hold.n++;return}
+  const [acc,tax]=freeeMapOf(a);if(!it[1]){return}
+  if(!acc.trim()||!tax.trim()){miss[a]=(miss[a]||0)+1;return}
+  out.push({it,j,a,acc:acc.trim(),tax:tax.trim()})});
+ return {out,miss,hold:hold.n}}
+function freeeSummary(){const r=freeeRows();const lines=[];
+ const ds=r.out.map(x=>freeeDate(x.it[0])).sort();
+ lines.push('書き出す取引：'+r.out.length+'件'+(ds.length?'（'+ds[0]+'〜'+ds[ds.length-1]+'）':''));
+ const outN=r.out.filter(x=>x.it[1]<0).reduce((s,x)=>s-x.it[1],0),inN=r.out.filter(x=>x.it[1]>0).reduce((s,x)=>s+x.it[1],0);
+ if(r.out.length)lines.push('支出 '+outN.toLocaleString()+'円／収入 '+inN.toLocaleString()+'円');
+ if(r.hold)lines.push('入れない：保留・未判断 '+r.hold+'件');
+ const mk=Object.entries(r.miss);if(mk.length)lines.push('入れない：科目か税区分が空 '+mk.map(([k,n])=>k+' '+n+'件').join('、')+(r.miss['振替']?'\n（振替はfreeeで口座振替として登録してください）':''));
+ $('fSum').textContent=lines.join('\n');$('downloadFreee').disabled=!r.out.length;}
+function renderFreee(){if(!$('freeeBox'))return;
+ $('fYear').value=freeeCfg.year||freeeYearDefault();$('fAcct').value=freeeCfg.acct||'';freeeAcctNote();
+ const used={};items.forEach((it,j)=>{const a=ans[keyOf(it,j)];if(a&&a!=='保留')used[a]=(used[a]||0)+1});
+ const labels=Object.keys(used).sort((a,b)=>used[b]-used[a]);
+ if(!labels.length){$('fMap').innerHTML='<p class="fnote">まだ判断済みの明細がありません。仕分けると、ここに科目の対応表が出ます。</p>'}
+ else{$('fMap').innerHTML='<datalist id="fAccList">'+FREEE_ACC.map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist><datalist id="fTaxList">'+FREEE_TAX.map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist><div class="frow fhead"><span>仕分け</span><span>件数</span><span>freeeの勘定科目</span><span>税区分</span></div>'+labels.map(l=>{const [acc,tax]=freeeMapOf(l);return '<div class="frow'+(!acc||!tax?' fmiss':'')+'" data-flabel="'+esc(l)+'"><span>'+esc(l)+'</span><span>'+used[l]+'件</span><input list="fAccList" data-fk="0" value="'+esc(acc)+'" placeholder="空欄は入れない" aria-label="'+esc(l)+'の勘定科目"><input list="fTaxList" data-fk="1" value="'+esc(tax)+'" placeholder="空欄は入れない" aria-label="'+esc(l)+'の税区分"></div>'}).join('');
+  $('fMap').querySelectorAll('.frow[data-flabel]').forEach(row=>row.querySelectorAll('input').forEach(inp=>inp.oninput=()=>{const l=row.dataset.flabel;const m=freeeMapOf(l);m[+inp.dataset.fk]=inp.value;freeeCfg.map[l]=m;saveFreee();row.classList.toggle('fmiss',!m[0].trim()||!m[1].trim());freeeSummary()}))}
+ freeeSummary();}
+function freeeAcctNote(){$('fAcctNote').textContent=$('fAcct').value.trim()?'この口座の明細がfreeeに同期済みなら、二重計上になります。同期していない口座の分だけを書き出す時に使ってください。':'空欄のままだと未決済の取引になります。同期済みの明細は、freeeの「自動で経理」でこの取引に消し込めば二重になりません。'}
+if($('freeeBox')){
+ $('fYear').oninput=()=>{freeeCfg.year=$('fYear').value.replace(/\D/g,'');saveFreee();freeeSummary()};
+ $('fAcct').oninput=()=>{freeeCfg.acct=$('fAcct').value;saveFreee();freeeAcctNote()};
+ $('downloadFreee').onclick=()=>{const r=freeeRows();if(!r.out.length)return;const acct=$('fAcct').value.trim();
+  const head=['収支区分','管理番号','発生日','決済期日','取引先コード','取引先','勘定科目','税区分','金額','税計算区分','税額','備考','品目','部門','メモタグ','セグメント1','セグメント2','セグメント3','決済日','決済口座','決済金額'];
+  const rows=r.out.map(x=>{const d=freeeDate(x.it[0]);const amt=Math.abs(x.it[1]);const note=[x.it[2],bikouOf(x.j)].filter(Boolean).join(' ／ ');
+   return [x.it[1]<0?'支出':'収入','',d,'','','',x.acc,x.tax,amt,'','',note,'','','仕分けナビ','','','',acct?d:'',acct,acct?amt:'']});
+  const csv=[head].concat(rows).map(r=>r.map(v=>{v=String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='freee-torihiki-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(a.href);
+  $('exportMsg').textContent='freee用CSVを書き出しました（'+rows.length+'件）。freeeの「取引データのインポート」で取り込めます。';};
+}
 /* 困ったら報告 */
 let lastErrors=[];let shotFile=null,shotUrl='';
 window.addEventListener('error',e=>{if(e.message)lastErrors.push(String(e.message).slice(0,300));lastErrors=lastErrors.slice(-3)});
