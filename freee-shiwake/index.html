@@ -691,7 +691,7 @@ function detailOf(idx){return detail[keyOf(items[idx],idx)]||{}}
 function bikouOf(idx){const d=detailOf(idx);return [d.anken,d.guest,d.naiyo].map(s=>(s||'').trim()).filter(Boolean).join('／')}
 function saveDetail(idx,field,val){const k=keyOf(items[idx],idx);const d=detail[k]||{};d[field]=val;if(!(d.anken||'').trim()&&!(d.guest||'').trim()&&!(d.naiyo||'').trim())delete detail[k];else detail[k]=d;try{localStorage.setItem('shiwake-detail-v1',JSON.stringify(detail))}catch(e){}}
 function detailHtml(idx){const d=detailOf(idx);const f=(field,label,ph,v)=>`<label>${label}<input data-dfield="${field}" placeholder="${ph}" value="${esc(v||'')}"></label>`;
- return `<div class="detailbox"><h3>詳細（どの案件か分かっている時だけ）</h3><p class="dnote">書いた分はこの端末の中だけに残り、「結果を出す」のCSV備考欄へ入ります。空欄のままでも仕分けできます。</p><div class="detailgrid">${f('anken','案件','例：12/10 秋葉原ツアー',d.anken)}${f('guest','ゲスト名','例：キオカさん',d.guest)}${f('naiyo','内容','例：ガイド料の振込／立替：入園料',d.naiyo)}</div><p class="dsaved" id="dSaved">${bikouOf(idx)?'備考：'+esc(bikouOf(idx)):''}</p></div>`}
+ return `<div class="detailbox"><h3>詳細（どの案件か分かっている時だけ）</h3><p class="dnote">書いた分はこの端末の中だけに残り、「結果を出す」のCSV備考欄へ入ります。空欄のままでも仕分けできます。</p><div class="detailgrid">${f('anken','案件','例：12/10 秋葉原ツアー',d.anken)}${f('guest','ゲスト名','例：サムさん',d.guest)}${f('naiyo','内容','例：ガイド料の振込／立替：入園料',d.naiyo)}</div><p class="dsaved" id="dSaved">${bikouOf(idx)?'備考：'+esc(bikouOf(idx)):''}</p></div>`}
 /* 玉179 同名1・4・5 */
 let bulkPrompt=null,lastBulk=null;
 const normName=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s　・.,、。\-_()（）\[\]「」『』:：;；/／\\|｜+＋*＊#＃@＠!！?？'"]/g,'');
