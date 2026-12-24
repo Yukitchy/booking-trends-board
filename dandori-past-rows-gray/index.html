@@ -76,7 +76,7 @@ main{max-width:1060px;margin:0 auto;padding:24px 16px 48px}
 <h2>モックの作りと前提</h2>
 <ul>
 <li>土台は本番 server.py のゲスト行（.grow／ch-tile-md 56px・名前16px・日付＋人数のサブ行・シェブロン）の構造とCSSを再現したHTMLモック（幅390px）を、ヘッドレスChromeで撮影したものです。</li>
-<li>ゲストは実データ（/api/guests）から：実施済み＝Jennifer West（2026-11-24 14:00・3名・Cal.com）／Pamela A McGrogan（11月22日・2名）／Michaela（11月19日・2名・Airbnb）／Alicia（11月14日・2名・Airbnb）。これから＝Victor Gonzalez（11月25日・2名・Oshinobi）／Luis Gonzalez（12月1日・1名）／Mike Fittler（12月10日・3名・Japan Local Experience）。</li>
+<li>ゲストは実データ（/api/guests）から：実施済み＝Guest B（2026-11-24 14:00・3名・Cal.com）／Guest C（11月22日・2名）／Guest D（11月19日・2名・Airbnb）／Guest F（11月14日・2名・Airbnb）。これから＝Guest A（11月25日・2名・Oshinobi）／Guest K（12月1日・1名）／Guest L（12月10日・3名・Japan Local Experience）。</li>
 <li>キャンセル済みには既存表示があります（status=cancelled の行に「取消済み」バッジ。ゲスト一覧の行にも付く）。今回のグレー判定は「実施済み（日時経過）」だけが対象で、取消済み行はモックに入れていません。実装時は取消済みバッジ表示が優先される想定です。</li>
 </ul>
 </section>
