@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>食べメモ</title>
+<title>食べメモ（デモ版）</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../tabememo-logo-final/tabememo-icon-w-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../tabememo-logo-final/tabememo-icon-w-192.png">
 <link rel="apple-touch-icon" href="../tabememo-logo-final/tabememo-icon-w-180.png">
@@ -11,16 +11,18 @@
 <meta name="theme-color" content="#FAF7F1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="食べメモ">
-<meta property="og:description" content="写真で記録するカロリー日記">
+<meta property="og:description" content="写真で記録するカロリー日記のデモ版。中の記録と写真は見本です。">
 <meta property="og:url" content="https://yukitchy.github.io/booking-trends-board/tabememo/">
-<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tabememo/ogp-1204c.jpg">
+<meta property="og:image" content="https://yukitchy.github.io/booking-trends-board/tabememo/ogp-demo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root{ --bg:#FAF7F1; --card:#fff; --ink:#1d1d1f; --mut:#8a8578; --line:#e9e2d4;
     --grnd:#1E7A34; --acc:#DE5A28; --over:#B23B3B; }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{color-scheme:light}
+  html,body{overflow-x:clip;max-width:100%}
   body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:96px}
-  header{padding:16px 16px 8px;display:flex;align-items:center;gap:8px}
+  header{padding:calc(16px + env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;gap:8px}
   header img{height:27px}
   header .nav{background:none;border:none;font-size:19px;color:var(--mut);padding:2px 3px}
   header .dt{font-weight:700;font-size:15.5px;white-space:nowrap}
@@ -56,7 +58,8 @@
   .entry:last-of-type{border-bottom:none}
   .entry .x{color:var(--over);border:none;background:none;font-size:14px}
   #addsheet{margin:auto auto 0;width:100%;max-width:480px;border:none;border-radius:16px 16px 0 0;padding:16px;font-size:13px}
-  #addsheet::backdrop{background:rgba(0,0,0,.35)}
+  #askdup{margin:auto;width:min(88vw,360px);border:none;border-radius:16px;padding:16px;font-size:14px}
+  #addsheet::backdrop,#askdup::backdrop{background:rgba(0,0,0,.35)}
   .addrow{display:flex;gap:6px;margin-top:10px}
   .addrow input{border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:12.5px;background:#FFFDF8}
   .addrow input.nm{flex:1;min-width:0}
@@ -206,9 +209,21 @@
   #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
   #toast.err{background:#b3381e}
   @media (min-width:900px){#toast{bottom:28px}}
+  @media (max-width:899px){ .addrow input,.wbig input,.hero .sl input{font-size:16px} .hero .sl input{width:68px} .addrow input.kc{width:76px} .wbig input{width:84px} }
+  .demobar{background:#FFF3E8;border-bottom:1px solid #f0c9a8;color:#7a3a16;font-size:13px;font-weight:700;text-align:center;padding:calc(9px + env(safe-area-inset-top)) 16px 9px;line-height:1.5}
+  header{padding-top:16px}
+  .movebox{background:var(--card);border:2px solid var(--acc);border-radius:16px;margin:14px 16px 0;padding:16px;font-size:14px;line-height:1.7}
+  .movebox b{font-size:15.5px}
+  .movebox .wb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .movebox button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:700;color:var(--ink);line-height:1;cursor:pointer}
+  .movebox button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+  .movebox p{margin-top:10px;color:var(--mut);font-size:13px}
+  @media (min-width:900px){ .movebox{max-width:760px;margin:14px auto 0} .demobar{padding-right:420px;text-align:left;padding-left:28px} .tabbar{top:52px!important} }
+
 </style>
 </head>
 <body>
+<div class="demobar">デモ版。記録も写真も見本です。さわって試せますが、入力は保存されません。</div>
 <header>
   <img src="../tabememo-logo-final/tabememo-lockup-w-2400.png" alt="食べメモ">
   <button class="nav" id="prevd">‹</button>
@@ -230,6 +245,7 @@
   <div id="shelfbox"></div>
   <div id="recentbox"></div>
   <dialog id="addsheet"></dialog>
+  <dialog id="askdup"></dialog>
   <button class="addmeal" id="addmeal">＋ 食事を記録</button>
 </div>
 
@@ -260,7 +276,7 @@
   <div class="setrow"><label>目標体重（kg）</label><input type="number" id="set-tw" inputmode="decimal" step="0.1"></div>
   <div class="setrow"><label>開始体重（kg）</label><input type="number" id="set-sw" inputmode="decimal" step="0.1"></div>
   <button class="savebtn" id="save-set">保存する</button>
-  <p class="note">記録はこの端末の中にだけ保存されます。食事の写真をClaudeに送ると、カロリーを推定して1日の合計とアドバイスを返します。</p>
+  <p class="note">デモ版なので、入力した内容は保存されず、開き直すと見本に戻ります。</p>
 </div>
 
 <nav class="tabbar">
@@ -272,100 +288,61 @@
 </nav>
 <script>
 const SLOTS=["朝","昼","夜","間食","飲酒"];
-const KEY="tabememo-v2";
-const DINNER_1130="img/20261130-dinner.jpg";
-const seed={
- settings:{goal:2100,targetW:65,startW:70},
- days:{
-  "2026-11-29":{meals:{"朝":[{n:"モーニングプレート＋パン盛り合わせ＋ラテ（THE STANDARD BAKERS）",k:1100}],"昼":[{n:"牡蠣広島焼き（そば入り・チーズがけ）",k:900}],"夜":[{n:"サラダチキン ケイジャン",k:145},{n:"味付き半熟ゆでたまご",k:65},{n:"オイコス ブルーベリー",k:90}],"間食":[],"飲酒":[]},photos:{},places:{"朝":"THE STANDARD BAKERS","昼":"広島","夜":"セブンイレブン"},burns:[{n:"自転車ツアーガイド",k:708}],weight:70.0,sleep:null},
-  "2026-11-30":{meals:{"朝":[{n:"モーニングセット（Vie de France）",k:450}],"昼":[{n:"スシロー（握り・ポテト・ミルクレープ）",k:870}],"夜":[{n:"納豆豆腐",k:200},{n:"めかぶパック",k:10},{n:"出汁スープ（卵＋わかめ）",k:90}],"間食":[],"飲酒":[]},photos:{"夜":DINNER_1130},places:{"朝":"Vie de France","昼":"スシロー","夜":"自宅"},burns:[],weight:null,sleep:null},
-  "2026-12-01":{meals:{"朝":[],"昼":[{n:"ダブルチーズバーガー＋フライドポテト大盛り（将軍バーガー）",k:1300}],"夜":[{n:"カレーライス（白洋亭）",k:900}],"間食":[],"飲酒":[{n:"ビール 1杯",k:150}]},photos:{},places:{"昼":"将軍バーガー 新宿","夜":"白洋亭"},burns:[],weight:null,sleep:null},
-  "2026-12-02":{meals:{"朝":[],"昼":[{n:"日替わりランチ ライス付き（ガスト）",k:555},{n:"ホットコーヒー（ブラック）",k:10}],"夜":[],"間食":[{n:"大きなおにぎり 唐揚げ七味マヨネーズ",k:326},{n:"海鮮スティック 博多明太入りマヨネーズ",k:89}],"飲酒":[]},photos:{},places:{"昼":"ガスト"},burns:[],weight:null,sleep:null}
- }};
-let db;
-try{ db=JSON.parse(localStorage.getItem(KEY))||seed; }catch(e){ db=seed; }
-if(!db.settings) db=seed;
+const psrc=v=>/^(data:|blob:|img\/)/.test(v)?v:"/_blob/"+encodeURIComponent(v);
+// 写真は長辺1000pxのJPEGにして保存（撮影場所の情報もここで消える）
+function shrinkFile(f){ return new Promise(res=>{
+  const u=URL.createObjectURL(f), im=new Image();
+  im.onerror=()=>{ URL.revokeObjectURL(u); res(null); };
+  im.onload=()=>{
+    const k=Math.min(1,1000/Math.max(im.width,im.height)), c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(im.width*k)); c.height=Math.max(1,Math.round(im.height*k));
+    const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(u); c.toBlob(b=>res(b),"image/jpeg",0.78);
+  };
+  im.src=u;
+}); }
 let toastTimer=null;
 function toast(msg,err){ const el=document.getElementById("toast"); if(!el) return; el.textContent=msg; el.className="on"+(err?" err":""); clearTimeout(toastTimer); toastTimer=setTimeout(()=>{ el.className=""; }, err?6000:3200); }
-function saveRaw(){ try{ localStorage.setItem(KEY,JSON.stringify(db)); return true; }catch(e){ return false; } }
-function save(){
-  if(saveRaw()) return true;
-  // 容量不足でも止めない：古い写真から順に小さくして空きを作り、保存し直す
-  freeSpaceAndSave().then(ok=>{ if(!ok) toast("端末の保存容量がいっぱいで保存できませんでした。",true); });
-  return false;
-}
-// ===== 写真の圧縮仕様（PHOTO_V=3, 2026-12-16） =====
-// 新規: 長辺800px・JPEG品質0.7（目安約110KB以下）。容量が足りないときは下の段へ順に落とす。
-// 段: 0=標準800px / 1=640px / 2=480px / 3=サムネイル320px。写真そのものは消さない。
-const PHOTO_V=3;
-const TIERS=[
-  {max:800,target:110000,qs:[0.7,0.6,0.5]},
-  {max:640,target:70000, qs:[0.62,0.52,0.44]},
-  {max:480,target:40000, qs:[0.55,0.45,0.38]},
-  {max:320,target:22000, qs:[0.5,0.4,0.32]}
-];
-// 読めない形式（HEIC等）は cb(null)。
-function shrink(url,cb,tier){
-  const T=TIERS[tier||0];
-  const im=new Image();
-  im.onload=()=>{
-    if(!im.width||!im.height){ cb(null); return; }
-    let k=Math.min(1,T.max/Math.max(im.width,im.height)), out=null;
-    for(let round=0; round<4; round++){
-      const c=document.createElement("canvas");
-      c.width=Math.max(1,Math.round(im.width*k)); c.height=Math.max(1,Math.round(im.height*k));
-      const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); // 透過PNGが黒くならないように
-      g.drawImage(im,0,0,c.width,c.height);
-      for(const q of T.qs){ out=c.toDataURL("image/jpeg",q); if(out.length<=T.target){ cb(out); return; } }
-      k*=0.85;
-    }
-    cb(out);
-  };
-  im.onerror=()=>cb(null);
-  im.src=url;
-}
-function shrinkP(url,tier){ return new Promise(res=>shrink(url,res,tier)); }
-const isData=u=>typeof u==="string" && u.startsWith("data:");
-// 古い日付順に並べた保存済み写真（dataURLのみ。sync.json由来の img/ パスは容量を使わないので対象外）
-function photoList(exceptDay,exceptSlot){
-  const out=[];
-  for(const k of Object.keys(db.days||{}).sort()){
-    const dd=db.days[k];
-    for(const s of SLOTS.concat(Object.keys(dd.photos||{}).filter(x=>!SLOTS.includes(x)))){
-      if(dd===exceptDay && s===exceptSlot) continue;
-      if(dd.photos && isData(dd.photos[s])) out.push([dd,s]);
-    }
-  }
-  return out;
-}
-// 1枚を指定段まで縮める（今より小さくなる時だけ置き換え）
-async function shrinkStored(dd,s,tier){
-  const u=dd.photos[s]; if(!isData(u) || u.length<=TIERS[tier].target) return false;
-  const v=await shrinkP(u,tier);
-  if(v && v.length<u.length && dd.photos[s]===u){ dd.photos[s]=v; return true; }
-  return false;
-}
-// 容量が空くまで、古い写真から1枚ずつ段を下げて保存を試す
-async function freeSpaceAndSave(exceptDay,exceptSlot){
-  if(saveRaw()) return true;
-  for(let tier=1; tier<TIERS.length; tier++){
-    for(const [dd,s] of photoList(exceptDay,exceptSlot)){
-      if(await shrinkStored(dd,s,tier) && saveRaw()) return true;
-    }
-  }
-  return saveRaw();
-}
-// 起動時の移行：保存済み写真を新仕様（800px/0.7）まで一度だけ再圧縮して容量を空ける。
-// 失敗した写真は元のまま残す（消さない）。写真追加はこの移行の完了を待ってから行う。
-const photoMigration=(async()=>{
-  if(db.photoV>=PHOTO_V) return;
-  let changed=false;
-  for(const [dd,s] of photoList()){ if(await shrinkStored(dd,s,0)) changed=true; }
-  db.photoV=PHOTO_V;
-  if(!saveRaw()) await freeSpaceAndSave();
-  if(changed && typeof render==="function") render();
-})().catch(()=>{});
 const fmt=n=>Math.round(n).toLocaleString("ja-JP");
+// ===== デモ版: 見本の記録だけ。保存も送信もしない（開き直すと元に戻る） =====
+const T={
+ toast:["トースト・目玉焼き・サラダ",[["厚切りトースト（バター）",260],["目玉焼き",100],["グリーンサラダ",40],["ブラックコーヒー",10]],"img/demo-toast.jpg","自宅"],
+ salmon:["焼き鮭定食",[["焼き鮭",180],["ごはん",250],["豆腐とわかめのみそ汁",60],["漬物",15]],"img/demo-salmon.jpg","見本食堂"],
+ curry:["ビーフカレー",[["ビーフカレー",780],["ミニサラダ",35]],"img/demo-curry.jpg","カフェ見本"],
+ soba:["天ざるそば",[["ざるそば",330],["天ぷら盛り合わせ",380]],"img/demo-soba.jpg","そば処 見本"],
+ cake:["ショートケーキ",[["いちごのショートケーキ",340],["カフェラテ",130]],"img/demo-cake.jpg","カフェ見本"],
+ nabe:["鶏だんご鍋",[["鶏だんご鍋",420],["ごはん 軽め",190]],"img/demo-nabe.jpg","自宅"],
+ yogurt:["ヨーグルト",[["ヨーグルト",70],["バナナ",90]],null,"自宅"],
+ onigiri:["おにぎり",[["おにぎり 鮭",180],["おにぎり 昆布",175],["サラダチキン",115]],null,"見本コンビニ"],
+ beer:["ビール",[["ビール 350ml",140],["枝豆",80]],null,"自宅"]
+};
+const PLAN=[ // 今日から順に前の日へ
+ {"朝":"toast","昼":"salmon","間食":"cake"},
+ {"朝":"yogurt","昼":"soba","夜":"nabe"},
+ {"朝":"toast","昼":"curry","夜":"salmon","飲酒":"beer"},
+ {"昼":"onigiri","間食":"cake","夜":"nabe"},
+ {"朝":"yogurt","昼":"salmon","夜":"curry"},
+ {"朝":"toast","昼":"soba","夜":"nabe","飲酒":"beer"},
+ {"朝":"toast","昼":"onigiri","夜":"salmon"}
+];
+function dstr0(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function sampleDb(){
+  const days={};
+  for(let i=0;i<21;i++){
+    const dt=new Date(); dt.setHours(0,0,0,0); dt.setDate(dt.getDate()-i);
+    const d={meals:{},photos:{},places:{},burns:[],weight:null,sleep:null};
+    for(const [s,k] of Object.entries(PLAN[i%PLAN.length])){ const m=T[k]; d.meals[s]=m[1].map(([n,c])=>({n,k:c})); if(m[2]) d.photos[s]=m[2]; d.places[s]=m[3]; }
+    if(i%3===1) d.burns=[{n:"散歩 40分（見本）",k:130}];
+    if(i>0) d.sleep=[6.5,7,5.5,7.5,6,8,6.5][i%7];
+    if(i%7===0) d.weight=[60.2,60.6,61.0][i/7];
+    days[dstr0(dt)]=d;
+  }
+  return {settings:{goal:1900,targetW:58,startW:62},days,skipped:{},reviewAns:{}};
+}
+let db=sampleDb();
+function save(){ return true; }
+async function savePhoto(blob){ return URL.createObjectURL(blob); }
+
 function dstr(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 let cur=new Date(); cur.setHours(0,0,0,0);
 let calCur=new Date(); calCur.setDate(1);
@@ -377,31 +354,16 @@ function total(d){ let t=0; for(const s of SLOTS) for(const e of (d.meals[s]||[]
 function burnTotal(d){ return (d.burns||[]).reduce((a,e)=>a+(+e.k||0),0); }
 const WD=["日","月","火","水","木","金","土"];
 function pmHandler(items){ return ev=>{ const v=+ev.target.dataset.pm; if(items.length){ items[items.length-1].k=Math.max(0,(+items[items.length-1].k||0)+v); } else if(v>0){ items.push({n:"（手入力）",k:v}); } save(); render(); }; }
-function photoHandler(d,s){ return ev=>{
+function photoHandler(d,s){ const dk=dstr(cur); return async ev=>{
   const f=ev.target.files[0]; ev.target.value=""; if(!f) return;
   if(f.type && !f.type.startsWith("image/")){ toast("写真ファイルを選んでください。",true); return; }
-  toast("写真を読み込んでいます…");
-  const r=new FileReader();
-  r.onerror=()=>toast("写真を読み込めませんでした。もう一度入れてください。",true);
-  r.onload=()=>{ shrink(r.result,async v=>{
-    if(!v){ toast("この写真は読み込めませんでした（HEICなど未対応の形式かもしれません）。JPEGかPNGで入れてください。",true); return; }
-    await photoMigration;
-    const prev=d.photos[s];
-    d.photos[s]=v;
-    if(saveRaw()){ render(); toast("写真を保存しました ✓"); return; }
-    // 容量不足：古い写真から順に小さく（最後はサムネイル）して空きを作る
-    if(await freeSpaceAndSave(d,s)){ render(); toast("写真を保存しました ✓（古い写真を小さくして空けました）"); return; }
-    // それでも入らなければ、この写真も段を下げて入れる
-    for(let tier=1; tier<TIERS.length; tier++){
-      const v2=await shrinkP(v,tier);
-      if(v2){ d.photos[s]=v2; if(saveRaw()){ render(); toast("写真を保存しました ✓（小さめで保存）"); return; } }
-    }
-    // ここまで来るのは同じサイトの他データで容量が埋まっている時だけ。記録は戻して理由を出す
-    if(prev) d.photos[s]=prev; else delete d.photos[s];
-    render();
-    toast("端末の保存容量がいっぱいで、写真を保存できませんでした。",true);
-  }); };
-  r.readAsDataURL(f);
+  toast("写真を保存しています…");
+  const blob=await shrinkFile(f);
+  if(!blob){ toast("この写真は読み込めませんでした（HEICなど未対応の形式かもしれません）。JPEGかPNGで入れてください。",true); return; }
+  try{
+    const id=await savePhoto(blob);
+    db.days[dk].photos[s]=id; save(); render(); toast("写真を保存しました ✓");
+  }catch(e){ toast("写真を保存できませんでした。電波のよい所でもう一度入れてください。",true); }
 }; }
 function entryRow(e,i,items){
   const row=document.createElement("div"); row.className="entry";
@@ -451,8 +413,15 @@ function openSheet(slot,items){
 // ===== 玉152 採用案1・3・4・5 =====
 function isDup(items,n,k){ return items.some(x=>x.n===n && +x.k===+k); }
 function addEntry(items,n,k){
-  if(isDup(items,n,k)){ if(!confirm("同じ記録がもう入っています。二重に入れますか？\n"+n+" "+fmt(k)+" kcal")) return false; }
+  if(isDup(items,n,k)){ askDup(n,k,()=>{ items.push({n,k}); save(); render(); }); return false; }
   items.push({n,k}); return true;
+}
+function askDup(n,k,yes){
+  const q=document.getElementById("askdup");
+  q.innerHTML='<b>同じ記録がもう入っています</b><p class="note" style="padding:8px 0 0"></p><div class="ynrow"><button data-y="1">もう1つ入れる</button><button>やめる</button></div>';
+  q.querySelector("p").textContent=n+" "+fmt(k)+" kcal";
+  q.querySelectorAll("button").forEach(b=>b.onclick=()=>{ q.close(); if(b.dataset.y) yes(); });
+  q.showModal();
 }
 function favorites(){
   const m=new Map();
@@ -477,7 +446,7 @@ function renderWatch(d){
   const missing=due.filter(([s,hh])=>h>=hh && !d.meals[s].length && !d.photos[s] && !skipped.includes(s)).map(([s])=>s);
   if(!missing.length) return;
   const w=document.createElement("div"); w.className="watch";
-  w.innerHTML="<b>未記録の見張り</b><br>今日は "+missing.join("・")+" がまだ入っていません。写真＋「これ食べた」を送るか、ここから記録できます。";
+  w.innerHTML="<b>未記録の見張り</b><br>今日は "+missing.join("・")+" がまだ入っていません。ここから記録できます。";
   const wb=document.createElement("div"); wb.className="wb";
   missing.forEach(s=>{
     const b=document.createElement("button"); b.className="pri"; b.textContent=s+"を記録";
@@ -498,7 +467,7 @@ function renderPaceReview(){
   const ws=recs.filter(d=>d.weight).map(d=>+d.weight);
   const wAvg=ws.length?ws.reduce((a,b)=>a+b,0)/ws.length:null;
   const target=db.settings.targetW||65;
-  const goalDate=new Date(2027,1,28); const now=new Date(); now.setHours(0,0,0,0);
+  const goalDate=new Date(new Date().getFullYear(),new Date().getMonth()+3,0); const now=new Date(); now.setHours(0,0,0,0);
   const remainDays=Math.max(Math.round((goalDate-now)/86400000),0);
   // ペース線: 最初の体重記録から目標日まで直線で引いた今日の目安
   const wKeys=Object.keys(db.days).sort().filter(k=>db.days[k].weight);
@@ -516,7 +485,7 @@ function renderPaceReview(){
     '<div class="pace"><span>週平均の体重</span><b>'+(wAvg!=null?wAvg.toFixed(1)+" kg":"—")+'</b></div>'+
     '<div class="pace"><span>目標 '+target+'kg まで</span><b>'+(wAvg!=null?"あと "+Math.max(wAvg-target,0).toFixed(1)+" kg":"—")+'</b></div>'+
     '<div class="pace"><span>今週の平均摂取（記録した日）</span><b>'+(recorded.length?fmt(avgIn)+" kcal":"—")+'</b></div>'+
-    '<div class="pace"><span>2027年2月末まで</span><b>あと '+remainDays+' 日</b></div>'+
+    '<div class="pace"><span>目標の日まで</span><b>あと '+remainDays+' 日</b></div>'+
     '<div class="pace"><span>ペース</span><span class="'+paceCls+'">'+paceTxt+'</span></div>'+
     '<p class="note" style="padding:8px 0 0">ペース線は目安です。体重は週1回の計測で十分です。</p>';
   // 週の振り返り（事実だけから1手）
@@ -524,7 +493,7 @@ function renderPaceReview(){
   for(const [k] of recorded){ const t=total(db.days[k]); if(t>maxT){maxT=t;maxK=k;} }
   const nightAvg=(()=>{ const ns=recorded.map(([k])=>(db.days[k].meals["夜"]||[]).reduce((a,e)=>a+(+e.k||0),0)); return ns.length?ns.reduce((a,b)=>a+b,0)/ns.length:0; })();
   let move;
-  if(recorded.length<5) move="写真＋「これ食べた」を送るだけを続ける（記録した日を増やす）";
+  if(recorded.length<5) move="記録した日を増やす";
   else if(nightAvg>900) move="夜を少し軽くする（今週の夜は平均 "+fmt(nightAvg)+" kcal）";
   else if(avgIn>db.settings.goal) move="昼か夜のどちらか1食をそば・定食の軽い方にする";
   else move="今のペースをそのまま続ける";
@@ -608,7 +577,7 @@ function renderRecent(){
   const strip=document.createElement("div"); strip.className="strip";
   pics.slice(0,6).forEach(([k,s,src])=>{
     const b=document.createElement("button"); b.title=k+" "+s;
-    const im=document.createElement("img"); im.src=src; im.alt=k+" "+s; im.loading="lazy"; b.appendChild(im);
+    const im=document.createElement("img"); im.src=psrc(src); im.alt=k+" "+s; im.loading="lazy"; b.appendChild(im);
     b.onclick=()=>{ cur=new Date(k+"T00:00:00"); openSlots=new Set(); showPicker=false; render(); window.scrollTo(0,0); };
     strip.appendChild(b);
   });
@@ -692,7 +661,7 @@ function render(){
     const title=items.length?items[0].n.replace(/（[^）]*）\s*$/,""):s;
     if(photo){
       const phw=document.createElement("div"); phw.className="phw";
-      const im=document.createElement("img"); im.src=photo; im.alt=s+" "+title; im.loading="lazy"; phw.appendChild(im);
+      const im=document.createElement("img"); im.src=psrc(photo); im.alt=s+" "+title; im.loading="lazy"; phw.appendChild(im);
       const ov=document.createElement("div"); ov.className="ov";
       ov.innerHTML='<div class="r"><b></b><span class="kcal">'+fmt(sub)+' kcal</span></div>'+(place?'<div class="pl"></div>':"");
       ov.querySelector("b").textContent=s+" "+title;
@@ -805,30 +774,39 @@ document.addEventListener("touchend",e=>{
   tx=null;
 },{passive:true});
 render();
-// Muse同期: sync.json を起動時に取り込む。idが未取込のものだけ追加、手入力は触らない
-fetch("sync.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(r=>{
-  if(!r||!r.days) return;
-  const seen=new Set(db.synced||[]); let ch=false;
-  for(const [dt,rd] of Object.entries(r.days)){
-    if(!db.days[dt]) db.days[dt]={meals:{},photos:{},places:{},burns:[],weight:null,sleep:null};
-    const d=db.days[dt]; d.meals=d.meals||{}; d.photos=d.photos||{}; d.places=d.places||{}; d.burns=d.burns||[];
-    for(const [s,list] of Object.entries(rd.meals||{})){
-      const L=d.meals[s]=d.meals[s]||[];
-      for(const e of list){
-        if(seen.has(e.id)) continue;
-        seen.add(e.id); ch=true;
-        if(!L.some(x=>x.n===e.n&&+x.k===+e.k)) L.push({n:e.n,k:e.k,id:e.id}); // 旧seed由来の同一記録は重複させない
-      }
-    }
-    for(const s of Object.keys(rd.photos||{})) if(!d.photos[s]){ d.photos[s]=rd.photos[s]; ch=true; }
-    for(const s of Object.keys(rd.places||{})) if(!d.places[s]){ d.places[s]=rd.places[s]; ch=true; }
-    if(!d.burns.length && (rd.burns||[]).length){ d.burns=rd.burns.map(b=>({n:b.n,k:b.k})); ch=true; }
-    if(d.weight==null && rd.weight!=null){ d.weight=rd.weight; ch=true; }
-    if(rd.sleep!=null && (d.sleep==null || d.sleep_auto)){ if(d.sleep!==rd.sleep){ d.sleep=rd.sleep; ch=true; } d.sleep_auto=true; }
+// ===== 前にこの端末で付けた記録がある人だけに出る「引っ越し」 =====
+(()=>{
+  const OLD="tabememo-v2"; let raw=null,o=null;
+  try{ raw=localStorage.getItem(OLD); o=raw&&JSON.parse(raw); }catch(e){}
+  if(!o||!o.days) return;
+  let own=0;
+  for(const [k,d] of Object.entries(o.days)){
+    let n=0; for(const a of Object.values(d.meals||{})) n+=a.filter(e=>e&&!e.id).length;
+    own+=k<="2026-12-02"?0:n;
+    own+=Object.values(d.photos||{}).filter(p=>String(p).startsWith("data:")).length;
+    if(d.sleep!=null&&!d.sleep_auto) own++;
   }
-  db.synced=[...seen];
-  if(ch){ save(); render(); }
-}).catch(()=>{});
+  if(!own&&location.hash!=="#move") return;
+  // 端末の記録は読むだけ。消さない・書き換えない
+  const out={app:"tabememo",v:1,settings:o.settings||null,skipped:o.skipped||{},reviewAns:o.reviewAns||{},synced:o.synced||[],days:{}};
+  for(const [k,d] of Object.entries(o.days)){
+    const ph={}; for(const [s,p] of Object.entries(d.photos||{})) if(String(p).startsWith("data:")) ph[s]=p;
+    out.days[k]={meals:d.meals||{},photos:ph,burns:d.burns||[],weight:d.weight??null,sleep:d.sleep??null};
+  }
+  const txt=JSON.stringify(out);
+  const el=document.createElement("section"); el.className="movebox";
+  el.innerHTML='<b>この端末に、前の食べメモの記録が残っています</b><br>自分用の食べメモへ移せます。コピーしたら、自分用の「設定」の欄に貼り付けてください。<div class="wb"><button class="pri">記録をコピー</button><button>ファイルにする</button></div><p role="status" aria-live="polite">コピーしても、この端末の記録は消えません。</p>';
+  const [b1,b2]=el.querySelectorAll("button"), msg=el.querySelector("p");
+  b1.onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); msg.textContent="コピーしました ✓ 自分用の食べメモの「設定」を開いて、貼り付けてください。"; }catch(e){ msg.textContent="コピーできませんでした。「ファイルにする」を押してください。"; } };
+  b2.onclick=async()=>{
+    const f=new File([txt],"tabememo-kiroku.json",{type:"application/json"});
+    try{ if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(e){ if(e.name==="AbortError") return; }
+    const a=document.createElement("a"); a.href=URL.createObjectURL(f); a.download=f.name; a.click();
+    msg.textContent="ファイルにしました。自分用の「設定」で「ファイルから入れる」を選んでください。";
+  };
+  document.querySelector("header").after(el);
+})();
+
 </script>
 </body>
 </html>
